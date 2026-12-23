@@ -4,10 +4,11 @@
  * **What is not here is the point.** No agent: the route pins the tutor. No user: it comes from the session. No context
  * type, context id or entity context: the route builds them from the synth and the panel once it has checked them, so
  * the prompt and the tools are about the same synth. The client sends what it owns: the synth open on the page, its
- * panel, the message, and which conversation it carries on.
+ * panel, what the page is doing, the message, and which conversation it carries on.
  */
 import { z } from 'zod';
 import { PatternSchema } from '@/lib/app/sequencer/pattern';
+import { PageStateSchema } from '@/lib/app/tutor/page-state';
 import { PanelInputSchema, SynthIdSchema } from '@/lib/app/sounds/data';
 import { cuidSchema } from '@/lib/validations/common';
 
@@ -31,6 +32,8 @@ export const TutorStreamRequestSchema = z.object({
    * sequencer holds it to; a page with none leaves it out.
    */
   pattern: PatternSchema.optional(),
+  /** What else the page is doing (t-438): the open patch, the lesson step, what is showing and what is playing. */
+  page: PageStateSchema.optional(),
   message: z
     .string()
     .trim()

@@ -1606,6 +1606,8 @@ const take5: SynthDef & { version: number } = {
     cheekW: 0,
     knobRing: false,
   },
+  // its slope is not published, where the engine's ladder is 24 dB
+  slopeUnstated: true,
   signalNames: {
     env1: 'Envelope 1',
     env2: 'Envelope 2',

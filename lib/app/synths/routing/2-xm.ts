@@ -7,8 +7,8 @@
  * `toEngine()`, so it breaks the pitch feed (`c01`), and VCO 2 CV replaces it for VCO 2 alone, so it breaks `c03`;
  * the spec draws both fixed. VCF CV is heard only with the filter's source switch at EXT, so the velocity-scaled ENV 2
  * it replaces (`c34`) is switched there too. The bipolar knobs (each VCO's MODULATION, the three crossfades into the
- * filter) are one-sided in `toEngine()` (left of centre one way, right the other), which a level cannot say: both
- * edges of a pair carry the knob's distance from centre, so both light when it is off centre either way. MODULATION
+ * filter) are one-sided in `toEngine()`, left of centre one way and right the other, so each edge of a pair carries its
+ * own side. MODULATION
  * into pitch is squared and the filter's MODULATION curved, as `toEngine()` reads them. Each module's LEVEL scales its
  * way out, curved as `toEngine()` curves it, so XM2 (LEVEL 0 by default) is dark until it is raised. The meters follow
  * the engine's first voice, XM1, so only XM1's blocks carry one.
@@ -95,8 +95,8 @@ function xm(k: 1 | 2): {
     when: { id: b(`vco${n}.mod_source`), eq: src },
     levels: [
       side === 'pitch'
-        ? { id: b(`vco${n}.modulation`), off: 0, pow: 2 }
-        : { id: b(`vco${n}.modulation`), off: 0 },
+        ? { id: b(`vco${n}.modulation`), off: 0, side: 'down', pow: 2 }
+        : { id: b(`vco${n}.modulation`), off: 0, side: 'up' },
     ],
   });
   const FILTER_MOD = [{ id: b('vcf.modulation'), off: 0, pow: 1.5 }];
@@ -206,7 +206,7 @@ function xm(k: 1 | 2): {
         to: b('vcf'),
         signal: 'audio',
         label: 'sawtooth',
-        levels: [{ id: b('vcf.mix_vco1'), off: 0 }],
+        levels: [{ id: b('vcf.mix_vco1'), off: 0, side: 'down' }],
       },
       {
         id: c('17'),
@@ -214,7 +214,7 @@ function xm(k: 1 | 2): {
         to: b('vcf'),
         signal: 'audio',
         label: 'pulse',
-        levels: [{ id: b('vcf.mix_vco1'), off: 0 }],
+        levels: [{ id: b('vcf.mix_vco1'), off: 0, side: 'up' }],
       },
       vcoMod('18', 'env2', 2, 'env2', 'pitch'),
       vcoMod('19', 'env2', 2, 'env2', 'pulse width'),
@@ -228,7 +228,7 @@ function xm(k: 1 | 2): {
         to: b('vcf'),
         signal: 'audio',
         label: 'sawtooth',
-        levels: [{ id: b('vcf.mix_vco2'), off: 0 }],
+        levels: [{ id: b('vcf.mix_vco2'), off: 0, side: 'down' }],
       },
       {
         id: c('25'),
@@ -236,7 +236,7 @@ function xm(k: 1 | 2): {
         to: b('vcf'),
         signal: 'audio',
         label: 'pulse',
-        levels: [{ id: b('vcf.mix_vco2'), off: 0 }],
+        levels: [{ id: b('vcf.mix_vco2'), off: 0, side: 'up' }],
       },
       {
         id: c('30'),
@@ -246,7 +246,7 @@ function xm(k: 1 | 2): {
         label: 'EXT',
         levels: [
           { id: `${m}.ext_level`, pow: 1.7 },
-          { id: b('vcf.mix_ext'), off: 0 },
+          { id: b('vcf.mix_ext'), off: 0, side: 'down' },
         ],
         breaks: `j.${m}.ext`,
       },
@@ -255,7 +255,7 @@ function xm(k: 1 | 2): {
         from: 'noise',
         to: b('vcf'),
         signal: 'audio',
-        levels: [{ id: b('vcf.mix_ext'), off: 0 }],
+        levels: [{ id: b('vcf.mix_ext'), off: 0, side: 'up' }],
       },
       {
         id: c('32'),

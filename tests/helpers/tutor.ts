@@ -7,6 +7,7 @@
 import { newPattern, type Pattern } from '@/lib/app/sequencer/pattern';
 import { getSynthDef, type AppSynthDef } from '@/lib/app/synths/defs';
 import type { CablePair, ControlValues } from '@/lib/app/synths/contract';
+import type { PageState } from '@/lib/app/tutor/page-state';
 import type { CapabilityContext } from '@/lib/orchestration/capabilities/types';
 
 /** A synth from the real registry, failing the test loudly when the id is wrong. */
@@ -24,10 +25,59 @@ export function testPattern(): Pattern {
   return p;
 }
 
+/** The page as it tells the tutor about itself: a library patch at step 2 of its lesson, the sound on, nothing playing. */
+export function testPage(over: Partial<PageState> = {}): PageState {
+  return {
+    patch: { from: 'library', id: 'open-bass' },
+    lesson: { steps: 3, step: 2 },
+    open: ['scope'],
+    playing: false,
+    sound: true,
+    tempo: 100,
+    backing: { drums: 'off', metronome: false, countIn: true },
+    effects: {
+      on: false,
+      drive: { on: false, amount: 0.3, tone: 0.5 },
+      chorus: { on: true, rate: 0.3, depth: 0.5 },
+      delay: { on: false, time: 0.4, feedback: 0.3, mix: 0.3 },
+      reverb: { on: false, size: 0.5, mix: 0.3 },
+    },
+    ...over,
+  };
+}
+
+/** How a patch sounds, as the page sends it with a question once its detector has read it: a steady, held sound. */
+export const testReading = (): NonNullable<PageState['reading']> => ({
+  features: {
+    silent: false,
+    attack: 0.01,
+    decay: 0.3,
+    sustain: 0.7,
+    release: 0.2,
+    pulses: 0,
+    wobble: 0,
+    brightness: 1,
+    brightMove: 0,
+    noise: 0.05,
+    clarity: 0.9,
+    pitch: -12,
+    tracking: 1,
+    drift: 0,
+    levels: { low: -10, mid: -14, high: -30 },
+    voices: 1,
+  },
+  asCame: true,
+});
+
 /** A tool's context for this panel on this synth: values over the Default patch, and the cables in. */
 export function panelContext(
   def: AppSynthDef,
-  panel: { values?: ControlValues; cables?: CablePair[]; pattern?: Pattern } = {},
+  panel: {
+    values?: ControlValues;
+    cables?: CablePair[];
+    pattern?: Pattern;
+    page?: PageState;
+  } = {},
   overrides: Partial<CapabilityContext> = {}
 ): CapabilityContext {
   return {
@@ -38,6 +88,7 @@ export function panelContext(
       version: def.version,
       panel: { values: panel.values ?? {}, cables: panel.cables ?? [] },
       ...(panel.pattern ? { pattern: panel.pattern } : {}),
+      ...(panel.page ? { page: panel.page } : {}),
     },
     ...overrides,
   };
@@ -163,32 +214,33 @@ export function tutorSearches(
  * a tweak and a riff, every id and value legal. For the tutor panel's tests, which take the tool's real result.
  */
 export function darkBassDesign() {
+  const steps: { title: string; module: string; why: string; set: ControlValues }[] = [
+    {
+      title: 'Two oscillators an octave apart',
+      module: 'osc',
+      why: 'Stacking an octave gives the bass weight.\n- Osc 2 range 16: an octave below osc 1.',
+      set: { 'osc2.range': '16', 'mix.osc2On': true, 'mix.osc2': 7 },
+    },
+    {
+      title: 'Close the filter',
+      module: 'filter',
+      why: 'A low cutoff takes the edge off.\n- CUTOFF -2: dark and round.',
+      set: { 'filter.cutoff': -2, 'filter.contour': 4 },
+    },
+    {
+      title: 'Pluck the loudness',
+      module: 'env',
+      why: 'A short decay makes each note pluck.\n- DECAY 3: a short tail.',
+      set: { 'aenv.decay': 3, 'aenv.sustain': 6 },
+    },
+  ];
   return {
     name: 'Dark round bass',
     blurb: 'A low, rounded bass with a soft pluck.',
     level: 1,
     category: 'bass',
     how: 'Two oscillators an octave apart into a mostly closed filter, with a short contour for the pluck.',
-    steps: [
-      {
-        title: 'Two oscillators an octave apart',
-        module: 'osc',
-        why: 'Stacking an octave gives the bass weight.\n- Osc 2 range 16: an octave below osc 1.',
-        set: { 'osc2.range': '16', 'mix.osc2On': true, 'mix.osc2': 7 },
-      },
-      {
-        title: 'Close the filter',
-        module: 'filter',
-        why: 'A low cutoff takes the edge off.\n- CUTOFF -2: dark and round.',
-        set: { 'filter.cutoff': -2, 'filter.contour': 4 },
-      },
-      {
-        title: 'Pluck the loudness',
-        module: 'env',
-        why: 'A short decay makes each note pluck.\n- DECAY 3: a short tail.',
-        set: { 'aenv.decay': 3, 'aenv.sustain': 6 },
-      },
-    ],
+    steps,
     context: { 'filter.cutoff': 'Keeps the bass dark; turn it up to brighten it.' },
     tweaks: [
       { id: 'filter.emphasis', try: 'Turn EMPHASIS to 5', hear: 'A vocal peak on each note' },

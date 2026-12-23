@@ -52,7 +52,7 @@ import {
   moveStore,
   useStore,
 } from '@/components/app/synth/stores';
-import { StepText, stepIds, type StepHow } from '@/components/app/synth/lesson';
+import { LessonMoved, StepText, stepIds, type StepHow } from '@/components/app/synth/lesson';
 import { markText, reachedStep } from '@/components/app/synth/library';
 import type { LessonMark } from '@/components/app/synth/progress';
 import { LinksToggle } from '@/components/app/links/links-toggle';
@@ -158,11 +158,15 @@ export interface LessonCardProps {
   onClose: () => void;
   /** Which side of the panel the card floats on. */
   side: 'left' | 'right';
+  /** The tutor's drawer is over the right of the panel, and over a card docked there: the card docks on the left meanwhile. */
+  rightTaken?: boolean;
   onSide: () => void;
   /** The inspector, kept by the page so it keeps its state while the card shows the lesson. */
   inspector: ReactNode;
   /** The effects rack. */
   effects: ReactNode;
+  /** The panel is not what the lesson builds: a patch the tutor designed, changed since (`f-tutor-guide` t-442). */
+  moved?: boolean;
   mark?: LessonMark | null;
   /** A library sound's videos and links, counted: its own and its inspiration's (`f-videos-and-links` t-183). */
   links?: LinkSummary;
@@ -184,9 +188,11 @@ export function LessonCard({
   section,
   onClose,
   side,
+  rightTaken = false,
   onSide,
   inspector,
   effects,
+  moved = false,
   mark = null,
   links,
   suggestLink,
@@ -342,7 +348,7 @@ export function LessonCard({
   // looked at (`data-inspect-target`, drawn by `InspectTargetLayer`) is under it, it crosses to the other side, if it
   // would be over less of it there. Otherwise it stays where it is, rather than following the pointer about. Measured
   // once the subject has stayed the same a moment, and not while the pointer is on the card (t-369).
-  const inspecting = section === 'inspector' && !pinned && pos == null;
+  const inspecting = section === 'inspector' && !pinned && pos == null && !rightTaken;
   // Not a cable being dragged: the jack it is over changes as it goes, and the card would cross over where it is headed.
   const subject = useStore(focusStore, (f) =>
     f && !(f.kind === 'cable' && f.prospect) ? `${f.kind}:${f.id}` : ''
@@ -383,10 +389,14 @@ export function LessonCard({
       window.removeEventListener('scroll', onScroll, true);
     };
   }, [inspecting, subject]);
-  const shownSide = inspecting && away ? (side === 'right' ? 'left' : 'right') : side;
+  const ownSide = inspecting && away ? (side === 'right' ? 'left' : 'right') : side;
+  const shownSide = rightTaken ? 'left' : ownSide;
 
   // Where ⇆ sends the card: beside the sections, the side away from them; docked, the other side.
-  const dockTo = besideX != null && beside ? beside.dock : shownSide === 'right' ? 'left' : 'right';
+  const sideTo = besideX != null && beside ? beside.dock : shownSide === 'right' ? 'left' : 'right';
+  const dockTo = rightTaken ? 'left' : sideTo;
+  // Docked on the left with the right taken, there is nowhere to send it.
+  const stuck = rightTaken && pos == null && besideX == null;
 
   // Closed from inside (Escape or ×), focus goes back to what opened the card rather than dropping to the page. The
   // opener is whatever focus last came into the card from, so a section switched from the bar is the one returned to.
@@ -708,6 +718,7 @@ export function LessonCard({
       <>
         {aiMark}
         {preset.ref && <p className="text-(--kys-muted)">{preset.ref}</p>}
+        {moved && <LessonMoved />}
         {mark && n > 0 && (
           <p className="mt-1 text-sm text-(--kys-muted)">
             <span className={mark.completed ? 'text-(--kys-good)' : undefined}>
@@ -857,11 +868,18 @@ export function LessonCard({
             type="button"
             className="kys-pbtn"
             aria-label={`Move the card to the ${dockTo}`}
-            title={`Move the card to the ${dockTo} of the panel`}
+            aria-disabled={stuck}
+            title={
+              stuck
+                ? 'The tutor is over the right of the panel'
+                : `Move the card to the ${dockTo} of the panel`
+            }
             onClick={() => {
+              if (stuck) return;
               setPos(null);
               setPinned(true);
-              if (dockTo !== side) onSide();
+              // The side kept for later is the visitor's own: with the right taken, left is not their choice.
+              if (!rightTaken && dockTo !== side) onSide();
             }}
           >
             <ArrowLeftRight size={16} aria-hidden="true" />

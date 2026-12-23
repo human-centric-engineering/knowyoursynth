@@ -1632,6 +1632,11 @@ const motorSynth: SynthDef & { version: number } = {
     weight: 500,
     cheeks: 'none',
   },
+  voiceParts: [
+    { name: 'Voice 1' },
+    { name: 'Voice 2' },
+    { name: 'DCO', signalNames: { osc1: 'the DCO' } },
+  ],
   signalNames: {
     osc1: 'the motor',
     osc2: 'Voice 2’s motor',

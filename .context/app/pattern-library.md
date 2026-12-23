@@ -1413,6 +1413,7 @@ sound yet (an admin's, still being written) is admin only.
 | `GET /api/v1/synths/:id/sounds/:slug/patterns`    | A sound's patterns, default first, with their facts.                                                            |
 | `GET /api/v1/library-patterns?role=&page=&limit=` | A page of the library by name, optionally one role.                                                             |
 | `GET /api/v1/library-patterns/:id`                | One pattern.                                                                                                    |
+| `GET /api/v1/library-patterns/search`             | Patterns by words, role, tempo or inspiration, with why. See [Search](#search).                                 |
 | `POST /api/v1/library-patterns/suggest`           | Patterns that suit a reading of a patch, with why. See [Suggestions](#suggestions).                             |
 | `POST /api/v1/library-patterns/rank`              | Every pattern of the patch's category, by role, best suited first. See [The whole library](#the-whole-library). |
 
@@ -1995,3 +1996,26 @@ patch no pattern with chords, of 200 asked for. Also the lift, the threshold on 
 The endpoint is tested in `tests/unit/app/api/v1/library-patterns-suggest.test.ts` (validation, the reads, the kept
 library, the section cap), the picker group in `tests/unit/components/app/sequencer/suggested-patterns.test.tsx` (as it
 came, moved far, another patch, the settle, an error), and the worker reader in `suggest-detect.test.ts`.
+
+### Search
+
+t-440. `GET /api/v1/library-patterns/search?q=&role=&bpm=&inspiredBy=&limit=` finds patterns by what someone asks for, best
+first (`lib/app/patterns/search.ts`). At least one of the first four; `limit` is 6, at most 20. Public, under the section
+rate limit, and it logs how long the words are, not the words.
+
+- **`q`** is matched in the name, Inspired by, the role and the categories of the patches it is played on, as patch search
+  matches (`lib/app/catalogue/library-words.ts`). `unmatchedWords` lists the words no pattern has, and
+  `partial` is true when none has half of them. A word for a difficulty ("easy") is left out: patterns have none.
+- **`bpm`** is a tempo it works at: inside its own range, or within a tenth of its own tempo where it has none.
+- **`inspiredBy`** needs every word in the pattern's Inspired by.
+- Each result is lean, with no notes: `id`, `name`, `role`, `bpm`, `bars`, `inspiredBy` and `reason`. Two patterns of one
+  name and inspiration are listed once.
+- **It searches the library suggestions keep**, then looks up what it is about to return, so one whose synth has been
+  hidden since is left out.
+
+The tutor's `find_patterns` can also rank the matches for the patch on the panel. That is `rankPatterns` and
+`rankLibrary`, over the patch's category first and then the rest, so the order and the reasons are the pickers'.
+With nothing else asked for it leads with what `/suggest` answers. A pattern with more notes at once than the patch can play
+comes last and says so. See [`tutor.md`](./tutor.md#the-library).
+
+Tested in `tests/unit/app/api/v1/library-patterns-search.test.ts`.

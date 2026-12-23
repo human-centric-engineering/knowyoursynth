@@ -569,12 +569,24 @@ export interface LessonProps {
   step: number | null;
   /** Move the panel to a step, or `null` to finish; how it was asked for, where that matters. */
   onStep: (k: number | null, how?: StepHow) => void;
+  /** The panel is not what the lesson builds: a patch the tutor designed, changed since (`f-tutor-guide` t-442). */
+  moved?: boolean;
   /** How far the signed-in user has got through this lesson, if they have started it. */
   mark?: LessonMark | null;
   /** A library sound's videos and links, counted: its own and its inspiration's (`f-videos-and-links` t-183). */
   links?: LinkSummary;
   /** What a link suggested for it is about: a library sound, never one of a user's own (`f-link-suggestions` t-186). */
   suggestLink?: readonly SuggestTarget[];
+}
+
+/** Said over a designed patch's lesson once the panel has moved on from it. The lesson stays as it was designed. */
+export function LessonMoved() {
+  return (
+    <p className="text-sm text-(--kys-warn)">
+      The patch has changed since this lesson was written. The steps still build it as it was
+      designed.
+    </p>
+  );
 }
 
 /**
@@ -621,6 +633,7 @@ export function Lesson({
   preset,
   step,
   onStep,
+  moved = false,
   mark = null,
   links,
   suggestLink,
@@ -679,6 +692,7 @@ export function Lesson({
         </h2>
         <p className="text-(--kys-muted)">{preset.ref}</p>
         <p className="max-w-[66ch] text-[15.5px]">{preset.blurb}</p>
+        {moved && <LessonMoved />}
         {mark && n > 0 && (
           <p className="flex flex-wrap items-center gap-x-3 text-sm text-(--kys-muted)">
             <span className={mark.completed ? 'text-(--kys-good)' : undefined}>
@@ -798,9 +812,11 @@ export function Lesson({
                   ? isDefaultPatch(preset.id)
                     ? `The panel shows the whole ${defaultPatchName(def)}. Set your synth to match it one part at a time, as this step says.`
                     : 'The panel now shows the patch only as far as this step. Play the keys or the riff after each step and listen to what changed.'
-                  : isDefaultPatch(preset.id)
-                    ? `The panel is set to the ${defaultPatchName(def)}. Step through to set your own synth to match it, one part at a time.`
-                    : 'The panel is set to the finished patch. Step through to hear it come together from a plain tone, one module at a time.'}
+                  : moved
+                    ? 'Step through to hear the patch as it was designed come together from a plain tone, one module at a time.'
+                    : isDefaultPatch(preset.id)
+                      ? `The panel is set to the ${defaultPatchName(def)}. Step through to set your own synth to match it, one part at a time.`
+                      : 'The panel is set to the finished patch. Step through to hear it come together from a plain tone, one module at a time.'}
               </p>
               {n > 0 && hasStart && (
                 <StartLine def={def} now={step === START_STEP} onStep={onStep} base={base} />

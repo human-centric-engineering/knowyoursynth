@@ -36,6 +36,10 @@ export const DRUM_BEAT_IDS = [
 ] as const;
 export type DrumBeatId = (typeof DRUM_BEAT_IDS)[number];
 
+/** What the drums can be set to: off, Match (`auto`, the beat that suits the pattern), or a beat by name. */
+export const DRUM_CHOICES = ['off', 'auto', ...DRUM_BEAT_IDS] as const;
+export type DrumChoice = (typeof DRUM_CHOICES)[number];
+
 type Lines = Partial<Record<(typeof DRUM_VOICES)[number], string>>;
 
 export interface DrumBeat {

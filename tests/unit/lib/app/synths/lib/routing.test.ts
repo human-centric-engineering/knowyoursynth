@@ -34,6 +34,7 @@ import { getSynthRouting } from '@/lib/app/synths/routing';
 import system55 from '@/lib/app/synths/defs/system-55';
 import vcs3 from '@/lib/app/synths/defs/ems-vcs3';
 import b2600 from '@/lib/app/synths/defs/b2600';
+import { synth } from '@/tests/helpers/tutor';
 
 const state = (set: ControlValues = {}, cables: CableLike[] = [], wheel = 0) =>
   routingState(modelD, routing, { values: { ...modelD.init, ...set }, cables, wheel });
@@ -525,5 +526,34 @@ describe('panelCrops', () => {
       expect(crops[0].w).toBeGreaterThan(CROP_MAX_W);
       expect(crops[0].spots).toHaveLength(12);
     });
+  });
+});
+
+describe('routingState where a cable changes an edge without breaking it', () => {
+  const at = (id: string, set: ControlValues, cables: CableLike[] = []) => {
+    const def = synth(id);
+    const r = getSynthRouting(def);
+    if (!r) throw new Error(`no routing for ${id}`);
+    return routingState(def, r, { values: { ...def.init, ...set }, cables });
+  };
+
+  it('switches a 2600 filter input’s own source off when its jack is patched', () => {
+    expect(at('b2600', { 'vcf.vco1': 8 }).edges.c25).toBe(true);
+    const s = at('b2600', { 'vcf.vco1': 8 }, [{ from: 'j.noiseOut', to: 'j.vcfVco1' }]);
+    expect(s.edges.c25).toBe(false);
+  });
+
+  it('sends each 2-XM crossfade one way at a time', () => {
+    const left = at('2-xm', { 'xm1_vcf.mix_ext': -3, 'xm1.ext_level': 8 }).blocks;
+    expect([left.tuning_ref, left.noise]).toEqual([true, false]);
+    const right = at('2-xm', { 'xm1_vcf.mix_ext': 3, 'xm1.ext_level': 8 }).blocks;
+    expect([right.tuning_ref, right.noise]).toEqual([false, true]);
+  });
+
+  it('raises the DFAM’s noise from NOISE LEVEL with the knob at zero', () => {
+    const off = { 'mix.noise': 0, 'vcfmod.amt': 0 };
+    expect(at('dfam', off).blocks.noise).toBe(false);
+    const cable = { from: 'j.pitch_out', to: 'j.noise_level' };
+    expect(at('dfam', off, [cable]).blocks.noise).toBe(true);
   });
 });

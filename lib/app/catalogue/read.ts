@@ -25,7 +25,9 @@ import {
   type Changed,
   type Dropped,
 } from '@/lib/app/synths/families/translate';
+import { servedUnusual } from '@/lib/app/catalogue/unusual';
 import { designFromDb, type SynthDesign } from '@/lib/app/catalogue/designs';
+import { SOUND_COLUMNS, validSound } from '@/lib/app/catalogue/served-sound';
 import { getHeardOn } from '@/lib/app/bank/read';
 import { getFamilyOf, type SynthFamily } from '@/lib/app/families/read';
 import { ENABLED, parsedHeadOf, playedDefault, PLACES } from '@/lib/app/patterns/library';
@@ -37,12 +39,7 @@ import {
   summariseSoundLinks,
   type LinkSummary,
 } from '@/lib/app/links/read';
-import {
-  LimitSchema,
-  LineageEntrySchema,
-  LineageRelativeSchema,
-  noteTargets,
-} from '@/lib/app/catalogue/data';
+import { LimitSchema, LineageEntrySchema, LineageRelativeSchema } from '@/lib/app/catalogue/data';
 import {
   comingSoon,
   LISTED_SYNTH,
@@ -55,6 +52,8 @@ import {
   TICKED_SOUND,
   type CatalogueScope,
 } from '@/lib/app/catalogue/scope';
+
+export { getServedSound } from '@/lib/app/catalogue/served-sound';
 
 /** A synth as the catalogue lists it. */
 export interface CatalogueSynth {
@@ -290,26 +289,6 @@ export async function listSoundNames(
   return names;
 }
 
-/** The columns a sound is played from, as `validatePreset` reads them, and the synth it is on. */
-const SOUND_COLUMNS = {
-  synthId: true,
-  slug: true,
-  definitionVersion: true,
-  name: true,
-  ref: true,
-  artist: true,
-  tags: true,
-  level: true,
-  blurb: true,
-  how: true,
-  phrase: true,
-  steps: true,
-  context: true,
-  tweaks: true,
-} satisfies Prisma.SynthSoundSelect;
-
-type SoundRow = Omit<Prisma.SynthSoundGetPayload<{ select: typeof SOUND_COLUMNS }>, 'synthId'>;
-
 /** A sound's patterns as its default is read from them (t-224): a disabled pattern is never one, so it is not read. */
 const HEAD_PATTERNS = {
   ...PLACES,
@@ -353,48 +332,6 @@ function defaultPatternOf(
     ...(played ? { played: true as const } : {}),
     ...(fx ? { fx } : {}),
   };
-}
-
-/**
- * A stored sound as its own synth plays it, or `null`, logged, when it is made on a definition version the registry
- * no longer has or fails validation on read. `quiet` logs it at debug level: a sibling's read finds the rows its own
- * synth's read already reports as errors, and would otherwise report each one again on every member's page.
- */
-function validSound(def: AppSynthDef, s: SoundRow, quiet = false): Preset | null {
-  const report = (message: string, meta: Record<string, unknown>): void =>
-    quiet ? logger.debug(message, meta) : logger.error(message, meta);
-  if (s.definitionVersion !== def.version) {
-    report('catalogue: sound made on a definition version the registry does not have', {
-      synthId: def.id,
-      sound: s.slug,
-      version: s.definitionVersion,
-      current: def.version,
-    });
-    return null;
-  }
-  const result = validatePreset(def, {
-    id: s.slug,
-    name: s.name,
-    ref: s.ref,
-    artist: s.artist,
-    tags: s.tags,
-    level: s.level,
-    blurb: s.blurb,
-    how: s.how,
-    phrase: s.phrase,
-    steps: s.steps,
-    context: s.context,
-    tweaks: s.tweaks,
-  });
-  if (!result.ok) {
-    report('catalogue: stored sound fails validation, not served', {
-      synthId: def.id,
-      sound: s.slug,
-      problems: result.problems,
-    });
-    return null;
-  }
-  return result.value;
 }
 
 /**
@@ -618,22 +555,12 @@ export async function getSynthDetail(
     }
   }
 
-  // An unusual note is checked against the definition as a sound is: one on something the synth no longer has is
-  // left out rather than attached to nothing.
-  const targets = noteTargets(def);
   const notes: SynthDetail['notes'] = {
-    unusual: {},
+    unusual: servedUnusual(def, noteRows),
     limits: { intro: null, items: [], shared: [] },
   };
   for (const n of noteRows) {
-    if (n.kind === 'UNUSUAL' && n.target) {
-      if (targets.has(n.target)) notes.unusual[n.target] = n.text;
-      else
-        logger.error('catalogue: unusual note on something the synth does not have, not served', {
-          synthId: id,
-          target: n.target,
-        });
-    } else if (n.kind === 'LIMIT_INTRO') notes.limits.intro = n.text;
+    if (n.kind === 'LIMIT_INTRO') notes.limits.intro = n.text;
     else if (n.kind === 'LIMIT' && n.title)
       (n.synthId ? notes.limits.items : notes.limits.shared).push({ title: n.title, text: n.text });
   }
@@ -741,30 +668,4 @@ export async function listServedPatches(
     if (patch) (patches[synthId] ??= []).push(patch);
   }
   return patches;
-}
-
-/**
- * One library sound the viewer is served, as the synth page would open it, with its synth's design: what the panel at
- * that sound is drawn from (`/synths/[id]/panel.png?sound=`, t-405). Null when the viewer may not play the synth, is
- * not served the sound (a guest in try-me, an unticked one), or it fails validation (logged at debug level: the synth
- * page reports it).
- */
-export async function getServedSound(
-  id: string,
-  slug: string,
-  scope: CatalogueScope
-): Promise<{ preset: Preset; design: SynthDesign } | null> {
-  const def = getSynthDef(id);
-  if (!def) return null;
-  const row = await prisma.synthSound.findFirst({
-    where: { synthId: id, slug, ...servedSoundWhere(scope) },
-    select: {
-      ...SOUND_COLUMNS,
-      ...SCOPE_SOUND_COLUMNS,
-      synth: { select: { ...SCOPE_SYNTH_COLUMNS, design: true } },
-    },
-  });
-  if (!row || !playable(scope, row.synth) || !soundServed(scope, row)) return null;
-  const preset = validSound(def, row, true);
-  return preset ? { preset, design: designFromDb(row.synth.design) } : null;
 }

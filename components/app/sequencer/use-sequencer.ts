@@ -252,6 +252,19 @@ export interface Sequencer {
   edit: (next: Pattern | ((p: Pattern) => Pattern), o?: EditOptions) => Pattern | null;
   undo: () => void;
   canUndo: boolean;
+  /**
+   * What is held now, name and Undo stack included, for `putBack`: taken before a patch is put on, whose riff takes the
+   * sequencer (`f-tutor-guide` t-441).
+   */
+  keep: () => KeptPattern;
+  /**
+   * Puts `kept` back, unless the user has changed the pattern since `edits` counted `at` (as it was kept, unless said).
+   * Call it as its patch goes back on: that patch's riff, which it was kept over, is then not imported again. False,
+   * doing nothing, when the user has.
+   */
+  putBack: (kept: KeptPattern, at?: number) => boolean;
+  /** Names the state of the user's own changes to what is held: an Undo of one goes back to the number before it. */
+  edits: () => number;
   playing: boolean;
   /**
    * Starts the pattern from its first step, after a bar's count-in if that is on (and not `countIn: false`). False if
@@ -321,9 +334,22 @@ export interface Sequencer {
   opened: number;
 }
 
+/** What the sequencer held, to put back as it was. */
+export interface KeptPattern {
+  readonly p: Pattern;
+  readonly loaded: LoadedPattern | null;
+  readonly baseline: string;
+  readonly past: readonly Snapshot[];
+  readonly edits: number;
+  /** The riff it was held over. */
+  readonly riffKey: string | null;
+}
+
 /** An Undo step: the pattern, and for one a whole new pattern replaced, what it was named and saved as. */
 interface Snapshot {
   p: Pattern;
+  /** Which of the user's changes it was at: see `edits`. */
+  edits: number;
   named?: { loaded: LoadedPattern | null; baseline: string };
 }
 
@@ -419,10 +445,19 @@ export function useSequencer({
   const patternRef = useRef(pattern);
   /** Counts replacements of the whole pattern: see `held`. */
   const heldRef = useRef(0);
+  /**
+   * Which of the user's own changes is held, and how many there have been: an edit, or a pattern they opened. A sound's
+   * riff arriving, or its default taking the riff's place, is not one.
+   */
+  const edits = useRef({ at: 0, count: 0 });
+  const changed = useCallback(() => {
+    edits.current.at = ++edits.current.count;
+  }, []);
   /** What is held now, as the Undo step a replacement of the whole pattern pushes. */
   const replaced = useCallback(
     (): Snapshot => ({
       p: patternRef.current,
+      edits: edits.current.at,
       named: { loaded: loadedRef.current, baseline: baselineRef.current },
     }),
     []
@@ -698,14 +733,18 @@ export function useSequencer({
           now - lastGroup.current.at < GROUP_MS;
         lastGroup.current = o.group !== undefined ? { key: o.group, at: now } : null;
         if (!same) {
-          past.current = [...past.current.slice(-(UNDO_DEPTH - 1)), { p: prev }];
+          past.current = [
+            ...past.current.slice(-(UNDO_DEPTH - 1)),
+            { p: prev, edits: edits.current.at },
+          ];
           setUndoable(true);
         }
+        changed();
       }
       if (playingRef.current) resend(p, prev);
       return p;
     },
-    [resend]
+    [resend, changed]
   );
 
   const edit = useCallback(
@@ -760,6 +799,7 @@ export function useSequencer({
     const was = patternRef.current;
     const prev = snap.p;
     patternRef.current = prev;
+    edits.current.at = snap.edits;
     setPattern(prev);
     if (snap.named) {
       heldRef.current++;
@@ -815,15 +855,53 @@ export function useSequencer({
       setOpened((n) => n + 1);
       setLoaded(from);
       setBaseline(JSON.stringify(next));
-      if (!o.quiet) past.current = [...past.current.slice(-(UNDO_DEPTH - 1)), was];
+      if (!o.quiet) {
+        past.current = [...past.current.slice(-(UNDO_DEPTH - 1)), was];
+        changed();
+      }
       setUndoable(past.current.length > 0);
       lastGroup.current = null;
       // Another pattern opened while one plays starts from its first step, counted in if the user opened it.
       if (playingRef.current) restart(next, !o.quiet && o.countIn !== false);
       return next;
     },
-    [restart, replaced, setLoaded, setBaseline, dropWheels]
+    [restart, replaced, setLoaded, setBaseline, dropWheels, changed]
   );
+
+  const keep = useCallback(
+    (): KeptPattern => ({
+      p: patternRef.current,
+      loaded: loadedRef.current,
+      baseline: baselineRef.current,
+      past: past.current,
+      edits: edits.current.at,
+      riffKey: loadedKey.current,
+    }),
+    []
+  );
+  const putBack = useCallback(
+    (kept: KeptPattern, at = kept.edits) => {
+      if (edits.current.at !== at) return false;
+      // Its riff comes back with its patch, in the render this is called for: it is not a new one.
+      loadedKey.current = kept.riffKey;
+      if (patternRef.current === kept.p && loadedRef.current === kept.loaded) return true;
+      dropWheels();
+      heldRef.current++;
+      patternRef.current = kept.p;
+      setPattern(kept.p);
+      setOpened((n) => n + 1);
+      setLoaded(kept.loaded);
+      setBaseline(kept.baseline);
+      past.current = [...kept.past];
+      setUndoable(past.current.length > 0);
+      edits.current.at = kept.edits;
+      lastGroup.current = null;
+      if (playingRef.current) restart(kept.p);
+      return true;
+    },
+    [restart, setLoaded, setBaseline, dropWheels]
+  );
+  const editsNow = useCallback(() => edits.current.at, []);
 
   const held = useCallback(() => heldRef.current, []);
 
@@ -866,6 +944,7 @@ export function useSequencer({
     // Nor does it make a saved pattern an edited one, now or after an Undo.
     const atTempo = (b: string) => JSON.stringify({ ...(JSON.parse(b) as Pattern), bpm });
     past.current = past.current.map((q) => ({
+      ...q,
       p: { ...q.p, bpm },
       named: q.named && { ...q.named, baseline: atTempo(q.named.baseline) },
     }));
@@ -1323,6 +1402,9 @@ export function useSequencer({
     edit,
     undo,
     canUndo: undoable,
+    keep,
+    putBack,
+    edits: editsNow,
     playing,
     play,
     setBacking,

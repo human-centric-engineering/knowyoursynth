@@ -5,7 +5,15 @@
  *
  * @see lib/app/tutor/design-sound.ts
  */
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+const bank = vi.hoisted(() => ({ findMany: vi.fn() }));
+vi.mock('@/lib/db/client', () => ({ prisma: { bankArtist: bank } }));
+
+import { logger } from '@/lib/logging';
+import { artistIn } from '@/lib/app/tutor/credit';
+import { loadCatalogueData } from '@/prisma/seeds/app-knowyoursynth/catalogue-data';
+import { bankDb } from '@/tests/helpers/bank-db';
 import { DesignSoundCapability } from '@/lib/app/tutor/design-sound';
 import { validatePreset } from '@/lib/app/synths/validate';
 import { presetState } from '@/lib/app/synths/lib/patch';
@@ -85,6 +93,63 @@ async function expectRefused(args: unknown, ...named: string[]) {
   expect(result.error?.code).toBe('invalid_design');
   for (const n of named) expect(result.error?.message).toContain(n);
 }
+
+beforeEach(() => {
+  bank.findMany.mockReset();
+  bank.findMany.mockResolvedValue(
+    [
+      'Vangelis',
+      'Air',
+      'Plastikman (Richie Hawtin)',
+      'The Beatles',
+      'Tonto’s Expanding Head Band',
+    ].map((name) => ({ name }))
+  );
+});
+
+describe('design_sound: the credit rule, on the name (t-442)', () => {
+  it.each([
+    'Vangelis brass',
+    "Vangelis's pad",
+    'Richie Hawtin loop',
+    'Beatles organ',
+    "Tonto's Expanding Head Band pad",
+  ])('refuses %s, and says to name the sound', async (name) => {
+    const result = await run({ ...design(), name });
+    expect(result.success).toBe(false);
+    expect(result.data).toBeUndefined();
+    expect(result.error?.code).toBe('invalid_design');
+    expect(result.error?.message).toMatch(/is an artist\. Name the patch by its sound/);
+  });
+
+  it.each(['Air on glass', 'Evangelists', 'Slow brass'])('allows %s', async (name) => {
+    expect((await run({ ...design(), name })).success).toBe(true);
+  });
+
+  it('names it with whatever else is wrong, so one more call can mend both', async () => {
+    const bad = design();
+    bad.steps[1].set = { 'filter.cutoff': 40 };
+    const message = (await run({ ...bad, name: 'Vangelis brass' })).error?.message;
+    expect(message).toMatch(/"Vangelis" is an artist/);
+    expect(message).toMatch(/filter\.cutoff/);
+  });
+
+  it('lets a design through when the artists cannot be read, and logs it', async () => {
+    const warn = vi.spyOn(logger, 'warn').mockImplementation(() => undefined);
+    bank.findMany.mockRejectedValue(new Error('no database'));
+    expect((await run({ ...design(), name: 'Vangelis brass' })).success).toBe(true);
+    expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
+  });
+
+  it('would refuse none of the library’s own names, which are of sounds', () => {
+    const rows = bankDb().rows.artists;
+    expect(rows.length).toBeGreaterThan(150);
+    const artists = rows.map((r) => r.name);
+    const names = loadCatalogueData().sounds.flatMap((f) => f.sounds.map((s) => String(s.name)));
+    expect(names.filter((n) => artistIn(n, artists))).toEqual([]);
+  });
+});
 
 describe('design_sound: a good design', () => {
   it('returns the whole sound with its lesson, credited to the tutor and marked as AI', async () => {

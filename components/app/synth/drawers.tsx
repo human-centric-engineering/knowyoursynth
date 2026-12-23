@@ -14,6 +14,10 @@ import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { X } from 'lucide-react';
 
+/** The drawer's element, and its distance from the window's right edge (`.kys-drawer` in `synth.css`). */
+export const TUTOR_DRAWER_ID = 'kys-drawer';
+export const TUTOR_DRAWER_EDGE = 16;
+
 export function TutorDrawer({
   open,
   onClose,
@@ -39,7 +43,7 @@ export function TutorDrawer({
   return (
     <aside
       ref={ref}
-      id="kys-drawer"
+      id={TUTOR_DRAWER_ID}
       className="kys-drawer"
       aria-label="Tutor drawer"
       hidden={!open}

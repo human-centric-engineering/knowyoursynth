@@ -19,10 +19,10 @@
  * - Row 5 carries Oscillator 3's pulse or the S&H, as SELECT says, so their edges into the selector are switched.
  * - The ring modulator's B is chosen inside, by SOURCE B, from six sources the spec does not list; the definition
  *   does, so each is an edge with an id of its own (`ring_b_osc2` …). SIGN gives no B in this app.
- * - The output channels' edges carry their LEVEL, as the spec says, though a voltage pinned into column O or P opens
- *   a channel the knob has shut.
- * - The filter and the S&H are drawn as passing signal on: the filter self-oscillates from RESONANCE 7, and the S&H
- *   has nothing to sample until a pin reaches it.
+ * - The output channels' edges carry their LEVEL, as the spec says, and a voltage pinned into column O or P opens a
+ *   channel the knob has shut.
+ * - The filter and the S&H are drawn as passing signal on: the filter makes its own from RESONANCE 7, and the S&H has
+ *   nothing to sample until a pin reaches it.
  */
 import type { RoutingEdge, SynthRouting } from '@/lib/app/synths/contract';
 import { WHEEL } from '@/lib/app/synths/lib/patch';
@@ -159,6 +159,7 @@ export const routing: SynthRouting = {
         'A high-pass and a low-pass in series, so band-pass between them. Resonance self-oscillates into a pure sine from 7.',
       controls: ['vcf.hpf', 'vcf.lpf', 'vcf.cvTarget', 'vcf.res', 'vcf.level'],
       passes: true,
+      makes: { id: 'vcf.res', from: 7 },
     },
     {
       id: 'ring',
@@ -279,10 +280,16 @@ export const routing: SynthRouting = {
       id: 'c16',
       from: 'osc3',
       to: 'osc3sel',
-      signal: 'cv',
+      signal: 'audio',
       when: { id: 'snh.select', eq: 'osc3' },
     },
-    { id: 'c17', from: 'snh', to: 'osc3sel', signal: 'cv', when: { id: 'snh.select', eq: 'snh' } },
+    {
+      id: 'c17',
+      from: 'snh',
+      to: 'osc3sel',
+      signal: 'audio',
+      when: { id: 'snh.select', eq: 'snh' },
+    },
     { id: 'c18', from: 'trap', to: 'trapvca', signal: 'cv' },
     {
       id: 'c19',
@@ -302,8 +309,22 @@ export const routing: SynthRouting = {
     },
     { id: 'c21', from: 'scope', to: 'in1', signal: 'audio' },
     { id: 'c22', from: 'scope', to: 'in2', signal: 'audio' },
-    { id: 'c23', from: 'out1', to: 'master', signal: 'audio', levels: ['out1.level'] },
-    { id: 'c24', from: 'out2', to: 'master', signal: 'audio', levels: ['out2.level'] },
+    {
+      id: 'c23',
+      from: 'out1',
+      to: 'master',
+      signal: 'audio',
+      levels: ['out1.level'],
+      raisedBy: 'c.lvl1',
+    },
+    {
+      id: 'c24',
+      from: 'out2',
+      to: 'master',
+      signal: 'audio',
+      levels: ['out2.level'],
+      raisedBy: 'c.lvl2',
+    },
     ...RING_B.map(([value, from]): RoutingEdge => ({
       id: `ring_b_${value}`,
       from,

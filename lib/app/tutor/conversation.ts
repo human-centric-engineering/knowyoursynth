@@ -13,6 +13,7 @@
 import { z } from 'zod';
 import { TUTOR_AGENT_SLUG } from '@/lib/app/tutor/agent';
 import { TUTOR_CONTEXT_TYPE } from '@/lib/app/tutor/context';
+import { foundInLibrary, LIBRARY_TOOLS } from '@/lib/app/tutor/library-results';
 import { addSources, readSources, SOURCE_TOOLS, type TutorSource } from '@/lib/app/tutor/sources';
 import { prisma } from '@/lib/db/client';
 import { logger } from '@/lib/logging';
@@ -34,6 +35,8 @@ export interface TutorTranscriptMessage {
   ended?: TutorAnswerEnd;
   /** An answer's sources: what the turn's searches found before it. Left out when there were none. */
   sources?: TutorSource[];
+  /** The answer's turn found library patches or patterns. What it found is not carried: see `library-results.ts`. */
+  library?: true;
 }
 
 export interface TutorTranscript {
@@ -105,7 +108,10 @@ export async function latestConversation(
     conversationId: conversation.id,
     messages: withSources(shown, searches).flatMap((m): TutorTranscriptMessage[] => {
       if (!isTranscriptRole(m.role)) return [];
-      const sources = m.sources.length ? { sources: m.sources } : {};
+      const sources = {
+        ...(m.sources.length ? { sources: m.sources } : {}),
+        ...(m.library ? { library: true as const } : {}),
+      };
       const ended = EndedSchema.safeParse(m.metadata);
       if (!ended.success) return [{ role: m.role, content: m.content, ...sources }];
       return [
@@ -166,7 +172,7 @@ async function searchesSince(
       conversationId,
       conversation: { userId },
       role: 'tool',
-      capabilitySlug: { in: [...SOURCE_TOOLS] },
+      capabilitySlug: { in: [...SOURCE_TOOLS, ...LIBRARY_TOOLS] },
       ...(question ? { createdAt: { gte: question.createdAt } } : {}),
     },
     orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
@@ -188,8 +194,8 @@ const before = (a: Row, b: Row) =>
 function withSources<M extends Row>(
   shown: M[],
   searches: SearchRow[]
-): (M & { sources: TutorSource[] })[] {
-  const out: (M & { sources: TutorSource[] })[] = shown.map((m) => ({ ...m, sources: [] }));
+): (M & { sources: TutorSource[]; library: boolean })[] {
+  const out = shown.map((m) => ({ ...m, sources: [] as TutorSource[], library: false }));
   let s = 0;
   let turnStart = 0;
   for (let i = 0; i <= out.length; i++) {
@@ -197,15 +203,19 @@ function withSources<M extends Row>(
     if (m && m.role !== 'user') continue;
     // A turn ends before the next question, or at the end: its searches are those saved before that question.
     let found: TutorSource[] = [];
+    let library = false;
     while (s < searches.length && (!m || before(searches[s], m) < 0)) {
-      found = addSources(
-        found,
-        readSources(searches[s].capabilitySlug ?? '', parse(searches[s].content))
-      );
+      const slug = searches[s].capabilitySlug ?? '';
+      const result = parse(searches[s].content);
+      found = addSources(found, readSources(slug, result));
+      library ||= foundInLibrary(slug, result);
       s++;
     }
     const last = i - 1;
-    if (last >= turnStart && out[last].role !== 'user') out[last].sources = found;
+    if (last >= turnStart && out[last].role !== 'user') {
+      out[last].sources = found;
+      out[last].library = library;
+    }
     turnStart = i + 1;
   }
   return out;

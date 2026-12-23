@@ -26,17 +26,15 @@ import { z } from 'zod';
 import { STORAGE_KEYS } from '@/components/app/synth/storage';
 import { useLocalStorage } from '@/lib/hooks/use-local-storage';
 import {
-  DRUM_BEAT_IDS,
+  DRUM_CHOICES,
   beatGrid,
   drumBeat,
   drumStyleFor,
   type DrumBeatId,
+  type DrumChoice,
   type DrumStyle,
 } from '@/lib/app/sequencer/drums';
 import type { Sequencer } from '@/components/app/sequencer/use-sequencer';
-
-export const DRUM_CHOICES = ['off', 'auto', ...DRUM_BEAT_IDS] as const;
-export type DrumChoice = (typeof DRUM_CHOICES)[number];
 
 const BackingPrefSchema = z.object({
   metronome: z.boolean(),
@@ -54,13 +52,28 @@ export interface Backing {
   setCountIn: (on: boolean) => void;
   drums: DrumChoice;
   setDrums: (d: DrumChoice) => void;
+  /** Sets any of the three at once, for the tutor. Returns what puts back each one still as this set it. */
+  change: (to: Partial<BackingPref>) => () => void;
   /** What Match picks for the pattern held now. */
   matched: DrumStyle;
   /** The beat that plays, or null for none. */
   beat: DrumBeatId | null;
   /** A patch was chosen: the drums go to Match (or `drums`, Off for a Default Saw playing its scale) and the Count-in comes on. */
   newPatch: (drums?: 'auto' | 'off') => void;
+  /** Puts back `before` each of the three that is still as `left` has it, leaving what the visitor has set since. */
+  putBack: (before: BackingPref, left: BackingPref) => void;
 }
+
+/** `now` with each of the three that is still as `left` has it as it was `before`. */
+export const backTo = (
+  now: BackingPref,
+  before: BackingPref,
+  left: Partial<BackingPref>
+): BackingPref => ({
+  metronome: now.metronome === left.metronome ? before.metronome : now.metronome,
+  countIn: now.countIn === left.countIn ? before.countIn : now.countIn,
+  drums: now.drums === left.drums ? before.drums : now.drums,
+});
 
 const parsePref = (raw: unknown): BackingPref => {
   const parsed = BackingPrefSchema.safeParse(raw);
@@ -108,8 +121,14 @@ export function useBacking(
     setCountIn: (on) => setPref({ ...pref, countIn: on }),
     drums: pref.drums,
     setDrums: (d) => setPref({ ...pref, drums: d }),
+    change: (to) => {
+      const before = pref;
+      setPref((p) => ({ ...p, ...to }));
+      return () => setPref((p) => backTo(p, before, to));
+    },
     matched,
     beat,
     newPatch: (drums = 'auto') => setPref((p) => ({ ...p, drums, countIn: true })),
+    putBack: (before, left) => setPref((p) => backTo(p, before, left)),
   };
 }

@@ -2367,6 +2367,7 @@ const superGemini: SynthDef & { version: number } = {
     values: { 'up.lpf': 10, 'up.vcfKey': 'off' },
   },
   toEngine,
+  voiceParts: [{ name: 'Upper' }, { name: 'Lower' }],
   signalNames: {
     env1: 'envelope 1',
     env2: 'envelope 2',

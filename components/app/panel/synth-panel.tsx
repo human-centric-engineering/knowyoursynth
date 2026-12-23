@@ -60,6 +60,7 @@ import { LivePointers } from '@/components/app/panel/live-pointer';
 import {
   findStore,
   focusStore,
+  guideStore,
   lensStore,
   mapStore,
   pendingStore,
@@ -355,6 +356,7 @@ export function SynthPanel({
     return () => pendingStore.set(null);
   }, [pending]);
   const focusedCable = useStore(focusStore, (f) => (f && f.kind === 'cable' ? f.id : null));
+  const guidedCables = useStore(guideStore, (g) => g?.cables ?? null);
   const mapState = useStore(mapStore, (m) => m.state);
   useEffect(() => {
     if (!pending) return undefined;
@@ -704,7 +706,7 @@ export function SynthPanel({
                 b={lifted && drag && drag.end === 'to' ? lifted : b}
                 color={cb.color}
                 scale={scale}
-                active={focusedCable === id || !!lifted}
+                active={focusedCable === id || !!guidedCables?.includes(id) || !!lifted}
                 faded={dimOn && !areasOn && !lifted && !!mapState && mapState[id] === 'dead'}
                 hover={hover}
                 plugs={

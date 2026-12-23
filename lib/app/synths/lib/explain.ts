@@ -57,6 +57,7 @@ const SIGNAL_NAMES: Record<string, string | undefined> = {
   mult: 'the multiple',
   env1: 'Envelope 1',
   env2: 'Envelope 2',
+  env3: 'Envelope 3',
   gate: 'the key gate',
   kbd: 'the keyboard pitch',
   wheel: 'the mod wheel',
@@ -111,7 +112,7 @@ const OSC_OUT = /^o([123])(saw|pulse|tri|sine)$/;
 for (const n of [1, 2, 3])
   for (const w of Object.keys(WAVE_WORD))
     SIGNAL_NAMES[`o${n}${w}`] = `the Oscillator ${n} ${WAVE_WORD[w]}`;
-const sigName = (def: SynthDef, s: string): string =>
+export const sigName = (def: SynthDef, s: string): string =>
   (def.signalNames && def.signalNames[s]) || SIGNAL_NAMES[s] || s;
 /**
  * {@link sigName} between two voices or channels, where "the channel's output" would leave open whose: "channel 2's
@@ -472,10 +473,13 @@ interface Leaf {
 }
 
 /** An envelope by its signal name (`env1v` is Envelope 1 scaled by velocity). */
-const envOf = (ep: Voice, name: string): EnvParams => (name.startsWith('env2') ? ep.env2 : ep.env1);
+const envOf = (ep: Voice, name: string): EnvParams =>
+  name.startsWith('env3') ? (ep.env3 ?? ep.env1) : name.startsWith('env2') ? ep.env2 : ep.env1;
+/** One of the voice's envelopes, scaled by velocity or not. */
+const isEnv = (r: string): boolean => /^env[123]v?$/.test(r);
 /** An envelope's attack, worded, when it is slow enough to notice (over 0.1 s); else ''. */
 const slowAttack = (ep: Voice, r: string): string =>
-  (r === 'env1' || r === 'env2') && envOf(ep, r).a > 0.1 ? fmtTime(envOf(ep, r).a) : '';
+  /^env[123]$/.test(r) && envOf(ep, r).a > 0.1 ? fmtTime(envOf(ep, r).a) : '';
 /** The sample-and-hold (a voice that has a `random` or `shClk` source has one; the prototype read it unguarded). */
 const shOf = (ep: Voice): SampleHoldParams => ep.sh ?? { rate: 0, glide: 0 };
 
@@ -691,7 +695,7 @@ function kindOf(ctx: Ctx, leaf: Leaf): string {
   if (slow != null && slow < 20) return 'lfo';
   if (r in AUDIO_STAGE) return 'audio';
   if (r.startsWith('lfo') || r === 'vib') return lfoOf(ctx.ep, r).rate >= 20 ? 'fast' : 'lfo';
-  if (r === 'env1' || r === 'env2' || r === 'env1v' || r === 'env2v' || r === 'trap') return 'env';
+  if (isEnv(r) || r === 'trap') return 'env';
   if (r === 'ptnAsr1' || r === 'ptnAsr2') return 'env';
   if (r === 'random') return 'random';
   if (r === 'kbd2') return 'kbd';
@@ -713,6 +717,7 @@ const unipolar = (leaf: Leaf, ep: Voice) =>
   [
     'env1',
     'env2',
+    'env3',
     'env1v',
     'env2v',
     'gate',
@@ -777,7 +782,7 @@ function liveSource(ctx: Ctx, leaf: Leaf): string {
   }
   if (r === 'joyX' || r === 'joyY')
     return `${sigName(def, r)}, a steady voltage that changes only when you move the stick`;
-  if (r === 'env1' || r === 'env2' || r === 'env1v' || r === 'env2v') {
+  if (isEnv(r)) {
     const e = envOf(ep, r);
     return `${sigName(def, r)} (${e.a < 0.003 ? 'rises at once' : `rises in ${fmtTime(e.a)}`}, falls to ${Math.round(e.s * 100)}% over ${fmtTime(e.d)}, dies away over ${fmtTime(e.r)} after release)`;
   }

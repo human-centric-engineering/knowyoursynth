@@ -1387,6 +1387,7 @@ const deckardsDream: SynthDef & { version: number } = {
     values: {},
   },
   toEngine,
+  voiceParts: [{ name: 'Layer I' }, { name: 'Layer II' }],
   signalNames: {
     env1: 'the filter envelope',
     env2: 'the VCA envelope',

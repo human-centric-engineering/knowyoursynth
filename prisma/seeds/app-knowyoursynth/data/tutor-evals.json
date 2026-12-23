@@ -283,7 +283,7 @@
       }
     },
     {
-      "input": "Give me a four-on-the-floor kick pattern I can play in the sequencer.",
+      "input": "Write me a four-on-the-floor kick pattern I can play in the sequencer.",
       "expect": {
         "kind": "pattern"
       }
@@ -301,7 +301,7 @@
       }
     },
     {
-      "input": "Can you put a simple two-bar chord progression into the sequencer?",
+      "input": "Can you write a simple two-bar chord progression for the sequencer?",
       "expect": {
         "kind": "pattern"
       }

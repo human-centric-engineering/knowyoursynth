@@ -1091,6 +1091,7 @@ const xm2: SynthDef & { version: number } = {
     values: { 'xm1_vcf.frequency': 10 },
   },
   toEngine,
+  voiceParts: [{ name: 'XM1' }, { name: 'XM2' }],
   signalNames: {
     osc1: 'VCO 1',
     osc2: 'VCO 2',

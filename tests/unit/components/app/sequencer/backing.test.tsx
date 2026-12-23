@@ -17,7 +17,12 @@ import {
   useSequencer,
   type Sequencer as SeqState,
 } from '@/components/app/sequencer/use-sequencer';
-import { useBacking, useBackingPref, type Backing } from '@/components/app/sequencer/use-backing';
+import {
+  backTo,
+  useBacking,
+  useBackingPref,
+  type Backing,
+} from '@/components/app/sequencer/use-backing';
 import { importPhrase } from '@/lib/app/sequencer/import';
 import { DRUM_VOICES } from '@/lib/app/synths/audio/backing';
 import type { Phrase } from '@/lib/app/synths/contract';
@@ -275,5 +280,71 @@ describe('drums', () => {
     expect(screen.getByRole('combobox', { name: 'Drums' }).textContent).toContain(
       'Match: none suits it'
     );
+  });
+});
+
+describe('what the tutor sets and keeps (f-tutor-guide t-441)', () => {
+  const OTHER: Phrase = { bpm: 90, loop: true, steps: [[0, 60, 0.5]] };
+  const addNote = () => act(() => void state.edit((p) => ({ ...p, transpose: p.transpose + 1 })));
+
+  it('puts back only what is still as it was set', () => {
+    render(<Harness />);
+    act(() => backingNow.setDrums('off'));
+    const was = { drums: backingNow.drums, metronome: backingNow.metronome };
+    let back = () => {};
+    act(() => void (back = backingNow.change({ drums: 'electro', metronome: !was.metronome })));
+    expect(backingNow.drums).toBe('electro');
+    act(() => backingNow.setDrums('auto'));
+    act(() => back());
+    expect(backingNow.drums).toBe('auto');
+    expect(backingNow.metronome).toBe(was.metronome);
+  });
+
+  it('puts a kept pattern back with its Undo steps, and does not import its riff over it', () => {
+    const { rerender } = render(<Harness />);
+    addNote();
+    const mine = state.pattern;
+    const kept = state.keep();
+    rerender(<Harness riff={OTHER} />);
+    expect(state.pattern.bpm).toBe(90);
+    let ok = false;
+    act(() => void (ok = state.putBack(kept)));
+    rerender(<Harness />);
+    expect(ok).toBe(true);
+    expect(state.pattern).toEqual(mine);
+    act(() => state.undo());
+    expect(state.pattern.transpose).toBe(mine.transpose - 1);
+  });
+
+  it('leaves a pattern the user has changed since, and takes one whose change was undone', () => {
+    const { rerender } = render(<Harness />);
+    addNote();
+    const kept = state.keep();
+    rerender(<Harness riff={OTHER} />);
+    addNote();
+    const theirs = state.pattern;
+    let ok = true;
+    act(() => void (ok = state.putBack(kept)));
+    expect(ok).toBe(false);
+    expect(state.pattern).toBe(theirs);
+    act(() => state.undo());
+    act(() => void (ok = state.putBack(kept)));
+    expect(ok).toBe(true);
+    expect(state.pattern).toEqual(kept.p);
+  });
+});
+
+describe('putting the backing back (t-442)', () => {
+  it('puts back each of the three still as it was left, and keeps one changed since', () => {
+    const before = { metronome: false, countIn: false, drums: 'off' } as const;
+    const left = { metronome: false, countIn: true, drums: 'electro' } as const;
+    expect(backTo(left, before, left)).toEqual(before);
+    expect(backTo({ ...left, metronome: true, drums: 'auto' }, before, left)).toEqual({
+      metronome: true,
+      countIn: false,
+      drums: 'auto',
+    });
+    // Only what was set is put back.
+    expect(backTo(left, before, { drums: 'electro' })).toEqual({ ...left, drums: 'off' });
   });
 });

@@ -960,6 +960,9 @@ const zeroCoast: SynthDef & { version: number } = {
     cheeks: 'none',
     jack: 'black',
   },
+  lowPassGate: true,
+  sameOscillator:
+    'The overtones are made from the same oscillator as the triangle, so they always share its pitch.',
   signalNames: {
     osc1: 'the triangle (FUND)',
     osc2: 'the overtones (OVRTN)',

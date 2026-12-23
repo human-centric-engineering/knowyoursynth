@@ -926,7 +926,7 @@ describe('LessonCard as the Inspector keeps off what it explains (t-369)', () =>
 
   function open(section: 'inspector' | 'fx' = 'inspector') {
     const onSide = vi.fn();
-    const ui = (section: 'inspector' | 'fx') => (
+    const ui = (section: 'inspector' | 'fx', rightTaken = false) => (
       <LessonCard
         def={def}
         preset={null}
@@ -935,6 +935,7 @@ describe('LessonCard as the Inspector keeps off what it explains (t-369)', () =>
         section={section}
         onClose={vi.fn()}
         side="right"
+        rightTaken={rightTaken}
         onSide={onSide}
         inspector={<p>inspector</p>}
         effects={<p>rack</p>}
@@ -942,13 +943,14 @@ describe('LessonCard as the Inspector keeps off what it explains (t-369)', () =>
     );
     const { rerender } = render(ui(section));
     const show = (next: 'inspector' | 'fx') => rerender(ui(next));
+    const take = (taken: boolean) => rerender(ui(section, taken));
     const card = screen.getByTestId('lesson-card');
     // Docked 400 wide, on whichever side it is shown on.
     card.getBoundingClientRect = () =>
       card.getAttribute('data-side') === 'left'
         ? new DOMRect(40, 300, 400, 500)
         : new DOMRect(960, 300, 400, 500);
-    return { card, onSide, show };
+    return { card, onSide, show, take };
   }
 
   it('crosses to the other side once the section under it has been looked at a moment', () => {
@@ -959,6 +961,23 @@ describe('LessonCard as the Inspector keeps off what it explains (t-369)', () =>
     expect(card).toHaveAttribute('data-side', 'right');
     wait(1);
     expect(card).toHaveAttribute('data-side', 'left');
+  });
+
+  it('docks on the left while the tutor has the right, whatever it is over, and goes back after', () => {
+    const { card, onSide, take } = open();
+    take(true);
+    expect(card).toHaveAttribute('data-side', 'left');
+    inspected(100, 300);
+    look();
+    wait();
+    expect(card).toHaveAttribute('data-side', 'left');
+    const move = screen.getByRole('button', { name: 'Move the card to the left' });
+    expect(move).toHaveAttribute('aria-disabled', 'true');
+    fireEvent.click(move);
+    expect(onSide).not.toHaveBeenCalled();
+
+    take(false);
+    expect(card).toHaveAttribute('data-side', 'right');
   });
 
   it('stays where it is for a section it is not over, and does not come back when the next one is clear', () => {

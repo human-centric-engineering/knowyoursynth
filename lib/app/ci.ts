@@ -166,6 +166,14 @@ export const appCoverageExclusions: AppCoverageExclusion[] = [
       '`lib/app/links/seed.ts`, which stays gated and is tested in `tests/unit/lib/app/links/seed.test.ts`.',
   },
   {
+    pattern: 'scripts/app/tutor-cost.ts',
+    reason:
+      'a standalone tsx CLI run by hand (`npm run tutor:cost`): it runs the tutor tools against the ' +
+      'local database and prints tables. Nothing imports it, so vitest never executes it. The sums ' +
+      'are `priceTurn` in `lib/app/tutor/evals/cost.ts` and the sizes `size.ts` beside it, which ' +
+      'stay gated and are tested in `tests/unit/lib/app/tutor/evals/`.',
+  },
+  {
     pattern: 'scripts/prototype-synths.ts',
     reason:
       'the esbuild bundle-and-load of the reference definitions shared by `scripts/check-synths.ts` ' +

@@ -29,21 +29,30 @@ export function revealDelta(span: Span, band: Span): number {
   return 0;
 }
 
-/** Where the given controls and jacks are on screen, as one box; `null` if none is drawn. */
+/** Where the given controls and jacks, and whole sections, are on screen, as one box; `null` if none is drawn. */
 export function screenBox(
   svg: SVGSVGElement,
   def: SynthDef,
-  ids: string[]
+  ids: string[],
+  areas: string[] = []
 ): { x: Span; y: Span } | null {
   const ctm = svg.getScreenCTM?.();
   if (!ctm) return null;
   const cm = controlMap(def);
   const jm = jackMap(def);
-  const points = ids.flatMap((id) => {
-    const item = cm[id] ?? jm[id];
-    if (!item) return [];
+  const at = [
+    ...ids.flatMap((id) => cm[id] ?? jm[id] ?? []),
+    ...def.areas
+      .filter((a) => areas.includes(a.id))
+      .flatMap((a) => a.rects)
+      .flatMap((r) => [
+        { x: r.x, y: r.y },
+        { x: r.x + r.w, y: r.y + r.h },
+      ]),
+  ];
+  const points = at.map((item) => {
     const p = new DOMPoint(item.x, item.y).matrixTransform(ctm);
-    return [{ x: p.x, y: p.y }];
+    return { x: p.x, y: p.y };
   });
   if (!points.length) return null;
   const xs = points.map((p) => p.x);
@@ -56,7 +65,8 @@ export function screenBox(
 
 /**
  * Scroll the step's controls into the band above the sheet. `sheetTop` is the sheet's top edge, in px from the top of
- * the screen.
+ * the screen. `areas` are whole sections to bring in with them, and `right` the left edge of what covers the panel's
+ * right side (the tutor's drawer).
  */
 export function revealOnPanel(opts: {
   svg: SVGSVGElement;
@@ -64,13 +74,15 @@ export function revealOnPanel(opts: {
   def: SynthDef;
   ids: string[];
   sheetTop: number;
+  areas?: string[];
+  right?: number;
 }): void {
-  const { svg, scroller, def, ids, sheetTop } = opts;
-  const box = screenBox(svg, def, ids);
+  const { svg, scroller, def, ids, sheetTop, areas, right = Infinity } = opts;
+  const box = screenBox(svg, def, ids, areas);
   if (!box) return;
   if (scroller) {
     const r = scroller.getBoundingClientRect();
-    const dx = revealDelta(box.x, { start: r.left, end: r.right });
+    const dx = revealDelta(box.x, { start: r.left, end: Math.min(r.right, right) });
     if (dx) scroller.scrollBy({ left: dx, behavior: 'smooth' });
   }
   const dy = revealDelta(box.y, { start: 0, end: sheetTop });

@@ -13,6 +13,7 @@
  */
 import { z } from 'zod';
 import { PatternSchema, type Pattern } from '@/lib/app/sequencer/pattern';
+import { PageStateSchema, type PageState } from '@/lib/app/tutor/page-state';
 import { PanelInputSchema, SynthIdSchema } from '@/lib/app/sounds/data';
 import { getSynthDef, type AppSynthDef } from '@/lib/app/synths/defs';
 import { presetState } from '@/lib/app/synths/lib/patch';
@@ -21,14 +22,15 @@ import type { CablePair, ControlValues } from '@/lib/app/synths/contract';
 import type { CapabilityContext } from '@/lib/orchestration/capabilities/types';
 
 /**
- * What the stream route passes as `entityContext`: the synth, the definition version, the panel, and the pattern open
- * in the sequencer (t-84), which a page that has none leaves out.
+ * What the stream route passes as `entityContext`: the synth, the definition version, the panel, the pattern open in the
+ * sequencer (t-84), which a page that has none leaves out, and the rest of the page (t-438), if it was sent.
  */
 export const TutorEntityContextSchema = z.object({
   synthId: SynthIdSchema,
   version: z.number().int().positive(),
   panel: PanelInputSchema,
   pattern: PatternSchema.optional(),
+  page: PageStateSchema.optional(),
 });
 export type TutorEntityContext = z.input<typeof TutorEntityContextSchema>;
 
@@ -139,6 +141,12 @@ export function readOpenPattern(context: CapabilityContext): PatternRead {
   return { ok: true, pattern: parsed.data.pattern ?? null };
 }
 
+/** The page this turn, as `readOpenPattern` reads the pattern; `null` when none came with it, or it is not one. */
+export function readPage(context: CapabilityContext): PageState | null {
+  const parsed = z.object({ page: PageStateSchema }).safeParse(context.entityContext);
+  return parsed.success ? parsed.data.page : null;
+}
+
 /** What a panel changed from the synth's Default patch, the panel step 0 of every lesson sets. */
 export interface PanelChanges {
   /** The values that differ, in the definition's control order. */
@@ -176,3 +184,12 @@ export function changedFromDefault(
 /** Whether the panel has this cable in, written `[output, input]`. */
 export const hasCable = (cables: readonly CablePair[], [from, to]: CablePair): boolean =>
   cables.some(([a, b]) => a === from && b === to);
+
+/** A cable as a refusal names it. */
+export const cableName = ([from, to]: CablePair): string => `${from} > ${to}`;
+
+/** Why a cable the model named as plugged in is refused, with the order to write it in when only that is wrong. */
+export const cableNotIn = (cables: readonly CablePair[], cable: CablePair): string =>
+  hasCable(cables, [cable[1], cable[0]])
+    ? `Cable ${cableName(cable)} is not in; write it [output, input], as [${cable[1]}, ${cable[0]}]`
+    : `Cable ${cableName(cable)} is not in`;

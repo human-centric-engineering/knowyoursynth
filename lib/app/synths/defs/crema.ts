@@ -2025,6 +2025,8 @@ const crema: SynthDef & { version: number } = {
     weight: 500,
     cheeks: 'none',
   },
+  openIsNoFilter: true,
+  voiceParts: [{ name: 'Lines' }, { name: 'Texture', signalNames: { osc1: 'the Texture engine' } }],
   signalNames: {
     osc1: 'Lines oscillator 1',
     osc2: 'Lines oscillator 2',

@@ -44,9 +44,12 @@ export function createStore<T>(initial: T): Store<T> {
   };
 }
 
-export function useStore<T>(store: Store<T>): T;
-export function useStore<T, S>(store: Store<T>, selector: (state: T) => S): S;
-export function useStore<T, S>(store: Store<T>, selector?: (state: T) => S): T | S {
+/** A store that is only read: one worked out from others. */
+export type ReadStore<T> = Pick<Store<T>, 'get' | 'subscribe'>;
+
+export function useStore<T>(store: ReadStore<T>): T;
+export function useStore<T, S>(store: ReadStore<T>, selector: (state: T) => S): S;
+export function useStore<T, S>(store: ReadStore<T>, selector?: (state: T) => S): T | S {
   const read = () => (selector ? selector(store.get()) : store.get());
   return useSyncExternalStore(store.subscribe, read, read);
 }
@@ -141,6 +144,18 @@ export type Focus = ItemFocus | CableFocus;
 export type FindTarget =
   { kind: 'control' | 'jack' | 'area'; id: string } | { kind: 'areas'; ids: string[] };
 
+/** What the tutor's walkthrough lights (t-437). */
+export interface GuideLight {
+  /** Which stop of which walkthrough: another key is another stop. */
+  key: string;
+  /** Control and jack ids to ring. */
+  ids: string[];
+  /** Cables to light along their length, `from>to`. */
+  cables: string[];
+  /** Sections to light with the rest of the panel dimmed; `null` dims nothing. */
+  spot: FindTarget | null;
+}
+
 /** A position in panel units. */
 export interface PanelPoint {
   x: number;
@@ -181,6 +196,26 @@ export const moveStore = createStore<{ id: string; ids: string[] } | null>(null)
 export const pendingStore = createStore<string | null>(null); // jack id of a cable the player has started but not yet plugged in
 export const lensStore = createStore<PanelPoint | null>(null); // { x, y } in panel units while the magnifier is over the faceplate
 export const findStore = createStore<FindTarget | null>(null); // { kind: 'control' | 'jack' | 'area', id } the search is pointing at
+/** What the tutor's walkthrough is lighting; `null` with none open. Only the walkthrough writes it. */
+export const guideStore = createStore<GuideLight | null>(null);
+/** `base` with the walkthrough's own in its place while one is open. */
+const underGuide = <T>(base: Store<T>, pick: (g: GuideLight) => T): ReadStore<T> => ({
+  get: () => {
+    const g = guideStore.get();
+    return g ? pick(g) : base.get();
+  },
+  subscribe: (f) => {
+    const offs = [base.subscribe(f), guideStore.subscribe(f)];
+    return () => offs.forEach((off) => off());
+  },
+});
+/**
+ * What the panel draws lit, and what it spotlights: the walkthrough's while one is open, else `highlightStore` and
+ * `findStore`. The lesson, tour, search and Undo go on writing those two underneath, never seeing the walkthrough, so
+ * closing it shows what they have lit by then with nothing to put back. Write to those two; draw from these.
+ */
+export const litStore = underGuide(highlightStore, (g) => g.ids);
+export const spotStore = underGuide(findStore, (g) => g.spot);
 /** The panel button being held down now (pointer or key), as the control and the value it picks: the split gesture reads it. */
 export const heldButtonStore = createStore<{ id: string; v: string } | null>(null);
 /**

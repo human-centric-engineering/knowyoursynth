@@ -98,6 +98,19 @@ describe('Lesson header and overview', () => {
     expect(within(panel()).getByText(sound.how)).toBeTruthy();
   });
 
+  it('says when the patch has changed since, and no longer that the panel is the finished patch (t-442)', () => {
+    const lesson = (moved: boolean) => (
+      <Lesson def={def} preset={sound} step={null} onStep={vi.fn()} moved={moved} />
+    );
+    const { rerender } = render(lesson(false));
+    fireEvent.click(tab(/Build/));
+    expect(screen.queryByText(/has changed since this lesson was written/)).toBeNull();
+    expect(panel().textContent).toContain('The panel is set to the finished patch.');
+    rerender(lesson(true));
+    expect(screen.getByText(/has changed since this lesson was written/)).toBeTruthy();
+    expect(panel().textContent).not.toContain('The panel is set to the finished patch.');
+  });
+
   it('shows the modules the sound uses, in the order its steps first reach them', () => {
     setup();
     const chain = within(panel()).getByLabelText('Parts of the synth this patch uses, in order');

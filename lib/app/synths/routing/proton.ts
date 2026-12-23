@@ -9,6 +9,9 @@
  */
 import type { SynthRouting } from '@/lib/app/synths/contract';
 
+/** The positions in which the wavefolder is at work: it passes nothing with FOLDS at zero. */
+const FOLDING = { id: 'wf.mode', in: ['am', 'half', 'full'] };
+
 export const routing: SynthRouting = {
   synth: 'proton',
   out: 'out',
@@ -353,8 +356,19 @@ export const routing: SynthRouting = {
       from: 'oscmix',
       to: 'wf',
       signal: 'audio',
+      when: FOLDING,
+      levels: ['wf.folds'],
+      raisedBy: 'j.wfFolds',
       breaks: 'j.wfIn',
-      breaksWhen: { id: 'wf.mode', in: ['am', 'half', 'full'] },
+      breaksWhen: FOLDING,
+    },
+    // on BYPASS the folder hands the mix on whatever FOLDS and WF IN are at
+    {
+      id: 'c010-bypass',
+      from: 'oscmix',
+      to: 'wf',
+      signal: 'audio',
+      when: { id: 'wf.mode', eq: 'bypass' },
     },
     { id: 'c011', from: 'wf', to: 'vcf1', signal: 'audio', breaks: 'j.vcf1In' },
     { id: 'c012', from: 'noise', to: 'vcf1', signal: 'audio', levels: ['noise.level'] },

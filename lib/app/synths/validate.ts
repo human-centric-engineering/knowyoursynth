@@ -160,7 +160,7 @@ export const PresetSchema = z.object({
 // ─── Against the definition (layer 2) ────────────────────────────────────────
 
 /** One value against its control: the value, typed, or the problem with it. */
-function checkValue(
+export function checkValue(
   c: Control,
   v: unknown,
   path: string

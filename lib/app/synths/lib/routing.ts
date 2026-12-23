@@ -93,9 +93,19 @@ function amount(def: SynthDef, level: RoutingLevel, input: RoutingInput): number
   return Math.pow(Math.abs(v - zero) / (c.max - c.min), pow);
 }
 
-const enabled = (def: SynthDef, edge: RoutingEdge, input: RoutingInput): boolean =>
+/** A cable that carries something is in the edge's `raisedBy`. */
+const raised = (def: SynthDef, edge: Pick<RoutingEdge, 'raisedBy'>, input: RoutingInput): boolean =>
+  !!edge.raisedBy &&
+  input.cables.some((c) => c.to === edge.raisedBy && sends(def, c.from, input.values));
+
+const enabled = (
+  def: SynthDef,
+  edge: Pick<RoutingEdge, 'when' | 'levels' | 'raisedBy'>,
+  input: RoutingInput
+): boolean =>
   (!edge.when || holds(edge.when, input.values)) &&
-  (edge.levels ?? []).reduce((p, l) => p * amount(def, l, input), 1) > ROUTING_FLOOR;
+  (raised(def, edge, input) ||
+    (edge.levels ?? []).reduce((p, l) => p * amount(def, l, input), 1) > ROUTING_FLOOR);
 
 /** Every block with a path to `out` over `links` (from, to), `out` included. */
 export function reachBack(out: string, links: Iterable<[string, string]>): Set<string> {
@@ -116,15 +126,23 @@ export function reachBack(out: string, links: Iterable<[string, string]>): Set<s
   return reach;
 }
 
+/** Whether a block makes a signal of its own at these values. */
+const makesOwn = (b: RoutingBlock, values: ControlValues): boolean =>
+  !b.passes || (!!b.makes && Number(values[b.makes.id]) >= b.makes.from);
+
 /** Every block with signal over `links`: a block that makes its own, and a `passes` block one of them feeds. */
-function fedBlocks(routing: SynthRouting, links: Iterable<[string, string]>): Set<string> {
+function fedBlocks(
+  routing: SynthRouting,
+  values: ControlValues,
+  links: Iterable<[string, string]>
+): Set<string> {
   const outOf = new Map<string, string[]>();
   for (const [from, to] of links) {
     const list = outOf.get(from);
     if (list) list.push(to);
     else outOf.set(from, [to]);
   }
-  const fed = new Set(routing.blocks.filter((b) => !b.passes).map((b) => b.id));
+  const fed = new Set(routing.blocks.filter((b) => makesOwn(b, values)).map((b) => b.id));
   const queue = [...fed];
   for (let b = queue.pop(); b !== undefined; b = queue.pop())
     for (const to of outOf.get(b) ?? [])
@@ -177,7 +195,10 @@ export function routingState(
   const edgeOn = new Map(
     routing.edges.map((e) => [
       e.id,
-      enabled(def, e, input) && !taken(e.breaks) && !taken(e.follows),
+      enabled(def, e, input) &&
+        !taken(e.breaks) &&
+        !taken(e.follows) &&
+        !e.mutedBy?.some((id) => patched.has(id)),
     ])
   );
   const jackBlock = jackBlocks(routing);
@@ -190,7 +211,11 @@ export function routingState(
     const signal: RoutingCableState['signal'] =
       audio.has(c.from) && audio.has(c.to) ? 'audio' : 'cv';
     const carries = sends(def, c.from, input.values) && heard(c.to);
-    const on = carries && (!normal || !!normal.ownLevels || enabled(def, normal, input));
+    const on =
+      carries &&
+      (!normal ||
+        !!normal.ownLevels ||
+        enabled(def, normal.ownWhen ? { ...normal, when: undefined } : normal, input));
     const cable = { from: c.from, to: c.to, fromBlock, signal };
     // the same cable again, to each block that `follows` its jack
     const also = routing.edges
@@ -204,7 +229,7 @@ export function routingState(
     ...routing.edges.filter((e) => edgeOn.get(e.id)).map((e): [string, string] => [e.from, e.to]),
     ...cables.filter((c) => c.on).map((c): [string, string] => [c.fromBlock, c.toBlock]),
   ];
-  const fed = fedBlocks(routing, links);
+  const fed = fedBlocks(routing, input.values, links);
   const reach = reachBack(
     routing.out,
     links.filter(([from]) => fed.has(from))
@@ -455,6 +480,10 @@ export function routingProblems(def: SynthDef, routing: SynthRouting): string[] 
       else if (routing.jacks[e.breaks] !== e.to)
         problems.push(`${where}: ${e.breaks} does not feed ${e.to}`);
     }
+    for (const id of [...(e.mutedBy ?? []), ...(e.raisedBy ? [e.raisedBy] : [])])
+      if (!jacks[id]) problems.push(`${where}: no jack ${id}`);
+    if (e.raisedBy && jacks[e.raisedBy]?.dir === 'out')
+      problems.push(`${where}: ${e.raisedBy} is not an input`);
     if (e.breaksWhen) {
       if (!e.breaks) problems.push(`${where}: has breaksWhen but breaks nothing`);
       checkWhen(where, e.breaksWhen);
@@ -476,6 +505,10 @@ export function routingProblems(def: SynthDef, routing: SynthRouting): string[] 
   // Every control the sound hears sets some block, so a block's card can name what drives it.
   const listed = new Set<string>();
   for (const b of routing.blocks) {
+    if (b.makes) {
+      if (!b.passes) problems.push(`block ${b.id}: has makes but makes its own signal anyway`);
+      checkWhen(`block ${b.id}`, { id: b.makes.id, eq: b.makes.from });
+    }
     const own = new Set<string>();
     for (const id of b.controls ?? []) {
       if (!controls[id]) problems.push(`block ${b.id}: no control ${id}`);

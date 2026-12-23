@@ -4161,8 +4161,10 @@ svg .kys-hit:focus-visible {
   color: var(--rt-dim);
 }
 /* On a narrow screen the diagram keeps a readable size and scrolls sideways in its own scroller. */
+/* `--routing-covered` is what the tutor's drawer covers of it, while both are open. */
 .kys-routing-scroll {
   min-width: 0;
+  margin-right: var(--routing-covered, 0px);
   overflow-x: auto;
 }
 /* Never drawn bigger than its own size (a small routing is not blown up), nor, on a narrow screen, smaller than a

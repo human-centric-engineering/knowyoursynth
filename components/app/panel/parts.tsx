@@ -9,7 +9,7 @@ import type { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent, ReactNode 
 import {
   focusStore,
   heldButtonStore,
-  highlightStore,
+  litStore,
   meterStore,
   useStore,
 } from '@/components/app/synth/stores';
@@ -1113,7 +1113,7 @@ export const MenuRow = memo(function MenuRow({
 }: ControlPartProps<MenuControl>) {
   const hover = useHover('control', c.id);
   const drag = useKnobDrag(c, value, onChange);
-  const hl = useStore(highlightStore, (ids) => ids.includes(c.id));
+  const hl = useStore(litStore, (ids) => ids.includes(c.id));
   const fg = ctx.outline ? INK : LCD_FG;
   const bg = ctx.outline ? PAPER : LCD_BG;
   const size = c.size || 16;
@@ -1443,7 +1443,7 @@ export const Select = memo(function Select({
   values,
 }: ControlPartProps<SelectControl> & { values?: ControlValues }) {
   const hover = useHover('control', c.id);
-  const hl = useStore(highlightStore, (ids) => ids.includes(c.id));
+  const hl = useStore(litStore, (ids) => ids.includes(c.id));
   // A button held as the select goes (a view change mid-press) gets no release of its own: let go of it here.
   useEffect(
     () => () => {
@@ -2058,7 +2058,7 @@ function useKnobDrag(
 }
 
 function Highlight({ c, r }: { c: Control; r: number }) {
-  const on = useStore(highlightStore, (ids) => ids.includes(c.id));
+  const on = useStore(litStore, (ids) => ids.includes(c.id));
   if (!on) return null;
   const col = moduleOf(c.module).color;
   return (
@@ -3782,7 +3782,7 @@ function FaderHighlight({
   c: FaderControl;
   r: { x: number; y: number; width: number; height: number };
 }) {
-  const on = useStore(highlightStore, (ids) => ids.includes(c.id));
+  const on = useStore(litStore, (ids) => ids.includes(c.id));
   if (!on) return null;
   const col = moduleOf(c.module).color;
   return (
@@ -3829,7 +3829,7 @@ export const Jack = memo(function Jack({
     .map((a) => polar(j.x, j.y, r, a + 30).join(','))
     .join(' ');
   const size = j.labelSize || Math.max(10, r * 0.7);
-  const hl = useStore(highlightStore, (ids) => ids.includes(j.id));
+  const hl = useStore(litStore, (ids) => ids.includes(j.id));
   const ly = j.labelPos === 'bottom' ? j.y + r + size + 4 : j.y - r - 8;
   // Themes with `outPlates` print output names on a solid plate, so ins and outs read apart at a glance.
   const showLabel = j.label && j.labelPos !== 'none';
@@ -4580,7 +4580,7 @@ export function Matrix({
   onRemoveCable: (i: number) => void;
 }) {
   const [hov, setHov] = useState<[number, number] | null>(null); // [row, col] under the pointer
-  const lit = useStore(highlightStore);
+  const lit = useStore(litStore);
   const focusId = useStore(focusStore, (f) => (f && f.kind === 'cable' ? f.id : null));
   const m = def.matrix;
   if (!m) return null;

@@ -1418,6 +1418,8 @@ const emsVcs3: SynthDef & { version: number } = {
   },
   silentInit:
     'Nothing on the VCS3 is connected until a pin is placed, so with no pins it is silent.',
+  // 12 dB in the first octave, then 18, where the engine's ladder is 24 dB
+  slopeUnstated: true,
   signalNames: {
     o1sine: 'Oscillator 1’s sine',
     o1saw: 'Oscillator 1’s ramp',

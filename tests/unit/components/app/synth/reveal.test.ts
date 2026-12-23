@@ -105,4 +105,27 @@ describe('revealOnPanel', () => {
     });
     expect(scrollBy).not.toHaveBeenCalled();
   });
+
+  it('keeps clear of what covers the right of the panel, and brings a whole section in (t-437)', () => {
+    vi.spyOn(window, 'scrollBy').mockImplementation(() => undefined);
+    const scroller = document.createElement('div');
+    scroller.scrollBy = vi.fn();
+    scroller.getBoundingClientRect = () => ({ left: 0, right: 5000 }) as DOMRect;
+    const area = def.areas.find((a) => a.id === 'filter');
+    if (!area) throw new Error('the Model D has no filter section');
+    const right = Math.max(...area.rects.map((r) => r.x + r.w)) * 0.5 + 10;
+
+    // Covered from 100 px left of the section's right edge.
+    revealOnPanel({
+      svg: svgWith(CTM),
+      scroller,
+      def,
+      ids: [],
+      areas: ['filter'],
+      sheetTop: 4000,
+      right: right - 100,
+    });
+
+    expect(scroller.scrollBy).toHaveBeenCalledWith({ left: 124, behavior: 'smooth' });
+  });
 });

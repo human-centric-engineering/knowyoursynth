@@ -251,6 +251,7 @@ export function dfamRouting(variant: Variant): SynthRouting {
       to: 'mixer',
       signal: 'audio',
       levels: ['mix.noise'],
+      raisedBy: 'j.noise_level',
       breaks: 'j.ext_audio',
     },
     { id: c(19), from: 'noise', to: 'vcfmod', signal: 'cv', breaks: 'j.vcf_mod' },

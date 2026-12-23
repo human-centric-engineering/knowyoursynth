@@ -1195,15 +1195,23 @@ const SEAM_DEFAULTS: SeamDefault[] = [
     seam: 'lib/app/capability-seed-pairs.ts',
     risk: 'a stray pair fails the capability parity test on every install (for a slug no seed writes it is a pair nothing wrote, for a slug core already pairs a duplicate), and a stray unchecked seed switches the parity checks off for that seed',
     assert: () => {
-      // FORK (Know Your Synth): pinned to the tutor's eight tools and our three content seeds (t-77, t-318) rather than
+      // FORK (Know Your Synth): pinned to the tutor's fourteen tools and our three content seeds (t-77, t-318) rather than
       // deleted, so a stray pair or unchecked seed still fails. Ledger: .context/app/platform-divergences.md.
       expect(APP_CAPABILITY_PAIRS.map((p) => p.slug)).toEqual([
         'get_panel',
         'describe_synth',
+        'explain_signal',
+        'get_unusual_notes',
+        'show_on_panel',
+        'use_page',
+        'find_sounds',
+        'read_sound',
+        'find_patterns',
         'propose_panel_change',
         'design_sound',
         'get_pattern',
         'propose_pattern',
+        'choose_drums',
         'search_databank',
         'web_search',
       ]);
@@ -1286,6 +1294,7 @@ const SEAM_DEFAULTS: SeamDefault[] = [
         'scripts/fit-soundkind.ts',
         'scripts/soundkind-sweep-worker.ts',
         'scripts/app/export-links.ts',
+        'scripts/app/tutor-cost.ts',
         'scripts/prototype-synths.ts',
       ]);
       // Know Your Synth fills this seam: pinned to its entries, so a stray extra one still fails.

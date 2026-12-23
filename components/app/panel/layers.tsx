@@ -8,12 +8,13 @@ import type { PointerEvent, FocusEvent, MouseEvent } from 'react';
 import {
   badgeStore,
   moveStore,
-  findStore,
   focusStore,
-  highlightStore,
+  guideStore,
   lensStore,
   lessonAreaStore,
+  litStore,
   mapStore,
+  spotStore,
   useStore,
 } from '@/components/app/synth/stores';
 import type { Focus, ItemFocus, MapCellState } from '@/components/app/synth/stores';
@@ -169,10 +170,12 @@ export function AreaLayer({ def }: { def: SynthDef }) {
 /**
  * The sections the open lesson step is about, tinted as Explain sections tints them and outlined, under the controls
  * so they stay crisp. Nothing here takes the pointer. The lesson card stands beside them (`data-lesson-area`).
- * `quiet` while Explain sections tints every section: drawn unseen, so the card still has them to stand beside.
+ * `quiet` while Explain sections tints every section: drawn unseen, so the card still has them to stand beside. Unseen
+ * too while the tutor's walkthrough is lighting the panel.
  */
-export function LessonAreaLayer({ def, quiet = false }: { def: SynthDef; quiet?: boolean }) {
+export function LessonAreaLayer({ def, quiet: asked = false }: { def: SynthDef; quiet?: boolean }) {
   const ids = useStore(lessonAreaStore, (a) => a.join('|'));
+  const quiet = useStore(guideStore, (g) => !!g) || asked;
   if (!ids) return null;
   const amap = areaMap(def);
   const areas = ids.split('|').flatMap((id) => {
@@ -271,13 +274,15 @@ export function InspectTargetLayer({ def }: { def: SynthDef }) {
  * that covers all three of a 2600's oscillators needs.
  */
 export function Locator({ def }: { def: SynthDef }) {
-  const t = useStore(findStore);
+  const t = useStore(spotStore);
+  const guided = useStore(guideStore, (g) => !!g);
   const ref = useRef<SVGRectElement & SVGCircleElement>(null);
   const key = t ? `${t.kind}:${t.kind === 'areas' ? t.ids.join(',') : t.id}` : '';
   useEffect(() => {
-    if (key && ref.current && ref.current.scrollIntoView)
+    // The page brings a walkthrough's stop into view itself, clear of the tutor.
+    if (key && !guided && ref.current && ref.current.scrollIntoView)
       ref.current.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-  }, [key]);
+  }, [key, guided]);
   if (!t) return null;
   const { view } = def;
   const frame = `M0 0H${view.w}V${view.h}H0Z`;
@@ -413,7 +418,7 @@ export function DimLayer({
   outline: boolean;
 }) {
   const state = useStore(mapStore, (m) => m.state);
-  const pointed = useStore(highlightStore);
+  const pointed = useStore(litStore);
   if (!state) return null;
   const { frame, cells } = panelCells(
     def,

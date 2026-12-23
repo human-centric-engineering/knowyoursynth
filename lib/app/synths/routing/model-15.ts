@@ -5,7 +5,7 @@
  *
  * Where the definition says more than the spec, it decides. Mixer channel 3 is the sub-oscillator only on the SUB
  * positions of OSC 2's waveform switch (`c08`); elsewhere it is the white noise, a feed the spec has no connection
- * for, so it is not drawn and the noise block stays dark while it is heard there. The LFO's routes are its AMOUNT
+ * for, drawn as `noise-mix3`. The LFO's routes are its AMOUNT
  * knobs times MODULATION, PITCH MOD squared, as `toEngine()` builds them (there is no mod wheel). The mixer levels
  * and ENV AMT are curved as `toEngine()` curves them. In RELEASE mode the VCA follows a gate with the envelope's
  * release on the end, so the envelope still feeds it (`c12`). REVERB MIX is a dry/wet blend inside the reverb, so the
@@ -13,7 +13,7 @@
  * notes it makes; the spec wires nothing from it.
  *
  * Normals: MIX 1–3, FILTER, VCA, REVERB, ENV TRIG and ATT each replace what is wired behind them. AUDIO IN takes
- * mixer channel 3's place too, but only MIX 3 can break `c08`. The high-pass filter and the multiples carry only
+ * mixer channel 3's place too (`mutedBy`). The high-pass filter and the multiples carry only
  * what is patched into them.
  */
 import type { RoutingEdge, RoutingLevel, SynthRouting } from '@/lib/app/synths/contract';
@@ -30,6 +30,9 @@ const channel = (id: string, from: string, level: string, jack: string): Routing
   levels: [{ id: level, pow: 1.7 }],
   breaks: jack,
 });
+
+/** OSC 2's waveforms without the sub, on which mixer channel 3 is the white noise. */
+const WAVES_WITHOUT_SUB = ['tri', 'saw', 'sq', 'narrow'];
 
 export const routing: SynthRouting = {
   synth: 'model-15',
@@ -252,6 +255,17 @@ export const routing: SynthRouting = {
       ...channel('c08', 'osc2', 'mix.3', 'j.mix3'),
       label: 'sub',
       when: { id: 'osc2.wave', in: ['tri+sub', 'saw+sub', 'sq+sub', 'narrow+sub'] },
+      ownWhen: true,
+      mutedBy: ['j.audio_in'],
+    },
+    {
+      id: 'noise-mix3',
+      from: 'noise',
+      to: 'mixer',
+      signal: 'audio',
+      when: { id: 'osc2.wave', in: WAVES_WITHOUT_SUB },
+      levels: [{ id: 'mix.3', pow: 1.7 }],
+      mutedBy: ['j.mix3', 'j.audio_in'],
     },
     { id: 'c09', from: 'mixer', to: 'vcf', signal: 'audio', breaks: 'j.filter_in' },
     { id: 'c10', from: 'vcf', to: 'vca', signal: 'audio', breaks: 'j.vca_in' },

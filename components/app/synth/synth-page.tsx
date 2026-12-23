@@ -54,7 +54,8 @@ import { apiClient } from '@/lib/api/client';
 import { useSession } from '@/lib/auth/client';
 import type { PublicSound, UserSoundDetail } from '@/lib/app/sounds/data';
 import type { PublicPattern } from '@/lib/app/patterns/data';
-import type { Pattern } from '@/lib/app/sequencer/pattern';
+import { styleWordsOf } from '@/lib/app/sequencer/drums';
+import { MAX_BPM, MIN_BPM } from '@/lib/app/sequencer/pattern';
 import { lessonPreset } from '@/lib/app/sounds/lesson';
 import {
   START_STEP,
@@ -151,7 +152,12 @@ import { useSoundPatterns } from '@/components/app/sequencer/use-sound-patterns'
 import { useSuggestedPatterns } from '@/components/app/sequencer/use-suggested-patterns';
 import { usePatchReadings } from '@/components/app/sequencer/use-patch-answer';
 import { PatternPicker } from '@/components/app/synth/pattern-picker';
-import { useBacking, useBackingPref } from '@/components/app/sequencer/use-backing';
+import {
+  backTo,
+  useBacking,
+  useBackingPref,
+  type BackingPref,
+} from '@/components/app/sequencer/use-backing';
 import { useRankedPatterns } from '@/components/app/synth/use-ranked-patterns';
 import { useFavourites } from '@/components/app/synth/favourites';
 import { FxRack } from '@/components/app/synth/fx-rack';
@@ -180,7 +186,7 @@ import type { RoutingShowTarget } from '@/components/app/synth/routing-card';
 import { getSynthRouting } from '@/lib/app/synths/routing';
 import { ROUTING_FLOOR, routingState, wheelReach } from '@/lib/app/synths/lib/routing';
 import type { LiveGlow } from '@/components/app/panel/live-layer';
-import { TutorDrawer } from '@/components/app/synth/drawers';
+import { TUTOR_DRAWER_EDGE, TUTOR_DRAWER_ID, TutorDrawer } from '@/components/app/synth/drawers';
 import { LessonCard, type CardId } from '@/components/app/synth/lesson-card';
 import {
   FullscreenButton,
@@ -245,7 +251,10 @@ import {
   MAP_OFF,
   findStore,
   focusStore,
+  guideStore,
   highlightStore,
+  litStore,
+  spotStore,
   mapStore,
   meterStore,
   moveStore,
@@ -253,7 +262,7 @@ import {
   pendingStore,
   useStore,
 } from '@/components/app/synth/stores';
-import type { FindTarget } from '@/components/app/synth/stores';
+import type { FindTarget, Focus } from '@/components/app/synth/stores';
 import { SynthPicker } from '@/components/app/synth/synth-picker';
 import {
   FamilyToggle,
@@ -273,8 +282,12 @@ import { FACTORY_PICKER, type SitePickerSettings } from '@/lib/app/picker/settin
 import { departures, translate } from '@/lib/app/synths/families/translate';
 import { logger } from '@/lib/logging';
 import { Tour } from '@/components/app/synth/tour';
-import type { TutorDesign } from '@/components/app/tutor/apply';
+import { samePatch, type TutorDesign } from '@/components/app/tutor/apply';
 import { TutorPanel } from '@/components/app/tutor/tutor-panel';
+import type { TutorHost } from '@/components/app/tutor/use-tutor-chat';
+import type { LibraryHost } from '@/components/app/tutor/use-library-cards';
+import { useTutorPage } from '@/components/app/tutor/use-tutor-page';
+import type { ReplaceAction } from '@/lib/app/tutor/page-actions';
 import { useSplitPoint } from '@/components/app/synth/split-point';
 import { useMidi } from '@/components/app/synth/use-midi';
 import { useMidiOut } from '@/components/app/sequencer/use-midi-out';
@@ -699,7 +712,13 @@ function Synth({
   // Play owed once a synth's own sequencer's run control lights (below, with the effect that presses it): a lesson step
   // or the tutor lighting it asks, and an undo, a redo, a new patch or another step taking over the panel drops the ask.
   const pressOnLight = useRef(false);
+  // Lets go of the notes the tutor is playing (`useTutorPage`, below), and those still to come. Called wherever the
+  // visitor stops the sound (Stop, Mute), starts something else (Play) or puts another sound on the panel (`takeOver`:
+  // a patch, an undo, a step's moves; and any other way to a step). Not for a knob turned, a key played or a pattern
+  // edited, which are what the notes are there to be heard with.
+  const hushTutor = useRef<() => void>(() => undefined);
   const takeOver = useCallback(() => {
+    hushTutor.current();
     stopUnplugging();
     pressOnLight.current = false;
   }, [stopUnplugging]);
@@ -722,6 +741,8 @@ function Synth({
     shown: historyShown,
     loading,
     isLoading,
+    settling,
+    isSettling,
   } = usePanelHistory(stored, setSess, synthDef, takeOver, onLoad);
   // The panel as it is now, for the version toggle, which reads it after loading the other member's definition.
   const storedRef = useRef(stored);
@@ -732,8 +753,8 @@ function Synth({
   // the MicroFreak's Matrix encoder (`pointToShow`). Only the drawing changes: the sound's own pick, the history and the
   // save are left alone. It is worked out when what is pointed at changes, not each time the same ids are lit again, and
   // it gives way as soon as the visitor picks a point themselves.
-  const findPointKey = useStore(findStore, (f) => (f && f.kind === 'control' ? f.id : ''));
-  const pointLitKey = useStore(highlightStore, (ids) => ids.join('|'));
+  const findPointKey = useStore(spotStore, (f) => (f && f.kind === 'control' ? f.id : ''));
+  const pointLitKey = useStore(litStore, (ids) => ids.join('|'));
   const [pointing, setPointing] = useState<{
     key: string;
     pick: ReturnType<typeof pointToShow>;
@@ -900,7 +921,12 @@ function Synth({
   // The phone player or the full panel (`f-phone-player`): `null` until the window and the stored choice are read,
   // while both are in the page and CSS shows one. Hooks that watch the full panel's elements are told when it is put
   // back, so they watch the new ones.
-  const phoneView = usePhoneView();
+  // The tutor's walkthrough (t-437) needs the panel to light, so while one is lit the full panel stands in for the phone
+  // player. The visitor's own choice is not touched, so their view comes back when it closes.
+  const guide = useStore(guideStore);
+  const chosenView = usePhoneView();
+  const lentPanel = !!guide && chosenView.shown === 'phone';
+  const phoneView = lentPanel ? { ...chosenView, shown: 'panel' as const } : chosenView;
   const scrollerRef = useKeepCentre(scale, phoneView.shown);
   const [areasOn, setAreasOn] = useState(false);
   const [tourOn, setTourOn] = useState(false);
@@ -976,12 +1002,30 @@ function Synth({
   // and they come from stored settings that can land after the view is open.
   const finding = useStore(findStore, findKey);
   const inspecting = card === 'inspector' || sheet === 'inspector';
-  const panelWork = [finding, step, tourOn, areasOn, inspecting];
+  const guideKey = guide?.key ?? null;
+  const panelWork = [finding, step, tourOn, areasOn, inspecting, guideKey];
+  // Each time the visitor asks for something else on the panel, which closes the tutor's walkthrough: a find, a lesson
+  // step, the tour or a stop of it, Explain sections. The asking is counted, not what is shown changing, so asking for
+  // the same thing again counts too. A find of several sections is the tour's own light, which it puts back by itself
+  // when the panel is pressed, so the tour is counted by its moves instead.
+  const [pointed, setPointed] = useState(0);
+  const pointElsewhere = useCallback(() => setPointed((n) => n + 1), []);
+  useEffect(
+    () =>
+      findStore.subscribe(() => {
+        const f = findStore.get();
+        if (f && f.kind !== 'areas') pointElsewhere();
+      }),
+    [pointElsewhere]
+  );
   const [seenWork, setSeenWork] = useState(panelWork);
   if (panelWork.some((v, i) => v !== seenWork[i])) {
     setSeenWork(panelWork);
-    if (routingOn && panelWork.some((v, i) => v !== seenWork[i] && v !== false && v !== null))
-      setRoutingOn(false);
+    const began = (v: (typeof panelWork)[number], i: number) =>
+      v !== seenWork[i] && v !== false && v !== null;
+    if (routingOn && panelWork.some(began)) setRoutingOn(false);
+    // A sheet pulled up to its full height covers the panel: each stop brings it back to half.
+    if (guideKey !== null && guideKey !== seenWork[seenWork.length - 1]) setDockSnap('half');
   }
   // A find from a block's card turns the panel over through the flip: the store's update renders at once, so it is
   // marked seen here, or the check above would turn the view off first, with no transition.
@@ -1879,9 +1923,14 @@ function Synth({
   const openSoundId = openSound?.id ?? null;
   const soundPatternId = openSound?.patternId ?? null;
   const patternFor = useRef<string | null>(null);
+  /** The sound a tutor's Undo is putting back with the pattern it had open, which is not read again over it. */
+  const patternBack = useRef<string | null>(null);
   useEffect(() => {
     const sameSound = patternFor.current === openSoundId;
     patternFor.current = openSoundId;
+    const back = patternBack.current;
+    patternBack.current = null;
+    if (back !== null && back === openSoundId) return undefined;
     // On a shared pattern's page the sequencer is there for that pattern, as the riff above is not passed to it.
     if (sharedPattern) return undefined;
     if (!soundPatternId || (sameSound && seqLoadedId.current === soundPatternId)) return undefined;
@@ -2053,8 +2102,16 @@ function Synth({
   // but it is switched off for a patch that brings none. Read from the latest rack, not this render's.
   const { newPatch } = backing;
   const fxNow = useRef(fx);
+  // The Metronome, Count-in and Drums as this press has left them, which its render has not seen yet.
+  const backingNow = useRef<BackingPref>({
+    metronome: backing.metronome,
+    countIn: backing.countIn,
+    drums: backing.drums,
+  });
   useEffect(() => {
     fxNow.current = fx;
+    const { metronome, countIn, drums } = backing;
+    backingNow.current = { metronome, countIn, drums };
   });
   const rackFor = useCallback(
     (patchFx: ChosenPatch['fx']) => {
@@ -2078,6 +2135,7 @@ function Synth({
   const choosePatch = useCallback(
     (chosen: ChosenPatch = { drums: 'auto', fx: null }) => {
       newPatch(chosen.drums);
+      backingNow.current = { ...backingNow.current, drums: chosen.drums, countIn: true };
       if (settledNow.current) {
         pendingFx.current = undefined;
         rackFor(chosen.fx);
@@ -2085,6 +2143,16 @@ function Synth({
     },
     [newPatch, rackFor]
   );
+  // The tutor's change to the Metronome, Count-in and Drums. Returns what puts back what it set.
+  const changeBacking = (to: Partial<BackingPref>) => {
+    const before = backingNow.current;
+    const back = backing.change(to);
+    backingNow.current = { ...before, ...to };
+    return () => {
+      back();
+      backingNow.current = backTo(backingNow.current, before, to);
+    };
+  };
   // The visitor's own change to the rack wins over a reset still waiting.
   const changeRack = useCallback(
     (next: RackFx) => {
@@ -2178,6 +2246,11 @@ function Synth({
       />
     ),
   };
+  // The visitor's own Stop, wherever it is pressed.
+  const stopPressed = () => {
+    hushTutor.current();
+    stopRiff();
+  };
   // What the module is handed in the dock and in the sheet alike: the pattern and the page's one transport.
   const seqProps = {
     seq,
@@ -2185,8 +2258,11 @@ function Synth({
     // The hand's wheels with the panel's values: what a wheel lane's step left alone plays (`performance.ts`).
     panel: lanePanel,
     playing: transportPlaying,
-    onPlay: () => void playPattern(),
-    onStop: stopRiff,
+    onPlay: () => {
+      hushTutor.current();
+      void playPattern();
+    },
+    onStop: stopPressed,
     library: seqLibrary,
     hold: { on: hold, set: setHoldMode },
     midiOut,
@@ -2410,6 +2486,7 @@ function Synth({
       const b = seqButtonFor(synthDef, id, seqShown);
       if (!b) runPress.current(id, v);
       else if (b === 'run') {
+        hushTutor.current();
         if (transportPlaying) stopRiff();
         else void playPattern();
       } else if (b === 'hold') setHoldMode(!hold);
@@ -2511,26 +2588,63 @@ function Synth({
     if (playing) void playRiff();
   };
 
-  // A sound the tutor designed opens as choosing a library sound does, with its own lesson in the Lesson panel. The
-  // tutor's Undo is handed what puts back everything that was on the panel before, its lesson and step included.
-  const openDesign = (d: TutorDesign) => {
+  // What the session does not name but tells one patch from another, as last rendered.
+  const unnamed = useRef({ designed, sibling, sharedPanel });
+  useEffect(() => {
+    unnamed.current = { designed, sibling, sharedPanel };
+  });
+  // Makes a change to the patch on the panel, and its Undo: puts back the sound, its lesson and step, one shared or
+  // carried here, the pattern its riff took the place of, and the rack, drums and Count-in where choosing the patch reset
+  // them. The visitor's own changes since stand: to the rack, drums and Count-in; a pattern they have changed gives way
+  // to the riff of the patch put back, as to any patch's, and is one Undo away in the sequencer. `settle` does
+  // the rest of the same press, or puts on or takes off a pattern the tutor wrote for the patch, and counts what that
+  // leaves in all three as the change's own.
+  const undoable = (change: () => void) => {
     const before = { sess: stored, designed, sibling, sharedPanel, carryNote };
-    openSeq.current++;
-    focusStore.set(null);
-    leaveShared();
-    setDesigned(d);
-    setSibling(null);
-    // The session names no sound for a design, as for a sibling's sound or another design before it: the history is
-    // started afresh by hand.
-    glide(
-      () => ({ presetId: null, step: null, soundId: null, ...presetState(synthDef, d.preset) }),
-      { fresh: true }
-    );
-    choosePatch();
-    // Counted in as it starts again on the new patch (t-278).
-    if (playing) void playRiff();
-    return () => {
+    const set = { fx: fxNow.current, backing: backingNow.current };
+    const kept = seq.keep();
+    // One of theirs plays its own pattern, which is read as it opens unless something else is put back in its place.
+    const keptOverRiff = !!seqLoaded || seq.edited;
+    change();
+    const left = { fx: fxNow.current, backing: backingNow.current };
+    // The patterns this has left in the sequencer, as `seq.edits()` tells them apart. The sequencer's own Undo can go
+    // from one of them back to another.
+    const ours = new Set([kept.edits]);
+    // What takes each pattern put on for it back out, by the edit it left. Its own Undo knows what its effects and beat
+    // took the place of, which can be the visitor's choice since.
+    const patterns = new Map<number, { takeOut: () => void; was: typeof left }>();
+    const settle = (rest: () => void, takeOut?: () => void) => {
+      // What the visitor changed while the press waited for the sound or the panel is theirs.
+      // The rack by its settings: the browser's storage hands back a new object for the same ones.
+      const rack = JSON.stringify(fxNow.current) === JSON.stringify(left.fx);
+      const was = backingNow.current;
+      const held = seq.edits();
+      const pattern = ours.has(held);
+      const before = { ...left };
+      rest();
+      if (rack) left.fx = fxNow.current;
+      const now = backingNow.current;
+      left.backing = {
+        metronome:
+          was.metronome === left.backing.metronome ? now.metronome : left.backing.metronome,
+        countIn: was.countIn === left.backing.countIn ? now.countIn : left.backing.countIn,
+        drums: was.drums === left.backing.drums ? now.drums : left.backing.drums,
+      };
+      if (pattern) ours.add(seq.edits());
+      if (takeOut && seq.edits() !== held) patterns.set(seq.edits(), { takeOut, was: before });
+    };
+    const undo = () => {
+      // The last first, down to the patch's own riff.
+      for (;;) {
+        const put = patterns.get(seq.edits());
+        if (!put) break;
+        patterns.delete(seq.edits());
+        settle(put.takeOut);
+        // What it put back can be the visitor's choice, which is not the change's own: only what was before it is.
+        Object.assign(left, put.was);
+      }
       openSeq.current++;
+      const now = unnamed.current;
       setDesigned(before.designed);
       setSibling(before.sibling);
       setCarryNote(before.carryNote);
@@ -2538,11 +2652,47 @@ function Synth({
         setSharedPanel(before.sharedPanel);
         writeStored(sharedFromKey(synthId), shared.slug);
       }
-      // Afresh, whatever the panel goes back to: a sibling's sound names no sound, as the design did, so the history
-      // would otherwise run on and panel Undo put the design back under the sibling's name (t-326).
-      glide(() => before.sess, { fresh: true });
+      // Afresh when it is another patch the session does not name: the history would otherwise run on and panel Undo
+      // put a design back under a sibling's name (t-326). After a Restore it is the same patch, and keeps its history.
+      const another =
+        now.designed !== before.designed ||
+        now.sibling?.key !== before.sibling?.key ||
+        !now.sharedPanel !== !before.sharedPanel;
+      const held = seq.edits();
+      const back = seq.putBack(kept, ours.has(held) ? held : kept.edits);
+      if (back && keptOverRiff && before.sess.soundId !== storedRef.current.soundId)
+        patternBack.current = before.sess.soundId;
+      glide(() => before.sess, { fresh: another });
+      const rack = JSON.stringify(fxNow.current);
+      if (rack === JSON.stringify(left.fx) && rack !== JSON.stringify(set.fx)) changeRack(set.fx);
+      if (JSON.stringify(left.backing) !== JSON.stringify(set.backing))
+        backing.putBack(set.backing, left.backing);
     };
+    return { undo, settle };
   };
+  // A sound the tutor designed opens as choosing a library sound does, with its own lesson in the Lesson panel. The
+  // tutor's Undo is handed what puts back everything that was on the panel before, its lesson and step included.
+  const openDesign = (d: TutorDesign) =>
+    undoable(() => {
+      openSeq.current++;
+      focusStore.set(null);
+      leaveShared();
+      setDesigned(d);
+      setSibling(null);
+      // The session names no sound for a design, as for a sibling's sound or another design before it: the history is
+      // started afresh by hand.
+      glide(
+        () => ({ presetId: null, step: null, soundId: null, ...presetState(synthDef, d.preset) }),
+        { fresh: true }
+      );
+      choosePatch();
+      // Counted in as it starts again on the new patch (t-278).
+      if (playing) void playRiff();
+    });
+  // Whether the detector hears anything of a design's panel (t-442), read in its worker. Where the host blocks workers it
+  // reads on this thread, so not while something plays. The reading is kept, so the next question carries it.
+  const isSilent = async (p: PanelState) =>
+    (await patchReadings.panel(synthDef, p, { background: busy })).silent;
   // A family sibling's sound (t-322) opens as choosing a library sound does, its one step as its lesson, and says what of
   // it did not come across as it was, as the version toggle's carry does. It is no library sound of this synth's, so
   // nothing on the panel names one: Save keeps it as a new sound of the user's here.
@@ -2584,24 +2734,34 @@ function Synth({
   );
   // A pattern the learner applied from the tutor lands as an edit in the sequencer would, so its own Undo takes it back
   // too, and the tutor's Undo is that Undo. A new one opens as a riff from the library does, so the saved pattern that
-  // was open is not saved over with it, and on a synth with a tempo knob it plays at the knob's tempo. From `lg` up the
-  // module opens to show it; below, its sheet would cover the tutor's, so it waits for the button.
+  // was open is not saved over with it, and on a synth with a tempo knob it plays at the knob's tempo. The effects it
+  // names go on the rack as a chosen patch's do, and its beat on the drums: the tutor's Undo puts those back as well,
+  // but for any set since. From `lg` up the module opens to show it; below, its sheet would cover the tutor's, so it
+  // waits for the button.
   const { edit: seqEdit, load: seqLoad, undo: seqUndo } = seq;
-  const setTutorPattern = useCallback(
-    (p: Pattern, o: { blank: boolean }) => {
-      const held = o.blank
-        ? seqLoad(p, { id: null, name: TUTOR_PATTERN_NAME }, { countIn: false })
-        : seqEdit(p);
-      if (!held) return null;
-      if (!small) {
-        // Brought into view under the panel, to show the tutor's pattern.
-        revealRack();
-        setSeqOpen(true);
-      }
-      return { held, undo: seqUndo };
-    },
-    [seqEdit, seqLoad, seqUndo, small, revealRack]
-  );
+  const setTutorPattern: TutorHost['setPattern'] = (p, o) => {
+    const held = o.blank
+      ? seqLoad(p, { id: null, name: TUTOR_PATTERN_NAME }, { countIn: false })
+      : seqEdit(p);
+    if (!held) return null;
+    const rack = fxNow.current;
+    if (o.fx !== undefined) changeRack(rackForPatch(rack, o.fx));
+    const set = JSON.stringify(fxNow.current);
+    const drumsBack = o.drums ? changeBacking({ drums: o.drums }) : null;
+    if (!small) {
+      // Brought into view under the panel, to show the tutor's pattern.
+      revealRack();
+      setSeqOpen(true);
+    }
+    return {
+      held,
+      undo: () => {
+        seqUndo();
+        if (o.fx !== undefined && JSON.stringify(fxNow.current) === set) changeRack(rack);
+        drumsBack?.();
+      },
+    };
+  };
   const tutorPanel = useMemo(
     () => ({ values: stored.values, cables: stored.cables }),
     [stored.values, stored.cables]
@@ -2610,8 +2770,11 @@ function Synth({
   const [tutorAsk, setTutorAsk] = useState<{ text: string; n: number } | null>(null);
   const askTutor = (query: string) => {
     setTutorAsk((a) => ({ text: `Design a patch: ${query}`, n: (a?.n ?? 0) + 1 }));
-    if (small) openSheet('tutor');
-    else setTutorOpen(true);
+    if (small) {
+      // A walkthrough left open would come back with the sheet, and hide the composer the question is in.
+      pointElsewhere();
+      openSheet('tutor');
+    } else setTutorOpen(true);
   };
 
   // Open one of the user's sounds: it replaces the panel, as choosing a library sound does. One the synth has moved on
@@ -2846,7 +3009,9 @@ function Synth({
     if (replayRiff.current) stopRiff();
   }, [stopRiff]);
   const setStep = (k: number | null, how?: StepHow) => {
+    hushTutor.current();
     setLitFor(synthId);
+    if (k != null) pointElsewhere();
     // A full-height Lesson sheet would cover the step's controls: it drops to half, and they scroll into view above it.
     if (small && sheet === 'lesson') setDockSnap('half');
     // The step before this one, to show its moves from: none before a lesson's first step without step 0.
@@ -2967,6 +3132,61 @@ function Synth({
     });
   }, [small, sheet, dockSnap, def, scrollerRef]);
 
+  // Each stop of the tutor's walkthrough is brought into the part of the panel the tutor leaves clear: above its docked
+  // sheet below `lg`; from `lg` up, left of its drawer and above the dock. A panel that fits the page has nothing to
+  // scroll, so it is lent as much room on its right (`guideRoomRef`) as the drawer covers.
+  const guideRoomRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!guide || (small && dockSnap !== 'half')) return undefined;
+    const t = requestAnimationFrame(() => {
+      const svg = frameRef.current?.querySelector('svg');
+      if (!svg) return;
+      const scroller = scrollerRef.current;
+      const drawerEl = small ? null : document.getElementById(TUTOR_DRAWER_ID);
+      // From its width, not its place: it is still sliding in when it has just been opened.
+      const right = drawerEl
+        ? document.documentElement.clientWidth - drawerEl.offsetWidth - TUTOR_DRAWER_EDGE
+        : undefined;
+      if (right !== undefined && scroller && guideRoomRef.current) {
+        const covered = Math.max(0, scroller.getBoundingClientRect().right - right);
+        guideRoomRef.current.style.width = `${covered}px`;
+      }
+      revealOnPanel({
+        svg,
+        scroller,
+        def,
+        ids: guide.ids,
+        areas: guide.spot?.kind === 'areas' ? guide.spot.ids : [],
+        sheetTop: small
+          ? window.innerHeight * (1 - HALF_HEIGHT)
+          : (dockRef.current?.getBoundingClientRect().top ?? window.innerHeight),
+        right,
+      });
+    });
+    return () => cancelAnimationFrame(t);
+  }, [guide, small, dockSnap, def, scrollerRef]);
+
+  // The signal diagram keeps clear of the tutor's drawer, which floats over its right-hand side (t-438): it is drawn in
+  // what is left, and scrolls in it where that is narrow.
+  const routingBackRef = useRef<HTMLDivElement>(null);
+  const besideTutor = routingOn && tutorOpen && !small;
+  useLayoutEffect(() => {
+    const back = routingBackRef.current;
+    if (!back || !besideTutor) return undefined;
+    const measure = () => {
+      const width = document.getElementById(TUTOR_DRAWER_ID)?.offsetWidth ?? 0;
+      const left = document.documentElement.clientWidth - width - TUTOR_DRAWER_EDGE;
+      const covered = Math.max(0, back.getBoundingClientRect().right - left);
+      back.style.setProperty('--routing-covered', `${covered}px`);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => {
+      window.removeEventListener('resize', measure);
+      back.style.removeProperty('--routing-covered');
+    };
+  }, [besideTutor]);
+
   // On a small touch screen a tap on the panel opens the Inspector on what was tapped, in place of the floating card.
   // Not while another sheet is up, and not on the first tap of a cable being plugged in, which the second tap needs.
   // Only a tap that pointed at something: the focus stays on the last thing touched, so a tap on bare panel would
@@ -3008,11 +3228,19 @@ function Synth({
     setDimOn(!dimOn);
   };
   const toggleHeat = () => setHeatOn(!heatOn);
-  const toggleSections = () => {
-    setAreasOn(!areasOn);
+  const showSections = (on: boolean) => {
+    if (on) pointElsewhere();
+    setAreasOn(on);
     setTourOn(false);
     findStore.set(null);
     focusStore.set((f) => (f && f.kind === 'area' ? null : f));
+  };
+  const toggleSections = () => showSections(!areasOn);
+  const showTour = (on: boolean) => {
+    if (on) pointElsewhere();
+    setTourOn(on);
+    setAreasOn(false);
+    findStore.set(null);
   };
   // The Sound Design strip and the lesson card are of the faceplate too, in its colours (t-201).
   const face = useMemo(() => faceRoles(plate, plate2, print), [plate, plate2, print]);
@@ -3108,6 +3336,7 @@ function Synth({
     if (slug === blankSlug) return;
     if (slug && detail.family?.members.some((m) => !m.synthId && m.slug === slug)) {
       switchSeq.current += 1;
+      hushTutor.current();
       stopRiff();
       engine?.send({ type: 'panic' });
       setSoundsOpen(false);
@@ -3204,6 +3433,7 @@ function Synth({
   const toggleAudio = async () => {
     if (!engine) return;
     if (audio === 'on') {
+      hushTutor.current();
       // A Play waiting on a load is not to turn the sound back on once it has loaded.
       queue(null);
       setPlaying(false);
@@ -3265,12 +3495,20 @@ function Synth({
   const shownLinks = ownLesson || !shown ? undefined : detail.soundLinks[shown.id];
   // A synth's videos belong to its databank instruments, so a link suggested under its panel is about one of them.
   const suggestForSynth = detail.instruments.map((i) => ({ kind: 'instrument' as const, ...i }));
+  // A patch the tutor designed, moved on from what its lesson builds, by a refinement or by hand (t-442). Its steps and
+  // words stay as they were designed, as a saved sound's do, and the lesson says so.
+  const lessonMoved =
+    step == null &&
+    !!ownLesson?.ai &&
+    (!openSound || !!savedOpen) &&
+    !samePatch(synthDef, tutorPanel, lessonState(synthDef, ownLesson, null));
   const lesson = shown ? (
     <Lesson
       def={def}
       preset={shown}
       step={step}
       onStep={setStep}
+      moved={lessonMoved}
       mark={ownLesson ? null : (progress.marks?.get(shown.id) ?? null)}
       links={shownLinks}
       suggestLink={suggestForSound}
@@ -3295,23 +3533,13 @@ function Synth({
       />
     </div>
   );
-  const tutor = (
-    <TutorPanel
-      def={synthDef}
-      panel={tutorPanel}
-      designedId={designed && !openSound ? designed.id : null}
-      signedIn={authPending ? null : signedIn}
-      signInHref={signInHref}
-      waitlist={guestWaitlist}
-      setPanel={setTutorPanel}
-      openDesign={openDesign}
-      pattern={seq.pattern}
-      tempo={tempoBpm}
-      setPattern={setTutorPattern}
-      ask={tutorAsk}
-      fill
-    />
-  );
+  // A name in the tutor's walkthrough: the Inspector on it. From `lg` up it opens on the left, clear of the tutor; below, its sheet takes
+  // the tutor's place, and the walkthrough is at the same stop when the tutor is opened again.
+  const inspectFromTutor = (f: Focus) => {
+    focusStore.set(f);
+    if (small) openSheet('inspector');
+    else setCard('inspector');
+  };
   const linkBtn = 'kys-label text-(--kys-accent) underline-offset-2 hover:underline';
   const smallBtn =
     'rounded-md border border-(--kys-line) bg-(--kys-surface) px-2.5 py-1.5 text-(--kys-muted) hover:text-(--kys-text)';
@@ -3341,17 +3569,210 @@ function Synth({
               : !openSound && preset
                 ? 'library'
                 : null;
-  const restoreSound = () => {
-    if (restoreFrom === 'shared' && sharedPanel)
-      glide((s) => ({ ...s, step: null, ...sharedPanel }));
-    else if (restoreFrom === 'saved' && savedOpen)
-      glide((s) => ({ ...s, step: null, values: savedOpen.values, cables: savedOpen.cables }));
-    else if (restoreFrom === 'designed' && designed)
-      glide((s) => ({ ...s, step: null, ...presetState(synthDef, designed.preset) }));
-    else if (restoreFrom === 'sibling' && sibling)
-      glide((s) => ({ ...s, step: null, ...presetState(synthDef, sibling.preset) }));
-    else if (restoreFrom === 'library' && preset) selectPreset(preset.id);
+  // The panel Restore puts back, or null when there is nothing to.
+  const restoreTo = (): PanelState | null => {
+    if (restoreFrom === 'shared') return sharedPanel;
+    if (restoreFrom === 'saved')
+      return savedOpen && { values: savedOpen.values, cables: savedOpen.cables };
+    if (restoreFrom === 'designed') return designed && presetState(synthDef, designed.preset);
+    if (restoreFrom === 'sibling') return sibling && presetState(synthDef, sibling.preset);
+    return restoreFrom === 'library' ? presetState(synthDef, preset) : null;
   };
+  const restoreSound = () => {
+    const to = restoreTo();
+    if (!to) return;
+    if (restoreFrom === 'library' && preset) selectPreset(preset.id);
+    else glide((s) => ({ ...s, step: null, ...to }));
+  };
+
+  // The page as the tutor uses it (t-438): what it may show, play and set, each as the page's own button does it.
+  // As the lesson numbers its steps, from 1; `START_STEP` is step 0.
+  const lessonStep = (k: number) => (k === 0 ? START_STEP : k - 1);
+  const tutorTarget = (a: ReplaceAction): PanelState | null => {
+    if (a.action === 'default_patch') return presetState(synthDef, defaultSound);
+    if (a.action === 'restore_patch') return restoreTo();
+    if (!shown) return null;
+    if (a.action === 'finish_lesson') return lessonState(synthDef, shown, null);
+    if (a.step === 0 && !hasStartStep(shown)) return null;
+    return lessonState(synthDef, shown, lessonStep(a.step));
+  };
+  const tutorPage = useTutorPage({
+    panel: tutorPanel,
+    away: blankMember ? `The ${synthDef.name}’s own panel is not on the page now.` : null,
+    opening: ownSoundPending,
+    reading: () => patchReadings.known(synthDef, tutorPanel, suggestStart),
+    patch:
+      openSound || ownSoundPending
+        ? { from: 'own' }
+        : sharedPanel
+          ? { from: 'shared' }
+          : designed
+            ? { from: 'designed' }
+            : sibling
+              ? { from: 'sibling' }
+              : preset && !isDefaultPatch(preset.id)
+                ? { from: 'library', id: preset.id }
+                : { from: 'default' },
+    lesson:
+      shown && steps.length > 0
+        ? {
+            id: shown.id,
+            steps: steps.length,
+            step: step === null ? null : step === START_STEP ? 0 : step + 1,
+          }
+        : null,
+    views: {
+      routing: routing ? routingOn : null,
+      scope: scopeOpen,
+      sound_map: heatOn,
+      unused_parts: dimOn,
+      live_signal: routing ? liveOn : null,
+      sections: areasOn,
+      tour: tourOn,
+      history: detail.lineage ? lineageOpen : null,
+      limits: limitsOpen,
+      sequencer: seqShown,
+    },
+    small,
+    guided: !!guide,
+    phone: chosenView.shown === 'phone',
+    playing: transportPlaying,
+    tempo: Math.min(
+      MAX_BPM,
+      Math.max(MIN_BPM, (following ? clockIn.clock.bpm : null) ?? seq.pattern.bpm)
+    ),
+    tempoHeld: following
+      ? 'The tempo is your MIDI clock’s while it is followed.'
+      : tempoBpm !== null
+        ? 'This synth’s own tempo knob sets the tempo. Turn it on the panel.'
+        : null,
+    backing: {
+      drums: backing.drums,
+      metronome: backing.metronome,
+      countIn: backing.countIn,
+      match: backing.matched,
+    },
+    fx: () => fxNow.current,
+    show: {
+      routing: (on) => (on === routingOn ? setRoutingOn(on) : flipPanel(on)),
+      scope: setScopeOpen,
+      sound_map: setHeatOn,
+      unused_parts: setDimOn,
+      live_signal: (on) => setLiveOn(on ? 'on' : false),
+      sections: showSections,
+      tour: showTour,
+      history: setLineageOpen,
+      limits: setLimitsOpen,
+      sequencer: (on) => {
+        if (on) openSequencer();
+        else if (small) setSheet((s) => (s === 'sequencer' ? null : s));
+        else setSeqOpen(false);
+      },
+    },
+    uncover: () => setSheet((s) => (s === 'tutor' ? null : s)),
+    pointElsewhere,
+    play: () => void (playsPattern || !shown ? playPattern() : playRiff()),
+    stop: stopRiff,
+    setHold: setHoldMode,
+    setOctave,
+    setTempo: (bpm) => seq.edit((p) => ({ ...p, bpm }), { group: 'bpm' }),
+    setFx: changeRack,
+    setBacking: changeBacking,
+    target: tutorTarget,
+    replace: (a) =>
+      undoable(() => {
+        if (a.action === 'default_patch') selectPreset(defaultSound.id);
+        else if (a.action === 'restore_patch') restoreSound();
+        else {
+          // Shown being made from the step before, as Next step shows it, with the lesson open at it.
+          setStep(a.action === 'finish_lesson' ? null : lessonStep(a.step), 'next');
+          if (chosenView.shown === 'phone') setSheet(null);
+          else openSection('build');
+        }
+      }),
+    sound: {
+      on: () => !!engine?.running,
+      start: ensureAudio,
+      loading,
+      settling,
+      isSettling,
+      note: (n, on) => engine?.send(on ? { type: 'noteOn', n, v: 0.85 } : { type: 'noteOff', n }),
+      isHeld: (n) => downRef.current.has(n) || heldRef.current.has(n),
+    },
+  });
+  // The library patches and patterns the tutor finds (t-440): each goes on as the page's own picker for it puts it on.
+  const tutorPreset = (x: { synthId: string; id: string }) =>
+    x.synthId === synthId
+      ? detail.sounds.find((p) => p.id === x.id)
+      : siblings.find((s) => s.key === `${x.synthId}/${x.id}`)?.preset;
+  const tutorLibrary: LibraryHost = {
+    synthId,
+    panel: tutorPanel,
+    open:
+      openSound || ownSoundPending || sharedPanel || designed
+        ? null
+        : sibling
+          ? sibling.key
+          : preset
+            ? `${synthId}/${preset.id}`
+            : null,
+    noPatch: tutorPage.noPatch,
+    panelOf: (x) => {
+      const p = tutorPreset(x);
+      return p ? presetState(synthDef, p) : null;
+    },
+    loadSound: (x) =>
+      undoable(() =>
+        x.synthId === synthId ? selectPreset(x.id) : openSibling(`${x.synthId}/${x.id}`)
+      ).undo,
+    pattern: seq.pattern,
+    patternId: pickerCurrent,
+    loadPattern: (view) => {
+      const held = loadPattern(view.pattern, {
+        id: null,
+        name: view.name,
+        libraryId: view.id,
+        inspiredBy: styleWordsOf(view.inspiredBy) ?? undefined,
+      });
+      if (!held) return null;
+      riffToPattern();
+      // As a pattern the tutor wrote does: below `lg` the sequencer's sheet would cover the answer.
+      if (!small) {
+        revealRack();
+        setSeqOpen(true);
+      }
+      return { undo: seqUndo };
+    },
+  };
+  const { silence: hush } = tutorPage;
+  useEffect(() => {
+    hushTutor.current = hush;
+  }, [hush]);
+  const tutor = (
+    <TutorPanel
+      def={synthDef}
+      drawn={def}
+      panel={tutorPanel}
+      designedId={designed && !openSound ? designed.id : null}
+      signedIn={authPending ? null : signedIn}
+      signInHref={signInHref}
+      waitlist={guestWaitlist}
+      setPanel={setTutorPanel}
+      openDesign={openDesign}
+      isSilent={isSilent}
+      pattern={seq.pattern}
+      tempo={tempoBpm}
+      setPattern={setTutorPattern}
+      page={tutorPage}
+      library={tutorLibrary}
+      ask={tutorAsk}
+      fill
+      shown={(small ? sheet === 'tutor' : tutorOpen) && !blankMember}
+      pointed={pointed}
+      compact={small && !!guide && dockSnap === 'half'}
+      onInspect={inspectFromTutor}
+    />
+  );
 
   // Shared by the full panel and the phone player, only one of which is on the page once the view is chosen.
   const synthPicker = (
@@ -3391,13 +3812,12 @@ function Synth({
       playing={transportPlaying}
       waiting={waiting}
       position={seq.playing ? seq.position : undefined}
-      onClick={() =>
-        transportPlaying
-          ? stopRiff()
-          : playsPattern || !shown
-            ? void playPattern()
-            : void playRiff()
-      }
+      onClick={() => {
+        hushTutor.current();
+        if (transportPlaying) stopRiff();
+        else if (playsPattern || !shown) void playPattern();
+        else void playRiff();
+      }}
     />
   );
   const keyboard = (
@@ -3468,7 +3888,7 @@ function Synth({
             phoneView.shown === null ? 'kys-view-full flex flex-col gap-5' : 'flex flex-col gap-5'
           }
         >
-          <RotatePrompt onPhonePlayer={phoneView.toPhone} />
+          {!lentPanel && <RotatePrompt onPhonePlayer={phoneView.toPhone} />}
           <div>
             <div className="flex min-w-0 flex-col gap-5">
               {/* The player: the panel on its stage, the lesson as its chapters, the transport, and the keyboard as its deck. */}
@@ -3749,11 +4169,7 @@ function Synth({
                                 tone="start"
                                 on={tourOn}
                                 title={`A guided walk round the ${def.name}: what its words mean, then every section in the order the sound passes through it. It changes nothing on the panel.`}
-                                onClick={() => {
-                                  setTourOn(!tourOn);
-                                  setAreasOn(false);
-                                  findStore.set(null);
-                                }}
+                                onClick={() => showTour(!tourOn)}
                               />
                               <HelpButton title="How to use the panel" items={PANEL_HELP} />
                             </div>
@@ -3779,7 +4195,7 @@ function Synth({
                             <div
                               ref={frameRef}
                               data-testid="panel-frame"
-                              className={`kys-synth-shadow mx-auto ${view.outline ? 'is-outline' : ''} ${lightFace ? 'is-light' : ''}`}
+                              className={`kys-synth-shadow relative mx-auto ${view.outline ? 'is-outline' : ''} ${lightFace ? 'is-light' : ''}`}
                               style={panelFrameStyle(faceView(def), scale)}
                             >
                               <SynthPanel
@@ -3809,11 +4225,18 @@ function Synth({
                                 }}
                                 design={detail.synth.design}
                               />
+                              {guide && !small && (
+                                <div
+                                  ref={guideRoomRef}
+                                  aria-hidden="true"
+                                  className="absolute top-0 left-full h-px"
+                                />
+                              )}
                             </div>
                           </div>
                           {routingOn && routing && (
                             // The back of the faceplate, between its rails: their width (the whole width), colour and ink.
-                            <div className="px-2">
+                            <div ref={routingBackRef} className="px-2">
                               <div className="mx-auto" style={railStyle}>
                                 <RoutingView
                                   def={synthDef}
@@ -4221,9 +4644,11 @@ function Synth({
                     section={card}
                     onClose={closeCard}
                     side={cardSide}
+                    rightTaken={tutorOpen}
                     onSide={() => setCardSide(cardSide === 'right' ? 'left' : 'right')}
                     inspector={inspector}
                     effects={<FxRack fx={fx} onChange={changeRack} inCard />}
+                    moved={lessonMoved}
                     mark={ownLesson || !shown ? null : (progress.marks?.get(shown.id) ?? null)}
                     links={shownLinks}
                     suggestLink={suggestForSound}
@@ -4252,6 +4677,7 @@ function Synth({
                     def={def}
                     notes={detail.notes.unusual}
                     routed={!!routing}
+                    onStop={pointElsewhere}
                     onClose={closeTour}
                   />
                 )}
@@ -4370,7 +4796,20 @@ function Synth({
           </BottomSheet>
           <BottomSheet
             title="Tutor"
-            open={sheet === 'tutor'}
+            open={sheet === 'tutor' && !guide}
+            fallbackFocus={() => barRefs.current.tutor ?? null}
+            onOpenChange={(o) => openSheet(o ? 'tutor' : null)}
+          >
+            <KeptSlot node={tutorNode} className="h-full" />
+          </BottomSheet>
+          {/* Docked while a walkthrough lights the panel, so what it lights shows above it, and can be turned. A sheet of
+              its own: whether one is modal is fixed when it opens. */}
+          <BottomSheet
+            title="Tutor"
+            docked
+            snap={dockSnap}
+            onSnap={setDockSnap}
+            open={sheet === 'tutor' && !!guide}
             fallbackFocus={() => barRefs.current.tutor ?? null}
             onOpenChange={(o) => openSheet(o ? 'tutor' : null)}
           >
@@ -4410,8 +4849,11 @@ function Synth({
         phrase={shown?.phrase ?? null}
         playing={transportPlaying}
         // One transport: what the bar's Play plays, the scope's plays too.
-        onPlay={() => void (playsPattern ? playPattern() : playRiff())}
-        onStop={stopRiff}
+        onPlay={() => {
+          hushTutor.current();
+          void (playsPattern ? playPattern() : playRiff());
+        }}
+        onStop={stopPressed}
         wheel={wheelShown}
         wheelSays={wheelSaid}
         wheelLane={wheelLanePlaying}

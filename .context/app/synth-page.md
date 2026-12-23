@@ -125,6 +125,12 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
 - **The lesson, the tour and the search only point.** They light controls through
   `highlightStore` and `findStore` and open them in the inspector through `focusStore`. Nothing
   but the page changes the panel.
+- **The tutor's walkthrough has a light of its own** (`guideStore`), over the others' while it is open. What draws the
+  panel reads `litStore` and `spotStore`, never `highlightStore` and `findStore` ([the tutor](./tutor.md#walkthroughs)).
+- **The tutor uses the page's own buttons** (t-438) through `useTutorPage`: views, playing, tempo, effects and lesson
+  steps. A control added to the page needs a row in `PAGE_CONTROLS`, or `page-controls.test.tsx` fails
+  ([the tutor](./tutor.md#using-the-page)). While its drawer is open the signal diagram keeps clear of it
+  (`--routing-covered`).
 - **The tutor changes it through the page too.** It hands the page a change the learner applies,
   or a sound it designed, and the page puts it on the panel and hands back what undoes it. A
   designed sound is `designed` in the page: its lesson shows as an open sound's does, until
@@ -527,7 +533,8 @@ icons` (the toggles' icons and LEDs without their words, which stay in their too
   does not block the panel, since it tells you to turn the knobs under it. It can be dragged by its
   header anywhere on the screen, and once moved it floats over the dock and the tutor's drawer (t-202); its grip at the
   bottom right sizes it, by pointer or the arrow keys, down to 280×180, the size kept when ⇆ docks it again (t-203).
-  ⇆ docks it on the other side (`kys.cardSide`). On a step that moves something, the panel sections its controls and
+  ⇆ docks it on the other side (`kys.cardSide`). While the tutor's drawer is open it docks on the left, with
+  the kept side unchanged, since the drawer covers a card on the right. On a step that moves something, the panel sections its controls and
   jacks are in are lit (`lessonAreaStore`, drawn by `LessonAreaLayer`) and the card stands beside them, on the side
   with more room, at its docked height, or at the far edge when it fits on neither side; only the pieces in the card's
   own height count, since a modular or compact layout splits a section across rows (t-297 on the Model D, every synth

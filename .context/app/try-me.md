@@ -86,6 +86,7 @@ What a guest in try-me gets, reader by reader:
 | -------------------------------------------------- | -------------------------------- | ----------------------------------------------------- |
 | `GET /api/v1/synths`                               | Its entry, ticked sounds counted | Flagged `comingSoon: true`, nothing about sounds      |
 | `GET /api/v1/synths/:id`, the synth page           | Only its ticked sounds           | API: 404. Page: the teaser (`ComingSoon`)             |
+| `GET /api/v1/synths/sounds/search`                 | Only its ticked sounds           | Nothing, as for a synth that does not exist           |
 | `?sound=` naming an unticked sound                 | Opens on its first ticked sound  | The teaser                                            |
 | Families (`GET /api/v1/synths/families`, toggle)   | Served                           | Its members left out                                  |
 | Shared sounds (`/s/`, its API), Explore, profiles  | Served                           | Hidden with the synth; `/s/` shows the synth's teaser |

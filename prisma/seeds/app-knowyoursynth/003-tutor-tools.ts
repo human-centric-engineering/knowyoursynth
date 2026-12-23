@@ -54,6 +54,48 @@ export const TUTOR_TOOL_ROWS: Record<
       "Looks up a synth's controls, jacks and legal values from its definition, whole or by section. Read-only.",
     executionHandler: 'DescribeSynthCapability',
   },
+  explain_signal: {
+    name: 'Tutor: explain the signal path',
+    description:
+      'Reads how the sound travels through the panel as it is patched: the parts in use in order, what each is doing, what modulates what, the cables, and the idle parts. Read-only.',
+    executionHandler: 'ExplainSignalCapability',
+  },
+  get_unusual_notes: {
+    name: 'Tutor: what is unusual about the synth',
+    description:
+      "Reads the catalogue's “Unusual on…” notes for the synth the learner has open, with its parts in signal order. Read-only.",
+    executionHandler: 'GetUnusualNotesCapability',
+  },
+  show_on_panel: {
+    name: 'Tutor: show on the panel',
+    description:
+      'Lights controls, jacks, sections and cables on the learner’s panel, one stop or a walkthrough of up to eight, checked against the synth. It changes no control, cable or sound.',
+    executionHandler: 'ShowOnPanelCapability',
+  },
+  use_page: {
+    name: 'Tutor: use the page',
+    description:
+      'Uses the synth page’s views and controls from a closed list: show a view, play and stop, tempo, effects. Anything that replaces the patch waits for the learner to press it. It cannot save, share or delete.',
+    executionHandler: 'UsePageCapability',
+  },
+  find_sounds: {
+    name: 'Tutor: find a library patch',
+    description:
+      "Searches the app's own library patches by words, category and level, for the synth that is open first, and returns up to six. No user's own or published patches. Read-only.",
+    executionHandler: 'FindSoundsCapability',
+  },
+  read_sound: {
+    name: 'Tutor: read a library patch',
+    description:
+      "Reads how one of the app's own library patches is made: the settings and cables that differ from the Default patch, and what each is for. No user's own or published patches. Read-only.",
+    executionHandler: 'ReadSoundCapability',
+  },
+  find_patterns: {
+    name: 'Tutor: find a library pattern',
+    description:
+      'Searches the public pattern library by words, role, tempo and inspiration, ranked for the sound on the panel when asked, and returns up to six. Read-only.',
+    executionHandler: 'FindPatternsCapability',
+  },
   propose_panel_change: {
     name: 'Tutor: propose a panel change',
     description:
@@ -69,14 +111,20 @@ export const TUTOR_TOOL_ROWS: Record<
   get_pattern: {
     name: 'Tutor: read the pattern',
     description:
-      'Reads the pattern open in the sequencer, as the tutor route passed it, as its settings and one line per step that holds notes. Read-only.',
+      'Reads the pattern open in the sequencer, as the tutor route passed it, as its settings, one line per step that holds notes and one per mod lane. Read-only.',
     executionHandler: 'GetPatternCapability',
   },
   propose_pattern: {
     name: 'Tutor: propose a pattern',
     description:
-      'Proposes a pattern for the sequencer, new or an edit to the open one, checked against the pattern rules. The learner applies it; the tool changes nothing.',
+      'Proposes a pattern for the sequencer, new or an edit to the open one: steps, two parts, mod lanes, effects and a beat, checked against the pattern rules and the synth. The learner applies it; the tool changes nothing.',
     executionHandler: 'ProposePatternCapability',
+  },
+  choose_drums: {
+    name: 'Tutor: choose the drums',
+    description:
+      'Sets the beat that plays along with the pattern, one of the sequencer’s sixteen, Match or off, and the metronome and count-in, on the learner’s page. It saves nothing on the server.',
+    executionHandler: 'ChooseDrumsCapability',
   },
   search_databank: {
     name: 'Tutor: search the databank',
@@ -99,9 +147,13 @@ const unit: SeedUnit = {
     '../../../lib/app/synths/contract.ts',
     // propose_pattern's definition advertises the pattern model's limits and lists.
     '../../../lib/app/sequencer/pattern.ts',
+    // choose_drums and propose_pattern list the beats.
+    '../../../lib/app/sequencer/drums.ts',
     '../../../lib/app/bank/read.ts',
-    // search_databank's definition advertises its MAX_QUERY_LENGTH.
+    // search_databank, find_sounds and find_patterns advertise its MAX_QUERY_LENGTH.
     '../../../lib/app/bank/search.ts',
+    // find_patterns lists the roles.
+    '../../../lib/app/patterns/library-roles.ts',
   ],
   async run({ prisma, logger }) {
     for (const tool of TUTOR_TOOLS) {

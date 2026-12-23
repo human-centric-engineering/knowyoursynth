@@ -1,5 +1,13 @@
 import { z } from 'zod';
-import { hasCable, readPanel, refusal, type Problem, type TutorPanel } from '@/lib/app/tutor/panel';
+import {
+  cableName,
+  cableNotIn,
+  hasCable,
+  readPanel,
+  refusal,
+  type Problem,
+  type TutorPanel,
+} from '@/lib/app/tutor/panel';
 import { controlMap, displayName, formatValue } from '@/lib/app/synths/lib/patch';
 import { CablePairSchema, checkCables, checkSettings } from '@/lib/app/synths/validate';
 import type { CablePair, ControlValue, ControlValues } from '@/lib/app/synths/contract';
@@ -54,8 +62,6 @@ export interface ProposalData {
   changes: ProposedControl[];
 }
 
-const cableName = ([from, to]: CablePair) => `${from} > ${to}`;
-
 /**
  * `propose_panel_change`: a change set the learner may apply, checked against the synth and the panel that was sent.
  *
@@ -72,7 +78,7 @@ export class ProposePanelChangeCapability extends BaseCapability<Args, ProposalD
   readonly functionDefinition: CapabilityFunctionDefinition = {
     name: 'propose_panel_change',
     description:
-      'Propose a change to the panel for the learner to apply: controls to set, and cables to add or remove. Use only control ids, jack ids and legal values that describe_synth showed you. Every id and value is checked against the synth and the current panel; if anything is wrong the whole proposal is refused with the reason, so fix what it names and call again. Nothing changes until the learner applies it.',
+      'Propose a change to the panel for the learner to apply: controls to set, and cables to add or remove. Use only control ids, jack ids and legal values that describe_synth showed you. If anything is wrong the whole proposal is refused. Nothing changes until the learner applies it.',
     parameters: {
       type: 'object',
       additionalProperties: false,
@@ -145,9 +151,7 @@ export class ProposePanelChangeCapability extends BaseCapability<Args, ProposalD
       else if (!hasCable(cables, cable))
         problems.push({
           path: `removeCables.${i}`,
-          message: hasCable(cables, [cable[1], cable[0]])
-            ? `Cable ${cableName(cable)} is not in; write it [output, input], as [${cable[1]}, ${cable[0]}]`
-            : `Cable ${cableName(cable)} is not in`,
+          message: cableNotIn(cables, cable),
         });
     });
     if (problems.length)

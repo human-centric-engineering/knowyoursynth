@@ -1,11 +1,11 @@
 /**
  * Rules every tutor tool keeps, checked across the registered set so a new tool is held to them without anyone
  * remembering to add a test: no tool takes a user from its arguments or reads one from the context, and the set the
- * dispatcher registers is the set the agent is bound to. One exception, named below: `web_search` reads the caller's
- * daily allowance, because each search counts against it; `web-search.test.ts` holds it to that and no more.
+ * dispatcher registers is the set the agent is bound to. The exceptions are named below, each with
+ * its reason and the test that holds it to that and no more.
  *
  * FORK NOTE — this reads the real `lib/app/capabilities.ts` on purpose: a mock would hold the rules to a list of its own
- * and let a new tool slip past them. Adding or removing a tutor tool in that seam fails "are the eight in the plan"
+ * and let a new tool slip past them. Adding or removing a tutor tool in that seam fails "are the ones in the plan"
  * until the expected slugs here are updated; the rules then cover the new tool without another test.
  *
  * @see lib/app/tutor/tools.ts · lib/app/capabilities.ts
@@ -16,10 +16,18 @@ const mockRegister = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/orchestration/capabilities/registry', () => ({
   registerAppCapability: mockRegister,
 }));
-// `search_databank` reads the databank: the seed's own rows, in memory (`tests/helpers/bank-db.ts`).
+// `search_databank` reads the databank and `get_unusual_notes` the catalogue: the seed's own rows, in memory.
 vi.mock('@/lib/db/client', async () => {
   const { bankDb } = await import('@/tests/helpers/bank-db');
-  return { prisma: bankDb() };
+  const { modelDRows } = await import('@/tests/helpers/model-d-detail');
+  const synthNote = { findMany: () => Promise.resolve(modelDRows().noteRows) };
+  // `find_sounds` and `find_patterns` search the library: here, one patch and one pattern.
+  const { librarySearchDb, patchRow, patternRow, resetLibrary, store } =
+    await import('@/tests/helpers/library-search-db');
+  resetLibrary();
+  store.patches = [patchRow('model-d', 'tide')];
+  store.patterns = [patternRow('patdub00000000000000001', 'Dub', 'bass_line')];
+  return { prisma: { ...bankDb(), ...librarySearchDb, synthNote } };
 });
 
 import { initAppCapabilities } from '@/lib/app/capabilities';
@@ -36,6 +44,13 @@ const PATTERN = testPattern();
 const GOOD_ARGS: Record<string, unknown> = {
   get_panel: {},
   describe_synth: { section: 'filter' },
+  explain_signal: { stage: 'filter' },
+  get_unusual_notes: {},
+  show_on_panel: { stops: [{ title: 'Cutoff', text: 'Turn it.', controls: ['filter.cutoff'] }] },
+  use_page: { actions: [{ action: 'play' }] },
+  find_sounds: { category: 'pad' },
+  read_sound: { id: 'tide' },
+  find_patterns: { role: 'bass_line' },
   propose_panel_change: { set: { 'filter.cutoff': -1 } },
   design_sound: {
     name: 'Test',
@@ -48,6 +63,7 @@ const GOOD_ARGS: Record<string, unknown> = {
   },
   get_pattern: {},
   propose_pattern: { start: 'open', steps: [{ step: 3, notes: [{ note: 43, gate: 1 }] }] },
+  choose_drums: { drums: 'electro' },
   search_databank: { query: 'Vangelis' },
   web_search: { query: 'Vangelis Blade Runner' },
 };
@@ -56,23 +72,35 @@ const GOOD_ARGS: Record<string, unknown> = {
 const READS_THE_CALLER = new Set([
   // Counts each search against the caller's daily allowance (D12): web-search.test.ts.
   'web_search',
+  // Only whether there is one: nobody is held to what a guest may play (t-440): find-library.test.ts.
+  'find_sounds',
+  // The same, so it reads nothing that search would not find (t-442): read-sound.test.ts.
+  'read_sound',
 ]);
 
 // Widened to the base class: each tool's own argument type is checked by its own test.
 const tools = TUTOR_TOOLS.map((t): readonly [string, BaseCapability] => [t.slug, t]);
 
 describe('the tutor tools', () => {
-  it('are the eight in the plan, and the ones the agent is bound to', () => {
+  it('are the ones in the plan, and the ones the agent is bound to', () => {
     expect(TUTOR_TOOLS.map((t) => t.slug)).toEqual([...TUTOR_TOOL_SLUGS]);
     expect([...TUTOR_TOOL_SLUGS].sort()).toEqual(
       [
+        'choose_drums',
         'describe_synth',
         'design_sound',
+        'explain_signal',
+        'find_patterns',
+        'find_sounds',
         'get_panel',
         'get_pattern',
+        'get_unusual_notes',
         'propose_panel_change',
         'propose_pattern',
+        'read_sound',
         'search_databank',
+        'show_on_panel',
+        'use_page',
         'web_search',
       ].sort()
     );

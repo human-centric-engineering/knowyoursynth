@@ -317,6 +317,16 @@ describe('routingProblems', () => {
     ]);
   });
 
+  it('refuses a mute or a raise by a jack that is not there, and a raise by an output', () => {
+    const out = def.jacks.find((j) => j.dir === 'out')?.id ?? '';
+    expect(
+      edit((r) => {
+        edge(r, 'c22').mutedBy = ['j.nope'];
+        edge(r, 'c40').raisedBy = out;
+      })
+    ).toEqual(['edge c22: no jack j.nope', `edge c40: ${out} is not an input`]);
+  });
+
   it('refuses two normals broken by the same jack', () => {
     expect(
       edit((r) => {

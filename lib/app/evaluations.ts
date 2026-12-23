@@ -35,7 +35,7 @@
 import { TUTOR_GRADERS } from '@/lib/app/tutor/evals/graders';
 import { registerGrader } from '@/lib/orchestration/evaluations/graders/registry';
 
-/** Know Your Synth: the tutor's four graders (`f-tutor-knowledge` t-61, `.context/app/tutor.md`). */
+/** Know Your Synth: the tutor's graders (`f-tutor-knowledge` t-61, `.context/app/tutor.md`). */
 export function initAppGraders(): void {
   TUTOR_GRADERS.forEach((grader) => registerGrader(grader));
 }

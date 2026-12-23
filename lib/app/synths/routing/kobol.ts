@@ -5,8 +5,8 @@
  *
  * Where the definition says more than the spec, it decides. The LFO reaches the mod bus and both pulse widths at LFO
  * VOLUME squared, as `toEngine()` scales it, so the LFO goes dark at VOLUME 0 (its default) unless a cable takes it
- * elsewhere. CV IN adds to the MIDI pitch, and every CV input adds to its knob. The VCO 2 OUT insert, which takes
- * VCO 2 out of its VCA in `toEngine()`, is an output jack, so it cannot break `c21`, which is drawn fixed. The noise
+ * elsewhere. CV IN adds to the MIDI pitch, and every CV input adds to its knob, so a cable in either VOLUME jack opens
+ * a VCA its knob has shut (`c22`, `c23`). A cable in VCO 2 OUT takes VCO 2 out of its VCA (`c21`). The noise
  * generator and the voltage processor reach the sound only by cable, as the spec says; the voltage processor makes
  * its own signal (the +10 V on IN 1 with nothing patched).
  */
@@ -262,9 +262,23 @@ export const routing: SynthRouting = {
       when: { id: 'vco2.sync', eq: true },
     },
     { id: 'c20', from: 'vco1', to: 'vca1', signal: 'audio' },
-    { id: 'c21', from: 'vco2', to: 'vca2', signal: 'audio' },
-    { id: 'c22', from: 'vca1', to: 'vcf', signal: 'audio', levels: ['vca1.level'] },
-    { id: 'c23', from: 'vca2', to: 'vcf', signal: 'audio', levels: ['vca2.level'] },
+    { id: 'c21', from: 'vco2', to: 'vca2', signal: 'audio', mutedBy: ['j.vco2Out'] },
+    {
+      id: 'c22',
+      from: 'vca1',
+      to: 'vcf',
+      signal: 'audio',
+      levels: ['vca1.level'],
+      raisedBy: 'j.vco1Vol',
+    },
+    {
+      id: 'c23',
+      from: 'vca2',
+      to: 'vcf',
+      signal: 'audio',
+      levels: ['vca2.level'],
+      raisedBy: 'j.vco2Vol',
+    },
     {
       id: 'c24',
       from: 'ads2',

@@ -8,6 +8,7 @@
  */
 
 import { planCatalogue } from '@/lib/app/catalogue/seed';
+import type { Preset } from '@/lib/app/synths/contract';
 import { loadCatalogueData } from '@/prisma/seeds/app-knowyoursynth/catalogue-data';
 
 let data: ReturnType<typeof loadCatalogueData> | undefined;
@@ -15,6 +16,10 @@ let planned: ReturnType<typeof planCatalogue> | undefined;
 
 /** The seed data, read and validated once per test module. */
 export const catalogueData = () => (data ??= loadCatalogueData());
+
+/** A synth's seeded patches. The seed's own tests hold each one to the contract, so they are typed here, not parsed. */
+export const seededPatches = (synthId: string): Preset[] =>
+  (catalogueData().sounds.find((s) => s.synth === synthId)?.sounds ?? []) as unknown as Preset[];
 
 const none = (): StoredSoundPattern[] => [];
 
