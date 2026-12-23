@@ -11,6 +11,7 @@ import {
   readPageActions,
   withEffects,
 } from '@/components/app/tutor/page-actions';
+import type { PageAction } from '@/lib/app/tutor/page-actions';
 import { synth, testPage } from '@/tests/helpers/tutor';
 
 const def = synth('model-d');
@@ -50,6 +51,29 @@ describe('how an action is said', () => {
       'Go to step 3, then play'
     );
     expect(actionLabel({ action: 'set_octave', octave: 1 })).toBe('Set the octave to +1');
+  });
+
+  it.each<[PageAction, string, string]>([
+    [{ action: 'open', view: 'scope' }, 'Show the scope', 'Showing the scope'],
+    [
+      { action: 'close', view: 'tour' },
+      'Put away the orientation tour',
+      'Put away the orientation tour',
+    ],
+    [{ action: 'go_to_step', step: 2 }, 'Go to step 2', 'At step 2'],
+    [{ action: 'finish_lesson' }, 'Go to the finished patch', 'At the finished patch'],
+    [{ action: 'default_patch' }, 'Put the Default patch on', 'The Default patch is on the panel'],
+    [{ action: 'restore_patch' }, 'Restore the patch', 'The patch is back as it was'],
+    [{ action: 'play' }, 'Play', 'Playing'],
+    [{ action: 'stop' }, 'Stop', 'Stopped'],
+    [{ action: 'play_notes', notes: [60, 64], seconds: 1 }, 'Play C4 E4', 'Played C4 E4'],
+    [{ action: 'set_hold', on: false }, 'Turn Hold off', 'Hold off'],
+    [{ action: 'set_octave', octave: -1 }, 'Set the octave to -1', 'Octave -1'],
+    [{ action: 'set_tempo', bpm: 90 }, 'Set the tempo to 90 BPM', 'Tempo 90 BPM'],
+    [{ action: 'set_effects', on: false }, 'Turn the effects off', 'Effects on: chorus'],
+  ])('says %j on its button, and once done', (action, before, after) => {
+    expect(actionLabel(action)).toBe(before);
+    expect(actionSaid(action, { ...fx, on: true })).toBe(after);
   });
 
   it('names the effects that are on once set', () => {

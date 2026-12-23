@@ -4,11 +4,11 @@
  * Every control the synth page offers is the tutor's or the visitor's (t-438).
  *
  * The page is rendered as a visitor meets it, at each width and with what opens from it open, and every control found is
- * looked up in `PAGE_CONTROLS`. One in neither list fails here: give it a row in `lib/app/tutor/page-actions.ts`, covered
+ * looked up in `PAGE_CONTROLS`. What a menu, dialog or form holds is found by opening everything that says it opens. One in neither list fails here: give it a row in `lib/app/tutor/page-actions.ts`, covered
  * by a tutor tool or left to the visitor with the reason. A row no control matches fails too, so the list stays the page's.
  *
  * Left out, as what the controls act on rather than controls of the page: the panel's own drawing (the tutor sets it with
- * `propose_panel_change`), the lists of patches and videos, the lesson's own words, and the tutor itself.
+ * `propose_panel_change`), the lists of patches and videos, the choices in a select, the lesson's own words, and the tutor itself.
  *
  * @see lib/app/tutor/page-actions.ts
  */
@@ -121,17 +121,20 @@ const detail: SynthDetail = {
 };
 
 const CONTROLS =
-  'button, a[href], input, select, textarea, [role="button"], [role="slider"], [role="switch"], [role="tab"]';
-/** The panel's drawing, on the page and on a phone, the diagram's blocks, and the tutor. */
+  'button, a[href], input, select, textarea, [role="button"], [role="slider"], [role="switch"], [role="tab"], [role^="menuitem"], [role="radio"], [role="checkbox"]';
+/** What says it opens something, or has it shut. */
+const OPENERS = '[aria-haspopup], [aria-expanded="false"]';
+/** The panel's drawing, on the page and on a phone, the diagram's blocks, the controls the scope lists, and the tutor. */
 const NOT_THE_PAGE =
-  '[data-testid="panel-frame"], .kys-hit, .kys-tray-name, .kys-route-block, #tutor, [aria-label="Tutor"]';
-/** What the fixture puts in the page's lists: its patches, a tag, and the author of the shared one. */
-const DATA = [/^Open bass Beginner/, /^Night bass/, /^bass$/, /^@patchwork$/];
+  '[data-testid="panel-frame"], [title="Show this control on the panel"], .kys-hit, .kys-tray-name, .kys-route-block, #tutor, [aria-label="Tutor"]';
+/** What the fixture puts in the page's lists: its patches, a tag, the author of the shared one, and the synth. */
+const DATA = [/^Model D Behringer/, /^Open bass Beginner/, /^Night bass/, /^bass$/, /^@patchwork$/];
 
 /** Every control on the page now, as `[where, name]`. */
 const controls = (): [string, string][] =>
   [...document.querySelectorAll(CONTROLS)]
-    .filter((el) => !el.closest(NOT_THE_PAGE))
+    // An open modal hides the rest of the page, which was looked at before it opened.
+    .filter((el) => !el.closest(NOT_THE_PAGE) && !el.closest('[aria-hidden="true"]'))
     .map((el): [string, string] => [
       el.closest('.kys-rack, .kys-seq') ? 'sequencer' : 'page',
       computeAccessibleName(el),
@@ -214,7 +217,26 @@ const open = async (over: Partial<SynthPageProps> = {}) => {
   await settle();
   look();
 };
-const next = () => {
+/** Opens every menu, dialog and form the page now says it has, and what opens from those, a look at each. */
+async function openEverything() {
+  const tried = new Set<string>();
+  for (;;) {
+    const opener = [...document.querySelectorAll(OPENERS)].find(
+      (el) => !el.closest(NOT_THE_PAGE) && !tried.has(computeAccessibleName(el))
+    );
+    if (!opener) return;
+    tried.add(computeAccessibleName(opener));
+    fireEvent.click(opener);
+    await settle();
+    look();
+    // A modal hides the other openers until it is closed.
+    if (document.querySelector('[role="dialog"][data-state="open"]'))
+      fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' });
+    await settle();
+  }
+}
+const next = async () => {
+  await openEverything();
   cleanup();
   window.localStorage.clear();
 };
@@ -245,28 +267,33 @@ async function walkThePage() {
   press('Play');
   await settle();
   look();
+  press('Big view ›');
+  press('What is not modelled ›');
+  press('History ›');
 
   // Signed in, on a patch of their own, then on someone else's.
-  next();
+  await next();
   auth.signedIn = true;
   await open();
   press(/^Choose a patch/);
   press(/^Night bass/);
   await settle();
   look();
-  next();
+  press('Publish…');
+  await next();
   await open({ shared: SHARED });
+  press(/^Report/);
 
   // On a small screen, then a phone.
-  next();
+  await next();
   matching(SMALL_QUERY, '(max-width: 639px)');
   await open();
   press('View layers over the panel');
   press('Display settings');
-  next();
+  await next();
   matching(SMALL_QUERY, PHONE_PLAYER_QUERY, '(max-width: 639px)');
   await open();
-  cleanup();
+  await next();
   vi.restoreAllMocks();
 }
 

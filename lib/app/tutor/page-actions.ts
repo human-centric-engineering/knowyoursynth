@@ -149,7 +149,7 @@ const CHANGE = 'propose_panel_change';
 
 /**
  * Every control around the panel. What the panel itself draws is not listed: `propose_panel_change` sets its controls and
- * cables. Nor are the rows of a list (the library's patches), which are what a control opens.
+ * cables. Nor are the rows of a list (the library's patches) or the choices in a select, which are what a control opens.
  */
 export const PAGE_CONTROLS: readonly PageControl[] = [
   // Views
@@ -182,6 +182,11 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
     action: 'open',
     view: 'scope',
   },
+  {
+    what: 'How the big view draws the trace',
+    names: [/^[1248]$/, /^×[1248]$/, 'Trails', 'Harmonics behind', 'Freeze'],
+    user: LOOK,
+  },
   { what: 'The sequencer', names: ['Sequencer'], action: 'open', view: 'sequencer' },
 
   // The patch and its lesson
@@ -206,8 +211,8 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
   },
 
   // Playing
-  { what: 'Play', names: ['Play'], action: 'play' },
-  { what: 'Stop', names: ['Stop'], action: 'stop' },
+  { what: 'Play', names: ['Play', '▶ Play'], action: 'play' },
+  { what: 'Stop', names: ['Stop', '■ Stop'], action: 'stop' },
   { what: 'The piano’s keys', names: [/^Note \d+$/], action: 'play_notes' },
   { what: 'Hold', names: ['Hold'], action: 'set_hold' },
   { what: 'The octave', names: ['Octave down', 'Octave up'], action: 'set_octave' },
@@ -221,7 +226,7 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
     names: ['Mute', 'Unmute', 'Starting…', 'Sound unavailable'],
     user: 'A browser starts the sound only from the visitor’s own press.',
   },
-  { what: 'MIDI', names: ['MIDI'], user: DEVICE },
+  { what: 'MIDI', names: ['MIDI', 'Connect MIDI'], user: DEVICE },
   {
     what: 'The effects rack',
     names: [
@@ -243,7 +248,7 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
   },
   {
     what: 'The rack’s card',
-    names: ['Effects'],
+    names: ['Effects', 'Effects rack'],
     user: 'Shows the rack’s knobs. The tutor sets the rack without it.',
   },
 
@@ -265,14 +270,53 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
     user: ACCOUNT,
   },
   {
+    what: 'The forms those open',
+    names: [
+      'Name',
+      'Notes (optional)',
+      'Save as new',
+      'Rename',
+      'Add a link',
+      'Save links',
+      'Delete it',
+      'Keep it',
+      'Choose a username',
+      'Cancel',
+    ],
+    user: ACCOUNT,
+  },
+  {
     what: 'Report',
-    names: [/^Report/],
+    names: [
+      /^Report/,
+      'Offensive or hateful',
+      "It's someone else's patch",
+      'Spam',
+      'Something else',
+      'Anything to add (optional)',
+      'Send report',
+    ],
     user: 'A complaint about a person’s work is a person’s to make.',
   },
   { what: 'Sign in', names: ['Sign in'], user: 'Only the visitor can sign in.' },
   {
     what: 'Another synth',
-    names: [/^Synth /],
+    names: [
+      /^Synth /,
+      'Find a synth',
+      'Advanced',
+      'Synths that play',
+      'All synths ever made',
+      'Name A–Z',
+      'Maker',
+      'Lineage',
+      'A–Z',
+      'Newest',
+      'Oldest',
+      /^(mono|poly|paraphonic|modular|semi-modular|module|sequencer)$/,
+      'Panel thumbnails',
+      'Reset to the site’s settings',
+    ],
     user: 'Leaves the page, and with it the conversation about this synth.',
   },
 
@@ -283,9 +327,25 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
     names: ['Inspector'],
     user: 'Follows what the visitor points at. The tutor lights a control with show_on_panel, and its name opens this.',
   },
-  { what: 'The Lesson', names: ['Learn sound design', 'Lesson'], user: PLACE },
+  {
+    what: 'The Lesson',
+    names: ['Learn sound design', 'Lesson', 'How it works', /^Build it /],
+    user: PLACE,
+  },
   { what: 'About', names: ['About ›', 'About'], user: HELP },
-  { what: 'Help', names: ['How to use the panel', 'How to play sounds'], user: HELP },
+  {
+    what: 'Help',
+    names: [
+      'How to use the panel',
+      'How to play sounds',
+      'What the trace is showing',
+      'How to read the harmonics graph',
+      'What this list is and how it is worked out',
+      'Playing notes from here',
+      'More information',
+    ],
+    user: HELP,
+  },
   {
     what: 'How the panel is drawn',
     names: ['Hardware', 'Outline', 'Display settings'],
@@ -299,7 +359,7 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
   },
   { what: 'Full screen', names: [/full screen/i], user: LOOK },
   { what: 'The piano', names: ['Piano'], user: LOOK },
-  { what: 'The harmonics strip', names: ['Show harmonics'], user: LOOK },
+  { what: 'The harmonics strip', names: ['Show harmonics', 'Hide'], user: LOOK },
   { what: 'The menu of layers', names: ['View layers over the panel'], user: PLACE },
   {
     what: 'The full panel, on a phone',
@@ -324,6 +384,8 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
       /^Move the card to the /,
       'Close the card',
       'Resize the card',
+      /^Close (Library|Lesson|Inspector|Tutor)$/,
+      /^Make (Lesson|Inspector) taller$/,
     ],
     user: PLACE,
   },
@@ -379,6 +441,10 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
       'Randomise',
       'Mutate',
       'Copy, paste and clear',
+      'Copy step',
+      'Copy page',
+      'Paste step',
+      'Clear',
     ],
     tool: PATTERN,
   },
@@ -400,7 +466,7 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
   {
     in: 'sequencer',
     what: 'The pattern libraries',
-    names: [/^Choose what Play plays /, /’s patterns$/, 'Library'],
+    names: [/^Choose what Play plays /, /’s patterns$/, 'Library', 'Search the patterns', 'Synth'],
     user: LIBRARY,
   },
   {

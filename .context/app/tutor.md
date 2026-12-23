@@ -742,9 +742,10 @@ screen, the piano, the harmonics, the magnifier, help).
   view on, so the learner is told to press Full panel. Rejected: switching the view for them, which is a choice the page
   remembers.
 
-`page-controls.test.tsx` renders the page signed in and out, at three widths, with what opens from it open, and looks every
-control up in `PAGE_CONTROLS`. It leaves out the panel's own drawing, the rows of lists and what is inside a menu or
-dialog it does not open, so put those in the list by hand.
+`page-controls.test.tsx` renders the page signed in and out, at three widths, and looks every control up in
+`PAGE_CONTROLS`. It opens everything marked `aria-haspopup` or `aria-expanded`, so what a menu, dialog or form holds is
+looked up too. It leaves out the panel's own drawing, the rows of lists and the choices in a select. A dialog whose button
+carries neither mark is opened by name in the test (the scope, History, not modelled, Publish, Report): add a new one there.
 
 **Adding an action:** add it to `PageActionSchema`, give its control the action in `PAGE_CONTROLS`, say it in
 `actionLabel` and `actionSaid`, and do it in `useTutorPage`'s `run`. One that loses something the learner made belongs

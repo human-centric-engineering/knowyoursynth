@@ -303,6 +303,21 @@ describe('what is done as it arrives', () => {
     expect(within(screen.getByRole('dialog')).getAllByText(title).length).toBeGreaterThan(0);
   });
 
+  it('opens the scope’s big view once, and puts it away', async () => {
+    page();
+    const dialog = () => document.querySelector('dialog[aria-labelledby="scope-h"]');
+    expect(dialog()?.hasAttribute('open')).toBe(false);
+    answer(use({ action: 'open', view: 'scope' }));
+    await ask();
+    expect(dialog()?.hasAttribute('open')).toBe(true);
+    expect(done()).toEqual(['Showing the scope']);
+
+    answer(use({ action: 'close', view: 'scope' }));
+    await ask('Close it');
+    expect(sent()[1].page?.open).toContain('scope');
+    expect(dialog()?.hasAttribute('open')).toBe(false);
+  });
+
   it('gives the panel to the last view asked for', async () => {
     page();
     answer(use({ action: 'open', view: 'sections' }, { action: 'open', view: 'tour' }));
