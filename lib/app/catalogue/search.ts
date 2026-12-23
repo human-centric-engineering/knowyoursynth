@@ -162,9 +162,8 @@ export async function searchSounds(
   const place = (synthId: string) =>
     synthId === places.own ? 0 : places.family.has(synthId) ? 1 : 2;
   // "funky bass" is for a bass before a string part that has one mentioned with it.
-  const kinds = new Set(
-    requestWords(rest).flatMap((w) => CATEGORY_WORDS.get(w.keys.join(' ')) ?? [])
-  );
+  const words = requestWords(rest);
+  const kinds = new Set(words.flatMap((w) => CATEGORY_WORDS.get(w.keys.join(' ')) ?? []));
   const rated = matches.map((m) => {
     const at = {
       place: place(m.entry.synthId),
@@ -178,7 +177,7 @@ export async function searchSounds(
   });
   // Asked for a difficulty and nothing else, only that will do, where there is any.
   const onLevel = rated.filter((m) => !m.offLevel);
-  const wanted = level && onLevel.length && !rated[0].matched.length ? onLevel : rated;
+  const wanted = level && onLevel.length && !words.length ? onLevel : rated;
   const results = wanted
     // The best match first, then the difficulty and the category, then the nearest synth; `sort` keeps the library's order between equals.
     .sort(

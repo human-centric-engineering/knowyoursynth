@@ -14,23 +14,23 @@ const FILLER = new Set(
   (
     'patch preset sound synth pattern something anything thing stuff like learn learning lesson teach practice practise ' +
     'start starting begin play playing try trying use make find get give show recommend suggest help want need look ' +
-    'looking would could should might please friendly me my us some any one good great nice best decent really very quite bit too so just ' +
+    'looking would could should might please friendly me my us some any one good great nice best decent really very quite much bit too so just ' +
     "not nothing no less but if than more most how here i'd i'm i'll i've let's don't isn't doesn't can't"
   ).split(' ')
 );
 
 /** Words written another way than the library's: run together, or a plural `tokens` does not fold. */
-const APART: Record<string, string> = {
-  bassline: 'bass line',
-  basslines: 'bass line',
-  basses: 'bass',
-  brasses: 'brass',
-  fifties: '50s',
-  sixties: '60s',
-  seventies: '70s',
-  eighties: '80s',
-  nineties: '90s',
-};
+const APART = new Map([
+  ['bassline', 'bass line'],
+  ['basslines', 'bass line'],
+  ['basses', 'bass'],
+  ['brasses', 'brass'],
+  ['fifties', '50s'],
+  ['sixties', '60s'],
+  ['seventies', '70s'],
+  ['eighties', '80s'],
+  ['nineties', '90s'],
+]);
 
 /** The words of a text as they are typed, without the marks around them. */
 const typed = (q: string): string[] =>
@@ -38,20 +38,25 @@ const typed = (q: string): string[] =>
     .toLowerCase()
     .replace(/’/g, "'")
     .replace(/\bcan (?=(?:you|i|we)\b)/g, ' ')
+    .replace(/\bsynth wave\b/g, 'synthwave')
     .split(/\s+/)
     .map((raw) => raw.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
     .filter(Boolean);
 
 /** Words that ask for a difficulty, by the patch level they mean: 1 beginner, 2 intermediate, 3 advanced. */
-const LEVEL_WORDS: Record<string, number> = Object.fromEntries(
+const LEVEL_WORDS = new Map(
   [
     'easy easier easiest simple simpler simplest basic basics beginner beginners novice starter first',
     'intermediate',
     'advanced hard harder hardest difficult challenging expert',
-  ].flatMap((words, i) => words.split(' ').map((w) => [w, i + 1]))
+  ].flatMap((words, i) => words.split(' ').map((w) => [w, i + 1] as const))
 );
-/** Where such a word names a sound, a style or a band instead. */
-const NOT_LEVEL = /\b(?:hard(?= (?:sync|techno|house|trance|rock|dance|bop))|simple(?= minds\b))/;
+/**
+ * Where such a word is part of a name instead: the styles, acts and title the patches are credited to. Listed, as
+ * looking for the request in the library would read "simple bass" and "a hard kick" as names too: both are in its text.
+ */
+const NOT_LEVEL =
+  /^(?:hard (?:sync|techno|house|trance|rock|dance|bop)|simple minds|basic channel|easy listening|harder better)$/;
 /** What turns one round: "not too hard". */
 const NOT = new Set(['not', 'nothing', 'no', 'less', "isn't", "don't"]);
 
@@ -61,23 +66,57 @@ export interface LevelAsked {
   said: string;
 }
 
-/** A request's difficulty, taken out of it. Only patches have one, so a word for it is never looked for in their text. */
+/**
+ * A request's difficulty, taken out of it. Only patches have one, so a word for it is never looked for in their text.
+ * "not easy or hard" leaves what is neither. What is left is empty where it says nothing: "for beginners".
+ */
 export function takeLevel(q: string): { asked: LevelAsked | null; rest: string } {
   const words = typed(q);
-  const levels = new Set<number>();
-  const said: string[] = [];
-  const rest = words.filter((word, i) => {
-    const level = Object.hasOwn(LEVEL_WORDS, word) ? LEVEL_WORDS[word] : 0;
-    if (!level || NOT_LEVEL.test(`${word} ${words[i + 1] ?? ''}`)) return true;
-    const not = words.slice(Math.max(0, i - 2), i).some((w) => NOT.has(w));
-    for (const l of [1, 2, 3]) if ((l === level) !== not) levels.add(l);
-    said.push(not ? `not ${word}` : word);
-    return false;
+  const wanted = new Map<string, number>();
+  const unwanted = new Map<string, number>();
+  const taken = new Set<number>();
+  words.forEach((word, i) => {
+    const level = LEVEL_WORDS.get(word);
+    if (!level || NOT_LEVEL.test(`${word} ${words[i + 1] ?? ''}`)) return;
+    const not = [i - 2, i - 1].find((at) => NOT.has(words[at]));
+    const also = /^n?or$/.test(words[i - 1] ?? '') && unwanted.has(words[i - 2]);
+    (not !== undefined || also ? unwanted : wanted).set(word, level);
+    // The "not too" goes with its word, or it would turn the next one round.
+    for (let at = not ?? i; at <= i; at++) taken.add(at);
   });
+  const rest = words.filter((_, i) => !taken.has(i));
+  if (!taken.size) return { asked: null, rest: rest.join(' ') };
+  const off = new Set(unwanted.values());
+  const on = wanted.size ? [...wanted.values()] : [1, 2, 3];
   return {
-    asked: said.length ? { levels, said: [...new Set(said)].join(' or ') } : null,
-    rest: rest.join(' '),
+    asked: {
+      levels: new Set(on.filter((l) => !off.has(l))),
+      said: wanted.size
+        ? [...wanted.keys()].join(' or ')
+        : `not ${[...unwanted.keys()].join(' or ')}`,
+    },
+    rest: rest.some((w) => tokens(w).length) ? rest.join(' ') : '',
   };
+}
+
+const isFiller = (word: string, keys: string[]): boolean =>
+  FILLER.has(word) || (keys.length > 0 && keys.every((k) => FILLER.has(k)));
+
+/** Without what a request says it does not want: "warm pad not too dark" asks for a warm pad. */
+function wantedOf(words: string[]): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < words.length; i++) {
+    const turned =
+      /^(?:not|without)$/.test(words[i]) && !/^(?:just|only)$/.test(words[i + 1] ?? '')
+        ? [i + 1, i + 2, i + 3].find((at) => {
+            const keys = tokens(words[at] ?? '');
+            return keys.length > 0 && !isFiller(words[at], keys);
+          })
+        : undefined;
+    if (turned === undefined) out.push(words[i]);
+    else i = turned;
+  }
+  return out;
 }
 
 /** One word of a request: as it was written, and the pieces every one of which has to be found ("TB-303": tb, 303). */
@@ -94,10 +133,10 @@ export interface RequestWord {
 export function requestWords(q: string, named = false): RequestWord[] {
   const words = new Map<string, RequestWord>();
   let filler = false;
-  for (const word of typed(q)) {
+  for (const word of named ? typed(q) : wantedOf(typed(q))) {
     const decade = /^(?:19)?([5-9]0)'?s$/.exec(word);
-    const keys = decade ? [`${decade[1]}s`] : tokens(APART[word] ?? word);
-    if (!named && (FILLER.has(word) || (keys.length && keys.every((k) => FILLER.has(k))))) {
+    const keys = decade ? [`${decade[1]}s`] : tokens(APART.get(word) ?? word);
+    if (!named && isFiller(word, keys)) {
       filler = true;
       continue;
     }
@@ -106,7 +145,11 @@ export function requestWords(q: string, named = false): RequestWord[] {
     if (!words.has(id)) words.set(id, { word, keys });
   }
   const whole = q.trim().toLowerCase();
-  return words.size || !whole || filler ? [...words.values()] : [{ word: whole, keys: [] }];
+  // Nothing left of "not dark" is a request for anything, not for those words.
+  const turned = !named && typed(q).length > wantedOf(typed(q)).length;
+  return words.size || !whole || filler || turned
+    ? [...words.values()]
+    : [{ word: whole, keys: [] }];
 }
 
 /** A text of an entry, and how much a word found in it counts. */
@@ -132,8 +175,10 @@ const WHOLE_ONLY = new Set(['lead', 'wind', 'line']);
 /** How well a text has a word: 1 as it is, a half in another form, 0 not at all. "bass" is not in "bassoon". */
 function has(found: ReadonlySet<string>, key: string): number {
   if (found.has(key) || (/^\d0s$/.test(key) && found.has(`19${key}`))) return 1;
+  if (key === 'arp') return [...found].some((t) => t.startsWith('arpegg')) ? 0.5 : 0;
   if (key.length < FORMS_FROM || WHOLE_ONLY.has(key)) return 0;
   const stem = key.endsWith('e') ? key.slice(0, -1) : null;
+  if (key.endsWith('ly') && found.has(`${key.slice(0, -1)}e`)) return 0.5;
   for (const t of found)
     if (
       (t.startsWith(key) && ENDINGS.has(t.slice(key.length))) ||
@@ -143,19 +188,36 @@ function has(found: ReadonlySet<string>, key: string): number {
   return 0;
 }
 
+/** The hyphened words of a text run together: "hip-hop" as "hiphop". Not numbers: "1-2" is not 12. */
+const joined = (text: string): string =>
+  text.includes('-')
+    ? text
+        .split(' ')
+        .filter((w) => /[^\W\d_]-|-[^\W\d_]/.test(w))
+        .join(' ')
+        .replaceAll('-', '')
+    : '';
+
+/** The words of a text, a hyphened one both in its pieces and run together, so either way of writing it is found. */
+const wordsOf = (text: string): Set<string> => new Set(tokens(`${text} ${joined(text)}`));
+
 function matchEntry(words: readonly RequestWord[], fields: readonly EntryField[]): WordMatch {
   const read = fields.map((f) => ({
     weight: f.weight,
     lower: f.text.toLowerCase(),
-    found: new Set(tokens(f.text)),
+    found: wordsOf(f.text),
   }));
   const out: WordMatch = { matched: [], missing: [], score: 0 };
   for (const { word, keys } of words) {
+    const whole = tokens(joined(word));
     let best = 0;
     for (const f of read) {
       if (f.weight <= best) continue;
       const well = keys.length
-        ? Math.min(...keys.map((k) => has(f.found, k)))
+        ? Math.max(
+            Math.min(...keys.map((k) => has(f.found, k))),
+            ...whole.map((k) => has(f.found, k))
+          )
         : Number(f.lower.includes(word));
       best = Math.max(best, f.weight * well);
     }

@@ -110,6 +110,23 @@ describe('GET /api/v1/synths/sounds/search', () => {
     expect(r.results[0].reason).toBe('advanced bass · matches bass');
   });
 
+  it('gives only that difficulty when it is all that was asked for', async () => {
+    store.patches = [
+      patchRow('model-d', 'hard-one', { level: 3, blurb: 'Good for a solo' }),
+      patchRow('model-d', 'easy-pad'),
+    ];
+    for (const q of ['easy', 'for beginners', 'something easy']) {
+      const r = await search(`q=${encodeURIComponent(q)}&near=model-d`);
+      expect(ids(r)).toEqual(['model-d/easy-pad']);
+      expect(r.results[0].reason).toMatch(/· matches (easy|beginners)$/);
+    }
+  });
+
+  it('answers for a word an object has of itself', async () => {
+    for (const q of ['constructor', 'toString', '__proto__'])
+      expect((await search(`q=${q}`)).results).toEqual([]);
+  });
+
   it('says it is partial where there is none of the difficulty asked for', async () => {
     const r = await search('q=easy&synth=d-mini');
     expect(r.partial).toBe(true);

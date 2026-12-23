@@ -9,8 +9,8 @@
  * - **A patch goes on as choosing it in the library does**, and a pattern in as the sequencer's picker puts it, so a load
  *   costs and resets what theirs does. A patch for another synth is a link to it there.
  * - **Each load has one Undo**, offered while the page still holds what it loaded. After that the card offers Load again.
- *   Only the last patch loaded has one, and the last pattern, and a patch's is gone for good once another patch is on the
- *   panel, however it got there: put back later, it would restore a panel from before all that.
+ *   Only the last patch loaded has one, and the last pattern. It is gone for good once another patch is on the panel, or
+ *   the sequencer's pattern is another or edited, however that came about: put back later, it would undo all that too.
  * - **A pattern takes a moment to read.** What the learner did meanwhile stands: another press, another patch or an edit
  *   to the sequencer drops it.
  */
@@ -75,8 +75,8 @@ export interface LibraryCards {
 
 interface LoadUndo {
   card: string;
-  /** The patch it put on, as `LibraryHost.open` names it. */
-  patch?: string;
+  /** What it put on, as `LibraryHost.open` or `patternId` names it. */
+  put: string;
   back: () => void;
 }
 
@@ -104,8 +104,14 @@ export function useLibraryCards(host: LibraryHost): LibraryCards {
   const keep = useCallback((kind: Found['kind'], undo: LoadUndo | undefined) => {
     setUndos((was) => ({ ...was, [kind]: undo }));
   }, []);
-  // Read as it renders, so a patch put on and back again between two looks at a card cannot bring its Undo back.
-  if (undos.sound && host.open !== undos.sound.patch) setUndos({ ...undos, sound: undefined });
+  // Read as it renders, so what is put on and back again between two looks at a card cannot bring its Undo back.
+  const soundGone = undos.sound && host.open !== undos.sound.put;
+  const patternGone = undos.pattern && host.patternId !== undos.pattern.put;
+  if (soundGone || patternGone)
+    setUndos({
+      sound: soundGone ? undefined : undos.sound,
+      pattern: patternGone ? undefined : undos.pattern,
+    });
 
   const isOn = (h: LibraryHost, f: Found): boolean => {
     if (f.kind === 'pattern') return h.patternId === f.id;
@@ -147,7 +153,7 @@ export function useLibraryCards(host: LibraryHost): LibraryCards {
     const now = hostRef.current;
     if (now.open !== open || JSON.stringify(now.pattern) !== JSON.stringify(before)) return;
     const done = now.loadPattern(read);
-    if (done) keep('pattern', { card, back: done.undo });
+    if (done) keep('pattern', { card, put: f.id, back: done.undo });
     else setFailed(card);
   };
 
@@ -159,7 +165,7 @@ export function useLibraryCards(host: LibraryHost): LibraryCards {
     setLoading(null);
     setFailed(null);
     if (f.kind === 'pattern') void readPattern(card, f);
-    else keep('sound', { card, patch: soundKey(f), back: hostRef.current.loadSound(f) });
+    else keep('sound', { card, put: soundKey(f), back: hostRef.current.loadSound(f) });
   };
 
   const undo: LibraryCards['undo'] = (messageId, f) => {

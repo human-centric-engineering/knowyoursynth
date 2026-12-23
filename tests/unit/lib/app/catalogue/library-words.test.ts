@@ -97,6 +97,43 @@ describe('matchAll', () => {
     ).toHaveLength(1);
   });
 
+  it('takes a word an object has of itself as any other', () => {
+    for (const q of ['constructor', 'toString', '__proto__', 'hasOwnProperty'])
+      expect(find(['warm pad'], q).matches).toEqual([]);
+    expect(found(['a constructor kit'], 'constructor')).toHaveLength(1);
+  });
+
+  it('finds a hyphened word however it is written, on either side', () => {
+    for (const q of ['hiphop', 'hip-hop', 'hip hop'])
+      expect(found(['Hip-hop bass', 'Hip replacement'], q)[0]).toBe('Hip-hop bass');
+    expect(found(['Bandpass', 'Passing'], 'band-pass')).toEqual(['Bandpass']);
+    expect(found(['Bars 1-2'], '12')).toEqual([]);
+  });
+
+  it('finds an arpeggio for an arp, a wobble for wobbly, and synthwave in two words', () => {
+    expect(found(['Glass Arpeggio', 'Arp Bass', 'Jazz Harp'], 'arp')).toEqual([
+      'Glass Arpeggio',
+      'Arp Bass',
+    ]);
+    expect(found(['Wobble Bass', 'Robot'], 'wobbly')).toEqual(['Wobble Bass']);
+    expect(found(['Synthwave Lead', 'Square Wave'], 'synth wave')).toEqual(['Synthwave Lead']);
+  });
+
+  it.each([
+    ['warm pad not dark', 'warm pad'],
+    ['a not too dark warm pad', 'warm pad'],
+    ['bass without much distortion', 'bass'],
+    ['not just warm', 'warm'],
+    ['not dark', ''],
+    ['with or without you', 'without'],
+  ])('does not look for what "%s" turns down', (q, left) => {
+    expect(
+      requestWords(q)
+        .map((w) => w.word)
+        .join(' ')
+    ).toBe(left);
+  });
+
   it('gives everything back with no words', () => {
     expect(matchAll(['a', 'b'], undefined, () => []).matches).toHaveLength(2);
   });
@@ -109,7 +146,11 @@ describe('takeLevel', () => {
     ['Intermediate drone', [2], 'intermediate', 'drone'],
     ['hard lead', [3], 'hard', 'lead'],
     ['good first patch', [1], 'first', 'good patch'],
-    ['a not too hard bass', [1, 2], 'not hard', 'a not too bass'],
+    ['a not too hard bass', [1, 2], 'not hard', 'a bass'],
+    ['not too easy not too hard bass', [2], 'not easy or hard', 'bass'],
+    ['not too easy or hard bass', [2], 'not easy or hard', 'or bass'],
+    ['easy not hard bass', [1], 'easy', 'bass'],
+    ['for beginners', [1], 'beginners', ''],
     ['easy or intermediate pad', [1, 2], 'easy or intermediate', 'or pad'],
   ])('reads "%s"', (q, levels, said, rest) => {
     const { asked, rest: left } = takeLevel(q);
@@ -118,10 +159,19 @@ describe('takeLevel', () => {
     expect(left).toBe(rest);
   });
 
-  it.each(['hard sync lead', 'Simple Minds pad', 'warm constructor'])(
-    'leaves "%s" as it is',
-    (q) => {
-      expect(takeLevel(q)).toEqual({ asked: null, rest: q.toLowerCase() });
-    }
-  );
+  it.each([
+    'hard sync lead',
+    'Simple Minds pad',
+    'Basic Channel dub chord',
+    'easy listening strings',
+    'harder better faster stronger',
+    'warm constructor',
+  ])('leaves "%s" as it is', (q) => {
+    expect(takeLevel(q)).toEqual({ asked: null, rest: q.toLowerCase() });
+  });
+
+  it('reads a word that is also the name of a style or an act as a difficulty anywhere else', () => {
+    for (const q of ['basic bass', 'easy pad', 'harder lead'])
+      expect(takeLevel(q).asked).not.toBeNull();
+  });
 });

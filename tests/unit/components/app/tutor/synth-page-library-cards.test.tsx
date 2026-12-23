@@ -439,6 +439,24 @@ describe('a pattern the tutor found', () => {
     expect(await tempoSent()).toBe(100);
   });
 
+  it('has no Undo any more once it was changed in the sequencer, even if it is changed back', async () => {
+    page();
+    answer([FOUND]);
+    await ask();
+    press('Load Dub Pressure');
+    await settle();
+    expect(inTutor('Undo loading Dub Pressure')).not.toBeNull();
+    const tempo = () => screen.getByRole('slider', { name: 'Tempo', hidden: true });
+    fireEvent.keyDown(tempo(), { key: 'ArrowUp' });
+    await settle();
+    expect(tempo()).toHaveAttribute('aria-valuenow', '94');
+    fireEvent.keyDown(tempo(), { key: 'ArrowDown' });
+    await settle();
+    expect(tempo()).toHaveAttribute('aria-valuenow', '93');
+    expect(card('Dub Pressure')).toHaveTextContent('In the sequencer');
+    expect(inTutor(/^Undo/)).toBeNull();
+  });
+
   it('says so when it cannot be read, and can be tried again', async () => {
     page();
     const good = readPattern;

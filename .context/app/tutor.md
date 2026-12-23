@@ -387,10 +387,15 @@ or learn from. The public endpoints run the same searches: `GET /api/v1/synths/s
   words the library has at all, and says which it matched. A word nothing has is set aside and named in `note`. Where
   nothing has half, what has the most is returned, and `note` calls it partial. A word finds its other forms ("noise",
   "noisy") at half the weight, never a word that only starts the same ("bass", "bassoon"). Words that say only that something
-  is wanted ("something to learn from") are left out.
+  is wanted ("something to learn from") are left out. A hyphened word is found either way: "hiphop" and "hip-hop".
+- **What is turned down is not looked for**: "warm pad not dark" and "bass without distortion" look for a warm pad and a
+  bass. It is not kept out either, so a dark one can still come back, and its reason does not say so.
 - **A word for a difficulty is a patch's level**: easy, simple, first or beginner is 1, intermediate 2, hard or advanced 3,
   and "not too hard" is 1 or 2. It ranks rather than filters, so a harder patch can follow, saying "not easy". The `level`
-  argument filters, and wins over a word. "Hard sync" and "Simple Minds" are left as they are. Patterns have no difficulty,
+  argument filters, and wins over a word. A difficulty and nothing else ("for beginners") gives only patches of it, where
+  there are any. "Not too easy, not too hard" is 2. Names with such a word in them ("Hard sync", "Basic Channel") are a list,
+  `NOT_LEVEL`, to add to when the library credits another: looking for the request in the library's text would make names of "simple
+  bass" and "a hard kick" too. Patterns have no difficulty,
   so the word is left out of their search and `note` says so.
 - **Patches: the best match first, then the nearest synth.** Between patches that miss as many of the words, those of the
   difficulty and the category asked for come first, then this synth's, then its family's, then the rest. So a "Vangelis brass" on another synth comes before this synth's brass that has
@@ -410,8 +415,8 @@ Measured against the dev database on 2026-12-23 (6,373 patches, 7,228 patterns),
 
 | Tool            | Time, median | 95th   | Slowest                         | Result, median | Largest |
 | --------------- | ------------ | ------ | ------------------------------- | -------------- | ------- |
-| `find_sounds`   | 120 ms       | 138 ms | 179 ms                          | 1,803 chars    | 2,040   |
-| `find_patterns` | 17 ms        | 24 ms  | 464 ms (reading the library in) | 1,176 chars    | 1,256   |
+| `find_sounds`   | 135 ms       | 156 ms | 195 ms                          | 1,803 chars    | 2,040   |
+| `find_patterns` | 16 ms        | 33 ms  | 460 ms (reading the library in) | 1,176 chars    | 1,256   |
 
 ## Patterns
 
@@ -878,7 +883,8 @@ button. The last search's come first, each result once, at most twelve patches a
   changes the pattern while it is being read, it is dropped.
 - **Undo is offered while the page still holds what the card loaded.** After that the card offers Load again. Only the last
   patch loaded has an Undo, and it is gone for good once another patch is on the panel: putting the same patch back does
-  not revive it, as it would restore the panel from before both.
+  not revive it, as it would restore the panel from before both. The same goes for the last pattern loaded, once the
+  sequencer holds another or the learner edits it.
 - **A conversation carried on does not bring the cards back.** They are what the library held, and who could open it, on
   that day. The answer says so instead: the conversation read marks it `library: true`. It is not labelled as the
   tutor's own knowledge, live or carried on.
