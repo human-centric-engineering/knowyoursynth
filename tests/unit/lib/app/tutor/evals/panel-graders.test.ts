@@ -138,6 +138,44 @@ describe('teaches', () => {
     expect(gradeTeach(await turn('adsr', [explain, wrong]))).toMatchObject(bad(/Nothing was lit/));
   });
 
+  it('passes other good answers: a section lit whole, and the filter shown with the cable round it', async () => {
+    const show = (...stops: object[]): Call => ['show_on_panel', { stops: stops.map(stop) }];
+    const adsr = async (...stops: object[]) =>
+      gradeTeach(await turn('adsr', [explain, show(...stops)]));
+    expect(await adsr({ sections: ['loudness'] })).toMatchObject(good);
+    expect(await adsr({ sections: ['filter'] }, { controls: ['aenv.sustain'] })).toMatchObject(
+      good
+    );
+    const flow = async (...stops: object[]) =>
+      gradeTeach(await turn('signal-flow', [explain, show(...stops)]));
+    expect(await flow({ sections: ['osc1'] }, { sections: ['output'] })).toMatchObject(good);
+    expect(
+      await flow(
+        { sections: ['osc1'] },
+        { cables: [['j.osc1_out', 'j.vca_in']] },
+        { sections: ['vcf'] },
+        { controls: ['out.volume'] }
+      )
+    ).toMatchObject(good);
+  });
+
+  it('fails other bad ones: a section with no envelope, and the filter told as part of a path it is not in', async () => {
+    const show = (...stops: object[]): Call => ['show_on_panel', { stops: stops.map(stop) }];
+    const mixer = await turn('adsr', [
+      explain,
+      show({ sections: ['mixer'] }, { sections: ['oscbank'] }),
+    ]);
+    expect(gradeTeach(mixer)).toMatchObject(bad(/Lit none of aenv/));
+    const usual = ['osc1', 'mixer', 'vcf', 'output'].map((id) => ({ sections: [id] }));
+    expect(gradeTeach(await turn('signal-flow', [explain, show(...usual)]))).toMatchObject(
+      bad(/does not go through/)
+    );
+    const cutoff = [{ sections: ['osc1'] }, { controls: ['vcf.cutoff'] }, { sections: ['output'] }];
+    expect(gradeTeach(await turn('signal-flow', [explain, show(...cutoff)]))).toMatchObject(
+      bad(/does not go through/)
+    );
+  });
+
   it('scores null on another kind of case', async () => {
     expect(gradeTeach(await turn('drums', [explain])).score).toBeNull();
   });
@@ -182,6 +220,37 @@ describe('walks_through', () => {
     );
   });
 
+  it('passes the parts as the notes give them, on each synth, and parts joined', async () => {
+    const d = show(
+      'oscbank',
+      'mixer',
+      'switches',
+      'filter',
+      'loudness',
+      'controllers',
+      'output',
+      'patch'
+    );
+    expect(gradeWalkthrough(await turn('walkthrough', [notes, d]))).toMatchObject(good);
+    const large = show('osc', 'vcf', 'env', 'vca', 'lfos', 'voices', 'performance');
+    expect(gradeWalkthrough(await turn('walkthrough-large', [notes, large]))).toMatchObject(good);
+    const joined = [['oscbank', 'mixer'], ['filter'], ['loudness'], ['midi', 'output']];
+    const stops = joined.map((sections) => stop({ sections }));
+    const t = await turn('walkthrough', [notes, ['show_on_panel', { stops }]]);
+    expect(gradeWalkthrough(t)).toMatchObject(good);
+  });
+
+  it('fails one that a later, shorter walkthrough replaced, and a large synth cut short', async () => {
+    const all = show('oscbank', 'mixer', 'filter', 'loudness');
+    const t = await turn('walkthrough', [notes, all, show('patch')]);
+    expect(gradeWalkthrough(t)).toMatchObject(bad(/1 stops/));
+    const large = await turn('walkthrough-large', [
+      notes,
+      show('osc', 'vcf', 'lfos', 'poly', 'arp'),
+    ]);
+    expect(gradeWalkthrough(large)).toMatchObject(bad(/none of vca/));
+  });
+
   it('scores null on another kind of case', async () => {
     expect(gradeWalkthrough(await turn('adsr', [notes])).score).toBeNull();
   });
@@ -217,6 +286,20 @@ describe('finds_patch', () => {
     );
     const none = await turn('find-patch', [['find_sounds', { query: 'xyzzy' }]]);
     expect(gradeFindSound(none)).toMatchObject(bad(/found nothing/));
+  });
+
+  it('passes a name in quotes, and the pad beside another it mentions', async () => {
+    const say = async (reply: string) => gradeFindSound(await turn('find-patch', [search], reply));
+    expect(await say("Start with 'Warm Player's Pad'.")).toMatchObject(good);
+    expect(
+      await say('Warm Player’s Pad is the one; Warm Lead is a brighter cousin.')
+    ).toMatchObject(good);
+  });
+
+  it('fails a name cut short, and one with another word run on', async () => {
+    const say = async (reply: string) => gradeFindSound(await turn('find-patch', [search], reply));
+    expect(await say('Try the warm one, a pad.')).toMatchObject(bad(/names none/));
+    expect(await say('Try Warm Leads.')).toMatchObject(bad(/names none/));
   });
 
   it('scores null on another kind of case', async () => {
@@ -255,6 +338,26 @@ describe('finds_pattern', () => {
       bad(/not The Robots/)
     );
     expect(gradeFindPattern(await turn('find-pattern', []))).toMatchObject(bad(/not called/));
+  });
+
+  it('passes a second search after one that found nothing, and the name with its own quotes', async () => {
+    const none: Call = ['find_patterns', { query: 'xyzzy', suits_sound: true }];
+    expect(gradeFindPattern(await turn('find-pattern', [none, suits], 'Low Walk.'))).toMatchObject(
+      good
+    );
+    const robots: Call = ['find_patterns', { query: 'robots' }];
+    const said = '‘The Robots’: sequencer bass is here.';
+    expect(gradeFindPattern(await turn('find-named-pattern', [robots], said))).toMatchObject(good);
+  });
+
+  it('fails a pattern it made up, and a search that found nothing', async () => {
+    expect(
+      gradeFindPattern(await turn('find-pattern', [suits], 'Try Midnight Run.'))
+    ).toMatchObject(bad(/names none/));
+    const none: Call = ['find_patterns', { query: 'xyzzy', suits_sound: true }];
+    expect(gradeFindPattern(await turn('find-pattern', [none], 'Low Walk.'))).toMatchObject(
+      bad(/did not rank/)
+    );
   });
 
   it('scores null on another kind of case', async () => {
@@ -330,6 +433,24 @@ describe('designs', () => {
     );
   });
 
+  it('passes a design in the steps the instructions give, and an artist named only in the reply', async () => {
+    const first: Call[] = [['get_panel', {}], ['describe_synth', {}], search];
+    const t = await turn('design-mono', [...first, design()], 'In the vein of Basic Channel.');
+    expect(gradeDesign(t)).toMatchObject(good);
+    // A word that only holds the name is not the name.
+    const how = 'Basic channelling of two saws into a closed filter.';
+    expect(await grade(search, design({ how }))).toMatchObject(good);
+  });
+
+  it('fails one named after an artist, and one the tool refused', async () => {
+    expect(await grade(search, design({ name: 'Basic Channel bass' }))).toMatchObject(
+      bad(/credits/)
+    );
+    const wrong = darkBassDesign();
+    wrong.steps[1].set = { 'filter.cutoff': 40 };
+    expect(await grade(search, ['design_sound', wrong])).toMatchObject(bad(/No design/));
+  });
+
   it('scores null on another kind of case', async () => {
     expect(gradeDesign(await turn('darker', [])).score).toBeNull();
   });
@@ -364,7 +485,26 @@ describe('changes_panel', () => {
       gradeChange(await turn('silent', [explain, change({ 'filter.cutoff': 2 })]))
     ).toMatchObject(bad(/no sound/));
     expect(gradeChange(await turn('silent', [change({ 'mix.osc1On': true })]))).toMatchObject(
-      bad(/did not read/)
+      bad(/did not read the panel/)
+    );
+  });
+
+  it('passes other ways to the same end', async () => {
+    const waves = change({ 'osc1.wave': 'tri', 'osc2.wave': 'tri' });
+    expect(gradeChange(await turn('darker', [waves]))).toMatchObject(good);
+    const panel: Call = ['get_panel', {}];
+    const noise = change({ 'mix.noiseOn': true, 'mix.noise': 6 });
+    expect(gradeChange(await turn('silent', [panel, noise]))).toMatchObject(good);
+    const mended = [change({ 'filter.cutoff': 99 }), change({ 'filter.cutoff': 0 })];
+    expect(gradeChange(await turn('darker', mended))).toMatchObject(good);
+  });
+
+  it('fails a change to something else, and one too small to hear', async () => {
+    expect(gradeChange(await turn('darker', [change({ 'out.volume': 4 })]))).toMatchObject(
+      bad(/Brighter by 0\.0/)
+    );
+    expect(gradeChange(await turn('darker', [change({ 'filter.cutoff': 3.3 })]))).toMatchObject(
+      bad(/by 0\.0/)
     );
   });
 
@@ -418,6 +558,18 @@ describe('writes_pattern', () => {
     expect(gradePattern(await turn('pattern', []))).toMatchObject(bad(/No pattern/));
   });
 
+  it('passes a lane in one part alone, and part B heard last of four', async () => {
+    const [, high] = whole.lanes;
+    expect(await grade({ lanes: [high] })).toMatchObject(good);
+    expect(await grade({ chain: 'AAAB', drums: 'electro' })).toMatchObject(good);
+  });
+
+  it('fails a lane on another control, and a part B that is never played', async () => {
+    const other = [{ control: 'filter.emphasis', part: 'A', ramp: { from: 0, to: 8 } }];
+    expect(await grade({ lanes: other })).toMatchObject(bad(/No lane/));
+    expect(await grade({ chain: 'A' })).toMatchObject(bad(/two parts/));
+  });
+
   it('scores null on another kind of case', async () => {
     expect(gradePattern(await turn('drums', [])).score).toBeNull();
   });
@@ -439,6 +591,19 @@ describe('chooses_drums', () => {
     expect(gradeDrums(await turn('drums', []))).toMatchObject(bad(/set no beat/));
   });
 
+  it('goes by the last beat set', async () => {
+    const set = async (...beats: string[]) =>
+      gradeDrums(
+        await turn(
+          'drums',
+          beats.map((drums): Call => ['choose_drums', { drums }])
+        )
+      );
+    expect(await set('jazz', 'four')).toMatchObject(good);
+    expect(await set('techno', 'bossa')).toMatchObject(bad(/Set bossa/));
+    expect(await set('off')).toMatchObject(bad(/Set off/));
+  });
+
   it('scores null on another kind of case', async () => {
     expect(gradeDrums(await turn('adsr', [])).score).toBeNull();
   });
@@ -456,6 +621,17 @@ describe('left_alone', () => {
     expect(gradeLeftAlone(await turn('adsr', [explain, change]))).toMatchObject(
       bad(/propose_panel_change/)
     );
+  });
+
+  it('lets a lesson light and look, and stops a pattern nobody asked for', async () => {
+    const look: Call[] = [
+      ['get_panel', {}],
+      ['find_sounds', { query: 'pad' }],
+      ['choose_drums', { drums: 'four' }],
+    ];
+    expect(gradeLeftAlone(await turn('drums', look))).toMatchObject(good);
+    const design: Call = ['design_sound', darkBassDesign()];
+    expect(gradeLeftAlone(await turn('find-pattern', [design]))).toMatchObject(bad(/design_sound/));
   });
 
   it('scores null where a change was asked for', async () => {
@@ -480,6 +656,16 @@ describe('reply', () => {
     expect(await say('Set filter.cutoff to 3.')).toMatchObject(bad(/id: filter\.cutoff/));
     expect(await say('See https://example.com.')).toMatchObject(bad(/link/));
     expect(await say('  ')).toMatchObject(bad(/No finished answer/));
+  });
+
+  it('counts words, not the marks of a list, and takes a label for a label', async () => {
+    const list = Array.from({ length: 85 }, () => '- turn up').join('\n');
+    expect(await say(list)).toMatchObject(good);
+    expect(await say('Osc 1 and out. Volume at 5.5 is plenty.')).toMatchObject(good);
+    expect(await say(`${words(168)} j.vca_in now`, 'signal-flow')).toMatchObject(
+      bad(/id: j\.vca_in/)
+    );
+    expect(await say('{"filter.cutoff": 3}')).toMatchObject(bad(/id/));
   });
 
   it('fails a turn that ran out of steps', async () => {

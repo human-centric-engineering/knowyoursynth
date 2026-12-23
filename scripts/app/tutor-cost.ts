@@ -7,7 +7,8 @@
  * that is sent again: the instructions, the tool definitions, the synth's context, the question, and every call and result so far. Tokens are
  * counted by Sunrise's tokeniser for the model and priced by its `calculateCost`. "Cached" is what Sunrise's Claude
  * provider asks for: each step reads what the last one sent at a tenth of the price, and writes what is new at a quarter
- * more. A first question; one asked later in a conversation carries the earlier ones too.
+ * more. "At the last tools" is what has been spent when the last tools are asked for, which is where Sunrise checks the
+ * per-turn cap before it runs them. A first question; one asked later in a conversation carries the earlier ones too.
  *
  * Needs `npm run db:seed`. Writes nothing.
  */
@@ -17,7 +18,7 @@ import { getServedSound } from '@/lib/app/catalogue/served-sound';
 import { TUTOR_INSTRUCTIONS } from '@/lib/app/tutor/agent';
 import { synthContext } from '@/lib/app/tutor/context';
 import { priceTurn, type TurnStep } from '@/lib/app/tutor/evals/cost';
-import { PANEL_CASES, sceneOf, type Expectation } from '@/lib/app/tutor/evals/panel-cases';
+import { PANEL_CASES, sceneOf } from '@/lib/app/tutor/evals/panel-cases';
 import { TUTOR_TOKEN_LIMITS, tutorSize } from '@/lib/app/tutor/evals/size';
 import { TUTOR_TOOLS } from '@/lib/app/tutor/tools';
 import type { BaseCapability } from '@/lib/orchestration/capabilities/base-capability';
@@ -29,7 +30,8 @@ const MODELS = ['claude-sonnet-4-6', 'claude-haiku-4-5', 'gpt-4.1'];
 
 type Call = [slug: string, args: object];
 interface TypicalTurn {
-  kind: Expectation['kind'];
+  /** The smoke run's cases it stands for. */
+  cases: string[];
   label: string;
   caseId: string;
   /** The calls of each model step; the step after the last one is the reply. */
@@ -38,16 +40,45 @@ interface TypicalTurn {
   reply: number;
 }
 
-const WHY =
-  'A saw has every harmonic, so the filter has plenty to take away.\n- Range 16: an octave below, for weight.';
+/** What `design_sound` takes, from a library patch: the same lesson, so what a design is the size of. */
+type Design = Awaited<ReturnType<typeof designOf>>;
+async function designOf(synthId: string, slug: string) {
+  const sound = await getServedSound(synthId, slug, FULL_CATALOGUE);
+  if (!sound) throw new Error(`no patch ${synthId}/${slug}: run npm run db:seed`);
+  const { name, blurb, level, how, steps, context, tweaks, phrase, tags } = sound.preset;
+  return {
+    ...{ name, blurb, level, category: tags[0], how, steps, context, tweaks },
+    // A design's phrase is four bars at most.
+    phrase: { bpm: phrase.bpm, steps: phrase.steps.filter(([at]) => at < 16) },
+  };
+}
+/** The same with a value its control cannot take, which the tool refuses. */
+const refused = (d: Design): Design => ({
+  ...d,
+  steps: d.steps.map((s, i) => (i ? s : { ...s, set: { ...s.set, 'filter.cutoff': 40 } })),
+});
+
+/** The first two steps the instructions give a design. */
+const BASS_FIRST: Call[][] = [
+  [
+    ['get_panel', {}],
+    ['describe_synth', {}],
+    ['find_sounds', { query: 'dub techno bass', this_synth: true }],
+  ],
+  [
+    ['read_sound', { id: 'heavy-slow-bass' }],
+    ['read_sound', { id: 'slow-growl-bass' }],
+  ],
+];
+
 const TEXT =
   'What it does to the sound, what it is usually for, and one thing to turn and listen for while a note is held.';
 const stops = (sections: string[]) =>
   sections.map((id) => ({ title: `The ${id} section`, text: TEXT, sections: [id] }));
 
-const TURNS: TypicalTurn[] = [
+const typicalTurns = (bass: Design, pad: Design): TypicalTurn[] => [
   {
-    kind: 'teach',
+    cases: ['adsr', 'signal-flow'],
     label: 'Explain a control',
     caseId: 'adsr',
     steps: [
@@ -70,7 +101,7 @@ const TURNS: TypicalTurn[] = [
     reply: 230,
   },
   {
-    kind: 'walkthrough',
+    cases: ['walkthrough', 'walkthrough-large'],
     label: 'Walkthrough',
     caseId: 'walkthrough',
     steps: [
@@ -85,14 +116,15 @@ const TURNS: TypicalTurn[] = [
     reply: 60,
   },
   {
-    kind: 'find_sound',
+    // Finding a pattern costs as finding a patch does.
+    cases: ['find-patch', 'find-pattern', 'find-named-pattern'],
     label: 'Find a patch',
     caseId: 'find-patch',
     steps: [[['find_sounds', { query: 'warm', category: 'pad', this_synth: true }]]],
     reply: 230,
   },
   {
-    kind: 'change',
+    cases: ['darker', 'brighter-large', 'silent'],
     label: 'Make it darker',
     caseId: 'darker',
     steps: [
@@ -105,70 +137,40 @@ const TURNS: TypicalTurn[] = [
     reply: 230,
   },
   {
-    kind: 'design',
-    label: 'Design a patch',
+    cases: ['design-mono'],
+    label: 'Design a bass',
     caseId: 'design-mono',
+    steps: [...BASS_FIRST, [['design_sound', bass]]],
+    reply: 230,
+  },
+  {
+    cases: ['design-poly'],
+    label: 'Design a pad',
+    caseId: 'design-poly',
     steps: [
       [
-        ['find_sounds', { query: 'dub techno bass', this_synth: true }],
-        ['describe_synth', {}],
+        ['get_panel', {}],
+        ['describe_synth', { section: 'vcf' }],
+        ['find_sounds', { query: 'lush film pad', this_synth: true }],
       ],
       [
-        [
-          'design_sound',
-          {
-            name: 'Deep dub bass',
-            blurb: 'A low, rounded bass with a soft pluck and a slow tail.',
-            level: 2,
-            category: 'bass',
-            how: 'Two saws an octave apart into a mostly closed filter, with a short contour for the pluck.',
-            steps: [
-              {
-                title: 'Two oscillators',
-                module: 'osc',
-                why: WHY,
-                set: { 'osc2.range': '16', 'mix.osc2On': true, 'mix.osc2': 7 },
-              },
-              {
-                title: 'Close the filter',
-                module: 'filter',
-                why: WHY,
-                set: { 'filter.cutoff': -2, 'filter.contour': 4, 'filter.emphasis': 2 },
-              },
-              {
-                title: 'Shape the filter',
-                module: 'env',
-                why: WHY,
-                set: { 'fenv.attack': 0, 'fenv.decay': 3, 'fenv.sustain': 2 },
-              },
-              {
-                title: 'Pluck the loudness',
-                module: 'env',
-                why: WHY,
-                set: { 'aenv.decay': 3, 'aenv.sustain': 6 },
-              },
-            ],
-            context: { 'filter.cutoff': 'Keeps the bass dark; turn it up to brighten it.' },
-            tweaks: [
-              { id: 'filter.emphasis', try: 'Turn EMPHASIS to 5', hear: 'A vocal peak on a note' },
-              { id: 'fenv.decay', try: 'Turn DECAY to 6', hear: 'Each note closes more slowly' },
-            ],
-            phrase: {
-              bpm: 122,
-              steps: [
-                [0, 36, 0.5],
-                [1.5, 36, 0.5],
-                [3, 39, 0.5],
-              ],
-            },
-          },
-        ],
+        ['read_sound', { id: 'noir-pad' }],
+        ['read_sound', { id: 'slow-bloom' }],
+        ['describe_synth', { section: 'osc' }],
       ],
+      [['design_sound', pad]],
     ],
     reply: 230,
   },
   {
-    kind: 'pattern',
+    cases: [],
+    label: 'Design a bass, refused once and mended',
+    caseId: 'design-mono',
+    steps: [...BASS_FIRST, [['design_sound', refused(bass)]], [['design_sound', bass]]],
+    reply: 230,
+  },
+  {
+    cases: ['pattern'],
     label: 'Write a pattern',
     caseId: 'pattern',
     steps: [
@@ -202,7 +204,7 @@ const TURNS: TypicalTurn[] = [
     reply: 230,
   },
   {
-    kind: 'drums',
+    cases: ['drums'],
     label: 'Choose the drums',
     caseId: 'drums',
     steps: [[['choose_drums', { drums: 'techno' }]]],
@@ -234,7 +236,10 @@ async function play(turn: TypicalTurn): Promise<{ question: string; steps: TurnS
           ...(pattern ? { pattern } : {}),
         },
       });
-      if (!result.success) throw new Error(`${turn.label}: ${slug}: ${result.error?.message}`);
+      // Only the design that is mended is meant to be refused.
+      const meant = slug === 'design_sound' && calls !== turn.steps.at(-1);
+      if (result.success === meant)
+        throw new Error(`${turn.label}: ${slug}: ${result.error?.message ?? 'not refused'}`);
       step.asked += slug + JSON.stringify(args);
       step.answered += JSON.stringify(result);
     }
@@ -267,23 +272,50 @@ async function main() {
 
   const fixed =
     TUTOR_INSTRUCTIONS + TUTOR_TOOLS.map((t) => JSON.stringify(t.functionDefinition)).join('');
+  const turns = typicalTurns(
+    await designOf('model-d', 'throbbing-machine-bass'),
+    await designOf('deepmind-12d', 'bloom-chord-pad')
+  );
+  const covered = turns.flatMap((t) => t.cases).sort();
+  if (
+    covered.join() !==
+    PANEL_CASES.map((c) => c.id)
+      .sort()
+      .join()
+  )
+    throw new Error(`the turns stand for ${covered.join(', ')}, not for every panel case`);
   const played = [];
-  for (const turn of TURNS) played.push({ turn, played: await play(turn) });
+  for (const turn of turns) played.push({ turn, played: await play(turn) });
   for (const model of MODELS) {
-    row(model, 'Steps', 'Tokens in', 'Tokens out', 'Cost', 'Cached');
-    row('---', '---', '---', '---', '---', '---');
+    row(model, 'Steps', 'Tokens in', 'Tokens out', 'Cost', 'Cached', 'At the last tools', 'Cached');
+    row(...Array.from({ length: 8 }, () => '---'));
     let run = { plain: 0, cached: 0 };
     for (const p of played) {
       const t = priceTurn(model, { fixed, ...p.played, reply: p.turn.reply });
       const steps = String(p.turn.steps.length + 1);
-      row(p.turn.label, steps, n(t.input), n(t.output), usd(t.plain), usd(t.cached));
-      // Finding a pattern costs as finding a patch does.
-      const cases = PANEL_CASES.filter(
-        ({ expect: { kind } }) => (kind === 'find_pattern' ? 'find_sound' : kind) === p.turn.kind
-      ).length;
+      row(
+        p.turn.label,
+        steps,
+        n(t.input),
+        n(t.output),
+        usd(t.plain),
+        usd(t.cached),
+        usd(t.atLastTools.plain),
+        usd(t.atLastTools.cached)
+      );
+      const cases = p.turn.cases.length;
       run = { plain: run.plain + t.plain * cases, cached: run.cached + t.cached * cases };
     }
-    row(`The smoke run, ${PANEL_CASES.length} turns`, '', '', '', usd(run.plain), usd(run.cached));
+    row(
+      `The smoke run, ${PANEL_CASES.length} turns`,
+      '',
+      '',
+      '',
+      usd(run.plain),
+      usd(run.cached),
+      '',
+      ''
+    );
     console.log('');
   }
 }

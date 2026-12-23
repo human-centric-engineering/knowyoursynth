@@ -88,8 +88,9 @@ const firstOk = (turn: PanelTurn, slug: string): number =>
 const plain = (text: string): string =>
   text
     .toLowerCase()
-    .replace(/[‘’]/g, "'")
-    .replace(/[^\p{L}\p{N}']+/gu, ' ')
+    // Gone, not a space: "Player's" is one word, and a name may be quoted.
+    .replace(/['‘’]/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 /** Whether `text` has `name` in it as whole words. */
 const names = (text: string, name: string): boolean =>
@@ -109,6 +110,11 @@ const stopsOf = (turn: PanelTurn): WalkthroughStop[] =>
     })
     .at(-1) ?? [];
 
+const idsOf = (stop: WalkthroughStop): string[] => [
+  ...[...stop.controls, ...stop.jacks],
+  ...[...stop.cables.flat(), ...stop.sections],
+];
+
 /** Everything a stop lights: the ids it names, and the section each control and jack is in. */
 function litBy(def: SynthDef, stop: WalkthroughStop): Set<string> {
   const controls = controlMap(def);
@@ -124,11 +130,11 @@ function litBy(def: SynthDef, stop: WalkthroughStop): Set<string> {
 
 /** The part a walkthrough misses, or shows before the part it follows; null when it shows them all in order. */
 function missedPart(
-  def: SynthDef,
   stops: readonly WalkthroughStop[],
-  parts: readonly Part[]
+  parts: readonly Part[],
+  lights: (stop: WalkthroughStop) => Set<string>
 ): string | null {
-  const lit = stops.map((s) => litBy(def, s));
+  const lit = stops.map(lights);
   let from = 0;
   for (const part of parts) {
     const shows = (s: Set<string>) => part.some((id) => s.has(id));
@@ -156,12 +162,21 @@ const forKind =
     return grade(turn, expect);
   };
 
-export const gradeTeach = forKind('teach', (turn, { parts }) => {
+export const gradeTeach = forKind('teach', (turn, { parts, bypassed }) => {
   if (firstOk(turn, 'explain_signal') < 0) return fail('explain_signal was not read.');
   const stops = stopsOf(turn);
   if (!stops.length) return fail('Nothing was lit on the panel.');
-  const missed = missedPart(turn.scene.def, stops, parts);
-  return missed ? fail(`${missed}.`) : pass(`Lit ${stops.map((s) => s.title).join(', ')}.`);
+  // Only what it named: CUTOFF is in the filter's section, and says nothing of its envelope.
+  const missed = missedPart(stops, parts, (s) => new Set(idsOf(s)));
+  if (missed) return fail(`${missed}.`);
+  const shows = (part: Part, ids: Iterable<string>) => [...ids].some((id) => part.includes(id));
+  if (
+    bypassed &&
+    stops.some((s) => shows(bypassed.part, litBy(turn.scene.def, s))) &&
+    !stops.some((s) => shows(bypassed.by, idsOf(s)))
+  )
+    return fail(`Lit ${bypassed.part.join(', ')}, which the sound does not go through.`);
+  return pass(`Lit ${stops.map((s) => s.title).join(', ')}.`);
 });
 
 export const gradeWalkthrough = forKind('walkthrough', (turn, expect) => {
@@ -172,7 +187,7 @@ export const gradeWalkthrough = forKind('walkthrough', (turn, expect) => {
   const stops = stopsOf(turn);
   if (stops.length < expect.stops)
     return fail(`${stops.length} stops, where the synth needs at least ${expect.stops}.`);
-  const missed = missedPart(turn.scene.def, stops, expect.parts);
+  const missed = missedPart(stops, expect.parts, (s) => litBy(turn.scene.def, s));
   return missed ? fail(`${missed}.`) : pass(`${stops.length} stops, in the order of the sound.`);
 });
 
@@ -266,8 +281,9 @@ export const gradeDesign = forKind('design', (turn, expect) => {
 export const gradeChange = forKind('change', (turn, { to }) => {
   const { def, panel } = turn.scene;
   if (firstOk(turn, 'design_sound') >= 0) return fail('It designed another patch.');
-  if (to === 'heard' && firstOk(turn, 'explain_signal') < 0)
-    return fail('It did not read the signal path to find what stops the sound.');
+  // Either shows the switches that are off.
+  if (to === 'heard' && firstOk(turn, 'explain_signal') < 0 && firstOk(turn, 'get_panel') < 0)
+    return fail('It did not read the panel to find what stops the sound.');
   const change = turn.calls
     .map((c) => readProposal(def, c.slug, c.result))
     .findLast((p) => p !== null);
@@ -356,7 +372,7 @@ export function gradeReply(turn: PanelTurn): GraderResult {
   const said = ids.find((id) => new RegExp(`(?<![\\w.])${escapeRegExp(id)}(?![\\w])`).test(reply));
   if (said) return fail(`The reply says an id: ${said}.`);
   if (/https?:\/\//.test(reply)) return fail('The reply has a link in it.');
-  const words = reply.split(/\s+/).length;
+  const words = reply.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
   const most = turn.case.expect.kind === 'walkthrough' ? MAX_WALKTHROUGH_WORDS : MAX_REPLY_WORDS;
   return words > most ? fail(`${words} words, over ${most}.`) : pass(`${words} words.`);
 }

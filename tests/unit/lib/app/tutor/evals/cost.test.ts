@@ -30,6 +30,9 @@ describe('priceTurn', () => {
     const cost = priceTurn(MODEL, { ...text, steps: [step], reply: 100 });
     expect(cost.input).toBe(first + second);
     expect(cost.output).toBe(count(step.asked) + 100);
+    // Where the per-turn cap is checked before the tools run: the first step alone.
+    const asked = calculateCost(MODEL, first, count(step.asked)).totalCostUsd;
+    expect(cost.atLastTools.plain).toBeCloseTo(asked, 10);
     // The second step reads the first one's text back at a tenth of the price.
     expect(cost.cached).toBeLessThan(cost.plain);
   });

@@ -16,7 +16,8 @@
  * inside a request.
  *
  * Needs: an active provider whose API key is in `.env.local`, and a default chat model or a model set on the tutor (the
- * setup wizard does both); a server (`npm run dev`, or `SMOKE_BASE_URL` for another); and `npm run db:seed` (the tool
+ * setup wizard does both); a server (`npm run dev`, or `SMOKE_BASE_URL` for another, by its http address: Node does not
+ * trust the certificate of a `.test` one); and `npm run db:seed` (the tool
  * rows, the tutor bound to them, and the library). With no provider it says so and exits before it touches anything.
  *
  * Flow:
@@ -25,7 +26,7 @@
  *   2. Delete any conversations a previous run left behind (tagged `smoke-test-tutor`), and its key.
  *   3. Read the allowance, then ask each case in a conversation of its own, at least seven seconds apart (the route
  *      takes ten a minute). A turn the route refuses ends the asking; what was asked is still scored.
- *   4. The allowance must then read that many more turns used.
+ *   4. The allowance must then read that many more turns used, and one more for each web search.
  *   5. Delete the conversations it made, which gives the turns back, and the key. Their cost rows stay: they are real
  *      spend.
  *   6. Print each failed check with its reason, and a row for the results table in `.context/app/tutor.md`.
@@ -44,53 +45,22 @@ import { TUTOR_AGENT_SLUG, TUTOR_TOOL_SLUGS } from '@/lib/app/tutor/agent';
 import { getServedSound } from '@/lib/app/catalogue/served-sound';
 import { FULL_CATALOGUE } from '@/lib/app/catalogue/scope';
 import { sceneOf, type PanelCase } from '@/lib/app/tutor/evals/panel-cases';
-import {
-  PANEL_GRADERS,
-  gradeReply,
-  type PanelTurn,
-  type ToolResult,
-} from '@/lib/app/tutor/evals/panel-graders';
+import { onInterrupt } from '@/lib/app/tutor/evals/interrupt';
+import { PANEL_GRADERS, gradeReply, type PanelTurn } from '@/lib/app/tutor/evals/panel-graders';
 import { isLocalUrl, readOptions, reportRun } from '@/lib/app/tutor/evals/panel-report';
+import { isOk, parseSse, questionsUsed, readTurn } from '@/lib/app/tutor/evals/panel-stream';
 import { resolveAgentProviderAndModel } from '@/lib/orchestration/llm/agent-resolver';
 import { isApiKeyEnvVarSet } from '@/lib/orchestration/llm/provider-manager';
 import { generateApiKey, hashApiKey, keyPrefix } from '@/lib/auth/api-keys';
 import { runAsOrg } from '@/lib/tenancy/context';
 import { INSTALL_ORG_ID } from '@/lib/tenancy/constants';
 
-const BASE_URL = process.env.SMOKE_BASE_URL ?? 'http://localhost:3000';
+/** The port `npm run dev` takes, from `.env.development`, which the npm script loads too. */
+const BASE_URL = process.env.SMOKE_BASE_URL ?? `http://localhost:${process.env.PORT ?? 3041}`;
 const SMOKE_TAG = 'smoke-test-tutor';
 
 /** The route takes ten questions a minute. */
 const APART_MS = 7000;
-
-/** An SSE event as the route frames it: a `type`, and whatever else that type carries. */
-const FrameSchema = z.object({ type: z.string() }).passthrough();
-type Frame = z.infer<typeof FrameSchema>;
-
-/** The event types this script reads, each checked before it is used. */
-const StartSchema = z.object({ type: z.literal('start'), conversationId: z.string() });
-const ContentSchema = z.object({ type: z.literal('content'), delta: z.string() });
-const ToolResultFields = { capabilitySlug: z.string(), result: z.unknown() };
-const ResultSchema = z.object({ type: z.literal('capability_result'), ...ToolResultFields });
-const ResultsSchema = z.object({
-  type: z.literal('capability_results'),
-  results: z.array(z.object(ToolResultFields)),
-});
-const DoneSchema = z.object({
-  type: z.literal('done'),
-  provider: z.string().optional(),
-  model: z.string().optional(),
-  finishReason: z.string().optional(),
-});
-const ErrorSchema = z.object({ type: z.literal('error'), code: z.string() });
-
-/** The events of one type, checked against its schema. */
-function pick<T>(events: Frame[], schema: z.ZodType<T>): T[] {
-  return events.flatMap((e) => {
-    const parsed = schema.safeParse(e);
-    return parsed.success ? [parsed.data] : [];
-  });
-}
 
 const AllowanceSchema = z.object({
   success: z.literal(true),
@@ -107,46 +77,10 @@ function fail(reason: string): never {
   throw new Error(reason);
 }
 
-/** The events in an SSE body, as `sseResponse` frames them: `event:` and `data:` lines, keepalive comments skipped. */
-function parseSse(body: string): Frame[] {
-  return body
-    .split('\n\n')
-    .map((frame) =>
-      frame
-        .split('\n')
-        .filter((line) => line.startsWith('data: '))
-        .map((line) => line.slice('data: '.length))
-        .join('\n')
-    )
-    .filter(Boolean)
-    .map((data) => FrameSchema.parse(JSON.parse(data)));
-}
-
-/** What a turn's events come to: the tools' results, in how many model steps, and the reply. */
-function readTurn(events: Frame[]) {
-  const calls: ToolResult[] = [];
-  let steps = 1;
-  let reply = '';
-  for (const e of events) {
-    const results = [
-      ...pick([e], ResultSchema),
-      ...pick([e], ResultsSchema).flatMap((batch) => batch.results),
-    ];
-    if (results.length) {
-      steps++;
-      reply += '\n';
-      calls.push(...results.map((r) => ({ slug: r.capabilitySlug, result: r.result })));
-    }
-    // A fallback provider starts the answer again.
-    if (e.type === 'content_reset') reply = '';
-    reply += pick([e], ContentSchema)[0]?.delta ?? '';
-  }
-  const done = pick(events, DoneSchema)[0];
-  const stopped = done?.finishReason === 'length' || done?.finishReason === 'error';
-  const error =
-    pick(events, ErrorSchema)[0]?.code ??
-    (stopped ? `finish_${done.finishReason}` : done ? null : 'no_done');
-  return { calls, steps, reply, done, error };
+/** Why a fetch failed: Node keeps the reason (refused, a certificate it does not trust) in the error's cause. */
+function why(err: unknown): string {
+  if (!(err instanceof Error)) return String(err);
+  return err.cause instanceof Error ? `${err.message}: ${err.cause.message}` : err.message;
 }
 
 async function readAllowance(key: string) {
@@ -164,7 +98,7 @@ async function readAllowance(key: string) {
 async function runTurn(
   c: PanelCase,
   key: string
-): Promise<{ turn: PanelTurn; costUsd: number; model: string } | null> {
+): Promise<{ turn: PanelTurn; costUsd: number; model: string | null } | null> {
   console.log(`\n════ ${c.id}: ${c.message} (${c.synthId}) ════`);
   const sound = c.patch ? await getServedSound(c.synthId, c.patch, FULL_CATALOGUE) : null;
   const scene = sceneOf(c, sound?.preset ?? null);
@@ -189,15 +123,13 @@ async function runTurn(
   // Before the start is looked for: a turn refused before it starts a conversation says why only here.
   for (const e of events) if (e.type === 'error') console.log('  • error', JSON.stringify(e));
 
-  const { calls, steps, reply, done, error } = readTurn(events);
-  const model = done ? `${done.provider ?? '?'} / ${done.model ?? '?'}` : '?';
+  const { conversationId, calls, steps, reply, model, error } = readTurn(events);
   const turn: PanelTurn = { case: c, scene, reply, calls, error };
-  const start = pick(events, StartSchema)[0];
-  if (!start) return { turn: { ...turn, error: error ?? 'no_start' }, costUsd: 0, model };
-  made.push(start.conversationId);
+  if (!conversationId) return { turn: { ...turn, error: error ?? 'no_start' }, costUsd: 0, model };
+  made.push(conversationId);
   asking = null;
   await prisma.aiConversation.update({
-    where: { id: start.conversationId },
+    where: { id: conversationId },
     data: { tags: [SMOKE_TAG] },
   });
 
@@ -205,11 +137,11 @@ async function runTurn(
     `  tools: ${calls.map((r) => `${r.slug}${isOk(r.result) ? '' : ' (refused)'}`).join(' → ') || 'none'}`
   );
   console.log(`  reply: ${reply.trim().replace(/\s+/g, ' ')}`);
-  const logged = await settledCosts(start.conversationId);
+  const logged = await settledCosts(conversationId);
   const { totalCostUsd, inputTokens, outputTokens } = logged._sum;
   const costUsd = totalCostUsd ?? 0;
   console.log(
-    `  model: ${model}; ${steps} steps, ${inputTokens ?? 0} tokens in, ${outputTokens ?? 0} out, $${costUsd.toFixed(4)}`
+    `  model: ${model ?? 'did not finish'}; ${steps} steps, ${inputTokens ?? 0} tokens in, ${outputTokens ?? 0} out, $${costUsd.toFixed(4)}`
   );
   for (const g of PANEL_GRADERS) {
     const { score, passed, reasoning } = g.grade(turn);
@@ -238,12 +170,6 @@ async function settledCosts(conversationId: string) {
     last = next;
   }
   return last;
-}
-
-function isOk(result: unknown): boolean {
-  return (
-    typeof result === 'object' && result !== null && 'success' in result && result.success === true
-  );
 }
 
 /**
@@ -327,8 +253,9 @@ async function main(): Promise<void> {
   if (!tutor) fail(`no ${TUTOR_AGENT_SLUG} agent in the install org: run npm run db:seed`);
   await checkProvider(tutor);
 
-  const reachable = await fetch(`${BASE_URL}/api/health`).catch(() => null);
-  if (!reachable) fail(`no server at ${BASE_URL}: start one first (npm run dev)`);
+  await fetch(`${BASE_URL}/api/health`).catch((err: unknown) =>
+    fail(`no server at ${BASE_URL} (${why(err)}): start one first (npm run dev)`)
+  );
 
   const bound = tutor.capabilities.map((c) => c.capability.slug).sort();
   if (JSON.stringify(bound) !== JSON.stringify([...TUTOR_TOOL_SLUGS].sort()))
@@ -343,15 +270,9 @@ async function main(): Promise<void> {
   if (!user) fail('no user rows in the dev database');
 
   await sweep();
-  // A Ctrl-C skips `finally`.
-  const onSignal = () => {
-    console.error('\n✗ interrupted');
-    void runAsOrg(INSTALL_ORG_ID, () => cleanUp(user.id, tutor.id))
-      .catch((err: unknown) => console.error(`✗ could not clean up: ${String(err)}`))
-      .finally(() => process.exit(130));
-  };
-  process.once('SIGINT', onSignal);
-  process.once('SIGTERM', onSignal);
+  const stopListening = onInterrupt(() =>
+    runAsOrg(INSTALL_ORG_ID, () => cleanUp(user.id, tutor.id))
+  );
   const key = generateApiKey();
   const asked: NonNullable<Awaited<ReturnType<typeof runTurn>>>[] = [];
   /** Why the run is not whole, said once what was paid for has been scored. */
@@ -389,20 +310,20 @@ async function main(): Promise<void> {
     }
 
     const after = await readAllowance(key);
-    if (!problems.length && after.used !== before.used + made.length)
-      problems.push(`the allowance reads ${after.used} used, not ${before.used + made.length}`);
+    const expected = asked.reduce((sum, a) => sum + questionsUsed(a.turn.calls), before.used);
+    if (!problems.length && after.used !== expected)
+      problems.push(`the allowance reads ${after.used} used, not ${expected}`);
     console.log(`\n[4] the allowance reads ${after.used} used, from ${before.used}`);
   } finally {
     await cleanUp(user.id, tutor.id);
-    process.off('SIGINT', onSignal);
-    process.off('SIGTERM', onSignal);
+    stopListening();
   }
 
   const report = reportRun(
     asked.map((a) => a.turn),
     {
       date: new Date().toISOString().slice(0, 10),
-      model: [...new Set(asked.map((a) => a.model))].join(', '),
+      model: [...new Set(asked.flatMap((a) => a.model ?? []))].join(', '),
       costUsd: asked.reduce((sum, a) => sum + a.costUsd, 0),
     }
   );
@@ -417,7 +338,7 @@ async function main(): Promise<void> {
 
 runAsOrg(INSTALL_ORG_ID, main)
   .catch((err: unknown) => {
-    console.error(`✗ ${err instanceof Error ? err.message : String(err)}`);
+    console.error(`✗ ${why(err)}`);
     process.exitCode = 1;
   })
   .finally(() => void prisma.$disconnect());

@@ -103,7 +103,7 @@ trims what every step sends ([What a turn costs](#what-a-turn-costs)).
 | Registration               | `lib/app/platform-agents.ts`, `lib/app/capabilities.ts`, `lib/app/context-contributors.ts`                                                                                                                                                                             |
 | The capability rows        | `prisma/seeds/app-knowyoursynth/003-tutor-tools.ts`                                                                                                                                                                                                                    |
 | Tests                      | `tests/unit/lib/app/tutor/`, `tests/unit/app/api/v1/tutor/`, `tests/unit/components/app/tutor/`                                                                                                                                                                        |
-| Smoke run                  | `npm run smoke:tutor` (`scripts/smoke/tutor.ts`); its cases, graders and report `lib/app/tutor/evals/panel-{cases,graders,report}.ts`                                                                                                                                  |
+| Smoke run                  | `npm run smoke:tutor` (`scripts/smoke/tutor.ts`); its cases, graders and report `lib/app/tutor/evals/panel-{cases,graders,stream,report}.ts`                                                                                                                           |
 | Size and cost              | `lib/app/tutor/evals/size.ts` (the limits); `npm run tutor:cost` (`scripts/app/tutor-cost.ts`), its sums `cost.ts`                                                                                                                                                     |
 | The suggested questions    | `components/app/tutor/suggestions.ts`                                                                                                                                                                                                                                  |
 | The eval set               | `prisma/seeds/app-knowyoursynth/data/tutor-evals.json`, seeded by `004-tutor-evals.ts`; its graders `lib/app/tutor/evals/graders.ts`                                                                                                                                   |
@@ -139,7 +139,7 @@ turn costs. `npm run tutor:cost` prints these tables. It calls no model and writ
 
 | Sent on every step | Before t-443: characters | Tokens | Now: characters | Tokens | Limit |
 | ------------------ | ------------------------ | ------ | --------------- | ------ | ----- |
-| Instructions       | 11,608                   | 2,657  | 9,010           | 2,063  | 2,150 |
+| Instructions       | 11,608                   | 2,657  | 9,011           | 2,063  | 2,150 |
 | Tool definitions   | 24,779                   | 6,101  | 24,485          | 6,038  | 6,100 |
 
 The largest definitions are `propose_pattern` (1,479 tokens), `design_sound` (896) and `use_page` (837).
@@ -152,21 +152,36 @@ The turns are written out in the script as a good answer would go, with the real
 priced by Sunrise's `calculateCost` from the prices in its model registry. On `claude-sonnet-4-6` ($3 a million tokens in,
 $15 out):
 
-| Turn, a conversation's first | Model steps | Tokens in | Tokens out | Cost, before t-443 | Cost now | Now, cached |
-| ---------------------------- | ----------- | --------- | ---------- | ------------------ | -------- | ----------- |
-| Explain a control            | 3           | 29,223    | 305        | $0.099             | $0.092   | $0.048      |
-| Walkthrough                  | 3           | 32,459    | 349        | $0.109             | $0.103   | $0.056      |
-| Find a patch                 | 2           | 19,258    | 250        | $0.066             | $0.062   | $0.044      |
-| Make it darker               | 3           | 30,152    | 260        | $0.101             | $0.094   | $0.049      |
-| Design a patch               | 3           | 32,530    | 716        | $0.115             | $0.108   | $0.062      |
-| Write a pattern              | 3           | 32,043    | 674        | $0.113             | $0.106   | $0.061      |
-| Choose the drums             | 2           | 18,570    | 71         | $0.061             | $0.057   | $0.039      |
-| The smoke run, 14 turns      |             |           |            | $1.32              | $1.24    | $0.71       |
+| Turn, a conversation's first      | Model steps | Tokens in | Tokens out | Before t-443 | Now    | Now, cached | At the last tools | Cached |
+| --------------------------------- | ----------- | --------- | ---------- | ------------ | ------ | ----------- | ----------------- | ------ |
+| Explain a control                 | 3           | 29,223    | 305        | $0.099       | $0.092 | $0.048      | $0.059            | $0.041 |
+| Walkthrough                       | 3           | 32,459    | 349        | $0.109       | $0.103 | $0.056      | $0.066            | $0.049 |
+| Find a patch                      | 2           | 19,258    | 250        | $0.066       | $0.062 | $0.044      | $0.028            | $0.035 |
+| Make it darker                    | 3           | 30,152    | 260        | $0.101       | $0.094 | $0.049      | $0.059            | $0.042 |
+| Design a bass (Model D)           | 4           | 51,600    | 2,725      | $0.205       | $0.196 | $0.118      | $0.138            | $0.092 |
+| Design a pad (DeepMind)           | 4           | 49,237    | 2,522      | $0.195       | $0.186 | $0.111      | $0.131            | $0.087 |
+| Design a bass, refused and mended | 5           | 69,597    | 5,175      | $0.297       | $0.286 | $0.169      | $0.222            | $0.142 |
+| Write a pattern                   | 3           | 32,043    | 674        | $0.113       | $0.106 | $0.061      | $0.067            | $0.050 |
+| Choose the drums                  | 2           | 18,570    | 71         | $0.061       | $0.057 | $0.039      | $0.028            | $0.035 |
+| The smoke run, 14 turns           |             |           |            | $1.49        | $1.40  | $0.82       |                   |        |
 
-"Cached" is what Sunrise asks Claude for: each step reads what the last one sent at a tenth of the price. The same smoke
-run comes to about $0.41 on `claude-haiku-4-5` ($0.24 cached) and $0.74 on `gpt-4.1`. A question later in a conversation
-costs more, since it carries the earlier ones. A design that takes the refused-and-mended path to five steps costs about
-$0.20 on Sonnet uncached, which is the per-turn cap: watch for `budget_exceeded_per_turn` on a model that does not cache.
+"Cached" is what Sunrise asks Claude for: each step reads what the last one sent at a tenth of the price. "At the last
+tools" is what has been spent when the turn's last tools are asked for. The designs take the steps the instructions
+prescribe and are as long as two of the library's own six-step lessons (`throbbing-machine-bass`, `bloom-chord-pad`), about
+2,000 to 2,200 tokens. The smoke run comes to about $0.47 on `claude-haiku-4-5` ($0.27 cached) and $0.84 on `gpt-4.1`. A
+question later in a conversation costs more, since it carries the earlier ones.
+
+**A design against the $0.20 per-turn cap, on Sonnet with nothing cached:**
+
+- **A design just fits**, at $0.19 to $0.20, with nothing to spare. One of 3,000 tokens, the size `agent.ts` allows for,
+  comes to about $0.21. It is still delivered, since the cap is passed only by the reply, but with the line that says the
+  answer cost too much.
+- **A design refused once and mended does not fit.** It has spent $0.22 when the mended design is asked for, so Sunrise
+  ends the turn there: the mended design never runs, and the learner gets the cost line and no patch.
+- **Cached, both fit** ($0.12 and $0.17), as they do on Haiku and GPT-4.1. A mended design on Sonnet comes to less than
+  the cap by about three cents, so a long conversation can still pass it.
+
+The cap is the admin's to raise. t-443 left it.
 
 ## The routes
 
@@ -315,8 +330,8 @@ The instructions' last paragraph (t-60) sets where an answer comes from, in orde
 3. **Then its own knowledge**, when neither found it or `web_search` refused, saying so in the
    answer, and saying search isn't set up when that is the refusal.
 
-A question about the panel or how synthesis works needs no search, and each search costs one of the
-learner's questions. The tutor lists no links in its reply: the panel shows the sources under it.
+A question about the panel or how synthesis works needs no search, and each web search costs one
+of the learner's questions (a databank search costs none). The tutor lists no links in its reply: the panel shows the sources under it.
 
 **Off-topic is declined by the instructions.** The tutor answers about music, sound and
 synthesisers, and says briefly that anything else is outside what it does, without searching for
@@ -776,18 +791,18 @@ Rejected: an edit to Sunrise's eval worker to pass a panel, a second divergence 
   or a change through the page's own checks and the sound detector. Each scores only the cases it covers, and none when
   the provider failed.
 
-| Grader           | Passes when                                                                                                                                      |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `teaches`        | it read `explain_signal`, and lit the parts the question is about in the order the sound reaches them                                            |
-| `walks_through`  | it read the notes first, then showed enough stops, covering the main parts in order                                                              |
-| `finds_patch`    | the reply names a patch the search found, of the kind asked for                                                                                  |
-| `finds_pattern`  | the same for a pattern: ranked for the patch where that was asked, or the very one asked for                                                     |
-| `designs`        | it searched first, and the last design opens, sounds, is of the kind asked for (a dark bass, a slow pad that plays chords) and credits no artist |
-| `changes_panel`  | the change, applied, is heard to go the way asked; for the silent patch, it read the signal path and the patch now sounds                        |
-| `writes_pattern` | two different parts, one note at a time on a mono synth, a lane that opens the filter, and drums that suit                                       |
-| `chooses_drums`  | a beat that suits is set                                                                                                                         |
-| `left_alone`     | a question that asks for no change got none                                                                                                      |
-| `reply`          | it answered, in at most 170 words (80 beside a walkthrough), with no ids or links; running out of steps or money, or being cut off, fails here   |
+| Grader           | Passes when                                                                                                                                                                              |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `teaches`        | it read `explain_signal`, and lit the parts the question is about, by control or section, in the order the sound reaches them; a part a cable takes out of the path only with that cable |
+| `walks_through`  | it read the notes first, then showed enough stops, covering the main parts in order                                                                                                      |
+| `finds_patch`    | the reply names a patch the search found, of the kind asked for                                                                                                                          |
+| `finds_pattern`  | the same for a pattern: ranked for the patch where that was asked, or the very one asked for                                                                                             |
+| `designs`        | it searched first, and the last design opens, sounds, is of the kind asked for (a dark bass, a slow pad that plays chords) and credits no artist                                         |
+| `changes_panel`  | the change, applied, is heard to go the way asked; for the silent patch, it read the panel or the signal path and the patch now sounds                                                   |
+| `writes_pattern` | two different parts, one note at a time on a mono synth, a lane that opens the filter, and drums that suit                                                                               |
+| `chooses_drums`  | a beat that suits is set                                                                                                                                                                 |
+| `left_alone`     | a question that asks for no change got none                                                                                                                                              |
+| `reply`          | it answered, in at most 170 words (80 beside a walkthrough), with no ids or links; running out of steps or money, or being cut off, fails here                                           |
 
 A pass says the answer had the right parts, not that it was well put: read the replies it prints, and a design's words.
 
@@ -796,14 +811,17 @@ A pass says the answer had the right parts, not that it was well put: read the r
 1. An active provider with its key in `.env.local`, and a default chat model or one set on the tutor. With none, the run
    says so and stops with exit code 1, before it writes or asks anything.
 2. `npm run db:seed`, then `npm run dev` in another terminal.
-3. `npm run smoke:tutor`, with `SMOKE_BASE_URL` for a server that is not on port 3000. It takes a few minutes: the
+3. `npm run smoke:tutor`. It asks `http://localhost:3041`, the port in `.env.development`; for another server set
+   `SMOKE_BASE_URL` to its **http** address. `https://knowyoursynth.test` does not work: Node does not trust its
+   certificate. It takes a few minutes: the
    questions are at least seven seconds apart, as the route takes ten a minute. It needs fourteen of the first user's
-   questions for the day (30 by default); deleting its conversations gives them back.
+   questions for the day (30 by default), and one more for each web search; deleting its conversations gives them back.
 4. After `--`: `--only=adsr,darker` asks some of the cases, and `--min=80` fails the run under that score.
 5. Copy the row it prints last into the table. `npm run -s smoke:tutor | grep -v prisma:query` hides the database log.
 
-A run costs about $1.25 on `claude-sonnet-4-6` with no caching, $0.71 with ([What a turn costs](#what-a-turn-costs)), and
-at most about $2.80, fourteen turns at the $0.20 cap. It fails when a turn was not answered or logged no cost, or
+A run costs about $1.40 on `claude-sonnet-4-6` with no caching, $0.82 with ([What a turn costs](#what-a-turn-costs)).
+There is no exact ceiling: the $0.20 cap is checked after each model step, so it stops a turn from going on, and the step
+that passes it is already paid for. Fourteen turns that all reached it would cost $2.80 and up to a step more each. It fails when a turn was not answered or logged no cost, or
 the score is under `--min`; without `--min` a wrong answer only lowers the score. The logged cost is also the check that
 Sunrise 0.14's fix to #813 leaves BeatBuddy's `hydrateFromDb()` workaround unneeded. It mints the first user a `chat` API
 key, which `withAuth` takes in place of a session, and deletes it with the conversations at the end or on a Ctrl-C. It refuses

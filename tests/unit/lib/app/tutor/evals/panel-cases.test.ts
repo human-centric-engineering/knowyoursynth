@@ -64,6 +64,8 @@ describe('the panel cases', () => {
     const { expect: e } = c;
     if (e.kind === 'teach' || e.kind === 'walkthrough')
       expect(e.parts.flat().filter((id) => !has.has(id))).toEqual([]);
+    if (e.kind === 'teach' && e.bypassed)
+      expect([...e.bypassed.part, ...e.bypassed.by].filter((id) => !has.has(id))).toEqual([]);
     if (e.kind === 'pattern') for (const id of e.rises) expect(laneControl(def, id)?.id).toBe(id);
     if (e.kind === 'find_sound')
       expect(patchesOf(c.synthId).some((p) => p.tags[0] === e.category)).toBe(true);

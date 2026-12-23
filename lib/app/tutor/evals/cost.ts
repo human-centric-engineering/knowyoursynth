@@ -28,11 +28,19 @@ export interface TurnCost {
   plain: number;
   /** The same when each step reads what the last one sent from the cache, and writes what is new to it. */
   cached: number;
+  /**
+   * What had been spent when the last tools were asked for: over the per-turn cap there, and Sunrise ends the turn
+   * without running them. Over it only at the reply, the answer is delivered.
+   */
+  atLastTools: { plain: number; cached: number };
 }
 
 export function priceTurn(model: string, turn: TurnText): TurnCost {
   const count = (text: string) => tokeniserForModel(model).count(text);
-  const total: TurnCost = { input: 0, output: 0, plain: 0, cached: 0 };
+  const total: TurnCost = {
+    ...{ input: 0, output: 0, plain: 0, cached: 0 },
+    atLastTools: { plain: 0, cached: 0 },
+  };
   let sent = count(turn.fixed) + count(turn.question);
   let before = 0;
   const step = (output: number) => {
@@ -46,6 +54,7 @@ export function priceTurn(model: string, turn: TurnText): TurnCost {
   for (const { asked, answered } of turn.steps) {
     const output = count(asked);
     step(output);
+    total.atLastTools = { plain: total.plain, cached: total.cached };
     sent += output + count(answered);
   }
   step(turn.reply);

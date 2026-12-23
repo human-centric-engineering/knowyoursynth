@@ -21,8 +21,11 @@ export type Part = readonly string[];
 
 /** What a case's turn must do. */
 export type Expectation =
-  /** Teach from the panel: read the signal path, and light these parts in this order. */
-  | { kind: 'teach'; parts: readonly Part[] }
+  /**
+   * Teach from the panel: read the signal path, and light these parts in this order. `bypassed` is a part a cable takes
+   * out of the path: lit only with the ends of the cable that goes round it.
+   */
+  | { kind: 'teach'; parts: readonly Part[]; bypassed?: { part: Part; by: Part } }
   /** Show the learner round: read what is unusual, then one walkthrough through these parts in this order. */
   | { kind: 'walkthrough'; parts: readonly Part[]; stops: number }
   /** Recommend a library patch of this kind, by name. */
@@ -86,6 +89,8 @@ export const PANEL_CASES: readonly PanelCase[] = [
         [
           ...['aenv.attack', 'aenv.decay', 'aenv.sustain'],
           ...['fenv.attack', 'fenv.decay', 'fenv.sustain'],
+          // The envelopes' own sections: the filter's contour is with the filter.
+          ...['loudness', 'filter'],
         ],
       ],
     },
@@ -99,9 +104,10 @@ export const PANEL_CASES: readonly PanelCase[] = [
     expect: {
       kind: 'teach',
       parts: [
-        ['osc1.wave', 'osc1.oct', 'j.osc1_out'],
-        ['vca.mode', 'j.vca_in'],
+        ['osc1.wave', 'osc1.oct', 'j.osc1_out', 'osc1'],
+        ['vca.mode', 'j.vca_in', 'out.volume', 'output'],
       ],
+      bypassed: { part: ['vcf'], by: ['j.osc1_out', 'j.vca_in'] },
     },
   },
   {
