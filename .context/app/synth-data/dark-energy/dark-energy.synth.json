@@ -1,0 +1,1971 @@
+{
+  "schema_version": "0.13.0",
+  "device": {
+    "id": "doepfer-dark-energy",
+    "manufacturer": "Doepfer Musikelektronik GmbH (Gräfelfing, Germany)",
+    "model": "Dark Energy",
+    "category": "Compact analogue monophonic desktop synthesiser with USB/MIDI-to-CV interface and patch points",
+    "based_on": "Doepfer A-100 modular circuits in a desktop case. First version.",
+    "sources": [
+      {
+        "id": "manual",
+        "title": "Doepfer Dark Energy user manual (English)",
+        "kind": "user_manual",
+        "file": "Dark_Energy_Manual.pdf",
+        "note": "©2009. Panel figure, rear panel figure and full signal-path diagram read as extracted text."
+      },
+      {
+        "id": "doepfer_page",
+        "title": "Doepfer: Dark Energy product page",
+        "kind": "other",
+        "url": "https://doepfer.de/Dark_Energy_e.htm",
+        "note": "185 x 145 x 75 mm, 1.2 kg; EUR 428; triangle core 10 Hz-12 kHz; VCA exp -20 to -80/90 dB, linear -20 to 0 dB; envelope out 0 to +6 V; inverted LFO1 out -2.5 to +2.5 V; stand-alone version of the A-111-5."
+      },
+      {
+        "id": "sos_2010",
+        "title": "Sound On Sound: Doepfer Dark Energy review (January 2010)",
+        "kind": "review",
+        "url": "https://www.soundonsound.com/reviews/doepfer-dark-energy",
+        "note": "GBP 349 / USD 625; CEM3394 filter; tune about +/-5 semitones; LFO high range about 5 kHz, slowest about a minute; attack up to almost a minute; glide option GBP 20."
+      },
+      {
+        "id": "gearjunkies_2009",
+        "title": "Gearjunkies: Doepfer will introduce Dark Energy at the Musikmesse (23 March 2009)",
+        "kind": "news",
+        "url": "https://www.gearjunkies.com/2009/03/doepfer-will-introduce-dark-energy-at-the-musikmesse",
+        "note": "Planned EUR 400, release June 2009; A-111-5 module version with gate normalled to the A-100 bus by jumpers."
+      },
+      {
+        "id": "bonedo_de1",
+        "title": "Bonedo: Doepfer Dark Energy test",
+        "kind": "review",
+        "url": "https://www.bonedo.de/artikel/doepfer-dark-energy/3",
+        "note": "LFOs far below 1 Hz up into audio; fast envelope; no glide as standard."
+      },
+      {
+        "id": "doepfer_faq",
+        "title": "Doepfer: Dark Energy FAQ",
+        "kind": "other",
+        "url": "https://doepfer.de/faq/Dark_Energy_faq.htm",
+        "note": "Glide kit (1M log pot on interface JP4, CV1 only, same for all versions); AC only, 400 mA (I, III) / 800 mA (II); reset note range 36-96; Mode pot not screwed to the panel."
+      }
+    ],
+    "history": [
+      {
+        "version": "Dark Energy",
+        "date": "announced Musikmesse 2009 (planned June 2009); reviewed January 2010",
+        "note": "Triangle-core VCO, CEM3394-based 24 dB low pass. Discontinued when the CEM3394 ran out.",
+        "confidence": "stated"
+      }
+    ],
+    "launch": {
+      "price_eur": 428,
+      "price_eur_planned": 400,
+      "price_gbp": 349,
+      "price_usd": 625,
+      "confidence": "stated"
+    },
+    "family": [
+      {
+        "model": "Dark Energy",
+        "manual_date": "2009",
+        "relation": "this file"
+      },
+      {
+        "model": "Dark Energy II",
+        "manual_date": "2012",
+        "relation": "sibling"
+      },
+      {
+        "model": "Dark Energy III",
+        "manual_date": "2018",
+        "relation": "sibling"
+      }
+    ],
+    "sibling_files": ["doepfer-dark-energy-ii", "doepfer-dark-energy-iii"]
+  },
+  "architecture": {
+    "synthesis": "subtractive",
+    "synthesis_note": "One VCO (square with variable width plus saw or triangle) into a 24 dB/oct low pass, then VCA. ADSR and two LFOs reach VCO pitch, pulse width, cutoff and VCA through source switches.",
+    "signal_path": "analogue",
+    "signal_path_note": "Analogue VCO, VCF, VCA, ADSR and LFOs; digital USB/MIDI-to-CV interface and arpeggiator.",
+    "voices": 1,
+    "polyphony_mode": "monophonic",
+    "patch_memory": false,
+    "patch_memory_note": "No sound memory. Learn-mode settings (channel, reference note, velocity, retrigger, key assign, arpeggiator mode and sync, CV4 controller) are stored in non-volatile memory.",
+    "semi_modular": true,
+    "semi_modular_note": "Normalled internally with CV1 to the VCO and the MIDI gate to the ADSR; patch points add CVs (VCO F adds, it does not replace). Rear CV1-CV4 and gate outputs let it drive other gear.",
+    "panel_counts": {
+      "knobs": 16,
+      "switches": 12,
+      "buttons": 1,
+      "leds": 4,
+      "front_jacks": 9,
+      "rear_jacks": 7
+    },
+    "panel_counts_note": "Knobs: Tune, FM, PW, PWM, Freq, XM, LM, Res, Amp, AM, LFO1 Frequ, LFO2 Frequ, Attack, Decay, Sustain, Release; switches: VCO Range, FM Source, PWM Source, Waveform, XM Source, Track, AM Source, LFO1 Range, LFO1 Shape, LFO2 Range, LFO2 Shape, ADSR Range; button: Learn (rear); LEDs: ADSR (blue), LFO1 and LFO2 (yellow/red), Gate (rear). Front jacks: VCO F, VCO PW, VCF F, VCA A, Gate, Ext. Audio, LFO1 out, Envelope out, Audio out. Rear: CV4, CV3, CV2, CV1, Gate out (3.5 mm), MIDI In, USB, power.",
+    "summary": "MIDI/USB note > CV1 > VCO (+VCO F, FM from LFO1 or ADSR; PW from knob, VCO PW, PWM from LFO2 or ADSR) + Ext. Audio > 24 dB low pass (XM from LFO2 or ADSR, LM from VCO triangle, tracking, VCF F) > VCA (Amp + AM from LFO1 or ADSR, VCA A) > Audio out."
+  },
+  "modules": [
+    {
+      "id": "midi",
+      "type": "midi_to_cv",
+      "name": "USB/MIDI-to-CV interface",
+      "panel_section": "rear",
+      "description": "Converts MIDI (DIN or USB, class compliant) to CV1 note (1 V/oct, 0-5 V, internally to the VCO), CV2 pitch bend, CV3 volume (CC 7, optionally x velocity), CV4 learned controller (default CC 1, optionally x velocity) and gate (internally to the ADSR, also on the rear Gate socket). Settings by learn mode.",
+      "properties": {
+        "cv1_range_v": [0, 5],
+        "note_range_octaves": 5
+      },
+      "inputs": ["midi.din_in", "midi.usb_in"],
+      "outputs": ["midi.cv1", "midi.cv2", "midi.cv3", "midi.cv4", "midi.gate"]
+    },
+    {
+      "id": "arp",
+      "type": "arpeggiator",
+      "name": "Arpeggiator",
+      "panel_section": "none (MIDI)",
+      "description": "Note, hold or overwrite modes, up to 6 notes, order as played, internal tempo (mod wheel) or MIDI clock; gate length and octave span by CC. Plays through CV1 and the gate.",
+      "properties": {
+        "max_notes": 6,
+        "direction": "as played"
+      },
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "id": "vco",
+      "type": "oscillator",
+      "name": "VCO",
+      "panel_section": "vco",
+      "description": "Triangle-core VCO, about 10 Hz-12 kHz. Square with variable width summed with saw or triangle (Waveform switch).",
+      "properties": {
+        "core": "triangle",
+        "range_hz": [10, 12000],
+        "waveforms": ["pulse", "sawtooth", "triangle"]
+      },
+      "inputs": ["vco.pitch_cv", "vco.pw_cv"],
+      "outputs": ["vco.out", "vco.triangle"]
+    },
+    {
+      "id": "vcf",
+      "type": "filter",
+      "name": "VCF",
+      "panel_section": "vcf",
+      "description": "24 dB/oct low pass, about 12 octaves, self-oscillating. Exponential FM (XM) from LFO2 or ADSR, linear FM (LM) from the VCO triangle, tracking half/off/full, VCF F 1 V/oct input.",
+      "properties": {
+        "mode": "lowpass",
+        "slope_db_oct": 24,
+        "self_oscillation": true,
+        "range_octaves": 12
+      },
+      "inputs": ["vcf.in", "vcf.cutoff_cv", "vcf.lin_fm"],
+      "outputs": ["vcf.out"]
+    },
+    {
+      "id": "vca",
+      "type": "vca",
+      "name": "VCA",
+      "panel_section": "vca",
+      "description": "VCA with exponential response from about -90 to -20 dB and linear from -20 to 0 dB. Amp sets a static level; AM adds LFO1 or ADSR.",
+      "properties": {
+        "response": "exponential/linear"
+      },
+      "inputs": ["vca.in", "vca.cv"],
+      "outputs": ["vca.out"]
+    },
+    {
+      "id": "adsr",
+      "type": "envelope",
+      "name": "ADSR",
+      "panel_section": "envelope",
+      "description": "ADSR, about +8 V peak, three time ranges (long/short/medium). Triggered by the MIDI gate or the front Gate input (0/+5 to +12 V).",
+      "properties": {
+        "stages": "ADSR",
+        "peak_v": 8
+      },
+      "inputs": ["adsr.gate"],
+      "outputs": ["adsr.out"]
+    },
+    {
+      "id": "lfo1",
+      "type": "lfo",
+      "name": "LFO1",
+      "panel_section": "lfo1",
+      "description": "Triangle or square (or off), ranges low (up to about a minute per cycle), medium and audio. Feeds VCO pitch (FM) and VCA (AM). Inverted copy on the front LFO1 socket.",
+      "properties": {
+        "waveforms": ["triangle", "square"]
+      },
+      "inputs": [],
+      "outputs": ["lfo1.out", "lfo1.inverted"]
+    },
+    {
+      "id": "lfo2",
+      "type": "lfo",
+      "name": "LFO2",
+      "panel_section": "lfo2",
+      "description": "Triangle or square (or off), ranges low (up to about a minute per cycle), medium and audio. Feeds VCO pulse width (PWM) and VCF (XM).",
+      "properties": {
+        "waveforms": ["triangle", "square"]
+      },
+      "inputs": [],
+      "outputs": ["lfo2.out"]
+    },
+    {
+      "id": "out",
+      "type": "output",
+      "name": "Audio output",
+      "panel_section": "front",
+      "description": "Mono audio output, about 1 Vpp.",
+      "inputs": ["out.in"],
+      "outputs": []
+    }
+  ],
+  "parameters": [
+    {
+      "id": "vco.tune",
+      "module": "vco",
+      "label": "Tune",
+      "kind": "continuous",
+      "manual_ref": 12,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "printed -5 to +5 scale; centre = 0"
+      },
+      "physical": {
+        "min": -0.5,
+        "max": 0.5,
+        "unit": "octaves",
+        "note": "default jumper"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fine tuning, about +/-0.5 octave (internal jumper JP4: about +/-2.5 octaves). Technical documents say about +/-6 semitones."
+    },
+    {
+      "id": "vco.range",
+      "module": "vco",
+      "label": "Range (Octave)",
+      "kind": "enum",
+      "manual_ref": 12,
+      "values": [
+        {
+          "value": "-1",
+          "label": "down",
+          "meaning": "-1 octave"
+        },
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "+1",
+          "label": "up",
+          "meaning": "+1 octave"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Octave range of the VCO."
+    },
+    {
+      "id": "vco.fm",
+      "module": "vco",
+      "label": "FM",
+      "kind": "continuous",
+      "manual_ref": 12,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Pitch modulation depth from the FM Source; exponential pot law for finer low settings."
+    },
+    {
+      "id": "vco.fm_source",
+      "module": "vco",
+      "label": "FM Source",
+      "kind": "enum",
+      "manual_ref": 12,
+      "values": [
+        {
+          "value": "lfo1",
+          "label": "LFO1"
+        },
+        {
+          "value": "off",
+          "label": "off"
+        },
+        {
+          "value": "adsr",
+          "label": "ADSR"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Pitch modulation source."
+    },
+    {
+      "id": "vco.pw",
+      "module": "vco",
+      "label": "PW",
+      "kind": "continuous",
+      "manual_ref": 12,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "printed -5 to +5 scale; centre = 0"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Pulse width. Centre = square; turning either way narrows the pulse until it stops at the extremes (no pulse output)."
+    },
+    {
+      "id": "vco.pwm",
+      "module": "vco",
+      "label": "PWM",
+      "kind": "continuous",
+      "manual_ref": 13,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Pulse width modulation depth from the PWM Source. High depth or narrow PW gives drop-outs (gate-like effect)."
+    },
+    {
+      "id": "vco.pwm_source",
+      "module": "vco",
+      "label": "PWM Source",
+      "kind": "enum",
+      "manual_ref": 13,
+      "values": [
+        {
+          "value": "lfo2",
+          "label": "LFO2"
+        },
+        {
+          "value": "off",
+          "label": "off"
+        },
+        {
+          "value": "adsr",
+          "label": "ADSR"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Pulse width modulation source."
+    },
+    {
+      "id": "vco.wave",
+      "module": "vco",
+      "label": "Waveform",
+      "kind": "enum",
+      "manual_ref": 13,
+      "values": [
+        {
+          "value": "saw",
+          "label": "saw"
+        },
+        {
+          "value": "off",
+          "label": "off"
+        },
+        {
+          "value": "triangle",
+          "label": "triangle"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Wave summed with the square before the filter. To hear it alone, set PW to an extreme and PWM to zero."
+    },
+    {
+      "id": "vcf.freq",
+      "module": "vcf",
+      "label": "Freq.",
+      "kind": "continuous",
+      "manual_ref": 14,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Cutoff (or centre) frequency, about 12 octaves."
+    },
+    {
+      "id": "vcf.xfm",
+      "module": "vcf",
+      "label": "XM",
+      "kind": "continuous",
+      "manual_ref": 14,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Exponential cutoff modulation depth from the XM Source; fully left = none. Exponential pot law.",
+      "note": "Text and panel call it XM; the example-sound panel figures print XFM."
+    },
+    {
+      "id": "vcf.xfm_source",
+      "module": "vcf",
+      "label": "XM Source",
+      "kind": "enum",
+      "manual_ref": 15,
+      "values": [
+        {
+          "value": "lfo2",
+          "label": "LFO2"
+        },
+        {
+          "value": "off",
+          "label": "off"
+        },
+        {
+          "value": "adsr",
+          "label": "ADSR"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Exponential cutoff modulation source."
+    },
+    {
+      "id": "vcf.lm",
+      "module": "vcf",
+      "label": "LM",
+      "kind": "continuous",
+      "manual_ref": 15,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Linear FM depth of the cutoff; source is always the VCO triangle. Tonal results when cutoff and VCO are in simple ratios; works with the self-oscillating filter.",
+      "note": "Panel legend prints LFM."
+    },
+    {
+      "id": "vcf.res",
+      "module": "vcf",
+      "label": "Res",
+      "kind": "continuous",
+      "manual_ref": 15,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Resonance; self-oscillates (near sine) at high settings. Strongest with Freq. between 1 and 5."
+    },
+    {
+      "id": "vcf.track",
+      "module": "vcf",
+      "label": "Track",
+      "kind": "enum",
+      "manual_ref": 15,
+      "values": [
+        {
+          "value": "half",
+          "label": "half"
+        },
+        {
+          "value": "off",
+          "label": "off"
+        },
+        {
+          "value": "full",
+          "label": "full"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Keyboard tracking of cutoff from CV1. Full gives chromatic playing of the self-oscillating filter."
+    },
+    {
+      "id": "vca.amp",
+      "module": "vca",
+      "label": "Amp",
+      "kind": "continuous",
+      "manual_ref": 16,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Static VCA level, independent of ADSR/LFO1. Turned up alone gives a constant tone."
+    },
+    {
+      "id": "vca.am",
+      "module": "vca",
+      "label": "AM",
+      "kind": "continuous",
+      "manual_ref": 16,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Amplitude modulation depth from the AM Source, added to Amp. Above centre the depth falls again because the sum clips at unity (compressed, trapezoid with LFO1 above 7-8)."
+    },
+    {
+      "id": "vca.am_source",
+      "module": "vca",
+      "label": "AM Source",
+      "kind": "enum",
+      "manual_ref": 16,
+      "values": [
+        {
+          "value": "lfo1",
+          "label": "LFO1"
+        },
+        {
+          "value": "off",
+          "label": "off"
+        },
+        {
+          "value": "adsr",
+          "label": "ADSR"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Amplitude modulation source."
+    },
+    {
+      "id": "adsr.attack",
+      "module": "adsr",
+      "label": "Attack",
+      "kind": "continuous",
+      "manual_ref": 17,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Rise time to maximum.",
+      "note": "Sound On Sound: maximum attack almost a minute (long range)."
+    },
+    {
+      "id": "adsr.decay",
+      "module": "adsr",
+      "label": "Decay",
+      "kind": "continuous",
+      "manual_ref": 17,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fall time to sustain."
+    },
+    {
+      "id": "adsr.sustain",
+      "module": "adsr",
+      "label": "Sustain",
+      "kind": "continuous",
+      "manual_ref": 17,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Level while the gate is high."
+    },
+    {
+      "id": "adsr.release",
+      "module": "adsr",
+      "label": "Release",
+      "kind": "continuous",
+      "manual_ref": 17,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fall time to 0 V after gate off."
+    },
+    {
+      "id": "adsr.range",
+      "module": "adsr",
+      "label": "Range (ADSR)",
+      "kind": "enum",
+      "manual_ref": 17,
+      "values": [
+        {
+          "value": "long",
+          "label": "long"
+        },
+        {
+          "value": "short",
+          "label": "short"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Time range for attack, decay and release.",
+      "note": "Panel order as printed: long / short / medium."
+    },
+    {
+      "id": "lfo1.freq",
+      "module": "lfo1",
+      "label": "LFO1 Frequ.",
+      "kind": "continuous",
+      "manual_ref": 18,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "LFO rate within the selected range."
+    },
+    {
+      "id": "lfo1.range",
+      "module": "lfo1",
+      "label": "LFO1 Range",
+      "kind": "enum",
+      "manual_ref": 18,
+      "values": [
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "audio",
+          "label": "audio",
+          "meaning": "audio rate; 'up to 5 kHz' on the overview, 'above 5 kHz' in the text"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Rate range: low (up to about a minute per cycle), audio, medium (several seconds to some tens of Hz).",
+      "note": "Panel legend prints low / high / medium."
+    },
+    {
+      "id": "lfo1.shape",
+      "module": "lfo1",
+      "label": "LFO1 Shape",
+      "kind": "enum",
+      "manual_ref": 18,
+      "values": [
+        {
+          "value": "triangle",
+          "label": "triangle"
+        },
+        {
+          "value": "off",
+          "label": "off"
+        },
+        {
+          "value": "square",
+          "label": "square"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Waveform or off."
+    },
+    {
+      "id": "lfo2.freq",
+      "module": "lfo2",
+      "label": "LFO2 Frequ.",
+      "kind": "continuous",
+      "manual_ref": 18,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "LFO rate within the selected range."
+    },
+    {
+      "id": "lfo2.range",
+      "module": "lfo2",
+      "label": "LFO2 Range",
+      "kind": "enum",
+      "manual_ref": 18,
+      "values": [
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "audio",
+          "label": "audio",
+          "meaning": "audio rate; 'up to 5 kHz' on the overview, 'above 5 kHz' in the text"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Rate range: low (up to about a minute per cycle), audio, medium (several seconds to some tens of Hz).",
+      "note": "Panel legend prints low / high / medium."
+    },
+    {
+      "id": "lfo2.shape",
+      "module": "lfo2",
+      "label": "LFO2 Shape",
+      "kind": "enum",
+      "manual_ref": 18,
+      "values": [
+        {
+          "value": "triangle",
+          "label": "triangle"
+        },
+        {
+          "value": "off",
+          "label": "off"
+        },
+        {
+          "value": "square",
+          "label": "square"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Waveform or off."
+    },
+    {
+      "id": "midi.learn",
+      "module": "midi",
+      "label": "Learn",
+      "kind": "boolean",
+      "manual_ref": 19,
+      "memory": "none",
+      "access": [
+        {
+          "type": "rear_panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Hold more than 1 s to enter learn mode (Gate LED flashes); the next learnable MIDI message sets a parameter and exits. Press again to quit."
+    },
+    {
+      "id": "midi.channel",
+      "module": "midi",
+      "label": "MIDI channel",
+      "kind": "integer",
+      "manual_ref": 21,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "default": 1,
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "learn mode, then play a note on the wanted channel",
+          "when": "any_time"
+        }
+      ],
+      "function": "Receive channel, set by the note sent in learn mode."
+    },
+    {
+      "id": "midi.ref_note",
+      "module": "midi",
+      "label": "Reference note",
+      "kind": "integer",
+      "manual_ref": 21,
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "default": 36,
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "learn mode, then play the note that should give 0 V",
+          "when": "any_time"
+        }
+      ],
+      "function": "MIDI note that gives CV1 = 0 V; notes below it or more than 5 octaves above are ignored. Set by the same learn-mode note as the channel."
+    },
+    {
+      "id": "midi.cv3_velocity",
+      "module": "midi",
+      "label": "CV3 velocity",
+      "kind": "enum",
+      "manual_ref": 21,
+      "values": [
+        {
+          "value": "off",
+          "label": "off",
+          "meaning": "CV3 = CC 7"
+        },
+        {
+          "value": "on",
+          "label": "on",
+          "meaning": "CV3 = CC 7 x velocity"
+        }
+      ],
+      "default": "off",
+      "memory": "global",
+      "access": [
+        {
+          "type": "midi",
+          "message": "Program Change in learn mode (off: Program Change #1; on: Program Change #2; numbering 1-128)"
+        }
+      ],
+      "function": "CV3 = volume (CC 7), or volume x velocity.",
+      "confidence": "inferred",
+      "note": "Default not listed in the reset defaults; off assumed."
+    },
+    {
+      "id": "midi.cv4_velocity",
+      "module": "midi",
+      "label": "CV4 velocity",
+      "kind": "enum",
+      "manual_ref": 21,
+      "values": [
+        {
+          "value": "off",
+          "label": "off"
+        },
+        {
+          "value": "on",
+          "label": "on"
+        }
+      ],
+      "default": "off",
+      "memory": "global",
+      "access": [
+        {
+          "type": "midi",
+          "message": "Program Change in learn mode (off: Program Change #3; on: Program Change #4; numbering 1-128)"
+        }
+      ],
+      "function": "CV4 = learned controller, or controller x velocity.",
+      "confidence": "inferred",
+      "note": "Default not listed in the reset defaults; off assumed. Table prints #3 for both off and on; #4 assumed for on."
+    },
+    {
+      "id": "midi.retrigger",
+      "module": "midi",
+      "label": "Retrigger",
+      "kind": "enum",
+      "manual_ref": 21,
+      "values": [
+        {
+          "value": "off",
+          "label": "off"
+        },
+        {
+          "value": "on",
+          "label": "on"
+        }
+      ],
+      "default": "on",
+      "memory": "global",
+      "access": [
+        {
+          "type": "midi",
+          "message": "Program Change in learn mode (off: Program Change #5; on: Program Change #6; numbering 1-128)"
+        }
+      ],
+      "function": "New gate on legato notes (on) or held gate (off). CC 64 sustain and CC 68 legato also act on the gate.",
+      "note": "Reset list says on; note (3) says the factory default is off."
+    },
+    {
+      "id": "midi.key_assign",
+      "module": "midi",
+      "label": "Key assign (CV1 priority)",
+      "kind": "enum",
+      "manual_ref": 22,
+      "values": [
+        {
+          "value": "highest",
+          "label": "highest note"
+        },
+        {
+          "value": "last",
+          "label": "last note"
+        },
+        {
+          "value": "reference",
+          "label": "reference note only",
+          "meaning": "only the reference note is accepted; for several units on one channel"
+        },
+        {
+          "value": "stack",
+          "label": "stack note",
+          "meaning": "takes one note and passes the rest to the internal link (needs the link hardware mod)"
+        }
+      ],
+      "default": "highest",
+      "memory": "global",
+      "access": [
+        {
+          "type": "midi",
+          "message": "Program Change in learn mode (highest: Program Change #15; last: Program Change #16; reference: Program Change #17; stack: Program Change #18; numbering 1-128)"
+        }
+      ],
+      "function": "Note priority for CV1."
+    },
+    {
+      "id": "arp.mode",
+      "module": "arp",
+      "label": "Arpeggiator mode",
+      "kind": "enum",
+      "manual_ref": 22,
+      "values": [
+        {
+          "value": "off",
+          "label": "off"
+        },
+        {
+          "value": "note",
+          "label": "note"
+        },
+        {
+          "value": "hold",
+          "label": "hold"
+        },
+        {
+          "value": "overwrite",
+          "label": "overwrite"
+        }
+      ],
+      "default": "off",
+      "memory": "global",
+      "access": [
+        {
+          "type": "midi",
+          "message": "Program Change in learn mode (note: Program Change #19; hold: Program Change #20; overwrite: Program Change #21; off: Program Change #15; numbering 1-128)"
+        }
+      ],
+      "function": "Off, or note (held keys only), hold (released notes keep playing; playing a note again removes it), overwrite (collects up to 6 notes, then restarts). Selecting highest-note key assign (PC #15) stops the arpeggiator.",
+      "note": "There is no separate stop message; PC #15 (highest note) is the off switch."
+    },
+    {
+      "id": "arp.sync",
+      "module": "arp",
+      "label": "Arpeggiator sync",
+      "kind": "enum",
+      "manual_ref": 23,
+      "values": [
+        {
+          "value": "internal",
+          "label": "internal"
+        },
+        {
+          "value": "external",
+          "label": "external",
+          "meaning": "MIDI clock"
+        }
+      ],
+      "default": "internal",
+      "memory": "global",
+      "access": [
+        {
+          "type": "midi",
+          "message": "Program Change in learn mode (internal: Program Change #22; external: Program Change #23; numbering 1-128)"
+        }
+      ],
+      "function": "Internal clock (tempo by mod wheel) or MIDI clock (Start, Stop, Continue, Clock)."
+    },
+    {
+      "id": "midi.cv4_cc",
+      "module": "midi",
+      "label": "CV4 controller",
+      "kind": "integer",
+      "manual_ref": 24,
+      "range": {
+        "min": 1,
+        "max": 127
+      },
+      "default": 1,
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "learn mode, then send the wanted CC",
+          "when": "any_time"
+        }
+      ],
+      "function": "Controller number that drives CV4; set by sending that CC in learn mode. CC 0 and 32 cannot be learned."
+    },
+    {
+      "id": "arp.tempo",
+      "module": "arp",
+      "label": "Arpeggiator tempo",
+      "kind": "integer",
+      "manual_ref": 23,
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "midi",
+          "message": "CC 1"
+        }
+      ],
+      "function": "Internal tempo; value 0 stops the arpeggiator. Not stored.",
+      "note": "Reset default about 120 BPM; CC value not given."
+    },
+    {
+      "id": "arp.gate_length",
+      "module": "arp",
+      "label": "Arpeggiator gate length",
+      "kind": "integer",
+      "manual_ref": 23,
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "default": 6,
+      "memory": "none",
+      "access": [
+        {
+          "type": "midi",
+          "message": "CC 0"
+        }
+      ],
+      "function": "Note length as a division of the clock (divider 1/96). Not stored."
+    },
+    {
+      "id": "arp.octave",
+      "module": "arp",
+      "label": "Arpeggiator octave",
+      "kind": "integer",
+      "manual_ref": 23,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "default": 1,
+      "memory": "none",
+      "access": [
+        {
+          "type": "midi",
+          "message": "CC 0"
+        }
+      ],
+      "function": "Octave span; the pattern transposes up to 7 octaves; notes beyond the 5-octave CV1 range become rests. Not stored.",
+      "note": "Manual gives CC 0, the same as gate length; Dark Energy II/III manuals give CC 2."
+    },
+    {
+      "id": "midi.factory_reset",
+      "module": "midi",
+      "label": "Factory reset",
+      "kind": "boolean",
+      "manual_ref": 24,
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold Learn while switching on",
+          "when": "power_on"
+        }
+      ],
+      "function": "Restores channel 1, reference note 36, retrigger on, CV3 = CC 7, CV4 = CC 1, highest note, arpeggiator tempo about 120 BPM, gate length 6, octave 1, sync internal."
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack.vco_f",
+      "label": "VCO F",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "vco.pitch_cv",
+      "function": "External pitch CV, 1 V/oct. Not normalled: adds to CV1, so it can transpose MIDI notes.",
+      "panel_number": 1
+    },
+    {
+      "id": "jack.vco_pw",
+      "label": "VCO PW",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "vco.pw_cv",
+      "function": "Pulse width CV; 5 V covers the full range.",
+      "panel_number": 2
+    },
+    {
+      "id": "jack.vcf_f",
+      "label": "VCF F",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "vcf.cutoff_cv",
+      "function": "Cutoff CV or audio, 1 V/oct (approximate), added to Freq., tracking and XM.",
+      "panel_number": 3
+    },
+    {
+      "id": "jack.vca_a",
+      "label": "VCA A",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "vca.cv",
+      "function": "Normalled: a plug replaces the ADSR/LFO1 source and AM sets its depth. 0 to +5 V.",
+      "panel_number": 4
+    },
+    {
+      "id": "jack.gate_in",
+      "label": "Gate",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm",
+      "node": "adsr.gate",
+      "function": "External gate for the ADSR, 0/+5 to +12 V. Normalled from the MIDI gate: a plug disconnects it.",
+      "panel_number": 5,
+      "note": "Panel figure places Gate among the front inputs; the ADSR text calls it 'Gate Input socket (back panel)'."
+    },
+    {
+      "id": "jack.ext_audio",
+      "label": "Ext. Audio",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "vcf.in",
+      "function": "Mono audio into the filter, up to 1 Vpp without distortion; mixed with the VCO.",
+      "panel_number": 6
+    },
+    {
+      "id": "jack.lfo1_out",
+      "label": "LFO1",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "lfo1.inverted",
+      "function": "Inverted LFO1. Internal jumper: non-inverted LFO1 or ADSR.",
+      "panel_number": 7
+    },
+    {
+      "id": "jack.env_out",
+      "label": "Envelope",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "adsr.out",
+      "function": "ADSR output, about +8 V peak.",
+      "panel_number": 8
+    },
+    {
+      "id": "jack.audio_out",
+      "label": "Audio",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "vca.out",
+      "function": "Mono audio output, line level, about 1 Vpp. Use a mono cable.",
+      "panel_number": 9,
+      "note": "CV4 can be jumpered as a second audio output."
+    },
+    {
+      "id": "jack.cv1",
+      "label": "CV1",
+      "location": "rear",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "midi.cv1",
+      "function": "MIDI note, 1 V/oct, 0 to +5 V; also internally to the VCO."
+    },
+    {
+      "id": "jack.cv2",
+      "label": "CV2",
+      "location": "rear",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "midi.cv2",
+      "function": "Pitch bend, about -2.5 to +2.5 V or 0 to +5 V (internal jumper). No internal connection."
+    },
+    {
+      "id": "jack.cv3",
+      "label": "CV3",
+      "location": "rear",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "midi.cv3",
+      "function": "Volume (CC 7) or volume x velocity, 0 to +5 V. No internal connection."
+    },
+    {
+      "id": "jack.cv4",
+      "label": "CV4",
+      "location": "rear",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "midi.cv4",
+      "function": "Learned controller (default CC 1, mod wheel) or controller x velocity, 0 to +5 V. No internal connection. Jumper option (interface JP10): second audio output."
+    },
+    {
+      "id": "jack.gate_out",
+      "label": "Gate",
+      "location": "rear",
+      "direction": "out",
+      "signal": "gate",
+      "connector": "3.5 mm",
+      "node": "midi.gate",
+      "function": "MIDI gate, 0/+5 V, with LED (also flashes in learn mode)."
+    },
+    {
+      "id": "jack.midi_in",
+      "label": "MIDI In",
+      "location": "rear",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": "midi.din_in",
+      "function": "MIDI input. Do not use with USB at the same time."
+    },
+    {
+      "id": "jack.usb",
+      "label": "USB",
+      "location": "rear",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "USB",
+      "node": "midi.usb_in",
+      "function": "USB MIDI, class compliant (no driver); firmware updates."
+    },
+    {
+      "id": "power",
+      "label": "15V AC 400mA",
+      "location": "rear",
+      "direction": "in",
+      "signal": "power",
+      "connector": "AC adaptor socket",
+      "node": null,
+      "function": "12-15 V AC, min. 400 mA wall wart (supplied)."
+    }
+  ],
+  "connections": [
+    {
+      "id": "c01",
+      "from": "midi.cv1",
+      "to": "vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "internal; VCO F adds to it"
+    },
+    {
+      "id": "c02",
+      "from": "midi.gate",
+      "to": "adsr.gate",
+      "signal": "gate",
+      "kind": "normalled",
+      "broken_by": "jack.gate_in",
+      "note": "MIDI gate is wired to the switching contact of the front Gate socket (interface JP2 + voice JP3/JP11), so a plug replaces it",
+      "confidence": "inferred"
+    },
+    {
+      "id": "c03",
+      "from": "lfo1.out",
+      "to": "vco.pitch_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco.fm_source",
+        "equals": "lfo1"
+      },
+      "amount": "vco.fm"
+    },
+    {
+      "id": "c04",
+      "from": "adsr.out",
+      "to": "vco.pitch_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco.fm_source",
+        "equals": "adsr"
+      },
+      "amount": "vco.fm"
+    },
+    {
+      "id": "c05",
+      "from": "lfo2.out",
+      "to": "vco.pw_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco.pwm_source",
+        "equals": "lfo2"
+      },
+      "amount": "vco.pwm"
+    },
+    {
+      "id": "c06",
+      "from": "adsr.out",
+      "to": "vco.pw_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco.pwm_source",
+        "equals": "adsr"
+      },
+      "amount": "vco.pwm"
+    },
+    {
+      "id": "c07",
+      "from": "vco.out",
+      "to": "vcf.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "note": "square (width by PW) plus the Waveform switch selection"
+    },
+    {
+      "id": "c08",
+      "from": "lfo2.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.xfm_source",
+        "equals": "lfo2"
+      },
+      "amount": "vcf.xfm",
+      "note": "exponential"
+    },
+    {
+      "id": "c09",
+      "from": "adsr.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.xfm_source",
+        "equals": "adsr"
+      },
+      "amount": "vcf.xfm",
+      "note": "exponential"
+    },
+    {
+      "id": "c10",
+      "from": "vco.triangle",
+      "to": "vcf.lin_fm",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "vcf.lm",
+      "note": "linear FM, always from the VCO triangle"
+    },
+    {
+      "id": "c11",
+      "from": "midi.cv1",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.track",
+        "not_equals": "off"
+      },
+      "amount": "vcf.track",
+      "note": "half or full tracking"
+    },
+    {
+      "id": "c12",
+      "from": "vcf.out",
+      "to": "vca.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c13",
+      "from": "lfo1.out",
+      "to": "vca.cv",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.vca_a",
+      "enabled_when": {
+        "param": "vca.am_source",
+        "equals": "lfo1"
+      },
+      "amount": "vca.am"
+    },
+    {
+      "id": "c14",
+      "from": "adsr.out",
+      "to": "vca.cv",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.vca_a",
+      "enabled_when": {
+        "param": "vca.am_source",
+        "equals": "adsr"
+      },
+      "amount": "vca.am"
+    },
+    {
+      "id": "c15",
+      "from": "vca.out",
+      "to": "out.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "vca.amp",
+      "note": "Amp sets a static level added to AM"
+    }
+  ],
+  "indicators": [
+    {
+      "id": "adsr_led",
+      "module": "adsr",
+      "label": "ADSR LED (blue)",
+      "kind": "led",
+      "function": "Envelope level."
+    },
+    {
+      "id": "lfo1_led",
+      "module": "lfo1",
+      "label": "LFO1 LED (yellow/red)",
+      "kind": "led",
+      "function": "Yellow positive, red negative half; orange above about 30 Hz."
+    },
+    {
+      "id": "lfo2_led",
+      "module": "lfo2",
+      "label": "LFO2 LED (yellow/red)",
+      "kind": "led",
+      "function": "Yellow positive, red negative half; orange above about 30 Hz."
+    },
+    {
+      "id": "gate_led",
+      "module": "midi",
+      "label": "Gate LED (rear)",
+      "kind": "led",
+      "function": "MIDI gate; flashes while in learn mode."
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "b01",
+      "name": "Silence the VCO",
+      "applies_to": ["vco"],
+      "rule": "Waveform off, PW fully left or right, PWM fully left: the VCO is silent (use for Ext. Audio or the filter as an oscillator)."
+    },
+    {
+      "id": "b02",
+      "name": "Pulse-width drop-outs",
+      "applies_to": ["vco"],
+      "rule": "Narrow PW or deep PWM pushes the width past its limit and the pulse drops out; usable as a gate effect."
+    },
+    {
+      "id": "b03",
+      "name": "Freq. limits modulation",
+      "applies_to": ["vcf"],
+      "rule": "Freq. plus XM and VCF F cannot exceed the cutoff range, so a high Freq. setting reduces the audible modulation."
+    },
+    {
+      "id": "b04",
+      "name": "AM knob above centre",
+      "applies_to": ["vca"],
+      "rule": "Amp + AM clip at unity gain, so AM above centre reduces dynamics; with LFO1 above 7-8 the contour becomes a trapezoid. Amp near centre gives symmetrical LFO tremolo."
+    },
+    {
+      "id": "b05",
+      "name": "Filter as oscillator",
+      "applies_to": ["vcf"],
+      "rule": "High Res self-oscillates (near sine); with Track full it plays (almost) chromatically; LFO2 adds exponential FM. LM adds linear FM from the VCO."
+    },
+    {
+      "id": "b06",
+      "name": "VCO F adds to MIDI",
+      "applies_to": ["vco", "midi"],
+      "rule": "VCO F is not normalled; its CV adds to CV1, e.g. to transpose an A-155 sequence from a MIDI keyboard."
+    },
+    {
+      "id": "b07",
+      "name": "Arpeggiator stop",
+      "applies_to": ["arp"],
+      "rule": "CC 1 value 0 stops the internal-clock arpeggiator; Program Change #15 (highest note) switches it off. In external sync it only runs with MIDI clock."
+    },
+    {
+      "id": "b08",
+      "name": "Learn-mode storage",
+      "applies_to": ["midi"],
+      "rule": "Settings made in learn mode are stored and reloaded at power-on; arpeggiator tempo, gate length and octave are not stored."
+    },
+    {
+      "id": "b09",
+      "name": "CC 1 does two jobs",
+      "applies_to": ["midi", "arp"],
+      "rule": "With the default CV4 controller (CC 1), the mod wheel drives CV4 and the internal arpeggiator tempo at once (inferred from both defaults)."
+    },
+    {
+      "id": "b11",
+      "name": "VCA A replaces internal AM",
+      "applies_to": ["vca"],
+      "rule": "A plug in VCA A disconnects ADSR/LFO1 from the VCA; AM then scales the external CV."
+    }
+  ],
+  "example_patches": [
+    {
+      "id": "start_up",
+      "name": "Start Up",
+      "source": "manual p30",
+      "settings": {
+        "vco.wave": "saw",
+        "vco.pwm_source": "lfo2",
+        "vcf.xfm_source": "adsr",
+        "vca.am_source": "adsr"
+      },
+      "cords": [["jack.cv4", "jack.vcf_f"]],
+      "description": "Saw plus square with slight PWM from LFO2; ADSR on filter and VCA. Optional CV4 > VCF F for mod-wheel cutoff.",
+      "confidence": "stated"
+    },
+    {
+      "id": "basic_bass",
+      "name": "Basic Bass",
+      "source": "manual p31",
+      "settings": {
+        "vco.wave": "saw",
+        "vco.pwm_source": "lfo2",
+        "vcf.xfm_source": "adsr",
+        "vca.am_source": "adsr"
+      },
+      "cords": [["jack.cv4", "jack.vcf_f"]],
+      "description": "Saw plus square with slight PWM; short decay. Raise cutoff and resonance and turn LM up for a sharper sound. Very short decay at low cutoff may click.",
+      "confidence": "stated"
+    },
+    {
+      "id": "energy_pad",
+      "name": "Energy Pad",
+      "source": "manual p32",
+      "settings": {
+        "vco.wave": "saw",
+        "vco.pwm_source": "lfo2",
+        "vcf.xfm_source": "adsr",
+        "vca.am_source": "adsr",
+        "adsr.range": "long"
+      },
+      "cords": [["jack.cv4", "jack.vcf_f"]],
+      "description": "Slow envelope on VCA and cutoff, saw plus square with slight PWM. ADSR range long assumed.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "metallic_lacquer",
+      "name": "Metallic Lacquer",
+      "source": "manual p33",
+      "settings": {
+        "vco.fm_source": "lfo1",
+        "lfo1.range": "audio"
+      },
+      "cords": [["jack.cv4", "jack.vcf_f"]],
+      "description": "Self-oscillating filter, its pitch modulated by LM from the VCO, which LFO1 modulates at audio rate: a three-operator FM. Partly tonal, metallic percussion.",
+      "confidence": "stated"
+    },
+    {
+      "id": "r2d2_on_acid",
+      "name": "R2D2 On Acid",
+      "source": "manual p34",
+      "settings": {
+        "vco.wave": "off",
+        "vco.pwm_source": "lfo2",
+        "lfo2.shape": "square",
+        "vcf.xfm_source": "lfo2",
+        "vco.fm_source": "lfo1"
+      },
+      "cords": [],
+      "description": "Pulse only, heavily modulated by LFO2 square (drop-outs) which also steps the filter; LFO1 moves the pitch in octaves. Try LFO1 > VCF F.",
+      "confidence": "stated"
+    },
+    {
+      "id": "almost_sync",
+      "name": "Almost Sync",
+      "source": "manual p35",
+      "settings": {
+        "vco.pwm_source": "lfo2",
+        "lfo2.range": "audio",
+        "vcf.xfm_source": "adsr",
+        "vca.am_source": "adsr"
+      },
+      "cords": [["jack.cv4", "jack.vcf_f"]],
+      "description": "Audio-rate PWM from LFO2 gives a sync-like tone; percussive envelope on filter and VCA. Triangle instead of saw is softer.",
+      "confidence": "stated"
+    },
+    {
+      "id": "perco_bass",
+      "name": "Perco Bass",
+      "source": "manual p36",
+      "settings": {
+        "vco.pwm_source": "lfo2",
+        "adsr.range": "short"
+      },
+      "cords": [["jack.cv4", "jack.vcf_f"]],
+      "description": "Variant of Almost Sync with a very short envelope range; PWM and a little filter modulation from LFO2.",
+      "confidence": "stated"
+    },
+    {
+      "id": "popcorn",
+      "name": "Popcorn",
+      "source": "manual p37",
+      "settings": {
+        "vco.wave": "off",
+        "vcf.track": "full"
+      },
+      "description": "Self-oscillating filter played in semitones (Track full), VCO unused, very short envelope. Adding XM or LM loses the pitch.",
+      "confidence": "stated"
+    },
+    {
+      "id": "disco_drum",
+      "name": "Disco Drum",
+      "source": "manual p38",
+      "settings": {
+        "vco.fm_source": "adsr",
+        "vcf.xfm_source": "adsr",
+        "vcf.track": "off"
+      },
+      "cords": [],
+      "description": "Envelope on pitch and cutoff, a little LM for noise, no tracking: a 'piuuh' or soft bass drum depending on cutoff.",
+      "confidence": "stated"
+    },
+    {
+      "id": "bright_energy",
+      "name": "Bright Energy",
+      "source": "manual p39",
+      "settings": {
+        "vco.pwm_source": "adsr"
+      },
+      "cords": [["jack.cv4", "jack.vcf_f"]],
+      "description": "Step-sequencer sound; filter settings and decay matter most; envelope PWM; AM fully up for slight saturation.",
+      "confidence": "stated"
+    },
+    {
+      "id": "ext_audio",
+      "name": "Processing external audio",
+      "source": "manual p40",
+      "settings": {
+        "vco.wave": "off"
+      },
+      "cords": [],
+      "description": "Drum loop into Ext. Audio, Amp turned up so the VCA is open; Freq. and LM shape it; or play notes to gate it with the envelope.",
+      "confidence": "stated"
+    }
+  ],
+  "midi": {
+    "receives": [
+      {
+        "message": "note_on"
+      },
+      {
+        "message": "note_off"
+      },
+      {
+        "message": "velocity",
+        "note": "CV3/CV4 multiplier when enabled"
+      },
+      {
+        "message": "pitch_bend",
+        "note": "CV2 (not internally routed)"
+      },
+      {
+        "message": "control_change",
+        "note": "CC 7 to CV3; learned CC to CV4 (default 1); CC 0/1 arpeggiator; CC 64 sustain and CC 68 legato act on the gate"
+      },
+      {
+        "message": "program_change",
+        "note": "only in learn mode, to set functions"
+      },
+      {
+        "message": "clock",
+        "note": "Start, Stop, Continue, Clock for arpeggiator external sync"
+      }
+    ],
+    "transmits": [],
+    "thru": false,
+    "usb": "class compliant USB MIDI",
+    "cc_map": {
+      "0": "arp.gate_length",
+      "1": "arp.tempo"
+    },
+    "cc_map_note": "CC 1 also drives CV4 by default and CC 7 drives CV3; these are CV outputs, not parameters. Octave is also CC 0 in this manual (clash with gate length).",
+    "channel_note": "One channel, default 1; set in learn mode with the reference note.",
+    "note": "Program change numbers are 1-128; subtract 1 for devices that count 0-127. Use either DIN or USB, not both."
+  },
+  "specifications": {
+    "vco": "about 10 Hz-12 kHz; triangle core; square + saw/triangle",
+    "vcf": "24 dB/oct low pass, self-oscillating, XM + LM",
+    "vca": "exponential -90 to -20 dB, linear -20 to 0 dB",
+    "envelope": "ADSR, about +8 V (manual) or 0 to +6 V (product page), 3 ranges; attack up to almost a minute (SOS)",
+    "lfos": "2 x triangle/square, 3 ranges incl. audio",
+    "audio_out": "about 1 Vpp mono",
+    "ext_audio_in": "up to 1 Vpp",
+    "cv_inputs": "VCO F and VCF F 1 V/oct; VCO PW 5 V full range; VCA A 0 to +5 V; Gate 0/+5 to +12 V",
+    "cv_outputs": "CV1 0-5 V 1 V/oct; CV2 +/-2.5 V or 0-5 V; CV3, CV4 0-5 V; Gate 0/+5 V",
+    "power": "12-15 V AC, min. 400 mA; AC only (DC runs only the MIDI interface); 5.5/2.1 mm plug; not USB powered",
+    "connectors": "3.5 mm jacks; supplied cable 3.5 mm to 1/4 inch",
+    "arpeggiator": "6 notes, note/hold/overwrite, internal or MIDI clock",
+    "internal_options": "Tune range +/-2.5 oct; LFO1 socket normal or inverted; CV2 bipolar or unipolar; CV4 as second audio out; six pin headers for LFO1/LFO2, ADSR and inverter signals to the LFO1 socket; link connector (stack mode); glide option connector.",
+    "firmware": "update over USB (interface jumpers JP7/JP8 moved); no versions published",
+    "manual_date": "2009",
+    "dimensions_mm": {
+      "width": 185,
+      "depth": 145,
+      "height": 75,
+      "note": "with side plates and knobs; metal case about 145 x 135 x 55"
+    },
+    "weight_kg": 1.2,
+    "knob_spacing_mm": 25,
+    "knob_diameter_mm": 16,
+    "case": "1 mm steel, black, wooden side plates (removable to join units)",
+    "calibration": "trimmers: VCO scale and offset (64 Hz at centre), VCO octave +/-, VCF scale and offset (about 10 Hz), CV1 scale",
+    "glide_option": "kit, 1M log pot on interface JP4, CV1 only; EUR 10",
+    "chip": "Curtis CEM3394 voice chip (filter)"
+  },
+  "omitted_from_source": [
+    "German declarations and disposal text",
+    "safety information",
+    "'Nuts and bolts of sound generation' tutorial section",
+    "warranty terms"
+  ],
+  "not_in_source": [
+    "ADSR time ranges per range setting (not found online; SOS gives attack up to almost a minute)",
+    "LFO rate limits per range in Hz (online: low up to about a minute per cycle, audio up to about 5 kHz)",
+    "whether the front Gate input also appears at the rear Gate output (rear Gate is the MIDI interface output, so probably not)",
+    "firmware versions (none published)",
+    "first-version jumper list (technical document not found; product page summary used)",
+    "example sound knob positions (shown only in panel figures)"
+  ],
+  "source_inconsistencies": [
+    "LFO audio range: 'up to 5 kHz' in the overview, 'above 5 kHz' in the LFO section.",
+    "Program change table: CV4 velocity on is printed as #3, the same as velocity off; #4 assumed.",
+    "Program change notes (4) and (5) are missing from the notes list.",
+    "Arpeggiator: gate length and octave are both given as MIDI controller 0.",
+    "Retrigger: reset defaults say on; note (3) says the factory default is off.",
+    "VCA A: described as normalled (a plug disconnects ADSR/LFO1), then 'again, this CV is added to the internal CV provided by the AM knob'.",
+    "Cutoff modulation knob: 'XM' in the module text, 'XFM' on the example-sound panel figures; linear FM knob 'LM' in the text, 'LFM' on the panel legend.",
+    "Example sound 'Perco Bass' calls LFO2 cutoff modulation 'linear frequency modulation of the filter cutoff (XM)'; XM is exponential.",
+    "Power: rear figure prints '15V AC 400mA'; text gives 12-15 V AC, min. 400 mA.",
+    "Signal-flow figure labels both LFOs 'Oszillator 2'; the text says the LFOs can reach 'both oscillators' though there is one VCO.",
+    "ADSR figure shows the gate as +3 to +12 V; the text gives 0/+5 to +12 V.",
+    "Gate: front-panel figure lists Gate among the inputs; the ADSR text says 'Gate Input socket (back panel)'. The rear Gate socket is described as a gate output.",
+    "Typos: 'Overiew', 'Dark Enery', 'Dark Eneryg', 'CV2 (Ctr./Vel.)' in the diagram legend for CV4.",
+    "Tune range: manual says about +/-0.5 octave; technical documents about +/-6 semitones; Sound On Sound about +/-5 semitones.",
+    "Envelope output: manual about +8 V; Doepfer product page about 0 to +6 V.",
+    "VCA: manual says exponential from -90 to -20 dB; product page says -20 dB to -80/90 dB.",
+    "Bonedo describes the LFO waves as rectangle or sawtooth; manual and panel say triangle or square.",
+    "Release: announced for June 2009 at EUR 400; MusicRadar and Juno say first released in 2010; list price EUR 428."
+  ],
+  "modelling_gaps": [
+    {
+      "topic": "Front Gate input",
+      "detail": "Normalled from the MIDI gate (switching contact), per the II/III technical documents. Assumed the same for the first version (its diagram shows Gate/JP3)."
+    },
+    {
+      "topic": "Amp knob",
+      "detail": "Amp is a static level added to the AM CV inside the VCA; modelled as the amount on vca.out > out.in for simplicity."
+    },
+    {
+      "topic": "Waveform mix",
+      "detail": "Square and the switched wave are one vco.out node; PW extremes silence the square (described in parameters, not as nodes)."
+    },
+    {
+      "topic": "Track",
+      "detail": "Tracking comes from the internal CV1 bus, not from VCO F (factory jumper position assumed; the other position tracks VCO F)."
+    },
+    {
+      "topic": "Glide option",
+      "detail": "Optional kit: 1M log pot on interface JP4 in place of the jumper, CV1 only (not VCO F). Not modelled as a parameter because it is not fitted as standard."
+    },
+    {
+      "topic": "Learn-mode settings",
+      "detail": "Program-change functions are enum parameters with a midi access note; arp.mode uses PC #15 as 'off' because that is the only stop message."
+    },
+    {
+      "topic": "Internal jumpers",
+      "detail": "Jumper options are listed under specifications.internal_options, not as parameters."
+    },
+    {
+      "topic": "Id alignment",
+      "detail": "All three Dark Energy files share module, parameter and port ids; LM (vcf.lm) exists only on the first version, Mode (vcf.mode) only on II/III."
+    }
+  ]
+}
