@@ -1064,7 +1064,7 @@ function filterText(def: SynthDef, p: StoryParams): string {
   const f = p.filter;
   const on = heard(p);
   if (!['vcf1', 'vcf2', 'vcfHp'].some((s) => on.has(s)) || !filterIn(def, p)) return '';
-  // `morph` (the SEM's NOTCH knob) reads as whichever end it is nearer, or as a notch in the middle
+  // `morph` (the SEM's NOTCH knob, the Dark Energy II's MODE) reads as the response it is nearest
   const morph = f.morph ?? NaN;
   // the diode ladder is low-pass whatever its mode says
   const fm =
@@ -1073,9 +1073,11 @@ function filterText(def: SynthDef, p: StoryParams): string {
       : f.mode === 'morph'
         ? morph < 0.3
           ? 'lp'
-          : morph > 0.7
-            ? 'hp'
-            : 'notch'
+          : morph > 1.5
+            ? 'bp'
+            : morph > 0.7
+              ? 'hp'
+              : 'notch'
         : f.mode;
   const mode = MODE_WORD[fm] || fm;
   const kind = f.type === 'diode' ? 'diode ladder ' : slopeWord(def, f, fm);
@@ -1206,6 +1208,7 @@ const MOVED: Record<string, string | undefined> = {
   pw2: 'pulse width',
   pw3: 'pulse width',
   cutoff: 'the filter cutoff',
+  cutoffLin: 'the filter cutoff',
   res: 'resonance',
   amp: 'loudness',
 };

@@ -355,6 +355,7 @@ const DEST_NAMES: Record<string, string | undefined> = {
   delayIn: 'the delay input',
   cutoff: 'the filter cutoff',
   cutoffHp: 'the high-pass cutoff',
+  cutoffLin: 'the filter cutoff',
   pitchAll: 'the pitch of every oscillator',
   pitch1: 'Oscillator 1 pitch',
   pitch2: 'Oscillator 2 pitch',

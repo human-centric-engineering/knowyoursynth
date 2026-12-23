@@ -676,6 +676,8 @@ export const DESTS: string[] = [
   // in shapes along `scan` (the PROTON's LFO SHAPE inputs)
   'lfoShape',
   'lfo2Shape',
+  // linear FM of the main filter's cutoff (the Dark Energy's LFM): 1 adds the cutoff again, −1 takes it to the bottom
+  'cutoffLin',
 ];
 
 /** Audio path and gates the voice always has unless a SynthDef's `normals` or a cable overrides them. */
@@ -706,6 +708,8 @@ const SS_PHASE0 = [0.13, 0.71, 0.37, 0.89, 0.52, 0.26];
 const OVT_HARM = 0.6;
 /** Weak sync's pull: how much of the way to its cycle's start or end an oscillator inside the window is moved. */
 const WEAK_PULL = 0.5;
+/** `vca.law: 'exp'`: 40 dB between a sliver of control voltage and all of it (reasoned; makers rarely say). */
+const VCA_EXP = Math.LN10 * 2;
 /** Where a 1-SHOT LFO holds: just short of half a cycle, so the triangle and square stay at their top. */
 const LFO_HALF = 0.5 - 1e-9;
 /** `mix.vpm`: the phase-modulation index in radians at MOD DEPTH 1, and the feedback's at FEEDBACK 1 (both reasoned). */
@@ -715,6 +719,15 @@ const VPM_FB = 1.5;
 const LN_CUT_SPAN = Math.log(2100);
 const LN_RATE_SPAN = Math.log(200);
 const LN_BW_SPAN = Math.log(8);
+
+/** `VcaParams.law`: the gain of a VCA whose control voltage, all its sources together, stops at unity. */
+function vcaGainAt(law: NonNullable<EngineParams['vca']['law']>, cv: number): number {
+  const x = cv > 1 ? 1 : cv;
+  if (law === 'exp') return (Math.exp(VCA_EXP * x) - 1) / (Math.exp(VCA_EXP) - 1);
+  // −90 dB at nothing up to −20 dB at a tenth, and linear from there; nothing at all is silence
+  if (law === 'toe' && x < 0.1) return x <= 0 ? 0 : Math.pow(10, 35 * x - 4.5);
+  return x;
+}
 
 /** `v` scaled by 1 + 2·`f` (`f` clamped to 0..1) and folded back at ±1: a triangle wave of the scaled value. */
 function foldTri(v: number, f: number): number {
@@ -2696,7 +2709,9 @@ function createVoice(
     const ladder = !diode && f.type !== 'svf';
     const poles = f.poles === 1 || f.poles === 2 || f.poles === 3 ? f.poles : 4;
     const hp1 = f.hpPoles === 1;
-    const morph = f.morph == null ? 0 : f.morph < 0 ? 0 : f.morph > 1 ? 1 : f.morph;
+    const morph = f.morph == null ? 0 : f.morph < 0 ? 0 : f.morph > 2 ? 2 : f.morph;
+    const cutLinOn = destSrc[DI.cutoffLin].length > 0;
+    const vcaLaw = p.vca.law;
     const glideC = expCoef(Math.max(p.glide.time, 0.001) / 3);
     const gliss = !!p.glide.steps;
     const velpC = p.pulse ? expCoef(Math.max(p.pulse.time, 0.001)) : 0;
@@ -2985,7 +3000,8 @@ function createVoice(
       // the PROTON's LFO RETRIG restarts on every key, legato or not, where the envelopes may not
       const lfoKey = retrigFlag || (keyStrike && !!p.proton);
       if (!lCom && ((trig > 0.5 && lfoTrigPrev <= 0.5) || (lfoKey && (p.lfo.keySync || oneShot)))) {
-        lfoPhase = 0;
+        // `trigPhase` is the jack's, not the key's
+        lfoPhase = (trig > 0.5 && lfoTrigPrev <= 0.5 && p.lfo.trigPhase) || 0;
         lfoFired = oneShot;
         // a one-shot never wraps, so its sample and hold takes its new value as it restarts
         if (oneShot && lShOn) lfoSh = Math.random() * 2 - 1;
@@ -3051,7 +3067,7 @@ function createVoice(
       if (L2) {
         const trig2 = ev(DI.lfo2Trig);
         if (!l2Com && ((lfoKey && L2.keySync) || (trig2 > 0.5 && lfo2TrigPrev <= 0.5)))
-          lfo2.phase = 0;
+          lfo2.phase = (trig2 > 0.5 && lfo2TrigPrev <= 0.5 && L2.trigPhase) || 0;
         lfo2TrigPrev = trig2;
         if (lfo2ScanOn) scanLfo(lfo2W, L2.scan!, ev(DI.lfo2Shape));
         // dest `lfo2Rate`, in octaves (Sub 37 MOD 1 DEST LFO RATE)
@@ -3660,7 +3676,12 @@ function createVoice(
         fc = fc < 12 ? 12 : fc > sr * 0.42 ? sr * 0.42 : fc;
         let rr = res + ev(DI.res);
         rr = rr < 0 ? 0 : rr > 1.15 ? 1.15 : rr;
-        const g = gMemo;
+        let g = gMemo;
+        if (cutLinOn) {
+          // linear FM: the cutoff in Hz, not octaves, follows the signal, down to the bottom of the filter's range
+          const c = fc * (1 + ev(DI.cutoffLin));
+          g = Math.tan((Math.PI * (c < 12 ? 12 : c > sr * 0.42 ? sr * 0.42 : c)) / (sr * 2));
+        }
         let v1o = 0,
           v2o = 0;
         // the SVF's band-pass and high-pass inputs, read for either filter type so the previous samples stay current
@@ -3836,10 +3857,13 @@ function createVoice(
               v1o = v2o = mmY * 1.25;
             } else if (os) {
               const hp = x - kq * bp - lp;
-              // `morph` (0..1, the SEM's NOTCH knob): low-pass fading into high-pass, with a notch where they meet halfway
+              // `morph` (0..1, the SEM's NOTCH knob): low-pass fading into high-pass, with a notch where they meet halfway;
+              // 1..2 (the Dark Energy II's MODE) goes on from high-pass to band-pass
               v1o =
                 f.mode === 'morph'
-                  ? ((lp * (1 - morph) + hp * morph) * 1.25) / (morph > 0.5 ? morph : 1 - morph)
+                  ? morph > 1
+                    ? (hp * (2 - morph) + bp * (morph - 1)) * 1.25
+                    : ((lp * (1 - morph) + hp * morph) * 1.25) / (morph > 0.5 ? morph : 1 - morph)
                   : (f.mode === 'hp' ? hp : f.mode === 'bp' ? bp : lp) * 1.25;
               const m2 = f.mode2 || 'lp';
               v2o = (m2 === 'hp' ? hp : m2 === 'bp' ? bp : lp) * 1.25;
@@ -3894,6 +3918,7 @@ function createVoice(
         // with a note's own envelope, the rest of the VCA's control (bias, cables, accent) for next sample's note levels
         if (pn) vcaRest = ga - envTerm;
         ga = ga < 0 ? 0 : ga > 1.6 ? 1.6 : ga;
+        if (vcaLaw) ga = vcaGainAt(vcaLaw, ga);
         vcaGain += (ga - vcaGain) * vcaC;
         let y = ev(DI.vcaIn) * vcaGain;
         if (tap) {
