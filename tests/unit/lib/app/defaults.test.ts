@@ -1294,6 +1294,7 @@ const SEAM_DEFAULTS: SeamDefault[] = [
         'scripts/fit-soundkind.ts',
         'scripts/soundkind-sweep-worker.ts',
         'scripts/app/export-links.ts',
+        'scripts/app/tutor-cost.ts',
         'scripts/prototype-synths.ts',
       ]);
       // Know Your Synth fills this seam: pinned to its entries, so a stray extra one still fails.

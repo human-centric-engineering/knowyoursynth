@@ -30,7 +30,9 @@
  *      spend.
  *   6. Print each failed check with its reason, and a row for the results table in `.context/app/tutor.md`.
  *
- * Safety: writes an API key, a conversation a case and their messages, all deleted at the end, and the cost rows.
+ * Safety: takes only a local database and server. Writes an API key, a conversation a case and their messages, all
+ * deleted at the end or on a Ctrl-C, and the cost rows. A run that is killed leaves them for the next to delete, but for
+ * the turn it was in.
  * Spends real money: `npm run tutor:cost` estimates a whole run.
  *
  * Run with: npm run dev (in another terminal), then npm run smoke:tutor. Options, after `--`: `--only=adsr,darker` for
@@ -48,7 +50,7 @@ import {
   type PanelTurn,
   type ToolResult,
 } from '@/lib/app/tutor/evals/panel-graders';
-import { readOptions, reportRun } from '@/lib/app/tutor/evals/panel-report';
+import { isLocalUrl, readOptions, reportRun } from '@/lib/app/tutor/evals/panel-report';
 import { resolveAgentProviderAndModel } from '@/lib/orchestration/llm/agent-resolver';
 import { isApiKeyEnvVarSet } from '@/lib/orchestration/llm/provider-manager';
 import { generateApiKey, hashApiKey, keyPrefix } from '@/lib/auth/api-keys';
@@ -94,6 +96,11 @@ const AllowanceSchema = z.object({
   success: z.literal(true),
   data: z.object({ limit: z.number(), used: z.number(), remaining: z.number() }),
 });
+
+/** What this run has to remove. */
+const made: string[] = [];
+/** The question being asked, until its conversation is in `made`. */
+let asking: { c: PanelCase; since: Date } | null = null;
 
 /** Stops the run with a reason. Thrown, not `process.exit`, so what the run made is still removed. */
 function fail(reason: string): never {
@@ -152,19 +159,17 @@ async function readAllowance(key: string) {
 
 /**
  * One turn, read but not judged; null when the route refused it. Its conversation goes into `made`, and is tagged, once
- * the stream has been read: a turn that fails after that is still cleaned up. One whose stream cannot be read at all
- * (the server stopped mid-turn) leaves its conversation behind, untagged and titled with the turn's message; remove it
- * with `DELETE /api/v1/admin/orchestration/conversations/:id`, which has no button.
+ * the stream has been read. Until then it is `asking`, by which `cleanUp` finds it if the stream cannot be read.
  */
 async function runTurn(
   c: PanelCase,
-  key: string,
-  made: string[]
+  key: string
 ): Promise<{ turn: PanelTurn; costUsd: number; model: string } | null> {
   console.log(`\n════ ${c.id}: ${c.message} (${c.synthId}) ════`);
   const sound = c.patch ? await getServedSound(c.synthId, c.patch, FULL_CATALOGUE) : null;
   const scene = sceneOf(c, sound?.preset ?? null);
 
+  asking = { c, since: new Date() };
   const res = await fetch(`${BASE_URL}/api/v1/tutor/stream`, {
     method: 'POST',
     headers: {
@@ -190,6 +195,7 @@ async function runTurn(
   const start = pick(events, StartSchema)[0];
   if (!start) return { turn: { ...turn, error: error ?? 'no_start' }, costUsd: 0, model };
   made.push(start.conversationId);
+  asking = null;
   await prisma.aiConversation.update({
     where: { id: start.conversationId },
     data: { tags: [SMOKE_TAG] },
@@ -240,7 +246,36 @@ function isOk(result: unknown): boolean {
   );
 }
 
-/** Remove what a previous run left behind: its conversations and its key. `finally` cannot cover a SIGINT. */
+/**
+ * Remove what this run made: its key first, so nothing more can be asked with it, then its conversations. One whose
+ * stream was cut off is found as the route files it: the same person, synth and question, since it was asked.
+ */
+async function cleanUp(userId: string, agentId: string): Promise<void> {
+  await prisma.aiApiKey.deleteMany({ where: { name: SMOKE_TAG } });
+  if (asking) {
+    const { c, since } = asking;
+    const cut = await prisma.aiConversation.findMany({
+      where: {
+        userId,
+        agentId,
+        contextId: c.synthId,
+        title: c.message.slice(0, 80),
+        createdAt: { gte: since },
+      },
+      select: { id: true },
+    });
+    made.push(...cut.map((row) => row.id));
+  }
+  if (made.length) {
+    await prisma.aiMessage.deleteMany({ where: { conversationId: { in: made } } });
+    await prisma.aiConversation.deleteMany({ where: { id: { in: made } } });
+  }
+  console.log(
+    `\n[5] removed the ${made.length} conversations this run made, and its key; their cost rows stay`
+  );
+}
+
+/** Remove what a run that was killed left behind: its conversations and its key. */
 async function sweep(): Promise<void> {
   const stale = await prisma.aiConversation.findMany({
     where: { tags: { has: SMOKE_TAG } },
@@ -274,6 +309,8 @@ async function checkProvider(agent: { provider: string; model: string }): Promis
 
 async function main(): Promise<void> {
   const { cases, min } = readOptions(process.argv.slice(2));
+  if (!isLocalUrl(process.env.DATABASE_URL)) fail('DATABASE_URL is not a local database');
+  if (!isLocalUrl(BASE_URL)) fail(`${BASE_URL} is not a local server`);
 
   const tutor = await prisma.aiAgent.findFirst({
     where: { slug: TUTOR_AGENT_SLUG, isSystem: true },
@@ -306,22 +343,29 @@ async function main(): Promise<void> {
   if (!user) fail('no user rows in the dev database');
 
   await sweep();
+  // A Ctrl-C skips `finally`.
+  const onSignal = () => {
+    console.error('\n✗ interrupted');
+    void runAsOrg(INSTALL_ORG_ID, () => cleanUp(user.id, tutor.id))
+      .catch((err: unknown) => console.error(`✗ could not clean up: ${String(err)}`))
+      .finally(() => process.exit(130));
+  };
+  process.once('SIGINT', onSignal);
+  process.once('SIGTERM', onSignal);
   const key = generateApiKey();
-  await prisma.aiApiKey.create({
-    data: {
-      userId: user.id,
-      name: SMOKE_TAG,
-      keyHash: hashApiKey(key),
-      keyPrefix: keyPrefix(key),
-      scopes: ['chat'],
-    },
-  });
-
-  const made: string[] = [];
   const asked: NonNullable<Awaited<ReturnType<typeof runTurn>>>[] = [];
   /** Why the run is not whole, said once what was paid for has been scored. */
   const problems: string[] = [];
   try {
+    await prisma.aiApiKey.create({
+      data: {
+        userId: user.id,
+        name: SMOKE_TAG,
+        keyHash: hashApiKey(key),
+        keyPrefix: keyPrefix(key),
+        scopes: ['chat'],
+      },
+    });
     const before = await readAllowance(key);
     console.log(`[3] allowance: ${before.used} of ${before.limit} used today`);
     if (before.remaining < cases.length)
@@ -329,7 +373,7 @@ async function main(): Promise<void> {
 
     for (const [i, c] of cases.entries()) {
       const started = Date.now();
-      const ran = await runTurn(c, key, made);
+      const ran = await runTurn(c, key);
       // Whatever refused it (a cap, a budget) would refuse the next one too.
       if (!ran) {
         problems.push(`the route refused ${c.id}, and nothing after it was asked`);
@@ -349,14 +393,9 @@ async function main(): Promise<void> {
       problems.push(`the allowance reads ${after.used} used, not ${before.used + made.length}`);
     console.log(`\n[4] the allowance reads ${after.used} used, from ${before.used}`);
   } finally {
-    if (made.length) {
-      await prisma.aiMessage.deleteMany({ where: { conversationId: { in: made } } });
-      await prisma.aiConversation.deleteMany({ where: { id: { in: made } } });
-    }
-    await prisma.aiApiKey.deleteMany({ where: { name: SMOKE_TAG } });
-    console.log(
-      `\n[5] removed the ${made.length} conversations this run made, and its key; their cost rows stay`
-    );
+    await cleanUp(user.id, tutor.id);
+    process.off('SIGINT', onSignal);
+    process.off('SIGTERM', onSignal);
   }
 
   const report = reportRun(

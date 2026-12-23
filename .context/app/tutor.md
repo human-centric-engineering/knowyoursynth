@@ -104,7 +104,7 @@ trims what every step sends ([What a turn costs](#what-a-turn-costs)).
 | The capability rows        | `prisma/seeds/app-knowyoursynth/003-tutor-tools.ts`                                                                                                                                                                                                                    |
 | Tests                      | `tests/unit/lib/app/tutor/`, `tests/unit/app/api/v1/tutor/`, `tests/unit/components/app/tutor/`                                                                                                                                                                        |
 | Smoke run                  | `npm run smoke:tutor` (`scripts/smoke/tutor.ts`); its cases, graders and report `lib/app/tutor/evals/panel-{cases,graders,report}.ts`                                                                                                                                  |
-| Size and cost              | `lib/app/tutor/evals/size.ts` (the limits); `npm run tutor:cost` (`scripts/app/tutor-cost.ts`)                                                                                                                                                                         |
+| Size and cost              | `lib/app/tutor/evals/size.ts` (the limits); `npm run tutor:cost` (`scripts/app/tutor-cost.ts`), its sums `cost.ts`                                                                                                                                                     |
 | The suggested questions    | `components/app/tutor/suggestions.ts`                                                                                                                                                                                                                                  |
 | The eval set               | `prisma/seeds/app-knowyoursynth/data/tutor-evals.json`, seeded by `004-tutor-evals.ts`; its graders `lib/app/tutor/evals/graders.ts`                                                                                                                                   |
 
@@ -139,8 +139,8 @@ turn costs. `npm run tutor:cost` prints these tables. It calls no model and writ
 
 | Sent on every step | Before t-443: characters | Tokens | Now: characters | Tokens | Limit |
 | ------------------ | ------------------------ | ------ | --------------- | ------ | ----- |
-| Instructions       | 11,608                   | 2,657  | 9,010           | 2,063  | 2,250 |
-| Tool definitions   | 24,779                   | 6,101  | 24,485          | 6,038  | 6,300 |
+| Instructions       | 11,608                   | 2,657  | 9,010           | 2,063  | 2,150 |
+| Tool definitions   | 24,779                   | 6,101  | 24,485          | 6,038  | 6,100 |
 
 The largest definitions are `propose_pattern` (1,479 tokens), `design_sound` (896) and `use_page` (837).
 **`size.test.ts` fails when either passes its limit** (`TUTOR_TOKEN_LIMITS`), and when this table is out of date. There
@@ -285,19 +285,19 @@ that allows at least 8,192, as Sunrise's provider auditors already need (they as
 Read as one document at t-443. A rule belongs in the instructions when it says **when** to use a tool, or holds across
 tools; what a tool takes, returns and refuses is in its definition, which the model reads on the same step. Taken out:
 
-| Where              | What went                                                                                               | Why                                                     |
-| ------------------ | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Reading the panel  | What `get_panel` and `describe_synth` return                                                            | Their definitions say it                                |
-| Reading the panel  | "In the same call as your first `describe_synth`", now "your first lookup"                              | `explain_signal` is the first lookup when explaining    |
-| Teaching           | The list of what `explain_signal` returns                                                               | Its definition                                          |
-| Pointing           | How many stops, that ids are looked up, the shape of a stop, what `get_unusual_notes` returns           | Definitions and schema                                  |
-| Using the page     | The list of views and actions, one call for all, which ones wait for a press                            | `use_page`'s definition                                 |
-| Changing the panel | Legal ids and values, how a cable is written, that the learner decides                                  | `propose_panel_change`'s definition                     |
-| Changing the panel | "You never change the panel yourself", now "never move a control or a cable yourself"                   | A design opens as it arrives                            |
-| Finding            | `suits_sound`, "a few key words", how a card looks                                                      | Schema. "No ids or links, never say it is loaded" stays |
-| Designing          | Asked for or nothing fits (said twice), the Default patch's cables, how many steps, the phrase's length | Said under Finding, or in `design_sound`'s schema       |
-| Patterns and drums | What the sequencer is, how open and blank work, lane ids, Undo, no JSON, that drums act at once         | Definitions; no JSON is a general rule                  |
-| Tool definitions   | "Refused with the reason: fix it and call again", on four tools                                         | The instructions say it once, for every tool            |
+| Where              | What went                                                                                               | Why                                                           |
+| ------------------ | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Reading the panel  | What `get_panel` and `describe_synth` return                                                            | Their definitions say it                                      |
+| Reading the panel  | "In the same call as your first `describe_synth`", now "your first lookup"                              | `explain_signal` is the first lookup when explaining          |
+| Teaching           | The list of what `explain_signal` returns                                                               | Its definition                                                |
+| Pointing           | How many stops, that ids are looked up, the shape of a stop, what `get_unusual_notes` returns           | Definitions and schema                                        |
+| Using the page     | The list of views and actions, one call for all, which ones wait for a press                            | `use_page`'s definition                                       |
+| Changing the panel | Legal ids and values, how a cable is written, that the learner decides                                  | `propose_panel_change`'s definition                           |
+| Changing the panel | "You never change the panel yourself", now "never move a control or a cable yourself"                   | A design opens as it arrives                                  |
+| Finding            | `suits_sound`, "a few key words", how a card looks                                                      | Schema. "No ids or links, never say it is loaded" stays       |
+| Designing          | Asked for or nothing fits (said twice), the Default patch's cables, how many steps, the phrase's length | Said under Finding, or in `design_sound`'s schema             |
+| Patterns and drums | What the sequencer is, how open and blank work, lane ids, Undo, no JSON, that drums act at once         | Definitions; the card has the Undo; no JSON is a general rule |
+| Tool definitions   | "Refused with the reason: fix it and call again", on four tools                                         | The instructions say it once, for every tool                  |
 
 All of these stay: the sourcing order, crediting nobody for a patch, never saying something is saved or published, a
 library search before a design, and one corrected try after a refusal.
@@ -806,7 +806,8 @@ A run costs about $1.25 on `claude-sonnet-4-6` with no caching, $0.71 with ([Wha
 at most about $2.80, fourteen turns at the $0.20 cap. It fails when a turn was not answered or logged no cost, or
 the score is under `--min`; without `--min` a wrong answer only lowers the score. The logged cost is also the check that
 Sunrise 0.14's fix to #813 leaves BeatBuddy's `hydrateFromDb()` workaround unneeded. It mints the first user a `chat` API
-key, which `withAuth` takes in place of a session, and deletes it at the end with the conversations.
+key, which `withAuth` takes in place of a session, and deletes it with the conversations at the end or on a Ctrl-C. It refuses
+a database or a server that is not local.
 
 **Not run yet**: no provider has been configured in the dev database. The first run, and the `--min` it sets, are the
 owner's. A case that fails the first run may be the case that is wrong: read its reason first.

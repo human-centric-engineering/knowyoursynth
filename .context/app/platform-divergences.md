@@ -65,7 +65,7 @@ them:
 
 - **`package.json` and `package-lock.json`** (§7): the name `knowyoursynth@0.1.0`, its description,
   keywords and URLs, our scripts (`predev`, `prebuild`, `build:audio-workers`,
-  `build:panel-renderer`, `check:synths`, the `smoke:*` additions, `bank:reindex`, `links:export`), our `dev`,
+  `build:panel-renderer`, `check:synths`, the `smoke:*` additions, `bank:reindex`, `links:export`, `tutor:cost`), our `dev`,
   which runs Sunrise's `node scripts/dev-server.mjs next-dev` under the worklet watcher
   (`tsx scripts/build-audio-workers.ts --watch -- …`, t-248; keep that wrapper round whatever
   upstream's `dev` becomes), and our

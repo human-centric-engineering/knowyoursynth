@@ -1,0 +1,53 @@
+/**
+ * What one tutor turn costs, from the text each model step sends (`f-tutor-guide` t-443). For `npm run tutor:cost`,
+ * which writes the turns out and runs their tools; kept apart from it so the sums are tested.
+ */
+import { calculateCost } from '@/lib/orchestration/llm/cost-tracker';
+import { tokeniserForModel } from '@/lib/orchestration/llm/tokeniser';
+
+/** What each step of a turn says and is answered, as text: the calls, then their results. */
+export interface TurnStep {
+  asked: string;
+  answered: string;
+}
+
+export interface TurnText {
+  /** Sent on every step, before the question: the instructions and the tool definitions. */
+  fixed: string;
+  /** The synth's context and what the learner asked. */
+  question: string;
+  steps: readonly TurnStep[];
+  /** Tokens of the reply, which is a step of its own. */
+  reply: number;
+}
+
+export interface TurnCost {
+  input: number;
+  output: number;
+  /** In US dollars, with nothing cached. */
+  plain: number;
+  /** The same when each step reads what the last one sent from the cache, and writes what is new to it. */
+  cached: number;
+}
+
+export function priceTurn(model: string, turn: TurnText): TurnCost {
+  const count = (text: string) => tokeniserForModel(model).count(text);
+  const total: TurnCost = { input: 0, output: 0, plain: 0, cached: 0 };
+  let sent = count(turn.fixed) + count(turn.question);
+  let before = 0;
+  const step = (output: number) => {
+    const cache = { cacheReadTokens: before, cacheWriteTokens: sent - before };
+    total.input += sent;
+    total.output += output;
+    total.plain += calculateCost(model, sent, output).totalCostUsd;
+    total.cached += calculateCost(model, sent, output, cache).totalCostUsd;
+    before = sent;
+  };
+  for (const { asked, answered } of turn.steps) {
+    const output = count(asked);
+    step(output);
+    sent += output + count(answered);
+  }
+  step(turn.reply);
+  return total;
+}

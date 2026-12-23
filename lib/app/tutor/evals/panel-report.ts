@@ -31,6 +31,15 @@ export function readOptions(args: readonly string[]): RunOptions {
   return { cases, min };
 }
 
+/** Hosts that are this machine, or its Docker database. */
+const LOCAL_HOST =
+  /^(localhost|127\.0\.0\.1|\[::1\]|db|host\.docker\.internal|.+\.(test|localhost))$/;
+
+/** Whether a database or a server is a local one: a run writes an API key and conversations, so it takes no other. */
+export function isLocalUrl(url: string | undefined): boolean {
+  return !!url && URL.canParse(url) && LOCAL_HOST.test(new URL(url).hostname);
+}
+
 export interface RunReport {
   /** The share of scored checks that passed, in per cent; null when nothing was scored. */
   percent: number | null;

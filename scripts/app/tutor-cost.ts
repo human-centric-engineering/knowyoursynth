@@ -16,13 +16,12 @@ import { FULL_CATALOGUE } from '@/lib/app/catalogue/scope';
 import { getServedSound } from '@/lib/app/catalogue/served-sound';
 import { TUTOR_INSTRUCTIONS } from '@/lib/app/tutor/agent';
 import { synthContext } from '@/lib/app/tutor/context';
+import { priceTurn, type TurnStep } from '@/lib/app/tutor/evals/cost';
 import { PANEL_CASES, sceneOf, type Expectation } from '@/lib/app/tutor/evals/panel-cases';
 import { TUTOR_TOKEN_LIMITS, tutorSize } from '@/lib/app/tutor/evals/size';
 import { TUTOR_TOOLS } from '@/lib/app/tutor/tools';
 import type { BaseCapability } from '@/lib/orchestration/capabilities/base-capability';
-import { calculateCost } from '@/lib/orchestration/llm/cost-tracker';
 import { hydrateFromDb } from '@/lib/orchestration/llm/model-registry-db-hydrate';
-import { tokeniserForModel } from '@/lib/orchestration/llm/tokeniser';
 import { INSTALL_ORG_ID } from '@/lib/tenancy/constants';
 import { runAsOrg } from '@/lib/tenancy/context';
 
@@ -211,21 +210,15 @@ const TURNS: TypicalTurn[] = [
   },
 ];
 
-/** What each step of a turn says and is answered, as text: the calls, then their results. */
-interface Step {
-  asked: string;
-  answered: string;
-}
-
-async function play(turn: TypicalTurn): Promise<{ question: string; steps: Step[] }> {
+async function play(turn: TypicalTurn): Promise<{ question: string; steps: TurnStep[] }> {
   const c = PANEL_CASES.find((x) => x.id === turn.caseId);
   if (!c) throw new Error(`no case ${turn.caseId}`);
   const sound = c.patch ? await getServedSound(c.synthId, c.patch, FULL_CATALOGUE) : null;
   const { def, body } = sceneOf(c, sound?.preset ?? null);
   const { panel, page, pattern } = body;
-  const steps: Step[] = [];
+  const steps: TurnStep[] = [];
   for (const calls of turn.steps) {
-    const step: Step = { asked: '', answered: '' };
+    const step: TurnStep = { asked: '', answered: '' };
     for (const [slug, args] of calls) {
       const tool: BaseCapability | undefined = TUTOR_TOOLS.find((t) => t.slug === slug);
       if (!tool) throw new Error(`no tool ${slug}`);
@@ -248,33 +241,6 @@ async function play(turn: TypicalTurn): Promise<{ question: string; steps: Step[
     steps.push(step);
   }
   return { question: `${await synthContext(def.id)}\n${c.message}`, steps };
-}
-
-function price(
-  model: string,
-  fixed: string,
-  turn: TypicalTurn,
-  played: Awaited<ReturnType<typeof play>>
-) {
-  const count = (text: string) => tokeniserForModel(model).count(text);
-  let sent = count(fixed) + count(played.question);
-  let before = 0;
-  const total = { input: 0, output: 0, plain: 0, cached: 0 };
-  const step = (output: number) => {
-    const cache = { cacheReadTokens: before, cacheWriteTokens: sent - before };
-    total.input += sent;
-    total.output += output;
-    total.plain += calculateCost(model, sent, output).totalCostUsd;
-    total.cached += calculateCost(model, sent, output, cache).totalCostUsd;
-    before = sent;
-  };
-  for (const { asked, answered } of played.steps) {
-    const output = count(asked);
-    step(output);
-    sent += output + count(answered);
-  }
-  step(turn.reply);
-  return total;
 }
 
 const n = (x: number) => Math.round(x).toLocaleString('en-GB');
@@ -308,7 +274,7 @@ async function main() {
     row('---', '---', '---', '---', '---', '---');
     let run = { plain: 0, cached: 0 };
     for (const p of played) {
-      const t = price(model, fixed, p.turn, p.played);
+      const t = priceTurn(model, { fixed, ...p.played, reply: p.turn.reply });
       const steps = String(p.turn.steps.length + 1);
       row(p.turn.label, steps, n(t.input), n(t.output), usd(t.plain), usd(t.cached));
       // Finding a pattern costs as finding a patch does.

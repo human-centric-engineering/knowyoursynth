@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { PANEL_CASES, sceneOf, type PanelCase } from '@/lib/app/tutor/evals/panel-cases';
 import { PANEL_GRADERS, type PanelTurn } from '@/lib/app/tutor/evals/panel-graders';
-import { readOptions, reportRun } from '@/lib/app/tutor/evals/panel-report';
+import { isLocalUrl, readOptions, reportRun } from '@/lib/app/tutor/evals/panel-report';
 
 const caseOf = (id: string): PanelCase => {
   const c = PANEL_CASES.find((x) => x.id === id);
@@ -35,6 +35,28 @@ describe('readOptions', () => {
     expect(() => readOptions(['--only=adsr,dakrer'])).toThrow(/no case dakrer.*drums/);
     for (const arg of ['--min=101', '--min=most', '--only=', 'adsr'])
       expect(() => readOptions([arg]), arg).toThrow(/cannot read/);
+  });
+});
+
+describe('isLocalUrl', () => {
+  it('takes a database or a server on this machine, and no other', () => {
+    for (const url of [
+      'postgresql://me:secret@localhost:5432/app',
+      'postgresql://me:secret@db:5432/app',
+      'http://127.0.0.1:3000',
+      'http://[::1]:3000',
+      'http://knowyoursynth.test:3041',
+    ])
+      expect(isLocalUrl(url), url).toBe(true);
+    for (const url of [
+      'postgresql://me:secret@localhost.db.example.com:5432/app',
+      'postgresql://localhost:secret@db.example.com/app',
+      'https://example.com',
+      'localhost',
+      '',
+      undefined,
+    ])
+      expect(isLocalUrl(url), url).toBe(false);
   });
 });
 

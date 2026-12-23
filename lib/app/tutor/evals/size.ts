@@ -16,10 +16,10 @@ export interface Size {
 }
 
 /**
- * The most tokens each may be. There is room for a rule or a field; a new tool, or a paragraph, should not fit without
- * something else going, or the limit being raised on purpose with the table in `.context/app/tutor.md`.
+ * The most tokens each may be. There is room for a rule or a field, but less than the smallest tool or a usual paragraph
+ * takes, so neither fits without something else going, or the limit being raised on purpose with the table in `.context/app/tutor.md`.
  */
-export const TUTOR_TOKEN_LIMITS = { instructions: 2250, tools: 6300 } as const;
+export const TUTOR_TOKEN_LIMITS = { instructions: 2150, tools: 6100 } as const;
 
 export function sizeOf(text: string): Size {
   return { chars: text.length, tokens: tokeniserForModel('gpt-4.1').count(text) };
