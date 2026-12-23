@@ -69,7 +69,7 @@ export const routing: SynthRouting = {
       id: 'pitch',
       name: 'Pitch',
       module: 'glide',
-      symbol: 'cv',
+      symbol: 'pitch',
       passes: true,
       controls: [
         'pitch.fine',

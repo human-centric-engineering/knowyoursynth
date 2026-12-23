@@ -1237,6 +1237,9 @@ const LFO_MIX: Record<string, LfoMix> = {
   sh: { sh: 1 },
 };
 
+/** FILTER SLOPE as the ladder's poles, 6 dB an octave each. */
+const POLES: Record<string, 1 | 2 | 3 | 4> = { '1': 1, '2': 2, '3': 3, '4': 4 };
+
 function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
   const wheel = clamp(ctx.wheel || 0, 0, 1);
   const bend = clamp(ctx.bend ?? 0, -1, 1);
@@ -1361,7 +1364,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
       envSrc: 'env1',
       kbd: kb,
       drive: 0.8 + OVER * (over('osc1') + over('sub') + over('osc2') + over('noise')),
-      poles: Number(v['vcf.poles']),
+      poles: POLES[String(v['vcf.poles'])] ?? 4,
     },
     env1,
     env2,
