@@ -350,7 +350,7 @@ Things to know before changing it:
   | Panel                                   | Median | Largest                      |
   | --------------------------------------- | ------ | ---------------------------- |
   | Default patch                           | 1,829  | 3,314 (Behringer Syncussion) |
-  | All 6,373 library patches               | 2,469  | 5,751 (a System 55 patch)    |
+  | All 6,373 library patches               | 2,466  | 5,751 (a System 55 patch)    |
   | Default patch and up to 100 more cables | 2,466  | 5,157 (K-2)                  |
   | One stage, or one kind of part          | 591    | 4,117 (B2600, `osc`)         |
 

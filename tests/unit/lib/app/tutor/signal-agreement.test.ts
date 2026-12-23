@@ -13,7 +13,8 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 vi.mock('@/lib/db/client', () => ({ prisma: {} }));
 
 import { SYNTH_DEFS, type AppSynthDef } from '@/lib/app/synths/defs';
-import { presetState } from '@/lib/app/synths/lib/patch';
+import { BUILTIN_NORMALS } from '@/lib/app/synths/audio/dsp-core';
+import { cablesToEngine, presetState } from '@/lib/app/synths/lib/patch';
 import { waveSources, waveWords, type WaveSource } from '@/lib/app/synths/lib/wavestory';
 import { getSynthRouting } from '@/lib/app/synths/routing';
 import { validatePreset } from '@/lib/app/synths/validate';
@@ -117,6 +118,44 @@ const pathOf = ({ def, routing, state }: Panel) =>
     routing
   );
 
+/**
+ * The engine parameters of a synth of one voice, and whether the keys reach an input: over every wire, routing and
+ * cable, through whatever passes a voltage on, with none of the story's own reading of them.
+ */
+function wiring({ def, state }: Panel) {
+  const patched = Object.fromEntries(
+    state.cables.flatMap((c) => [
+      [c.from, true],
+      [c.to, true],
+    ])
+  );
+  const p = def.toEngine(state.values, { wheel: 0, patched });
+  // some engines of their own (the Moog modulars, the PROTON) have no routings
+  if (p.channels || p.dual || p.layer || p.layer2 || !p.routes) return null;
+  const wires: [src: string, dst: string][] = [
+    ...Object.entries({ ...BUILTIN_NORMALS, ...p.normals }).flatMap(
+      ([dst, n]): [string, string][] => (n ? [[typeof n === 'string' ? n : n[0], dst]] : [])
+    ),
+    ...p.routes.map((r): [string, string] => [r.src, r.dst]),
+    ...cablesToEngine(def, state.cables, state.values).map((c): [string, string] => [c.src, c.dst]),
+  ];
+  const keysReach = (dst: string, seen: string[] = []): boolean =>
+    wires.some(
+      ([src, to]) =>
+        to === dst &&
+        (src === 'kbd' ||
+          src === 'kbd2' ||
+          (!seen.includes(src) &&
+            wires.some(
+              ([, d]) =>
+                d.startsWith(src) &&
+                /^(In|A|B)$/.test(d.slice(src.length)) &&
+                keysReach(d, [...seen, src])
+            )))
+    );
+  return { p, keysReach };
+}
+
 /** The diagram's sources: every block drawn as an oscillator or as noise. */
 const sourceBlocks = (def: AppSynthDef, routing: SynthRouting) =>
   routing.blocks.filter(
@@ -173,6 +212,48 @@ describe('the wave story and the sound path', () => {
     expect(wrong.filter((row) => !known(row))).toEqual([]);
     // an exception that no longer differs is taken off the list
     expect(wrong.filter(known)).toHaveLength(Object.keys(DIFFER).length);
+  }, 60_000);
+
+  it('never say an oscillator the keyboard drives ignores it', () => {
+    let read = 0;
+    const wrong = panels.flatMap((panel) => {
+      const { def, state } = panel;
+      const engine = wiring(panel);
+      if (!engine) return [];
+      const text = waveWords(def, state.values, state.cables, 0).find(
+        (s) => s.id === 'pitch'
+      )?.text;
+      const names = text?.match(/^(.*?) ignores? the keyboard/)?.[1].split(/, | and /).length ?? 0;
+      if (names) read++;
+      const free = engine.p.osc.filter(
+        (o, i) =>
+          o.kbd === false && !engine.keysReach(`pitch${i + 1}`) && !engine.keysReach('pitchAll')
+      );
+      return names <= free.length ? [] : [`${panel.id}: ${text}`];
+    });
+    expect(wrong).toEqual([]);
+    // it is still said where it is true
+    expect(read).toBeGreaterThan(20);
+  }, 60_000);
+
+  it('never add up, tune or overload the oscillators a synth deals out one to a key', () => {
+    const dealt = panels.flatMap((panel) => {
+      const p = wiring(panel)?.p;
+      const oscs = p?.osc.filter((o) => o.kbd !== false && o.level > 0) ?? [];
+      return p?.oscAssign?.mode === 'poly' && oscs.length === p.osc.length ? [panel] : [];
+    });
+    expect(dealt.length).toBeGreaterThan(50);
+    const wrong = dealt.flatMap(({ def, id, state }) => {
+      const text = waveWords(def, state.values, state.cables, 0)
+        .filter((s) => ['shape', 'pitch', 'mix'].includes(s.id))
+        .map((s) => s.text)
+        .join(' ');
+      return text.includes('takes one of them in turn') &&
+        !/added together|same pitch|They span|cents apart/.test(text)
+        ? []
+        : [`${id}: ${text}`];
+    });
+    expect(wrong).toEqual([]);
   }, 60_000);
 
   it('have a filter on the path whenever the story says what one does', () => {

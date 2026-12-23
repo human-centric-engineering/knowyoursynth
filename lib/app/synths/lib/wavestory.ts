@@ -304,7 +304,7 @@ function gated(path: string, p: StoryParams): boolean {
     const i = Number(m[1]);
     const o = (p.osc || [])[i];
     // one at level 0 still counts when a routing or a cable takes its signal, to be heard or to move something
-    return !o || !(up(o.level) || o.subLevel || oscRead(p, i));
+    return !o || !(inMixer(p, i) || o.subLevel || oscRead(p, i));
   }
   const q = strip(path);
   return GATES.some(
@@ -467,6 +467,53 @@ const FEEDS: Record<string, readonly string[] | undefined> = {
   sh: ['shIn'],
 };
 
+/** What some parts do to a voltage on its way through: the inputs each sums, and which way up it comes out. */
+const CV_THROUGH: Record<string, [inputs: string[], sign: 1 | -1] | undefined> = {
+  att1: [['att1In'], 1],
+  att2: [['att2In'], 1],
+  mult: [['multIn'], 1],
+  slew: [['slewIn'], 1],
+  sum1: [['sum1A', 'sum1B'], 1],
+  sum2: [['sum2A', 'sum2B'], 1],
+  invert: [['invertIn'], -1],
+  inv1: [['inv1In', 'inv1A', 'inv1B'], -1],
+  inv2: [['inv2In', 'inv2A'], -1],
+};
+/** The voltages at input `dst` where they start, and how much of each arrives. The wheel at rest sends none. */
+function volts(p: StoryParams, dst: string, seen: string[] = []): Map<string, number> {
+  const all = new Map<string, number>();
+  const add = (src: string, amt: number) => all.set(src, (all.get(src) ?? 0) + amt);
+  for (const [src, amt] of feeds(p, dst)) {
+    const through = seen.includes(src) ? undefined : CV_THROUGH[src];
+    if (through)
+      for (const d of through[0])
+        volts(p, d, [...seen, src]).forEach((x, from) => add(from, x * amt * through[1]));
+    else if (src !== 'wheel' || p.wheel) add(src, amt);
+  }
+  return all;
+}
+
+/** The pitch of the keys, whichever key it is of: `kbd2` is the highest held on a synth of two notes. */
+const isKeys = (sig: string): boolean => /^(ch\d+:)?kbd2?$/.test(sig);
+
+/**
+ * How much of oscillator `i` the mixer gets, a steady voltage at its level included (the 0-COAST's BALANCE is one), and
+ * whether something else moves it.
+ */
+function levelOf(p: StoryParams, i: number): { at: number; moved: boolean } {
+  const { level } = p.osc[i];
+  if (i > 1) return { at: level, moved: false };
+  const cv = volts(p, `lvl${i + 1}`);
+  return {
+    at: Math.max(0, level + (cv.get('one') ?? 0)),
+    moved: [...cv].some(([src, amt]) => src !== 'one' && Math.abs(amt) > ROUTING_FLOOR),
+  };
+}
+const inMixer = (p: StoryParams, i: number): boolean => {
+  const { at, moved } = levelOf(p, i);
+  return up(at) || moved;
+};
+
 /** The DFAM's NOISE / EXT channel: a level above nothing, or a cable to raise it. */
 const dfamUp = (p: StoryParams): boolean => up(p.dfam?.noise) || into(p, 'dfmNzLvl').length > 0;
 
@@ -607,8 +654,7 @@ function sources(def: SynthDef, p: StoryParams, on = heard(p)): Source[] {
   if (p.proton) return ptnHeard(p, p.proton).has('oscMix') ? mixed(def, p) : [];
   return p.osc.flatMap((o, i): Source[] => {
     const name = oscName(def, i);
-    const level = i < 2 && into(p, `lvl${i + 1}`).length > 0;
-    const inMix = on.has('oscMix') && (up(o.level) || level);
+    const inMix = on.has('oscMix') && inMixer(p, i);
     const whole = on.has(`osc${i + 1}`) && !(i === 0 && p.noise?.asOsc1);
     const words = new Map<string, string>();
     if (inMix || whole) {
@@ -704,6 +750,10 @@ function noiseWord(p: StoryParams, on: Set<string>): string {
   return own && word !== 'pink' ? `${word} and pink` : 'pink';
 }
 
+/** Of these, the oscillators that each key held takes one of in turn (the Poly D's POLY), which are not one sound. */
+const dealt = (p: StoryParams, src: Source[]): Source[] =>
+  p.oscAssign?.mode === 'poly' ? src.filter((s) => s.o.kbd !== false) : [];
+
 function shapeText(def: SynthDef, p: StoryParams): string {
   if (p.proton) return ptnShape(def, p, p.proton);
   // the Subharmonicon's oscillators are an engine of their own
@@ -713,17 +763,32 @@ function shapeText(def: SynthDef, p: StoryParams): string {
   const noise = noiseHeard(p);
   if (!src.length && !only.length && !noise) return quietText(def, p);
   const parts = src.map((s) => `${s.name} is ${list(s.words)}`);
-  const inMixer = src.every((s) => !s.direct);
+  const mixedIn = src.every((s) => !s.direct);
   const bits: string[] = [];
   if (src.length === 1)
     bits.push(
-      `One source is ${inMixer ? 'in the mixer' : 'heard'}: ${parts[0]}. Its shape is what you see${hadBy(def, p, src[0])}.`
+      `One source is ${mixedIn ? 'in the mixer' : 'heard'}: ${parts[0]}. Its shape is what you see${hadBy(def, p, src[0])}.`
     );
-  else if (src.length)
+  else if (src.length && dealt(p, src).length > 1) {
+    const rest = src.filter((s) => !dealt(p, src).includes(s));
     bits.push(
-      `${count(src.length)} sources are ${inMixer ? 'added together in the mixer' : 'heard together'} — ${list(parts)} — so the trace is their sum, not any one of them.`
+      `${count(dealt(p, src).length)} oscillators are up — ${list(dealt(p, src).map((s) => `${s.name} is ${list(s.words)}`))} — and each key you hold takes one of them in turn, so one key shows the shape of one, and only a chord adds them together.`
     );
-  if (on.has('ring') && (src.length || only.length)) bits.push(ringText(def, p, only, !src.length));
+    if (rest.length)
+      bits.push(
+        `${cap(list(rest.map((s) => `${s.name} is ${list(s.words)}`)))}, and ${rest.length === 1 ? 'sounds' : 'they sound'} under every key.`
+      );
+  } else if (src.length)
+    bits.push(
+      `${count(src.length)} sources are ${mixedIn ? 'added together in the mixer' : 'heard together'} — ${list(parts)} — so the trace is their sum, not any one of them.`
+    );
+  if (on.has('ring') && (src.length || only.length)) {
+    bits.push(ringText(def, p, only, !src.length));
+    if (dealt(p, only).length > 1)
+      bits.push(
+        'Each key you hold sets the pitch of one of them in turn, and the other keeps its last.'
+      );
+  }
   for (const s of src) {
     const by = s.o.motor?.ring;
     if (by && up(by.depth))
@@ -733,10 +798,12 @@ function shapeText(def: SynthDef, p: StoryParams): string {
   }
   if (noise) {
     const word = noiseWord(p, on);
+    // a cable at the external input can bring in another sound, or the noise itself
+    const alone = !src.length && !only.length && extHeard(p).every((sig) => /noise|pink/.test(sig));
     bits.push(
       on.has('ring') && !noiseHeard(p, back(p, ends(p), ['ring']))
         ? `${word} noise goes through the ring modulator, so it shows as fuzz on the line.`
-        : `${word} noise is mixed in as well: it has no repeating shape, so it shows as fuzz on the line.`
+        : `${word} noise is ${alone ? 'what you hear' : 'mixed in as well'}: it has no repeating shape, so it shows as fuzz on the line.`
     );
   }
   return cap(bits.join(' '));
@@ -761,41 +828,48 @@ function quietText(def: SynthDef, p: StoryParams): string {
     : 'No oscillator or noise is reaching the output as it is patched. Check the cables and the switches on its way out.';
 }
 
-/** What some parts do to a voltage on its way through: the inputs each sums, and which way up it comes out. */
-const CV_THROUGH: Record<string, [inputs: string[], sign: 1 | -1] | undefined> = {
-  att1: [['att1In'], 1],
-  att2: [['att2In'], 1],
-  mult: [['multIn'], 1],
-  slew: [['slewIn'], 1],
-  sum1: [['sum1A', 'sum1B'], 1],
-  sum2: [['sum2A', 'sum2B'], 1],
-  invert: [['invertIn'], -1],
-  inv1: [['inv1In', 'inv1A', 'inv1B'], -1],
-  inv2: [['inv2In', 'inv2A'], -1],
+/** What reaches oscillator `i`'s pitch, by its own input and the one all share. */
+const pitchVolts = (p: StoryParams, i: number): [string, number][] => [
+  ...volts(p, `pitch${i + 1}`),
+  ...volts(p, 'pitchAll'),
+];
+/** Semitones oscillator `i` moves for each key: one by its own keyboard control, more or less by a voltage. */
+const perKey = (p: StoryParams, i: number): number =>
+  pitchVolts(p, i).reduce(
+    (sum, [src, amt]) => (isKeys(src) ? sum + amt / 12 : sum),
+    p.osc[i].kbd === false ? 0 : 1
+  );
+/** Whether the keys reach its pitch at all, sampled or switched on the way included. */
+const onKeys = (p: StoryParams, i: number): boolean =>
+  Math.abs(perKey(p, i)) >= 0.02 ||
+  [
+    ...back(
+      p,
+      [`pitch${i + 1}`, 'pitchAll'].flatMap((d) => into(p, d))
+    ),
+  ].some(isKeys);
+/** The note it plays with C4 held, a steady voltage at its pitch included. */
+const noteOf = (p: StoryParams, i: number): number => {
+  const o = p.osc[i];
+  return (
+    (o.kbd === false ? (o.fixedNote ?? 60) : 60) +
+    (o.semi || 0) +
+    (volts(p, `pitch${i + 1}`).get('one') ?? 0)
+  );
 };
-/** How much of the keyboard's voltage, an octave a unit, reaches input `dst`. */
-function kbdInto(p: StoryParams, dst: string, seen: string[] = []): number {
-  return feeds(p, dst).reduce((sum, [src, amt]) => {
-    if (src === 'kbd') return sum + amt;
-    const through = seen.includes(src) ? undefined : CV_THROUGH[src];
-    return through
-      ? sum + amt * through[1] * through[0].reduce((t, d) => t + kbdInto(p, d, [...seen, src]), 0)
-      : sum;
-  }, 0);
-}
-/** Semitones oscillator `i` moves for each key: one by its own keyboard control, more or less by a cable. */
-const perKey = (p: StoryParams, { i, o }: Source): number =>
-  (o.kbd === false ? 0 : 1) + (kbdInto(p, `pitch${i + 1}`) + kbdInto(p, 'pitchAll')) / 12;
-/** The note it plays with C4 held. */
-const noteOf = ({ o }: Source): number =>
-  (o.kbd === false ? (o.fixedNote ?? 60) : 60) + (o.semi || 0);
+/** What else moves its pitch apart from the others': two are a fixed gap apart only while this is the same for both. */
+const bentBy = (p: StoryParams, i: number): string =>
+  [...volts(p, `pitch${i + 1}`)]
+    .filter(([src, amt]) => !isKeys(src) && src !== 'one' && Math.abs(amt) >= 0.02)
+    .map(([src, amt]) => `${src} ${amt.toFixed(2)}`)
+    .sort()
+    .join();
 
 function pitchText(def: SynthDef, p: StoryParams): string {
   const src = pitched(def, p);
   if (!src.length) return '';
   const bits: string[] = [];
-  const keys = new Map(src.map((s) => [s, perKey(p, s)]));
-  const fixed = src.filter((s) => Math.abs(keys.get(s) ?? 0) < 0.02);
+  const fixed = src.filter((s) => !onKeys(p, s.i));
   if (fixed.length) {
     bits.push(
       `${list(fixed.map((s) => s.name))} ${fixed.length === 1 ? 'ignores' : 'ignore'} the keyboard and ${fixed.length === 1 ? 'sits' : 'sit'} on a fixed pitch, so ${fixed.length === 1 ? 'that part of the trace' : 'those parts'} stays put as you play up the keyboard.`
@@ -805,12 +879,21 @@ function pitchText(def: SynthDef, p: StoryParams): string {
   const multiplied = !p.proton && !plain.length && only.length > 1;
   const all = p.proton || multiplied ? src : src.filter((s) => plain.some((x) => x.i === s.i));
   // the gap between two is one figure only while they move together, so of a mixture the ones on the keys are compared
-  const rate = (s: Source) => Math.round((keys.get(s) ?? 0) * 50);
+  const rate = (s: Source) => Math.round(perKey(p, s.i) * 50);
   const played = all.filter((s) => rate(s));
   const compared = all.every((s) => rate(s) === rate(all[0])) ? all : played;
-  if (compared.length > 1 && compared.every((s) => rate(s) === rate(compared[0]))) {
+  if (
+    compared.length > 1 &&
+    dealt(p, compared).length < 2 &&
+    compared.every(
+      (s) => rate(s) === rate(compared[0]) && bentBy(p, s.i) === bentBy(p, compared[0].i)
+    )
+  ) {
     const they = compared.length === all.length ? 'they' : list(compared.map((s) => s.name));
-    const notes = compared.map(noteOf);
+    // one on the lowest key held and one on the highest are this far apart only on a single key
+    const top = (s: Source) => pitchVolts(p, s.i).some(([src]) => src === 'kbd2');
+    const held = p.duo && new Set(compared.map(top)).size > 1 ? 'with one key held, ' : '';
+    const notes = compared.map((s) => noteOf(p, s.i));
     const spread = Math.max(...notes) - Math.min(...notes);
     // The smallest gap between any two of them: a gap under a semitone is beating, and beating is the thing you see.
     let beat = 0;
@@ -823,24 +906,24 @@ function pitchText(def: SynthDef, p: StoryParams): string {
     if (spread <= 0.001)
       bits.push(
         multiplied
-          ? 'every oscillator is on the same pitch, so multiplying them gives one steady wave.'
-          : `${they === 'they' ? 'every oscillator is' : `${they} are`} on the same pitch, so their shapes line up and add into one steady wave.`
+          ? `${held}every oscillator is on the same pitch, so multiplying them gives one steady wave.`
+          : `${held}${they === 'they' ? 'every oscillator is' : `${they} are`} on the same pitch, so their shapes line up and add into one steady wave.`
       );
     else if (multiplied)
       bits.push(
-        `${they} are ${spread < 0.6 ? cents(spread) : `${Math.round(spread)} semitones`} apart, and it is the sums and differences of the two frequencies that come out.`
+        `${held}${they} are ${spread < 0.6 ? cents(spread) : `${Math.round(spread)} semitones`} apart, and it is the sums and differences of the two frequencies that come out.`
       );
     else if (Math.abs(spread - 12) < 0.6 || Math.abs(spread - 24) < 0.6)
       bits.push(
-        `${they} span ${spread > 18 ? 'two octaves' : 'an octave'}, so the higher one puts a ripple inside each cycle of the lower one.`
+        `${held}${they} span ${spread > 18 ? 'two octaves' : 'an octave'}, so the higher one puts a ripple inside each cycle of the lower one.`
       );
     else if (spread >= 0.6)
       bits.push(
-        `${they} span ${Math.round(spread)} semitones, so the shape they add up to repeats over a longer stretch than any one of them alone.`
+        `${held}${they} span ${Math.round(spread)} semitones, so the shape they add up to repeats over a longer stretch than any one of them alone.`
       );
     if (beat && !multiplied)
       bits.push(
-        `two of them are only ${cents(beat)} apart: that is the slow swelling you see, the two shapes drifting in and out of step, adding up and then cancelling as they go.`
+        `${held}two of them are only ${cents(beat)} apart: that is the slow swelling you see, the two shapes drifting in and out of step, adding up and then cancelling as they go.`
       );
   }
   const sync = src.find((s) => (s.o.syncTo ?? -1) >= 0);
@@ -886,21 +969,31 @@ function mixText(def: SynthDef, p: StoryParams): string {
   const ext = extHeard(p);
   const filter = filterIn(def, p);
   const levels = src.flatMap((s) => [
-    ...(up(s.o.level) ? [`${s.name} at ${pct(s.o.level)}`] : []),
+    ...(up(levelOf(p, s.i).at) ? [`${s.name} at ${pct(levelOf(p, s.i).at)}`] : []),
     ...(s.o.subLevel ? [`${s.name}’s sub at ${pct(s.o.subLevel)}`] : []),
   ]);
   if (up(noise)) levels.push(`noise at ${pct(noise)}`);
   if (ext.length && up(extLevel(p)))
     levels.push(`${list(ext.map((sig) => sigName(def, sig)))}, patched in, at ${pct(extLevel(p))}`);
   if (!levels.length) return '';
-  const total = src.reduce((s, x) => s + x.o.level + (x.o.subLevel ?? 0), 0) + noise;
+  const poly = dealt(p, src);
+  const sum = (xs: Source[]) =>
+    xs.reduce((t, x) => t + levelOf(p, x.i).at + (x.o.subLevel ?? 0), 0);
+  // one key has one of the oscillators dealt out, so the loudest of them is the most it can come to
+  const total =
+    noise +
+    (poly.length > 1
+      ? sum(src.filter((s) => !poly.includes(s))) + Math.max(...poly.map((s) => sum([s])))
+      : sum(src));
   return sentences([
     `${list(levels)}.`,
     total > 1.2 && filter
       ? 'together that is more than the filter wants, so the peaks are being squashed flat — that is the overload, and it is part of the shape you see.'
       : levels.length === 1
         ? `that is how much of it ${filter ? 'reaches the filter' : 'goes on'}, and so how tall the trace is.`
-        : 'that sets how much each one counts towards the height of the trace.',
+        : poly.length > 1
+          ? 'that sets how tall the trace is for the key each one takes.'
+          : 'that sets how much each one counts towards the height of the trace.',
   ]);
 }
 

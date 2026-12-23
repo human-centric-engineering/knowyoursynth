@@ -474,7 +474,7 @@ describe('waveStory — nothing in the mixer', () => {
     const story = waveStory(def, { ...def.init, 'mix.osc1': 0, 'mix.noise': 5 }, [], 0);
 
     expect(story.stages.find((s) => s.id === 'shape')?.text).toBe(
-      'White noise is mixed in as well: it has no repeating shape, so it shows as fuzz on the line.'
+      'White noise is what you hear: it has no repeating shape, so it shows as fuzz on the line.'
     );
   });
 });
@@ -981,7 +981,7 @@ describe('waveStory: a source sent on by a routing or a cable (idea #49)', () =>
 
   it('leaves the mixer out when a cable takes the place of its wire to the filter', () => {
     const text = says('model-15', 'shape', {}, [['j.white', 'j.filter_in']]);
-    expect(text).toContain('White noise is mixed in');
+    expect(text).toContain('White noise is what you hear');
     expect(text).not.toContain('scillator 1');
   });
 });
@@ -1144,5 +1144,63 @@ describe('waveStory: says only what is heard (t-439)', () => {
     ]);
     expect(text).toContain('What you see is ');
     expect(text).not.toContain('the external input');
+  });
+
+  it('counts the upper key of two as the keyboard, and compares it with the lower on one key', () => {
+    const over = { 'mixer.gen1': 5, 'mixer.gen2': 5, 'gen2.detune': 0.4 };
+    for (const voices of ['1', '2']) {
+      const text = says('polivoks', 'pitch', { ...over, 'kbd.voices': voices });
+      expect(text).not.toContain('the keyboard');
+      expect(text).toContain('cents apart');
+      expect(text.startsWith('With one key held, ')).toBe(voices === '2');
+    }
+  });
+
+  it('reads the 0-COAST’s BALANCE as the level of its two sources', () => {
+    const at = (amount: number, cables: [string, string][] = []) => ({
+      shape: alone('0-coast', 'shape', { 'balance.amount': amount }, cables),
+      mix: alone('0-coast', 'mix', { 'balance.amount': amount }, cables),
+    });
+    expect(at(5).mix).toContain('The triangle (FUND) at 50% and the overtones (OVRTN) at 50%');
+    expect(at(10).mix).toContain('The overtones (OVRTN) at 100%');
+    expect(at(10).shape).not.toContain('FUND');
+    expect(at(0).shape).not.toContain('OVRTN');
+    // a voltage at BALANCE CV moves it, so both can be heard wherever the knob is
+    expect(at(10, [['j.slope_out', 'j.balance_cv']]).shape).toContain('FUND');
+  });
+
+  it('says a synth in POLY gives each key one oscillator, not the sum of them', () => {
+    const poly = (stage: string) => says('poly-d', stage, { 'voice.mode': 'poly' });
+    const mono = (stage: string) => says('poly-d', stage, { 'voice.mode': 'mono' });
+    expect(mono('shape')).toContain('added together');
+    expect(mono('mix')).toContain('squashed flat');
+    expect(poly('shape')).toContain('each key you hold takes one of them in turn');
+    expect(poly('shape')).not.toContain('added together');
+    expect(poly('pitch')).not.toMatch(/same pitch|span|apart/);
+    expect(poly('mix')).not.toContain('squashed flat');
+    // off the keyboard, Oscillator 4 is no part of the turn
+    expect(says('poly-d', 'shape', { 'voice.mode': 'poly', 'osc4.kbd': false })).toMatch(
+      /^Three oscillators are up.*Oscillator 4 is a sawtooth, and sounds under every key\.$/
+    );
+    // the ring modulator hears both of its oscillators, whichever the key took
+    const ring = says('d-mini', 'shape', { 'voice.mode': 'ringPoly' });
+    expect(ring).toContain('multiplied in the ring modulator');
+    expect(ring).toContain('sets the pitch of one of them in turn');
+  });
+
+  it('gives no gap between two oscillators where something else moves one of them', () => {
+    const with2 = (routes: EngineParams['routes']) => {
+      const def = withExtra((p) => ({
+        ...p,
+        osc: p.osc.map((o) => ({ ...o, level: 0.5, semi: 0 })),
+        routes,
+      }));
+      return waveStory(def, def.init, [], 0).stages.find((s) => s.id === 'pitch')?.text ?? '';
+    };
+    expect(with2([])).toContain('same pitch');
+    expect(with2([{ src: 'joyX', dst: 'pitch1', amt: 3 }])).not.toMatch(/same pitch|span|apart/);
+    // what moves them all leaves the gap as it is, and a steady voltage is part of it
+    expect(with2([{ src: 'lfo', dst: 'pitchAll', amt: 3 }])).toContain('same pitch');
+    expect(with2([{ src: 'one', dst: 'pitch1', amt: 7 }])).toContain('7 semitones');
   });
 });

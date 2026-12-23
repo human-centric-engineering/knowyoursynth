@@ -183,6 +183,8 @@ export const routing: SynthRouting = {
       to: 'balance',
       signal: 'audio',
       label: 'FUND',
+      levels: [{ id: 'balance.amount', off: 10 }],
+      raisedBy: 'j.balance_cv',
       breaks: 'j.balance_in',
     },
     { id: 'c11', from: 'balance', to: 'dynamics', signal: 'audio' },
