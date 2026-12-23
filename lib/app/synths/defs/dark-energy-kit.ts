@@ -196,6 +196,8 @@ export function darkEngine(v: ControlValues, ctx: EngineContext, variant: Varian
       d: time('adsr.decay'),
       s: clamp(num(v, 'adsr.sustain'), 0, 10) / 10,
       r: time('adsr.release'),
+      // a cable in Gate takes over from the keys, new notes over a held one included
+      ...(ctx.patched['j.gate_in'] ? { free: true } : {}),
     },
     // the voice's second envelope does nothing: there is one ADSR
     env2: { a: 0.001, d: 0.1, s: 0, r: 0.1 },

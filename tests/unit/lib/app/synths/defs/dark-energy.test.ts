@@ -134,6 +134,11 @@ describe.each([
     expect(level(5)).toBeGreaterThan(0.05);
   });
 
+  it('leaves the envelope to a cable in Gate, new keys over a held gate included', () => {
+    expect(of(def).env1.free).toBeUndefined();
+    expect(of(def, {}, { ...CTX, patched: { 'j.gate_in': true } }).env1.free).toBe(true);
+  });
+
   it('bends nothing until CV2 is patched, and then the oscillator', () => {
     const p = of(def, {}, { ...CTX, bend: 1 });
     expect(p.normals?.multIn).toEqual(['one', 2.5]);

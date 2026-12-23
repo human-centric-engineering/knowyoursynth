@@ -24,7 +24,16 @@ export const POINTER_PARAMS: readonly PointerParam[] = ['cutoff', 'amp'];
 
 /** One engine value as the voice holds it: clamped as the voice clamps it. */
 const READ: Record<PointerParam, (p: EngineParams) => number> = {
-  cutoff: (p) => Math.min(Math.max(p.filter.cutoff, 10), 20000),
+  // with any steady voltage on it, which the meter's value has in it too
+  cutoff: (p) =>
+    Math.min(Math.max(p.filter.cutoff, 10), 20000) *
+    Math.pow(
+      2,
+      (p.routes ?? []).reduce(
+        (sum, r) => (r.src === 'one' && r.dst === 'cutoff' && !r.by ? sum + r.amt : sum),
+        0
+      )
+    ),
   amp: (p) => {
     const cv = Math.min(Math.max(p.vca.bias, 0), 1.6);
     return p.vca.law ? vcaGainAt(p.vca.law, cv) : cv;

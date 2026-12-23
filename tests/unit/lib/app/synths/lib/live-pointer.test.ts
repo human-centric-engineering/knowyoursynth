@@ -55,6 +55,19 @@ describe('pointerControl', () => {
   });
 });
 
+describe('a cutoff that goes on past the engine’s 20 kHz', () => {
+  it.each([4, 9.5])('stays under the Dark Energy II’s FREQU. at %s with nothing moving it', (v) => {
+    const set = { ...darkEnergyII.init, 'vcf.freq': v };
+    const found = pointerControls(darkEnergyII, pointerSwitches(darkEnergyII, set), ctx);
+    const control = found.find((f) => f.param === 'cutoff')?.control;
+    expect(control?.id).toBe('vcf.freq');
+    if (!control) return;
+    const knob = pointerTable(darkEnergyII, 'cutoff', control, set, ctx);
+    // what the meter reports: 12 octaves from 10 Hz over the knob's travel
+    expect(pointerValue(knob, 10 * Math.pow(2, v * 1.2))).toBeCloseTo(v, 1);
+  });
+});
+
 describe('a VCA with a law of its own', () => {
   it('sits on the Dark Energy II’s AMP where the knob is, though its gain is far from linear', () => {
     const set = { ...darkEnergyII.init, 'vca.amp': 5, 'vca.am_source': 'off' };
