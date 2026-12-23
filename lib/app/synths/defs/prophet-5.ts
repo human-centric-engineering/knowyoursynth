@@ -788,15 +788,20 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
   // Poly-Mod: the filter envelope and OSC B, summed, inside each voice.
   const pe = num(v, 'pmod.env') / 10;
   const pb = num(v, 'pmod.oscb') / 10;
+  const widthB = width(num(v, 'osc2.pw'));
   // OSC B's sawtooth and pulse stand on ground where the triangle is centred on it, so they lift what they modulate.
-  const offsetB = (v['osc2.saw'] ? 1 : 0) + (v['osc2.pulse'] ? 2 * width(num(v, 'osc2.pw')) : 0);
+  const offsetB = (v['osc2.saw'] ? 1 : 0) + (v['osc2.pulse'] ? 2 * widthB : 0);
   const pwmB = v['wmod.pwB'] ? PWM_DEPTH * wheel : 0;
+  // The lift can only follow the width as far as the pulse has room: past either end it stops, stuck low or high. With
+  // more than one LFO shape on, their peaks add up, so they share that room.
+  const shapes = ['lfo.saw', 'lfo.tri', 'lfo.sq'].filter((id) => v[id]).length;
+  const liftB = Math.min(pwmB, Math.min(widthB, 1 - widthB) / Math.max(1, shapes));
   const polyMod = (dst: string, env: number, oscB: number): void => {
     route('env1', dst, env);
     route('osc2', dst, oscB);
     route('one', dst, oscB * offsetB);
     // and where the wheel moves OSC B's width, the lift moves with it
-    if (v['osc2.pulse']) wheelMod(dst, 2 * oscB * pwmB);
+    if (v['osc2.pulse']) wheelMod(dst, 2 * oscB * liftB);
   };
   if (v['pmod.freqA']) polyMod('pitch1', 48 * pe * pe, 24 * pb * pb);
   if (v['pmod.pwA']) polyMod('pw1', 1.2 * pe, 0.5 * pb);

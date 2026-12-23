@@ -166,8 +166,17 @@ describe('Prophet-5 Poly-Mod', () => {
   it('moves that lift with OSC B’s width when the mod wheel sweeps it', () => {
     const set = { 'pmod.oscb': 10, 'pmod.filter': true, 'wmod.pwB': true, 'osc2.saw': false };
     const pulse = into(run({ ...set, 'osc2.pulse': true }, WHEEL_UP), 'cutoff');
-    // the pulse's average is twice its width: a swing of 0.6 in width is one of 1.2, times Poly-Mod's 4
-    expect(pulse.lfo).toBeCloseTo(4.8, 10);
+    // the pulse's average is twice its width, so at 50 % the lift swings from 0 to 2 at most, times Poly-Mod's 4
+    expect(pulse.lfo).toBeCloseTo(4, 10);
+    expect(pulse.one).toBeCloseTo(4, 10);
+    // half way up the wheel, all of its swing of 0.3 fits
+    const half = run({ ...set, 'osc2.pulse': true }, { ...CTX, wheel: 0.5 });
+    expect(into(half, 'cutoff').lfo).toBeCloseTo(2.4, 10);
+    // near the end of the width there is almost no room left, and stacked LFO shapes share it
+    const thin = run({ ...set, 'osc2.pulse': true, 'osc2.pw': 10 }, WHEEL_UP);
+    expect(into(thin, 'cutoff').lfo).toBeCloseTo(0.08, 10);
+    const stacked = { ...set, 'osc2.pulse': true, 'lfo.saw': true, 'lfo.sq': true };
+    expect(into(run(stacked, WHEEL_UP), 'cutoff').lfo).toBeCloseTo(4 / 3, 10);
     expect(into(run({ ...set, 'osc2.tri': true }, WHEEL_UP), 'cutoff').lfo).toBeUndefined();
     expect(into(run({ ...set, 'osc2.pulse': true }), 'cutoff').lfo).toBeUndefined();
   });
