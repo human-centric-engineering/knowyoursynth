@@ -82,6 +82,16 @@ export async function getSoundPatterns(
   return ordered.flatMap(({ pattern }) => served(pattern) ?? []);
 }
 
+/** Which of these patterns are public now: for a reader answering from a kept copy of the library, which can be old. */
+export async function publicPatternIds(ids: readonly string[]): Promise<Set<string>> {
+  if (!ids.length) return new Set();
+  const rows = await prisma.libraryPattern.findMany({
+    where: { AND: [{ id: { in: [...ids] } }, PUBLIC] },
+    select: { id: true },
+  });
+  return new Set(rows.map((r) => r.id));
+}
+
 export const LibraryListQuerySchema = z.object({
   role: z.enum(PATTERN_ROLES).optional(),
   page: z.coerce.number().int().min(1).default(1),

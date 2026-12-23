@@ -46,6 +46,29 @@ export function testPage(over: Partial<PageState> = {}): PageState {
   };
 }
 
+/** How a patch sounds, as the page sends it with a question once its detector has read it: a steady, held sound. */
+export const testReading = (): NonNullable<PageState['reading']> => ({
+  features: {
+    silent: false,
+    attack: 0.01,
+    decay: 0.3,
+    sustain: 0.7,
+    release: 0.2,
+    pulses: 0,
+    wobble: 0,
+    brightness: 1,
+    brightMove: 0,
+    noise: 0.05,
+    clarity: 0.9,
+    pitch: -12,
+    tracking: 1,
+    drift: 0,
+    levels: { low: -10, mid: -14, high: -30 },
+    voices: 1,
+  },
+  asCame: true,
+});
+
 /** A tool's context for this panel on this synth: values over the Default patch, and the cables in. */
 export function panelContext(
   def: AppSynthDef,

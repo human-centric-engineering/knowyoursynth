@@ -8,6 +8,7 @@
 import { z } from 'zod';
 import { DRUM_BEAT_IDS } from '@/lib/app/sequencer/drums';
 import { MAX_BPM, MIN_BPM } from '@/lib/app/sequencer/pattern';
+import { SoundFeaturesSchema } from '@/lib/app/patterns/suggest';
 import { SoundSlugSchema } from '@/lib/app/sounds/data';
 import { MAX_STEP } from '@/lib/app/sounds/preference-data';
 import { PAGE_VIEWS } from '@/lib/app/tutor/page-actions';
@@ -58,6 +59,19 @@ export const PageStateSchema = z
         reverb: z.object({ on, size: level, mix: level }).strict(),
       })
       .strict(),
+    /**
+     * How the patch sounds, where the page has already worked it out for its pattern pickers (t-440), and whether it is
+     * still the library patch it started as. For `find_patterns` to rank by; `get_panel` leaves it out.
+     */
+    reading: z
+      .object({
+        features: SoundFeaturesSchema.extend({
+          levels: SoundFeaturesSchema.shape.levels.strict(),
+        }).strict(),
+        asCame: on,
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 export type PageState = z.infer<typeof PageStateSchema>;
