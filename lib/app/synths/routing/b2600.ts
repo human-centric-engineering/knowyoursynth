@@ -4,8 +4,7 @@
  * (`defs/b2600.ts`).
  *
  * Where the definition says more than the spec, it decides. Its VCF AUDIO jacks and the VCA's RING MOD jack are `add`
- * jacks, so their normals (`c24`–`c28`, `c33`) are drawn without a jack to break them, though the spec says each
- * replaces its normal. The envelope follower's input sums with the preamp (`c39`), as the spec's own note says. The
+ * jacks, and `toEngine()` switches each one's own normal off (`c24`–`c28`, `c33`): the cable mutes it. The envelope follower's input sums with the preamp (`c39`), as the spec's own note says. The
  * pre-wired LFO into VCO 1 (`c13`) is the plain sine, with the mod wheel pushing the LFO (FM) slider further up; VIB
  * DELAY and VIB DEPTH shape only the LFO SINE DELAYED jack. The noise LEVEL slider scales the noise wherever it goes,
  * so every noise edge carries it. A VCO's keyboard pitch reaches it only in AUDIO, as `toEngine()` turns keyboard
@@ -471,9 +470,32 @@ export const routing: SynthRouting = {
       levels: ['vco3.pwm'],
       breaks: 'j.vco3Pwm',
     },
-    { id: 'c24', from: 'ring_mod', to: 'vcf', signal: 'audio', levels: ['vcf.ring'] },
-    { id: 'c25', from: 'vco1', to: 'vcf', signal: 'audio', label: 'pulse', levels: ['vcf.vco1'] },
-    { id: 'c26', from: 'vco2', to: 'vcf', signal: 'audio', label: 'pulse', levels: ['vcf.vco2'] },
+    {
+      id: 'c24',
+      from: 'ring_mod',
+      to: 'vcf',
+      signal: 'audio',
+      levels: ['vcf.ring'],
+      mutedBy: ['j.vcfRing'],
+    },
+    {
+      id: 'c25',
+      from: 'vco1',
+      to: 'vcf',
+      signal: 'audio',
+      label: 'pulse',
+      levels: ['vcf.vco1'],
+      mutedBy: ['j.vcfVco1'],
+    },
+    {
+      id: 'c26',
+      from: 'vco2',
+      to: 'vcf',
+      signal: 'audio',
+      label: 'pulse',
+      levels: ['vcf.vco2'],
+      mutedBy: ['j.vcfVco2'],
+    },
     {
       id: 'c27',
       from: 'vco3',
@@ -481,8 +503,16 @@ export const routing: SynthRouting = {
       signal: 'audio',
       label: 'sawtooth',
       levels: ['vcf.vco3'],
+      mutedBy: ['j.vcfVco3'],
     },
-    { id: 'c28', from: 'noise', to: 'vcf', signal: 'audio', levels: ['vcf.noise', NOISE] },
+    {
+      id: 'c28',
+      from: 'noise',
+      to: 'vcf',
+      signal: 'audio',
+      levels: ['vcf.noise', NOISE],
+      mutedBy: ['j.vcfNoise'],
+    },
     {
       id: 'c29',
       from: 'portamento',
@@ -518,7 +548,14 @@ export const routing: SynthRouting = {
       levels: ['vca.vcf'],
       breaks: 'j.vcaVcf',
     },
-    { id: 'c33', from: 'ring_mod', to: 'vca', signal: 'audio', levels: ['vca.ring'] },
+    {
+      id: 'c33',
+      from: 'ring_mod',
+      to: 'vca',
+      signal: 'audio',
+      levels: ['vca.ring'],
+      mutedBy: ['j.vcaRing'],
+    },
     {
       id: 'c34',
       from: 'ar',

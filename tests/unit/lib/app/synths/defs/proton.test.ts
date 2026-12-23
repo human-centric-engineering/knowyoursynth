@@ -430,8 +430,18 @@ describe('PROTON inputs its switches and knobs reach', () => {
         cables: [{ from: 'j.lfoBi', to: 'j.wfIn' }],
         wheel: 0,
       });
-    expect([at('bypass').edges.c010, at('bypass').cables[0].live]).toEqual([true, false]);
+    expect([at('bypass').edges['c010-bypass'], at('bypass').cables[0].live]).toEqual([true, false]);
     expect([at('full').edges.c010, at('full').cables[0].live]).toEqual([false, true]);
+  });
+
+  it('passes nothing through a folder with FOLDS at zero, until a cable raises it', () => {
+    const at = (cables: { from: string; to: string }[]) =>
+      routingState(proton, routing, {
+        values: { ...proton.init, 'wf.mode': 'full', 'wf.folds': 0 },
+        cables,
+      }).edges.c010;
+    expect(at([])).toBe(false);
+    expect(at([{ from: 'j.lfoBi', to: 'j.wfFolds' }])).toBe(true);
   });
 });
 

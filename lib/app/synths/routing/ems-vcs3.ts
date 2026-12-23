@@ -9,8 +9,8 @@
  *
  * Where the definition decides: the output amplifiers' LEVEL opens only past 5 unless a voltage is pinned into
  * column O or P, which no level here can say, so their edges hold only to the mains switch (`toEngine()` sets the
- * volume to 0 with it off). The filter is drawn as passing signal on, though RESPONSE turned up makes it a sine
- * oscillator of its own: the diagram dims a filter with nothing pinned into it, the commoner case. The meter and its
+ * volume to 0 with it off). The filter is drawn as passing signal on, until RESPONSE makes it a sine oscillator of its
+ * own, which `toEngine()` puts at about 6.4. The meter and its
  * SCOPE socket measure what is pinned into column A and are not heard, so its block has no way to the output and is
  * never lit. Input channel 2 has nothing plugged into it in this app, so its row's gain is 0 and its pins never carry.
  */
@@ -113,6 +113,7 @@ export const routing: SynthRouting = {
       ],
       controls: ['vcf.freq', 'vcf.response', 'vcf.level'],
       passes: true,
+      makes: { id: 'vcf.response', from: 6.4 },
     },
     {
       id: 'env',

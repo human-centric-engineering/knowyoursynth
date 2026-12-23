@@ -17,6 +17,7 @@ import {
 } from '@/lib/app/synths/lib/patch';
 import { BUILTIN_NORMALS } from '@/lib/app/synths/audio/dsp-core';
 import { sigName } from '@/lib/app/synths/lib/explain';
+import { ROUTING_FLOOR } from '@/lib/app/synths/lib/routing';
 import { channelsOf, turnedUp } from '@/lib/app/synths/lib/channels';
 import { NUDGE, WHEEL, onlyFromZero } from '@/lib/app/synths/lib/soundmap';
 import type {
@@ -37,6 +38,9 @@ import type {
 } from '@/lib/app/synths/contract';
 
 const round = (x: number) => Math.round(x * 1000) / 1000;
+
+/** Turned up: above the floor the signal diagram counts from, which a balance turned right over leaves a trace under. */
+const up = (level: number | undefined): boolean => (level ?? 0) > ROUTING_FLOOR;
 
 /** EngineParams with the routings and cables keyed by what they connect (see `engineOf`). */
 type StoryParams = Omit<
@@ -280,7 +284,7 @@ function diffPaths(a: unknown, b: unknown, prefix: string, out: Set<string>): vo
 // off: a control that changes only these is not shaping anything you can see. This is the cheap half of the test —
 // the panel's "Dim unused parts" does the thorough one, by listening.
 const GATES: [string[], (p: StoryParams) => boolean][] = [
-  [['noise.color', 'noise.tone'], (p) => !(p.noise?.level > 0 || reads(p, ['noise', 'pink']))],
+  [['noise.color', 'noise.tone'], (p) => !(up(p.noise?.level) || reads(p, ['noise', 'pink']))],
   [['od.drive', 'od.tone', 'od.level'], (p) => !(p.od && p.od.on)],
   [['delay.time', 'delay.fb', 'delay.mix'], (p) => !(p.delay && p.delay.on)],
   [['rev.mix', 'rev.decay', 'rev.damp'], (p) => !(p.rev && p.rev.on)],
@@ -300,7 +304,7 @@ function gated(path: string, p: StoryParams): boolean {
     const i = Number(m[1]);
     const o = (p.osc || [])[i];
     // one at level 0 still counts when a routing or a cable takes its signal, to be heard or to move something
-    return !o || !(o.level > 0 || o.subLevel || oscRead(p, i));
+    return !o || !(up(o.level) || o.subLevel || oscRead(p, i));
   }
   const q = strip(path);
   return GATES.some(
@@ -416,19 +420,25 @@ interface Source {
 // The fixed voice's sound path followed back from the output, through the wiring inside it, the panel's routings and
 // the cables, as the engine connects them (`compile()` in the dsp core).
 
-/** What reaches input `dst`: every source with some depth. */
-function into(p: StoryParams, dst: string): string[] {
-  const found: string[] = [];
+/** What an attenuator lets through of its input: `p.att`, all of it where the synth has none to set. */
+const passed = (p: StoryParams, sig: string): number =>
+  sig === 'att1' ? (p.att?.[0] ?? 1) : sig === 'att2' ? (p.att?.[1] ?? 1) : 1;
+
+/** What reaches input `dst`, and how much of it: every source with some depth. */
+function feeds(p: StoryParams, dst: string): [src: string, amt: number][] {
   const n: NormalSource | undefined = { ...BUILTIN_NORMALS, ...p.normals }[dst];
-  if (n && !p.cut[dst]) {
-    if (typeof n === 'string') found.push(n);
-    else if (n[1]) found.push(n[0]);
-  }
-  for (const m of [p.routes, p.cables])
-    for (const [k, amt] of Object.entries(m))
-      if (amt && k.endsWith(`>${dst}`)) found.push(k.split('>')[0]);
-  return found;
+  const wired: [string, number][] =
+    !n || p.cut[dst] ? [] : typeof n === 'string' ? [[n, 1]] : [[n[0], n[1]]];
+  const sent = [p.routes, p.cables].flatMap((m) =>
+    Object.entries(m).flatMap(([k, amt]): [string, number][] =>
+      k.endsWith(`>${dst}`) ? [[k.split('>')[0], amt]] : []
+    )
+  );
+  return [...wired, ...sent]
+    .map(([src, amt]): [string, number] => [src, amt * passed(p, src)])
+    .filter(([, amt]) => amt);
 }
+const into = (p: StoryParams, dst: string): string[] => feeds(p, dst).map(([src]) => src);
 
 /** The inputs each part of the sound path is made from. */
 const FEEDS: Record<string, readonly string[] | undefined> = {
@@ -457,30 +467,51 @@ const FEEDS: Record<string, readonly string[] | undefined> = {
   sh: ['shIn'],
 };
 
+/** The DFAM's NOISE / EXT channel: a level above nothing, or a cable to raise it. */
+const dfamUp = (p: StoryParams): boolean => up(p.dfam?.noise) || into(p, 'dfmNzLvl').length > 0;
+
+/** Every signal these are made from, themselves included, without going back through any of `stop`. */
+function back(p: StoryParams, from: string[], stop: readonly string[] = []): Set<string> {
+  const seen = new Set<string>();
+  const walk = (sig: string): void => {
+    if (seen.has(sig) || stop.includes(sig)) return;
+    // a ring modulator with one side empty multiplies by nothing
+    if (sig === 'ring' && !(into(p, 'ringA').length && into(p, 'ringB').length)) return;
+    if (sig === 'dfmNz') {
+      if (!dfamUp(p)) return;
+      // a cable into EXT AUDIO takes the noise's place
+      if (p.cut.dfmExt) into(p, 'dfmExt').forEach(walk);
+      else seen.add('noise in the mixer');
+    }
+    seen.add(sig);
+    (FEEDS[sig] ?? []).forEach((d) => into(p, d).forEach(walk));
+    if (sig === 'mixer') {
+      walk('oscMix');
+      if (up(p.noise?.level) || into(p, 'noiseLvl').length) seen.add('noise in the mixer');
+      if (p.ext?.level > 0 && into(p, 'extIn').length) walk('extIn');
+    }
+    if (sig === 'extIn') into(p, 'extIn').forEach(walk);
+  };
+  from.forEach(walk);
+  return seen;
+}
+
+/** The signals at the output itself. */
+const ends = (p: StoryParams): string[] =>
+  (p.outAmps
+    ? p.outAmps.flatMap((a, i) =>
+        a.level > 0 || into(p, `out${i + 1}Lvl`).length ? [`out${i + 1}In`] : []
+      )
+    : ['dryIn', ...(p.rev?.on ? ['revIn'] : [])]
+  ).flatMap((d) => into(p, d));
+
 const heardMemo = new WeakMap<StoryParams, Set<string>>();
 
 /** Every signal heard at the output of the fixed voice. */
 function heard(p: StoryParams): Set<string> {
   const known = heardMemo.get(p);
   if (known) return known;
-  const seen = new Set<string>();
-  const walk = (sig: string): void => {
-    if (seen.has(sig)) return;
-    seen.add(sig);
-    (FEEDS[sig] ?? []).forEach((d) => into(p, d).forEach(walk));
-    if (sig === 'mixer') {
-      walk('oscMix');
-      if (p.noise?.level > 0 || into(p, 'noiseLvl').length) seen.add('noise in the mixer');
-      if (p.ext?.level > 0 && into(p, 'extIn').length) walk('extIn');
-    }
-    if (sig === 'extIn') into(p, 'extIn').forEach(walk);
-  };
-  const ends = p.outAmps
-    ? p.outAmps.flatMap((a, i) =>
-        a.level > 0 || into(p, `out${i + 1}Lvl`).length ? [`out${i + 1}In`] : []
-      )
-    : ['dryIn', ...(p.rev?.on ? ['revIn'] : [])];
-  ends.forEach((d) => into(p, d).forEach(walk));
+  const seen = back(p, ends(p));
   heardMemo.set(p, seen);
   return seen;
 }
@@ -507,17 +538,55 @@ const oscRead = (p: StoryParams, i: number): boolean =>
   p.osc.some((o) => (o.fmLin?.depth && o.fmLin.from === i) || o.motor?.ring?.from === i);
 
 /** Whether the noise is heard, and through the mixer or by a path of its own. */
-function noiseHeard(p: StoryParams): 'mixer' | 'direct' | null {
+function noiseHeard(p: StoryParams, on = heard(p)): 'mixer' | 'direct' | null {
   if (!p.noise) return null;
-  const on = heard(p);
-  // the DFAM's noise comes in where an external input would
-  if (on.has('noise in the mixer') || on.has('dfmNz')) return 'mixer';
+  if (on.has('noise in the mixer')) return 'mixer';
   return on.has('noise') || on.has('pink') || (p.noise.asOsc1 && on.has('osc1')) ? 'direct' : null;
 }
 
-/** Whether a cable's signal is heard through the external input; some synths wire a source of their own to it. */
-const extHeard = (p: StoryParams): boolean =>
-  heard(p).has('extIn') && Object.entries(p.cables).some(([k, amt]) => amt && k.endsWith('>extIn'));
+/** The signals cables bring in through the external input; some synths wire a source of their own to it. */
+function extHeard(p: StoryParams, on = heard(p)): string[] {
+  const at = p.dfam
+    ? p.cut.dfmExt && on.has('dfmNz')
+      ? 'dfmExt'
+      : ''
+    : on.has('extIn') && 'extIn';
+  return at
+    ? Object.entries(p.cables).flatMap(([k, amt]) => {
+        const [src, dst] = k.split('>');
+        return amt * passed(p, src) && dst === at ? [src] : [];
+      })
+    : [];
+}
+/** Its level: the DFAM's is its own knob. */
+const extLevel = (p: StoryParams): number => p.dfam?.noise ?? p.ext.level;
+
+/** The signals that a filter has had, those heard through none of them left out. */
+const FILTERS = ['vcf1', 'vcf2', 'vcfHp', 'bpf'];
+const filtered = (p: StoryParams): Set<string> =>
+  back(
+    p,
+    FILTERS.filter((f) => heard(p).has(f))
+  );
+
+/** The engine's filter wide open with nothing to move it, on a synth that has none then (`openIsNoFilter`). */
+const filterless = (def: SynthDef, p: StoryParams): boolean =>
+  !!def.openIsNoFilter &&
+  p.filter.cutoff >= 20000 &&
+  !p.filter.envAmt &&
+  !p.filter.kbd &&
+  !into(p, 'cutoff').length;
+
+/**
+ * Whether the filter shapes anything heard: one that every source goes round is out of the picture, unless it rings by
+ * itself.
+ */
+function filterIn(def: SynthDef, p: StoryParams): boolean {
+  if (!p.filter || filterless(def, p) || !FILTERS.some((f) => heard(p).has(f))) return false;
+  const any = (on: Set<string>) =>
+    sources(def, p, on).length > 0 || !!noiseHeard(p, on) || extHeard(p, on).length > 0;
+  return p.filter.res >= 1 || !any(heard(p)) || any(filtered(p));
+}
 
 /** A synth whose sound path is an engine of its own, which the fixed voice's settings say nothing about. */
 const ownVoice = (p: StoryParams): boolean => !!(p.easel || p.moog || p.solar || p.labyrinth);
@@ -534,13 +603,12 @@ function pitched(def: SynthDef, p: StoryParams): Source[] {
 }
 
 /** The oscillators that reach the mixer, with the waveforms each of them is putting out. */
-function sources(def: SynthDef, p: StoryParams): Source[] {
+function sources(def: SynthDef, p: StoryParams, on = heard(p)): Source[] {
   if (p.proton) return ptnHeard(p, p.proton).has('oscMix') ? mixed(def, p) : [];
-  const on = heard(p);
   return p.osc.flatMap((o, i): Source[] => {
     const name = oscName(def, i);
     const level = i < 2 && into(p, `lvl${i + 1}`).length > 0;
-    const inMix = on.has('oscMix') && (o.level > 0 || level);
+    const inMix = on.has('oscMix') && (up(o.level) || level);
     const whole = on.has(`osc${i + 1}`) && !(i === 0 && p.noise?.asOsc1);
     const words = new Map<string, string>();
     if (inMix || whole) {
@@ -550,7 +618,7 @@ function sources(def: SynthDef, p: StoryParams): Source[] {
     }
     for (const w of ['saw', 'pulse', 'tri', 'sine'] as const)
       if (on.has(`o${i + 1}${w}`)) words.set(w, waveWord(w, o));
-    const sub = (o.subLevel ?? 0) > 0 && on.has('oscMix');
+    const sub = up(o.subLevel) && on.has('oscMix');
     if (sub || (i === 1 && on.has('sub'))) words.set('sub', WAVE_WORD.sub);
     if (!words.size) return [];
     return [
@@ -563,7 +631,7 @@ function sources(def: SynthDef, p: StoryParams): Source[] {
 function mixed(def: SynthDef, p: StoryParams): Source[] {
   const out: Source[] = [];
   (p.osc || []).forEach((o, i) => {
-    if (!o || !(o.level > 0)) return;
+    if (!o || !up(o.level)) return;
     const mix = o.mix || {};
     // its sub is a source of its own, faded against the wave by SUB MIX
     const waves = WAVES.filter((k) => (mix[k] ?? 0) > 0);
@@ -579,39 +647,107 @@ function mixed(def: SynthDef, p: StoryParams): Source[] {
   return out;
 }
 
+/** The sources that reach the output only by way of the ring modulator, and those with a way round it. */
+function rung(def: SynthDef, p: StoryParams): { only: Source[]; plain: Source[] } {
+  const src = sources(def, p);
+  if (p.proton || !heard(p).has('ring')) return { only: [], plain: src };
+  const round = sources(def, p, back(p, ends(p), ['ring']));
+  return {
+    only: src.filter((s) => !round.some((x) => x.i === s.i)),
+    plain: round,
+  };
+}
+
+const PRODUCT = 'made of the sums and differences of their frequencies';
+
+/** What the ring modulator does with the sources, `only` being those heard no other way. */
+function ringText(def: SynthDef, p: StoryParams, only: Source[], alone: boolean): string {
+  const [a, b] = ['ringA', 'ringB'].map((d) => into(p, d));
+  const inA = sources(def, p, back(p, a));
+  const inB = sources(def, p, back(p, b));
+  const is = (s: Source) => `${s.name} is ${list(s.words)}`;
+  if (alone && only.length > 1)
+    return `${count(only.length)} sources are multiplied in the ring modulator — ${list(only.map(is))} — so the trace is their product, not their sum: it is ${PRODUCT}.`;
+  const side = (src: Source[], sigs: string[]) =>
+    src.length ? src.map((s) => s.name) : sigs.map((sig) => sigName(def, sig));
+  const [first, second] = inA.length ? [side(inA, a), side(inB, b)] : [side(inB, b), side(inA, a)];
+  const by = list(first) === list(second) ? 'itself' : list(second);
+  if (alone)
+    return `One source is heard, through the ring modulator: ${only.map(is).join('')}. It is multiplied there by ${by}, so the trace is the product of the two, ${PRODUCT}.`;
+  return `The ring modulator multiplies ${list(first)} by ${by} and that is heard as well, ${PRODUCT}${only.length ? `: ${list(only.map(is))}` : ''}.`;
+}
+
+/** What the sound at the output has been through, for the one source `s`. */
+function hadBy(def: SynthDef, p: StoryParams, s: Source): string {
+  const has = (on: Set<string>) => sources(def, p, on).some((x) => x.i === s.i);
+  const by = [
+    ...(heard(p).has('sh') && has(back(p, ['sh'])) ? ['the sample and hold'] : []),
+    ...(filterIn(def, p) && has(filtered(p)) ? ['the filter'] : []),
+    ...(heard(p).has('vca') && has(back(p, ['vca'])) ? ['the amplifier'] : []),
+  ];
+  return by.length ? `, once ${list(by)} ${by.length > 1 ? 'have' : 'has'} had it` : '';
+}
+
+/** What the noise is called: the pink jack's, or the kind the one source is set to. */
+function noiseWord(p: StoryParams, on: Set<string>): string {
+  const set =
+    p.noise.tone != null
+      ? p.noise.tone > 0.66
+        ? 'white'
+        : p.noise.tone < 0.33
+          ? 'low'
+          : 'pink'
+      : p.noise.color || 'white';
+  const word = set === 'low' ? 'low-frequency' : set === 'pink' ? 'pink' : 'white';
+  const own = on.has('noise in the mixer') || on.has('noise') || (p.noise.asOsc1 && on.has('osc1'));
+  if (!on.has('pink')) return word;
+  return own && word !== 'pink' ? `${word} and pink` : 'pink';
+}
+
 function shapeText(def: SynthDef, p: StoryParams): string {
   if (p.proton) return ptnShape(def, p, p.proton);
   // the Subharmonicon's oscillators are an engine of their own
   if (p.subharm) return '';
-  const src = sources(def, p);
+  const on = heard(p);
+  const { only, plain: src } = rung(def, p);
   const noise = noiseHeard(p);
-  if (!src.length && !noise) return quietText(def, p);
+  if (!src.length && !only.length && !noise) return quietText(def, p);
   const parts = src.map((s) => `${s.name} is ${list(s.words)}`);
   const inMixer = src.every((s) => !s.direct);
-  let text =
-    src.length === 0
-      ? ''
-      : src.length === 1
-        ? `One source is ${inMixer ? 'in the mixer' : 'heard'}: ${parts[0]}. Its shape is what you see, once the filter and the amplifier have had it.`
-        : `${count(src.length)} sources are ${inMixer ? 'added together in the mixer' : 'heard together'} — ${list(parts)} — so the trace is their sum, not any one of them.`;
-  if (noise) {
-    const kind =
-      p.noise.tone != null
-        ? p.noise.tone > 0.66
-          ? 'white'
-          : p.noise.tone < 0.33
-            ? 'low'
-            : 'pink'
-        : p.noise.color || 'white';
-    text += `${text ? ' ' : ''}${kind === 'low' ? 'low-frequency' : kind === 'pink' ? 'pink' : 'white'} noise is mixed in as well: it has no repeating shape, so it shows as fuzz on the line.`;
+  const bits: string[] = [];
+  if (src.length === 1)
+    bits.push(
+      `One source is ${inMixer ? 'in the mixer' : 'heard'}: ${parts[0]}. Its shape is what you see${hadBy(def, p, src[0])}.`
+    );
+  else if (src.length)
+    bits.push(
+      `${count(src.length)} sources are ${inMixer ? 'added together in the mixer' : 'heard together'} — ${list(parts)} — so the trace is their sum, not any one of them.`
+    );
+  if (on.has('ring') && (src.length || only.length)) bits.push(ringText(def, p, only, !src.length));
+  for (const s of src) {
+    const by = s.o.motor?.ring;
+    if (by && up(by.depth))
+      bits.push(
+        `${cap(s.name)} is multiplied by ${oscName(def, by.from)} on its way (ring modulation).`
+      );
   }
-  return cap(text);
+  if (noise) {
+    const word = noiseWord(p, on);
+    bits.push(
+      on.has('ring') && !noiseHeard(p, back(p, ends(p), ['ring']))
+        ? `${word} noise goes through the ring modulator, so it shows as fuzz on the line.`
+        : `${word} noise is mixed in as well: it has no repeating shape, so it shows as fuzz on the line.`
+    );
+  }
+  return cap(bits.join(' '));
 }
 
 /** What the trace is with no oscillator and no noise in it. */
 function quietText(def: SynthDef, p: StoryParams): string {
   const on = heard(p);
-  if (extHeard(p)) return 'What you see is the sound at the external input.';
+  const ext = extHeard(p);
+  if (ext.length)
+    return `No oscillator or noise is heard. What you see is ${list(ext.map((sig) => sigName(def, sig)))}, patched in as a sound.`;
   if ((on.has('vcf1') || on.has('vcf2')) && p.filter.res >= 1)
     return 'No oscillator or noise reaches the filter. What you see is the filter ringing by itself, close to a plain sine at the cutoff.';
   // a gate or an envelope patched into the filter's sound path knocks it into ringing
@@ -625,41 +761,84 @@ function quietText(def: SynthDef, p: StoryParams): string {
     : 'No oscillator or noise is reaching the output as it is patched. Check the cables and the switches on its way out.';
 }
 
+/** What some parts do to a voltage on its way through: the inputs each sums, and which way up it comes out. */
+const CV_THROUGH: Record<string, [inputs: string[], sign: 1 | -1] | undefined> = {
+  att1: [['att1In'], 1],
+  att2: [['att2In'], 1],
+  mult: [['multIn'], 1],
+  slew: [['slewIn'], 1],
+  sum1: [['sum1A', 'sum1B'], 1],
+  sum2: [['sum2A', 'sum2B'], 1],
+  invert: [['invertIn'], -1],
+  inv1: [['inv1In', 'inv1A', 'inv1B'], -1],
+  inv2: [['inv2In', 'inv2A'], -1],
+};
+/** How much of the keyboard's voltage, an octave a unit, reaches input `dst`. */
+function kbdInto(p: StoryParams, dst: string, seen: string[] = []): number {
+  return feeds(p, dst).reduce((sum, [src, amt]) => {
+    if (src === 'kbd') return sum + amt;
+    const through = seen.includes(src) ? undefined : CV_THROUGH[src];
+    return through
+      ? sum + amt * through[1] * through[0].reduce((t, d) => t + kbdInto(p, d, [...seen, src]), 0)
+      : sum;
+  }, 0);
+}
+/** Semitones oscillator `i` moves for each key: one by its own keyboard control, more or less by a cable. */
+const perKey = (p: StoryParams, { i, o }: Source): number =>
+  (o.kbd === false ? 0 : 1) + (kbdInto(p, `pitch${i + 1}`) + kbdInto(p, 'pitchAll')) / 12;
+/** The note it plays with C4 held. */
+const noteOf = ({ o }: Source): number =>
+  (o.kbd === false ? (o.fixedNote ?? 60) : 60) + (o.semi || 0);
+
 function pitchText(def: SynthDef, p: StoryParams): string {
   const src = pitched(def, p);
   if (!src.length) return '';
-  const held = src.filter((s) => s.o.kbd !== false);
   const bits: string[] = [];
-  if (held.length < src.length) {
-    const fixed = src.filter((s) => s.o.kbd === false);
+  const keys = new Map(src.map((s) => [s, perKey(p, s)]));
+  const fixed = src.filter((s) => Math.abs(keys.get(s) ?? 0) < 0.02);
+  if (fixed.length) {
     bits.push(
       `${list(fixed.map((s) => s.name))} ${fixed.length === 1 ? 'ignores' : 'ignore'} the keyboard and ${fixed.length === 1 ? 'sits' : 'sit'} on a fixed pitch, so ${fixed.length === 1 ? 'that part of the trace' : 'those parts'} stays put as you play up the keyboard.`
     );
   }
-  if (src.length > 1) {
-    const semis = src.map((s) => s.o.semi || 0);
-    const spread = Math.max(...semis) - Math.min(...semis);
+  const { only, plain } = rung(def, p);
+  const multiplied = !p.proton && !plain.length && only.length > 1;
+  const all = p.proton || multiplied ? src : src.filter((s) => plain.some((x) => x.i === s.i));
+  // the gap between two is one figure only while they move together, so of a mixture the ones on the keys are compared
+  const rate = (s: Source) => Math.round((keys.get(s) ?? 0) * 50);
+  const played = all.filter((s) => rate(s));
+  const compared = all.every((s) => rate(s) === rate(all[0])) ? all : played;
+  if (compared.length > 1 && compared.every((s) => rate(s) === rate(compared[0]))) {
+    const they = compared.length === all.length ? 'they' : list(compared.map((s) => s.name));
+    const notes = compared.map(noteOf);
+    const spread = Math.max(...notes) - Math.min(...notes);
     // The smallest gap between any two of them: a gap under a semitone is beating, and beating is the thing you see.
     let beat = 0;
-    for (let i = 0; i < semis.length; i++) {
-      for (let k = i + 1; k < semis.length; k++) {
-        const d = Math.abs(semis[i] - semis[k]);
-        if (d > 0 && d < 0.6 && (!beat || d < beat)) beat = d;
+    for (let i = 0; i < notes.length; i++) {
+      for (let k = i + 1; k < notes.length; k++) {
+        const d = Math.abs(notes[i] - notes[k]);
+        if (d > 0.001 && d < 0.6 && (!beat || d < beat)) beat = d;
       }
     }
-    if (spread === 0)
+    if (spread <= 0.001)
       bits.push(
-        'every oscillator is on the same pitch, so their shapes line up and add into one steady wave.'
+        multiplied
+          ? 'every oscillator is on the same pitch, so multiplying them gives one steady wave.'
+          : `${they === 'they' ? 'every oscillator is' : `${they} are`} on the same pitch, so their shapes line up and add into one steady wave.`
+      );
+    else if (multiplied)
+      bits.push(
+        `${they} are ${spread < 0.6 ? cents(spread) : `${Math.round(spread)} semitones`} apart, and it is the sums and differences of the two frequencies that come out.`
       );
     else if (Math.abs(spread - 12) < 0.6 || Math.abs(spread - 24) < 0.6)
       bits.push(
-        `they span ${spread > 18 ? 'two octaves' : 'an octave'}, so the higher one puts a ripple inside each cycle of the lower one.`
+        `${they} span ${spread > 18 ? 'two octaves' : 'an octave'}, so the higher one puts a ripple inside each cycle of the lower one.`
       );
     else if (spread >= 0.6)
       bits.push(
-        `they span ${Math.round(spread)} semitones, so the shape they add up to repeats over a longer stretch than any one of them alone.`
+        `${they} span ${Math.round(spread)} semitones, so the shape they add up to repeats over a longer stretch than any one of them alone.`
       );
-    if (beat)
+    if (beat && !multiplied)
       bits.push(
         `two of them are only ${cents(beat)} apart: that is the slow swelling you see, the two shapes drifting in and out of step, adding up and then cancelling as they go.`
       );
@@ -703,22 +882,24 @@ function mixText(def: SynthDef, p: StoryParams): string {
   if (p.subharm) return '';
   // one heard by a path of its own has no level in the mixer to read
   const src = sources(def, p).filter((s) => !s.direct);
-  const noise =
-    noiseHeard(p) === 'mixer' ? (heard(p).has('dfmNz') ? p.ext.level : p.noise.level) : 0;
+  const noise = noiseHeard(p) === 'mixer' ? (p.dfam?.noise ?? p.noise.level) : 0;
+  const ext = extHeard(p);
+  const filter = filterIn(def, p);
   const levels = src.flatMap((s) => [
-    ...(s.o.level > 0 ? [`${s.name} at ${pct(s.o.level)}`] : []),
+    ...(up(s.o.level) ? [`${s.name} at ${pct(s.o.level)}`] : []),
     ...(s.o.subLevel ? [`${s.name}’s sub at ${pct(s.o.subLevel)}`] : []),
   ]);
-  if (noise) levels.push(`noise at ${pct(noise)}`);
-  if (extHeard(p)) levels.push(`the external input at ${pct(p.ext.level)}`);
+  if (up(noise)) levels.push(`noise at ${pct(noise)}`);
+  if (ext.length && up(extLevel(p)))
+    levels.push(`${list(ext.map((sig) => sigName(def, sig)))}, patched in, at ${pct(extLevel(p))}`);
   if (!levels.length) return '';
   const total = src.reduce((s, x) => s + x.o.level + (x.o.subLevel ?? 0), 0) + noise;
   return sentences([
     `${list(levels)}.`,
-    total > 1.2
+    total > 1.2 && filter
       ? 'together that is more than the filter wants, so the peaks are being squashed flat — that is the overload, and it is part of the shape you see.'
       : levels.length === 1
-        ? 'that is how much of it reaches the filter, and so how tall the trace is.'
+        ? `that is how much of it ${filter ? 'reaches the filter' : 'goes on'}, and so how tall the trace is.`
         : 'that sets how much each one counts towards the height of the trace.',
   ]);
 }
@@ -746,7 +927,7 @@ function filterText(def: SynthDef, p: StoryParams): string {
   if (p.proton) return ptnFilter(def, p, p.proton);
   const f = p.filter;
   const on = heard(p);
-  if (!f || !['vcf1', 'vcf2', 'vcfHp'].some((s) => on.has(s))) return '';
+  if (!['vcf1', 'vcf2', 'vcfHp'].some((s) => on.has(s)) || !filterIn(def, p)) return '';
   // `morph` (the SEM's NOTCH knob) reads as whichever end it is nearer, or as a notch in the middle
   const morph = f.morph ?? NaN;
   // the diode ladder is low-pass whatever its mode says
@@ -1365,13 +1546,13 @@ function ptnMove(def: SynthDef, p: StoryParams, q: ProtonParams): string {
 }
 
 /** The cutoff the scope marks: of the PROTON's two filters, the one heard, or of both the one FLT MIX favours. */
-function cutoffOf(p: StoryParams): number | null {
+function cutoffOf(def: SynthDef, p: StoryParams): number | null {
   if (p.proton) {
     const heard = ptnFilters(ptnHeard(p, p.proton));
     const n = heard.length === 2 ? (p.proton.mix > 0.5 ? 2 : 1) : heard[0];
     return n ? p.proton.vcf[n - 1].cutoff : null;
   }
-  return p.filter && !ownVoice(p) ? p.filter.cutoff : null;
+  return p.filter && !ownVoice(p) && !filterless(def, p) ? p.filter.cutoff : null;
 }
 
 const TEXT: Record<StageId, (def: SynthDef, p: StoryParams) => string> = {
@@ -1395,8 +1576,22 @@ function voiceOn(p: StoryParams, i: number): boolean {
   const all = [p, ...(p.chans ?? [])];
   // one turned down still shapes the trace through a next one that it syncs or modulates
   const link = all[i + 1]?.chain;
-  const up = p.dual ? p.dual.level[i] > 0 : turnedUp(all[i]);
-  return up || (!!(link?.sync || link?.fm || link?.cut) && voiceOn(p, i + 1));
+  return voiceUp(p, i) || (!!(link?.sync || link?.fm || link?.cut) && voiceOn(p, i + 1));
+}
+/** Whether voice `i` is turned up itself. */
+const voiceUp = (p: StoryParams, i: number): boolean =>
+  p.dual ? p.dual.level[i] > 0 : turnedUp([p, ...(p.chans ?? [])][i]);
+
+/** A stage of a voice turned down, which shows only through the next one: what it is, and what moves it. */
+function behindText(id: StageId, def: SynthDef, p: StoryParams): string {
+  if (id === 'pitch' || id === 'move') return TEXT[id](def, p);
+  const src = id === 'shape' ? sources(def, p) : [];
+  return src.length
+    ? sentences([
+        `${list(src.map((s) => `${s.name} is ${list(s.words)}`))}.`,
+        'it is not turned up itself: you hear it only in what it does to the channel after it.',
+      ])
+    : '';
 }
 
 /** What the voices numbered `nos` are called: their names on the panel (`voiceParts`), or channels by number. */
@@ -1415,7 +1610,7 @@ function stageText(id: StageId, def: SynthDef, p: StoryParams): string {
   [p, ...p.chans].forEach((c, i) => {
     const part = def.voiceParts?.[i]?.signalNames;
     const named = part ? { ...def, signalNames: { ...def.signalNames, ...part } } : def;
-    const text = voiceOn(p, i) ? TEXT[id](named, c) : '';
+    const text = voiceUp(p, i) ? TEXT[id](named, c) : voiceOn(p, i) ? behindText(id, named, c) : '';
     if (!text) return;
     const same = told.find((t) => t.text === text);
     if (same) same.nos.push(i + 1);
@@ -1598,7 +1793,7 @@ export function waveStory(
   return {
     error: '',
     stages,
-    cutoff: cutoffOf(shown),
+    cutoff: cutoffOf(def, shown),
   };
 }
 
@@ -1611,6 +1806,41 @@ export function waveWords(
 ): { id: StageId; text: string }[] {
   const base = engineOf(def, values, cables, wheel);
   return STAGES.map(([id]) => ({ id, text: stageText(id, def, base) })).filter((s) => s.text);
+}
+
+/** One source of sound the story names: an oscillator by its number, with what it puts out, or the noise. */
+export interface WaveSource {
+  /** Which voice it is in, on a synth of several: 0 for the first. */
+  voice: number;
+  source: `osc${number}` | 'noise';
+  waves: string[];
+}
+
+/**
+ * The sources the story says are heard, for holding it against the signal diagram. Null for a synth whose engine is
+ * its own, which the story says nothing of.
+ */
+export function waveSources(
+  def: SynthDef,
+  values: ControlValues,
+  cables: CableLike[]
+): WaveSource[] | null {
+  const base = engineOf(def, values, cables, 0);
+  if (ownVoice(base) || base.subharm) return null;
+  return [base, ...(base.chans ?? [])].flatMap((p, voice) =>
+    voiceUp(base, voice)
+      ? [
+          ...sources(def, p).map((s): WaveSource => ({
+            voice,
+            source: `osc${s.i + 1}`,
+            waves: s.waves,
+          })),
+          ...((p.proton ? ptnHeard(p, p.proton).has('noise') : noiseHeard(p))
+            ? [{ voice, source: 'noise' as const, waves: [] }]
+            : []),
+        ]
+      : []
+  );
 }
 
 /** The note name nearest a frequency, with how far off it is. → { name: 'A2', cents: -12 } or null. */

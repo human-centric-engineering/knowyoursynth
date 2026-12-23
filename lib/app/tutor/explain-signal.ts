@@ -123,8 +123,8 @@ export const SOUND_INPUTS: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * Inputs of the parts that hand on whatever they are given: multiples, attenuators, sums, inverters, a spare VCA. A
- * cable into one carries sound when the part's own output goes on as sound.
+ * Inputs of the parts that hand on whatever they are given: multiples, attenuators, sums, inverters, a spare VCA, a
+ * sample and hold. A cable into one carries sound when the part's own output goes on as sound.
  */
 export const PASS_INPUTS: ReadonlySet<string> = new Set([
   'multIn',
@@ -136,6 +136,7 @@ export const PASS_INPUTS: ReadonlySet<string> = new Set([
   'sum2A',
   'sum2B',
   'invertIn',
+  'shIn',
   'inv1In',
   'inv2In',
   'inv10In',
@@ -145,6 +146,26 @@ export const PASS_INPUTS: ReadonlySet<string> = new Set([
   ...numbered(6, (n) => `q${n}In`),
 ]);
 
+/**
+ * What an audio connection is labelled where it moves the part it reaches instead of being heard through it: it belongs
+ * with the modulation, and the part it leaves is not on the sound path for it.
+ */
+const MODULATING: ReadonlySet<string> = new Set([
+  'sync',
+  'FM',
+  'cross mod',
+  'X-Mod',
+  'FM or AM',
+  'RING or FM',
+  'pitch',
+  'pitch (FM)',
+  'pulse width',
+  'cutoff',
+  'cutoff (FM)',
+]);
+const heardThrough = (e: RoutingEdge): boolean =>
+  e.signal === 'audio' && !MODULATING.has(e.label ?? '');
+
 /** The synth as it is patched, with everything the words below need. */
 interface Signal {
   panel: TutorPanel;
@@ -153,7 +174,7 @@ interface Signal {
   name: (block: string) => string;
   /** Whether each cable carries sound rather than control. */
   sound: (c: RoutingCableState) => boolean;
-  /** Live connections that carry sound, between blocks. */
+  /** Live connections that carry sound, between blocks; one that leads nowhere on the path is in here too. */
   audio: [from: string, to: string][];
   /** The blocks the sound passes through, in order. */
   path: RoutingBlock[];
@@ -180,20 +201,21 @@ function readSignal(panel: TutorPanel, routing: SynthRouting): Signal {
   const sound = (c: RoutingCableState) => carrying.has(c);
   const links = (): [string, string][] => [
     ...routing.edges
-      .filter((e) => state.edges[e.id] && e.signal === 'audio')
+      .filter((e) => state.edges[e.id] && heardThrough(e))
       .map((e): [string, string] => [e.from, e.to]),
     ...state.cables
       .filter((c) => c.live && sound(c))
       .map((c): [string, string] => [c.fromBlock, c.toBlock]),
   ];
   // back through the parts that hand a signal on, one after another; one with sound wired out of it inside is a stage
-  // of the path itself, where this input is a control (the 0-COAST's DYNAMICS)
+  // of the path itself, where this input is a control (the 0-COAST's DYNAMICS). A sample and hold's is never that
   const passing = state.cables.filter(
     (c) =>
       c.live &&
       !sound(c) &&
       PASS_INPUTS.has(into(c)) &&
-      !routing.edges.some((e) => e.from === c.toBlock && e.signal === 'audio')
+      (into(c) === 'shIn' ||
+        !routing.edges.some((e) => e.from === c.toBlock && e.signal === 'audio'))
   );
   for (let before = -1; before !== carrying.size;) {
     before = carrying.size;
@@ -210,6 +232,18 @@ function readSignal(panel: TutorPanel, routing: SynthRouting): Signal {
     audio,
     path: inOrder(routing, audio),
   };
+}
+
+/**
+ * The sound path of a panel: its blocks in order, and the live connections that carry sound between any two. For
+ * holding the diagram against what the wave story hears.
+ */
+export function soundPath(
+  panel: TutorPanel,
+  routing: SynthRouting
+): { path: string[]; links: [from: string, to: string][]; live: Record<string, boolean> } {
+  const s = readSignal(panel, routing);
+  return { path: s.path.map((b) => b.id), links: s.audio, live: s.state.blocks };
 }
 
 /** The blocks with a way to the output over `links`, each after everything that feeds it (a feedback loop aside). */
@@ -260,10 +294,11 @@ const levelIds = (l: RoutingLevel): string[] =>
 const amountIds = (e: RoutingEdge): string[] =>
   [...new Set((e.levels ?? []).flatMap(levelIds))].filter((id) => !id.startsWith('@'));
 
-/** Every live connection that carries control: from, to, what it moves, and the knobs that set how much. */
+/** Every live connection that is not on the sound path: from, to, what it moves, and the knobs that set how much. */
 function modulation(s: Signal): string[] {
+  const onPath = new Set(s.path.map((b) => b.id));
   const rows = s.routing.edges
-    .filter((e) => s.state.edges[e.id] && e.signal !== 'audio')
+    .filter((e) => s.state.edges[e.id] && !(heardThrough(e) && onPath.has(e.to)))
     .map((e) => {
       const by = amountIds(e);
       return `${s.name(e.from)} > ${s.name(e.to)}${e.label ? `: ${e.label}` : ''}${e.signal === 'gate' ? ' (gate)' : ''}${by.length ? ` | amount ${some(by, ROW_IDS)}` : ''}`;
@@ -321,13 +356,20 @@ const STORY_NAME: Partial<Record<StageId, string>> = {
 };
 const kindOf = (b: RoutingBlock): string => b.symbol ?? b.module;
 
-/** The wave story's lines about these parts, those of them that are in use. */
-function story({ panel, state }: Signal, blocks: RoutingBlock[]): string[] {
+/**
+ * The wave story's lines about these parts, those of them that are in use. What the sound starts from is said of the
+ * whole path whatever is live, and of a filter with no source before it, which is then ringing by itself.
+ */
+function story({ panel, state, path }: Signal, blocks: RoutingBlock[], whole = false): string[] {
   const { def, values } = panel;
   const kinds = new Set(blocks.filter((b) => state.blocks[b.id]).map(kindOf));
+  const sourced = path.some((b) => STORY_FOR.shape?.includes(kindOf(b)));
+  const shape = whole || (kinds.has('filter') && !sourced);
   const cables = panel.cables.map(([from, to]) => ({ from, to }));
   return waveWords(def, values, cables, 0).flatMap(({ id, text }) =>
-    STORY_FOR[id]?.some((k) => kinds.has(k)) ? [`${STORY_NAME[id]}: ${text}`] : []
+    (id === 'shape' && shape) || STORY_FOR[id]?.some((k) => kinds.has(k))
+      ? [`${STORY_NAME[id]}: ${text}`]
+      : []
   );
 }
 
@@ -349,7 +391,7 @@ function wholeText(s: Signal): string {
   const also = routing.blocks
     .filter((b) => state.blocks[b.id] && !onPath.has(b.id))
     .map((b) => `${tag(b)} | ${lights(s, b, ROW_IDS)}`);
-  const words = story(s, routing.blocks);
+  const words = story(s, routing.blocks, true);
   const moves = modulation(s);
   const idle = routing.blocks.filter((b) => !state.blocks[b.id]).map(tag);
   const wheel = wheelReach(panel.def, routing, {
@@ -398,6 +440,8 @@ function fitList(items: string[], max: number): string {
 /** Why a connection carries nothing, in the panel's terms. */
 function whyOff(s: Signal, e: RoutingEdge): string {
   const { values, cables } = s.panel;
+  const mute = cables.find((c) => c.some((jack) => e.mutedBy?.includes(jack)));
+  if (mute) return `switched off by the cable ${mute.join(' > ')}`;
   const cable = cables.find(([from, to]) => to === e.breaks || from === e.breaks);
   if (cable && replaces(s, cable[1])?.id === e.id)
     return `replaced by the cable ${cable.join(' > ')}`;

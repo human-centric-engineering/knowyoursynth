@@ -338,16 +338,21 @@ Things to know before changing it:
 - **A cable is sound or control by where it goes.** `SOUND_INPUTS` lists the inputs that take sound, and
   `PASS_INPUTS` the multiples, attenuators and sums, which carry sound only when their own output goes on as sound. A
   new engine input goes in one of them, or in the test's list of control inputs; the test fails until it does.
+- **The words and the path have to agree.** The wave story reads the engine's parameters and the path reads the signal
+  diagram, so `signal-agreement.test.ts` holds one against the other on every Default and library patch (about 5,500
+  panels, under two seconds): the sources the story names are the ones on the path. A patch where they cannot agree is
+  listed there with its reason. A connection that only moves what it reaches (sync, FM, cross modulation) is listed
+  under what moves what, not on the path.
 - **It is read with the mod wheel down**, as the turn does not carry the wheel, and says what the wheel would reach.
 - **It is kept short**, as the tool loop sends it again on each later step. Each list has its own limit and says how
   many it left out, and together they keep inside `SIGNAL_MAX_CHARS` (6,500). Measured over the 63 synths, in characters:
 
   | Panel                                   | Median | Largest                      |
   | --------------------------------------- | ------ | ---------------------------- |
-  | Default patch                           | 1,843  | 3,314 (Behringer Syncussion) |
-  | All 6,373 library patches               | 2,471  | 5,751 (a System 55 patch)    |
+  | Default patch                           | 1,829  | 3,314 (Behringer Syncussion) |
+  | All 6,373 library patches               | 2,469  | 5,751 (a System 55 patch)    |
   | Default patch and up to 100 more cables | 2,466  | 5,157 (K-2)                  |
-  | One stage, or one kind of part          | 592    | 4,117 (B2600, `osc`)         |
+  | One stage, or one kind of part          | 591    | 4,117 (B2600, `osc`)         |
 
 - **With a library patch open it names the lesson's steps**, so the tutor can offer `go_to_step` to the one that teaches
   the point. The titles come from `lib/app/catalogue/lesson-steps.ts`, not `read.ts`, which would load the sign-in

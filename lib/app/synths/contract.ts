@@ -166,6 +166,11 @@ export interface SynthDef {
    * it. The spec in `.context/app/synth-data/<id>/` says which.
    */
   slopeUnstated?: true;
+  /**
+   * The engine's filter at its most open (20 kHz, nothing moving it) stands for no filter at all: the words about a
+   * patch then leave it out (the Crema's Lines, which only its SHAPE darkens, and its Texture types without one).
+   */
+  openIsNoFilter?: true;
   /** What this synth calls an engine destination when the explainer lists where a panel route sends a signal. */
   destNames?: Record<EngineDest, string>;
   /**
@@ -1521,6 +1526,11 @@ export interface RoutingBlock {
    * edge or cable feeds it. Absent = it makes signal (an oscillator, a contour), and is live on any path out.
    */
   passes?: boolean;
+  /**
+   * With `passes`: from this setting of a control up, it makes a signal of its own after all (a filter whose resonance
+   * rings by itself with nothing going in).
+   */
+  makes?: { id: string; from: number };
   /** The schematic symbol drawn in its box, when its `module` does not say (noise is in the mixer module). */
   symbol?: RoutingSymbol;
   /**
@@ -1650,6 +1660,11 @@ export interface RoutingEdge {
    */
   ownLevels?: boolean;
   /**
+   * With `breaks`: the `when` alone comes before the jack, a switch that picks what the cable replaces, so a cable there
+   * needs only the `levels` (the Model 15's mixer channel 3, sub or noise).
+   */
+  ownWhen?: boolean;
+  /**
    * With `breaks`: the switch positions in which the jack is heard at all. In any other, a cable there neither breaks
    * this edge nor carries anything (the PROTON's WF IN with its folder bypassed).
    */
@@ -1659,6 +1674,14 @@ export interface RoutingEdge {
    * drawn to its target as well while its `when` holds (the PROTON's LINK sends VCF1 FREQ on to VCF 2).
    */
   follows?: string;
+  /**
+   * Jacks whose cable silences this edge without taking its place, as `toEngine()` does: an `add` input that switches
+   * its own normal off (the 2600's VCF AUDIO row), a second input to one channel (the Model 15's AUDIO IN), or an output
+   * that works as an insert (the Kobol's VCO 2 OUT).
+   */
+  mutedBy?: string[];
+  /** An input whose cable adds to this edge's `levels`, so it carries something with them all at zero. */
+  raisedBy?: string;
 }
 
 // ─── EngineParams ────────────────────────────────────────────────────────────

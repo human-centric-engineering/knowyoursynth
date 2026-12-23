@@ -846,8 +846,10 @@ describe('waveStory — a synth of several channels', () => {
       'the channel before it moves the cutoff'.slice(4)
     );
     expect(words('move', { fm: 1 }, { jack: 1 })).toContain('The channel before it is part of');
-    expect(words('filter', { fm: 1 })).toMatch(/^Channel/);
-    expect(words('filter', { fm: 1 })).toContain('1');
+    // turned down, it is told of as what drives the next one, never as a sound of its own
+    expect(words('shape', { fm: 1 })).toMatch(/^Channel 1: .*not turned up itself.*Channel 2: One/);
+    expect(words('filter', { fm: 1 })).toMatch(/^Channel 2: /);
+    expect(words('mix', { fm: 1 })).toMatch(/^Channel 2: /);
     expect(words('filter', {})).toMatch(/^Channel 2: /);
   });
 });
@@ -1018,5 +1020,129 @@ describe('waveStory: a sound path of its own', () => {
 
   it('gives the VCS3’s trapezoid its own times', () => {
     expect(says('syntrx-ii', 'amp')).toContain('held at the top for');
+  });
+});
+
+describe('waveStory: says only what is heard (t-439)', () => {
+  /** A stage with the panel's own cables off, and these in. */
+  const alone = (id: string, stage: string, over: ControlValues, cables: [string, string][]) => {
+    const def = synth(id);
+    return (
+      waveStory(
+        def,
+        { ...presetState(def).values, ...over },
+        cables.map(([from, to]) => ({ from, to })),
+        0
+      ).stages.find((s) => s.id === stage)?.text ?? ''
+    );
+  };
+
+  it('reads the DFAM’s noise from its own knob, and from a cable that raises it', () => {
+    for (const id of ['dfam', 'edge']) {
+      expect(says(id, 'shape', { 'mix.noise': 0 })).not.toContain('noise');
+      expect(says(id, 'mix', { 'mix.noise': 0 })).not.toContain('noise');
+      const up = says(id, 'mix', { 'mix.noise': 5 });
+      expect(up).toContain('noise at ');
+      expect(up).not.toContain('noise at 100%');
+      expect(says(id, 'shape', { 'mix.noise': 0 }, [['j.pitch_out', 'j.noise_level']])).toContain(
+        'noise is mixed in'
+      );
+    }
+  });
+
+  it('hears a keyboard cable as following the keys, and compares fixed notes as they are', () => {
+    expect(says('ems-vcs3', 'pitch')).not.toContain('ignores the keyboard');
+    const out: [string, string][] = [
+      ['r.osc1sine', 'c.out1'],
+      ['r.osc2tri', 'c.out1'],
+    ];
+    const levels = { 'osc1.sine': 8, 'osc2.tri': 8, 'osc1.freq': 5 };
+    const apart = alone('ems-vcs3', 'pitch', { ...levels, 'osc2.freq': 6 }, out);
+    expect(apart).toContain('ignore the keyboard');
+    expect(apart).not.toContain('same pitch');
+    expect(alone('ems-vcs3', 'pitch', { ...levels, 'osc2.freq': 5 }, out)).toContain('same pitch');
+    // one on the keys and one off them have no fixed gap between them
+    const mixed = alone('ems-vcs3', 'pitch', { ...levels, 'osc2.freq': 5, 'in.ch1': 4.94 }, [
+      ...out,
+      ['r.in1', 'c.osc1'],
+    ]);
+    expect(mixed).toContain('scillator 2 ignores the keyboard');
+    expect(mixed).not.toMatch(/same pitch|span/);
+  });
+
+  it('says multiplied, not added, of two oscillators heard only through the ring modulator', () => {
+    const ring = { 'vco2.wave': 'ring', 'mix.vco1': 0, 'mix.vco2': 8 };
+    const only = says('k2', 'shape', ring);
+    expect(only).toContain('are multiplied in the ring modulator');
+    expect(only).not.toMatch(/added together|heard together|is their sum/);
+    expect(says('k2', 'pitch', ring)).not.toMatch(/add up to|add into/);
+    // with one of them in the mixer too, both are said
+    const both = says('k2', 'shape', { ...ring, 'mix.vco1': 8 });
+    expect(both).toContain('One source is in the mixer');
+    expect(both).toContain('The ring modulator multiplies');
+  });
+
+  it('leaves the 0-COAST’s overtones out while OVERTONE’s way into the balance is shut', () => {
+    expect(says('0-coast', 'shape')).toContain('One source');
+    expect(says('0-coast', 'pitch')).not.toContain('hard-synced');
+    expect(says('0-coast', 'shape', { 'balance.amount': 5 })).toContain('wo sources');
+  });
+
+  it('names the MOTOR’s cross modulation when it rings', () => {
+    const ring = { 'xmod.mode': 'ring', 'xmod.depth': 80 };
+    expect(says('motor-synth-mkii', 'shape', ring)).toContain(
+      'The motor is multiplied by Voice 2’s motor'
+    );
+    expect(says('motor-synth-mkii', 'shape', { ...ring, 'xmod.depth': 0 })).not.toContain(
+      'multiplied'
+    );
+  });
+
+  it('says a sample and hold has had a sound that goes through it', () => {
+    const text = alone(
+      'syntrx-ii',
+      'shape',
+      { 'osc2.saw': 7, 'snh.select': 'snh', 'snh.level': 7 },
+      [
+        ['r.osc2', 'c.sh'],
+        ['r.osc3sh', 'c.out1'],
+      ]
+    );
+    expect(text).toContain('once the sample and hold has had it');
+  });
+
+  it('calls pink noise pink', () => {
+    expect(says('model-15', 'shape', {}, [['j.pink', 'j.filter_in']])).toContain('Pink noise');
+    expect(says('model-15', 'shape', {}, [['j.white', 'j.filter_in']])).toContain('White noise');
+  });
+
+  it('says the filter has had the sound only where it has', () => {
+    const vcs3 = says('ems-vcs3', 'shape');
+    expect(vcs3).toContain('Its shape is what you see');
+    expect(vcs3).not.toContain('the filter');
+    expect(says('crema', 'shape')).not.toContain('the filter');
+    expect(says('crema', 'mix')).not.toContain('reaches the filter');
+    // the MULTI ENGINE sent round the filter
+    const post = { 'mix.vco1': 0, 'mix.vco2': 0, 'mix.multi': 1023, 'multi.routing': 'post' };
+    expect(says('minilogue-xd', 'shape', post)).toContain('once the amplifier has had it');
+    expect(says('minilogue-xd', 'filter', post)).toBe('');
+    expect(says('model-d', 'shape')).toContain('the filter and the amplifier have had it');
+  });
+
+  it('leaves out an oscillator a balance is turned right away from', () => {
+    const def = withExtra((p) => ({
+      ...p,
+      osc: p.osc.map((o, i) => (i === 1 ? { ...o, level: 1e-17 } : o)),
+    }));
+    const text = waveStory(def, def.init, [], 0).stages.find((s) => s.id === 'shape')?.text;
+    expect(text).toContain('One source');
+  });
+
+  it('names what a cable brings in where nothing else is heard', () => {
+    const text = says('0-coast', 'shape', { 'balance.amount': 0 }, [
+      ['j.slope_out', 'j.balance_in'],
+    ]);
+    expect(text).toContain('What you see is ');
+    expect(text).not.toContain('the external input');
   });
 });

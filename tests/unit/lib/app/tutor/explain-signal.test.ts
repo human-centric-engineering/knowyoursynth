@@ -366,3 +366,78 @@ describe('explain_signal and the open lesson', () => {
     expect(result.data?.text).toContain('SOUND PATH NOW');
   });
 });
+
+describe('explain_signal keeps a part that is heard out of the idle list', () => {
+  const idle = (text: string) => list(text, 'IDLE').join('\n');
+
+  it('has the Model 15’s noise on the path through mixer channel 3, and by a cable in its place', async () => {
+    const def = synth('model-15');
+    const values = { ...presetState(def).values, 'osc2.wave': 'saw', 'mix.3': 6 };
+    const text = await explain(def, { values });
+    expect(idle(text)).not.toContain('[noise]');
+    expect(text).toMatch(/Mixer \[mixer\] < .*Noise/i);
+    const pink = await explain(def, { values, cables: [['j.pink', 'j.mix3']] });
+    expect(idle(pink)).not.toContain('[noise]');
+    const sub = await explain(def, { values: { ...values, 'osc2.wave': 'saw+sub' } });
+    expect(idle(sub)).toContain('[noise]');
+  });
+
+  it('has a filter that rings by itself on the path, and says so', async () => {
+    const def = synth('syntrx-ii');
+    const base = presetState(def).values;
+    const cables: CablePair[] = [['r.vcf', 'c.out1']];
+    const run = (res: number) =>
+      tool.execute(
+        tool.validate({}),
+        panelContext(def, { values: { ...base, 'vcf.level': 8, 'vcf.res': res }, cables })
+      );
+    const text = (await run(8)).data?.text ?? '';
+    expect(idle(text)).not.toContain('[vcf]');
+    expect(list(text, 'SOUND PATH').join()).toContain('[vcf]');
+    expect(text).toContain('What you see is the filter ringing by itself');
+    expect(idle((await run(3)).data?.text ?? '')).toContain('[vcf]');
+  });
+
+  it('says what is heard with every oscillator idle, of the whole path and of the filter', async () => {
+    const def = synth('model-15');
+    const values = {
+      ...presetState(def).values,
+      'mix.1': 0,
+      'mix.2': 0,
+      'mix.3': 0,
+      'vcf.res': 10,
+    };
+    for (const stage of [undefined, 'filter'])
+      expect(await explain(def, { values }, stage)).toContain(
+        'What you see is the filter ringing by itself'
+      );
+  });
+
+  it('opens a Kobol VCA from its VOLUME jack, and drops VCO 2 when its output is taken', async () => {
+    const def = synth('kobol');
+    const values = { ...presetState(def).values, 'vca1.level': 0, 'vca2.level': 5 };
+    expect(idle(await explain(def, { values }))).toContain('[vco1]');
+    const opened = await explain(def, { values, cables: [['j.ads1Out', 'j.vco1Vol']] });
+    expect(list(opened, 'SOUND PATH').join()).toContain('[vco1]');
+    const taken = await explain(def, { values, cables: [['j.vco2Out', 'j.vco1Wave']] });
+    expect(list(taken, 'SOUND PATH').join()).not.toContain('[vco2]');
+    expect(await explain(def, { values, cables: [['j.vco2Out', 'j.vco1Wave']] }, 'vco2')).toContain(
+      'switched off by the cable j.vco2Out > j.vco1Wave'
+    );
+  });
+
+  it('files an oscillator that only moves another under what moves what, not on the path', async () => {
+    const def = synth('pro-800');
+    const values = presetState(def).values;
+    const text = await explain(def, {
+      values: {
+        ...values,
+        'pmod.oscb': 5,
+        'pmod.freqA': true,
+        'pmod.filter': true,
+      },
+    });
+    expect(list(text, 'WHAT MOVES WHAT').join('\n')).toMatch(/: cutoff/);
+    expect(list(text, 'SOUND PATH').join('\n')).not.toMatch(/\[polymod\]/);
+  });
+});
