@@ -896,8 +896,8 @@ describe('waveStory: the filter’s slope (idea #46)', () => {
 
   it('gives only a figure the synth’s own routing diagram gives, whatever the panel’s switches say', () => {
     for (const def of SYNTH_DEFS) {
-      const slopes = getSynthRouting(def)
-        .blocks.flatMap((b) => b.specs ?? [])
+      const slopes = (getSynthRouting(def)?.blocks ?? [])
+        .flatMap((b) => b.specs ?? [])
         .filter((s) => /^Slopes?$/.test(s.label))
         .map((s) => s.value)
         .join(' ');

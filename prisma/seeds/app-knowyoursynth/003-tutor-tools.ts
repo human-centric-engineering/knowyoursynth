@@ -54,6 +54,12 @@ export const TUTOR_TOOL_ROWS: Record<
       "Looks up a synth's controls, jacks and legal values from its definition, whole or by section. Read-only.",
     executionHandler: 'DescribeSynthCapability',
   },
+  explain_signal: {
+    name: 'Tutor: explain the signal path',
+    description:
+      'Reads how the sound travels through the panel as it is patched: the parts in use in order, what each is doing, what modulates what, the cables, and the idle parts. Read-only.',
+    executionHandler: 'ExplainSignalCapability',
+  },
   get_unusual_notes: {
     name: 'Tutor: what is unusual about the synth',
     description:

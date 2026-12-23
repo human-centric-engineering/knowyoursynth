@@ -52,6 +52,14 @@ describe('synthContext', () => {
     expect(await synthContext('model-d')).not.toContain('filter.cutoff');
   });
 
+  it("gives the panel's own words for the usual ideas, and none where there are none", async () => {
+    const body = await synthContext('model-d');
+    expect(body).toContain('Resonance = Emphasis');
+    expect(body).toContain('Envelope = Contour');
+    expect(await synthContext('jupiter-8')).not.toContain('Portamento = Portamento');
+    expect(await synthContext('deepmind-12d')).not.toContain("maker's own words");
+  });
+
   it('says so for a synth the registry does not have', async () => {
     expect(await synthContext('no-such-synth')).toBe("There is no synth with id 'no-such-synth'.");
   });

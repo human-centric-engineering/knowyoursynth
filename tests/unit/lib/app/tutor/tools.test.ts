@@ -38,6 +38,7 @@ const PATTERN = testPattern();
 const GOOD_ARGS: Record<string, unknown> = {
   get_panel: {},
   describe_synth: { section: 'filter' },
+  explain_signal: { stage: 'filter' },
   get_unusual_notes: {},
   show_on_panel: { stops: [{ title: 'Cutoff', text: 'Turn it.', controls: ['filter.cutoff'] }] },
   use_page: { actions: [{ action: 'play' }] },
@@ -73,6 +74,7 @@ describe('the tutor tools', () => {
       [
         'describe_synth',
         'design_sound',
+        'explain_signal',
         'get_panel',
         'get_pattern',
         'get_unusual_notes',

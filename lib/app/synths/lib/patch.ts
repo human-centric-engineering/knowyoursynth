@@ -8,6 +8,7 @@
 import { CABLE_COLORS } from '@/lib/app/synths/lib/modules';
 import { withRiffTempo } from '@/lib/app/synths/lib/tempo';
 import {
+  maxAtBottom,
   SYNTH_MODULES,
   type CablePair,
   type Control,
@@ -404,12 +405,15 @@ export function sanitizePreset(def: SynthDef, raw: unknown): Preset | null {
   };
 }
 
-/** Compact, model-readable description of every control and jack, with current values. */
+/**
+ * Compact, model-readable description of every control and jack, with current values. A lever whose most is at the
+ * bottom (the CS-80's) says so, as "turn it up" would send the learner the wrong way.
+ */
 export function describeSynth(def: SynthDef, values: ControlValues, cables: CableLike[]): string {
   const lines = def.controls.map((c) => {
     const range =
       c.kind === 'cont'
-        ? `number ${c.min}..${c.max}`
+        ? `number ${c.min}..${c.max}${maxAtBottom(c) ? ' (down is more)' : ''}`
         : c.kind === 'bool'
           ? 'true|false'
           : `one of ${c.options.map((o) => JSON.stringify(o.v)).join(', ')}`;

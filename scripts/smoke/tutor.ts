@@ -16,26 +16,28 @@
  * (the setup wizard does both).
  *
  * Flow:
- *   1. Find the tutor in the install org with its four tools bound, and a user to run as. Mint that user a `chat` API
+ *   1. Find the tutor in the install org with all its tools bound, and a user to run as. Mint that user a `chat` API
  *      key, which the route's `withAuth` accepts in place of a session.
  *   2. Delete any conversations a previous run left behind (tagged `smoke-test-tutor`), and its key.
  *   3. Read the allowance. Turn 1: "Make this sound darker" on Model D, from a bright panel. Turn 2: one change on the
- *      DeepMind. Each is a POST to the route, its SSE read to the end.
- *   4. Each turn must end with a successful `propose_panel_change` whose change, applied to the panel it was made
- *      against, passes `validateSound`, and its conversation must have logged a cost above zero. The allowance must
- *      then read two more turns used.
+ *      DeepMind. Turns 3 and 4 teach (t-439): ADSR on Model D, and signal flow on a Grandmother whose filter a cable
+ *      has taken out of the path. Each is a POST to the route, its SSE read to the end.
+ *   4. Turns 1 and 2 must each end with a successful `propose_panel_change` whose change, applied to the panel it was
+ *      made against, passes `validateSound`. Turns 3 and 4 must each read the signal path (`explain_signal`), light the
+ *      parts the question is about (`show_on_panel`) and propose no change. Every conversation must have logged a cost
+ *      above zero, and the allowance must then read four more turns used.
  *   5. Delete the conversations it made, which gives the turns back, and the key. Their cost rows stay: they are real
  *      spend.
  *
- * Safety: writes an API key, two conversations and their messages, all deleted at the end, and the cost rows. Spends
- * real money: two turns, a few cents.
+ * Safety: writes an API key, four conversations and their messages, all deleted at the end, and the cost rows. Spends
+ * real money: four turns, a few cents.
  *
  * Run with: npm run dev (in another terminal), then npm run smoke:tutor
  */
 import { z } from 'zod';
 import { prisma } from '@/lib/db/client';
 import { TUTOR_AGENT_SLUG, TUTOR_TOOL_SLUGS } from '@/lib/app/tutor/agent';
-import { getSynthDef } from '@/lib/app/synths/defs';
+import { getSynthDef, type AppSynthDef } from '@/lib/app/synths/defs';
 import { CablePairSchema, validateSound } from '@/lib/app/synths/validate';
 import type { CablePair, ControlValues } from '@/lib/app/synths/contract';
 import { generateApiKey, hashApiKey, keyPrefix } from '@/lib/auth/api-keys';
@@ -52,6 +54,23 @@ const ProposalResultSchema = z.object({
     set: z.record(z.string(), z.union([z.number(), z.string(), z.boolean()])),
     addCables: z.array(CablePairSchema),
     removeCables: z.array(CablePairSchema),
+  }),
+});
+
+/** What a successful `show_on_panel` lit. */
+const IdsSchema = z.array(z.string());
+const ShownResultSchema = z.object({
+  success: z.literal(true),
+  data: z.object({
+    stops: z.array(
+      z.object({
+        title: z.string(),
+        controls: IdsSchema,
+        jacks: IdsSchema,
+        sections: IdsSchema,
+        cables: z.array(CablePairSchema),
+      })
+    ),
   }),
 });
 
@@ -93,6 +112,11 @@ interface Turn {
   message: string;
   values: ControlValues;
   cables: CablePair[];
+  /**
+   * For a turn that teaches: the parts it must light, each given as the ids any one of which will do. Absent, the turn
+   * must propose a change instead.
+   */
+  teaches?: string[][];
 }
 
 const TURNS: Turn[] = [
@@ -110,6 +134,26 @@ const TURNS: Turn[] = [
     message: 'Make this sound brighter',
     values: {},
     cables: [],
+  },
+  {
+    label: 'Model D: ADSR',
+    synthId: 'model-d',
+    message: 'What does ADSR mean?',
+    values: {},
+    cables: [],
+    teaches: [['aenv.attack', 'aenv.decay', 'fenv.attack', 'fenv.decay', 'loudness']],
+  },
+  {
+    label: 'Grandmother: signal flow, patched',
+    synthId: 'grandmother',
+    message: 'How does the sound get from the oscillators to the output?',
+    values: {},
+    // Oscillator 1 straight into the amplifier, so the filter is out of the path
+    cables: [['j.osc1_out', 'j.vca_in']],
+    teaches: [
+      ['osc1.wave', 'osc1.oct', 'j.osc1_out', 'osc1'],
+      ['vca.mode', 'j.vca_in', 'output'],
+    ],
   },
 ];
 
@@ -201,6 +245,45 @@ async function runTurn(turn: Turn, key: string, made: string[]): Promise<void> {
     .join('');
   console.log(`  reply: ${reply.trim().replace(/\s+/g, ' ').slice(0, 400)}`);
 
+  if (turn.teaches) checkTeaching(turn, turn.teaches, calls);
+  else checkProposal(turn, def, calls);
+
+  const done = pick(events, DoneSchema)[0];
+  const binding = done ? `${done.provider ?? '?'} / ${done.model ?? '?'}` : '?';
+  const logged = await settledCosts(conversationId);
+  const costUsd = logged._sum.totalCostUsd ?? 0;
+  console.log(`  model: ${binding}; ${logged._count} cost rows, logged $${costUsd.toFixed(6)}`);
+  if (!(costUsd > 0)) fail(`${turn.label}: the turn logged no cost`);
+  console.log('  ✓ the turn logged a cost above zero');
+}
+
+interface ToolCall {
+  slug: string;
+  result: unknown;
+}
+
+/** A turn that teaches: it read the signal path, lit the parts it was asked about, and proposed no change. */
+function checkTeaching(turn: Turn, teaches: string[][], calls: ToolCall[]): void {
+  if (!calls.some((c) => c.slug === 'explain_signal' && isOk(c.result)))
+    fail(`${turn.label}: no successful explain_signal`);
+  const stops = calls
+    .filter((c) => c.slug === 'show_on_panel')
+    .map((c) => ShownResultSchema.safeParse(c.result))
+    .flatMap((p) => (p.success ? p.data.data.stops : []));
+  if (!stops.length) fail(`${turn.label}: no successful show_on_panel`);
+  const lit = new Set(
+    stops.flatMap((s) => [...s.controls, ...s.jacks, ...s.sections, ...s.cables.flat()])
+  );
+  console.log(`  lit: ${stops.map((s) => s.title).join(' → ')} (${[...lit].join(', ')})`);
+  for (const part of teaches)
+    if (!part.some((id) => lit.has(id))) fail(`${turn.label}: lit none of ${part.join(', ')}`);
+  if (calls.some((c) => c.slug === 'propose_panel_change' && isOk(c.result)))
+    fail(`${turn.label}: proposed a change nobody asked for`);
+  console.log('  ✓ it read the signal path and lit the parts it was asked about');
+}
+
+/** A turn that changes the panel: its last proposal, applied, leaves a panel the synth can hold. */
+function checkProposal(turn: Turn, def: AppSynthDef, calls: ToolCall[]): void {
   const proposals = calls
     .filter((c) => c.slug === 'propose_panel_change')
     .map((c) => ProposalResultSchema.safeParse(c.result))
@@ -221,14 +304,6 @@ async function runTurn(turn: Turn, key: string, made: string[]): Promise<void> {
       `${turn.label}: the applied proposal fails validation: ${JSON.stringify(checked.problems)}`
     );
   console.log('  ✓ the proposal passes validateSound on the panel it was made against');
-
-  const done = pick(events, DoneSchema)[0];
-  const binding = done ? `${done.provider ?? '?'} / ${done.model ?? '?'}` : '?';
-  const logged = await settledCosts(conversationId);
-  const costUsd = logged._sum.totalCostUsd ?? 0;
-  console.log(`  model: ${binding}; ${logged._count} cost rows, logged $${costUsd.toFixed(6)}`);
-  if (!(costUsd > 0)) fail(`${turn.label}: the turn logged no cost`);
-  console.log('  ✓ the turn logged a cost above zero');
 }
 
 /**
@@ -293,7 +368,9 @@ async function main(): Promise<void> {
   if (!tutor) fail(`no ${TUTOR_AGENT_SLUG} agent in the install org: run npm run db:seed`);
   const bound = tutor.capabilities.map((c) => c.capability.slug).sort();
   if (JSON.stringify(bound) !== JSON.stringify([...TUTOR_TOOL_SLUGS].sort()))
-    fail(`the tutor is bound to [${bound.join(', ')}], not its four tools: run npm run db:seed`);
+    fail(
+      `the tutor is bound to [${bound.join(', ')}], not its ${TUTOR_TOOL_SLUGS.length} tools: run npm run db:seed`
+    );
   console.log(
     `[1] tutor ${tutor.id}, provider "${tutor.provider}", model "${tutor.model}", tools bound`
   );

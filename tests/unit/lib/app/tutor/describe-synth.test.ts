@@ -8,6 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import { DescribeSynthCapability } from '@/lib/app/tutor/describe-synth';
 import { DESCRIBE_MAX_CHARS } from '@/lib/app/tutor/sections';
+import { maxAtBottom } from '@/lib/app/synths/contract';
 import { describeSynth, presetState } from '@/lib/app/synths/lib/patch';
 import { manyCables, panelContext, synth } from '@/tests/helpers/tutor';
 
@@ -17,6 +18,22 @@ const deepmind = synth('deepmind-12d');
 
 const run = (args: { section?: string; prefix?: string }, ctx = panelContext(modelD)) =>
   tool.execute(tool.validate(args), ctx);
+
+describe('describe_synth on the CS-80', () => {
+  it('says down is more on its levers, and not on its other sliders', async () => {
+    const cs80 = synth('cs-80');
+    const bottom = cs80.controls.filter((c) => maxAtBottom(c));
+    const text = describeSynth(cs80, presetState(cs80).values, []);
+    const row = (id: string) => text.split('\n').find((l) => l.startsWith(`${id} | `)) ?? '';
+    expect(bottom.length).toBeGreaterThan(10);
+    for (const c of bottom) expect(row(c.id)).toContain('(down is more)');
+    for (const c of cs80.controls.filter((x) => !maxAtBottom(x)))
+      expect(row(c.id)).not.toContain('down is more');
+    const result = await run({ prefix: bottom[0].id }, panelContext(cs80));
+    expect(result.data?.text).toContain('(down is more)');
+    expect(describeSynth(modelD, presetState(modelD).values, [])).not.toContain('down is more');
+  });
+});
 
 describe('describe_synth on a small synth', () => {
   it("returns the whole synth with no arguments, with the panel's current values", async () => {

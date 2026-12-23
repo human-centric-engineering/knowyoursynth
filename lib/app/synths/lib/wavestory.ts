@@ -421,8 +421,8 @@ function into(p: StoryParams, dst: string): string[] {
   const found: string[] = [];
   const n: NormalSource | undefined = { ...BUILTIN_NORMALS, ...p.normals }[dst];
   if (n && !p.cut[dst]) {
-    const [sig, amt] = Array.isArray(n) ? n : [n, 1];
-    if (amt) found.push(sig);
+    if (typeof n === 'string') found.push(n);
+    else if (n[1]) found.push(n[0]);
   }
   for (const m of [p.routes, p.cables])
     for (const [k, amt] of Object.entries(m))
