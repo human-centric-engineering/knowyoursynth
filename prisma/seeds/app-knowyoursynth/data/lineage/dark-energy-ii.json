@@ -1,0 +1,46 @@
+{
+  "synth": "dark-energy-ii",
+  "title": "The Dark Energy II: the same box without the chip",
+  "intro": "The first Dark Energy depended on the CEM3394, a voice chip no longer made, and it ended when the stock did. For the Dark Energy II, announced in October 2012, Doepfer built the voice from other parts and changed it on the way. The filter falls away at 12 dB an octave where the first one’s falls at 24, but its MODE knob turns it from a low-pass into a notch, a high-pass and a band-pass. LFM, which let the oscillator shake the filter, gave up its place to that knob. XFM now works in both directions, SHAPE picks between two sawtooths where the first had a triangle, and the amplifier is exponential.",
+  "timeline": [
+    {
+      "year": "1995",
+      "name": "Doepfer A-100",
+      "text": "Doepfer’s modular system, in the format that became known as Eurorack. The Dark Energys use its circuits and speak its voltages."
+    },
+    {
+      "year": "2009",
+      "name": "Doepfer Dark Energy",
+      "text": "One oscillator, a 24 dB low-pass filter, one envelope and two LFOs around the CEM3394 chip, with sockets on the front and MIDI and USB on the back. Shown at the Musikmesse, with sales planned from that June at about 400 euros."
+    },
+    {
+      "year": "2012",
+      "name": "Doepfer Dark Energy II",
+      "tag": "This synth",
+      "text": "The redesign without the CEM3394: a sawtooth oscillator, a 12 dB filter with a MODE knob and an exponential amplifier. Announced in October, in the shops from December at 428 euros."
+    },
+    {
+      "year": "2018",
+      "name": "Doepfer Dark Energy III",
+      "text": "A new oscillator with no warm-up, a linear amplifier and sockets that restart the LFOs. Shown at NAMM in January and on sale from July at 479 euros."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Doepfer Dark Energy",
+      "years": "2009",
+      "text": "The first, also in the app: the CEM3394, a 24 dB low-pass filter, and LFM from the oscillator to the filter."
+    },
+    {
+      "name": "Doepfer Dark Energy III",
+      "years": "2018",
+      "text": "The third, also in the app: the II’s filter, a triangle, a linear amplifier and sockets that restart the LFOs."
+    },
+    {
+      "name": "Doepfer A-100",
+      "years": "1995 onwards",
+      "text": "The modular system behind it. The sockets on the Dark Energy use the same voltages, so the two patch together."
+    }
+  ],
+  "note": "The II’s oscillator needs 20 to 30 minutes to settle in tune after it is switched on. That is one of the things the III put right."
+}

@@ -1,0 +1,351 @@
+{
+  "synth": "dark-energy-ii",
+  "version": 1,
+  "sounds": [
+    {
+      "id": "de2-notch-drift",
+      "name": "Notch Drift",
+      "ref": "MODE a quarter of the way round, where the filter takes out one band and LFO2 slides the gap about",
+      "artist": "Ambient",
+      "tags": ["pad", "filter", "slow"],
+      "level": 1,
+      "blurb": "A wide, hollow pad with a slow swirl through it, like a phaser.",
+      "how": "With MODE at 2.5 the filter does not cut the top or the bottom. It removes a narrow band at the cutoff and keeps the rest. LFO2 slides that gap slowly up and down through the harmonics, which is much of what a phaser pedal does.",
+      "phrase": {
+        "bpm": 70,
+        "loop": true,
+        "steps": [
+          [0, 57, 3.8],
+          [4, 52, 3.8],
+          [8, 53, 3.8],
+          [12, 48, 3.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Turn MODE to the notch",
+          "module": "filter",
+          "why": "The square and the saw together, so there are plenty of harmonics to take away from.\n- VCO PW 4 · 40 %\n- VCF Mode 2.5 · notch\n- VCF Frequency 5.5 · 970 Hz\n- Listen for: a full sound with a hole in it.",
+          "set": {
+            "vco.pw": 4,
+            "vcf.mode": 2.5,
+            "vcf.freq": 5.5
+          }
+        },
+        {
+          "title": "Slide the gap",
+          "module": "filter",
+          "why": "XFM’s source on LFO2, slow and wide.\n- XFM Source LFO2\n- VCF XFM 4 · ±1.60 oct\n- LFO2 Range Low\n- LFO2 Frequency 6 · 0.29 Hz\n- Listen for: a slow swirl from low to high and back.",
+          "set": {
+            "vcf.xfm_source": "lfo2",
+            "vcf.xfm": 4,
+            "lfo2.range": "low",
+            "lfo2.freq": 6
+          }
+        },
+        {
+          "title": "Slow the edges",
+          "module": "env",
+          "why": "A soft start and a long finish.\n- ADSR Attack 6 · 480 ms\n- ADSR Release 6.5 · 700 ms",
+          "set": {
+            "adsr.attack": 6,
+            "adsr.release": 6.5
+          }
+        }
+      ],
+      "context": {
+        "vcf.mode": "In this sound: the notch. Either side of it the top or the bottom goes too."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.mode",
+          "try": "Turn MODE up to 5",
+          "hear": "The body goes: a thin, airy high-pass sweep."
+        },
+        {
+          "id": "lfo2.freq",
+          "try": "Turn LFO2 Frequ. up to 8",
+          "hear": "A quicker, more obvious swirl."
+        }
+      ]
+    },
+    {
+      "id": "de2-closing-door",
+      "name": "Closing Door",
+      "ref": "XFM left of its centre: the envelope shuts the filter at the front of the note, then lets it open",
+      "artist": "Synth bass",
+      "tags": ["bass", "filter", "env"],
+      "level": 2,
+      "blurb": "A bass that starts muffled and opens up as it goes on.",
+      "how": "On the first Dark Energy the envelope can only open the filter. Here XFM has a zero in the middle, and to its left the envelope works backwards: it closes the filter as it rises and lets it open as it falls. The note seems to be played in reverse.",
+      "phrase": {
+        "bpm": 98,
+        "loop": true,
+        "steps": [
+          [0, 45, 0.9],
+          [1, 45, 0.9],
+          [2, 48, 0.9],
+          [3, 40, 0.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "An open, buzzing bass",
+          "module": "osc",
+          "why": "The square and the saw, an octave down, with the filter half open.\n- VCO Octave Down\n- VCO PW 5 · 50 %\n- VCF Frequency 6.5 · 2.2 kHz\n- VCF Resonance 4\n- Listen for: a bright low buzz.",
+          "set": {
+            "vco.range": "-1",
+            "vco.pw": 5,
+            "vcf.freq": 6.5,
+            "vcf.res": 4
+          }
+        },
+        {
+          "title": "Turn the envelope over",
+          "module": "filter",
+          "why": "XFM left of its centre.\n- VCF XFM −3.5 · −3.92 oct\n- Listen for: the buzz shut away while the key is held.",
+          "set": {
+            "vcf.xfm": -3.5
+          }
+        },
+        {
+          "title": "Let it open again",
+          "module": "env",
+          "why": "As the envelope falls to a lower level, the filter comes back up.\n- ADSR Decay 6 · 480 ms\n- ADSR Sustain 5\n- VCA AM 9\n- Listen for: each note starting dark and opening.",
+          "set": {
+            "adsr.decay": 6,
+            "adsr.sustain": 5,
+            "vca.am": 9
+          }
+        }
+      ],
+      "context": {
+        "adsr.decay": "In this sound: how long the note takes to open."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.xfm",
+          "try": "Turn XFM across to +2",
+          "hear": "The usual way round: bright, then dark."
+        },
+        {
+          "id": "vcf.res",
+          "try": "Turn Res up to 6.5",
+          "hear": "A vowel as it opens."
+        }
+      ]
+    },
+    {
+      "id": "de2-bandpass-talker",
+      "name": "Band-Pass Talker",
+      "ref": "MODE fully right with high resonance, which turns a sawtooth into something close to a voice",
+      "artist": "Synth lead",
+      "tags": ["lead", "filter", "vocal"],
+      "level": 2,
+      "blurb": "A narrow, talking lead that says “wow” on every note.",
+      "how": "A band-pass keeps only what is near the cutoff, as a mouth does. The envelope moves that band up and down through the harmonics of the saw, and the ear hears vowels. Track on half keeps the vowel in roughly the same place as the notes climb.",
+      "phrase": {
+        "bpm": 94,
+        "loop": true,
+        "steps": [
+          [0, 60, 0.9],
+          [1, 63, 0.45],
+          [1.5, 65, 0.45],
+          [2, 67, 1.4],
+          [3.5, 65, 0.45],
+          [4, 63, 0.9],
+          [5, 60, 0.9],
+          [6, 58, 1.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Turn MODE to the band-pass",
+          "module": "filter",
+          "why": "Fully right, with Res up to narrow the band.\n- VCF Mode 10 · band-pass\n- VCF Frequency 4.5 · 422 Hz\n- VCF Resonance 6.5\n- VCF Track Half\n- Listen for: a thin, nasal tone.",
+          "set": {
+            "vcf.mode": 10,
+            "vcf.freq": 4.5,
+            "vcf.res": 6.5,
+            "vcf.track": "half"
+          }
+        },
+        {
+          "title": "Open its mouth",
+          "module": "env",
+          "why": "The envelope lifts the band and lets it fall.\n- VCF XFM 2.5 · +2.00 oct\n- ADSR Attack 4 · 100 ms\n- ADSR Decay 6 · 480 ms\n- ADSR Sustain 4\n- ADSR Release 4 · 100 ms\n- VCA AM 10\n- Listen for: a “wow” on every note.",
+          "set": {
+            "vcf.xfm": 2.5,
+            "adsr.attack": 4,
+            "adsr.decay": 6,
+            "adsr.sustain": 4,
+            "adsr.release": 4,
+            "vca.am": 10
+          }
+        },
+        {
+          "title": "Add a little vibrato",
+          "module": "osc",
+          "why": "LFO1 into FM, only just.\n- VCO FM 1.3 · ±0.04 oct\n- LFO1 Frequency 6.5 · 5.66 Hz",
+          "set": {
+            "vco.fm": 1.3,
+            "lfo1.freq": 6.5
+          }
+        }
+      ],
+      "context": {
+        "vcf.freq": "In this sound: which vowel it says."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.freq",
+          "try": "Turn Frequ. up to 6",
+          "hear": "A smaller, sharper mouth."
+        },
+        {
+          "id": "vcf.mode",
+          "try": "Turn MODE back to 0",
+          "hear": "The body returns: an ordinary low-pass lead."
+        }
+      ]
+    },
+    {
+      "id": "de2-high-pass-strings",
+      "name": "High-Pass Strings",
+      "ref": "MODE at the top, taking the weight out of a moving square and saw as 1970s string machines sound",
+      "artist": "String machine",
+      "tags": ["strings", "filter", "pwm"],
+      "level": 1,
+      "blurb": "Thin, silvery strings that leave room for everything else.",
+      "how": "With MODE at 5 the filter keeps what is over the cutoff and drops what is under it. The low body of the note goes and the bright, moving top stays. LFO2 on the square’s width gives the shimmer of several players.",
+      "phrase": {
+        "bpm": 84,
+        "loop": true,
+        "steps": [
+          [0, 69, 1.9],
+          [2, 72, 1.9],
+          [4, 71, 1.9],
+          [6, 67, 1.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two waves, moving",
+          "module": "osc",
+          "why": "The square beside the saw, with LFO2 on its width.\n- VCO PW 5 · 50 %\n- VCO PWM 6\n- LFO2 Frequency 5.5 · 3.24 Hz\n- Listen for: a thick, chorus-like buzz.",
+          "set": {
+            "vco.pw": 5,
+            "vco.pwm": 6,
+            "lfo2.freq": 5.5
+          }
+        },
+        {
+          "title": "Take the weight out",
+          "module": "filter",
+          "why": "MODE at the top for the high-pass, with the cutoff following the keys.\n- VCF Mode 5 · high-pass\n- VCF Frequency 4 · 279 Hz\n- VCF Track Full\n- VCF Resonance 1.5\n- Listen for: only the bright top of the sound.",
+          "set": {
+            "vcf.mode": 5,
+            "vcf.freq": 4,
+            "vcf.track": "full",
+            "vcf.res": 1.5
+          }
+        },
+        {
+          "title": "Bow it",
+          "module": "env",
+          "why": "A gentle start and finish.\n- ADSR Attack 5.5 · 330 ms\n- ADSR Release 5.5 · 330 ms\n- VCA AM 8",
+          "set": {
+            "adsr.attack": 5.5,
+            "adsr.release": 5.5,
+            "vca.am": 8
+          }
+        }
+      ],
+      "context": {
+        "vcf.freq": "In this sound: how much body is taken away."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.freq",
+          "try": "Turn Frequ. down to 2",
+          "hear": "The body coming back."
+        },
+        {
+          "id": "vcf.mode",
+          "try": "Turn MODE down to 2.5",
+          "hear": "Fuller strings with a hollow middle."
+        }
+      ]
+    },
+    {
+      "id": "de2-upside-down-saw",
+      "name": "Upside-Down Saw",
+      "ref": "The II’s second sawtooth, clipped and turned over, which only shows itself beside the square",
+      "artist": "Synth lead",
+      "tags": ["lead", "analog", "pwm"],
+      "level": 2,
+      "blurb": "A hollow, reedy lead from two waves that partly cancel.",
+      "how": "Alone, a saw turned over sounds the same as the right way up. Beside the square it does not: where one wave adds to the square, the other takes away. Flip Shape between its two saws while the square is narrow and the whole colour changes. The hardware also clips this saw, which is not modelled here.",
+      "phrase": {
+        "bpm": 106,
+        "loop": true,
+        "steps": [
+          [0, 57, 0.45],
+          [0.5, 60, 0.45],
+          [1, 64, 0.9],
+          [2, 62, 0.45],
+          [2.5, 60, 0.45],
+          [3, 55, 0.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Turn the saw over",
+          "module": "osc",
+          "why": "Shape down, with a narrow square beside it.\n- VCO Shape Clipped, inverted sawtooth\n- VCO PW 2.5 · 25 %\n- Listen for: a reedy buzz. Flip Shape up and back to compare.",
+          "set": {
+            "vco.wave": "clipped_inverted_saw",
+            "vco.pw": 2.5
+          }
+        },
+        {
+          "title": "Move the square",
+          "module": "osc",
+          "why": "A slow LFO2 on its width changes how much of the saw it cancels.\n- VCO PWM 3\n- LFO2 Frequency 3 · 0.80 Hz",
+          "set": {
+            "vco.pwm": 3,
+            "lfo2.freq": 3
+          }
+        },
+        {
+          "title": "Round it off",
+          "module": "filter",
+          "why": "The low-pass follows the keys, with a push from the envelope.\n- VCF Frequency 4 · 279 Hz\n- VCF Track Full\n- VCF Resonance 3\n- VCF XFM 2.5 · +2.00 oct\n- ADSR Sustain 6\n- VCA AM 8\n- Listen for: a warm lead with a hollow middle.",
+          "set": {
+            "vcf.freq": 4,
+            "vcf.track": "full",
+            "vcf.res": 3,
+            "vcf.xfm": 2.5,
+            "adsr.sustain": 6,
+            "vca.am": 8
+          }
+        }
+      ],
+      "context": {
+        "vco.pw": "In this sound: how much of the saw the square takes away."
+      },
+      "tweaks": [
+        {
+          "id": "vco.wave",
+          "try": "Move Shape up to the other saw",
+          "hear": "A different colour from the same knobs."
+        },
+        {
+          "id": "vco.pw",
+          "try": "Turn PW up to 7.5",
+          "hear": "As narrow, on the other side: it changes again."
+        }
+      ]
+    }
+  ]
+}

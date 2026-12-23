@@ -1,0 +1,45 @@
+{
+  "synth": "dark-energy-iii",
+  "title": "The Dark Energy III: in tune from the start",
+  "intro": "Doepfer showed the third Dark Energy at NAMM in January 2018 and sold it from July. It keeps the II’s filter, MODE knob and two-way XFM, and changes what is around them. The oscillator is a new one that needs no warm-up and stays in tune over at least eight octaves, where the II’s wanted 20 to 30 minutes. SHAPE offers a triangle in place of the II’s second sawtooth, the amplifier is linear again, and two sockets that restart the LFOs replace the LFO1 and Envelope outputs. It is no longer made.",
+  "timeline": [
+    {
+      "year": "1995",
+      "name": "Doepfer A-100",
+      "text": "Doepfer’s modular system, in the format that became known as Eurorack. The Dark Energys use its circuits and speak its voltages."
+    },
+    {
+      "year": "2009",
+      "name": "Doepfer Dark Energy",
+      "text": "One oscillator, a 24 dB low-pass filter, one envelope and two LFOs around the CEM3394 chip, with sockets on the front and MIDI and USB on the back. Shown at the Musikmesse, with sales planned from that June at about 400 euros."
+    },
+    {
+      "year": "2012",
+      "name": "Doepfer Dark Energy II",
+      "text": "The redesign without the CEM3394: a sawtooth oscillator, a 12 dB filter with a MODE knob and an exponential amplifier. Announced in October, in the shops from December at 428 euros."
+    },
+    {
+      "year": "2018",
+      "name": "Doepfer Dark Energy III",
+      "tag": "This synth",
+      "text": "A new oscillator with no warm-up, a linear amplifier and sockets that restart the LFOs. Shown at NAMM in January and on sale from July at 479 euros."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Doepfer Dark Energy II",
+      "years": "2012",
+      "text": "The second, also in the app: a filter with a MODE knob, an XFM that works both ways, and an exponential amplifier."
+    },
+    {
+      "name": "Doepfer Dark Energy",
+      "years": "2009",
+      "text": "The first, also in the app: the CEM3394, a 24 dB low-pass filter, and LFM from the oscillator to the filter."
+    },
+    {
+      "name": "Doepfer A-100",
+      "years": "1995 onwards",
+      "text": "The modular system behind it. The sockets on the Dark Energy use the same voltages, so the two patch together."
+    }
+  ]
+}

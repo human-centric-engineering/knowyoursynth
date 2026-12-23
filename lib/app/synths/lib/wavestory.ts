@@ -664,6 +664,18 @@ function pitched(def: SynthDef, p: StoryParams): Source[] {
   return mixed(def, { ...p, osc });
 }
 
+/** Whether oscillator `i`'s pulse is silent (`OscParams.pwMute`): its width at or past an end, and nothing moving it. */
+function pulseShut(p: StoryParams, i: number): boolean {
+  const o = p.osc[i];
+  if (!o.pwMute) return false;
+  const cv = volts(p, `pw${i + 1}`);
+  const width = (o.pw ?? 0.5) + (cv.get('one') ?? 0);
+  return (
+    (width <= 0 || width >= 1) &&
+    ![...cv].some(([src, amt]) => src !== 'one' && Math.abs(amt) > ROUTING_FLOOR)
+  );
+}
+
 /** The oscillators that reach the mixer, with the waveforms each of them is putting out. */
 function sources(def: SynthDef, p: StoryParams, on = heard(p)): Source[] {
   if (p.proton) return ptnHeard(p, p.proton).has('oscMix') ? mixed(def, p) : [];
@@ -675,7 +687,10 @@ function sources(def: SynthDef, p: StoryParams, on = heard(p)): Source[] {
     if (inMix || whole) {
       if (o.motor) words.set('motor', 'read off its spinning rotor');
       else if (o.morph != null) words.set('morph', morphWord(o.morph));
-      else for (const k of WAVES) if ((o.mix?.[k] ?? 0) > 0) words.set(k, waveWord(k, o));
+      else
+        for (const k of WAVES)
+          if ((o.mix?.[k] ?? 0) > 0 && !(k === 'pulse' && pulseShut(p, i)))
+            words.set(k, waveWord(k, o));
     }
     for (const w of ['saw', 'pulse', 'tri', 'sine'] as const)
       if (on.has(`o${i + 1}${w}`)) words.set(w, waveWord(w, o));
@@ -1064,7 +1079,7 @@ function filterText(def: SynthDef, p: StoryParams): string {
   const f = p.filter;
   const on = heard(p);
   if (!['vcf1', 'vcf2', 'vcfHp'].some((s) => on.has(s)) || !filterIn(def, p)) return '';
-  // `morph` (the SEM's NOTCH knob) reads as whichever end it is nearer, or as a notch in the middle
+  // `morph` (the SEM's NOTCH knob, the Dark Energy II's MODE) reads as the response it is nearest
   const morph = f.morph ?? NaN;
   // the diode ladder is low-pass whatever its mode says
   const fm =
@@ -1073,9 +1088,11 @@ function filterText(def: SynthDef, p: StoryParams): string {
       : f.mode === 'morph'
         ? morph < 0.3
           ? 'lp'
-          : morph > 0.7
-            ? 'hp'
-            : 'notch'
+          : morph > 1.5
+            ? 'bp'
+            : morph > 0.7
+              ? 'hp'
+              : 'notch'
         : f.mode;
   const mode = MODE_WORD[fm] || fm;
   const kind = f.type === 'diode' ? 'diode ladder ' : slopeWord(def, f, fm);
@@ -1206,6 +1223,7 @@ const MOVED: Record<string, string | undefined> = {
   pw2: 'pulse width',
   pw3: 'pulse width',
   cutoff: 'the filter cutoff',
+  cutoffLin: 'the filter cutoff',
   res: 'resonance',
   amp: 'loudness',
 };
@@ -1238,7 +1256,9 @@ function moveText(def: SynthDef, p: StoryParams): string {
       'the channel before it is part of the movement: a change to that one shows here too.'
     );
   const moved = (dst: string) => (dst === 'cutoff' && gateName(def) ? 'brightness' : MOVED[dst]);
-  const named = [...new Set(routes.map((r) => moved(r.dst)).filter((x): x is string => !!x))];
+  // a steady voltage moves nothing
+  const moving = routes.filter((r) => r.src !== 'one');
+  const named = [...new Set(moving.map((r) => moved(r.dst)).filter((x): x is string => !!x))];
   if (named.length)
     bits.push(
       `${list(named)} ${named.length > 1 ? 'are' : 'is'} being moved as the note plays, not just set once, so the picture does not sit still.`

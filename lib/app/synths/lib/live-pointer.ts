@@ -5,6 +5,7 @@
 // Nothing here is written per synth. The control is the one whose own travel moves that engine value furthest, read
 // back from `toEngine()`, and its position for an engine value is read off `toEngine()` across the same travel. A synth
 // with no such control has no pointer for it: the Model D's VCA, which only its contour opens.
+import { vcaGainAt } from '@/lib/app/synths/audio/vca-law';
 import { isShown } from '@/lib/app/synths/lib/patch';
 import type {
   ContinuousValue,
@@ -23,8 +24,20 @@ export const POINTER_PARAMS: readonly PointerParam[] = ['cutoff', 'amp'];
 
 /** One engine value as the voice holds it: clamped as the voice clamps it. */
 const READ: Record<PointerParam, (p: EngineParams) => number> = {
-  cutoff: (p) => Math.min(Math.max(p.filter.cutoff, 10), 20000),
-  amp: (p) => Math.min(Math.max(p.vca.bias, 0), 1.6),
+  // with any steady voltage on it, which the meter's value has in it too
+  cutoff: (p) =>
+    Math.min(Math.max(p.filter.cutoff, 10), 20000) *
+    Math.pow(
+      2,
+      (p.routes ?? []).reduce(
+        (sum, r) => (r.src === 'one' && r.dst === 'cutoff' && !r.by ? sum + r.amt : sum),
+        0
+      )
+    ),
+  amp: (p) => {
+    const cv = Math.min(Math.max(p.vca.bias, 0), 1.6);
+    return p.vca.law ? vcaGainAt(p.vca.law, cv) : cv;
+  },
 };
 
 /** The scale a value is compared and read between samples on: octaves for the cutoff, the gain itself for the VCA. */

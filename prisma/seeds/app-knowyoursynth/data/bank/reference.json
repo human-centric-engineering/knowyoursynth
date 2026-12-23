@@ -1441,33 +1441,6 @@
       "source": "https://en.wikipedia.org/wiki/Doepfer"
     },
     {
-      "id": "doepfer-dark-energy",
-      "name": "Doepfer Dark Energy",
-      "maker": "Doepfer Musikelektronik",
-      "year": "2010",
-      "kind": "module",
-      "text": "A standalone monophonic analogue desktop synthesizer with USB/MIDI and CV connections, a triangle-based VCO and a 24 dB low-pass filter built around the CEM3394 chip.",
-      "source": "https://doepfer.de/presse/Doepfer_Dark_Energy_II_PR_12_2012.pdf"
-    },
-    {
-      "id": "doepfer-dark-energy-ii",
-      "name": "Doepfer Dark Energy II",
-      "maker": "Doepfer Musikelektronik",
-      "year": "2012",
-      "kind": "module",
-      "text": "A redesign of the Dark Energy after the CEM3394 went out of production, with a sawtooth-based VCO, a 12 dB multimode filter and internal pin headers for expansion.",
-      "source": "https://doepfer.de/presse/Doepfer_Dark_Energy_II_PR_12_2012.pdf"
-    },
-    {
-      "id": "doepfer-dark-energy-iii",
-      "name": "Doepfer Dark Energy III",
-      "maker": "Doepfer Musikelektronik",
-      "year": "2018",
-      "kind": "module",
-      "text": "A monophonic analogue desktop synthesizer with a triangle-core VCO that needs no settling time, the Dark Energy II's filter, two resettable LFOs, CV inputs, MIDI and USB.",
-      "source": "https://www.gearnews.com/doepfer-dark-energy-iii-monosynth-throbs-into-availability"
-    },
-    {
       "id": "dreadbox-murmux",
       "name": "Dreadbox Murmux",
       "maker": "Dreadbox",

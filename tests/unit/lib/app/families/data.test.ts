@@ -254,6 +254,7 @@ describe('the committed family seed data', () => {
       'arp-2600': ['b2600', null, null],
       cat: ['cat', null],
       'cs-80': ['cs-80', null, 'deckards-dream'],
+      'dark-energy': ['dark-energy', 'dark-energy-ii', 'dark-energy-iii'],
       dfam: ['edge', 'dfam'],
       grandmother: ['model-15', 'grandmother'],
       'jupiter-8': ['jupiter-8', null],
@@ -276,9 +277,10 @@ describe('the committed family seed data', () => {
     });
   });
 
-  it('lists its originals only where the members do not share one: the CS-80 and the Deckard’s Dream, the Minimoog and the D MINI, the Moog systems and the Odyssey revisions (t-324, t-338, t-387)', () => {
+  it('lists its originals only where the members do not share one: the CS-80 and the Deckard’s Dream, the Dark Energys, the Minimoog and the D MINI, the Moog systems and the Odyssey revisions (t-324, t-338, t-387)', () => {
     expect(families.filter((f) => f.originals).map((f) => [f.id, f.originals])).toEqual([
       ['cs-80', ['yamaha-cs-80', 'black-corporation-deckards-dream']],
+      ['dark-energy', ['doepfer-dark-energy', 'doepfer-dark-energy-ii', 'doepfer-dark-energy-iii']],
       ['minimoog', ['moog-minimoog', 'behringer-d-mini']],
       [
         'moog-modular-systems',
@@ -323,6 +325,7 @@ describe('the committed family seed data', () => {
       cat: 'cat',
       // the only modelled member: a family never opens on a blank panel
       'cs-80': 'cs-80',
+      'dark-energy': 'dark-energy',
       dfam: 'edge',
       grandmother: 'model-15',
       'jupiter-8': 'jupiter-8',

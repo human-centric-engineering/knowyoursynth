@@ -74,6 +74,9 @@ describe('nativeSynthProblems', () => {
       'native synth proton is not registered',
       'native synth mother-32 is not registered',
       'native synth crave is not registered',
+      'native synth dark-energy is not registered',
+      'native synth dark-energy-ii is not registered',
+      'native synth dark-energy-iii is not registered',
     ]);
   });
 

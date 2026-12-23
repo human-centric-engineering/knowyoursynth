@@ -17,8 +17,10 @@ import {
 import b2600 from '@/lib/app/synths/defs/b2600';
 import behringerSyncussion from '@/lib/app/synths/defs/behringer-syncussion';
 import buchlaEasel from '@/lib/app/synths/defs/buchla-easel';
+import darkEnergyII from '@/lib/app/synths/defs/dark-energy-ii';
 import modelD from '@/lib/app/synths/defs/model-d';
 import neutron from '@/lib/app/synths/defs/neutron';
+import { vcaGainAt } from '@/lib/app/synths/audio/vca-law';
 import type { SynthDef } from '@/lib/app/synths/contract';
 
 const ctx = { wheel: 0, patched: {} };
@@ -50,6 +52,32 @@ describe('pointerControl', () => {
 
   it('finds nothing on a synth whose own filter is not the voice’s (the Easel)', () => {
     expect(idOf(buchlaEasel, 'cutoff')).toBeNull();
+  });
+});
+
+describe('a cutoff that goes on past the engine’s 20 kHz', () => {
+  it.each([4, 9.5])('stays under the Dark Energy II’s FREQU. at %s with nothing moving it', (v) => {
+    const set = { ...darkEnergyII.init, 'vcf.freq': v };
+    const found = pointerControls(darkEnergyII, pointerSwitches(darkEnergyII, set), ctx);
+    const control = found.find((f) => f.param === 'cutoff')?.control;
+    expect(control?.id).toBe('vcf.freq');
+    if (!control) return;
+    const knob = pointerTable(darkEnergyII, 'cutoff', control, set, ctx);
+    // what the meter reports: 12 octaves from 10 Hz over the knob's travel
+    expect(pointerValue(knob, 10 * Math.pow(2, v * 1.2))).toBeCloseTo(v, 1);
+  });
+});
+
+describe('a VCA with a law of its own', () => {
+  it('sits on the Dark Energy II’s AMP where the knob is, though its gain is far from linear', () => {
+    const set = { ...darkEnergyII.init, 'vca.amp': 5, 'vca.am_source': 'off' };
+    const found = pointerControls(darkEnergyII, pointerSwitches(darkEnergyII, set), ctx);
+    const control = found.find((f) => f.param === 'amp')?.control;
+    expect(control?.id).toBe('vca.amp');
+    if (!control) return;
+    const knob = pointerTable(darkEnergyII, 'amp', control, set, ctx);
+    // the exponential amplifier's gain at half its control voltage
+    expect(pointerValue(knob, vcaGainAt('exp', 0.5))).toBeCloseTo(5, 1);
   });
 });
 

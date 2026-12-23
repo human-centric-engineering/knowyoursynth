@@ -1,0 +1,29 @@
+{
+  "id": "dark-energy",
+  "name": "Dark Energy",
+  "defaultMember": "dark-energy",
+  "originals": ["doepfer-dark-energy", "doepfer-dark-energy-ii", "doepfer-dark-energy-iii"],
+  "members": [
+    {
+      "slug": "dark-energy",
+      "label": "Dark Energy",
+      "instrument": "doepfer-dark-energy",
+      "synth": "dark-energy",
+      "differences": "The first, announced in 2009 and built around the CEM3394, a synth voice on one chip. Its filter is a 24 dB low-pass, LFM lets the oscillator shake that filter at audio speed, and SHAPE picks a triangle or a sawtooth. It ended when the chips ran out."
+    },
+    {
+      "slug": "dark-energy-ii",
+      "label": "Dark Energy II",
+      "instrument": "doepfer-dark-energy-ii",
+      "synth": "dark-energy-ii",
+      "differences": "The 2012 redesign without the chip. A MODE knob takes the place of LFM and sweeps a 12 dB filter from low-pass through notch and high-pass to band-pass, XFM works in both directions, and SHAPE picks a sawtooth or a clipped, inverted one. The amplifier is exponential, and the oscillator needs 20 to 30 minutes to warm up."
+    },
+    {
+      "slug": "dark-energy-iii",
+      "label": "Dark Energy III",
+      "instrument": "doepfer-dark-energy-iii",
+      "synth": "dark-energy-iii",
+      "differences": "The 2018 version. It keeps the II's filter, brings back the triangle and a linear amplifier, and needs no warm-up. Two sockets that restart the LFOs take the place of the LFO1 and Envelope outputs."
+    }
+  ]
+}

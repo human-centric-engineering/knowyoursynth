@@ -64,6 +64,9 @@
     { "id": "perfourmer-mk2", "order": 61, "listed": true },
     { "id": "proton", "order": 62, "listed": true },
     { "id": "mother-32", "order": 63, "listed": true },
-    { "id": "crave", "order": 64, "listed": true }
+    { "id": "crave", "order": 64, "listed": true },
+    { "id": "dark-energy", "order": 65, "listed": true },
+    { "id": "dark-energy-ii", "order": 66, "listed": true },
+    { "id": "dark-energy-iii", "order": 67, "listed": true }
   ]
 }

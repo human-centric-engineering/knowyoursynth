@@ -2060,7 +2060,7 @@ export type EnvSignal = 'env1' | 'env2' | 'env1v' | 'env2v';
  */
 export interface FilterParams {
   type: 'ladder' | 'svf' | 'diode';
-  /** `'morph'` (SVF only): low-pass fading into high-pass by `morph`, notch halfway. */
+  /** `'morph'` (SVF only): low-pass fading into high-pass by `morph`, notch halfway, and on to band-pass. */
   mode: 'lp' | 'hp' | 'bp' | 'morph';
   /** Second output's mode (Neutron). */
   mode2?: 'lp' | 'hp' | 'bp';
@@ -2095,7 +2095,7 @@ export interface FilterParams {
    * way the sections go, not where FREQUENCY sits between them.
    */
   sep?: number;
-  /** 0..1 for `mode: 'morph'`. */
+  /** For `mode: 'morph'`: 0 low-pass, 0.5 notch, 1 high-pass, and up to 2 band-pass (the Dark Energy II's MODE). */
   morph?: number;
 }
 
@@ -2140,6 +2140,12 @@ export interface VcaParams {
   bias: number;
   /** Level after the VCA (default 1). */
   gain?: number;
+  /**
+   * How the control voltage (`bias`, the envelope and dests `amp` and `ampExp` together) becomes gain, on a VCA where it
+   * stops at unity: `'linear'`; `'exp'`, exponential; or `'toe'`, linear with an exponential foot under −20 dB (the
+   * three Dark Energys). Absent, linear, and the sum may reach 1.6.
+   */
+  law?: 'linear' | 'exp' | 'toe';
 }
 
 /** Gain per LFO shape. `sh` / `shg` are sample and hold / sample and glide. */
@@ -2194,6 +2200,11 @@ export interface LfoParams {
    * triangle or square at its top, a saw at its middle, a sine back at zero. Not with `common`.
    */
   oneShot?: boolean;
+  /**
+   * Where in its cycle, 0..1, a rise at dest `lfoTrig` puts it (default 0, a triangle's lowest point): 0.25 is a triangle
+   * at zero and rising (the Dark Energy III's RESET LFO1).
+   */
+  trigPhase?: number;
   /** Read only while something reaches dest `lfoShape`; `mix` holds the same shape for when nothing does. */
   scan?: LfoScan;
 }
@@ -2206,6 +2217,8 @@ export interface Lfo2Params {
   delay?: number;
   /** Poly only: every voice follows one phase and one sample and hold, as {@link LfoParams.common}. */
   common?: boolean;
+  /** As {@link LfoParams.trigPhase}, for dest `lfo2Trig`. LFO 2 only. */
+  trigPhase?: number;
   /** As {@link LfoParams.scan}, for dest `lfo2Shape`. LFO 2 only: `lfo3` ignores it. */
   scan?: LfoScan;
 }
@@ -2233,6 +2246,11 @@ export type EnvTrigSource = 'gate' | 'trig' | 'sh' | 'lfo' | 'none';
 
 export interface TrigParams {
   retrig: boolean;
+  /**
+   * With `retrig`, signal `gate` drops for a sample when a key starts a note over a held one, so a jack it is patched to
+   * sees each note rise (the Dark Energys' new gate on legato notes).
+   */
+  gateDip?: boolean;
   drone: boolean;
   /** Envelopes gated by the LFO square. */
   repeat: boolean;

@@ -21,7 +21,7 @@ python3 validate_synth.py --schema synth-blueprint.schema.json */*.synth.json
 
 Without `jsonschema` installed it runs the referential checks only.
 
-## In the app (65)
+## In the app (68)
 
 | Folder                                                     | Synth                                                                                                                                                            | Spec schema |
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
@@ -36,6 +36,9 @@ Without `jsonschema` installed it runs the referential checks only.
 | [`crema`](./crema/README.md)                               | Waldorf Crema Ensemble                                                                                                                                           | 0.13.0      |
 | [`cs-80`](./cs-80/README.md)                               | Yamaha CS-80 Polyphonic Synthesizer                                                                                                                              | 0.13.0      |
 | [`d-mini`](./d-mini/README.md)                             | Behringer D MINI                                                                                                                                                 | 0.13.0      |
+| [`dark-energy`](./dark-energy/README.md)                   | Doepfer Dark Energy                                                                                                                                              | 0.13.0      |
+| [`dark-energy-ii`](./dark-energy-ii/README.md)             | Doepfer Dark Energy II                                                                                                                                           | 0.13.0      |
+| [`dark-energy-iii`](./dark-energy-iii/README.md)           | Doepfer Dark Energy III                                                                                                                                          | 0.13.0      |
 | [`deckards-dream`](./deckards-dream/README.md)             | Black Corporation Deckard's Dream MK2                                                                                                                            | 0.13.0      |
 | [`deepmind-12d`](./deepmind-12d/README.md)                 | Behringer DeepMind 12D                                                                                                                                           | 0.7.0       |
 | [`dfam`](./dfam/README.md)                                 | Moog DFAM (Drummer From Another Mother)                                                                                                                          | 0.13.0      |
