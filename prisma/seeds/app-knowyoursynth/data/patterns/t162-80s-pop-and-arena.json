@@ -4,6 +4,10 @@
   "researchedAt": "2026-11-02",
   "notRecreated": [
     {
+      "sound": "sub-phatty/sp-sync-lead",
+      "reason": "A technique: an oscillator synced to another and swept by the filter envelope. It names a style, not one work, and the tune is the lesson’s own."
+    },
+    {
       "sound": "mantis/mantis-wavetable",
       "reason": "A technique: each note sweeping through a wavetable on an envelope. It names no work, and the tune is the lesson’s own."
     },

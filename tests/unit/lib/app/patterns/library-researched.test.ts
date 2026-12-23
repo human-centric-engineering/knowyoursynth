@@ -236,7 +236,7 @@ describe('the research batches', () => {
         'Wham!',
         'Yello',
       ],
-      144,
+      145,
     ],
     [
       't-163',
@@ -366,7 +366,7 @@ describe('the research batches', () => {
         'Robin S',
         'Second Phase',
       ],
-      180,
+      181,
     ],
     [
       't-166',
