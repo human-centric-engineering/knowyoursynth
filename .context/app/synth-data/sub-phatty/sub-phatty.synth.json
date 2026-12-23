@@ -1,0 +1,3891 @@
+{
+  "schema_version": "0.13.0",
+  "device": {
+    "id": "moog-sub-phatty",
+    "manufacturer": "Moog Music Inc. (Asheville, North Carolina)",
+    "model": "Sub Phatty",
+    "category": "Programmable analogue monophonic keyboard synthesiser (25 keys)",
+    "based_on": "Little Phatty / Voyager family: two continuously variable VCOs, square sub-oscillator, Moog ladder filter, MultiDrive.",
+    "sources": [
+      {
+        "id": "manual",
+        "title": "Moog Sub Phatty User's Manual",
+        "kind": "user_manual",
+        "file": "Sub_Phatty_Manual.pdf",
+        "note": "©2013. 44 pages; CC chart on pp39-41 and LFO clock-divider table on p38 read from page images. Firmware version not stated."
+      },
+      {
+        "id": "fw20_notes",
+        "title": "Moog Sub Phatty Firmware 2.0 change list (via Softpedia)",
+        "kind": "other",
+        "url": "https://drivers.softpedia.com/get/FIRMWARE/Others/MOOG-Sub-Phatty-Synthesizer-Firmware-20.shtml",
+        "note": "MIDI scale tuning (31 presets), CC dump, CC 89 octave, CC 117/118 fast decay, CC 95 activate panel, CC 64/68 pedals, panic, audio-taper mixer, Panel mode own hidden settings, KB root note 60, velocity-to-time full range."
+      },
+      {
+        "id": "fw121_thread",
+        "title": "Moog forum: Sub Phatty post-release firmware v1.2.1 (March 2013)",
+        "kind": "other",
+        "url": "https://forum.moogmusic.com/t/sub-phatty-post-release-firmware-v1-2-1/12868",
+        "note": "Default knob mode changed from snap to relative; pedals; panic; CC 95 first assigned to decay speed."
+      },
+      {
+        "id": "fw2111_thread",
+        "title": "Moog beta forum: Sub Phatty firmware 2.1.11 release candidate (29 July 2016)",
+        "kind": "other",
+        "url": "https://forum.moogmusic.com/t/sph-sub-phatty-release-candidate-firmware-2-1-11-available/18161",
+        "note": "Polychain and delayed transpose (editor-set); USB stack for the Moog driver."
+      },
+      {
+        "id": "fw2115_thread",
+        "title": "Moog beta forum: Editor 2.0.0rc2 and firmware 2.1.15 (February 2018)",
+        "kind": "other",
+        "url": "https://forum.moogmusic.com/t/sphe-editor-2-0-0rc2-and-firmware-2-1-15-are-available/19678",
+        "note": "Fixes LFO in the top octave; 2.1.13 relabelled Master Volume as Preset Level in the editor."
+      },
+      {
+        "id": "sysex_thread",
+        "title": "Moog forum: Sub Phatty SysEx documentation",
+        "kind": "other",
+        "url": "https://forum.moogmusic.com/t/sub-phatty-sysex-documentation/14881",
+        "note": "No sysex spec published; send CC 99=0 then CC 6=127 to dump all parameters as CCs (from v1.3.3)."
+      },
+      {
+        "id": "pc_thread",
+        "title": "Moog forum: Sub Phatty program change",
+        "kind": "other",
+        "url": "https://forum.moogmusic.com/viewtopic.php?p=157399",
+        "note": "Program change selects presets; bank/number mapping unconfirmed."
+      },
+      {
+        "id": "doc_thread",
+        "title": "Moog forum: Feedback/questions on Sub Phatty documentation and MIDI CC (2014, 2019)",
+        "kind": "other",
+        "url": "https://forum.moogmusic.com/t/feedback-questions-on-sub-phatty-documentation-and-midi-cc/14750",
+        "note": "Separate SUB_PHATTY_MIDI_CC_2.0 chart exists; fast decay CCs 0-63 off, 64-127 on; user tests: CC 65 works, CC 7, 68 and 88 do nothing; 2.0 chart may list CC 117 twice."
+      },
+      {
+        "id": "midi_guide",
+        "title": "midi.guide: Moog Sub Phatty MIDI CCs",
+        "kind": "other",
+        "url": "https://midi.guide/d/moog/sub-phatty/",
+        "note": "Mirrors the 2013 chart (70 CCs); nothing new."
+      },
+      {
+        "id": "slim_chart",
+        "title": "Moog Slim Phatty MIDI chart",
+        "kind": "other",
+        "url": "https://medias.audiofanzine.com/files/moog-music-slimphatty-midi-chart-478391.pdf",
+        "note": "Sister model: CC 88 Release On/Off (0=on, 64=off)."
+      },
+      {
+        "id": "sos_review",
+        "title": "Sound On Sound: Moog Sub Phatty review (June 2013)",
+        "kind": "review",
+        "url": "https://www.soundonsound.com/reviews/moog-sub-phatty",
+        "note": "GBP 859 / USD 999; decay and release measured about 40 s; cutoff a little over 20 kHz; KB tracking to 200%; master volume in series with headphones; no aftertouch."
+      },
+      {
+        "id": "musicradar_review",
+        "title": "MusicRadar: Moog Sub Phatty review (9 July 2013)",
+        "kind": "review",
+        "url": "https://www.musicradar.com/reviews/tech/moog-sub-phatty-579843",
+        "note": "GBP 849 / EUR 1099 / USD 1099; 7.2 kg."
+      },
+      {
+        "id": "synthtopia_namm",
+        "title": "Synthtopia: Moog Sub Phatty pricing and specs (21 January 2013)",
+        "kind": "news",
+        "url": "https://www.synthtopia.com/content/2013/01/21/moog-sub-phatty-pricing-specs/",
+        "note": "Announced NAMM 2013; street USD 999, MSRP USD 1099; shipping March 2013."
+      }
+    ],
+    "firmware": "2.1.x (2.1.15 latest beta seen, 2018); modelled with the 2.0 additions, each marked in its note",
+    "history": [
+      {
+        "version": "Sub Phatty",
+        "date": "announced 21 January 2013 (NAMM), shipping March 2013",
+        "note": "Manual ©2013.",
+        "confidence": "stated"
+      },
+      {
+        "version": "firmware 1.2.1",
+        "date": "March 2013",
+        "note": "Post-release fixes; relative knob mode default; pedals; panic.",
+        "confidence": "stated"
+      },
+      {
+        "version": "firmware 2.0",
+        "date": "not stated (about 2014)",
+        "note": "MIDI tuning, fast decay CCs, CC 95 panel, CC dump, audio-taper mixer.",
+        "confidence": "stated"
+      },
+      {
+        "version": "firmware 2.1.11-2.1.15",
+        "date": "July 2016 to February 2018 (beta)",
+        "note": "Polychain, delayed transpose, LFO fixes.",
+        "confidence": "stated"
+      }
+    ],
+    "launch": {
+      "price_usd": 999,
+      "msrp_usd": 1099,
+      "price_gbp": 859,
+      "confidence": "stated",
+      "note": "MusicRadar gives GBP 849 / EUR 1099 / USD 1099."
+    }
+  },
+  "architecture": {
+    "synthesis": "subtractive",
+    "signal_path": "analogue",
+    "signal_path_note": "100% analogue audio path; digital control, patch memory and LFO/envelope settings (hidden parameters).",
+    "synthesis_note": "Two continuously variable VCOs (triangle > saw > square > narrow pulse), square sub-oscillator one octave below OSC 1, pink noise and external input into a mixer that overdrives the filter above 6; Moog ladder low pass (1-4 poles), MultiDrive (OTA and FET stages) and VCA. Two DAHDSR-capable envelopes, one LFO (or filter envelope) as the mod source for pitch, filter and waveform.",
+    "voices": 1,
+    "polyphony_mode": "monophonic",
+    "note_priority": "last (default), low or high",
+    "patch_memory": true,
+    "patch_memory_note": "16 presets (4 banks x 4), all user-rewritable; Panel mode plays the knobs as set. Shift-mode parameters are saved with presets.",
+    "semi_modular": false,
+    "semi_modular_note": "No patch bay; rear CV inputs for pitch, filter and volume, and a gate input.",
+    "panel_counts": {
+      "knobs": 27,
+      "rotary_switches": 3,
+      "buttons": 13,
+      "leds": 2,
+      "keys": 25,
+      "wheels": 2,
+      "rear_jacks": 8,
+      "front_jacks": 1
+    },
+    "panel_counts_note": "Knobs: fine tune, glide rate, OSC 1/2 wave, OSC 2 frequency, 4 mixer, cutoff, resonance, MultiDrive, EG amount, KB amount, 8 envelope, LFO rate, pitch/filter/wave amount, master and headphone volume (27). Rotary switches: OSC 1 and 2 octave (16'-2'), mod SOURCE (6 positions). Buttons: 4 bank, 4 patch, Activate Panel, 2 octave, Hard Sync OSC 2, Pitch Amt OSC 2 Only (13). LEDs: MIDI indicator and octave LEDs counted as 2 kinds; buttons are lit. Rear: audio out, ext in, pitch CV, filter CV, vol CV, KB gate, MIDI in, MIDI out (8) plus USB and IEC power; front: headphones.",
+    "summary": "Keys/MIDI/pitch CV > glide > OSC 1 (+sub) and OSC 2 (sync, freq, beat) + noise + ext in > mixer > ladder filter (cutoff, resonance, EG amount, KB amount, filter CV, mod) > MultiDrive > VCA (amp EG, vol CV) > out and headphones. LFO or filter EG to pitch, filter and wave via the mod wheel."
+  },
+  "modules": [
+    {
+      "id": "keys",
+      "type": "manual_controller",
+      "name": "Keyboard and wheels",
+      "panel_section": "keyboard",
+      "description": "25-note semi-weighted, velocity-sensitive keyboard; pitch wheel (spring-loaded) and mod wheel. Octave buttons shift +/-2 octaves.",
+      "inputs": [],
+      "outputs": ["keys.note", "keys.gate", "keys.velocity", "keys.bend", "keys.modwheel"]
+    },
+    {
+      "id": "midi",
+      "type": "midi_to_cv",
+      "name": "MIDI/USB input",
+      "panel_section": "rear",
+      "description": "DIN MIDI in/out and USB MIDI (no USB audio). Every knob and button sends and receives CCs (many 14-bit).",
+      "inputs": ["midi.din_in", "midi.usb_in"],
+      "outputs": [
+        "midi.note",
+        "midi.gate",
+        "midi.velocity",
+        "midi.bend",
+        "midi.modwheel",
+        "midi.clock",
+        "midi.out"
+      ]
+    },
+    {
+      "id": "pitch",
+      "type": "pitch_control",
+      "name": "Global pitch",
+      "panel_section": "global",
+      "description": "Note priority, glide (rate, type, legato, gated), fine tune (+/-1 semitone), octave (+/-2), keyboard transpose (+/-12), pitch bend (up/down 0-24 semitones each). Pitch CV input adds.",
+      "inputs": ["pitch.note_in", "pitch.bend", "pitch.cv"],
+      "outputs": ["pitch.out"]
+    },
+    {
+      "id": "osc1",
+      "type": "oscillator",
+      "name": "Oscillator 1",
+      "panel_section": "oscillators",
+      "description": "VCO with octave 16'-2' and continuously variable wave (triangle > saw > square > narrow pulse). Drives the sub-oscillator and is the sync master.",
+      "properties": {
+        "waveforms": ["triangle", "sawtooth", "square", "narrow pulse"],
+        "continuously_variable": true,
+        "footages": ["16'", "8'", "4'", "2'"]
+      },
+      "inputs": ["osc1.pitch", "osc1.wave_mod"],
+      "outputs": ["osc1.out"]
+    },
+    {
+      "id": "osc2",
+      "type": "oscillator",
+      "name": "Oscillator 2",
+      "panel_section": "oscillators",
+      "description": "As OSC 1, plus FREQUENCY (+/-7 semitones), beat frequency (+/-3.5 Hz, Shift) and hard sync to OSC 1.",
+      "properties": {
+        "waveforms": ["triangle", "sawtooth", "square", "narrow pulse"],
+        "continuously_variable": true,
+        "footages": ["16'", "8'", "4'", "2'"]
+      },
+      "inputs": ["osc2.pitch", "osc2.wave_mod", "osc2.sync"],
+      "outputs": ["osc2.out"]
+    },
+    {
+      "id": "sub",
+      "type": "oscillator",
+      "name": "Sub oscillator",
+      "panel_section": "mixer",
+      "description": "Square wave one octave below OSC 1; not affected by wave modulation.",
+      "properties": {
+        "waveforms": ["square"],
+        "interval": "-1 octave from OSC 1"
+      },
+      "inputs": ["sub.in"],
+      "outputs": ["sub.out"]
+    },
+    {
+      "id": "noise",
+      "type": "noise",
+      "name": "Noise",
+      "panel_section": "mixer",
+      "description": "Pink noise.",
+      "properties": {
+        "colour": "pink"
+      },
+      "inputs": [],
+      "outputs": ["noise.out"]
+    },
+    {
+      "id": "mixer",
+      "type": "mixer",
+      "name": "Mixer",
+      "panel_section": "mixer",
+      "description": "Levels 0-12 for OSC 1, sub, OSC 2 and noise; above 6 overdrives the filter input; audio-taper controls from firmware 2.0. External input level is a Shift parameter.",
+      "inputs": ["mixer.osc1", "mixer.sub", "mixer.osc2", "mixer.noise", "mixer.ext"],
+      "outputs": ["mixer.out"]
+    },
+    {
+      "id": "vcf",
+      "type": "filter",
+      "name": "Filter",
+      "panel_section": "filter",
+      "description": "Moog ladder low pass, 20 Hz-20 kHz, 1/2/3/4 poles (6-24 dB/oct, default 4), self-oscillates with resonance above 7. EG amount bipolar; KB amount 1:1 at half, 2:1 at max (centred on MIDI note 60).",
+      "properties": {
+        "mode": "lowpass",
+        "topology": "ladder",
+        "slopes_db_oct": [6, 12, 18, 24],
+        "range_hz": [20, 20000],
+        "self_oscillation": true
+      },
+      "inputs": ["vcf.in", "vcf.cutoff_cv"],
+      "outputs": ["vcf.out"]
+    },
+    {
+      "id": "drive",
+      "type": "effects",
+      "name": "MultiDrive",
+      "panel_section": "filter",
+      "description": "Variable multistage drive (OTA and FET stages) between filter and VCA, from asymmetric tube-like warmth to hard clipping.",
+      "properties": {
+        "subtype": "distortion",
+        "domain": "analogue"
+      },
+      "inputs": ["drive.in"],
+      "outputs": ["drive.out"]
+    },
+    {
+      "id": "feg",
+      "type": "envelope",
+      "name": "Filter envelope",
+      "panel_section": "envelopes",
+      "description": "ADSR (1 ms-10 s) with hidden delay and hold (0-10 s), velocity to amount and to decay/release, keyboard tracking of times, single/multi trigger, reset, repeat (loop) and gate source.",
+      "properties": {
+        "stages": "DAHDSR",
+        "time_range_s": [0.001, 10]
+      },
+      "inputs": ["feg.gate"],
+      "outputs": ["feg.out"]
+    },
+    {
+      "id": "aeg",
+      "type": "envelope",
+      "name": "Amplifier envelope",
+      "panel_section": "envelopes",
+      "description": "As the filter envelope, driving the VCA.",
+      "properties": {
+        "stages": "DAHDSR",
+        "time_range_s": [0.001, 10]
+      },
+      "inputs": ["aeg.gate"],
+      "outputs": ["aeg.out"]
+    },
+    {
+      "id": "vca",
+      "type": "vca",
+      "name": "VCA",
+      "panel_section": "output",
+      "description": "Controlled by the amplifier envelope and VOL CV; output level (master volume, CC 7).",
+      "inputs": ["vca.in", "vca.cv"],
+      "outputs": ["vca.out"]
+    },
+    {
+      "id": "lfo",
+      "type": "lfo",
+      "name": "LFO",
+      "panel_section": "modulation",
+      "description": "Triangle, square, saw, ramp or sample & hold; rate 0.1-100 Hz by default (ranges 0.01-10, 0.1-100, 1-1000 Hz); MIDI clock sync (on by default); gate reset; keyboard tracking of rate.",
+      "properties": {
+        "waveforms": ["triangle", "square", "sawtooth", "ramp", "sample & hold"],
+        "range_hz": [0.01, 1000]
+      },
+      "inputs": ["lfo.reset", "lfo.clock", "lfo.track"],
+      "outputs": ["lfo.out"]
+    },
+    {
+      "id": "modbus",
+      "type": "modulation_bus",
+      "name": "Modulation",
+      "panel_section": "modulation",
+      "description": "SOURCE selects LFO wave or filter envelope; mod wheel sets depth; PITCH AMT (both oscillators or OSC 2 only), FILTER AMT and WAVE AMT (OSC 1, OSC 2 or both).",
+      "inputs": ["modbus.lfo", "modbus.feg", "modbus.wheel"],
+      "outputs": ["modbus.out"]
+    },
+    {
+      "id": "gatein",
+      "type": "external_input",
+      "name": "KB Gate input",
+      "panel_section": "rear",
+      "description": "+5 V gate (or footswitch/any 1/4 in plug) that triggers the envelopes when their gate source allows it.",
+      "inputs": ["gatein.in"],
+      "outputs": ["gatein.gate"]
+    },
+    {
+      "id": "out",
+      "type": "output",
+      "name": "Outputs",
+      "panel_section": "rear",
+      "description": "Mono unbalanced audio out (master volume) and front TRS headphone out (own volume; master must also be up).",
+      "inputs": ["out.in"],
+      "outputs": ["out.main", "out.phones"]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "preset.bank",
+      "module": "keys",
+      "label": "Bank 1-4",
+      "kind": "enum",
+      "manual_ref": 9,
+      "values": [
+        {
+          "value": "1"
+        },
+        {
+          "value": "2"
+        },
+        {
+          "value": "3"
+        },
+        {
+          "value": "4"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Selects a bank; the button pulses until a patch is chosen. Hold with a patch button for 1 s to save."
+    },
+    {
+      "id": "preset.patch",
+      "module": "keys",
+      "label": "Patch 1-4",
+      "kind": "enum",
+      "manual_ref": 9,
+      "values": [
+        {
+          "value": "1"
+        },
+        {
+          "value": "2"
+        },
+        {
+          "value": "3"
+        },
+        {
+          "value": "4"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        },
+        {
+          "type": "midi",
+          "message": "Program Change"
+        }
+      ],
+      "function": "Selects a preset in the current bank.",
+      "confidence": "inferred",
+      "note": "Users confirm program change selects presets; whether PC 0-15 maps across all 16 or needs bank select is unconfirmed."
+    },
+    {
+      "id": "preset.activate_panel",
+      "module": "keys",
+      "label": "Activate Panel",
+      "kind": "boolean",
+      "manual_ref": 10,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Panel mode: the sound follows the knobs and four buttons. Also previews a save location and is part of Shift mode."
+    },
+    {
+      "id": "pitch.fine",
+      "module": "pitch",
+      "label": "Fine Tune",
+      "kind": "continuous",
+      "manual_ref": 22,
+      "panel_scale": {
+        "min": -1,
+        "max": 1,
+        "note": "semitones; centre 0"
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Tunes both oscillators up to 1 semitone up or down.",
+      "confidence": "inferred",
+      "note": "Memory type not stated; assumed global."
+    },
+    {
+      "id": "pitch.glide",
+      "module": "pitch",
+      "label": "Glide Rate",
+      "kind": "continuous",
+      "manual_ref": 22,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 5 (14-bit LSB CC 37, 0-16383)"
+        }
+      ],
+      "function": "Glide time between notes."
+    },
+    {
+      "id": "pitch.octave",
+      "module": "pitch",
+      "label": "Octave buttons",
+      "kind": "enum",
+      "manual_ref": 22,
+      "values": [
+        {
+          "value": "-2"
+        },
+        {
+          "value": "-1"
+        },
+        {
+          "value": "0"
+        },
+        {
+          "value": "+1"
+        },
+        {
+          "value": "+2"
+        }
+      ],
+      "default": "0",
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "left/right OCTAVE buttons"
+        },
+        {
+          "type": "midi",
+          "message": "CC 89; 0=-2, 16=-1, 32=0, 48=+1, 64=+2"
+        }
+      ],
+      "function": "Keyboard octave shift; LEDs show the setting. Also shifts transmitted note numbers."
+    },
+    {
+      "id": "osc1.octave",
+      "module": "osc1",
+      "label": "Octave",
+      "kind": "enum",
+      "manual_ref": 13,
+      "values": [
+        {
+          "value": "16",
+          "label": "16'"
+        },
+        {
+          "value": "8",
+          "label": "8'"
+        },
+        {
+          "value": "4",
+          "label": "4'"
+        },
+        {
+          "value": "2",
+          "label": "2'"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        },
+        {
+          "type": "midi",
+          "message": "CC 74; 16=16', 32=8', 48=4', 64=2'"
+        }
+      ],
+      "function": "Footage."
+    },
+    {
+      "id": "osc1.wave",
+      "module": "osc1",
+      "label": "Wave",
+      "kind": "continuous",
+      "manual_ref": 13,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "marked triangle, saw, square, pulse (assumed 0-10)"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 9 (14-bit LSB CC 41, 0-16383)"
+        }
+      ],
+      "function": "Continuously variable: triangle > sawtooth > square > narrow pulse."
+    },
+    {
+      "id": "osc2.octave",
+      "module": "osc2",
+      "label": "Octave",
+      "kind": "enum",
+      "manual_ref": 13,
+      "values": [
+        {
+          "value": "16",
+          "label": "16'"
+        },
+        {
+          "value": "8",
+          "label": "8'"
+        },
+        {
+          "value": "4",
+          "label": "4'"
+        },
+        {
+          "value": "2",
+          "label": "2'"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        },
+        {
+          "type": "midi",
+          "message": "CC 75; 16=16', 32=8', 48=4', 64=2'"
+        }
+      ],
+      "function": "Footage."
+    },
+    {
+      "id": "osc2.wave",
+      "module": "osc2",
+      "label": "Wave",
+      "kind": "continuous",
+      "manual_ref": 13,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "marked triangle, saw, square, pulse (assumed 0-10)"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 14 (14-bit LSB CC 46, 0-16383)"
+        }
+      ],
+      "function": "Continuously variable: triangle > sawtooth > square > narrow pulse."
+    },
+    {
+      "id": "osc2.freq",
+      "module": "osc2",
+      "label": "Frequency",
+      "kind": "continuous",
+      "manual_ref": 14,
+      "panel_scale": {
+        "min": -7,
+        "max": 7,
+        "note": "semitones (printed scale not read)"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 12 (14-bit LSB CC 44, 0-16383)"
+        }
+      ],
+      "function": "Tunes OSC 2 within +/-7 semitones of OSC 1 (centre = unison)."
+    },
+    {
+      "id": "osc2.beat",
+      "module": "osc2",
+      "label": "OSC 2 beat frequency",
+      "kind": "continuous",
+      "manual_ref": 25,
+      "physical": {
+        "min": -3.5,
+        "max": 3.5,
+        "unit": "Hz"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode (hold BANK 4, press ACTIVATE PANEL), then turn OSC 2 FREQUENCY"
+        },
+        {
+          "type": "midi",
+          "message": "CC 13 (14-bit LSB CC 45, 0-16383)"
+        }
+      ],
+      "function": "Constant detune of OSC 2 in Hz, so beating is the same on every note."
+    },
+    {
+      "id": "osc.sync",
+      "module": "osc2",
+      "label": "Hard Sync OSC 2",
+      "kind": "boolean",
+      "manual_ref": 14,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        },
+        {
+          "type": "midi",
+          "message": "CC 77; 0=off, 64=on"
+        }
+      ],
+      "function": "Resets OSC 2 with OSC 1's cycle. If OSC 1 is higher than OSC 2, OSC 2 gives little or no output."
+    },
+    {
+      "id": "osc.gate_reset",
+      "module": "osc1",
+      "label": "Oscillator gate reset",
+      "kind": "boolean",
+      "manual_ref": 25,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press HARD SYNC OSC 2"
+        },
+        {
+          "type": "midi",
+          "message": "CC 81; 0=off, 64=on"
+        }
+      ],
+      "function": "Both oscillators restart their cycle on each new note for a sharper attack."
+    },
+    {
+      "id": "mixer.osc1",
+      "module": "mixer",
+      "label": "OSC 1",
+      "kind": "continuous",
+      "manual_ref": 15,
+      "panel_scale": {
+        "min": 0,
+        "max": 12,
+        "note": "printed 0-12; above 6 overdrives the filter"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 15 (14-bit LSB CC 47, 0-16383)"
+        }
+      ],
+      "function": "Level into the filter; above 6 drives the filter input past unity."
+    },
+    {
+      "id": "mixer.sub",
+      "module": "mixer",
+      "label": "SUB OSC",
+      "kind": "continuous",
+      "manual_ref": 15,
+      "panel_scale": {
+        "min": 0,
+        "max": 12,
+        "note": "printed 0-12; above 6 overdrives the filter"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 17 (14-bit LSB CC 49, 0-16383)"
+        }
+      ],
+      "function": "Level into the filter; above 6 drives the filter input past unity."
+    },
+    {
+      "id": "mixer.osc2",
+      "module": "mixer",
+      "label": "OSC 2",
+      "kind": "continuous",
+      "manual_ref": 15,
+      "panel_scale": {
+        "min": 0,
+        "max": 12,
+        "note": "printed 0-12; above 6 overdrives the filter"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 16 (14-bit LSB CC 48, 0-16383)"
+        }
+      ],
+      "function": "Level into the filter; above 6 drives the filter input past unity."
+    },
+    {
+      "id": "mixer.noise",
+      "module": "mixer",
+      "label": "NOISE",
+      "kind": "continuous",
+      "manual_ref": 15,
+      "panel_scale": {
+        "min": 0,
+        "max": 12,
+        "note": "printed 0-12; above 6 overdrives the filter"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 8 (14-bit LSB CC 40, 0-16383)"
+        }
+      ],
+      "function": "Level into the filter; above 6 drives the filter input past unity."
+    },
+    {
+      "id": "mixer.ext",
+      "module": "mixer",
+      "label": "External input level",
+      "kind": "integer",
+      "manual_ref": 25,
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode (hold BANK 4, press ACTIVATE PANEL), then turn NOISE"
+        },
+        {
+          "type": "midi",
+          "message": "CC 116"
+        }
+      ],
+      "function": "Level of the EXT IN jack."
+    },
+    {
+      "id": "vcf.cutoff",
+      "module": "vcf",
+      "label": "Cutoff",
+      "kind": "continuous",
+      "manual_ref": 16,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "physical": {
+        "min": 20,
+        "max": 20000,
+        "unit": "Hz"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 19 (14-bit LSB CC 51, 0-16383)"
+        }
+      ],
+      "function": "Cutoff, 20 Hz (closed) to 20 kHz (open)."
+    },
+    {
+      "id": "vcf.res",
+      "module": "vcf",
+      "label": "Resonance",
+      "kind": "continuous",
+      "manual_ref": 16,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 21 (14-bit LSB CC 53, 0-16383)"
+        }
+      ],
+      "function": "Resonance; self-oscillates above 7."
+    },
+    {
+      "id": "vcf.drive",
+      "module": "drive",
+      "label": "MultiDrive",
+      "kind": "continuous",
+      "manual_ref": 16,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 18 (14-bit LSB CC 50, 0-16383)"
+        }
+      ],
+      "function": "Drive into the OTA and FET stages after the filter."
+    },
+    {
+      "id": "vcf.eg_amt",
+      "module": "vcf",
+      "label": "EG Amount",
+      "kind": "continuous",
+      "manual_ref": 16,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "bipolar; printed scale not read"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 22 (14-bit LSB CC 54, 0-16383)"
+        }
+      ],
+      "function": "Bipolar filter envelope depth; centre none."
+    },
+    {
+      "id": "vcf.kb_amt",
+      "module": "vcf",
+      "label": "KB Amount",
+      "kind": "continuous",
+      "manual_ref": 17,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 27 (14-bit LSB CC 59, 0-16383)"
+        }
+      ],
+      "function": "Keyboard tracking: half = 1:1, maximum = 2:1, centred on MIDI note 60."
+    },
+    {
+      "id": "vcf.poles",
+      "module": "vcf",
+      "label": "Filter slope",
+      "kind": "enum",
+      "manual_ref": 28,
+      "values": [
+        {
+          "value": "1",
+          "label": "1 pole",
+          "meaning": "6 dB/oct"
+        },
+        {
+          "value": "2",
+          "label": "2 poles",
+          "meaning": "12 dB/oct"
+        },
+        {
+          "value": "3",
+          "label": "3 poles",
+          "meaning": "18 dB/oct"
+        },
+        {
+          "value": "4",
+          "label": "4 poles",
+          "meaning": "24 dB/oct"
+        }
+      ],
+      "default": "4",
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 2 + PATCH 1, then key: C=1, C#=2, D=3, D#=4"
+        },
+        {
+          "type": "midi",
+          "message": "CC 109"
+        }
+      ],
+      "function": "Ladder filter poles; can be changed while playing."
+    },
+    {
+      "id": "feg.attack",
+      "module": "feg",
+      "label": "Filter Attack",
+      "kind": "continuous",
+      "manual_ref": 18,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "physical": {
+        "min": 0.001,
+        "max": 10,
+        "unit": "s"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 23 (14-bit LSB CC 55, 0-16383)"
+        }
+      ],
+      "function": "Attack time."
+    },
+    {
+      "id": "feg.decay",
+      "module": "feg",
+      "label": "Filter Decay",
+      "kind": "continuous",
+      "manual_ref": 18,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "physical": {
+        "min": 0.001,
+        "max": 10,
+        "unit": "s"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 24 (14-bit LSB CC 56, 0-16383)"
+        }
+      ],
+      "function": "Decay time."
+    },
+    {
+      "id": "feg.sustain",
+      "module": "feg",
+      "label": "Filter Sustain",
+      "kind": "continuous",
+      "manual_ref": 18,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "physical": {
+        "min": 0,
+        "max": 100,
+        "unit": "%",
+        "note": "calibrated 1-10"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 25 (14-bit LSB CC 57, 0-16383)"
+        }
+      ],
+      "function": "Sustain level."
+    },
+    {
+      "id": "feg.release",
+      "module": "feg",
+      "label": "Filter Release",
+      "kind": "continuous",
+      "manual_ref": 18,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "physical": {
+        "min": 0.001,
+        "max": 10,
+        "unit": "s"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 26 (14-bit LSB CC 58, 0-16383)"
+        }
+      ],
+      "function": "Release time."
+    },
+    {
+      "id": "feg.delay",
+      "module": "feg",
+      "label": "Filter envelope delay",
+      "kind": "continuous",
+      "manual_ref": 23,
+      "physical": {
+        "min": 0,
+        "max": 10,
+        "unit": "s"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode (hold BANK 4, press ACTIVATE PANEL), then turn filter ATTACK"
+        },
+        {
+          "type": "midi",
+          "message": "CC 103"
+        }
+      ],
+      "function": "Pause before the attack (DADSR).",
+      "note": "Manual says to turn the amplifier ATTACK knob here; filter ATTACK assumed."
+    },
+    {
+      "id": "feg.hold",
+      "module": "feg",
+      "label": "Filter envelope hold",
+      "kind": "continuous",
+      "manual_ref": 23,
+      "physical": {
+        "min": 0,
+        "max": 10,
+        "unit": "s"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode (hold BANK 4, press ACTIVATE PANEL), then turn filter DECAY"
+        },
+        {
+          "type": "midi",
+          "message": "CC 105"
+        }
+      ],
+      "function": "Holds the peak between attack and decay (AHDSR)."
+    },
+    {
+      "id": "feg.vel_amt",
+      "module": "feg",
+      "label": "Velocity to filter envelope amount",
+      "kind": "continuous",
+      "manual_ref": 23,
+      "physical": {
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode (hold BANK 4, press ACTIVATE PANEL), then turn filter SUSTAIN"
+        },
+        {
+          "type": "midi",
+          "message": "CC 110"
+        }
+      ],
+      "function": "Harder playing gives a brighter note."
+    },
+    {
+      "id": "feg.vel_time",
+      "module": "feg",
+      "label": "Velocity to filter decay/release",
+      "kind": "continuous",
+      "manual_ref": 24,
+      "physical": {
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode (hold BANK 4, press ACTIVATE PANEL), then turn filter RELEASE"
+        },
+        {
+          "type": "midi",
+          "message": "CC 86"
+        }
+      ],
+      "function": "Harder playing lengthens decay and release."
+    },
+    {
+      "id": "feg.trigger",
+      "module": "feg",
+      "label": "Filter envelope trigger mode",
+      "kind": "enum",
+      "manual_ref": 29,
+      "values": [
+        {
+          "value": "single"
+        },
+        {
+          "value": "multi"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 3 + PATCH 1, then key: C=single, C#=multi"
+        },
+        {
+          "type": "midi",
+          "message": "CC 114"
+        }
+      ],
+      "function": "Single: legato notes do not retrigger; multi: every note retriggers."
+    },
+    {
+      "id": "feg.reset",
+      "module": "feg",
+      "label": "Filter envelope reset",
+      "kind": "boolean",
+      "manual_ref": 30,
+      "default": false,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 3 + PATCH 2, then key: C=off, C#=on"
+        },
+        {
+          "type": "midi",
+          "message": "CC 82"
+        }
+      ],
+      "function": "Each attack starts from zero instead of the current level."
+    },
+    {
+      "id": "feg.repeat",
+      "module": "feg",
+      "label": "Filter envelope repeat",
+      "kind": "boolean",
+      "manual_ref": 30,
+      "default": false,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 3 + PATCH 3, then key: C=off, C#=on"
+        },
+        {
+          "type": "midi",
+          "message": "CC 112"
+        }
+      ],
+      "function": "Delay, attack, hold, decay and release loop while the note is held (multistage LFO)."
+    },
+    {
+      "id": "feg.kb_amt",
+      "module": "feg",
+      "label": "Filter envelope keyboard amount",
+      "kind": "integer",
+      "manual_ref": 30,
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 3 + PATCH 4, then key: low C off, higher keys more"
+        },
+        {
+          "type": "midi",
+          "message": "CC 79"
+        }
+      ],
+      "function": "Envelope times follow key position; low C = off."
+    },
+    {
+      "id": "feg.gate_src",
+      "module": "feg",
+      "label": "Filter envelope gate",
+      "kind": "enum",
+      "manual_ref": 30,
+      "values": [
+        {
+          "value": "open",
+          "label": "gate open",
+          "meaning": "always on; envelope bypassed"
+        },
+        {
+          "value": "keys",
+          "label": "KB or MIDI"
+        },
+        {
+          "value": "gate",
+          "label": "gate CV"
+        },
+        {
+          "value": "both",
+          "label": "KB, MIDI or gate CV"
+        }
+      ],
+      "default": "both",
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 3 + PATCH 1 + PATCH 2, then key: C=open, C#=keys/MIDI, D=gate CV, D#=both"
+        },
+        {
+          "type": "midi",
+          "message": "CC 90"
+        }
+      ],
+      "function": "What triggers the envelope."
+    },
+    {
+      "id": "aeg.attack",
+      "module": "aeg",
+      "label": "Amplifier Attack",
+      "kind": "continuous",
+      "manual_ref": 19,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "physical": {
+        "min": 0.001,
+        "max": 10,
+        "unit": "s"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 28 (14-bit LSB CC 60, 0-16383)"
+        }
+      ],
+      "function": "Attack time."
+    },
+    {
+      "id": "aeg.decay",
+      "module": "aeg",
+      "label": "Amplifier Decay",
+      "kind": "continuous",
+      "manual_ref": 19,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "physical": {
+        "min": 0.001,
+        "max": 10,
+        "unit": "s"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 29 (14-bit LSB CC 61, 0-16383)"
+        }
+      ],
+      "function": "Decay time."
+    },
+    {
+      "id": "aeg.sustain",
+      "module": "aeg",
+      "label": "Amplifier Sustain",
+      "kind": "continuous",
+      "manual_ref": 19,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "physical": {
+        "min": 0,
+        "max": 100,
+        "unit": "%",
+        "note": "calibrated 1-10"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 30 (14-bit LSB CC 62, 0-16383)"
+        }
+      ],
+      "function": "Sustain level."
+    },
+    {
+      "id": "aeg.release",
+      "module": "aeg",
+      "label": "Amplifier Release",
+      "kind": "continuous",
+      "manual_ref": 19,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "physical": {
+        "min": 0.001,
+        "max": 10,
+        "unit": "s"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 31 (14-bit LSB CC 63, 0-16383)"
+        }
+      ],
+      "function": "Release time."
+    },
+    {
+      "id": "aeg.delay",
+      "module": "aeg",
+      "label": "Amplifier envelope delay",
+      "kind": "continuous",
+      "manual_ref": 24,
+      "physical": {
+        "min": 0,
+        "max": 10,
+        "unit": "s"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode (hold BANK 4, press ACTIVATE PANEL), then turn amplifier ATTACK"
+        },
+        {
+          "type": "midi",
+          "message": "CC 104"
+        }
+      ],
+      "function": "Pause before the attack (DADSR).",
+      "note": "Manual says it only occurs in looping (repeat) mode."
+    },
+    {
+      "id": "aeg.hold",
+      "module": "aeg",
+      "label": "Amplifier envelope hold",
+      "kind": "continuous",
+      "manual_ref": 24,
+      "physical": {
+        "min": 0,
+        "max": 10,
+        "unit": "s"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode (hold BANK 4, press ACTIVATE PANEL), then turn amplifier DECAY"
+        },
+        {
+          "type": "midi",
+          "message": "CC 106"
+        }
+      ],
+      "function": "Holds the peak between attack and decay (AHDSR)."
+    },
+    {
+      "id": "aeg.vel_amt",
+      "module": "aeg",
+      "label": "Velocity to amplifier envelope amount",
+      "kind": "continuous",
+      "manual_ref": 24,
+      "physical": {
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode (hold BANK 4, press ACTIVATE PANEL), then turn amplifier SUSTAIN"
+        },
+        {
+          "type": "midi",
+          "message": "CC 92"
+        }
+      ],
+      "function": "Harder playing gives a louder note."
+    },
+    {
+      "id": "aeg.vel_time",
+      "module": "aeg",
+      "label": "Velocity to amplifier decay/release",
+      "kind": "continuous",
+      "manual_ref": 24,
+      "physical": {
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode (hold BANK 4, press ACTIVATE PANEL), then turn amplifier RELEASE"
+        },
+        {
+          "type": "midi",
+          "message": "CC 87"
+        }
+      ],
+      "function": "Harder playing lengthens decay and release."
+    },
+    {
+      "id": "aeg.trigger",
+      "module": "aeg",
+      "label": "Amplifier envelope trigger mode",
+      "kind": "enum",
+      "manual_ref": 31,
+      "values": [
+        {
+          "value": "single"
+        },
+        {
+          "value": "multi"
+        }
+      ],
+      "default": "single",
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 4 + PATCH 1, then key: C=single, C#=multi"
+        },
+        {
+          "type": "midi",
+          "message": "CC 115"
+        }
+      ],
+      "function": "Single: legato notes do not retrigger; multi: every note retriggers."
+    },
+    {
+      "id": "aeg.reset",
+      "module": "aeg",
+      "label": "Amplifier envelope reset",
+      "kind": "boolean",
+      "manual_ref": 31,
+      "default": false,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 4 + PATCH 2, then key: C=off, C#=on"
+        },
+        {
+          "type": "midi",
+          "message": "CC 83"
+        }
+      ],
+      "function": "Each attack starts from zero instead of the current level."
+    },
+    {
+      "id": "aeg.repeat",
+      "module": "aeg",
+      "label": "Amplifier envelope repeat",
+      "kind": "boolean",
+      "manual_ref": 31,
+      "default": false,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 4 + PATCH 3, then key: C=off, C#=on"
+        },
+        {
+          "type": "midi",
+          "message": "CC 113"
+        }
+      ],
+      "function": "Delay, attack, hold, decay and release loop while the note is held (multistage LFO)."
+    },
+    {
+      "id": "aeg.kb_amt",
+      "module": "aeg",
+      "label": "Amplifier envelope keyboard amount",
+      "kind": "integer",
+      "manual_ref": 32,
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 4 + PATCH 4, then key: low C off, higher keys more"
+        },
+        {
+          "type": "midi",
+          "message": "CC 80"
+        }
+      ],
+      "function": "Envelope times follow key position; low C = off."
+    },
+    {
+      "id": "aeg.gate_src",
+      "module": "aeg",
+      "label": "Amplifier envelope gate",
+      "kind": "enum",
+      "manual_ref": 32,
+      "values": [
+        {
+          "value": "open",
+          "label": "gate open",
+          "meaning": "always on; envelope bypassed"
+        },
+        {
+          "value": "keys",
+          "label": "KB or MIDI"
+        },
+        {
+          "value": "gate",
+          "label": "gate CV"
+        },
+        {
+          "value": "both",
+          "label": "KB, MIDI or gate CV"
+        }
+      ],
+      "default": "both",
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 4 + PATCH 1 + PATCH 2, then key: C=open, C#=keys/MIDI, D=gate CV, D#=both"
+        },
+        {
+          "type": "midi",
+          "message": "CC 91"
+        }
+      ],
+      "function": "What triggers the envelope."
+    },
+    {
+      "id": "lfo.rate",
+      "module": "lfo",
+      "label": "LFO Rate",
+      "kind": "continuous",
+      "manual_ref": 20,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "physical": {
+        "min": 0.1,
+        "max": 100,
+        "unit": "Hz",
+        "note": "default mid range"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 3 (14-bit LSB CC 35, 0-16383)"
+        }
+      ],
+      "function": "LFO rate (0.1-100 Hz by default); when synced, a clock division from 4 whole notes to 1/64 triplet."
+    },
+    {
+      "id": "mod.source",
+      "module": "modbus",
+      "label": "Source",
+      "kind": "enum",
+      "manual_ref": 20,
+      "values": [
+        {
+          "value": "triangle",
+          "label": "triangle LFO"
+        },
+        {
+          "value": "square",
+          "label": "square LFO"
+        },
+        {
+          "value": "saw",
+          "label": "sawtooth LFO"
+        },
+        {
+          "value": "ramp",
+          "label": "ramp LFO",
+          "meaning": "reverse saw"
+        },
+        {
+          "value": "sh",
+          "label": "sample & hold"
+        },
+        {
+          "value": "feg",
+          "label": "FILTER EG"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        },
+        {
+          "type": "midi",
+          "message": "CC 71; 0 tri, 16 square, 32 saw, 48 ramp, 64 S&H, 80 filter EG"
+        }
+      ],
+      "function": "Mod source: LFO wave or the filter envelope."
+    },
+    {
+      "id": "mod.pitch_amt",
+      "module": "modbus",
+      "label": "Pitch Amt",
+      "kind": "continuous",
+      "manual_ref": 20,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 4 (14-bit LSB CC 36, 0-16383)"
+        }
+      ],
+      "function": "Mod depth to oscillator pitch (via mod wheel)."
+    },
+    {
+      "id": "mod.osc2_only",
+      "module": "modbus",
+      "label": "Pitch Amt OSC 2 Only",
+      "kind": "boolean",
+      "manual_ref": 21,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        },
+        {
+          "type": "midi",
+          "message": "CC 70; 0=off, 64=on"
+        }
+      ],
+      "function": "Pitch modulation goes to OSC 2 only (with sync on, changes timbre rather than pitch)."
+    },
+    {
+      "id": "mod.filter_amt",
+      "module": "modbus",
+      "label": "Filter Amt",
+      "kind": "continuous",
+      "manual_ref": 21,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 2 (14-bit LSB CC 34, 0-16383)"
+        }
+      ],
+      "function": "Mod depth to cutoff (via mod wheel)."
+    },
+    {
+      "id": "mod.wave_amt",
+      "module": "modbus",
+      "label": "Wave Amt",
+      "kind": "continuous",
+      "manual_ref": 21,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 20 (14-bit LSB CC 52, 0-16383)"
+        }
+      ],
+      "function": "Mod depth to oscillator waveform (via mod wheel); no effect on the sub."
+    },
+    {
+      "id": "mod.wave_dest",
+      "module": "modbus",
+      "label": "Wave mod destination",
+      "kind": "enum",
+      "manual_ref": 28,
+      "values": [
+        {
+          "value": "osc1",
+          "label": "OSC 1"
+        },
+        {
+          "value": "osc2",
+          "label": "OSC 2"
+        },
+        {
+          "value": "both",
+          "label": "OSC 1 and 2"
+        }
+      ],
+      "default": "both",
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 2 + PATCH 2, then key: C=OSC 1, C#=OSC 2, D=both"
+        },
+        {
+          "type": "midi",
+          "message": "CC 72"
+        }
+      ],
+      "function": "Which oscillators WAVE AMT affects.",
+      "confidence": "inferred",
+      "note": "Default assumed 'both' (front-panel description says both)."
+    },
+    {
+      "id": "lfo.range",
+      "module": "lfo",
+      "label": "LFO range",
+      "kind": "enum",
+      "manual_ref": 28,
+      "values": [
+        {
+          "value": "low",
+          "label": "0.01-10 Hz"
+        },
+        {
+          "value": "mid",
+          "label": "0.1-100 Hz"
+        },
+        {
+          "value": "high",
+          "label": "1-1000 Hz"
+        }
+      ],
+      "default": "mid",
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 2 + PATCH 3, then key: C=low, C#=mid, D=high"
+        },
+        {
+          "type": "midi",
+          "message": "CC 76"
+        }
+      ],
+      "function": "LFO rate range."
+    },
+    {
+      "id": "lfo.kb_track",
+      "module": "lfo",
+      "label": "LFO keyboard tracking",
+      "kind": "integer",
+      "manual_ref": 29,
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 2 + PATCH 4, then key: low C to high C"
+        },
+        {
+          "type": "midi",
+          "message": "CC 78"
+        }
+      ],
+      "function": "LFO rate follows key pitch: low C off, middle C 1:1, high C 2:1."
+    },
+    {
+      "id": "lfo.sync",
+      "module": "lfo",
+      "label": "LFO MIDI sync",
+      "kind": "boolean",
+      "manual_ref": 29,
+      "default": true,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 2 + PATCH 3 + PATCH 4, then key: C=off, C#=on"
+        },
+        {
+          "type": "midi",
+          "message": "CC 102"
+        }
+      ],
+      "function": "Locks LFO to MIDI clock; RATE then selects a division. Free runs when no clock."
+    },
+    {
+      "id": "lfo.reset",
+      "module": "lfo",
+      "label": "LFO gate reset",
+      "kind": "boolean",
+      "manual_ref": 25,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press PITCH AMT OSC 2 ONLY"
+        },
+        {
+          "type": "midi",
+          "message": "CC 93; 0=off, 64=on"
+        }
+      ],
+      "function": "LFO restarts from its zero crossing on each note."
+    },
+    {
+      "id": "pitch.transpose",
+      "module": "pitch",
+      "label": "Keyboard transpose",
+      "kind": "integer",
+      "manual_ref": 26,
+      "range": {
+        "min": -12,
+        "max": 12
+      },
+      "default": 0,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 1 + PATCH 1, then key: key relative to centre C"
+        },
+        {
+          "type": "midi",
+          "message": "CC 119"
+        }
+      ],
+      "function": "Transposes the keyboard relative to middle C of the keyboard."
+    },
+    {
+      "id": "pitch.bend_up",
+      "module": "pitch",
+      "label": "Pitch bend up",
+      "kind": "integer",
+      "manual_ref": 26,
+      "range": {
+        "min": 0,
+        "max": 24
+      },
+      "default": 2,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 1 + PATCH 2, then key: one semitone per key"
+        },
+        {
+          "type": "midi",
+          "message": "CC 107"
+        }
+      ],
+      "function": "Upward bend range in semitones."
+    },
+    {
+      "id": "pitch.bend_down",
+      "module": "pitch",
+      "label": "Pitch bend down",
+      "kind": "integer",
+      "manual_ref": 26,
+      "range": {
+        "min": 0,
+        "max": 24
+      },
+      "default": 2,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 1 + PATCH 3, then key: one semitone per key"
+        },
+        {
+          "type": "midi",
+          "message": "CC 108"
+        }
+      ],
+      "function": "Downward bend range in semitones."
+    },
+    {
+      "id": "pitch.legato_glide",
+      "module": "pitch",
+      "label": "Legato glide",
+      "kind": "boolean",
+      "manual_ref": 27,
+      "default": false,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 1 + PATCH 4, then key: C=off, C#=on"
+        },
+        {
+          "type": "midi",
+          "message": "CC 94"
+        }
+      ],
+      "function": "Glide only when keys overlap."
+    },
+    {
+      "id": "pitch.glide_type",
+      "module": "pitch",
+      "label": "Glide type",
+      "kind": "enum",
+      "manual_ref": 27,
+      "values": [
+        {
+          "value": "lcr",
+          "label": "linear constant rate",
+          "meaning": "time grows with interval"
+        },
+        {
+          "value": "lct",
+          "label": "linear constant time"
+        },
+        {
+          "value": "exp",
+          "label": "exponential"
+        }
+      ],
+      "default": "lcr",
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 1 + PATCH 2 + PATCH 4, then key: C=LCR, C#=LCT, D=EXP"
+        },
+        {
+          "type": "midi",
+          "message": "CC 85"
+        }
+      ],
+      "function": "Glide curve."
+    },
+    {
+      "id": "pitch.gated_glide",
+      "module": "pitch",
+      "label": "Gated glide",
+      "kind": "boolean",
+      "manual_ref": 27,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 1 + PATCH 2 + PATCH 3 + PATCH 4, then key: C=off, C#=on"
+        },
+        {
+          "type": "midi",
+          "message": "CC 73"
+        }
+      ],
+      "function": "Glide only progresses while a note is held.",
+      "confidence": "stated",
+      "note": "CC 73 also listed in the chart; no clash."
+    },
+    {
+      "id": "pitch.glide_on",
+      "module": "pitch",
+      "label": "Glide on/off",
+      "kind": "boolean",
+      "manual_ref": 40,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "midi",
+          "message": "CC 65; 0=off, 64=on"
+        }
+      ],
+      "function": "Glide on or off (CC only; not described in the manual text, not in the editor). A user reports it works.",
+      "confidence": "stated"
+    },
+    {
+      "id": "pitch.priority",
+      "module": "pitch",
+      "label": "Note priority",
+      "kind": "enum",
+      "manual_ref": 36,
+      "values": [
+        {
+          "value": "global",
+          "label": "global",
+          "meaning": "CC 111 value 0 only"
+        },
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "high",
+          "label": "high"
+        },
+        {
+          "value": "last",
+          "label": "last"
+        }
+      ],
+      "default": "last",
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 2 + BANK 4 + PATCH 1 + PATCH 2, then key: C=low, C#=high, D=last"
+        },
+        {
+          "type": "midi",
+          "message": "CC 111"
+        }
+      ],
+      "function": "Which note sounds when several keys are held."
+    },
+    {
+      "id": "misc.release_onoff",
+      "module": "aeg",
+      "label": "Release on/off",
+      "kind": "boolean",
+      "manual_ref": 40,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "midi",
+          "message": "CC 88; 0=off, 64=on"
+        }
+      ],
+      "function": "Release stage on or off (CC only; inherited from the Slim/Little Phatty, where it is a panel switch).",
+      "confidence": "speculative",
+      "note": "Slim Phatty chart gives the opposite polarity (0=on, 64=off). A user (2019) reports CC 88 does nothing on the Sub Phatty."
+    },
+    {
+      "id": "misc.legato",
+      "module": "pitch",
+      "label": "Legato pedal",
+      "kind": "boolean",
+      "manual_ref": 41,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "midi",
+          "message": "CC 68; 0=off, 64=on"
+        }
+      ],
+      "function": "Legato pedal (firmware 1.2.1/2.0): when on, multi-trigger envelopes act as single-trigger.",
+      "confidence": "inferred",
+      "note": "Firmware notes say CC 68 is handled; a user (2019) reports it does nothing."
+    },
+    {
+      "id": "misc.sustain",
+      "module": "pitch",
+      "label": "Sustain pedal",
+      "kind": "boolean",
+      "manual_ref": 41,
+      "memory": "none",
+      "access": [
+        {
+          "type": "midi",
+          "message": "CC 64"
+        }
+      ],
+      "function": "Sustain pedal handling (firmware 1.2.1/2.0)."
+    },
+    {
+      "id": "feg.fast_decay",
+      "module": "feg",
+      "label": "Filter envelope fast decay",
+      "kind": "boolean",
+      "manual_ref": 41,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode (code not published)"
+        },
+        {
+          "type": "midi",
+          "message": "CC 117; 0-63 off, 64-127 on"
+        }
+      ],
+      "function": "Faster decay range (firmware 2.0; also in Shift mode, key not documented).",
+      "confidence": "inferred",
+      "note": "Firmware 1.2.1 notes call this 'decay speed' on CC 95; firmware 2.0 moves it to CC 117/118. A user reports the filter version is audible at high resonance."
+    },
+    {
+      "id": "aeg.fast_decay",
+      "module": "aeg",
+      "label": "Amplifier envelope fast decay",
+      "kind": "boolean",
+      "manual_ref": 41,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode (code not published)"
+        },
+        {
+          "type": "midi",
+          "message": "CC 118; 0-63 off, 64-127 on"
+        }
+      ],
+      "function": "Faster decay range (firmware 2.0; also in Shift mode, key not documented).",
+      "confidence": "inferred",
+      "note": "Firmware 1.2.1 notes call this 'decay speed' on CC 95; firmware 2.0 moves it to CC 117/118. A user reports the filter version is audible at high resonance."
+    },
+    {
+      "id": "misc.panel_cc",
+      "module": "keys",
+      "label": "Activate Panel (CC)",
+      "kind": "boolean",
+      "manual_ref": 41,
+      "memory": "none",
+      "access": [
+        {
+          "type": "midi",
+          "message": "CC 95"
+        }
+      ],
+      "function": "Activates Panel mode by MIDI (firmware 2.0)."
+    },
+    {
+      "id": "misc.panic",
+      "module": "keys",
+      "label": "Panic",
+      "kind": "boolean",
+      "manual_ref": 22,
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold both OCTAVE buttons",
+          "when": "any_time"
+        }
+      ],
+      "function": "All notes off (firmware 1.2.1)."
+    },
+    {
+      "id": "midi.tuning",
+      "module": "midi",
+      "label": "MIDI scale tuning",
+      "kind": "integer",
+      "manual_ref": 41,
+      "range": {
+        "min": 0,
+        "max": 31
+      },
+      "default": 0,
+      "memory": "global",
+      "access": [
+        {
+          "type": "midi",
+          "message": "RPN 0/3 (CC 101=0, CC 100=3) then Data Entry LSB CC 38 = 0-31, or CC 96/97 to step"
+        }
+      ],
+      "function": "Selects one of up to 31 stored tunings (0 or empty = 12-TET), made with Moog Phatty Tuner (firmware 2.0)."
+    },
+    {
+      "id": "midi.dump_cc",
+      "module": "midi",
+      "label": "Send all parameters as CCs",
+      "kind": "boolean",
+      "manual_ref": 41,
+      "memory": "none",
+      "access": [
+        {
+          "type": "midi",
+          "message": "NRPN 0 = 127 (CC 99=0, CC 6=127)"
+        }
+      ],
+      "function": "Dumps every parameter value as CCs (firmware 1.3.3/2.0)."
+    },
+    {
+      "id": "misc.polychain",
+      "module": "midi",
+      "label": "Polychain",
+      "kind": "boolean",
+      "manual_ref": 41,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "Sub Phatty editor"
+        }
+      ],
+      "function": "Chains units for polyphony (firmware 2.1.11, set in the editor)."
+    },
+    {
+      "id": "misc.delayed_transpose",
+      "module": "pitch",
+      "label": "Delayed transpose",
+      "kind": "boolean",
+      "manual_ref": 41,
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "Sub Phatty editor"
+        }
+      ],
+      "function": "Octave changes affect only new notes (firmware 2.1.11, set in the editor)."
+    },
+    {
+      "id": "out.master",
+      "module": "vca",
+      "label": "Master Volume",
+      "kind": "continuous",
+      "manual_ref": 8,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 7 (14-bit LSB CC 39, 0-16383)"
+        }
+      ],
+      "function": "Output level (also stored in presets; the editor calls it Preset Level from firmware 2.1.13).",
+      "note": "A user (2019) reports CC 7 does nothing."
+    },
+    {
+      "id": "out.phones",
+      "module": "out",
+      "label": "Headphone Volume",
+      "kind": "continuous",
+      "manual_ref": 8,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale (assumed)"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Headphone level; master volume must also be up."
+    },
+    {
+      "id": "keys.modwheel",
+      "module": "modbus",
+      "label": "Mod wheel",
+      "kind": "continuous",
+      "manual_ref": 22,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "wheel"
+        },
+        {
+          "type": "midi",
+          "message": "CC 1; 0-16383"
+        }
+      ],
+      "function": "Depth of all modulation (scaled by the amount knobs)."
+    },
+    {
+      "id": "keys.pitchwheel",
+      "module": "pitch",
+      "label": "Pitch wheel",
+      "kind": "continuous",
+      "manual_ref": 22,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "wheel"
+        },
+        {
+          "type": "midi",
+          "message": "Pitch Bend"
+        }
+      ],
+      "function": "Spring-loaded pitch bend (default +/-2 semitones)."
+    },
+    {
+      "id": "midi.in_ch",
+      "module": "midi",
+      "label": "MIDI in channel",
+      "kind": "integer",
+      "manual_ref": 32,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "default": 1,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 1 + BANK 4 + PATCH 1, then key: low C = 1 up to D# above middle C = 16"
+        }
+      ],
+      "function": "Receive channel."
+    },
+    {
+      "id": "midi.out_ch",
+      "module": "midi",
+      "label": "MIDI out channel",
+      "kind": "integer",
+      "manual_ref": 33,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "default": 1,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 1 + BANK 4 + PATCH 2, then key: low C = 1 up to D# above middle C = 16"
+        }
+      ],
+      "function": "Transmit channel."
+    },
+    {
+      "id": "midi.in_select",
+      "module": "midi",
+      "label": "MIDI input select",
+      "kind": "enum",
+      "manual_ref": 33,
+      "values": [
+        {
+          "value": "off",
+          "label": "off"
+        },
+        {
+          "value": "din",
+          "label": "MIDI IN only"
+        },
+        {
+          "value": "usb",
+          "label": "USB only"
+        },
+        {
+          "value": "both",
+          "label": "both"
+        }
+      ],
+      "default": "both",
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 1 + BANK 4 + PATCH 3, then key: C off, C# DIN, D USB, D# both"
+        }
+      ],
+      "function": "Which ports receive MIDI."
+    },
+    {
+      "id": "midi.out_select",
+      "module": "midi",
+      "label": "MIDI output select",
+      "kind": "enum",
+      "manual_ref": 33,
+      "values": [
+        {
+          "value": "off",
+          "label": "off"
+        },
+        {
+          "value": "din",
+          "label": "MIDI OUT only"
+        },
+        {
+          "value": "usb",
+          "label": "USB only"
+        },
+        {
+          "value": "both",
+          "label": "both"
+        }
+      ],
+      "default": "both",
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 1 + BANK 4 + PATCH 4, then key: C off, C# DIN, D USB, D# both"
+        }
+      ],
+      "function": "Which ports transmit MIDI."
+    },
+    {
+      "id": "midi.merge_usb",
+      "module": "midi",
+      "label": "MIDI merge USB",
+      "kind": "enum",
+      "manual_ref": 33,
+      "values": [
+        {
+          "value": "off",
+          "label": "off"
+        },
+        {
+          "value": "din",
+          "label": "to MIDI OUT"
+        },
+        {
+          "value": "usb",
+          "label": "to USB"
+        },
+        {
+          "value": "both",
+          "label": "both"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 1 + BANK 4 + PATCH 3 + PATCH 4, then key: C off, C# to DIN, D to USB, D# both"
+        }
+      ],
+      "function": "Passes USB input to MIDI OUT, USB, or both."
+    },
+    {
+      "id": "midi.merge_din",
+      "module": "midi",
+      "label": "MIDI merge DIN",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "off",
+          "label": "off"
+        },
+        {
+          "value": "din",
+          "label": "to MIDI OUT"
+        },
+        {
+          "value": "usb",
+          "label": "to USB"
+        },
+        {
+          "value": "both",
+          "label": "both"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 1 + BANK 4 + PATCH 1 + PATCH 2, then key: C off, C# to DIN, D to USB, D# both"
+        }
+      ],
+      "function": "Passes MIDI IN to MIDI OUT, USB, or both."
+    },
+    {
+      "id": "midi.cc_res",
+      "module": "midi",
+      "label": "MIDI CC resolution",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "14",
+          "label": "14-bit"
+        },
+        {
+          "value": "7",
+          "label": "7-bit"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 4 + PATCH 4, then key: C=14-bit, C#=7-bit"
+        }
+      ],
+      "function": "Sends CCs at 7-bit or 14-bit resolution.",
+      "confidence": "inferred",
+      "note": "Same code as amplifier envelope keyboard amount; see source_inconsistencies."
+    },
+    {
+      "id": "midi.local",
+      "module": "midi",
+      "label": "Local control",
+      "kind": "boolean",
+      "manual_ref": 34,
+      "default": true,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 2 + BANK 4 + PATCH 1, then key: C=off, C#=on"
+        }
+      ],
+      "function": "Off: keys and knobs only send MIDI."
+    },
+    {
+      "id": "midi.out_filter",
+      "module": "midi",
+      "label": "MIDI output filter",
+      "kind": "enum",
+      "manual_ref": 35,
+      "values": [
+        {
+          "value": "off",
+          "label": "send all"
+        },
+        {
+          "value": "no_volume",
+          "label": "all except volume"
+        },
+        {
+          "value": "kb_wheels",
+          "label": "keyboard, mod and pitch wheels only"
+        },
+        {
+          "value": "notes",
+          "label": "note data only"
+        }
+      ],
+      "default": "off",
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 2 + BANK 4 + PATCH 2, then key: C off, C# no volume, D keys/wheels, D# notes only"
+        }
+      ],
+      "function": "Limits transmitted data."
+    },
+    {
+      "id": "global.preset_volume",
+      "module": "out",
+      "label": "Use preset volume",
+      "kind": "boolean",
+      "manual_ref": 35,
+      "default": true,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 2 + BANK 4 + PATCH 3, then key: C=ignore, C#=use"
+        }
+      ],
+      "function": "Presets recall their saved volume, or follow MASTER VOLUME."
+    },
+    {
+      "id": "global.preset_modwheel",
+      "module": "modbus",
+      "label": "Use preset mod wheel",
+      "kind": "boolean",
+      "manual_ref": 35,
+      "default": true,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 2 + BANK 4 + PATCH 4, then key: C=current, C#=preset"
+        }
+      ],
+      "function": "Presets recall their saved mod wheel position, or use the current wheel."
+    },
+    {
+      "id": "global.knob_mode",
+      "module": "keys",
+      "label": "Knob mode",
+      "kind": "enum",
+      "manual_ref": 36,
+      "values": [
+        {
+          "value": "snap"
+        },
+        {
+          "value": "pass",
+          "label": "pass-through"
+        },
+        {
+          "value": "relative"
+        }
+      ],
+      "default": "relative",
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 2 + BANK 4 + PATCH 3 + PATCH 4, then key: C=snap, C#=pass-through, D=relative"
+        }
+      ],
+      "function": "How a knob takes over a preset value."
+    },
+    {
+      "id": "sys.init_preset",
+      "module": "keys",
+      "label": "Initialise preset",
+      "kind": "boolean",
+      "manual_ref": 36,
+      "memory": "none",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 3 + BANK 4 + PATCH 1, then key: C# twice to run, C to cancel"
+        }
+      ],
+      "function": "Resets Shift-mode parameters of the current preset to defaults."
+    },
+    {
+      "id": "sys.init_global",
+      "module": "keys",
+      "label": "Initialise global parameters",
+      "kind": "boolean",
+      "manual_ref": 37,
+      "memory": "none",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 3 + BANK 4 + PATCH 2, then key: C# twice to run, C to cancel"
+        }
+      ],
+      "function": "Resets local control, output filter, preset volume/mod wheel, note priority and knob mode."
+    },
+    {
+      "id": "sys.factory",
+      "module": "keys",
+      "label": "Restore factory presets",
+      "kind": "boolean",
+      "manual_ref": 37,
+      "memory": "none",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 3 + BANK 4 + PATCH 3, then key: C# twice to run, C to cancel"
+        }
+      ],
+      "function": "Reloads the 16 factory presets (deletes user presets)."
+    },
+    {
+      "id": "sys.calibrate",
+      "module": "keys",
+      "label": "Note calibration",
+      "kind": "boolean",
+      "manual_ref": 37,
+      "memory": "none",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 3 + BANK 4 + PATCH 4, then key: C# twice to run, C to cancel"
+        }
+      ],
+      "function": "Full-range oscillator tuning calibration."
+    },
+    {
+      "id": "sys.send_preset",
+      "module": "keys",
+      "label": "Send current preset",
+      "kind": "boolean",
+      "manual_ref": 37,
+      "memory": "none",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 3 + BANK 4 + PATCH 1 + PATCH 2, then key: C# twice to run, C to cancel"
+        }
+      ],
+      "function": "Sends the current preset as sysex."
+    },
+    {
+      "id": "sys.send_all",
+      "module": "keys",
+      "label": "Send all presets",
+      "kind": "boolean",
+      "manual_ref": 38,
+      "memory": "none",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shift mode, press BANK 3 + BANK 4 + PATCH 3 + PATCH 4, then key: C# twice to run, C to cancel"
+        }
+      ],
+      "function": "Sends all 16 presets as one sysex bank."
+    },
+    {
+      "id": "sys.power",
+      "module": "out",
+      "label": "Power",
+      "kind": "boolean",
+      "manual_ref": 8,
+      "memory": "none",
+      "access": [
+        {
+          "type": "rear_panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Power switch beside the IEC socket."
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack.out",
+      "label": "AUDIO OUT",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "1/4 in TS",
+      "node": "out.main",
+      "function": "Mono unbalanced output."
+    },
+    {
+      "id": "jack.phones",
+      "label": "Headphones",
+      "location": "front",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "1/4 in TRS",
+      "node": "out.phones",
+      "function": "Headphone output, front-panel bottom right."
+    },
+    {
+      "id": "jack.ext_in",
+      "label": "EXT IN",
+      "location": "rear",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "1/4 in TS",
+      "node": "mixer.ext",
+      "function": "Unbalanced line-level input to the mixer; a key or gate must be held to hear it."
+    },
+    {
+      "id": "jack.pitch_cv",
+      "label": "PITCH CV",
+      "location": "rear",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "1/4 in TRS (assumed)",
+      "node": "pitch.cv",
+      "function": "0 to +5 V or expression pedal (EP-2); 1 V/oct."
+    },
+    {
+      "id": "jack.filter_cv",
+      "label": "FILTER CV",
+      "location": "rear",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "1/4 in TRS (assumed)",
+      "node": "vcf.cutoff_cv",
+      "function": "0 to +5 V or expression pedal; 1 V/oct."
+    },
+    {
+      "id": "jack.vol_cv",
+      "label": "VOL CV",
+      "location": "rear",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "1/4 in TRS (assumed)",
+      "node": "vca.cv",
+      "function": "0 to +5 V or expression pedal for volume."
+    },
+    {
+      "id": "jack.gate",
+      "label": "KB GATE",
+      "location": "rear",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "1/4 in TS",
+      "node": "gatein.in",
+      "function": "+5 V gate triggers the envelopes; an FS-1 footswitch or any 1/4 in cable also opens it."
+    },
+    {
+      "id": "jack.midi_in",
+      "label": "MIDI IN",
+      "location": "rear",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": "midi.din_in",
+      "function": "MIDI input."
+    },
+    {
+      "id": "jack.midi_out",
+      "label": "MIDI OUT",
+      "location": "rear",
+      "direction": "out",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": "midi.out",
+      "function": "MIDI output: keys, knobs and buttons, merged data."
+    },
+    {
+      "id": "jack.usb",
+      "label": "USB",
+      "location": "rear",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "USB B (assumed)",
+      "node": "midi.usb_in",
+      "function": "USB MIDI in/out (no audio)."
+    },
+    {
+      "id": "power",
+      "label": "Power",
+      "location": "rear",
+      "direction": "in",
+      "signal": "power",
+      "connector": "IEC",
+      "node": null,
+      "function": "Universal internal supply, 100-240 V AC 50/60 Hz, 8-12 W."
+    }
+  ],
+  "connections": [
+    {
+      "id": "c01",
+      "from": "keys.note",
+      "to": "pitch.note_in",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c02",
+      "from": "midi.note",
+      "to": "pitch.note_in",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c03",
+      "from": "keys.bend",
+      "to": "pitch.bend",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "pitch.bend_up"
+    },
+    {
+      "id": "c04",
+      "from": "midi.bend",
+      "to": "pitch.bend",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "pitch.bend_up"
+    },
+    {
+      "id": "c05",
+      "from": "pitch.out",
+      "to": "osc1.pitch",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "pitch.glide"
+    },
+    {
+      "id": "c06",
+      "from": "pitch.out",
+      "to": "osc2.pitch",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "pitch.glide",
+      "note": "plus OSC 2 frequency and beat offsets"
+    },
+    {
+      "id": "c07",
+      "from": "osc1.out",
+      "to": "sub.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "note": "sub follows OSC 1 one octave down"
+    },
+    {
+      "id": "c08",
+      "from": "osc1.out",
+      "to": "osc2.sync",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "osc.sync",
+        "equals": true
+      }
+    },
+    {
+      "id": "c09",
+      "from": "osc1.out",
+      "to": "mixer.osc1",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mixer.osc1"
+    },
+    {
+      "id": "c10",
+      "from": "sub.out",
+      "to": "mixer.sub",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mixer.sub"
+    },
+    {
+      "id": "c11",
+      "from": "osc2.out",
+      "to": "mixer.osc2",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mixer.osc2"
+    },
+    {
+      "id": "c12",
+      "from": "noise.out",
+      "to": "mixer.noise",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mixer.noise"
+    },
+    {
+      "id": "c13",
+      "from": "mixer.out",
+      "to": "vcf.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c14",
+      "from": "pitch.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf.kb_amt"
+    },
+    {
+      "id": "c15",
+      "from": "feg.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf.eg_amt",
+      "note": "bipolar"
+    },
+    {
+      "id": "c16",
+      "from": "vcf.out",
+      "to": "drive.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c17",
+      "from": "drive.out",
+      "to": "vca.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "vcf.drive"
+    },
+    {
+      "id": "c18",
+      "from": "aeg.out",
+      "to": "vca.cv",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c19",
+      "from": "vca.out",
+      "to": "out.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "out.master"
+    },
+    {
+      "id": "c20",
+      "from": "keys.gate",
+      "to": "feg.gate",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "feg.gate_src",
+            "equals": "keys"
+          },
+          {
+            "param": "feg.gate_src",
+            "equals": "both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c21",
+      "from": "keys.gate",
+      "to": "aeg.gate",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "aeg.gate_src",
+            "equals": "keys"
+          },
+          {
+            "param": "aeg.gate_src",
+            "equals": "both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c22",
+      "from": "midi.gate",
+      "to": "feg.gate",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "feg.gate_src",
+            "equals": "keys"
+          },
+          {
+            "param": "feg.gate_src",
+            "equals": "both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c23",
+      "from": "midi.gate",
+      "to": "aeg.gate",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "aeg.gate_src",
+            "equals": "keys"
+          },
+          {
+            "param": "aeg.gate_src",
+            "equals": "both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c24",
+      "from": "gatein.gate",
+      "to": "feg.gate",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "feg.gate_src",
+            "equals": "gate"
+          },
+          {
+            "param": "feg.gate_src",
+            "equals": "both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c25",
+      "from": "gatein.gate",
+      "to": "aeg.gate",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "aeg.gate_src",
+            "equals": "gate"
+          },
+          {
+            "param": "aeg.gate_src",
+            "equals": "both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c26",
+      "from": "keys.gate",
+      "to": "lfo.reset",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lfo.reset",
+        "equals": true
+      }
+    },
+    {
+      "id": "c27",
+      "from": "midi.clock",
+      "to": "lfo.clock",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lfo.sync",
+        "equals": true
+      }
+    },
+    {
+      "id": "c28",
+      "from": "pitch.out",
+      "to": "lfo.track",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "lfo.kb_track"
+    },
+    {
+      "id": "c29",
+      "from": "keys.modwheel",
+      "to": "modbus.wheel",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "keys.modwheel"
+    },
+    {
+      "id": "c30",
+      "from": "midi.modwheel",
+      "to": "modbus.wheel",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c31",
+      "from": "lfo.out",
+      "to": "modbus.lfo",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mod.source",
+        "not_equals": "feg"
+      }
+    },
+    {
+      "id": "c32",
+      "from": "feg.out",
+      "to": "modbus.feg",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mod.source",
+        "equals": "feg"
+      }
+    },
+    {
+      "id": "c33",
+      "from": "modbus.out",
+      "to": "osc1.pitch",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mod.osc2_only",
+        "equals": false
+      },
+      "amount": "mod.pitch_amt"
+    },
+    {
+      "id": "c34",
+      "from": "modbus.out",
+      "to": "osc2.pitch",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "mod.pitch_amt"
+    },
+    {
+      "id": "c35",
+      "from": "modbus.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "mod.filter_amt"
+    },
+    {
+      "id": "c36",
+      "from": "modbus.out",
+      "to": "osc1.wave_mod",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "mod.wave_dest",
+            "equals": "osc1"
+          },
+          {
+            "param": "mod.wave_dest",
+            "equals": "both"
+          }
+        ]
+      },
+      "amount": "mod.wave_amt"
+    },
+    {
+      "id": "c37",
+      "from": "modbus.out",
+      "to": "osc2.wave_mod",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "mod.wave_dest",
+            "equals": "osc2"
+          },
+          {
+            "param": "mod.wave_dest",
+            "equals": "both"
+          }
+        ]
+      },
+      "amount": "mod.wave_amt"
+    },
+    {
+      "id": "c38",
+      "from": "keys.velocity",
+      "to": "feg.gate",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "feg.vel_amt",
+      "note": "velocity scales filter envelope amount"
+    },
+    {
+      "id": "c39",
+      "from": "keys.velocity",
+      "to": "aeg.gate",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "aeg.vel_amt",
+      "note": "velocity scales amp envelope amount"
+    },
+    {
+      "id": "c40",
+      "from": "midi.velocity",
+      "to": "aeg.gate",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "aeg.vel_amt",
+      "note": "MIDI velocity assumed to act as keyboard velocity",
+      "confidence": "inferred"
+    }
+  ],
+  "indicators": [
+    {
+      "id": "midi_led",
+      "module": "midi",
+      "label": "MIDI indicator",
+      "kind": "led",
+      "function": "Lights when MIDI arrives at MIDI IN or USB."
+    },
+    {
+      "id": "octave_leds",
+      "module": "pitch",
+      "label": "Octave LEDs",
+      "kind": "led",
+      "function": "Show the octave shift."
+    },
+    {
+      "id": "button_leds",
+      "module": "keys",
+      "label": "Bank/patch and function button lights",
+      "kind": "led",
+      "function": "Lit for the active bank/patch, Hard Sync and OSC 2 Only; new bank pulses; save flashes; Shift mode blinks ACTIVATE PANEL."
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "b01",
+      "name": "Mixer overdrive",
+      "applies_to": ["mixer", "vcf"],
+      "rule": "Mixer levels above 6 push the filter input past unity for gentle distortion, so you can choose which sources are driven."
+    },
+    {
+      "id": "b02",
+      "name": "Sync and pitch",
+      "applies_to": ["osc2"],
+      "rule": "With hard sync on, OSC 2 pitch modulation changes timbre, not pitch. If OSC 1 is higher than OSC 2, OSC 2 gives little or no output."
+    },
+    {
+      "id": "b03",
+      "name": "Cents vs beat detune",
+      "applies_to": ["osc2"],
+      "rule": "FREQUENCY detunes in cents (beating doubles per octave); BEAT detunes in Hz (constant beating). Centre one for pure use of the other."
+    },
+    {
+      "id": "b04",
+      "name": "Mod wheel gates all modulation",
+      "applies_to": ["modbus"],
+      "rule": "Pitch, filter and wave amounts only act as far as the mod wheel is raised (unless the preset recalls a stored wheel position)."
+    },
+    {
+      "id": "b05",
+      "name": "Ext input needs a gate",
+      "applies_to": ["mixer", "vca"],
+      "rule": "External audio is only heard while a key is held or the KB GATE jack is closed (footswitch or any plug)."
+    },
+    {
+      "id": "b06",
+      "name": "Legato default",
+      "applies_to": ["feg", "aeg"],
+      "rule": "Single triggering by default: legato notes do not retrigger the envelopes."
+    },
+    {
+      "id": "b07",
+      "name": "Pulse width cancel",
+      "applies_to": ["osc1", "osc2"],
+      "rule": "Heavy wave modulation of a pulse pushes it past its width limit and the sound cuts out in rhythm."
+    },
+    {
+      "id": "b08",
+      "name": "EG amount and cutoff",
+      "applies_to": ["vcf"],
+      "rule": "Envelope effect is small when cutoff is already near the top (positive) or bottom (negative)."
+    },
+    {
+      "id": "b09",
+      "name": "Warm-up",
+      "applies_to": ["osc1", "osc2"],
+      "rule": "Up to 60 s warm-up from cold; run note calibration if tuning drifts across octaves."
+    },
+    {
+      "id": "b10",
+      "name": "Envelope loop",
+      "applies_to": ["feg", "aeg"],
+      "rule": "Repeat loops delay, attack, hold, decay and release while the note is held, turning the envelope into a multistage LFO."
+    },
+    {
+      "id": "b11",
+      "name": "Octave buttons and MIDI",
+      "applies_to": ["pitch"],
+      "rule": "Octave buttons also transpose transmitted MIDI notes; with them the 25 keys cover seven octaves."
+    },
+    {
+      "id": "b13",
+      "name": "Master in series with headphones",
+      "applies_to": ["out"],
+      "rule": "Master volume feeds the headphone level, so turning it down silences the headphones too (SOS)."
+    },
+    {
+      "id": "b14",
+      "name": "Panel mode settings (2.0)",
+      "applies_to": ["keys"],
+      "rule": "From firmware 2.0 Panel mode keeps its own hidden (Shift) settings instead of inheriting the last preset's."
+    },
+    {
+      "id": "b15",
+      "name": "KB amount root",
+      "applies_to": ["vcf", "lfo", "feg", "aeg"],
+      "rule": "Keyboard tracking is centred on MIDI note 60 from firmware 1.2.1/2.0 (was 48), which can change older presets."
+    },
+    {
+      "id": "b12",
+      "name": "LFO sync fallback",
+      "applies_to": ["lfo"],
+      "rule": "With MIDI sync on and no clock present, the LFO free-runs at its RATE setting."
+    }
+  ],
+  "example_patches": [
+    {
+      "id": "init",
+      "name": "Patch initialisation",
+      "source": "manual p14",
+      "settings": {
+        "vcf.cutoff": 10,
+        "vcf.eg_amt": 0,
+        "vcf.res": 0,
+        "vcf.drive": 0,
+        "vcf.kb_amt": 0,
+        "feg.sustain": 10,
+        "aeg.sustain": 10,
+        "osc1.octave": "16",
+        "osc2.octave": "16",
+        "osc.sync": false,
+        "mod.osc2_only": false,
+        "lfo.rate": 8,
+        "mod.pitch_amt": 0,
+        "mod.filter_amt": 0,
+        "mod.wave_amt": 0,
+        "mixer.osc1": 0,
+        "mixer.osc2": 0,
+        "mixer.sub": 0,
+        "mixer.noise": 0
+      },
+      "description": "Silent starting point: cutoff open, EG amount centred, sustains up, other envelope knobs down, oscillators at 16' and centred, mixer down.",
+      "confidence": "stated"
+    },
+    {
+      "id": "sync_harmonics",
+      "name": "Oscillator sync sweep",
+      "source": "manual p15",
+      "settings": {
+        "osc1.octave": "16",
+        "osc2.octave": "16",
+        "osc.sync": true
+      },
+      "description": "Both oscillators up, sync on, sweep OSC 2 FREQUENCY to step through harmonics; repeat at 8', 4', 2' on OSC 2.",
+      "confidence": "stated"
+    },
+    {
+      "id": "kick",
+      "name": "Classic electronic kick drum",
+      "source": "manual p19",
+      "settings": {
+        "osc1.octave": "16",
+        "osc1.wave": 0,
+        "aeg.attack": 0,
+        "aeg.sustain": 0,
+        "aeg.decay": 1.0,
+        "aeg.release": 1.0,
+        "vcf.cutoff": 320,
+        "pitch.octave": "-1"
+      },
+      "description": "OSC 1 triangle at 16', amp decay and release 1 s, cutoff about 320 Hz, MultiDrive at 9 o'clock, octave down, play low C. Decay/release in seconds and cutoff in Hz.",
+      "confidence": "stated"
+    },
+    {
+      "id": "vibrato",
+      "name": "Vibrato",
+      "source": "manual p21",
+      "settings": {
+        "mod.source": "triangle",
+        "mod.pitch_amt": 2,
+        "lfo.rate": 6
+      },
+      "description": "Triangle LFO to pitch, raise the mod wheel slightly.",
+      "confidence": "stated"
+    },
+    {
+      "id": "pwm",
+      "name": "Pulse wave modulation",
+      "source": "manual p21-22",
+      "settings": {
+        "osc1.wave": 8.5,
+        "mod.source": "triangle"
+      },
+      "description": "OSC 1 between square and pulse, triangle LFO about 3 Hz to wave amount; try FILTER EG as source.",
+      "confidence": "inferred"
+    }
+  ],
+  "midi": {
+    "receives": [
+      {
+        "message": "note_on"
+      },
+      {
+        "message": "note_off"
+      },
+      {
+        "message": "velocity"
+      },
+      {
+        "message": "pitch_bend"
+      },
+      {
+        "message": "control_change",
+        "note": "all CCs in the chart, many 14-bit"
+      },
+      {
+        "message": "clock",
+        "note": "LFO sync"
+      },
+      {
+        "message": "sysex",
+        "note": "preset and bank dumps"
+      }
+    ],
+    "transmits": [
+      {
+        "message": "note_on",
+        "note": "with velocity"
+      },
+      {
+        "message": "note_off"
+      },
+      {
+        "message": "pitch_bend"
+      },
+      {
+        "message": "control_change",
+        "note": "every knob and button"
+      },
+      {
+        "message": "sysex",
+        "note": "on Send commands"
+      }
+    ],
+    "thru": false,
+    "thru_note": "Merge options pass DIN or USB input to MIDI OUT and/or USB.",
+    "usb": "USB MIDI only (no audio)",
+    "cc_map": {
+      "5": "pitch.glide",
+      "89": "pitch.octave",
+      "74": "osc1.octave",
+      "9": "osc1.wave",
+      "75": "osc2.octave",
+      "14": "osc2.wave",
+      "12": "osc2.freq",
+      "13": "osc2.beat",
+      "77": "osc.sync",
+      "81": "osc.gate_reset",
+      "15": "mixer.osc1",
+      "17": "mixer.sub",
+      "16": "mixer.osc2",
+      "8": "mixer.noise",
+      "116": "mixer.ext",
+      "19": "vcf.cutoff",
+      "21": "vcf.res",
+      "18": "vcf.drive",
+      "22": "vcf.eg_amt",
+      "27": "vcf.kb_amt",
+      "109": "vcf.poles",
+      "23": "feg.attack",
+      "24": "feg.decay",
+      "25": "feg.sustain",
+      "26": "feg.release",
+      "103": "feg.delay",
+      "105": "feg.hold",
+      "110": "feg.vel_amt",
+      "86": "feg.vel_time",
+      "114": "feg.trigger",
+      "82": "feg.reset",
+      "112": "feg.repeat",
+      "79": "feg.kb_amt",
+      "90": "feg.gate_src",
+      "28": "aeg.attack",
+      "29": "aeg.decay",
+      "30": "aeg.sustain",
+      "31": "aeg.release",
+      "104": "aeg.delay",
+      "106": "aeg.hold",
+      "92": "aeg.vel_amt",
+      "87": "aeg.vel_time",
+      "115": "aeg.trigger",
+      "83": "aeg.reset",
+      "113": "aeg.repeat",
+      "80": "aeg.kb_amt",
+      "91": "aeg.gate_src",
+      "3": "lfo.rate",
+      "71": "mod.source",
+      "4": "mod.pitch_amt",
+      "70": "mod.osc2_only",
+      "2": "mod.filter_amt",
+      "20": "mod.wave_amt",
+      "72": "mod.wave_dest",
+      "76": "lfo.range",
+      "78": "lfo.kb_track",
+      "102": "lfo.sync",
+      "93": "lfo.reset",
+      "119": "pitch.transpose",
+      "107": "pitch.bend_up",
+      "108": "pitch.bend_down",
+      "94": "pitch.legato_glide",
+      "85": "pitch.glide_type",
+      "73": "pitch.gated_glide",
+      "65": "pitch.glide_on",
+      "111": "pitch.priority",
+      "88": "misc.release_onoff",
+      "68": "misc.legato",
+      "64": "misc.sustain",
+      "117": "feg.fast_decay",
+      "118": "aeg.fast_decay",
+      "95": "misc.panel_cc",
+      "7": "out.master",
+      "1": "keys.modwheel"
+    },
+    "cc_map_note": "From the CC chart pp39-41. 14-bit pairs use CC n and n+32 (LSB). LFO clock divider: CC 3 values map to divisions (see specifications.lfo_sync_divisions).",
+    "channel_note": "Separate in and out channels, default 1."
+  },
+  "specifications": {
+    "keys": "25, semi-weighted, velocity-sensitive",
+    "voices": 1,
+    "oscillators": "2 VCOs, variable wave (tri-saw-square-pulse), 16'-2'; square sub one octave below OSC 1; pink noise",
+    "oscillator_calibration": "22 Hz-6.8 kHz; guaranteed note range at 8' MIDI notes 18-116",
+    "filter": "Moog ladder low pass, 20 Hz-20 kHz, 1-4 poles",
+    "drive": "MultiDrive (OTA and FET stages)",
+    "envelopes": "2 x ADSR 1 ms-10 s (SOS measured decay/release up to about 40 s), plus delay and hold 0-10 s",
+    "lfo": "0.01 Hz-1 kHz in three ranges; triangle, square, saw, ramp, S&H; MIDI sync",
+    "lfo_sync_divisions": [
+      "4 whole (0-6)",
+      "3 whole (7-12)",
+      "2 whole (13-18)",
+      "whole + 1/2 (19-24)",
+      "whole (25-30)",
+      "dotted 1/2 (31-36)",
+      "whole triplet (37-42)",
+      "1/2 (43-48)",
+      "dotted 1/4 (49-54)",
+      "1/2 triplet (55-60)",
+      "1/4 (61-67)",
+      "dotted 1/8 (68-73)",
+      "1/4 triplet (74-79)",
+      "1/8 (80-85)",
+      "dotted 1/16 (86-91)",
+      "1/8 triplet (92-97)",
+      "1/16 (98-103)",
+      "1/16 triplet (104-109)",
+      "1/32 (110-115)",
+      "1/32 triplet (116-121)",
+      "1/64 triplet (122-127)"
+    ],
+    "mod_destinations": "pitch (both or OSC 2 only), filter, waveshape",
+    "presets": "16 (4 banks x 4)",
+    "transposition": "+/-2 octaves (buttons); +/-12 semitones (hidden)",
+    "audio_io": "1 x TS in, 1 x TS out, 1 x TRS headphones",
+    "cv_inputs": "pitch, filter and volume CV 0 to +5 V (pitch and filter 1 V/oct); KB gate +5 V",
+    "midi": "DIN in/out, USB MIDI",
+    "power": "100-240 V AC, 50/60 Hz, 8-12 W, IEC",
+    "weight_kg": 7.5,
+    "weight_note": "16.5 lb (MusicRadar: 7.2 kg)",
+    "dimensions_mm": {
+      "width": 514,
+      "depth": 368,
+      "height": 159,
+      "note": "20.25 x 14.5 x 6.25 in"
+    },
+    "manual_date": "2013"
+  },
+  "omitted_from_source": [
+    "safety instructions",
+    "basics of sound tutorial",
+    "warranty and service text"
+  ],
+  "not_in_source": [
+    "program change mapping (bank select or PC 0-15) (not confirmed online)",
+    "printed scales of most knobs (0-10 assumed except mixer 0-12)",
+    "factory preset names (not found online)",
+    "sysex format (never published)",
+    "filter envelope trigger mode default",
+    "LFO rate in Hz per knob position",
+    "glide time range (not found online)",
+    "MultiDrive gain figures",
+    "headphone output level",
+    "Shift-mode code for fast decay",
+    "CV jack and USB connector types (not stated online)",
+    "final public firmware version (2.1.x builds were betas)"
+  ],
+  "source_inconsistencies": [
+    "Envelope times: manual says 1 ms-10 s; Sound On Sound measured decay and release up to about 40 s.",
+    "LFO range: launch spec sheet gives 0.1-100 Hz; manual specifications give 0.01 Hz-1 kHz (all three ranges).",
+    "Warm-up: manual says up to 60 s from cold; launch material says no warm-up time.",
+    "CC 95: firmware 1.2.1 notes assign it to decay speed; firmware 2.0 notes assign it to Activate Panel and put fast decay on CC 117/118.",
+    "CC 88: Sub Phatty chart says 0=off, 64=on for Release on/off; Slim Phatty chart says 0=on, 64=off; a user reports it does nothing.",
+    "CC 68 and CC 7: the chart and firmware notes list them (legato, output level); a user reports neither does anything.",
+    "Firmware 2.0 CC chart: a user reports Filter and Amp EG decay speed both listed on CC 117 (likely a copy error; the change list gives 117 and 118).",
+    "CC chart in the manual was not updated for firmware 2.0; Moog issued a separate SUB_PHATTY_MIDI_CC_2.0 chart.",
+    "Price: SOS GBP 859 / USD 999; MusicRadar GBP 849 / EUR 1099 / USD 1099 (USD 1099 is MSRP).",
+    "Weight: manual 16.5 lb (7.5 kg); MusicRadar 7.2 kg.",
+    "Filter envelope delay: Shift-mode text says turn 'the amplifier envelope's ATTACK knob'; the heading gives the filter envelope ATTACK knob.",
+    "Amplifier envelope delay 'only occurs when the envelope generator is in Looping mode (see Hidden Functions on pg.26)'; the filter version has no such limit and page 26 does not cover it.",
+    "MIDI CC resolution uses Shift + BANK 4 + PATCH 4, the same code as amplifier envelope keyboard amount; also low C selects 14-bit and C# selects 7-bit, the reverse of the usual off/on pattern.",
+    "CC chart lists Glide on/off (CC 65), Legato (CC 68) and Release on/off (CC 88) that the manual text never describes; Glide legato has its own CC 94.",
+    "CC chart Note Priority CC 111 includes '0 = Global', not mentioned in the Shift-mode text.",
+    "Filter/amp envelope trigger mode CCs (114/115) use 0=off/64=on without saying which state is single trigger.",
+    "LFO clock-divider table labels 49-54 'Dotted 1/4 Note Triplet' with code '1/4 DOT'.",
+    "Initialise Global Parameters lists 'Knob Wheel' (should be Knob Mode).",
+    "Specifications give transposition +/-2 octaves; the hidden keyboard transpose adds +/-12 semitones.",
+    "EXT IN note says connect a footswitch to the '1/4 inch Gate jack'; the rear panel labels it KB GATE.",
+    "Typos: 'Legaton Glide OFF', 'Linear Constatnt Time', 'Last-Note Priortiy', 'turn select single triggering'.",
+    "Middle C note: the manual's 'middle C' is the keyboard's centre C, one octave below the usual middle C (stated by the manual)."
+  ],
+  "modelling_gaps": [
+    {
+      "topic": "Gate source",
+      "detail": "'Gate open' (envelope always on) is a parameter value with no connection; keyboard/MIDI and KB GATE connections switch on the gate-source settings."
+    },
+    {
+      "topic": "Velocity",
+      "detail": "Velocity scales envelope amounts; modelled as connections into the envelope gate nodes with the velocity amount params."
+    },
+    {
+      "topic": "Pitch bend",
+      "detail": "Up and down ranges are separate params; the connection uses bend_up as the amount."
+    },
+    {
+      "topic": "CC-only parameters",
+      "detail": "CC 65 (glide on/off), 68 (legato pedal), 88 (release on/off), 64, 95, 117, 118 modelled with no panel access; 117/118 and 95 come from firmware 2.0 notes, not the manual chart."
+    },
+    {
+      "topic": "Firmware",
+      "detail": "Modelled at firmware 2.x: tuning, CC dump, pedals, fast decay, panic, polychain and delayed transpose added; mixer is audio taper from 2.0."
+    },
+    {
+      "topic": "Knob scales",
+      "detail": "Most knob scales assumed 0-10; manual examples use values such as LFO RATE 8 and PITCH AMT 2."
+    },
+    {
+      "topic": "Kick example values",
+      "detail": "Kick settings mix units (seconds, Hz) as the manual gives them."
+    }
+  ]
+}

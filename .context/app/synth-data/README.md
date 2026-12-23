@@ -21,7 +21,7 @@ python3 validate_synth.py --schema synth-blueprint.schema.json */*.synth.json
 
 Without `jsonschema` installed it runs the referential checks only.
 
-## In the app (69)
+## In the app (70)
 
 | Folder                                                     | Synth                                                                                                                                                            | Spec schema |
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
@@ -82,6 +82,7 @@ Without `jsonschema` installed it runs the referential checks only.
 | [`sh-5`](./sh-5/README.md)                                 | Roland SH-5                                                                                                                                                      | 0.13.0      |
 | [`solar-42n`](./solar-42n/README.md)                       | Elta Music SOLAR 42N (spec: the original SOLAR 42 Ambient Machine)                                                                                               | 0.12.0      |
 | [`sub-37`](./sub-37/README.md)                             | Moog Music Sub 37 Tribute Edition                                                                                                                                | 0.11.0      |
+| [`sub-phatty`](./sub-phatty/README.md)                     | Moog Sub Phatty                                                                                                                                                  | 0.13.0      |
 | [`subharmonicon`](./subharmonicon/README.md)               | Moog Music Subharmonicon                                                                                                                                         | 0.13.0      |
 | [`super-gemini`](./super-gemini/README.md)                 | UDO Audio Super Gemini                                                                                                                                           | 0.13.0      |
 | [`syntrx-ii`](./syntrx-ii/README.md)                       | Erica Synths SYNTRX II                                                                                                                                           | 0.12.0      |

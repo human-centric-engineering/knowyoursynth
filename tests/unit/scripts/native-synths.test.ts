@@ -78,6 +78,7 @@ describe('nativeSynthProblems', () => {
       'native synth dark-energy-ii is not registered',
       'native synth dark-energy-iii is not registered',
       'native synth prophet-5 is not registered',
+      'native synth sub-phatty is not registered',
     ]);
   });
 

@@ -3241,11 +3241,12 @@ export interface EngineParams {
    * Which held key the voice plays. `'last'` (the default): the key pressed most recently, and letting go of it falls
    * back to the one pressed before. `'high'`: the highest key held (the Selmer Clavioline's top-note priority), so a
    * key pressed below it changes nothing and does not retrigger the envelopes, and letting go of the top key falls
-   * back to the next highest held, gliding if glide is on. With `paraphonic` the second note is the next key in the
+   * back to the next highest held, gliding if glide is on. `'low'`: the lowest key held, by the same rules turned
+   * round (the Moog Sub Phatty's NOTE PRIORITY). With `paraphonic` the second note is the next key in the
    * same order. Ignored with `duo`, which has its own rule, and by `oscAssign` and `dualAssign`, which allocate keys
    * by order pressed.
    */
-  keyPriority?: 'last' | 'high';
+  keyPriority?: 'last' | 'high' | 'low';
   /** Signal `ring` = `ringA` × `ringB`; `ac` / `acB` block DC on A / B. */
   ring?: { ac?: boolean; acB?: boolean };
   /** Signal `preamp` = tanh(`preampIn` × gain). */

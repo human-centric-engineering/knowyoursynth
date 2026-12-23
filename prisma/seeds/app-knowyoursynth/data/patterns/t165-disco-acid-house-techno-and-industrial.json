@@ -4,6 +4,10 @@
   "researchedAt": "2026-11-02",
   "notRecreated": [
     {
+      "sound": "sub-phatty/sp-acid-line",
+      "reason": "A technique: legato glide, accents and resonance on a sixteenth-note line. It names a style, not one work, and the line is the lesson’s own."
+    },
+    {
       "sound": "ub-xa-d/siren",
       "reason": "An effect: a held note the patch’s LFO swings up and down like a siren. The rave sirens over Lil Louis’s “French Kiss” are effects over the track, not a line; there is no part to write."
     },
