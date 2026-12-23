@@ -483,6 +483,60 @@ describe('GET /api/v1/tutor/conversation', () => {
     ]);
   });
 
+  it('gives a search to its own turn: by id in the same millisecond, and to nobody where no answer was saved', async () => {
+    const search = (id: string, minute: number) => ({
+      id,
+      role: 'tool',
+      content: JSON.stringify({
+        success: true,
+        data: {
+          results: [
+            {
+              id: 'patdub00000000000000001',
+              name: 'Dub Pressure',
+              role: 'bass_line',
+              bpm: 74,
+              bars: 1,
+              inspiredBy: 'Dub',
+              reason: 'matches dub',
+            },
+          ],
+        },
+      }),
+      createdAt: at(minute),
+      capabilitySlug: 'find_patterns',
+    });
+    serve([
+      conversation({
+        messages: [
+          { id: 'm1', role: 'user', content: 'A dub line?', createdAt: at(1) },
+          { id: 'm2', role: 'assistant', content: 'Try Dub Pressure.', createdAt: at(2) },
+          // Saved in the millisecond the next question was: m3 is the first turn's, m5 the second's.
+          search('m3', 3),
+          { id: 'm4', role: 'user', content: 'Another?', createdAt: at(3) },
+          search('m5', 3),
+          // The second turn broke before any answer was saved, so its search has nowhere to go.
+          { id: 'm6', role: 'user', content: 'Hello?', createdAt: at(6) },
+          { id: 'm7', role: 'assistant', content: 'Here.', createdAt: at(7) },
+        ],
+      }),
+    ]);
+    const body = await (await get()).json();
+    expect(body.data.conversation.messages).toEqual([
+      { role: 'user', content: 'A dub line?' },
+      { role: 'assistant', content: 'Try Dub Pressure.', library: true },
+      { role: 'user', content: 'Another?' },
+      { role: 'user', content: 'Hello?' },
+      { role: 'assistant', content: 'Here.' },
+    ]);
+  });
+
+  it('carries on a conversation with nothing in it yet', async () => {
+    serve([conversation()]);
+    const body = await (await get()).json();
+    expect(body.data.conversation).toEqual({ conversationId: 'conv-mine', messages: [] });
+  });
+
   it("keeps an answer's sources when the transcript opens on it, its question cut off", async () => {
     const found = {
       success: true,
