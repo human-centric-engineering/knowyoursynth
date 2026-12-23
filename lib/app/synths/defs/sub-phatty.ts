@@ -1354,6 +1354,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
   return {
     osc: [osc1, osc2, sub],
     noise: { level: ch('noise'), color: 'pink' },
+    ext: { level: 0 },
     filter: {
       type: 'ladder',
       mode: 'lp',

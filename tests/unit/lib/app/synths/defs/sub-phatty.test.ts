@@ -49,6 +49,7 @@ describe('Sub Phatty toEngine at the init patch', () => {
       syncTo: -1,
     });
     expect(p.noise).toEqual({ level: 0, color: 'pink' });
+    expect(p.ext).toEqual({ level: 0 });
   });
 
   it('opens the 24 dB ladder fully, with no resonance, sweep, tracking or drive', () => {
