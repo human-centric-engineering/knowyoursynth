@@ -62,6 +62,7 @@ const GOOD_ARGS: Record<string, unknown> = {
   },
   get_pattern: {},
   propose_pattern: { start: 'open', steps: [{ step: 3, notes: [{ note: 43, gate: 1 }] }] },
+  choose_drums: { drums: 'electro' },
   search_databank: { query: 'Vangelis' },
   web_search: { query: 'Vangelis Blade Runner' },
 };
@@ -82,6 +83,7 @@ describe('the tutor tools', () => {
     expect(TUTOR_TOOLS.map((t) => t.slug)).toEqual([...TUTOR_TOOL_SLUGS]);
     expect([...TUTOR_TOOL_SLUGS].sort()).toEqual(
       [
+        'choose_drums',
         'describe_synth',
         'design_sound',
         'explain_signal',

@@ -20,13 +20,16 @@
  *   stored ones, which the conversation read attaches to their answer.
  * - **A pattern waits for Apply too** (t-84), and is for the pattern the turn sent: it applies while the sequencer
  *   still holds that one (a new pattern applies whatever is open). It goes in as the sequencer's own edit or open would,
- *   so the tutor's Undo is the sequencer's Undo, offered while the sequencer still holds what it applied.
+ *   so the tutor's Undo is the sequencer's Undo, with the effects and drums that came with it, offered while the
+ *   sequencer still holds what it applied.
  * - **A walkthrough shows as it arrives** (t-437): it only lights the panel. One is open at a time, held here as the
  *   message it came with and the stop it is at, so an earlier answer's can be opened again. Something else the learner
  *   points the panel at (a lesson step, a find, the tour) closes it.
  * - **The page's own controls** (t-438): what a `use_page` result asks for is done as its frame arrives, once, and never
  *   from a conversation read back. What replaces the patch, what needs the sound when it is off, and a view that would
  *   cover the walkthrough this answer lit, wait under the answer as buttons instead.
+ * - **Drums are set as they arrive** (t-441), by `choose_drums`, with a line that says so. A beat that comes with a
+ *   proposed pattern waits for that pattern's Apply, and its Undo puts back both.
  * - **Library results** (t-440) are cards under the answer, which load nothing until pressed (`use-library-cards.ts`). A
  *   conversation carried on says only that there were some.
  * - **A failure stays in the panel.** Every error ends the turn with a line in the transcript, and nothing else on the
@@ -43,6 +46,7 @@ import {
   combine,
   panelInput,
   readDesign,
+  readDrums,
   readPatternProposal,
   readProposal,
   remadeFrom,
@@ -56,7 +60,8 @@ import { readPageActions } from '@/components/app/tutor/page-actions';
 import type { TutorPage } from '@/components/app/tutor/use-tutor-page';
 import { isFor, readWalkthrough, type Walkthrough } from '@/components/app/tutor/walkthrough';
 import { apiClient } from '@/lib/api/client';
-import { MAX_BPM, MIN_BPM, type Pattern } from '@/lib/app/sequencer/pattern';
+import type { DrumChoice } from '@/lib/app/sequencer/drums';
+import { MAX_BPM, MIN_BPM, type Pattern, type PatternFx } from '@/lib/app/sequencer/pattern';
 import type { SynthDef } from '@/lib/app/synths/contract';
 import { presetState, type PanelState } from '@/lib/app/synths/lib/patch';
 import {
@@ -71,6 +76,7 @@ import {
   type PageAction,
   type PageView,
 } from '@/lib/app/tutor/page-actions';
+import { editFx } from '@/lib/app/tutor/pattern-edit';
 import { addFound, readFound, type Found } from '@/lib/app/tutor/library-results';
 import { PageStateSchema, type PageState } from '@/lib/app/tutor/page-state';
 import { logger } from '@/lib/logging';
@@ -91,11 +97,12 @@ export interface TutorHost {
   tempo: number | null;
   /**
    * Put this pattern in the sequencer: a new one (`blank`) as one opened there, an edit of the open one as an edit there.
-   * Returns the pattern it now holds and what takes it back out, or null when the sequencer did not take it.
+   * With it, the rack to `fx` (null takes its effects off) and the drums, where the edit names them. Returns the
+   * pattern it now holds and what takes all of it back, or null when the sequencer did not take it.
    */
   setPattern: (
     pattern: Pattern,
-    o: { blank: boolean }
+    o: { blank: boolean; fx?: PatternFx | null; drums?: DrumChoice }
   ) => { held: Pattern; undo: () => void } | null;
   /** Counts up each time the learner points the panel at something else, which closes the walkthrough. */
   pointed: number;
@@ -549,7 +556,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
                     basis: pattern,
                     change:
                       m.pattern.change.edit.start === 'open'
-                        ? remadeFrom(m.pattern.change, pattern)
+                        ? remadeFrom(hostRef.current.def, m.pattern.change, pattern)
                         : m.pattern.change,
                   },
                 }
@@ -604,7 +611,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
 
   /**
    * A frame's tool results: the step's proposals combine and replace the turn's; each design opens; the searches'
-   * sources add to the turn's; the last walkthrough opens at its first stop; page actions are done.
+   * sources add to the turn's; the last walkthrough opens at its first stop; drums are set; page actions are done.
    */
   const takeResults = useCallback(
     (turn: Turn, results: { capabilitySlug: string; result: unknown }[]) => {
@@ -631,7 +638,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
       }
       // Patterns do not combine: each is a whole pattern, so the last one proposed is the one offered.
       const patterns = results.flatMap((r) => {
-        const p = readPatternProposal(r.capabilitySlug, r.result, turn.pattern);
+        const p = readPatternProposal(def, r.capabilitySlug, r.result, turn.pattern);
         return p ? [p] : [];
       });
       const lastPattern = patterns[patterns.length - 1];
@@ -685,6 +692,12 @@ export function useTutorChat(host: TutorHost): TutorChat {
           ...m,
           design: { design, count: (m.design?.count ?? 0) + 1, after, undone: false },
         }));
+      }
+      // After a design, which puts the drums on Match as it opens: the beat chosen in the same step is for it.
+      const drums = results.flatMap((r) => readDrums(r.capabilitySlug, r.result) ?? []);
+      if (drums.length && live.current) {
+        const said = drums.map((d) => ({ text: hostRef.current.page.setDrums(d), ok: true }));
+        patchPage(turn.assistantId, (p) => ({ ...p, said: [...p.said, ...said] }));
       }
       const calls = results.flatMap((r) => {
         const actions = readPageActions(def, r.capabilitySlug, r.result);
@@ -923,7 +936,12 @@ export function useTutorChat(host: TutorHost): TutorChat {
       const h = hostRef.current;
       const p = m.pattern;
       if (m.answering || !p || p.applied || !fits(h.pattern, p)) return;
-      const applied = h.setPattern(p.change.pattern, { blank: p.change.edit.start === 'blank' });
+      const { edit } = p.change;
+      const applied = h.setPattern(p.change.pattern, {
+        blank: edit.start === 'blank',
+        fx: editFx(edit),
+        drums: edit.drums,
+      });
       if (!applied) return;
       patch(m.id, (x) => (x.pattern ? { ...x, pattern: { ...x.pattern, applied } } : x));
     },

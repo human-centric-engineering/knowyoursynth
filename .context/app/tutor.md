@@ -15,8 +15,9 @@ the eval set ([below](#the-eval-set)). `f-step-sequencer` t-84 lets it read and 
 ([Patterns](#patterns)). `f-tutor-guide` t-437 lets it light the panel and walk the learner through it
 ([Walkthroughs](#walkthroughs)), t-438 lets it use the page's views and controls
 ([Using the page](#using-the-page)), t-439 lets it explain the signal path and teach from it
-([Teaching from the patch](#teaching-from-the-patch)), and t-440 lets it find the app's own patches and patterns
-([The library](#the-library)).
+([Teaching from the patch](#teaching-from-the-patch)), t-440 lets it find the app's own patches and patterns
+([The library](#the-library)), and t-441 gives it the whole sequencer, drums included ([Patterns](#patterns),
+[Drums](#drums)).
 
 ## Anti-patterns first
 
@@ -77,30 +78,30 @@ the eval set ([below](#the-eval-set)). `f-step-sequencer` t-84 lets it read and 
 
 ## Where things are
 
-| Piece                      | Location                                                                                                                                                                                                                                       |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The stream route           | `app/api/v1/tutor/stream/route.ts`, its body `lib/app/tutor/request.ts`                                                                                                                                                                        |
-| The conversation to resume | `app/api/v1/tutor/conversation/route.ts`, read by `lib/app/tutor/conversation.ts`                                                                                                                                                              |
-| The tutor panel            | `components/app/tutor/tutor-panel.tsx`, its turn `use-tutor-chat.ts`, its rules for tool results `apply.ts`                                                                                                                                    |
-| The allowance              | `lib/app/tutor/allowance.ts`, read by `app/api/v1/tutor/allowance/route.ts`; `TUTOR_DAILY_TURNS` in `lib/app/env.ts`                                                                                                                           |
-| The agent's definition     | `lib/app/tutor/agent.ts` (`TUTOR_AGENT`, slug `synth-tutor`)                                                                                                                                                                                   |
-| The tools                  | `lib/app/tutor/{get-panel,describe-synth,explain-signal,get-unusual-notes,show-on-panel,use-page,find-sounds,find-patterns,propose-panel-change,design-sound,get-pattern,propose-pattern,search-databank,web-search}.ts`, listed in `tools.ts` |
-| Using the page             | the actions and `PAGE_CONTROLS` in `lib/app/tutor/page-actions.ts`; what the page reports, `page-state.ts`; on the page `components/app/tutor/page-actions.ts` and `use-tutor-page.ts`                                                         |
-| A walkthrough              | its stops `lib/app/tutor/walkthrough.ts`; on the page `components/app/tutor/walkthrough.ts` and `walkthrough-card.tsx`; its light `guideStore` in `components/app/synth/stores.ts`                                                             |
-| Library results            | the searches `lib/app/catalogue/search.ts` and `lib/app/patterns/search.ts`; read by `lib/app/tutor/library-results.ts`; on the page `components/app/tutor/result-cards.tsx` and `use-library-cards.ts`                                        |
-| A pattern edit             | `lib/app/tutor/pattern-edit.ts` (`PatternEditSchema`, `applyPatternEdit()`, `summarisePattern()`), on the server and the page                                                                                                                  |
-| Web search                 | `lib/app/tutor/web-search.ts`; `BRAVE_SEARCH_API_KEY` in `lib/app/env.ts`                                                                                                                                                                      |
-| An answer's sources        | `lib/app/tutor/sources.ts` (read from the searches' results), shown by `components/app/tutor/sources.tsx`                                                                                                                                      |
-| The databank search        | `lib/app/bank/search.ts`, also served by `app/api/v1/bank/search/route.ts`                                                                                                                                                                     |
-| Its meaning-based layer    | `lib/app/bank/knowledge.ts`; the job in `lib/app/jobs.ts`; `npm run bank:reindex` (`scripts/app/bank-reindex.ts`)                                                                                                                              |
-| The panel they read        | `lib/app/tutor/panel.ts` (`TutorEntityContextSchema`, `readPanel()`)                                                                                                                                                                           |
-| The synth context          | `lib/app/tutor/context.ts` (`synthContext()`, `contextType: 'synth'`)                                                                                                                                                                          |
-| Sections and the size cap  | `lib/app/tutor/sections.ts`                                                                                                                                                                                                                    |
-| Registration               | `lib/app/platform-agents.ts`, `lib/app/capabilities.ts`, `lib/app/context-contributors.ts`                                                                                                                                                     |
-| The capability rows        | `prisma/seeds/app-knowyoursynth/003-tutor-tools.ts`                                                                                                                                                                                            |
-| Tests                      | `tests/unit/lib/app/tutor/`, `tests/unit/app/api/v1/tutor/`, `tests/unit/components/app/tutor/`                                                                                                                                                |
-| Smoke run                  | `npm run smoke:tutor` (`scripts/smoke/tutor.ts`)                                                                                                                                                                                               |
-| The eval set               | `prisma/seeds/app-knowyoursynth/data/tutor-evals.json`, seeded by `004-tutor-evals.ts`; its graders `lib/app/tutor/evals/graders.ts`                                                                                                           |
+| Piece                      | Location                                                                                                                                                                                                                                                    |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The stream route           | `app/api/v1/tutor/stream/route.ts`, its body `lib/app/tutor/request.ts`                                                                                                                                                                                     |
+| The conversation to resume | `app/api/v1/tutor/conversation/route.ts`, read by `lib/app/tutor/conversation.ts`                                                                                                                                                                           |
+| The tutor panel            | `components/app/tutor/tutor-panel.tsx`, its turn `use-tutor-chat.ts`, its rules for tool results `apply.ts`                                                                                                                                                 |
+| The allowance              | `lib/app/tutor/allowance.ts`, read by `app/api/v1/tutor/allowance/route.ts`; `TUTOR_DAILY_TURNS` in `lib/app/env.ts`                                                                                                                                        |
+| The agent's definition     | `lib/app/tutor/agent.ts` (`TUTOR_AGENT`, slug `synth-tutor`)                                                                                                                                                                                                |
+| The tools                  | `lib/app/tutor/{get-panel,describe-synth,explain-signal,get-unusual-notes,show-on-panel,use-page,find-sounds,find-patterns,propose-panel-change,design-sound,get-pattern,propose-pattern,choose-drums,search-databank,web-search}.ts`, listed in `tools.ts` |
+| Using the page             | the actions and `PAGE_CONTROLS` in `lib/app/tutor/page-actions.ts`; what the page reports, `page-state.ts`; on the page `components/app/tutor/page-actions.ts` and `use-tutor-page.ts`                                                                      |
+| A walkthrough              | its stops `lib/app/tutor/walkthrough.ts`; on the page `components/app/tutor/walkthrough.ts` and `walkthrough-card.tsx`; its light `guideStore` in `components/app/synth/stores.ts`                                                                          |
+| Library results            | the searches `lib/app/catalogue/search.ts` and `lib/app/patterns/search.ts`; read by `lib/app/tutor/library-results.ts`; on the page `components/app/tutor/result-cards.tsx` and `use-library-cards.ts`                                                     |
+| A pattern edit             | `lib/app/tutor/pattern-edit.ts` (`PatternEditSchema`, `applyPatternEdit()`, `summarisePattern()`), on the server and the page                                                                                                                               |
+| Web search                 | `lib/app/tutor/web-search.ts`; `BRAVE_SEARCH_API_KEY` in `lib/app/env.ts`                                                                                                                                                                                   |
+| An answer's sources        | `lib/app/tutor/sources.ts` (read from the searches' results), shown by `components/app/tutor/sources.tsx`                                                                                                                                                   |
+| The databank search        | `lib/app/bank/search.ts`, also served by `app/api/v1/bank/search/route.ts`                                                                                                                                                                                  |
+| Its meaning-based layer    | `lib/app/bank/knowledge.ts`; the job in `lib/app/jobs.ts`; `npm run bank:reindex` (`scripts/app/bank-reindex.ts`)                                                                                                                                           |
+| The panel they read        | `lib/app/tutor/panel.ts` (`TutorEntityContextSchema`, `readPanel()`)                                                                                                                                                                                        |
+| The synth context          | `lib/app/tutor/context.ts` (`synthContext()`, `contextType: 'synth'`)                                                                                                                                                                                       |
+| Sections and the size cap  | `lib/app/tutor/sections.ts`                                                                                                                                                                                                                                 |
+| Registration               | `lib/app/platform-agents.ts`, `lib/app/capabilities.ts`, `lib/app/context-contributors.ts`                                                                                                                                                                  |
+| The capability rows        | `prisma/seeds/app-knowyoursynth/003-tutor-tools.ts`                                                                                                                                                                                                         |
+| Tests                      | `tests/unit/lib/app/tutor/`, `tests/unit/app/api/v1/tutor/`, `tests/unit/components/app/tutor/`                                                                                                                                                             |
+| Smoke run                  | `npm run smoke:tutor` (`scripts/smoke/tutor.ts`)                                                                                                                                                                                                            |
+| The eval set               | `prisma/seeds/app-knowyoursynth/data/tutor-evals.json`, seeded by `004-tutor-evals.ts`; its graders `lib/app/tutor/evals/graders.ts`                                                                                                                        |
 
 ## One turn
 
@@ -229,7 +230,7 @@ A platform agent (owner ruling, 2026-10-18, journaled on `f-tutor`): registered 
 | Visibility         | `internal` (the baseline)                                            | the code's                      |
 | Temperature        | 0.4                                                                  | the code's                      |
 | Max tokens         | 8,192 (room for a designed sound, the longest reply; see `agent.ts`) | the code's                      |
-| Tools              | the fourteen below                                                   | the code's                      |
+| Tools              | the fifteen below                                                    | the code's                      |
 | Provider and model | none: inherits the org's default at run time                         | the admin's                     |
 | Per-turn cap       | **$0.20** to start (BeatBuddy's)                                     | the admin's, set once on create |
 | Monthly budget     | **$50** to start                                                     | the admin's, set once on create |
@@ -262,22 +263,23 @@ takes a deploy: the cost the owner accepted for keeping them in step with the to
 
 ## The tools
 
-| Tool                   | Arguments                                                                  | Returns                                                                                                                                                                                                                                                   | Refuses with                                                                                         |
-| ---------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `get_panel`            | none                                                                       | the controls that differ from the Default patch (id, label, value, as shown), at most 100; every cable in, the Default patch's own cables, and those of its cables taken out, at most 100 each; the version; `page`, what else the page is doing, or null | `no_panel`, `unknown_synth`, `stale_panel`, `invalid_panel`                                          |
-| `describe_synth`       | `section?`, `prefix?`                                                      | `describeSynth` text for the whole synth, a section or a prefix, or an index to narrow by                                                                                                                                                                 | the above, `unknown_section`, `unknown_prefix`                                                       |
-| `explain_signal`       | `stage?`                                                                   | the sound path in order, what each stage is doing, what moves what, the cables and the wiring they replace, the idle parts, and the ids to light; or one part in detail                                                                                   | the above, `unknown_stage`, `no_routing`                                                             |
-| `get_unusual_notes`    | none                                                                       | the synth's parts and their section ids in signal order; each "Unusual on…" note once, with the ids and names it is about, up to 9,000 characters                                                                                                         | the above                                                                                            |
-| `show_on_panel`        | `stops`: 1–8 of `title`, `text`, `controls`, `jacks`, `sections`, `cables` | the stops as checked, with the synth and version                                                                                                                                                                                                          | the above, `empty_walkthrough`, `invalid_walkthrough`                                                |
-| `use_page`             | `actions`: 1–8, each one of a closed list                                  | the actions as checked, with the synth and version, and a `note` of what waits for the learner                                                                                                                                                            | a bad argument, the above, `empty_actions`                                                           |
-| `find_sounds`          | `query?`, `category?`, `level?`, `this_synth?`; at least one               | at most six library patches, each with its id, synth, what it is like and why; a `note` of what was not found                                                                                                                                             | `empty_search`, `no_panel`                                                                           |
-| `find_patterns`        | `query?`, `role?`, `bpm?`, `inspired_by?`, `suits_sound?`; at least one    | at most six library patterns, each with its id, role, tempo, length and why; a `note` of what they were ranked by and what was not found                                                                                                                  | `empty_search`; with `suits_sound`, the panel's                                                      |
-| `propose_panel_change` | `set`, `addCables`, `removeCables`                                         | the controls that change, the cables, and a row per change (label, from, to, as shown)                                                                                                                                                                    | the above, `empty_proposal`, `invalid_proposal`, `no_change`                                         |
-| `design_sound`         | name, blurb, level, category, how, steps, context, tweaks, phrase          | the whole sound as a `Preset`, credited to the tutor, `ai: true`                                                                                                                                                                                          | the above, `invalid_design`                                                                          |
-| `get_pattern`          | none                                                                       | the open pattern's settings, and one line per step that holds notes (`9: 48 g1 v0.7 acc`)                                                                                                                                                                 | `no_pattern`, `invalid_pattern`                                                                      |
-| `propose_pattern`      | `start` (`open` or `blank`), settings, `length`, `steps`                   | the edit as checked, the pattern's length, how many steps it writes                                                                                                                                                                                       | `invalid_pattern`, `no_pattern`, `empty_proposal`, `invalid_proposal`, `no_change`, `empty_pattern`  |
-| `search_databank`      | `query`, `kind?`                                                           | at most six databank rows, each with its page, a line that places it, an excerpt, its links and `matchedBy`; `search`; a `note` when none match                                                                                                           | a bad argument only (it reads no panel)                                                              |
-| `web_search`           | `query`                                                                    | at most five web results, each its `title`, `url` and `snippet`; a `note` when none match                                                                                                                                                                 | `web_search_not_configured`, `web_search_no_user`, `web_search_allowance_spent`, `web_search_failed` |
+| Tool                   | Arguments                                                                                                       | Returns                                                                                                                                                                                                                                                   | Refuses with                                                                                         |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `get_panel`            | none                                                                                                            | the controls that differ from the Default patch (id, label, value, as shown), at most 100; every cable in, the Default patch's own cables, and those of its cables taken out, at most 100 each; the version; `page`, what else the page is doing, or null | `no_panel`, `unknown_synth`, `stale_panel`, `invalid_panel`                                          |
+| `describe_synth`       | `section?`, `prefix?`                                                                                           | `describeSynth` text for the whole synth, a section or a prefix, or an index to narrow by                                                                                                                                                                 | the above, `unknown_section`, `unknown_prefix`                                                       |
+| `explain_signal`       | `stage?`                                                                                                        | the sound path in order, what each stage is doing, what moves what, the cables and the wiring they replace, the idle parts, and the ids to light; or one part in detail                                                                                   | the above, `unknown_stage`, `no_routing`                                                             |
+| `get_unusual_notes`    | none                                                                                                            | the synth's parts and their section ids in signal order; each "Unusual on…" note once, with the ids and names it is about, up to 9,000 characters                                                                                                         | the above                                                                                            |
+| `show_on_panel`        | `stops`: 1–8 of `title`, `text`, `controls`, `jacks`, `sections`, `cables`                                      | the stops as checked, with the synth and version                                                                                                                                                                                                          | the above, `empty_walkthrough`, `invalid_walkthrough`                                                |
+| `use_page`             | `actions`: 1–8, each one of a closed list                                                                       | the actions as checked, with the synth and version, and a `note` of what waits for the learner                                                                                                                                                            | a bad argument, the above, `empty_actions`                                                           |
+| `find_sounds`          | `query?`, `category?`, `level?`, `this_synth?`; at least one                                                    | at most six library patches, each with its id, synth, what it is like and why; a `note` of what was not found                                                                                                                                             | `empty_search`, `no_panel`                                                                           |
+| `find_patterns`        | `query?`, `role?`, `bpm?`, `inspired_by?`, `suits_sound?`; at least one                                         | at most six library patterns, each with its id, role, tempo, length and why; a `note` of what they were ranked by and what was not found                                                                                                                  | `empty_search`; with `suits_sound`, the panel's                                                      |
+| `propose_panel_change` | `set`, `addCables`, `removeCables`                                                                              | the controls that change, the cables, and a row per change (label, from, to, as shown)                                                                                                                                                                    | the above, `empty_proposal`, `invalid_proposal`, `no_change`                                         |
+| `design_sound`         | name, blurb, level, category, how, steps, context, tweaks, phrase                                               | the whole sound as a `Preset`, credited to the tutor, `ai: true`                                                                                                                                                                                          | the above, `invalid_design`                                                                          |
+| `get_pattern`          | none                                                                                                            | the open pattern's settings and effects, one line per step that holds notes (`9: 48 g1 v0.7 acc`), one per mod lane, and the patch's `voices`                                                                                                             | `no_pattern`, `invalid_pattern`                                                                      |
+| `propose_pattern`      | `start` (`open` or `blank`), settings, `length`, `partB`, `chain`, `steps`, `shortcuts`, `lanes`, `fx`, `drums` | the edit as checked, the synth it was checked on, the pattern's length and chain, how many steps it writes, and a `note` when a chord has more notes than the patch plays                                                                                 | `invalid_pattern`, `no_pattern`, `empty_proposal`, `invalid_proposal`, `no_change`, `empty_pattern`  |
+| `choose_drums`         | `drums?`, `metronome?`, `countIn?`, `style?`                                                                    | what the page sets, the app's own `match`, and a `note` on what is heard                                                                                                                                                                                  | `invalid_pattern`                                                                                    |
+| `search_databank`      | `query`, `kind?`                                                                                                | at most six databank rows, each with its page, a line that places it, an excerpt, its links and `matchedBy`; `search`; a `note` when none match                                                                                                           | a bad argument only (it reads no panel)                                                              |
+| `web_search`           | `query`                                                                                                         | at most five web results, each its `title`, `url` and `snippet`; a `note` when none match                                                                                                                                                                 | `web_search_not_configured`, `web_search_no_user`, `web_search_allowance_spent`, `web_search_failed` |
 
 - **`explain_signal`**: see [Teaching from the patch](#teaching-from-the-patch).
 - **`describe_synth`** marks a lever whose most is at the bottom (the CS-80's, the Deckard's Dream's) `(down is more)`,
@@ -312,7 +314,7 @@ takes a deploy: the cost the owner accepted for keeping them in step with the to
   `{ blurb, level, category, how, steps, context, tweaks, phrase: { bpm, steps } }` as `lesson`,
   with `fromTutor: true`; the `Preset` the tool returns has the category as its first tag and a
   phrase with `loop`.
-- **`get_pattern` and `propose_pattern`**: see [Patterns](#patterns).
+- **`get_pattern` and `propose_pattern`**: see [Patterns](#patterns). **`choose_drums`**: see [Drums](#drums).
 - **`search_databank`** is the databank search in [`bank.md`](./bank.md#searching): by name and
   text, no AI provider. The instructions tell the tutor to call it first for any person, band,
   record or real instrument, keep to what it found, and say when it is going from memory. Six rows
@@ -426,26 +428,59 @@ an edit to it, which the learner applies or not, as a panel change.
 - **The page sends the pattern with every turn**, and the route checks it with `PatternSchema` and passes it on as
   `entityContext.pattern`. A pattern names no synth, so there is nothing else to check it against. A turn with no
   pattern sends none, and `get_pattern` says so.
-- **`get_pattern` is a summary, not the JSON.** Its settings, then one line per step that holds notes: MIDI note,
-  `g` gate in steps, `v` velocity, `n` nudge, `+` between a chord's notes, then `acc`, `slide`, `r` ratchet, `p` chance,
-  the condition, and `off` for a muted step. A rest is left out. The tool loop sends every result again on each later
-  step, so the largest library riff costs about 1,100 characters rather than its JSON's 3,700 (measured at t-84). Mod lanes are named but
-  their values are not listed.
-- **`propose_pattern` is an edit.** It starts from the open pattern (`start: 'open'`) or 16 steps of rests (`'blank'`),
-  sets any setting it names and the length (rests added at the end, as the module's resize), then writes the steps it
-  lists, counted from 1. A listed step is replaced whole: on, notes, accent, slide, ratchet and chance. It keeps the
-  step's condition and mod lane values, which the tool cannot write. Parts, the chain, conditions and lanes are the
-  learner's in the module; the tool cannot add part B.
+- **`get_pattern` is a summary, not the JSON.** Its settings and effects, then one line per step that holds notes: MIDI
+  note, `g` gate in steps, `v` velocity, `n` nudge, `+` between a chord's notes, then `acc`, `slide`, `r` ratchet, `p`
+  chance, the condition, and `off` for a muted step. A rest is left out, and a part B that plays what A does is
+  `same as A`. Each mod lane is one line, its values by step with equal neighbours as a run: `filter.cutoff A 1:-3 2-4:0`.
+  One this synth has no control for is marked silent.
+- **It stays short**, as the tool loop sends every result again on each later step. The largest of the library's 51
+  patterns with lanes (two parts of 32 steps, two lanes) is 2,074 characters, against 6,387 of JSON (measured at t-441
+  over all 855 seeded patterns). A line stops at 1,000 characters for a lane and 4,000 for a part, and says how many
+  more there are.
+- **`propose_pattern` is an edit.** It starts from the open pattern (`start: 'open'`) or 16 steps of rests (`'blank'`).
+  It can write every field of a pattern but `version`, which is the app's own: `LEFT_OUT` in `pattern-edit.ts` holds
+  that list, and `pattern-fields.test.ts` fails when `PatternSchema` gains a field that is in neither.
+- **A step listed with notes is replaced**: on, notes, accent, slide, ratchet and chance. Its condition and lane values
+  stay unless the edit writes them. Listed without notes, only what is named changes.
+- **Shortcuts are the module's own tools** (`tools.ts`), over a run of steps or a whole part: `euclid`, `rotate`,
+  `reverse`, `octave`, `degree` (along the pattern's scale) and `copy`. A note shifted past the end of MIDI folds back
+  an octave, as the module's buttons do.
+- **Lanes** take a `ramp`, even along the control's travel, and `values` step by step over it (null is the panel's own).
+  They move any control the module offers one for, and the wheels. Refused: the tempo control (set `bpm`), a control the
+  synth does not have, one that only changes what the panel shows, one that switches how the voices play, a value the
+  control cannot take, and a ninth lane.
+- **One order, whatever order the model writes in**: lanes removed, length and settings; part A's steps, shortcuts and
+  lanes; `partB` (a copy is of A as just written), then B's own; the chain and the effects. A step the edit lists is
+  written again over a `copy` that lands on it, so "the same again, but the last note" is one proposal.
+- **An arpeggio is written as steps.** The sequencer's arp plays the keys being held and is not saved with the pattern,
+  so the tutor would have to hold keys for the learner and nothing would be left to edit. Steps can be seen, changed,
+  saved and undone. Rejected: a page action for the arp's settings.
+- **The definition is 5,795 characters** (3,066 before t-441), sent with every model step. Limits the model seldom meets
+  are left to the refusal.
 - **Made the same way on both sides.** The result carries the edit, not the pattern, and `applyPatternEdit`
   (`pattern-edit.ts`) makes it on the server against the pattern the turn sent and on the page against the same one. So
-  the result stays small, and the page loads what the tool checked.
+  the result stays small, and the page loads what the tool checked. The page refuses one checked on another synth or
+  definition version.
 - **Refused, never repaired.** A step past the end (with the length to set), a part the pattern does not have, a step
   listed twice, an edit of the open pattern with none open, an empty edit (`empty_proposal`, which is also what a call
   cut off arrives as), one that changes nothing (`no_change`), and a pattern with no note to play (`empty_pattern`; a note at chance 0 plays none).
   Anything else the result breaks is `PatternSchema`'s refusal, with its path.
-- **Without a panel.** The tool reads no synth, so `start: 'blank'` works on a turn with no `entityContext`, as an eval
-  run is.
+- **Without a panel.** Only a lane needs the synth, so `start: 'blank'` works on a turn with no `entityContext`, as an
+  eval run is, and a lane there is refused.
 - **No cost of its own.** A turn that proposes a pattern counts once, as any turn; only `web_search` counts per call.
+
+## Drums
+
+t-441. The tutor chooses from the sixteen beats, Match or off; it does not write beats.
+
+- **`choose_drums` acts at once**, as the learner's own switches do, with a line under the answer that says what was set.
+  It also sets the metronome and count-in. What it leaves out stays.
+- **It starts from the app's own match.** `match` is `drumStyleFor`'s pick: for the `style` given, or what Match picks for
+  the open pattern (the page sends it as `backing.match`, since it knows what the pattern was inspired by). Called with
+  nothing to set, it only looks that up.
+- **A beat that goes with a proposed pattern is that proposal's `drums`.** Apply sets the pattern, its effects and the
+  beat; one Undo puts back all three, but for any set since. The module's own Undo takes back only the pattern.
+- **A design puts the drums on Match**, as any patch chosen does, so drums chosen in the same step are set after it.
 
 ## Web search
 
@@ -741,7 +776,9 @@ above the number of synths.
   "Loaded:" names it _from the tutor_, and no library sound is current. Stepping through its lesson
   keeps it open, and Restore builds it again. The chip's Undo puts back everything that was on the
   panel before: the sound, the step, one of the user's sounds or a shared one, and the effects rack, drums and
-  Count-in, but for any set since. It is enabled once
+  Count-in, but for any set since. The pattern its riff took the place of comes back too, with its name and the
+  module's Undo steps (`seq.keep()` and `putBack()`), unless the learner has changed the pattern since: then the earlier
+  patch's riff arrives, as with any patch, and theirs is one Undo away in the module. It is enabled once
   the turn has ended, while that design is open and the panel still shows it. A turn that designs
   two opens each in turn, and one Undo goes back to before the first. Undoing a later turn's design
   opens the earlier one again, so its Undo comes back: designs undo in the order they opened.
@@ -752,7 +789,7 @@ above the number of synths.
   one opened from the library (named "Tutor’s pattern", so Save does not write it over the saved pattern that was
   open). On a synth with a tempo knob it plays, and the chip reads, at the knob's tempo. From `lg` up Apply opens the
   module to show it (below `lg` its sheet would cover the tutor's). The chip's **Undo** is the module's Undo, enabled
-  while the sequencer still holds what it applied, so one Undo in either place takes it back.
+  while the sequencer still holds what it applied, and puts back the effects and drums that came with it.
 - **Save keeps the lesson and the mark.** With a designed sound open, Save… makes a new sound named
   after it and sends its lesson with `fromTutor: true`; once saved, it is one of the user's, with its
   lesson ([`sounds.md`](./sounds.md#a-sounds-lesson-t-55)).
@@ -827,8 +864,7 @@ already worked that out; it is for `find_patterns` to rank by, and `get_panel` l
 
 **Left to the learner**, each with its reason in `PAGE_CONTROLS`: saving, sharing, publishing, renaming, deleting and
 reporting; signing in; the sound's switch and MIDI, which a browser gives only to a person's press; choosing a library
-patch or pattern, or another synth; Undo and Redo; the wheels; drums, metronome and count-in, which it is told about but
-has no action for yet; part B, conditions, mod lanes and Fill; and how the page is drawn (Hardware or Outline, zoom, full
+patch or pattern, or another synth; Undo and Redo; the wheels; what notes played do, the arp among it; Fill; and how the page is drawn (Hardware or Outline, zoom, full
 screen, the piano, the harmonics, the magnifier, help).
 
 - **Checked twice.** The tool holds the model to `PageActionsSchema`, and the page reads the result with it again
@@ -840,7 +876,7 @@ screen, the piano, the harmonics, the magnifier, help).
   has pressed Undo or changed the panel. The turn's last offer is the one that stands, and the button waits for the turn
   to end.
 - **Its Undo is a designed sound's** (`undoable` in `synth-page.tsx`): the panel, the lesson, where the patch came from,
-  and the effects rack, drums and Count-in where choosing the patch reset them. The effects the same press set go back too;
+  the pattern, and the effects rack, drums and Count-in where choosing the patch reset them. The effects the same press set go back too;
   ones set since stay. It is offered while the panel still shows what the button put there. The panel's own history starts
   again only when the Undo brings back a different patch, not after a Restore.
 - **A step is of the lesson it was offered for.** Open another patch and the offer says so instead.

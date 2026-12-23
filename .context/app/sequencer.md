@@ -666,6 +666,15 @@ was loaded as. A new pattern goes through `load` as a library riff does, unsaved
 tempo knob's tempo. `edit` and `load` return the pattern now held (null when refused or, for `edit`, unchanged), and
 the tutor's Undo is the module's `undo`. From `lg` up applying it opens the module.
 
+It can write all a pattern holds: both parts, the chain, conditions, mod lanes and effects, with this module's own tools
+as shortcuts (t-441). It writes an arpeggio as steps, since the arp needs held keys and is not saved. A pattern may come
+with effects and a beat: Apply sets the rack and the drums, and the tutor's Undo puts them back. The module's Undo takes
+back the pattern alone.
+
+A patch put on from the chat (a design, a library card, the Default patch) brings its own riff. `keep()` holds what was
+in the sequencer before, name and Undo steps included, and the chat's Undo hands it to `putBack()`, which does nothing
+if the user has changed the pattern since.
+
 ## The sequencer synths' own buttons
 
 A synth whose sequencer runs in its own engine (the Subharmonicon) is not mapped onto this one: the app's transport
@@ -977,7 +986,7 @@ The bar is always four beats from the pattern's first step, whatever the loop's 
 (t-277; the Metronome is left be). The page calls `backing.newPatch()` where a patch is picked (a library sound, a tutor design, one of your sounds, a shared sound opened), not when what is open changes, so a reload, the stored or account panel arriving, or another tab keeps what was chosen. Where a pattern came from the library, `LoadedPattern.inspiredBy` carries
 its Inspired by for Match, when that is a genre or an artist (`styleWordsOf`: a work's title or a synth's name says
 nothing of a style); the sound's own riff goes by its default pattern's, which the catalogue sends as
-`defaultPattern.style`.
+`defaultPattern.style`. The tutor sets all three with `choose_drums` ([`tutor.md`](./tutor.md#drums)).
 
 ## The effects a pattern brings
 
@@ -995,5 +1004,6 @@ patch comes with effects of its own.
   `lib/app/synths/default-patch.ts`), so the same rule holds: a reload, the account's copy arriving or another tab is
   no patch chosen, and the rack stays as it was. The visitor can still turn the rack on and set it for the patch in
   front of them; the next patch chosen replaces that.
-- A pattern opened in the sequencer's picker over the same sound does not move the rack: only a patch chosen does.
+- A pattern opened in the sequencer's picker over the same sound does not move the rack: only a patch chosen does, or a pattern of the tutor's that names effects, as it is
+  applied.
 - The drums, count-in and metronome never pass through it ([Playing along](#playing-along-count-in-metronome-and-drums)).

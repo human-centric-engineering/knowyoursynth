@@ -114,8 +114,8 @@ import {
   type MidiOut,
 } from '@/components/app/sequencer/use-midi-out';
 import type { ClockIn } from '@/components/app/sequencer/use-clock-in';
-import { DRUM_CHOICES, type Backing } from '@/components/app/sequencer/use-backing';
-import { DRUM_BEATS, drumBeat } from '@/lib/app/sequencer/drums';
+import type { Backing } from '@/components/app/sequencer/use-backing';
+import { DRUM_BEATS, DRUM_CHOICES, drumBeat } from '@/lib/app/sequencer/drums';
 import type { MidiPortInfo } from '@/components/app/synth/use-midi';
 import { noteInOctave, type StepButton } from '@/components/app/sequencer/panel-buttons';
 import { HelpButton } from '@/components/app/synth/bar-controls';

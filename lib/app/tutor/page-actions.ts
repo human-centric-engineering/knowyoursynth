@@ -141,9 +141,8 @@ const HELP = 'The page’s own help, which the tutor answers in its own words.';
 const LIBRARY = 'The tutor cannot open a library patch or pattern yet.';
 const ACCOUNT = 'Keeps, shares or removes something of the visitor’s, so the visitor presses it.';
 const DEVICE = 'Asks the browser for a permission or a device, which only the visitor can give.';
-const BACKING = 'The tutor is told how it is set, and has no action to change it yet.';
-const NOT_YET = 'propose_pattern cannot write it yet.';
-const KEYS = 'How notes the visitor plays go into the pattern.';
+const KEYS =
+  'How notes the visitor plays go into the pattern. An arp plays the keys they hold, so the tutor writes one as steps.';
 const PATTERN = 'propose_pattern';
 const CHANGE = 'propose_panel_change';
 
@@ -452,16 +451,21 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
     in: 'sequencer',
     what: 'Part B, conditions and mod lanes',
     names: ['Edit part A', 'Add part B', 'Condition', 'Mod lane'],
-    user: NOT_YET,
+    tool: PATTERN,
   },
   {
     in: 'sequencer',
     what: 'What plays along',
     names: ['Count-in', 'Metronome', 'Drums'],
-    user: BACKING,
+    tool: 'choose_drums',
   },
   { in: 'sequencer', what: 'Fill', names: ['Fill'], user: 'Held while a pattern plays, by hand.' },
-  { in: 'sequencer', what: 'What notes played do', names: ['Keys'], user: KEYS },
+  {
+    in: 'sequencer',
+    what: 'What notes played do, the arp among it',
+    names: ['Keys'],
+    user: KEYS,
+  },
   { in: 'sequencer', what: 'MIDI out', names: ['Connect MIDI'], user: DEVICE },
   {
     in: 'sequencer',

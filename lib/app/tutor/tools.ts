@@ -4,11 +4,12 @@
  * `functionDefinition`, so the row the model is shown and the class that runs cannot disagree.
  *
  * The panel and pattern tools read what the stream route passed as `entityContext` and only propose; `show_on_panel` only
- * points; `use_page` asks the page for one of a closed list of actions; `get_unusual_notes` reads the catalogue, as
+ * points; `use_page` asks the page for one of a closed list of actions, and `choose_drums` for its drums; `get_unusual_notes` reads the catalogue, as
  * `explain_signal` does for a lesson's step titles; `find_sounds` and `find_patterns` search the app's own library,
  * `search_databank` the databank, and `web_search` asks Brave. None writes anything. Two read anything about the caller:
  * `web_search` their daily allowance, which each search counts against, and `find_sounds` only whether there is one.
  */
+import { ChooseDrumsCapability } from '@/lib/app/tutor/choose-drums';
 import { DescribeSynthCapability } from '@/lib/app/tutor/describe-synth';
 import { DesignSoundCapability } from '@/lib/app/tutor/design-sound';
 import { ExplainSignalCapability } from '@/lib/app/tutor/explain-signal';
@@ -37,6 +38,7 @@ export const TUTOR_TOOLS = [
   new DesignSoundCapability(),
   new GetPatternCapability(),
   new ProposePatternCapability(),
+  new ChooseDrumsCapability(),
   new SearchDatabankCapability(),
   new WebSearchCapability(),
 ] as const;

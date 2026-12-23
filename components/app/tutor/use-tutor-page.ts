@@ -15,7 +15,7 @@
  */
 
 import { useCallback, useEffect, useRef } from 'react';
-import { samePanel } from '@/components/app/tutor/apply';
+import { drumsSaid, samePanel, type DrumsSet } from '@/components/app/tutor/apply';
 import { actionSaid, withEffects } from '@/components/app/tutor/page-actions';
 import type { RackFx } from '@/lib/app/synths/audio/fx';
 import type { Pattern } from '@/lib/app/sequencer/pattern';
@@ -70,6 +70,7 @@ export interface PageParts {
   /** Returns the pattern the sequencer then holds, or null when it did not change. */
   setTempo: (bpm: number) => Pattern | null;
   setFx: (fx: RackFx) => void;
+  setBacking: (to: DrumsSet) => void;
 
   /** The panel each would leave, or null where there is nothing to put on. */
   target: (a: ReplaceAction) => PanelState | null;
@@ -118,6 +119,8 @@ export interface TutorPage {
     a: Exclude<PageAction, ReplaceAction>,
     o?: { lit?: boolean; answer?: string }
   ) => { said: string; pattern?: Pattern };
+  /** Sets the drums, metronome and count-in, any of them, and returns the line that says so. */
+  setDrums: (to: DrumsSet) => string;
   /** Replaces the patch: only ever from the visitor's press. */
   /** `settle`: what else the same press did is done, and is the Undo's to take back too. */
   replace: (a: ReplaceAction) => { after: PanelState; undo: () => void; settle: () => void } | null;
@@ -359,6 +362,14 @@ export function useTutorPage(parts: PageParts): TutorPage {
           break;
       }
       return { said: actionSaid(a, p.fx()), ...(pattern ? { pattern } : {}) };
+    },
+    setDrums: (to) => {
+      p.setBacking(to);
+      const said: string[] = [];
+      if (to.drums) said.push(drumsSaid(to.drums, p.backing.match?.beat));
+      if (to.metronome !== undefined) said.push(`Metronome ${to.metronome ? 'on' : 'off'}`);
+      if (to.countIn !== undefined) said.push(`Count-in ${to.countIn ? 'on' : 'off'}`);
+      return said.join(', ');
     },
     replace: (a) => {
       const after = blocked(a) ? null : p.target(a);

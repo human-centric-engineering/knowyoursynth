@@ -1210,6 +1210,7 @@ const SEAM_DEFAULTS: SeamDefault[] = [
         'design_sound',
         'get_pattern',
         'propose_pattern',
+        'choose_drums',
         'search_databank',
         'web_search',
       ]);

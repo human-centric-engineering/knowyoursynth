@@ -105,14 +105,20 @@ export const TUTOR_TOOL_ROWS: Record<
   get_pattern: {
     name: 'Tutor: read the pattern',
     description:
-      'Reads the pattern open in the sequencer, as the tutor route passed it, as its settings and one line per step that holds notes. Read-only.',
+      'Reads the pattern open in the sequencer, as the tutor route passed it, as its settings, one line per step that holds notes and one per mod lane. Read-only.',
     executionHandler: 'GetPatternCapability',
   },
   propose_pattern: {
     name: 'Tutor: propose a pattern',
     description:
-      'Proposes a pattern for the sequencer, new or an edit to the open one, checked against the pattern rules. The learner applies it; the tool changes nothing.',
+      'Proposes a pattern for the sequencer, new or an edit to the open one: steps, two parts, mod lanes, effects and a beat, checked against the pattern rules and the synth. The learner applies it; the tool changes nothing.',
     executionHandler: 'ProposePatternCapability',
+  },
+  choose_drums: {
+    name: 'Tutor: choose the drums',
+    description:
+      'Sets the beat that plays along with the pattern, one of the sequencer’s sixteen, Match or off, and the metronome and count-in, on the learner’s page. It saves nothing on the server.',
+    executionHandler: 'ChooseDrumsCapability',
   },
   search_databank: {
     name: 'Tutor: search the databank',
@@ -135,6 +141,8 @@ const unit: SeedUnit = {
     '../../../lib/app/synths/contract.ts',
     // propose_pattern's definition advertises the pattern model's limits and lists.
     '../../../lib/app/sequencer/pattern.ts',
+    // choose_drums and propose_pattern list the beats.
+    '../../../lib/app/sequencer/drums.ts',
     '../../../lib/app/bank/read.ts',
     // search_databank, find_sounds and find_patterns advertise its MAX_QUERY_LENGTH.
     '../../../lib/app/bank/search.ts',

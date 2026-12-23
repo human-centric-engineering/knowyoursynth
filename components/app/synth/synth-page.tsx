@@ -55,7 +55,7 @@ import { useSession } from '@/lib/auth/client';
 import type { PublicSound, UserSoundDetail } from '@/lib/app/sounds/data';
 import type { PublicPattern } from '@/lib/app/patterns/data';
 import { styleWordsOf } from '@/lib/app/sequencer/drums';
-import { MAX_BPM, MIN_BPM, type Pattern } from '@/lib/app/sequencer/pattern';
+import { MAX_BPM, MIN_BPM } from '@/lib/app/sequencer/pattern';
 import { lessonPreset } from '@/lib/app/sounds/lesson';
 import {
   START_STEP,
@@ -279,6 +279,7 @@ import { logger } from '@/lib/logging';
 import { Tour } from '@/components/app/synth/tour';
 import type { TutorDesign } from '@/components/app/tutor/apply';
 import { TutorPanel } from '@/components/app/tutor/tutor-panel';
+import type { TutorHost } from '@/components/app/tutor/use-tutor-chat';
 import type { LibraryHost } from '@/components/app/tutor/use-library-cards';
 import { useTutorPage } from '@/components/app/tutor/use-tutor-page';
 import type { ReplaceAction } from '@/lib/app/tutor/page-actions';
@@ -1917,9 +1918,14 @@ function Synth({
   const openSoundId = openSound?.id ?? null;
   const soundPatternId = openSound?.patternId ?? null;
   const patternFor = useRef<string | null>(null);
+  /** The sound a tutor's Undo is putting back with the pattern it had open, which is not read again over it. */
+  const patternBack = useRef<string | null>(null);
   useEffect(() => {
     const sameSound = patternFor.current === openSoundId;
     patternFor.current = openSoundId;
+    const back = patternBack.current;
+    patternBack.current = null;
+    if (back !== null && back === openSoundId) return undefined;
     // On a shared pattern's page the sequencer is there for that pattern, as the riff above is not passed to it.
     if (sharedPattern) return undefined;
     if (!soundPatternId || (sameSound && seqLoadedId.current === soundPatternId)) return undefined;
@@ -2567,15 +2573,21 @@ function Synth({
     unnamed.current = { designed, sibling, sharedPanel };
   });
   // Makes a change to the patch on the panel, and its Undo: puts back the sound, its lesson and step, one shared or
-  // carried here, and the rack, drums and Count-in where choosing the patch reset them, unless the visitor has set them
-  // since. `settle` counts what is on the rack now as the change's own.
+  // carried here, the pattern its riff took the place of, and the rack, drums and Count-in where choosing the patch reset
+  // them. The visitor's own changes since stand: to the rack, drums and Count-in; a pattern they have changed gives way
+  // to the riff of the patch put back, as to any patch's, and is one Undo away in the sequencer. `settle` counts what is
+  // on the rack and in the sequencer now as the change's own.
   const undoable = (change: () => void) => {
     const before = { sess: stored, designed, sibling, sharedPanel, carryNote };
     const set = { fx: fxNow.current, drums: backing.drums, countIn: backing.countIn };
+    const kept = seq.keep();
+    // One of theirs plays its own pattern, which is read as it opens unless something else is put back in its place.
+    const keptOverRiff = !!seqLoaded || seq.edited;
     lastChosen.current = null;
     change();
     const chosen = lastChosen.current as ChosenPatch | null;
     let left = fxNow.current;
+    let edits = kept.edits;
     const undo = () => {
       openSeq.current++;
       const now = unnamed.current;
@@ -2592,12 +2604,21 @@ function Synth({
         now.designed !== before.designed ||
         now.sibling?.key !== before.sibling?.key ||
         !now.sharedPanel !== !before.sharedPanel;
+      const back = seq.putBack(kept, edits);
+      if (back && keptOverRiff && before.sess.soundId !== storedRef.current.soundId)
+        patternBack.current = before.sess.soundId;
       glide(() => before.sess, { fresh: another });
       const rack = JSON.stringify(fxNow.current);
       if (rack === JSON.stringify(left) && rack !== JSON.stringify(set.fx)) changeRack(set.fx);
       if (chosen) backing.undoNewPatch(set, chosen.drums);
     };
-    return { undo, settle: () => void (left = fxNow.current) };
+    return {
+      undo,
+      settle: () => {
+        left = fxNow.current;
+        edits = seq.edits();
+      },
+    };
   };
   // A sound the tutor designed opens as choosing a library sound does, with its own lesson in the Lesson panel. The
   // tutor's Undo is handed what puts back everything that was on the panel before, its lesson and step included.
@@ -2659,24 +2680,34 @@ function Synth({
   );
   // A pattern the learner applied from the tutor lands as an edit in the sequencer would, so its own Undo takes it back
   // too, and the tutor's Undo is that Undo. A new one opens as a riff from the library does, so the saved pattern that
-  // was open is not saved over with it, and on a synth with a tempo knob it plays at the knob's tempo. From `lg` up the
-  // module opens to show it; below, its sheet would cover the tutor's, so it waits for the button.
+  // was open is not saved over with it, and on a synth with a tempo knob it plays at the knob's tempo. The effects it
+  // names go on the rack as a chosen patch's do, and its beat on the drums: the tutor's Undo puts those back as well,
+  // but for any set since. From `lg` up the module opens to show it; below, its sheet would cover the tutor's, so it
+  // waits for the button.
   const { edit: seqEdit, load: seqLoad, undo: seqUndo } = seq;
-  const setTutorPattern = useCallback(
-    (p: Pattern, o: { blank: boolean }) => {
-      const held = o.blank
-        ? seqLoad(p, { id: null, name: TUTOR_PATTERN_NAME }, { countIn: false })
-        : seqEdit(p);
-      if (!held) return null;
-      if (!small) {
-        // Brought into view under the panel, to show the tutor's pattern.
-        revealRack();
-        setSeqOpen(true);
-      }
-      return { held, undo: seqUndo };
-    },
-    [seqEdit, seqLoad, seqUndo, small, revealRack]
-  );
+  const setTutorPattern: TutorHost['setPattern'] = (p, o) => {
+    const held = o.blank
+      ? seqLoad(p, { id: null, name: TUTOR_PATTERN_NAME }, { countIn: false })
+      : seqEdit(p);
+    if (!held) return null;
+    const rack = fxNow.current;
+    if (o.fx !== undefined) changeRack(rackForPatch(rack, o.fx));
+    const set = JSON.stringify(fxNow.current);
+    const drumsBack = o.drums ? backing.change({ drums: o.drums }) : null;
+    if (!small) {
+      // Brought into view under the panel, to show the tutor's pattern.
+      revealRack();
+      setSeqOpen(true);
+    }
+    return {
+      held,
+      undo: () => {
+        seqUndo();
+        if (o.fx !== undefined && JSON.stringify(fxNow.current) === set) changeRack(rack);
+        drumsBack?.();
+      },
+    };
+  };
   const tutorPanel = useMemo(
     () => ({ values: stored.values, cables: stored.cables }),
     [stored.values, stored.cables]
@@ -3553,7 +3584,12 @@ function Synth({
       : tempoBpm !== null
         ? 'This synth’s own tempo knob sets the tempo. Turn it on the panel.'
         : null,
-    backing: { drums: backing.drums, metronome: backing.metronome, countIn: backing.countIn },
+    backing: {
+      drums: backing.drums,
+      metronome: backing.metronome,
+      countIn: backing.countIn,
+      match: backing.matched,
+    },
     fx: () => fxNow.current,
     show: {
       routing: (on) => (on === routingOn ? setRoutingOn(on) : flipPanel(on)),
@@ -3579,6 +3615,7 @@ function Synth({
     setOctave,
     setTempo: (bpm) => seq.edit((p) => ({ ...p, bpm }), { group: 'bpm' }),
     setFx: changeRack,
+    setBacking: backing.change,
     target: tutorTarget,
     replace: (a) =>
       undoable(() => {

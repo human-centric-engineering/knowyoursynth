@@ -34,14 +34,23 @@ import {
 } from '@/lib/app/synths/lib/patch';
 import { CablePairSchema, checkCables, checkSettings } from '@/lib/app/synths/validate';
 import type { CablePair, ControlValues, Preset, SynthDef } from '@/lib/app/synths/contract';
+import {
+  drumBeat,
+  DRUM_CHOICES,
+  type DrumBeatId,
+  type DrumChoice,
+} from '@/lib/app/sequencer/drums';
 import { patternLength, type Pattern } from '@/lib/app/sequencer/pattern';
 import {
   PatternEditSchema,
   applyPatternEdit,
+  editFx,
   patternEditKeys,
   type PatternEdit,
 } from '@/lib/app/tutor/pattern-edit';
+import { laneControl } from '@/lib/app/sequencer/lanes';
 import {
+  chainLabel,
   DIRECTION_LABELS,
   ROOT_NAMES,
   SCALE_LABELS,
@@ -51,6 +60,7 @@ import {
 export const PROPOSE_TOOL = 'propose_panel_change';
 export const DESIGN_TOOL = 'design_sound';
 export const PATTERN_TOOL = 'propose_pattern';
+export const DRUMS_TOOL = 'choose_drums';
 
 /** A change to the panel: controls to set, cables to plug in and to take out. */
 export interface Proposal {
@@ -242,14 +252,19 @@ export interface PatternProposal {
 
 const PatternResultSchema = z.object({
   success: z.literal(true),
-  data: z.object({ edit: z.unknown() }),
+  data: z.object({
+    edit: z.unknown(),
+    synth: z.object({ id: z.string(), version: z.number() }).nullable(),
+  }),
 });
 
 /**
  * A `propose_pattern` result as the pattern it makes from `basis` (the pattern the turn sent), or null when it is not
- * one: not that tool, refused, or an edit that does not make a pattern from this basis.
+ * one: not that tool, refused, for another synth or definition version, or an edit that does not make a pattern from this
+ * basis on this synth.
  */
 export function readPatternProposal(
+  def: SynthDef,
   slug: string,
   result: unknown,
   basis: Pattern | null
@@ -257,15 +272,39 @@ export function readPatternProposal(
   if (slug !== PATTERN_TOOL) return null;
   const parsed = PatternResultSchema.safeParse(result);
   if (!parsed.success) return null;
+  const { synth } = parsed.data.data;
+  if (synth && (synth.id !== def.id || synth.version !== def.version)) return null;
   const edit = PatternEditSchema.safeParse(parsed.data.data.edit);
   if (!edit.success) return null;
-  const made = applyPatternEdit(basis, edit.data);
+  const made = applyPatternEdit(basis, edit.data, def);
   return made.ok ? { edit: edit.data, pattern: made.pattern } : null;
 }
 
+const DrumsResultSchema = z.object({
+  success: z.literal(true),
+  data: z.object({
+    set: z
+      .object({
+        drums: z.enum(DRUM_CHOICES).optional(),
+        metronome: z.boolean().optional(),
+        countIn: z.boolean().optional(),
+      })
+      .strict(),
+  }),
+});
+/** What plays along, as much of it as the tutor sets. */
+export type DrumsSet = z.infer<typeof DrumsResultSchema>['data']['set'];
+
+/** What a `choose_drums` result sets, or null: another tool's, refused, one that sets nothing, or not on the list. */
+export function readDrums(slug: string, result: unknown): DrumsSet | null {
+  if (slug !== DRUMS_TOOL) return null;
+  const parsed = DrumsResultSchema.safeParse(result);
+  return parsed.success && Object.keys(parsed.data.data.set).length ? parsed.data.data.set : null;
+}
+
 /** The proposal made again from the open pattern as it now is, the edit unchanged; as it was when it no longer fits. */
-export function remadeFrom(p: PatternProposal, basis: Pattern): PatternProposal {
-  const made = applyPatternEdit(basis, p.edit);
+export function remadeFrom(def: SynthDef, p: PatternProposal, basis: Pattern): PatternProposal {
+  const made = applyPatternEdit(basis, p.edit, def);
   return made.ok ? { ...p, pattern: made.pattern } : p;
 }
 
@@ -273,8 +312,26 @@ export function remadeFrom(p: PatternProposal, basis: Pattern): PatternProposal 
 export const patternLabel = (p: PatternProposal): string =>
   p.edit.start === 'blank' ? 'Load into the sequencer' : 'Apply to the pattern';
 
-/** The proposal one line per thing it does, for the chip: the pattern's shape, the settings it sets, the steps it writes. */
-export function patternRows(p: PatternProposal): string[] {
+const FX_UNITS = ['drive', 'chorus', 'delay', 'reverb'] as const;
+const SHORTCUT_ROWS: Record<PatternEdit['shortcuts'][number]['do'], string> = {
+  euclid: 'a Euclidean rhythm',
+  rotate: 'steps rotated',
+  reverse: 'steps reversed',
+  octave: 'an octave shift',
+  degree: 'notes moved along the scale',
+  copy: 'steps repeated',
+};
+
+/** A choice of drums as a line says it. `match` is what Match picks, where that is known. */
+export function drumsSaid(d: DrumChoice, match?: DrumBeatId | null): string {
+  if (d === 'off') return 'Drums off';
+  if (d !== 'auto') return `Drums: ${drumBeat(d).name}`;
+  if (match === undefined) return 'Drums: Match';
+  return `Drums: Match (${match ? drumBeat(match).name : 'no beat for this style'})`;
+}
+
+/** The proposal one line per thing it does, for the chip: what it sets, what it writes, and what is set with it. */
+export function patternRows(def: SynthDef, p: PatternProposal): string[] {
   const { edit, pattern } = p;
   const rows: string[] = [];
   if (edit.start === 'blank')
@@ -302,6 +359,32 @@ export function patternRows(p: PatternProposal): string[] {
     });
     rows.push(`Writes ${edit.steps.length === 1 ? 'step' : 'steps'} ${parts.join('; ')}`);
   }
+  if (edit.shortcuts.length) {
+    const did = [...new Set(edit.shortcuts.map((x) => SHORTCUT_ROWS[x.do]))].join(', ');
+    rows.push(did.charAt(0).toUpperCase() + did.slice(1));
+  }
+  if (edit.partB === 'copy') rows.push('Part B: from part A');
+  else if (edit.partB === 'blank') rows.push('Part B: new');
+  else if (edit.partB) rows.push('Takes part B off');
+  if (edit.partB || edit.chain !== undefined)
+    rows.push(`Plays ${chainLabel(pattern.chain)}, one a loop`);
+  const lanes = (removed: boolean) => [
+    ...new Set(
+      edit.lanes
+        .filter((l) => !!l.remove === removed)
+        .map((l) => {
+          const c = laneControl(def, l.control);
+          return c ? displayName(def, c) : l.control;
+        })
+    ),
+  ];
+  const [moves, still] = [lanes(false), lanes(true)];
+  if (moves.length) rows.push(`Moves ${moves.join(', ')}`);
+  if (still.length) rows.push(`Takes off ${plural(still.length, 'lane')}: ${still.join(', ')}`);
+  const fx = editFx(edit);
+  if (fx) rows.push(`Effects: ${FX_UNITS.filter((u) => fx[u]).join(', ')}`);
+  else if (fx === null) rows.push('Effects off');
+  if (edit.drums) rows.push(drumsSaid(edit.drums));
   return rows;
 }
 

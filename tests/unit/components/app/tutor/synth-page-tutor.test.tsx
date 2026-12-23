@@ -25,18 +25,20 @@ import { getSynthDef } from '@/lib/app/synths/defs';
 import { loadSynthDef } from '@/lib/app/synths/defs/load';
 import { DesignSoundCapability } from '@/lib/app/tutor/design-sound';
 import { ProposePanelChangeCapability } from '@/lib/app/tutor/propose-panel-change';
+import { ChooseDrumsCapability } from '@/lib/app/tutor/choose-drums';
 import { ProposePatternCapability } from '@/lib/app/tutor/propose-pattern';
 import type { Pattern } from '@/lib/app/sequencer/pattern';
 import { TUTOR_ERRORS } from '@/components/app/tutor/use-tutor-chat';
 import { OWN_KNOWLEDGE } from '@/components/app/tutor/sources';
 import type { DatabankSearchData } from '@/lib/app/tutor/search-databank';
+import type { PageState } from '@/lib/app/tutor/page-state';
 import type { TutorSource } from '@/lib/app/tutor/sources';
 import type { WebSearchData } from '@/lib/app/tutor/web-search';
 import { MAX_TUTOR_MESSAGE_CHARS } from '@/lib/app/tutor/request';
 import type { CatalogueSound, CatalogueSynth, SynthDetail } from '@/lib/app/catalogue/read';
 import type { UserSoundDetail } from '@/lib/app/sounds/data';
 import type { CablePair, ControlValues } from '@/lib/app/synths/contract';
-import { darkBassDesign, panelContext } from '@/tests/helpers/tutor';
+import { darkBassDesign, panelContext, testPattern } from '@/tests/helpers/tutor';
 import { openSide, stepShown, tallScreen } from '@/tests/helpers/synth-side';
 
 const { router, engine, auth, api } = vi.hoisted(() => ({
@@ -171,6 +173,7 @@ interface TurnBody {
   synthId: string;
   panel: { values: ControlValues; cables: CablePair[] };
   pattern?: Pattern;
+  page?: PageState;
   message: string;
   conversationId?: string;
 }
@@ -230,6 +233,30 @@ function answer(frames: (body: TurnBody) => Promise<Event[]> | Event[]) {
     return okResponse(s.body);
   });
 }
+
+const patternTool = new ProposePatternCapability();
+const drumsTool = new ChooseDrumsCapability();
+/** The two sequencer tools' results for what a turn sent. */
+const patternContext = (body: TurnBody) =>
+  panelContext(def, { ...body.panel, pattern: body.pattern, page: body.page });
+const patternResult = async (body: TurnBody, args: unknown) => ({
+  type: 'capability_result',
+  capabilitySlug: 'propose_pattern',
+  result: await patternTool.execute(patternTool.validate(args), patternContext(body)),
+});
+const drumsResult = async (body: TurnBody, args: unknown) => ({
+  type: 'capability_result',
+  capabilitySlug: 'choose_drums',
+  result: await drumsTool.execute(drumsTool.validate(args), patternContext(body)),
+});
+/** Each turn's results in order; the turns after them just answer. */
+const answerInTurn = (...turns: ((body: TurnBody) => Promise<Event>)[]) => {
+  let n = 0;
+  answer(async (body) => {
+    const turn = turns[n++];
+    return [start, ...(turn ? [await turn(body)] : [{ type: 'content', delta: 'Sure.' }]), done];
+  });
+};
 
 const start = { type: 'start', conversationId: CONVERSATION_ID, messageId: 'msg-1' };
 const done = { type: 'done' };
@@ -553,7 +580,6 @@ describe('a proposal', () => {
 // ── a pattern (t-84) ─────────────────────────────────────────────────────────
 
 describe('a pattern', () => {
-  const patternTool = new ProposePatternCapability();
   /** "Make the end busier": the last step of the pattern the turn sent gets a note. The turns after it just answer. */
   const busier = () => {
     let turns = 0;
@@ -658,6 +684,183 @@ describe('a pattern', () => {
     await ask('And now?');
     await waitFor(() => expect(sentBodies()).toHaveLength(2));
     expect(sentPattern(1)).toEqual(before);
+  });
+
+  /** Two parts, a lane, effects and a beat, as one proposal. */
+  const layered = {
+    start: 'open',
+    partB: 'copy',
+    chain: 'AAAB',
+    steps: [{ step: 1, part: 'B', notes: [{ note: 41, gate: 1 }] }],
+    lanes: [{ control: 'filter.cutoff', ramp: { from: -3, to: 3 } }],
+    fx: { delay: { time: 0.4, feedback: 0.3, mix: 0.2 } },
+    drums: 'electro',
+  };
+  const apply = async () =>
+    fireEvent.click(await within(tutor()).findByRole('button', { name: 'Apply to the pattern' }));
+  const undo = () => fireEvent.click(within(tutor()).getByRole('button', { name: 'Undo' }));
+  const next = async (n: number) => {
+    await ask('And now?');
+    await waitFor(() => expect(sentBodies()).toHaveLength(n + 1));
+    return sentBodies()[n];
+  };
+
+  it('applies two parts, a lane, effects and a beat at once, and Undo puts all of it back (t-441)', async () => {
+    answerInTurn((body) => patternResult(body, layered));
+    page();
+    await ask('Two parts, with movement and drums');
+    const chip = await within(tutor()).findByText('Drums: Electro');
+    expect(chip).toBeTruthy();
+    expect(within(tutor()).getByText('Effects: delay')).toBeTruthy();
+    expect(within(tutor()).getByText(/^Moves .*cutoff/i)).toBeTruthy();
+    const before = sentBodies()[0];
+    expect(before.page?.backing.drums).not.toBe('electro');
+
+    await apply();
+    const during = await next(1);
+    expect(during.pattern?.chain).toEqual([0, 0, 0, 1]);
+    expect(during.pattern?.lanes).toEqual(['filter.cutoff']);
+    expect(during.pattern?.parts[1].steps[0].notes).toEqual([{ note: 41, gate: 1 }]);
+    expect(during.page?.backing.drums).toBe('electro');
+    expect(during.page?.effects).toMatchObject({ on: true, delay: { on: true, time: 0.4 } });
+
+    undo();
+    const after = await next(2);
+    expect(after.pattern).toEqual(before.pattern);
+    expect(after.page?.backing).toEqual(before.page?.backing);
+    expect(after.page?.effects).toEqual(before.page?.effects);
+  });
+
+  it('leaves drums chosen since the pattern went on, when it is undone (t-441)', async () => {
+    answerInTurn(
+      (body) => patternResult(body, layered),
+      (body) => drumsResult(body, { drums: 'off', metronome: true })
+    );
+    page();
+    await ask('With drums');
+    await apply();
+    await next(1);
+    expect(await within(tutor()).findByText('Drums off, Metronome on')).toBeTruthy();
+    undo();
+    const after = await next(2);
+    expect(after.pattern).toEqual(sentBodies()[0].pattern);
+    expect(after.page?.backing).toMatchObject({ drums: 'off', metronome: true });
+  });
+
+  it('sets drums as they are chosen, and nothing for a beat that is not listed (t-441)', async () => {
+    answerInTurn(
+      (body) => drumsResult(body, { drums: 'electro', countIn: true }),
+      async () => ({
+        type: 'capability_result',
+        capabilitySlug: 'choose_drums',
+        result: { success: true, data: { set: { drums: 'polka' } } },
+      })
+    );
+    page();
+    await ask('Add drums');
+    expect(await within(tutor()).findByText('Drums: Electro, Count-in on')).toBeTruthy();
+    expect((await next(1)).page?.backing).toMatchObject({ drums: 'electro', countIn: true });
+    expect((await next(2)).page?.backing).toMatchObject({ drums: 'electro', countIn: true });
+  });
+
+  it('comes back with the patch when a design that took its place is undone (t-441)', async () => {
+    answerInTurn(
+      (body) => patternResult(body, layered),
+      async (body) => ({
+        type: 'capability_result',
+        capabilitySlug: 'design_sound',
+        result: await designFor(body),
+      })
+    );
+    page();
+    await ask('A pattern');
+    await apply();
+    const mine = await next(1);
+    await waitFor(() => expect(loadedName()).toBe('Dark round bass'));
+    // The design's own riff is in the sequencer.
+    const during = await next(2);
+    expect(during.pattern).not.toEqual(mine.pattern);
+
+    const undos = within(tutor()).getAllByRole('button', { name: 'Undo' });
+    fireEvent.click(undos[undos.length - 1]);
+    expect(loadedName()).toBe('Open bass');
+    const after = await next(3);
+    expect(after.pattern).toEqual(mine.pattern);
+    // With its own history: the sequencer's Undo goes on back to the riff.
+    const seqRegion = screen.getByRole('region', { name: 'Sequencer' });
+    fireEvent.click(within(seqRegion).getByRole('button', { name: 'Undo' }));
+    expect((await next(4)).pattern).toEqual(sentBodies()[0].pattern);
+  });
+
+  it('comes back to one of the user’s sounds as they had edited it, not read again (t-441)', async () => {
+    const mine = {
+      id: 'cmmine1',
+      synthId: 'model-d',
+      name: 'Night bass',
+      notes: null,
+      definitionVersion: def.version,
+      source: null,
+      basedOn: null,
+      fromTutor: false,
+      lesson: null,
+      visibility: 'private',
+      slug: null,
+      publishedAt: null,
+      tags: [],
+      unlisted: false,
+      patternId: 'cmpat1',
+      links: [],
+      playable: true,
+      createdAt: '2026-10-15T10:00:00.000Z',
+      updatedAt: '2026-10-15T10:00:00.000Z',
+      panel: { values: { ...def.init, 'filter.cutoff': 4 }, cables: [] },
+      problems: [],
+      fitted: null,
+    };
+    const rolling = {
+      id: 'cmpat1',
+      name: 'Rolling bass',
+      synthId: 'model-d',
+      steps: 16,
+      parts: 1,
+      pattern: testPattern(),
+      problems: [],
+      createdAt: '2026-10-22T10:00:00.000Z',
+      updatedAt: '2026-10-22T10:00:00.000Z',
+    };
+    const reads = () => api.get.mock.calls.filter(([p]) => p === '/api/v1/patterns/cmpat1').length;
+    api.get.mockImplementation(async (path: string) => {
+      if (path === '/api/v1/tutor/allowance') return ALLOWANCE;
+      if (path === '/api/v1/tutor/conversation') return { conversation: null };
+      if (path === '/api/v1/sounds') return [mine];
+      if (path === '/api/v1/sounds/cmmine1') return mine;
+      if (path === '/api/v1/patterns/cmpat1') return rolling;
+      throw new Error(`unexpected GET ${path}`);
+    });
+    answerInTurn(
+      (body) => patternResult(body, layered),
+      async (body) => ({
+        type: 'capability_result',
+        capabilitySlug: 'design_sound',
+        result: await designFor(body),
+      })
+    );
+    page();
+    openSide('Sounds');
+    const list = screen.getByRole('region', { name: 'My patches' });
+    fireEvent.click(await within(list).findByRole('button', { name: /Night bass/ }));
+    await waitFor(() => expect(reads()).toBe(1));
+    await ask('A pattern');
+    expect(sentBodies()[0].pattern).toEqual(testPattern());
+    await apply();
+    const edited = (await next(1)).pattern;
+    await waitFor(() => expect(loadedName()).toBe('Dark round bass'));
+
+    const undos = within(tutor()).getAllByRole('button', { name: 'Undo' });
+    fireEvent.click(undos[undos.length - 1]);
+    expect(loadedName()).toBe('Night bass');
+    expect((await next(2)).pattern).toEqual(edited);
+    expect(reads()).toBe(1);
   });
 });
 

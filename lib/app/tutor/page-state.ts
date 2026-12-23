@@ -6,7 +6,7 @@
  * name is the visitor's, or another person's, and is never sent.
  */
 import { z } from 'zod';
-import { DRUM_BEAT_IDS } from '@/lib/app/sequencer/drums';
+import { DRUM_BEAT_IDS, DRUM_CHOICES } from '@/lib/app/sequencer/drums';
 import { MAX_BPM, MIN_BPM } from '@/lib/app/sequencer/pattern';
 import { SoundFeaturesSchema } from '@/lib/app/patterns/suggest';
 import { SoundSlugSchema } from '@/lib/app/sounds/data';
@@ -45,9 +45,14 @@ export const PageStateSchema = z
     backing: z
       .object({
         /** `auto` picks the beat that suits the pattern. */
-        drums: z.enum(['off', 'auto', ...DRUM_BEAT_IDS]),
+        drums: z.enum(DRUM_CHOICES),
         metronome: on,
         countIn: on,
+        /** What Match picks for the open pattern, set to it or not, and what it went by; null for a style with none. */
+        match: z
+          .object({ beat: z.enum(DRUM_BEAT_IDS).nullable(), by: z.enum(['style', 'tempo']) })
+          .strict()
+          .optional(),
       })
       .strict(),
     effects: z

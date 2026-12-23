@@ -26,17 +26,15 @@ import { z } from 'zod';
 import { STORAGE_KEYS } from '@/components/app/synth/storage';
 import { useLocalStorage } from '@/lib/hooks/use-local-storage';
 import {
-  DRUM_BEAT_IDS,
+  DRUM_CHOICES,
   beatGrid,
   drumBeat,
   drumStyleFor,
   type DrumBeatId,
+  type DrumChoice,
   type DrumStyle,
 } from '@/lib/app/sequencer/drums';
 import type { Sequencer } from '@/components/app/sequencer/use-sequencer';
-
-export const DRUM_CHOICES = ['off', 'auto', ...DRUM_BEAT_IDS] as const;
-export type DrumChoice = (typeof DRUM_CHOICES)[number];
 
 const BackingPrefSchema = z.object({
   metronome: z.boolean(),
@@ -54,6 +52,8 @@ export interface Backing {
   setCountIn: (on: boolean) => void;
   drums: DrumChoice;
   setDrums: (d: DrumChoice) => void;
+  /** Sets any of the three at once, for the tutor. Returns what puts back each one still as this set it. */
+  change: (to: Partial<BackingPref>) => () => void;
   /** What Match picks for the pattern held now. */
   matched: DrumStyle;
   /** The beat that plays, or null for none. */
@@ -110,6 +110,16 @@ export function useBacking(
     setCountIn: (on) => setPref({ ...pref, countIn: on }),
     drums: pref.drums,
     setDrums: (d) => setPref({ ...pref, drums: d }),
+    change: (to) => {
+      const before = pref;
+      setPref((p) => ({ ...p, ...to }));
+      return () =>
+        setPref((p) => ({
+          metronome: p.metronome === to.metronome ? before.metronome : p.metronome,
+          countIn: p.countIn === to.countIn ? before.countIn : p.countIn,
+          drums: p.drums === to.drums ? before.drums : p.drums,
+        }));
+    },
     matched,
     beat,
     newPatch: (drums = 'auto') => setPref((p) => ({ ...p, drums, countIn: true })),

@@ -14,6 +14,7 @@ import {
   proposalLabel,
   proposalRows,
   readDesign,
+  readDrums,
   readPatternProposal,
   readProposal,
   samePanel,
@@ -21,6 +22,7 @@ import {
   type Proposal,
 } from '@/components/app/tutor/apply';
 import { ProposePatternCapability } from '@/lib/app/tutor/propose-pattern';
+import { applyPatternEdit } from '@/lib/app/tutor/pattern-edit';
 import { DesignSoundCapability } from '@/lib/app/tutor/design-sound';
 import { ProposePanelChangeCapability } from '@/lib/app/tutor/propose-panel-change';
 import type { CablePair, Control } from '@/lib/app/synths/contract';
@@ -287,27 +289,75 @@ describe('readPatternProposal (t-84)', () => {
   const edit = { start: 'open', steps: [{ step: 16, notes: [{ note: 39, gate: 1 }] }] };
 
   it("makes the tool's own result into the pattern, from the pattern the turn sent", async () => {
-    const p = readPatternProposal('propose_pattern', await resultFor(edit), open);
+    const p = readPatternProposal(modelD, 'propose_pattern', await resultFor(edit), open);
     expect(p?.pattern.parts[0].steps[15]).toEqual({ on: true, notes: [{ note: 39, gate: 1 }] });
     expect(p?.pattern.parts[0].steps.slice(0, 15)).toEqual(open.parts[0].steps.slice(0, 15));
     expect(p && patternLabel(p)).toBe('Apply to the pattern');
-    expect(p && patternRows(p)).toEqual(['Writes step 16']);
+    expect(p && patternRows(modelD, p)).toEqual(['Writes step 16']);
   });
 
   it('takes nothing from a refusal, another tool, or an edit the basis cannot take', async () => {
     const good = await resultFor(edit);
-    expect(readPatternProposal('propose_panel_change', good, open)).toBeNull();
+    expect(readPatternProposal(modelD, 'propose_panel_change', good, open)).toBeNull();
     expect(
-      readPatternProposal('propose_pattern', await resultFor({ start: 'open' }), open)
+      readPatternProposal(modelD, 'propose_pattern', await resultFor({ start: 'open' }), open)
     ).toBeNull();
     // made against a 16-step pattern, it does not fit an 8-step one
     const shorter = { ...open, parts: [{ steps: open.parts[0].steps.slice(0, 8) }] };
-    expect(readPatternProposal('propose_pattern', good, shorter)).toBeNull();
+    expect(readPatternProposal(modelD, 'propose_pattern', good, shorter)).toBeNull();
     // an edit of the open pattern, with none held
-    expect(readPatternProposal('propose_pattern', good, null)).toBeNull();
+    expect(readPatternProposal(modelD, 'propose_pattern', good, null)).toBeNull();
     // a result that does not carry an edit the schema takes
-    const forged = { success: true, data: { edit: { start: 'open', chain: [0, 1] } } };
-    expect(readPatternProposal('propose_pattern', forged, open)).toBeNull();
+    const synthOf = { id: modelD.id, version: modelD.version };
+    const forged = {
+      success: true,
+      data: { edit: { start: 'open', chain: [0, 1] }, synth: synthOf },
+    };
+    expect(readPatternProposal(modelD, 'propose_pattern', forged, open)).toBeNull();
+  });
+
+  it('makes the server’s pattern from the same edit: parts, chain, shortcuts, a lane, effects', async () => {
+    const full = {
+      start: 'open',
+      partB: 'copy',
+      chain: 'AAAB',
+      steps: [{ step: 13, notes: [{ note: 43, gate: 1 }], condition: '1:4' }],
+      shortcuts: [{ do: 'copy', first: 1, last: 4, to: 5 }],
+      lanes: [
+        { control: 'filter.cutoff', ramp: { from: -3, to: 3 } },
+        { control: '@wheel', part: 'B', values: [{ step: 2, value: 0.5 }] },
+      ],
+      fx: { delay: { time: 0.4, feedback: 0.3, mix: 0.2 } },
+      drums: 'electro',
+    };
+    const result = await resultFor(full);
+    if (!result.data) throw new Error(result.error?.message);
+    const onServer = applyPatternEdit(open, result.data.edit, modelD);
+    // As the page has it: through JSON, over the stream.
+    const p = readPatternProposal(
+      modelD,
+      'propose_pattern',
+      JSON.parse(JSON.stringify(result)),
+      open
+    );
+    expect(onServer.ok && p?.pattern).toEqual(onServer.ok && onServer.pattern);
+    expect(p?.pattern.parts).toHaveLength(2);
+    expect(p && patternRows(modelD, p)).toEqual([
+      'Writes step A 13',
+      'Steps repeated',
+      'Part B: from part A',
+      expect.stringMatching(/^Plays .*one a loop$/),
+      expect.stringMatching(/^Moves .*cutoff.*, .*wheel/i),
+      'Effects: delay',
+      'Drums: Electro',
+    ]);
+  });
+
+  it('takes no proposal checked against another synth or version', async () => {
+    const good = await resultFor(edit);
+    expect(readPatternProposal(pro1, 'propose_pattern', good, open)).toBeNull();
+    const older = { ...good, data: { ...good.data, synth: { id: modelD.id, version: -1 } } };
+    expect(readPatternProposal(modelD, 'propose_pattern', older, open)).toBeNull();
   });
 
   it('says what a new pattern is and which steps it writes, as runs', async () => {
@@ -318,13 +368,29 @@ describe('readPatternProposal (t-84)', () => {
       swing: 58,
       steps: [1, 2, 3, 4, 9, 17, 18].map((step) => ({ step, notes: [{ note: 40, gate: 1 }] })),
     });
-    const p = readPatternProposal('propose_pattern', result, open);
+    const p = readPatternProposal(modelD, 'propose_pattern', result, open);
     expect(p && patternLabel(p)).toBe('Load into the sequencer');
-    expect(p && patternRows(p)).toEqual([
+    expect(p && patternRows(modelD, p)).toEqual([
       'New pattern: 32 steps of 1/16 at 90 BPM',
       'Swing: 58',
       'Writes steps 1–4, 9, 17–18',
     ]);
     expect(stepRanges([5, 3, 4, 10])).toBe('3–5, 10');
+  });
+});
+
+describe('readDrums (t-441)', () => {
+  const result = (set: unknown) => ({ success: true, data: { set } });
+
+  it('takes a listed beat, and nothing that is not on the list or sets nothing', () => {
+    expect(readDrums('choose_drums', result({ drums: 'electro', countIn: true }))).toEqual({
+      drums: 'electro',
+      countIn: true,
+    });
+    expect(readDrums('choose_drums', result({ drums: 'polka' }))).toBeNull();
+    expect(readDrums('choose_drums', result({ drums: 'electro', volume: 1 }))).toBeNull();
+    expect(readDrums('choose_drums', result({}))).toBeNull();
+    expect(readDrums('use_page', result({ drums: 'electro' }))).toBeNull();
+    expect(readDrums('choose_drums', { success: false })).toBeNull();
   });
 });

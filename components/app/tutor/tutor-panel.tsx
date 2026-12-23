@@ -55,6 +55,7 @@ const SUGGESTIONS = [
   'How do I make it darker and rounder?',
   'Find me a warm pad to learn from',
   'Find a pattern that suits this sound',
+  'Write a two-part acid line that opens the filter, with drums',
   'Design a deep, wobbling dub bass',
   'Design a glassy bell with a long tail',
 ] as const;
@@ -359,7 +360,7 @@ function SignedInTutor({
               searches the app&apos;s library. What it finds is listed under the answer, and nothing
               loads until you press Load, which has an Undo. It can also write a pattern for the
               sequencer, or change the one you have (&ldquo;Make the second half busier&rdquo;),
-              which waits for you to apply it in the same way.
+              which waits for you to apply it in the same way, and it can choose the drums.
             </p>
             <p className="mt-2">
               Each question counts towards today&apos;s allowance, including one the tutor could not
@@ -436,7 +437,7 @@ function Message({
       {m.walkthrough && <WalkthroughChip message={m} chat={chat} />}
       {m.page && <PageActions message={m} chat={chat} />}
       {m.proposal && <ProposalChip message={m} chat={chat} def={def} />}
-      {m.pattern && <PatternChip message={m} chat={chat} />}
+      {m.pattern && <PatternChip message={m} chat={chat} def={def} />}
       {m.design && <DesignChip message={m} chat={chat} />}
       {m.found && (
         <ResultCards messageId={m.id} found={m.found} cards={cards} waiting={!!m.answering} />
@@ -609,10 +610,18 @@ function ProposalChip({
   );
 }
 
-function PatternChip({ message: m, chat }: { message: TutorMessage; chat: TutorChat }) {
+function PatternChip({
+  message: m,
+  chat,
+  def,
+}: {
+  message: TutorMessage;
+  chat: TutorChat;
+  def: SynthDef;
+}) {
   const p = m.pattern;
   if (!p) return null;
-  const rows = patternRows(p.change);
+  const rows = patternRows(def, p.change);
   const applied = !!p.applied;
   const waiting = !!m.answering;
   // Whether the sequencer still holds the pattern it was made from, the turn aside.
@@ -621,10 +630,10 @@ function PatternChip({ message: m, chat }: { message: TutorMessage; chat: TutorC
   return (
     <div className="mt-2 flex flex-col gap-1.5 rounded-md border border-(--kys-line) p-2">
       <ul className="font-mono text-[12px] text-(--kys-muted)">
-        {rows.slice(0, MAX_ROWS).map((r) => (
+        {/* All of them: one a kind of change, and Apply sets the effects and drums among them. */}
+        {rows.map((r) => (
           <li key={r}>{r}</li>
         ))}
-        {rows.length > MAX_ROWS && <li>and {rows.length - MAX_ROWS} more</li>}
       </ul>
       {stale ? (
         <p className="text-[13px] text-(--kys-warn)">
