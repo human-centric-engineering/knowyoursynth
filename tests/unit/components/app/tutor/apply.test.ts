@@ -344,13 +344,45 @@ describe('readPatternProposal (t-84)', () => {
     expect(p?.pattern.parts).toHaveLength(2);
     expect(p && patternRows(modelD, p)).toEqual([
       'Writes step A 13',
-      'Steps repeated',
+      'Steps repeated (A 1–4 at 5)',
       'Part B: from part A',
       expect.stringMatching(/^Plays .*one a loop$/),
-      expect.stringMatching(/^Moves .*cutoff.*, .*wheel/i),
+      expect.stringMatching(/^Moves cutoff[^,]* \(A\), .*wheel \(B 2\)$/i),
       'Effects: delay',
       'Drums: Electro',
     ]);
+  });
+
+  it('says which part and which steps a shortcut and a lane change (t-441)', async () => {
+    const changes = {
+      start: 'open',
+      shortcuts: [{ do: 'reverse' }, { do: 'rotate', by: 1, first: 1, last: 8 }],
+      lanes: [{ control: 'filter.cutoff', ramp: { from: 0, to: 2, first: 1, last: 4 } }],
+    };
+    const rowsFor = async (args: object) => {
+      const p = readPatternProposal(modelD, 'propose_pattern', await resultFor(args), open);
+      return p ? patternRows(modelD, p) : [];
+    };
+    // One part has no need of a name.
+    expect(await rowsFor(changes)).toEqual([
+      'Steps reversed',
+      'Steps rotated (steps 1–8)',
+      expect.stringMatching(/^Moves cutoff.* \(steps 1–4\)$/i),
+    ]);
+    const two = await rowsFor({
+      ...changes,
+      partB: 'copy',
+      shortcuts: [...changes.shortcuts, { do: 'octave', by: 1, part: 'B' }],
+      lanes: [...changes.lanes, { control: 'filter.cutoff', part: 'B', ramp: { from: 0, to: 1 } }],
+    });
+    expect(two).toEqual(
+      expect.arrayContaining([
+        'Steps reversed (A)',
+        'Steps rotated (A 1–8)',
+        'An octave shift (B)',
+        expect.stringMatching(/^Moves cutoff.* \(A 1–4; B\)$/i),
+      ])
+    );
   });
 
   it('takes no proposal checked against another synth or version', async () => {

@@ -75,7 +75,7 @@ export interface PageParts {
   /** The panel each would leave, or null where there is nothing to put on. */
   target: (a: ReplaceAction) => PanelState | null;
   /** Puts it on, as the page's own button does. Returns what puts back everything that was there. */
-  replace: (a: ReplaceAction) => { undo: () => void; settle: () => void };
+  replace: (a: ReplaceAction) => { undo: () => void; settle: (rest: () => void) => void };
 
   sound: {
     on: () => boolean;
@@ -121,9 +121,13 @@ export interface TutorPage {
   ) => { said: string; pattern?: Pattern };
   /** Sets the drums, metronome and count-in, any of them, and returns the line that says so. */
   setDrums: (to: DrumsSet) => string;
-  /** Replaces the patch: only ever from the visitor's press. */
-  /** `settle`: what else the same press did is done, and is the Undo's to take back too. */
-  replace: (a: ReplaceAction) => { after: PanelState; undo: () => void; settle: () => void } | null;
+  /**
+   * Replaces the patch: only ever from the visitor's press. `settle` does what else the same press asks for, which is
+   * then the Undo's to take back too.
+   */
+  replace: (
+    a: ReplaceAction
+  ) => { after: PanelState; undo: () => void; settle: (rest: () => void) => void } | null;
 }
 
 /** The views on the panel itself, which the phone player does not have. */

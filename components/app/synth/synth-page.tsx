@@ -2575,8 +2575,8 @@ function Synth({
   // Makes a change to the patch on the panel, and its Undo: puts back the sound, its lesson and step, one shared or
   // carried here, the pattern its riff took the place of, and the rack, drums and Count-in where choosing the patch reset
   // them. The visitor's own changes since stand: to the rack, drums and Count-in; a pattern they have changed gives way
-  // to the riff of the patch put back, as to any patch's, and is one Undo away in the sequencer. `settle` counts what is
-  // on the rack and in the sequencer now as the change's own.
+  // to the riff of the patch put back, as to any patch's, and is one Undo away in the sequencer. `settle` does
+  // the rest of the same press, and counts what that leaves on the rack and in the sequencer as the change's own.
   const undoable = (change: () => void) => {
     const before = { sess: stored, designed, sibling, sharedPanel, carryNote };
     const set = { fx: fxNow.current, drums: backing.drums, countIn: backing.countIn };
@@ -2614,9 +2614,12 @@ function Synth({
     };
     return {
       undo,
-      settle: () => {
-        left = fxNow.current;
-        edits = seq.edits();
+      settle: (rest: () => void) => {
+        // What the visitor changed while the press waited for the sound or the panel is theirs.
+        const [rack, pattern] = [fxNow.current === left, seq.edits() === edits];
+        rest();
+        if (rack) left = fxNow.current;
+        if (pattern) edits = seq.edits();
       },
     };
   };

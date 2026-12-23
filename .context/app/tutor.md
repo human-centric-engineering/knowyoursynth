@@ -454,7 +454,7 @@ an edit to it, which the learner applies or not, as a panel change.
 - **An arpeggio is written as steps.** The sequencer's arp plays the keys being held and is not saved with the pattern,
   so the tutor would have to hold keys for the learner and nothing would be left to edit. Steps can be seen, changed,
   saved and undone. Rejected: a page action for the arp's settings.
-- **The definition is 5,795 characters** (3,066 before t-441), sent with every model step. Limits the model seldom meets
+- **The definition is 5,838 characters** (3,066 before t-441), sent with every model step. Limits the model seldom meets
   are left to the refusal.
 - **Made the same way on both sides.** The result carries the edit, not the pattern, and `applyPatternEdit`
   (`pattern-edit.ts`) makes it on the server against the pattern the turn sent and on the page against the same one. So
@@ -464,6 +464,12 @@ an edit to it, which the learner applies or not, as a panel change.
   listed twice, an edit of the open pattern with none open, an empty edit (`empty_proposal`, which is also what a call
   cut off arrives as), one that changes nothing (`no_change`), and a pattern with no note to play (`empty_pattern`; a note at chance 0 plays none).
   Anything else the result breaks is `PatternSchema`'s refusal, with its path.
+- **The rack is not the pattern.** A pattern may hold `fx`, but what is heard is the page's effects rack, which opening a
+  pattern does not move. `get_pattern` adds `rack` (`off`, or what is on) where the two differ, and an edit that asks only
+  for effects the pattern already has is refused with a pointer to `use_page`'s `set_effects`. Rejected: an Apply that
+  sets the rack and changes no pattern, a second way to do what `set_effects` does.
+- **A mark on a rest is refused**, naming the step: an accent, slide, ratchet, chance, condition or mute there is never
+  heard. One on a rest that a shortcut in the same edit fills is kept.
 - **Without a panel.** Only a lane needs the synth, so `start: 'blank'` works on a turn with no `entityContext`, as an
   eval run is, and a lane there is refused.
 - **No cost of its own.** A turn that proposes a pattern counts once, as any turn; only `web_search` counts per call.
@@ -876,7 +882,7 @@ screen, the piano, the harmonics, the magnifier, help).
   to end.
 - **Its Undo is a designed sound's** (`undoable` in `synth-page.tsx`): the panel, the lesson, where the patch came from,
   the pattern, and the effects rack, drums and Count-in where choosing the patch reset them. The effects the same press set go back too;
-  ones set since stay. It is offered while the panel still shows what the button put there. The panel's own history starts
+  ones set since stay, and so do a pattern or effects the learner changed while the press waited for the sound. It is offered while the panel still shows what the button put there. The panel's own history starts
   again only when the Undo brings back a different patch, not after a Restore.
 - **A step is of the lesson it was offered for.** Open another patch and the offer says so instead.
 - **Notes are one line.** An answer's notes follow each other, each let go before the next. Another answer's notes, and

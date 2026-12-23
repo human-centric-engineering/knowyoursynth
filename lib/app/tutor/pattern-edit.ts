@@ -284,6 +284,15 @@ function writeStep(was: Step, e: PatternStepEdit): Step {
   return step;
 }
 
+/** Whether an edit to a step does anything but make it a rest: with no notes there, none of it is heard. */
+const marks = (e: PatternStepEdit): boolean =>
+  !e.notes ||
+  !!e.accent ||
+  !!e.slide ||
+  (e.ratchet ?? 1) > 1 ||
+  (e.probability ?? 1) < 1 ||
+  (e.condition ?? 'always') !== 'always';
+
 /** Whether a control's choices switch the voice between mono, poly and dual, which a lane is not let do as it plays. */
 function switchesVoices(def: SynthDef, c: Control): boolean {
   if (c.kind === 'cont') return false;
@@ -341,6 +350,8 @@ const clean = (v: ControlValue): ControlValue =>
 /** Works on `p`, its own copy: what one call of {@link applyPatternEdit} is making. */
 class Making {
   readonly problems: PatternProblem[] = [];
+  /** Steps of the part being written that were marked (an accent, a slide) while they had no notes. */
+  private marked: { step: number; path: string }[] = [];
 
   constructor(
     public p: Pattern,
@@ -360,6 +371,15 @@ class Making {
     this.edit.shortcuts.forEach((s, i) => {
       if (s.part === name) this.shortcut(s, `shortcuts.${i}`, at, written);
     });
+    // Looked at now, as a shortcut may have put notes there.
+    this.marked.forEach(({ step, path }) => {
+      if (!this.p.parts[at].steps[step - 1].notes.length)
+        this.no(
+          path,
+          `Step ${step} of part ${name} is a rest, so what you set on it would not be heard; give it notes, or choose a step that has some`
+        );
+    });
+    this.marked = [];
     this.edit.lanes.forEach((l, i) => {
       if (l.part === name && !l.remove) this.lane(l, `lanes.${i}`, at);
     });
@@ -392,6 +412,8 @@ class Making {
       else {
         written.set(e.step - 1, e);
         steps[e.step - 1] = writeStep(steps[e.step - 1], e);
+        if (!steps[e.step - 1].notes.length && marks(e))
+          this.marked.push({ step: e.step, path: `steps.${i}` });
       }
     });
     return written;

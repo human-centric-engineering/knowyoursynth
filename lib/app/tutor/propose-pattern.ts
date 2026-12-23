@@ -250,7 +250,7 @@ export class ProposePatternCapability extends BaseCapability<PatternEdit, Patter
           type: 'object',
           additionalProperties: false,
           description:
-            'The effects it plays with, levels 0 to 1; units left out are off, {} is none.',
+            'The effects it plays with (use_page set_effects for those heard now), levels 0 to 1; units left out are off, {} is none.',
           properties: {
             drive: levels('amount', 'tone'),
             chorus: levels('rate', 'depth'),
@@ -303,7 +303,9 @@ export class ProposePatternCapability extends BaseCapability<PatternEdit, Patter
     const { pattern } = made;
     if (read.pattern && edit.start === 'open' && samePattern(pattern, read.pattern))
       return this.error(
-        'Pattern refused: it changes nothing. Every step and setting it writes is already that way in the open pattern.',
+        edit.fx
+          ? 'Pattern refused: it changes nothing in the pattern. The effects heard are the page’s own rack, which can differ from the ones the pattern holds: change it with use_page set_effects.'
+          : 'Pattern refused: it changes nothing. Every step and setting it writes is already that way in the open pattern.',
         'no_change'
       );
     if (!hasNotes(pattern))

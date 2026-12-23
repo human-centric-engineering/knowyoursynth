@@ -314,12 +314,12 @@ export const patternLabel = (p: PatternProposal): string =>
 
 const FX_UNITS = ['drive', 'chorus', 'delay', 'reverb'] as const;
 const SHORTCUT_ROWS: Record<PatternEdit['shortcuts'][number]['do'], string> = {
-  euclid: 'a Euclidean rhythm',
-  rotate: 'steps rotated',
-  reverse: 'steps reversed',
-  octave: 'an octave shift',
-  degree: 'notes moved along the scale',
-  copy: 'steps repeated',
+  euclid: 'A Euclidean rhythm',
+  rotate: 'Steps rotated',
+  reverse: 'Steps reversed',
+  octave: 'An octave shift',
+  degree: 'Notes moved along the scale',
+  copy: 'Steps repeated',
 };
 
 /** A choice of drums as a line says it. `match` is what Match picks, where that is known. */
@@ -359,25 +359,54 @@ export function patternRows(def: SynthDef, p: PatternProposal): string[] {
     });
     rows.push(`Writes ${edit.steps.length === 1 ? 'step' : 'steps'} ${parts.join('; ')}`);
   }
-  if (edit.shortcuts.length) {
-    const did = [...new Set(edit.shortcuts.map((x) => SHORTCUT_ROWS[x.do]))].join(', ');
-    rows.push(did.charAt(0).toUpperCase() + did.slice(1));
+  const length = patternLength(pattern);
+  const two = pattern.parts.length > 1;
+  // Which part, when there are two, and which steps, when not all of them: "A 1–4", "B", "steps 1–4", or nothing to say.
+  const where = (part: string, steps: readonly number[]) => {
+    const some = new Set(steps).size < length ? stepRanges(steps) : '';
+    return two ? [part, some].filter(Boolean).join(' ') : some && `steps ${some}`;
+  };
+  const said = (name: string, places: string[]) => {
+    const at = [...new Set(places)].filter(Boolean).join('; ');
+    return at ? `${name} (${at})` : name;
+  };
+  const run = (first = 1, last = length) =>
+    Array.from({ length: Math.max(0, last - first + 1) }, (_, i) => first + i);
+  for (const kind of new Set(edit.shortcuts.map((x) => x.do))) {
+    const places = edit.shortcuts
+      .filter((x) => x.do === kind)
+      .map((x) => {
+        const at = where(x.part, run(x.first, x.last));
+        return x.do === 'copy' ? `${at} at ${x.to}` : at;
+      });
+    rows.push(said(SHORTCUT_ROWS[kind], places));
   }
   if (edit.partB === 'copy') rows.push('Part B: from part A');
   else if (edit.partB === 'blank') rows.push('Part B: new');
   else if (edit.partB) rows.push('Takes part B off');
   if (edit.partB || edit.chain !== undefined)
     rows.push(`Plays ${chainLabel(pattern.chain)}, one a loop`);
-  const lanes = (removed: boolean) => [
-    ...new Set(
-      edit.lanes
-        .filter((l) => !!l.remove === removed)
-        .map((l) => {
-          const c = laneControl(def, l.control);
-          return c ? displayName(def, c) : l.control;
-        })
-    ),
-  ];
+  const lanes = (removed: boolean) => {
+    const of = edit.lanes.filter((l) => !!l.remove === removed);
+    return [...new Set(of.map((l) => l.control))].map((id) => {
+      const c = laneControl(def, id);
+      const name = c ? displayName(def, c) : id;
+      if (removed) return name;
+      const mine = of.filter((l) => l.control === id);
+      const places = [...new Set(mine.map((l) => l.part))].map((part) =>
+        where(
+          part,
+          mine
+            .filter((l) => l.part === part)
+            .flatMap((l) => [
+              ...(l.ramp ? run(l.ramp.first, l.ramp.last) : []),
+              ...(l.values ?? []).map((v) => v.step),
+            ])
+        )
+      );
+      return said(name, places);
+    });
+  };
   const [moves, still] = [lanes(false), lanes(true)];
   if (moves.length) rows.push(`Moves ${moves.join(', ')}`);
   if (still.length) rows.push(`Takes off ${plural(still.length, 'lane')}: ${still.join(', ')}`);

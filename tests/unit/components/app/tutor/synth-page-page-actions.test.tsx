@@ -854,6 +854,54 @@ describe('the Undo of what replaced the patch', () => {
     expect(sent().at(-1)?.page?.effects).toMatchObject(since);
   });
 
+  it('leaves what the learner changed while the press waited for the sound (t-441)', async () => {
+    engine.running = false;
+    let allow = () => {};
+    engine.resume.mockImplementation(
+      () =>
+        new Promise<boolean>((resolve) => {
+          allow = () => {
+            engine.running = true;
+            resolve(true);
+          };
+        })
+    );
+    page();
+    await openSequencer();
+    answer(use({ action: 'default_patch' }, { action: 'play_notes', notes: [48], seconds: 1 }));
+    await ask();
+    press(/^Put the Default patch on, then/);
+    await settle();
+    // The browser has not said yes to the sound yet: theirs, not the press's.
+    fireEvent.keyDown(screen.getByRole('slider', { name: 'Swing', hidden: true }), {
+      key: 'ArrowUp',
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Effects', hidden: true }));
+    fireEvent.click(screen.getByRole('button', { name: /^Effects off$/, hidden: true }));
+    await settle();
+    allow();
+    await settle(20);
+    answer();
+    await ask('Now?');
+    const rack = sent()[1].page?.effects;
+    expect([sent()[0].page?.effects.on, rack?.on]).toEqual([false, true]);
+    const theirs = sent()[1].pattern;
+    expect(theirs?.swing).toBeGreaterThan(50);
+
+    press('Undo');
+    await settle();
+    // The patch put back plays its own riff, and theirs is one Undo away in the sequencer.
+    const seqUndo = within(
+      screen.getByRole('region', { name: 'Sequencer', hidden: true })
+    ).getByRole('button', { name: 'Undo', hidden: true });
+    expect(seqUndo).toBeEnabled();
+    fireEvent.click(seqUndo);
+    await settle();
+    await ask('Theirs?');
+    expect(sent()[2].pattern).toEqual(theirs);
+    expect(sent()[2].page?.effects).toEqual(rack);
+  });
+
   it('keeps the panel’s own history after a Restore', async () => {
     page();
     fireEvent.click(toggle('A-440'));

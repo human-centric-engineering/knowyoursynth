@@ -16,7 +16,7 @@ import {
 import { ProposePatternCapability } from '@/lib/app/tutor/propose-pattern';
 import { MAX_LANES, type Pattern } from '@/lib/app/sequencer/pattern';
 import type { CapabilityContext } from '@/lib/orchestration/capabilities/types';
-import { panelContext, synth, testPattern } from '@/tests/helpers/tutor';
+import { panelContext, synth, testPage, testPattern } from '@/tests/helpers/tutor';
 
 const tool = new ProposePatternCapability();
 const read = new GetPatternCapability();
@@ -270,6 +270,30 @@ describe('propose_pattern: parts, chain and conditions (t-441)', () => {
       'Step 9 names nothing',
     ]));
 
+  it.each([
+    ['an accent', { accent: true }],
+    ['a condition on a written rest', { notes: [], condition: '1:4' }],
+    ['a mute', { on: false }],
+  ])('refuses %s on a rest, which would not be heard, naming the step', (_name, names) =>
+    expectRefused({ start: 'open', steps: [{ step: 3, ...names }] }, 'invalid_proposal', [
+      'Step 3 of part A is a rest',
+      'give it notes',
+    ])
+  );
+
+  it('takes a plain rest, and a mark on a rest that a shortcut fills', () => {
+    expect(made({ start: 'open', steps: [{ step: 9, notes: [] }] }).parts[0].steps[8]).toEqual({
+      on: true,
+      notes: [],
+    });
+    const p = made({
+      start: 'open',
+      steps: [{ step: 5, accent: true }],
+      shortcuts: [{ do: 'copy', first: 1, last: 1, to: 5 }],
+    });
+    expect(p.parts[0].steps[4]).toEqual({ ...open.parts[0].steps[0], accent: true });
+  });
+
   it('changes only what a step without notes names, and clears what is set back to plain', () => {
     const p = made({ start: 'open', steps: [{ step: 9, accent: false, on: false, ratchet: 2 }] });
     expect(p.parts[0].steps[8]).toEqual({
@@ -480,6 +504,14 @@ describe('propose_pattern: mod lanes and effects (t-441)', () => {
     expect(made({ start: 'open', fx: {} }, p).fx).toBeUndefined();
   });
 
+  it('points to the rack when only effects are asked for and the pattern has them as asked', async () => {
+    const delay = { time: 0.4, feedback: 0.3, mix: 0.2 };
+    const rack = ['rack', 'use_page set_effects'];
+    await expectRefused({ start: 'open', fx: {} }, 'no_change', rack);
+    const echo = made({ start: 'open', fx: { delay } });
+    await expectRefused({ start: 'open', fx: { delay } }, 'no_change', rack, withPattern(echo));
+  });
+
   it('carries a beat with the pattern, and refuses one with no pattern change', async () => {
     const result = await propose({ start: 'open', swing: 58, drums: 'electro' });
     expect(result.data?.edit.drums).toBe('electro');
@@ -593,6 +625,25 @@ describe('get_pattern', () => {
     const result = await read.execute(read.validate({}), stale);
     expect(result.data).toMatchObject({ length: 16, chain: 'A' });
     expect(result.data).not.toHaveProperty('voices');
+  });
+
+  it('says what the rack plays only where that is not the pattern’s own effects', async () => {
+    const delay = { time: 0.4, feedback: 0.3, mix: 0.2 };
+    const echo = made({ start: 'open', fx: { delay } });
+    const { effects } = testPage();
+    const rackOn = { ...effects, on: true, chorus: { ...effects.chorus, on: false } };
+    const readWith = async (pattern: Pattern, e: typeof effects) =>
+      (
+        await read.execute(
+          read.validate({}),
+          panelContext(modelD, { pattern, page: testPage({ effects: e }) })
+        )
+      ).data;
+    expect(await readWith(echo, effects)).toMatchObject({ fx: { delay }, rack: 'off' });
+    const echoing = { ...rackOn, delay: { on: true, ...delay } };
+    expect(await readWith(echo, echoing)).not.toHaveProperty('rack');
+    expect(await readWith(open, echoing)).toMatchObject({ rack: { delay } });
+    expect(await readWith(open, effects)).not.toHaveProperty('rack');
   });
 
   it('says when no pattern is open, and how to write one', async () => {

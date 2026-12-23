@@ -1031,8 +1031,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
           if (!still) return;
           // Nor does it sound over a Stop or Mute pressed meanwhile.
           const sounds = ok && now.hushes() === hushes;
-          runNow(m.id, sounds ? rest : rest.filter((a) => !makesSound(a)));
-          done.settle();
+          done.settle(() => runNow(m.id, sounds ? rest : rest.filter((a) => !makesSound(a))));
         });
         return;
       }
