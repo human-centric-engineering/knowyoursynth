@@ -1,0 +1,5577 @@
+{
+  "id": "matriarch",
+  "readouts": {
+    "arp.rate": [
+      "20 BPM",
+      "26 BPM",
+      "34 BPM",
+      "44 BPM",
+      "57 BPM",
+      "75 BPM",
+      "97 BPM",
+      "127 BPM",
+      "165 BPM",
+      "215 BPM",
+      "280 BPM"
+    ],
+    "lfo.rate": [
+      "0.07 Hz",
+      "0.19 Hz",
+      "0.50 Hz",
+      "1.34 Hz",
+      "3.57 Hz",
+      "9.54 Hz",
+      "25 Hz",
+      "68 Hz",
+      "182 Hz",
+      "486 Hz",
+      "1.3 kHz"
+    ],
+    "lfo.pitch": [
+      "0 %",
+      "10 %",
+      "20 %",
+      "30 %",
+      "40 %",
+      "50 %",
+      "60 %",
+      "70 %",
+      "80 %",
+      "90 %",
+      "100 %"
+    ],
+    "lfo.cutoff": [
+      "0 %",
+      "10 %",
+      "20 %",
+      "30 %",
+      "40 %",
+      "50 %",
+      "60 %",
+      "70 %",
+      "80 %",
+      "90 %",
+      "100 %"
+    ],
+    "lfo.pw": [
+      "0 %",
+      "10 %",
+      "20 %",
+      "30 %",
+      "40 %",
+      "50 %",
+      "60 %",
+      "70 %",
+      "80 %",
+      "90 %",
+      "100 %"
+    ],
+    "att1.amount": [
+      "−100 %",
+      "−80 %",
+      "−60 %",
+      "−40 %",
+      "−20 %",
+      "0 %",
+      "+20 %",
+      "+40 %",
+      "+60 %",
+      "+80 %",
+      "+100 %"
+    ],
+    "att2.amount": [
+      "−100 %",
+      "−80 %",
+      "−60 %",
+      "−40 %",
+      "−20 %",
+      "0 %",
+      "+20 %",
+      "+40 %",
+      "+60 %",
+      "+80 %",
+      "+100 %"
+    ],
+    "osc2.freq": [
+      "-7 st",
+      "-5.6 st",
+      "-4.2 st",
+      "-2.8 st",
+      "-1.4 st",
+      "0 st",
+      "+1.4 st",
+      "+2.8 st",
+      "+4.2 st",
+      "+5.6 st",
+      "+7 st"
+    ],
+    "osc3.freq": [
+      "-7 st",
+      "-5.6 st",
+      "-4.2 st",
+      "-2.8 st",
+      "-1.4 st",
+      "0 st",
+      "+1.4 st",
+      "+2.8 st",
+      "+4.2 st",
+      "+5.6 st",
+      "+7 st"
+    ],
+    "osc4.freq": [
+      "-7 st",
+      "-5.6 st",
+      "-4.2 st",
+      "-2.8 st",
+      "-1.4 st",
+      "0 st",
+      "+1.4 st",
+      "+2.8 st",
+      "+4.2 st",
+      "+5.6 st",
+      "+7 st"
+    ],
+    "mix.noise": [
+      "0 %",
+      "10 %",
+      "20 %",
+      "30 %",
+      "40 %",
+      "50 %",
+      "60 %",
+      "70 %",
+      "80 %",
+      "90 %",
+      "100 %"
+    ],
+    "mix.osc1": [
+      "0 %",
+      "10 %",
+      "20 %",
+      "30 %",
+      "40 %",
+      "50 %",
+      "60 %",
+      "70 %",
+      "80 %",
+      "90 %",
+      "100 %"
+    ],
+    "mix.osc2": [
+      "0 %",
+      "10 %",
+      "20 %",
+      "30 %",
+      "40 %",
+      "50 %",
+      "60 %",
+      "70 %",
+      "80 %",
+      "90 %",
+      "100 %"
+    ],
+    "mix.osc3": [
+      "0 %",
+      "10 %",
+      "20 %",
+      "30 %",
+      "40 %",
+      "50 %",
+      "60 %",
+      "70 %",
+      "80 %",
+      "90 %",
+      "100 %"
+    ],
+    "mix.osc4": [
+      "0 %",
+      "10 %",
+      "20 %",
+      "30 %",
+      "40 %",
+      "50 %",
+      "60 %",
+      "70 %",
+      "80 %",
+      "90 %",
+      "100 %"
+    ],
+    "vcf.cutoff": [
+      "20 Hz",
+      "40 Hz",
+      "80 Hz",
+      "159 Hz",
+      "317 Hz",
+      "632 Hz",
+      "1.3 kHz",
+      "2.5 kHz",
+      "5.0 kHz",
+      "10 kHz",
+      "20 kHz"
+    ],
+    "vcf.res1": [
+      "0 %",
+      "10 %",
+      "20 %",
+      "30 %",
+      "40 %",
+      "50 %",
+      "60 %",
+      "70 %",
+      "80 %",
+      "90 %",
+      "100 %"
+    ],
+    "vcf.res2": [
+      "0 %",
+      "10 %",
+      "20 %",
+      "30 %",
+      "40 %",
+      "50 %",
+      "60 %",
+      "70 %",
+      "80 %",
+      "90 %",
+      "100 %"
+    ],
+    "vcf.spacing": [
+      "−5.0 oct",
+      "−3.7 oct",
+      "−2.4 oct",
+      "−1.4 oct",
+      "−0.5 oct",
+      "0.0 oct",
+      "+0.5 oct",
+      "+1.4 oct",
+      "+2.4 oct",
+      "+3.7 oct",
+      "+5.0 oct"
+    ],
+    "vcf.env": [
+      "−7.0 oct",
+      "−5.1 oct",
+      "−3.4 oct",
+      "−1.9 oct",
+      "−0.7 oct",
+      "0.0 oct",
+      "+0.7 oct",
+      "+1.9 oct",
+      "+3.4 oct",
+      "+5.1 oct",
+      "+7.0 oct"
+    ],
+    "vcf.kbd": [
+      "0 %",
+      "10 %",
+      "20 %",
+      "30 %",
+      "40 %",
+      "50 %",
+      "60 %",
+      "70 %",
+      "80 %",
+      "90 %",
+      "100 %"
+    ],
+    "att3.amount": [
+      "−100 %",
+      "−80 %",
+      "−60 %",
+      "−40 %",
+      "−20 %",
+      "0 %",
+      "+20 %",
+      "+40 %",
+      "+60 %",
+      "+80 %",
+      "+100 %"
+    ],
+    "lfo2.rate": [
+      "0.07 Hz",
+      "0.17 Hz",
+      "0.42 Hz",
+      "1.01 Hz",
+      "2.47 Hz",
+      "6.03 Hz",
+      "15 Hz",
+      "36 Hz",
+      "87 Hz",
+      "213 Hz",
+      "520 Hz"
+    ],
+    "fenv.attack": [
+      "2 ms",
+      "5 ms",
+      "11 ms",
+      "26 ms",
+      "60 ms",
+      "140 ms",
+      "330 ms",
+      "780 ms",
+      "1.8 s",
+      "4.3 s",
+      "10 s"
+    ],
+    "fenv.decay": [
+      "2 ms",
+      "5 ms",
+      "11 ms",
+      "26 ms",
+      "60 ms",
+      "140 ms",
+      "330 ms",
+      "780 ms",
+      "1.8 s",
+      "4.3 s",
+      "10 s"
+    ],
+    "fenv.release": [
+      "2 ms",
+      "5 ms",
+      "11 ms",
+      "26 ms",
+      "60 ms",
+      "140 ms",
+      "330 ms",
+      "780 ms",
+      "1.8 s",
+      "4.3 s",
+      "10 s"
+    ],
+    "fenv.sustain": [
+      "0 %",
+      "10 %",
+      "20 %",
+      "30 %",
+      "40 %",
+      "50 %",
+      "60 %",
+      "70 %",
+      "80 %",
+      "90 %",
+      "100 %"
+    ],
+    "aenv.attack": [
+      "2 ms",
+      "5 ms",
+      "11 ms",
+      "26 ms",
+      "60 ms",
+      "140 ms",
+      "330 ms",
+      "780 ms",
+      "1.8 s",
+      "4.3 s",
+      "10 s"
+    ],
+    "aenv.decay": [
+      "2 ms",
+      "5 ms",
+      "11 ms",
+      "26 ms",
+      "60 ms",
+      "140 ms",
+      "330 ms",
+      "780 ms",
+      "1.8 s",
+      "4.3 s",
+      "10 s"
+    ],
+    "aenv.release": [
+      "2 ms",
+      "5 ms",
+      "11 ms",
+      "26 ms",
+      "60 ms",
+      "140 ms",
+      "330 ms",
+      "780 ms",
+      "1.8 s",
+      "4.3 s",
+      "10 s"
+    ],
+    "aenv.sustain": [
+      "0 %",
+      "10 %",
+      "20 %",
+      "30 %",
+      "40 %",
+      "50 %",
+      "60 %",
+      "70 %",
+      "80 %",
+      "90 %",
+      "100 %"
+    ],
+    "dly.time": [
+      "35 ms",
+      "48 ms",
+      "65 ms",
+      "89 ms",
+      "120 ms",
+      "170 ms",
+      "230 ms",
+      "310 ms",
+      "420 ms",
+      "570 ms",
+      "780 ms"
+    ],
+    "dly.spacing": [
+      "−2.0 oct",
+      "−1.5 oct",
+      "−1.0 oct",
+      "−0.6 oct",
+      "−0.2 oct",
+      "0.0 oct",
+      "+0.2 oct",
+      "+0.6 oct",
+      "+1.0 oct",
+      "+1.5 oct",
+      "+2.0 oct"
+    ],
+    "dly.fb": [
+      "0 %",
+      "10 %",
+      "20 %",
+      "30 %",
+      "40 %",
+      "50 %",
+      "60 %",
+      "70 %",
+      "80 %",
+      "90 %",
+      "100 %"
+    ],
+    "dly.mix": [
+      "0 % wet",
+      "10 % wet",
+      "20 % wet",
+      "30 % wet",
+      "40 % wet",
+      "50 % wet",
+      "60 % wet",
+      "70 % wet",
+      "80 % wet",
+      "90 % wet",
+      "100 % wet"
+    ],
+    "out.volume": [
+      "0 %",
+      "10 %",
+      "20 %",
+      "30 %",
+      "40 %",
+      "50 %",
+      "60 %",
+      "70 %",
+      "80 %",
+      "90 %",
+      "100 %"
+    ],
+    "glide": [
+      "off",
+      "20 ms",
+      "40 ms",
+      "79 ms",
+      "160 ms",
+      "320 ms",
+      "630 ms",
+      "1.3 s",
+      "2.5 s",
+      "5.0 s",
+      "10 s"
+    ]
+  },
+  "engine": {
+    "init": {
+      "arp": {
+        "bpm": 74.83314773547883,
+        "gate": 0.5,
+        "hold": false,
+        "mode": "played",
+        "octaves": 1,
+        "on": false
+      },
+      "att": [1, 1],
+      "delay": { "on": false },
+      "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 1 },
+      "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 1 },
+      "ext": { "level": 0 },
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "glide": { "legato": false, "time": 0 },
+      "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 9.539392014169456 },
+      "lfo2": { "keySync": false, "mix": { "tri": 1 }, "rate": 6.0332412515993425 },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "noise": { "color": "white", "level": 0 },
+      "normals": {
+        "mtAtt1In": "one",
+        "mtAtt2In": "one",
+        "mtAtt3In": "one",
+        "mtDly1In": "mtVca1",
+        "mtDly2In": "mtVca2",
+        "mtMix1": "osc1",
+        "mtMix2": "osc2",
+        "mtMix3": "osc3",
+        "mtMix4": "osc4",
+        "mtNoise": "noise",
+        "mtVca1In": "vcf1",
+        "mtVca2In": "vcf2",
+        "mtVcf1In": "mixer",
+        "mtVcf2In": "mixer"
+      },
+      "od": { "on": false },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ],
+      "poly": { "hold": false, "mono": true, "stack": 1, "voices": 1 },
+      "pwSplit": "all",
+      "rev": { "damp": 0.5, "decay": 0.5, "mix": 0, "on": false },
+      "routes": [],
+      "sh": { "clock": "lfo", "glide": 0, "rate": 9.539392014169456 },
+      "slew": { "time": 0.1 },
+      "trig": { "drone": false, "repeat": false, "retrig": false },
+      "tune": 0,
+      "vca": { "bias": 0, "envSrc": "env2" },
+      "volume": 0.5453391388693143
+    },
+    "arp.rate=0": {
+      "arp": { "bpm": 20, "gate": 0.5, "hold": false, "mode": "played", "octaves": 1, "on": false }
+    },
+    "arp.rate=2.5": {
+      "arp": {
+        "bpm": 38.686728405353385,
+        "gate": 0.5,
+        "hold": false,
+        "mode": "played",
+        "octaves": 1,
+        "on": false
+      }
+    },
+    "arp.rate=7.5": {
+      "arp": {
+        "bpm": 144.75248310800777,
+        "gate": 0.5,
+        "hold": false,
+        "mode": "played",
+        "octaves": 1,
+        "on": false
+      }
+    },
+    "arp.rate=10": {
+      "arp": { "bpm": 280, "gate": 0.5, "hold": false, "mode": "played", "octaves": 1, "on": false }
+    },
+    "arp.mode=\"seq\"": {},
+    "arp.mode=\"rec\"": {},
+    "arp.dir=\"fwbw\"": {
+      "arp": {
+        "bpm": 74.83314773547883,
+        "gate": 0.5,
+        "hold": false,
+        "mode": "playedupdown",
+        "octaves": 1,
+        "on": false
+      }
+    },
+    "arp.dir=\"rnd\"": {
+      "arp": {
+        "bpm": 74.83314773547883,
+        "gate": 0.5,
+        "hold": false,
+        "mode": "random",
+        "octaves": 1,
+        "on": false
+      }
+    },
+    "arp.oct=\"2\"": {
+      "arp": {
+        "bpm": 74.83314773547883,
+        "gate": 0.5,
+        "hold": false,
+        "mode": "played",
+        "octaves": 2,
+        "on": false
+      }
+    },
+    "arp.oct=\"3\"": {
+      "arp": {
+        "bpm": 74.83314773547883,
+        "gate": 0.5,
+        "hold": false,
+        "mode": "played",
+        "octaves": 3,
+        "on": false
+      }
+    },
+    "arp.seq=\"2\"": {},
+    "arp.seq=\"3\"": {},
+    "arp.seq=\"4\"": {},
+    "arp.rest=true": {},
+    "arp.tie=true": {},
+    "arp.ratchet=true": {},
+    "lfo.rate=0": {
+      "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 0.07 },
+      "sh": { "clock": "lfo", "glide": 0, "rate": 0.07 }
+    },
+    "lfo.rate=2.5": {
+      "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 0.8171642680586702 },
+      "sh": { "clock": "lfo", "glide": 0, "rate": 0.8171642680586702 }
+    },
+    "lfo.rate=7.5": {
+      "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 111.36071847119295 },
+      "sh": { "clock": "lfo", "glide": 0, "rate": 111.36071847119295 }
+    },
+    "lfo.rate=10": {
+      "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 1300 },
+      "sh": { "clock": "lfo", "glide": 0, "rate": 1300 }
+    },
+    "lfo.wave=\"saw\"": {
+      "lfo": { "keySync": false, "mix": { "rsaw": 1 }, "rate": 9.539392014169456 }
+    },
+    "lfo.wave=\"ramp\"": {
+      "lfo": { "keySync": false, "mix": { "saw": 1 }, "rate": 9.539392014169456 }
+    },
+    "lfo.wave=\"square\"": {
+      "lfo": { "keySync": false, "mix": { "sq": 1 }, "rate": 9.539392014169456 }
+    },
+    "lfo.wave=\"stair\"": {
+      "lfo": {
+        "keySync": false,
+        "mix": { "tri": 1 },
+        "rate": 9.539392014169456,
+        "stepHz": 4.988876515698589
+      }
+    },
+    "lfo.wave=\"random\"": {
+      "lfo": { "keySync": false, "mix": { "shg": 1 }, "rate": 9.539392014169456 }
+    },
+    "lfo.pitch=2.5": {},
+    "lfo.pitch=5": {},
+    "lfo.pitch=7.5": {},
+    "lfo.pitch=10": {},
+    "lfo.assign=\"13\"": {},
+    "lfo.assign=\"24\"": {},
+    "lfo.cutoff=2.5": {},
+    "lfo.cutoff=5": {},
+    "lfo.cutoff=7.5": {},
+    "lfo.cutoff=10": {},
+    "lfo.pw=2.5": {},
+    "lfo.pw=5": {},
+    "lfo.pw=7.5": {},
+    "lfo.pw=10": {},
+    "att1.amount=-5": {
+      "matriarch": {
+        "att": [-1, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "att1.amount=-2.5": {
+      "matriarch": {
+        "att": [-0.5, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "att1.amount=2.5": {
+      "matriarch": {
+        "att": [0.5, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "att1.amount=5": {
+      "matriarch": {
+        "att": [1, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "att2.amount=-5": {
+      "matriarch": {
+        "att": [0, -1, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "att2.amount=-2.5": {
+      "matriarch": {
+        "att": [0, -0.5, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "att2.amount=2.5": {
+      "matriarch": {
+        "att": [0, 0.5, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "att2.amount=5": {
+      "matriarch": {
+        "att": [0, 1, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "osc1.oct=\"16\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -12, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc1.oct=\"4\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 12, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc1.oct=\"2\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 24, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc1.wave=\"tri\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "tri": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc1.wave=\"sq\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "pulse": 0.75 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc1.wave=\"narrow\"": {
+      "osc": [
+        {
+          "kbd": true,
+          "level": 0.4,
+          "mix": { "pulse": 0.75 },
+          "pw": 0.25,
+          "semi": 0,
+          "syncTo": -1
+        },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc2.oct=\"16\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -12, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc2.oct=\"4\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 12, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc2.oct=\"2\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 24, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc2.wave=\"tri\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "tri": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc2.wave=\"sq\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "pulse": 0.75 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc2.wave=\"narrow\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "pulse": 0.75 }, "pw": 0.25, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc2.freq=-7": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -7, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc2.freq=-3.5": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -3.5, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc2.freq=3.5": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 3.5, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc2.freq=7": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 7, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc2.sync=true": {},
+    "osc3.oct=\"16\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -12, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc3.oct=\"4\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 12, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc3.oct=\"2\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 24, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc3.wave=\"tri\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "tri": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc3.wave=\"sq\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "pulse": 0.75 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc3.wave=\"narrow\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "pulse": 0.75 }, "pw": 0.25, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc3.freq=-7": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -7, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc3.freq=-3.5": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -3.5, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc3.freq=3.5": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 3.5, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc3.freq=7": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 7, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc3.sync=true": {},
+    "osc4.oct=\"16\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -12, "syncTo": -1 }
+      ]
+    },
+    "osc4.oct=\"4\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 12, "syncTo": -1 }
+      ]
+    },
+    "osc4.oct=\"2\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 24, "syncTo": -1 }
+      ]
+    },
+    "osc4.wave=\"tri\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "tri": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc4.wave=\"sq\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "pulse": 0.75 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc4.wave=\"narrow\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "pulse": 0.75 }, "pw": 0.25, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "osc4.freq=-7": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -7, "syncTo": -1 }
+      ]
+    },
+    "osc4.freq=-3.5": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -3.5, "syncTo": -1 }
+      ]
+    },
+    "osc4.freq=3.5": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 3.5, "syncTo": -1 }
+      ]
+    },
+    "osc4.freq=7": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 7, "syncTo": -1 }
+      ]
+    },
+    "osc4.sync=true": {},
+    "osc.sync=true": {},
+    "mix.noise=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0.175, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "noise": { "color": "white", "level": 0.175 }
+    },
+    "mix.noise=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0.35, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "noise": { "color": "white", "level": 0.35 }
+    },
+    "mix.noise=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0.5249999999999999, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "noise": { "color": "white", "level": 0.5249999999999999 }
+    },
+    "mix.noise=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0.7, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "noise": { "color": "white", "level": 0.7 }
+    },
+    "mix.osc1=0": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "mix.osc1=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.25, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.25, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "mix.osc1=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.5, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.5, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "mix.osc1=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.75, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.75, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "mix.osc1=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [1, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 1, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "mix.osc2=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0.25, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.25, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "mix.osc2=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0.5, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.5, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "mix.osc2=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0.75, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.75, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "mix.osc2=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 1, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 1, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "mix.osc3=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0.25, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.25, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "mix.osc3=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0.5, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.5, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "mix.osc3=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0.75, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.75, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "mix.osc3=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 1, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 1, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "mix.osc4=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0.25] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.25, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "mix.osc4=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0.5] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.5, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "mix.osc4=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0.75] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.75, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "mix.osc4=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 1] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 1, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "vcf.cutoff=0": {
+      "filter": {
+        "cutoff": 20,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.cutoff=2.5": {
+      "filter": {
+        "cutoff": 112.46826503806983,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 112.46826503806983,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.cutoff=5": {
+      "filter": {
+        "cutoff": 632.4555320336758,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 632.4555320336758,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.cutoff=7.5": {
+      "filter": {
+        "cutoff": 3556.5588200778457,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 3556.5588200778457,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.res1=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0.3125, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.res1=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0.625, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.res1=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0.9375, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.res1=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [1.12, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.res2=2.5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.3125,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0.3125],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.res2=5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.625,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0.625],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.res2=7.5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.9375,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0.9375],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.res2=10": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 1.12,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 1.12],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.mode=\"series\"": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "series",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "normals": {
+        "mtAtt1In": "one",
+        "mtAtt2In": "one",
+        "mtAtt3In": "one",
+        "mtDly1In": "mtVca1",
+        "mtDly2In": "mtVca2",
+        "mtMix1": "osc1",
+        "mtMix2": "osc2",
+        "mtMix3": "osc3",
+        "mtMix4": "osc4",
+        "mtNoise": "noise",
+        "mtVca1In": "vcf2",
+        "mtVca2In": "vcf2",
+        "mtVcf1In": "mixer",
+        "mtVcf2In": "vcf1"
+      }
+    },
+    "vcf.mode=\"parallel\"": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "parallel",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "normals": {
+        "mtAtt1In": "one",
+        "mtAtt2In": "one",
+        "mtAtt3In": "one",
+        "mtDly1In": "mtVca1",
+        "mtDly2In": "mtVca2",
+        "mtMix1": "osc1",
+        "mtMix2": "osc2",
+        "mtMix3": "osc3",
+        "mtMix4": "osc4",
+        "mtNoise": "noise",
+        "mtVca1In": "mtSum",
+        "mtVca2In": "mtSum",
+        "mtVcf1In": "mixer",
+        "mtVcf2In": "mixer"
+      }
+    },
+    "vcf.spacing=-5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": -5,
+        "vca": "env"
+      }
+    },
+    "vcf.spacing=-2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": -1.8946457081379977,
+        "vca": "env"
+      }
+    },
+    "vcf.spacing=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 1.8946457081379977,
+        "vca": "env"
+      }
+    },
+    "vcf.spacing=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 5,
+        "vca": "env"
+      }
+    },
+    "vcf.env=-5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": -7,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": -7,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.env=-2.5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": -2.6525039913931967,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": -2.6525039913931967,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.env=2.5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 2.6525039913931967,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 2.6525039913931967,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.env=5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 7,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 7,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.kbd=2.5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0.25,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0.25,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.kbd=5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0.5,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0.5,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.kbd=7.5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0.75,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0.75,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "vcf.kbd=10": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 1,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 1,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "att3.amount=-5": {
+      "matriarch": {
+        "att": [0, 0, -1],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "att3.amount=-2.5": {
+      "matriarch": {
+        "att": [0, 0, -0.5],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "att3.amount=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0.5],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "att3.amount=5": {
+      "matriarch": {
+        "att": [0, 0, 1],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "lfo2.rate=0": { "lfo2": { "keySync": false, "mix": { "tri": 1 }, "rate": 0.07 } },
+    "lfo2.rate=2.5": {
+      "lfo2": { "keySync": false, "mix": { "tri": 1 }, "rate": 0.6498668229814121 }
+    },
+    "lfo2.rate=7.5": {
+      "lfo2": { "keySync": false, "mix": { "tri": 1 }, "rate": 56.01147606367518 }
+    },
+    "lfo2.rate=10": { "lfo2": { "keySync": false, "mix": { "tri": 1 }, "rate": 520 } },
+    "fenv.attack=2.5": {
+      "env1": {
+        "a": 0.01681792830507429,
+        "d": 0.1414213562373095,
+        "r": 0.01098560543306118,
+        "s": 1
+      }
+    },
+    "fenv.attack=5": {
+      "env1": { "a": 0.1414213562373095, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 1 }
+    },
+    "fenv.attack=7.5": {
+      "env1": { "a": 1.1892071150027212, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 1 }
+    },
+    "fenv.attack=10": {
+      "env1": { "a": 10, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 1 }
+    },
+    "fenv.decay=0": { "env1": { "a": 0.002, "d": 0.002, "r": 0.01098560543306118, "s": 1 } },
+    "fenv.decay=2.5": {
+      "env1": { "a": 0.002, "d": 0.01681792830507429, "r": 0.01098560543306118, "s": 1 }
+    },
+    "fenv.decay=7.5": {
+      "env1": { "a": 0.002, "d": 1.1892071150027212, "r": 0.01098560543306118, "s": 1 }
+    },
+    "fenv.decay=10": { "env1": { "a": 0.002, "d": 10, "r": 0.01098560543306118, "s": 1 } },
+    "fenv.release=0": { "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 0.002, "s": 1 } },
+    "fenv.release=2.5": {
+      "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01681792830507429, "s": 1 }
+    },
+    "fenv.release=5": {
+      "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 0.1414213562373095, "s": 1 }
+    },
+    "fenv.release=7.5": {
+      "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 1.1892071150027212, "s": 1 }
+    },
+    "fenv.release=10": { "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 10, "s": 1 } },
+    "fenv.sustain=0": {
+      "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 0 }
+    },
+    "fenv.sustain=2.5": {
+      "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 0.25 }
+    },
+    "fenv.sustain=5": {
+      "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 0.5 }
+    },
+    "fenv.sustain=7.5": {
+      "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 0.75 }
+    },
+    "aenv.attack=2.5": {
+      "env2": {
+        "a": 0.01681792830507429,
+        "d": 0.1414213562373095,
+        "r": 0.01098560543306118,
+        "s": 1
+      }
+    },
+    "aenv.attack=5": {
+      "env2": { "a": 0.1414213562373095, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 1 }
+    },
+    "aenv.attack=7.5": {
+      "env2": { "a": 1.1892071150027212, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 1 }
+    },
+    "aenv.attack=10": {
+      "env2": { "a": 10, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 1 }
+    },
+    "aenv.decay=0": { "env2": { "a": 0.002, "d": 0.002, "r": 0.01098560543306118, "s": 1 } },
+    "aenv.decay=2.5": {
+      "env2": { "a": 0.002, "d": 0.01681792830507429, "r": 0.01098560543306118, "s": 1 }
+    },
+    "aenv.decay=7.5": {
+      "env2": { "a": 0.002, "d": 1.1892071150027212, "r": 0.01098560543306118, "s": 1 }
+    },
+    "aenv.decay=10": { "env2": { "a": 0.002, "d": 10, "r": 0.01098560543306118, "s": 1 } },
+    "aenv.release=0": { "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 0.002, "s": 1 } },
+    "aenv.release=2.5": {
+      "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01681792830507429, "s": 1 }
+    },
+    "aenv.release=5": {
+      "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 0.1414213562373095, "s": 1 }
+    },
+    "aenv.release=7.5": {
+      "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 1.1892071150027212, "s": 1 }
+    },
+    "aenv.release=10": { "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 10, "s": 1 } },
+    "aenv.sustain=0": {
+      "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 0 }
+    },
+    "aenv.sustain=2.5": {
+      "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 0.25 }
+    },
+    "aenv.sustain=5": {
+      "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 0.5 }
+    },
+    "aenv.sustain=7.5": {
+      "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 0.75 }
+    },
+    "dly.time=0": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": { "fb": 0.42857142857142855, "mix": 0, "pingPong": false, "time": [0.035, 0.035] },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.time=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.0760457038540009, 0.0760457038540009]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.time=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.35899463896623135, 0.35899463896623135]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.time=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": { "fb": 0.42857142857142855, "mix": 0, "pingPong": false, "time": [0.78, 0.78] },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.spacing=-5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.041306779104645766, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.spacing=-2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.09771095270918685, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.spacing=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.2793954950091612, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.spacing=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.6609084656743323, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.fb=0": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.fb=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.35714285714285715,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.fb=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.7142857142857143,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.fb=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 1.05,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.fb=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 1.3,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.mix=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0.25,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.mix=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0.5,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.mix=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0.75,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.mix=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 1,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.sync=true": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.6013377943029548, 0.6013377943029548]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "dly.pingpong=true": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": true,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "out.volume=0": { "volume": 0 },
+    "out.volume=2.5": { "volume": 0.09473228540689989 },
+    "out.volume=5": { "volume": 0.3077861033362291 },
+    "out.volume=7.5": { "volume": 0.61320282613276 },
+    "out.volume=10": { "volume": 1 },
+    "vca.mode=\"split\"": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "split"
+      }
+    },
+    "vca.mode=\"drone\"": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "drone"
+      }
+    },
+    "para.voices=\"2\"": {
+      "oscAssign": { "damp": true, "mode": "poly", "pairs": true, "reset": true }
+    },
+    "para.voices=\"4\"": {
+      "oscAssign": { "damp": true, "mode": "poly", "pairs": false, "reset": true }
+    },
+    "para.multi=true": { "trig": { "drone": false, "repeat": false, "retrig": true } },
+    "glide=2.5": { "glide": { "legato": false, "time": 0.05623413251903491 } },
+    "glide=5": { "glide": { "legato": false, "time": 0.31622776601683794 } },
+    "glide=7.5": { "glide": { "legato": false, "time": 1.7782794100389228 } },
+    "glide=10": { "glide": { "legato": false, "time": 10 } },
+    "arp.play=true": {
+      "arp": {
+        "bpm": 74.83314773547883,
+        "gate": 0.5,
+        "hold": false,
+        "mode": "played",
+        "octaves": 1,
+        "on": true
+      }
+    },
+    "arp.hold=true": {
+      "arp": {
+        "bpm": 74.83314773547883,
+        "gate": 0.5,
+        "hold": true,
+        "mode": "played",
+        "octaves": 1,
+        "on": false
+      },
+      "poly": { "hold": true, "mono": true, "stack": 1, "voices": 1 }
+    },
+    "arp.tap=true": {},
+    "wheel=1": {},
+    "patched:j.osc1_pitch": {},
+    "patched:j.osc1_out": {},
+    "patched:j.osc1_pwm": {},
+    "patched:j.osc1_fm": {},
+    "patched:j.osc2_pitch": {},
+    "patched:j.osc2_out": {},
+    "patched:j.osc2_pwm": {},
+    "patched:j.osc2_fm": {},
+    "patched:j.osc3_pitch": {},
+    "patched:j.osc3_out": {},
+    "patched:j.osc3_pwm": {},
+    "patched:j.osc3_fm": {},
+    "patched:j.osc4_pitch": {},
+    "patched:j.osc4_out": {},
+    "patched:j.osc4_pwm": {},
+    "patched:j.osc4_fm": {},
+    "patched:j.arp_rate": {},
+    "patched:j.arp_cv": {},
+    "patched:j.arp_vel": {},
+    "patched:j.arp_gate": {},
+    "patched:j.mod_rate": {},
+    "patched:j.noise_out": {},
+    "patched:j.mod_sync": {},
+    "patched:j.sh_out": {},
+    "patched:j.mod_out": {},
+    "patched:j.mult1_1": {},
+    "patched:j.mult1_2": {},
+    "patched:j.mult1_3": {},
+    "patched:j.mult1_4": {},
+    "patched:j.mult2_1": {},
+    "patched:j.mult2_2": {},
+    "patched:j.mult2_3": {},
+    "patched:j.mult2_4": {},
+    "patched:j.att1_in": {},
+    "patched:j.att1_out": {},
+    "patched:j.att1_cv": {},
+    "patched:j.att2_in": {},
+    "patched:j.att2_out": {},
+    "patched:j.att2_cv": {},
+    "patched:j.att3_in": {},
+    "patched:j.att3_out": {},
+    "patched:j.att3_cv": {},
+    "patched:j.lfo2_rate": {},
+    "patched:j.lfo2_tri": {},
+    "patched:j.lfo2_sq": {},
+    "patched:j.mix_noise": {},
+    "patched:j.mix1": {},
+    "patched:j.mix2": {},
+    "patched:j.mix3": {},
+    "patched:j.mix4": {},
+    "patched:j.mix_out": {},
+    "patched:j.vcf1_in": {},
+    "patched:j.vcf2_in": {},
+    "patched:j.vcf1_out": {},
+    "patched:j.vcf2_out": {},
+    "patched:j.cutoff1": {},
+    "patched:j.cutoff2": {},
+    "patched:j.env_amt": {},
+    "patched:j.fenv_trig": {},
+    "patched:j.fenv_out": {},
+    "patched:j.fenv_end": {},
+    "patched:j.aenv_trig": {},
+    "patched:j.aenv_out": {},
+    "patched:j.aenv_end": {},
+    "patched:j.dly_fb": {},
+    "patched:j.dly_in1": {},
+    "patched:j.dly_in2": {},
+    "patched:j.dly_mix": {},
+    "patched:j.dly_time1": {},
+    "patched:j.dly_time2": {},
+    "patched:j.vca1_in": {},
+    "patched:j.vca1_cv": {},
+    "patched:j.vca2_in": {},
+    "patched:j.vca2_cv": {},
+    "patched:*": {},
+    "patched:* arp.rate=0": {
+      "arp": { "bpm": 20, "gate": 0.5, "hold": false, "mode": "played", "octaves": 1, "on": false }
+    },
+    "patched:* arp.rate=2.5": {
+      "arp": {
+        "bpm": 38.686728405353385,
+        "gate": 0.5,
+        "hold": false,
+        "mode": "played",
+        "octaves": 1,
+        "on": false
+      }
+    },
+    "patched:* arp.rate=7.5": {
+      "arp": {
+        "bpm": 144.75248310800777,
+        "gate": 0.5,
+        "hold": false,
+        "mode": "played",
+        "octaves": 1,
+        "on": false
+      }
+    },
+    "patched:* arp.rate=10": {
+      "arp": { "bpm": 280, "gate": 0.5, "hold": false, "mode": "played", "octaves": 1, "on": false }
+    },
+    "patched:* arp.mode=\"seq\"": {},
+    "patched:* arp.mode=\"rec\"": {},
+    "patched:* arp.dir=\"fwbw\"": {
+      "arp": {
+        "bpm": 74.83314773547883,
+        "gate": 0.5,
+        "hold": false,
+        "mode": "playedupdown",
+        "octaves": 1,
+        "on": false
+      }
+    },
+    "patched:* arp.dir=\"rnd\"": {
+      "arp": {
+        "bpm": 74.83314773547883,
+        "gate": 0.5,
+        "hold": false,
+        "mode": "random",
+        "octaves": 1,
+        "on": false
+      }
+    },
+    "patched:* arp.oct=\"2\"": {
+      "arp": {
+        "bpm": 74.83314773547883,
+        "gate": 0.5,
+        "hold": false,
+        "mode": "played",
+        "octaves": 2,
+        "on": false
+      }
+    },
+    "patched:* arp.oct=\"3\"": {
+      "arp": {
+        "bpm": 74.83314773547883,
+        "gate": 0.5,
+        "hold": false,
+        "mode": "played",
+        "octaves": 3,
+        "on": false
+      }
+    },
+    "patched:* arp.seq=\"2\"": {},
+    "patched:* arp.seq=\"3\"": {},
+    "patched:* arp.seq=\"4\"": {},
+    "patched:* arp.rest=true": {},
+    "patched:* arp.tie=true": {},
+    "patched:* arp.ratchet=true": {},
+    "patched:* lfo.rate=0": {
+      "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 0.07 },
+      "sh": { "clock": "lfo", "glide": 0, "rate": 0.07 }
+    },
+    "patched:* lfo.rate=2.5": {
+      "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 0.8171642680586702 },
+      "sh": { "clock": "lfo", "glide": 0, "rate": 0.8171642680586702 }
+    },
+    "patched:* lfo.rate=7.5": {
+      "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 111.36071847119295 },
+      "sh": { "clock": "lfo", "glide": 0, "rate": 111.36071847119295 }
+    },
+    "patched:* lfo.rate=10": {
+      "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 1300 },
+      "sh": { "clock": "lfo", "glide": 0, "rate": 1300 }
+    },
+    "patched:* lfo.wave=\"saw\"": {
+      "lfo": { "keySync": false, "mix": { "rsaw": 1 }, "rate": 9.539392014169456 }
+    },
+    "patched:* lfo.wave=\"ramp\"": {
+      "lfo": { "keySync": false, "mix": { "saw": 1 }, "rate": 9.539392014169456 }
+    },
+    "patched:* lfo.wave=\"square\"": {
+      "lfo": { "keySync": false, "mix": { "sq": 1 }, "rate": 9.539392014169456 }
+    },
+    "patched:* lfo.wave=\"stair\"": {
+      "lfo": {
+        "keySync": false,
+        "mix": { "tri": 1 },
+        "rate": 9.539392014169456,
+        "stepHz": 4.988876515698589
+      }
+    },
+    "patched:* lfo.wave=\"random\"": {
+      "lfo": { "keySync": false, "mix": { "shg": 1 }, "rate": 9.539392014169456 }
+    },
+    "patched:* lfo.pitch=2.5": {},
+    "patched:* lfo.pitch=5": {},
+    "patched:* lfo.pitch=7.5": {},
+    "patched:* lfo.pitch=10": {},
+    "patched:* lfo.assign=\"13\"": {},
+    "patched:* lfo.assign=\"24\"": {},
+    "patched:* lfo.cutoff=2.5": {},
+    "patched:* lfo.cutoff=5": {},
+    "patched:* lfo.cutoff=7.5": {},
+    "patched:* lfo.cutoff=10": {},
+    "patched:* lfo.pw=2.5": {},
+    "patched:* lfo.pw=5": {},
+    "patched:* lfo.pw=7.5": {},
+    "patched:* lfo.pw=10": {},
+    "patched:* att1.amount=-5": {
+      "matriarch": {
+        "att": [-1, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* att1.amount=-2.5": {
+      "matriarch": {
+        "att": [-0.5, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* att1.amount=2.5": {
+      "matriarch": {
+        "att": [0.5, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* att1.amount=5": {
+      "matriarch": {
+        "att": [1, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* att2.amount=-5": {
+      "matriarch": {
+        "att": [0, -1, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* att2.amount=-2.5": {
+      "matriarch": {
+        "att": [0, -0.5, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* att2.amount=2.5": {
+      "matriarch": {
+        "att": [0, 0.5, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* att2.amount=5": {
+      "matriarch": {
+        "att": [0, 1, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* osc1.oct=\"16\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -12, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc1.oct=\"4\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 12, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc1.oct=\"2\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 24, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc1.wave=\"tri\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "tri": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc1.wave=\"sq\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "pulse": 0.75 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc1.wave=\"narrow\"": {
+      "osc": [
+        {
+          "kbd": true,
+          "level": 0.4,
+          "mix": { "pulse": 0.75 },
+          "pw": 0.25,
+          "semi": 0,
+          "syncTo": -1
+        },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc2.oct=\"16\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -12, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc2.oct=\"4\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 12, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc2.oct=\"2\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 24, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc2.wave=\"tri\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "tri": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc2.wave=\"sq\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "pulse": 0.75 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc2.wave=\"narrow\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "pulse": 0.75 }, "pw": 0.25, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc2.freq=-7": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -7, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc2.freq=-3.5": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -3.5, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc2.freq=3.5": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 3.5, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc2.freq=7": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 7, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc2.sync=true": {},
+    "patched:* osc3.oct=\"16\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -12, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc3.oct=\"4\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 12, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc3.oct=\"2\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 24, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc3.wave=\"tri\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "tri": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc3.wave=\"sq\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "pulse": 0.75 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc3.wave=\"narrow\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "pulse": 0.75 }, "pw": 0.25, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc3.freq=-7": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -7, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc3.freq=-3.5": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -3.5, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc3.freq=3.5": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 3.5, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc3.freq=7": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 7, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc3.sync=true": {},
+    "patched:* osc4.oct=\"16\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -12, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc4.oct=\"4\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 12, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc4.oct=\"2\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 24, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc4.wave=\"tri\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "tri": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc4.wave=\"sq\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "pulse": 0.75 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc4.wave=\"narrow\"": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "pulse": 0.75 }, "pw": 0.25, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc4.freq=-7": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -7, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc4.freq=-3.5": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": -3.5, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc4.freq=3.5": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 3.5, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc4.freq=7": {
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 7, "syncTo": -1 }
+      ]
+    },
+    "patched:* osc4.sync=true": {},
+    "patched:* osc.sync=true": {},
+    "patched:* mix.noise=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0.175, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "noise": { "color": "white", "level": 0.175 }
+    },
+    "patched:* mix.noise=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0.35, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "noise": { "color": "white", "level": 0.35 }
+    },
+    "patched:* mix.noise=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0.5249999999999999, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "noise": { "color": "white", "level": 0.5249999999999999 }
+    },
+    "patched:* mix.noise=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0.7, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "noise": { "color": "white", "level": 0.7 }
+    },
+    "patched:* mix.osc1=0": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* mix.osc1=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.25, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.25, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* mix.osc1=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.5, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.5, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* mix.osc1=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.75, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.75, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* mix.osc1=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [1, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 1, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* mix.osc2=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0.25, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.25, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* mix.osc2=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0.5, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.5, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* mix.osc2=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0.75, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.75, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* mix.osc2=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 1, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 1, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* mix.osc3=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0.25, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.25, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* mix.osc3=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0.5, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.5, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* mix.osc3=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0.75, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.75, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* mix.osc3=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 1, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 1, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* mix.osc4=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0.25] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.25, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* mix.osc4=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0.5] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.5, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* mix.osc4=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0.75] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0.75, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* mix.osc4=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 1] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "osc": [
+        { "kbd": true, "level": 0.4, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+        { "kbd": true, "level": 1, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+      ]
+    },
+    "patched:* vcf.cutoff=0": {
+      "filter": {
+        "cutoff": 20,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.cutoff=2.5": {
+      "filter": {
+        "cutoff": 112.46826503806983,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 112.46826503806983,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.cutoff=5": {
+      "filter": {
+        "cutoff": 632.4555320336758,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 632.4555320336758,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.cutoff=7.5": {
+      "filter": {
+        "cutoff": 3556.5588200778457,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 3556.5588200778457,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.res1=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0.3125, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.res1=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0.625, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.res1=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0.9375, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.res1=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [1.12, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.res2=2.5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.3125,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0.3125],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.res2=5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.625,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0.625],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.res2=7.5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.9375,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0.9375],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.res2=10": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 1.12,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 1.12],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.mode=\"series\"": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "series",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "normals": {
+        "mtAtt1In": "one",
+        "mtAtt2In": "one",
+        "mtAtt3In": "one",
+        "mtDly1In": "mtVca1",
+        "mtDly2In": "mtVca2",
+        "mtMix1": "osc1",
+        "mtMix2": "osc2",
+        "mtMix3": "osc3",
+        "mtMix4": "osc4",
+        "mtNoise": "noise",
+        "mtVca1In": "vcf2",
+        "mtVca2In": "vcf2",
+        "mtVcf1In": "mixer",
+        "mtVcf2In": "vcf1"
+      }
+    },
+    "patched:* vcf.mode=\"parallel\"": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "parallel",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      },
+      "normals": {
+        "mtAtt1In": "one",
+        "mtAtt2In": "one",
+        "mtAtt3In": "one",
+        "mtDly1In": "mtVca1",
+        "mtDly2In": "mtVca2",
+        "mtMix1": "osc1",
+        "mtMix2": "osc2",
+        "mtMix3": "osc3",
+        "mtMix4": "osc4",
+        "mtNoise": "noise",
+        "mtVca1In": "mtSum",
+        "mtVca2In": "mtSum",
+        "mtVcf1In": "mixer",
+        "mtVcf2In": "mixer"
+      }
+    },
+    "patched:* vcf.spacing=-5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": -5,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.spacing=-2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": -1.8946457081379977,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.spacing=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 1.8946457081379977,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.spacing=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 5,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.env=-5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": -7,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": -7,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.env=-2.5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": -2.6525039913931967,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": -2.6525039913931967,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.env=2.5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 2.6525039913931967,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 2.6525039913931967,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.env=5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 7,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 7,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.kbd=2.5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0.25,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0.25,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.kbd=5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0.5,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0.5,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.kbd=7.5": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0.75,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0.75,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* vcf.kbd=10": {
+      "filter": {
+        "cutoff": 20000,
+        "drive": 0.8,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 1,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 1,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* att3.amount=-5": {
+      "matriarch": {
+        "att": [0, 0, -1],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* att3.amount=-2.5": {
+      "matriarch": {
+        "att": [0, 0, -0.5],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* att3.amount=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0.5],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* att3.amount=5": {
+      "matriarch": {
+        "att": [0, 0, 1],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* lfo2.rate=0": { "lfo2": { "keySync": false, "mix": { "tri": 1 }, "rate": 0.07 } },
+    "patched:* lfo2.rate=2.5": {
+      "lfo2": { "keySync": false, "mix": { "tri": 1 }, "rate": 0.6498668229814121 }
+    },
+    "patched:* lfo2.rate=7.5": {
+      "lfo2": { "keySync": false, "mix": { "tri": 1 }, "rate": 56.01147606367518 }
+    },
+    "patched:* lfo2.rate=10": { "lfo2": { "keySync": false, "mix": { "tri": 1 }, "rate": 520 } },
+    "patched:* fenv.attack=2.5": {
+      "env1": {
+        "a": 0.01681792830507429,
+        "d": 0.1414213562373095,
+        "r": 0.01098560543306118,
+        "s": 1
+      }
+    },
+    "patched:* fenv.attack=5": {
+      "env1": { "a": 0.1414213562373095, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 1 }
+    },
+    "patched:* fenv.attack=7.5": {
+      "env1": { "a": 1.1892071150027212, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 1 }
+    },
+    "patched:* fenv.attack=10": {
+      "env1": { "a": 10, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 1 }
+    },
+    "patched:* fenv.decay=0": {
+      "env1": { "a": 0.002, "d": 0.002, "r": 0.01098560543306118, "s": 1 }
+    },
+    "patched:* fenv.decay=2.5": {
+      "env1": { "a": 0.002, "d": 0.01681792830507429, "r": 0.01098560543306118, "s": 1 }
+    },
+    "patched:* fenv.decay=7.5": {
+      "env1": { "a": 0.002, "d": 1.1892071150027212, "r": 0.01098560543306118, "s": 1 }
+    },
+    "patched:* fenv.decay=10": {
+      "env1": { "a": 0.002, "d": 10, "r": 0.01098560543306118, "s": 1 }
+    },
+    "patched:* fenv.release=0": {
+      "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 0.002, "s": 1 }
+    },
+    "patched:* fenv.release=2.5": {
+      "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01681792830507429, "s": 1 }
+    },
+    "patched:* fenv.release=5": {
+      "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 0.1414213562373095, "s": 1 }
+    },
+    "patched:* fenv.release=7.5": {
+      "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 1.1892071150027212, "s": 1 }
+    },
+    "patched:* fenv.release=10": {
+      "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 10, "s": 1 }
+    },
+    "patched:* fenv.sustain=0": {
+      "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 0 }
+    },
+    "patched:* fenv.sustain=2.5": {
+      "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 0.25 }
+    },
+    "patched:* fenv.sustain=5": {
+      "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 0.5 }
+    },
+    "patched:* fenv.sustain=7.5": {
+      "env1": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 0.75 }
+    },
+    "patched:* aenv.attack=2.5": {
+      "env2": {
+        "a": 0.01681792830507429,
+        "d": 0.1414213562373095,
+        "r": 0.01098560543306118,
+        "s": 1
+      }
+    },
+    "patched:* aenv.attack=5": {
+      "env2": { "a": 0.1414213562373095, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 1 }
+    },
+    "patched:* aenv.attack=7.5": {
+      "env2": { "a": 1.1892071150027212, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 1 }
+    },
+    "patched:* aenv.attack=10": {
+      "env2": { "a": 10, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 1 }
+    },
+    "patched:* aenv.decay=0": {
+      "env2": { "a": 0.002, "d": 0.002, "r": 0.01098560543306118, "s": 1 }
+    },
+    "patched:* aenv.decay=2.5": {
+      "env2": { "a": 0.002, "d": 0.01681792830507429, "r": 0.01098560543306118, "s": 1 }
+    },
+    "patched:* aenv.decay=7.5": {
+      "env2": { "a": 0.002, "d": 1.1892071150027212, "r": 0.01098560543306118, "s": 1 }
+    },
+    "patched:* aenv.decay=10": {
+      "env2": { "a": 0.002, "d": 10, "r": 0.01098560543306118, "s": 1 }
+    },
+    "patched:* aenv.release=0": {
+      "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 0.002, "s": 1 }
+    },
+    "patched:* aenv.release=2.5": {
+      "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01681792830507429, "s": 1 }
+    },
+    "patched:* aenv.release=5": {
+      "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 0.1414213562373095, "s": 1 }
+    },
+    "patched:* aenv.release=7.5": {
+      "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 1.1892071150027212, "s": 1 }
+    },
+    "patched:* aenv.release=10": {
+      "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 10, "s": 1 }
+    },
+    "patched:* aenv.sustain=0": {
+      "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 0 }
+    },
+    "patched:* aenv.sustain=2.5": {
+      "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 0.25 }
+    },
+    "patched:* aenv.sustain=5": {
+      "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 0.5 }
+    },
+    "patched:* aenv.sustain=7.5": {
+      "env2": { "a": 0.002, "d": 0.1414213562373095, "r": 0.01098560543306118, "s": 0.75 }
+    },
+    "patched:* dly.time=0": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": { "fb": 0.42857142857142855, "mix": 0, "pingPong": false, "time": [0.035, 0.035] },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.time=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.0760457038540009, 0.0760457038540009]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.time=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.35899463896623135, 0.35899463896623135]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.time=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": { "fb": 0.42857142857142855, "mix": 0, "pingPong": false, "time": [0.78, 0.78] },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.spacing=-5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.041306779104645766, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.spacing=-2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.09771095270918685, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.spacing=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.2793954950091612, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.spacing=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.6609084656743323, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.fb=0": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.fb=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.35714285714285715,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.fb=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.7142857142857143,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.fb=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 1.05,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.fb=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 1.3,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.mix=2.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0.25,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.mix=5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0.5,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.mix=7.5": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0.75,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.mix=10": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 1,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.sync=true": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.6013377943029548, 0.6013377943029548]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* dly.pingpong=true": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": true,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "env"
+      }
+    },
+    "patched:* out.volume=0": { "volume": 0 },
+    "patched:* out.volume=2.5": { "volume": 0.09473228540689989 },
+    "patched:* out.volume=5": { "volume": 0.3077861033362291 },
+    "patched:* out.volume=7.5": { "volume": 0.61320282613276 },
+    "patched:* out.volume=10": { "volume": 1 },
+    "patched:* vca.mode=\"split\"": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "split"
+      }
+    },
+    "patched:* vca.mode=\"drone\"": {
+      "matriarch": {
+        "att": [0, 0, 0],
+        "cutoff": 20000,
+        "delay": {
+          "fb": 0.42857142857142855,
+          "mix": 0,
+          "pingPong": false,
+          "time": [0.16522711641858306, 0.16522711641858306]
+        },
+        "env": 0,
+        "kbd": 0,
+        "mix": { "ext": 0, "noise": 0, "osc": [0.4, 0, 0, 0] },
+        "mode": "stereo",
+        "res": [0, 0],
+        "spacing": 0,
+        "vca": "drone"
+      }
+    },
+    "patched:* para.voices=\"2\"": {
+      "oscAssign": { "damp": true, "mode": "poly", "pairs": true, "reset": true }
+    },
+    "patched:* para.voices=\"4\"": {
+      "oscAssign": { "damp": true, "mode": "poly", "pairs": false, "reset": true }
+    },
+    "patched:* para.multi=true": { "trig": { "drone": false, "repeat": false, "retrig": true } },
+    "patched:* glide=2.5": { "glide": { "legato": false, "time": 0.05623413251903491 } },
+    "patched:* glide=5": { "glide": { "legato": false, "time": 0.31622776601683794 } },
+    "patched:* glide=7.5": { "glide": { "legato": false, "time": 1.7782794100389228 } },
+    "patched:* glide=10": { "glide": { "legato": false, "time": 10 } },
+    "patched:* arp.play=true": {
+      "arp": {
+        "bpm": 74.83314773547883,
+        "gate": 0.5,
+        "hold": false,
+        "mode": "played",
+        "octaves": 1,
+        "on": true
+      }
+    },
+    "patched:* arp.hold=true": {
+      "arp": {
+        "bpm": 74.83314773547883,
+        "gate": 0.5,
+        "hold": true,
+        "mode": "played",
+        "octaves": 1,
+        "on": false
+      },
+      "poly": { "hold": true, "mono": true, "stack": 1, "voices": 1 }
+    },
+    "patched:* arp.tap=true": {}
+  },
+  "checks": {
+    "j.osc1_pwm": {
+      "init": "Oscillator 1 is not on the square or narrow pulse wave, and pulse width only changes those. Switch its WAVEFORM to one of them.",
+      "osc1.wave=\"sq\"": null,
+      "osc1.wave=\"narrow\"": null
+    },
+    "j.osc2_pwm": {
+      "init": "Oscillator 2 is not on the square or narrow pulse wave, and pulse width only changes those. Switch its WAVEFORM to one of them.",
+      "osc2.wave=\"sq\"": null,
+      "osc2.wave=\"narrow\"": null
+    },
+    "j.osc3_pwm": {
+      "init": "Oscillator 3 is not on the square or narrow pulse wave, and pulse width only changes those. Switch its WAVEFORM to one of them.",
+      "osc3.wave=\"sq\"": null,
+      "osc3.wave=\"narrow\"": null
+    },
+    "j.osc4_pwm": {
+      "init": "Oscillator 4 is not on the square or narrow pulse wave, and pulse width only changes those. Switch its WAVEFORM to one of them.",
+      "osc4.wave=\"sq\"": null,
+      "osc4.wave=\"narrow\"": null
+    },
+    "j.mix_noise": {
+      "init": "The NOISE knob is at 0, so nothing patched here reaches the filters. Turn it up.",
+      "mix.noise=2.5": null,
+      "mix.noise=5": null,
+      "mix.noise=7.5": null,
+      "mix.noise=10": null
+    },
+    "j.mix1": {
+      "init": null,
+      "mix.osc1=0": "The OSCILLATOR 1 knob is at 0, so nothing patched here reaches the filters. Turn it up."
+    },
+    "j.mix2": {
+      "init": "The OSCILLATOR 2 knob is at 0, so nothing patched here reaches the filters. Turn it up.",
+      "mix.osc2=2.5": null,
+      "mix.osc2=5": null,
+      "mix.osc2=7.5": null,
+      "mix.osc2=10": null
+    },
+    "j.mix3": {
+      "init": "The OSCILLATOR 3 knob is at 0, so nothing patched here reaches the filters. Turn it up.",
+      "mix.osc3=2.5": null,
+      "mix.osc3=5": null,
+      "mix.osc3=7.5": null,
+      "mix.osc3=10": null
+    },
+    "j.mix4": {
+      "init": "The OSCILLATOR 4 knob is at 0, so nothing patched here reaches the filters. Turn it up.",
+      "mix.osc4=2.5": null,
+      "mix.osc4=5": null,
+      "mix.osc4=7.5": null,
+      "mix.osc4=10": null
+    },
+    "j.dly_fb": {
+      "init": "The delay’s MIX is at 0, so only the dry sound is heard. Turn MIX up to hear the delay.",
+      "dly.mix=2.5": null,
+      "dly.mix=5": null,
+      "dly.mix=7.5": null,
+      "dly.mix=10": null
+    },
+    "j.dly_in1": {
+      "init": "The delay’s MIX is at 0, so only the dry sound is heard. Turn MIX up to hear the delay.",
+      "dly.mix=2.5": null,
+      "dly.mix=5": null,
+      "dly.mix=7.5": null,
+      "dly.mix=10": null
+    },
+    "j.dly_in2": {
+      "init": "The delay’s MIX is at 0, so only the dry sound is heard. Turn MIX up to hear the delay.",
+      "dly.mix=2.5": null,
+      "dly.mix=5": null,
+      "dly.mix=7.5": null,
+      "dly.mix=10": null
+    },
+    "j.dly_time1": {
+      "init": "The delay’s MIX is at 0, so only the dry sound is heard. Turn MIX up to hear the delay.",
+      "dly.mix=2.5": null,
+      "dly.mix=5": null,
+      "dly.mix=7.5": null,
+      "dly.mix=10": null
+    },
+    "j.dly_time2": {
+      "init": "The delay’s MIX is at 0, so only the dry sound is heard. Turn MIX up to hear the delay.",
+      "dly.mix=2.5": null,
+      "dly.mix=5": null,
+      "dly.mix=7.5": null,
+      "dly.mix=10": null
+    }
+  },
+  "depths": {},
+  "hears": {
+    "j.osc1_fm": {
+      "lfo@init": "The LFO moves slowly, so it bends Oscillator 1’s pitch only while it is changing. For FM, patch an oscillator’s WAVE OUT here.",
+      "audio@init": "Linear FM: oscillator 1 shakes Oscillator 1 many times a cycle. You hear new, bell-like or metallic overtones and the same note, and turning oscillator 1 up or down changes how bright they are.",
+      "noise@init": "Noise roughens Oscillator 1 into a pitched hiss.",
+      "fast@init": "Linear FM: the fast LFO shakes Oscillator 1 many times a cycle. You hear new, bell-like or metallic overtones and the same note, and turning the fast LFO up or down changes how bright they are.",
+      "env@init": "The envelope moves slowly, so it bends Oscillator 1’s pitch only while it is changing. For FM, patch an oscillator’s WAVE OUT here.",
+      "kbd@init": "The keyboard pitch moves slowly, so it bends Oscillator 1’s pitch only while it is changing. For FM, patch an oscillator’s WAVE OUT here.",
+      "kbd2@init": "The upper voice moves slowly, so it bends Oscillator 1’s pitch only while it is changing. For FM, patch an oscillator’s WAVE OUT here."
+    },
+    "j.osc2_fm": {
+      "lfo@init": "The LFO moves slowly, so it bends Oscillator 2’s pitch only while it is changing. For FM, patch an oscillator’s WAVE OUT here.",
+      "audio@init": "Linear FM: oscillator 1 shakes Oscillator 2 many times a cycle. You hear new, bell-like or metallic overtones and the same note, and turning oscillator 1 up or down changes how bright they are.",
+      "noise@init": "Noise roughens Oscillator 2 into a pitched hiss.",
+      "fast@init": "Linear FM: the fast LFO shakes Oscillator 2 many times a cycle. You hear new, bell-like or metallic overtones and the same note, and turning the fast LFO up or down changes how bright they are.",
+      "env@init": "The envelope moves slowly, so it bends Oscillator 2’s pitch only while it is changing. For FM, patch an oscillator’s WAVE OUT here.",
+      "kbd@init": "The keyboard pitch moves slowly, so it bends Oscillator 2’s pitch only while it is changing. For FM, patch an oscillator’s WAVE OUT here.",
+      "kbd2@init": "The upper voice moves slowly, so it bends Oscillator 2’s pitch only while it is changing. For FM, patch an oscillator’s WAVE OUT here."
+    },
+    "j.osc3_fm": {
+      "lfo@init": "The LFO moves slowly, so it bends Oscillator 3’s pitch only while it is changing. For FM, patch an oscillator’s WAVE OUT here.",
+      "audio@init": "Linear FM: oscillator 1 shakes Oscillator 3 many times a cycle. You hear new, bell-like or metallic overtones and the same note, and turning oscillator 1 up or down changes how bright they are.",
+      "noise@init": "Noise roughens Oscillator 3 into a pitched hiss.",
+      "fast@init": "Linear FM: the fast LFO shakes Oscillator 3 many times a cycle. You hear new, bell-like or metallic overtones and the same note, and turning the fast LFO up or down changes how bright they are.",
+      "env@init": "The envelope moves slowly, so it bends Oscillator 3’s pitch only while it is changing. For FM, patch an oscillator’s WAVE OUT here.",
+      "kbd@init": "The keyboard pitch moves slowly, so it bends Oscillator 3’s pitch only while it is changing. For FM, patch an oscillator’s WAVE OUT here.",
+      "kbd2@init": "The upper voice moves slowly, so it bends Oscillator 3’s pitch only while it is changing. For FM, patch an oscillator’s WAVE OUT here."
+    },
+    "j.osc4_fm": {
+      "lfo@init": "The LFO moves slowly, so it bends Oscillator 4’s pitch only while it is changing. For FM, patch an oscillator’s WAVE OUT here.",
+      "audio@init": "Linear FM: oscillator 1 shakes Oscillator 4 many times a cycle. You hear new, bell-like or metallic overtones and the same note, and turning oscillator 1 up or down changes how bright they are.",
+      "noise@init": "Noise roughens Oscillator 4 into a pitched hiss.",
+      "fast@init": "Linear FM: the fast LFO shakes Oscillator 4 many times a cycle. You hear new, bell-like or metallic overtones and the same note, and turning the fast LFO up or down changes how bright they are.",
+      "env@init": "The envelope moves slowly, so it bends Oscillator 4’s pitch only while it is changing. For FM, patch an oscillator’s WAVE OUT here.",
+      "kbd@init": "The keyboard pitch moves slowly, so it bends Oscillator 4’s pitch only while it is changing. For FM, patch an oscillator’s WAVE OUT here.",
+      "kbd2@init": "The upper voice moves slowly, so it bends Oscillator 4’s pitch only while it is changing. For FM, patch an oscillator’s WAVE OUT here."
+    },
+    "j.mult1_1": {
+      "lfo@init": "MULT 1 now carries the LFO to its other three jacks. On its own that changes nothing you can hear: patch one of them on.",
+      "audio@init": "MULT 1 now carries oscillator 1 to its other three jacks. On its own that changes nothing you can hear: patch one of them on.",
+      "noise@init": "MULT 1 now carries the noise generator to its other three jacks. On its own that changes nothing you can hear: patch one of them on.",
+      "fast@init": "MULT 1 now carries the fast LFO to its other three jacks. On its own that changes nothing you can hear: patch one of them on.",
+      "env@init": "MULT 1 now carries the envelope to its other three jacks. On its own that changes nothing you can hear: patch one of them on.",
+      "kbd@init": "MULT 1 now carries the keyboard pitch to its other three jacks. On its own that changes nothing you can hear: patch one of them on.",
+      "kbd2@init": "MULT 1 now carries the upper voice to its other three jacks. On its own that changes nothing you can hear: patch one of them on."
+    },
+    "j.mult2_1": {
+      "lfo@init": "MULT 2 now carries the LFO to its other three jacks. On its own that changes nothing you can hear: patch one of them on.",
+      "audio@init": "MULT 2 now carries oscillator 1 to its other three jacks. On its own that changes nothing you can hear: patch one of them on.",
+      "noise@init": "MULT 2 now carries the noise generator to its other three jacks. On its own that changes nothing you can hear: patch one of them on.",
+      "fast@init": "MULT 2 now carries the fast LFO to its other three jacks. On its own that changes nothing you can hear: patch one of them on.",
+      "env@init": "MULT 2 now carries the envelope to its other three jacks. On its own that changes nothing you can hear: patch one of them on.",
+      "kbd@init": "MULT 2 now carries the keyboard pitch to its other three jacks. On its own that changes nothing you can hear: patch one of them on.",
+      "kbd2@init": "MULT 2 now carries the upper voice to its other three jacks. On its own that changes nothing you can hear: patch one of them on."
+    },
+    "j.vca1_cv": {
+      "lfo@init": "The left side swells and fades with the LFO for as long as the note sounds. It is silent through the lower half of each cycle.",
+      "lfo@vca.mode=\"drone\"": "The left side swells and fades with the LFO, with or without a key held. It is silent through the lower half of each cycle.",
+      "audio@init": "Oscillator 1 opens and shuts VCA 1 many times a second: amplitude modulation, which adds clangy overtones to the left side.",
+      "noise@init": "The noise generator opens and shuts VCA 1 many times a second: amplitude modulation, which adds clangy overtones to the left side.",
+      "fast@init": "The fast LFO opens and shuts VCA 1 many times a second: amplitude modulation, which adds clangy overtones to the left side.",
+      "env@init": "The left side sounds only while the envelope and its envelope are both up.",
+      "env@vca.mode=\"drone\"": "The left side is now as loud as the envelope says, and nothing else opens it.",
+      "kbd@init": "The left side sounds only while the keyboard pitch and its envelope are both up.",
+      "kbd@vca.mode=\"drone\"": "The left side is now as loud as the keyboard pitch says, and nothing else opens it.",
+      "kbd2@init": "The left side sounds only while the upper voice and its envelope are both up.",
+      "kbd2@vca.mode=\"drone\"": "The left side is now as loud as the upper voice says, and nothing else opens it."
+    },
+    "j.vca2_cv": {
+      "lfo@init": "The right side swells and fades with the LFO for as long as the note sounds. It is silent through the lower half of each cycle.",
+      "lfo@vca.mode=\"drone\"": "The right side swells and fades with the LFO, with or without a key held. It is silent through the lower half of each cycle.",
+      "audio@init": "Oscillator 1 opens and shuts VCA 2 many times a second: amplitude modulation, which adds clangy overtones to the right side.",
+      "noise@init": "The noise generator opens and shuts VCA 2 many times a second: amplitude modulation, which adds clangy overtones to the right side.",
+      "fast@init": "The fast LFO opens and shuts VCA 2 many times a second: amplitude modulation, which adds clangy overtones to the right side.",
+      "env@init": "The right side sounds only while the envelope and its envelope are both up.",
+      "env@vca.mode=\"drone\"": "The right side is now as loud as the envelope says, and nothing else opens it.",
+      "kbd@init": "The right side sounds only while the keyboard pitch and its envelope are both up.",
+      "kbd@vca.mode=\"drone\"": "The right side is now as loud as the keyboard pitch says, and nothing else opens it.",
+      "kbd2@init": "The right side sounds only while the upper voice and its envelope are both up.",
+      "kbd2@vca.mode=\"drone\"": "The right side is now as loud as the upper voice says, and nothing else opens it."
+    }
+  }
+}

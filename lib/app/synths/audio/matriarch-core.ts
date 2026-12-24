@@ -1,6 +1,6 @@
 // Moog Matriarch (EngineParams `matriarch`, see contract.ts): what stands between its oscillators and its two outputs,
 // run by dsp-core.ts beside the fixed voice's oscillators, ADSRs, LFOs and utilities. The spec is
-// `.context/app/synth-data/moog-matriarch/`: modules `mixer`, `vcf1`, `vcf2`, `filtsum`, `vca1`, `vca2`, `dly`,
+// `.context/app/synth-data/matriarch/`: modules `mixer`, `vcf1`, `vcf2`, `filtsum`, `vca1`, `vca2`, `dly`,
 // `att1` to `att3`, `pitchbus` and `cutbus`.
 //
 // - The mixer takes each oscillator and the noise, or whatever is cabled into its IN jack instead. The paraphonic gates

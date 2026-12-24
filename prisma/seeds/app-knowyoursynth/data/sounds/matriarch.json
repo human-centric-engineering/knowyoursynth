@@ -1,0 +1,1251 @@
+{
+  "synth": "matriarch",
+  "version": 1,
+  "sounds": [
+    {
+      "id": "mt-four-saw-bass",
+      "name": "Four-Oscillator Bass",
+      "ref": "Four sawtooths in two octaves through a closing ladder filter, a big studio bass of the 1970s and after",
+      "artist": "Various",
+      "tags": ["bass", "moog", "unison"],
+      "level": 1,
+      "blurb": "A big, round bass with all four oscillators under every key.",
+      "how": "With VOICE MODE at 1 every key plays all four oscillators. Two sit an octave below the others, and small differences in tuning keep them moving. Both ladder filters start low, and the filter envelope opens them for a moment on each note.",
+      "phrase": {
+        "bpm": 104,
+        "loop": true,
+        "steps": [
+          [0, 36, 0.6],
+          [0.75, 36, 0.2],
+          [1.5, 48, 0.3],
+          [2, 34, 0.4],
+          [2.5, 36, 0.4],
+          [3.25, 39, 0.5]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Bring in all four oscillators",
+          "module": "mixer",
+          "why": "An even mix, with every channel just under the point where it overdrives.\n- Mixer: Oscillator 1 4 · 40 %\n- Mixer: Oscillator 2 4 · 40 %\n- Mixer: Oscillator 3 4 · 40 %\n- Mixer: Oscillator 4 3 · 30 %\n- Listen for: the same note, louder and thicker.",
+          "set": {
+            "mix.osc1": 4,
+            "mix.osc2": 4,
+            "mix.osc3": 4,
+            "mix.osc4": 3
+          }
+        },
+        {
+          "title": "Two octaves, not quite in tune",
+          "module": "osc",
+          "why": "Drop Oscillators 3 and 4 an octave, and pull three of them slightly off the first.\n- Oscillator 3 octave 16\n- Oscillator 4 octave 16\n- Oscillator 2 frequency 0.08 · +0.1 st: a hair sharp, so it beats slowly against Oscillator 1\n- Oscillator 3 frequency −0.06 · -0.1 st\n- Oscillator 4 frequency 0.05 · +0.1 st\n- Listen for: weight underneath, and a slow churn in held notes.",
+          "set": {
+            "osc3.oct": "16",
+            "osc4.oct": "16",
+            "osc2.freq": 0.08,
+            "osc3.freq": -0.06,
+            "osc4.freq": 0.05
+          }
+        },
+        {
+          "title": "Close both filters",
+          "module": "filter",
+          "why": "CUTOFF moves the two filters together. ENVELOPE AMT opens them on each note.\n- Cutoff 4 · 317 Hz\n- Resonance 1 2 · 20 %: the left side\n- Resonance 2 2 · 20 %: the right side, set the same\n- Envelope amount 2.2 · +2.2 oct\n- Keyboard tracking 4 · 40 %\n- Listen for: a dark bass, with most of the buzz gone.",
+          "set": {
+            "vcf.cutoff": 4,
+            "vcf.res1": 2,
+            "vcf.res2": 2,
+            "vcf.env": 2.2,
+            "vcf.kbd": 4
+          }
+        },
+        {
+          "title": "Shape the pluck",
+          "module": "env",
+          "why": "The filter envelope falls quickly to almost nothing.\n- Filter envelope decay 5.8 · 280 ms: how long each note stays bright\n- Filter envelope sustain 1 · 10 %\n- Filter envelope release 3 · 26 ms\n- Listen for: a firm bite at the front of every note.",
+          "set": {
+            "fenv.decay": 5.8,
+            "fenv.sustain": 1,
+            "fenv.release": 3
+          }
+        }
+      ],
+      "context": {
+        "vcf.env": "In this sound: how far each note opens the filters.",
+        "fenv.decay": "In this sound: the length of the pluck.",
+        "osc2.freq": "In this sound: part of the slow churn between the oscillators."
+      },
+      "tweaks": [
+        {
+          "id": "mix.osc1",
+          "try": "Turn it up to 8",
+          "hear": "The channel overdrives and the bass growls."
+        },
+        {
+          "id": "vcf.res2",
+          "try": "Turn it up to 6",
+          "hear": "The right side alone starts to squelch."
+        }
+      ]
+    },
+    {
+      "id": "mt-wide-pad",
+      "name": "Two-Sided Pad",
+      "ref": "One filter for each ear, set apart from each other, under slow chords",
+      "artist": "Ambient music",
+      "tags": ["pad", "stereo", "paraphonic"],
+      "level": 2,
+      "blurb": "A slow, wide pad that is darker in one ear than the other.",
+      "how": "On STEREO, Filter 1 feeds the left side and Filter 2 the right. SPACING moves Filter 1 alone, so the two sides stop matching and the sound spreads across the speakers with no chorus and no delay. VOICE MODE at 4 gives each key of the chord an oscillator of its own.",
+      "phrase": {
+        "bpm": 66,
+        "loop": true,
+        "steps": [
+          [0, 48, 3.8],
+          [0, 55, 3.8],
+          [0, 60, 3.8],
+          [0, 63, 3.8],
+          [4, 44, 3.8],
+          [4, 55, 3.8],
+          [4, 60, 3.8],
+          [4, 63, 3.8],
+          [8, 46, 3.8],
+          [8, 53, 3.8],
+          [8, 58, 3.8],
+          [8, 65, 3.8],
+          [12, 43, 3.8],
+          [12, 55, 3.8],
+          [12, 58, 3.8],
+          [12, 62, 3.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "One oscillator to a key",
+          "module": "mode",
+          "why": "Four keys, four notes. Bring the oscillators to the same level, so the chord is even.\n- Voice mode 4\n- Mixer: Oscillator 1 3.5 · 35 %\n- Mixer: Oscillator 2 3.5 · 35 %\n- Mixer: Oscillator 3 3.5 · 35 %\n- Mixer: Oscillator 4 3.5 · 35 %\n- Listen for: a chord. On VOICE MODE 1 only one of these notes would sound.",
+          "set": {
+            "para.voices": "4",
+            "mix.osc1": 3.5,
+            "mix.osc2": 3.5,
+            "mix.osc3": 3.5,
+            "mix.osc4": 3.5
+          }
+        },
+        {
+          "title": "Split the two filters apart",
+          "module": "filter",
+          "why": "Close them both, then use SPACING to lift the left one above the right.\n- Cutoff 4.6 · 480 Hz\n- Filter spacing 2.2 · +1.6 oct: Filter 1, the left side, is brighter than Filter 2\n- Resonance 1 2.5 · 25 %\n- Resonance 2 2.5 · 25 %\n- Listen for: on headphones, one side brighter than the other.",
+          "set": {
+            "vcf.cutoff": 4.6,
+            "vcf.spacing": 2.2,
+            "vcf.res1": 2.5,
+            "vcf.res2": 2.5
+          }
+        },
+        {
+          "title": "Slow everything down",
+          "module": "env",
+          "why": "A long attack on both envelopes, with the filters opening behind the loudness.\n- Amplitude envelope attack 7 · 780 ms\n- Amplitude envelope release 7.6 · 1.3 s\n- Filter envelope attack 8 · 1.8 s\n- Filter envelope sustain 7 · 70 %\n- Filter envelope release 7.6 · 1.3 s\n- Envelope amount 1.8 · +1.7 oct\n- Listen for: each chord rising out of the one before.",
+          "set": {
+            "aenv.attack": 7,
+            "aenv.release": 7.6,
+            "fenv.attack": 8,
+            "fenv.sustain": 7,
+            "fenv.release": 7.6,
+            "vcf.env": 1.8
+          }
+        }
+      ],
+      "context": {
+        "vcf.spacing": "In this sound: how different the two sides are.",
+        "para.voices": "In this sound: what makes chords possible."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.spacing",
+          "try": "Turn it to −2.2",
+          "hear": "The brighter side changes ears."
+        },
+        {
+          "id": "vcf.mode",
+          "try": "Switch to PARALLEL",
+          "hear": "The width goes, and the middle is hollowed out."
+        }
+      ]
+    },
+    {
+      "id": "mt-para-brass",
+      "name": "Paraphonic Brass",
+      "ref": "Chords from one shared envelope, as on the string and brass keyboards of the 1970s",
+      "artist": "Various",
+      "tags": ["brass", "chords", "paraphonic"],
+      "level": 1,
+      "blurb": "Bright brass chords that all swell together.",
+      "how": "The Matriarch has four oscillators and one pair of envelopes, so a chord shares one swell. MULTI TRIG decides whether a new note starts that swell again. It is lit here, so every chord blares.",
+      "phrase": {
+        "bpm": 92,
+        "loop": true,
+        "steps": [
+          [0, 53, 0.8],
+          [0, 57, 0.8],
+          [0, 60, 0.8],
+          [0, 65, 0.8],
+          [1.5, 53, 0.4],
+          [1.5, 57, 0.4],
+          [1.5, 60, 0.4],
+          [1.5, 65, 0.4],
+          [2, 55, 1.8],
+          [2, 58, 1.8],
+          [2, 62, 1.8],
+          [2, 67, 1.8],
+          [4, 51, 0.8],
+          [4, 55, 0.8],
+          [4, 58, 0.8],
+          [4, 63, 0.8],
+          [5.5, 51, 0.4],
+          [5.5, 55, 0.4],
+          [5.5, 58, 0.4],
+          [5.5, 63, 0.4],
+          [6, 53, 1.8],
+          [6, 57, 1.8],
+          [6, 60, 1.8],
+          [6, 65, 1.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Four notes, each starting the envelopes",
+          "module": "mode",
+          "why": "VOICE MODE 4 shares the oscillators out, and MULTI TRIG makes every key fire the envelopes.\n- Voice mode 4\n- Multi trig lit\n- Mixer: Oscillator 1 4 · 40 %\n- Mixer: Oscillator 2 4 · 40 %\n- Mixer: Oscillator 3 4 · 40 %\n- Mixer: Oscillator 4 4 · 40 %\n- Listen for: plain, buzzy chords.",
+          "set": {
+            "para.voices": "4",
+            "para.multi": true,
+            "mix.osc1": 4,
+            "mix.osc2": 4,
+            "mix.osc3": 4,
+            "mix.osc4": 4
+          }
+        },
+        {
+          "title": "Open the filters with the envelope",
+          "module": "filter",
+          "why": "Brass gets brighter as it gets louder, so the envelope opens the filters.\n- Cutoff 4.2 · 364 Hz\n- Envelope amount 2.7 · +3.0 oct\n- Resonance 1 1 · 10 %\n- Resonance 2 1 · 10 %\n- Keyboard tracking 5 · 50 %\n- Listen for: a sharp, bright front on each chord.",
+          "set": {
+            "vcf.cutoff": 4.2,
+            "vcf.env": 2.7,
+            "vcf.res1": 1,
+            "vcf.res2": 1,
+            "vcf.kbd": 5
+          }
+        },
+        {
+          "title": "Soften the front",
+          "module": "env",
+          "why": "A short rise on the filter envelope turns the click into a swell.\n- Filter envelope attack 4.6 · 100 ms: the blare: longer is lazier\n- Filter envelope decay 7 · 780 ms\n- Filter envelope sustain 6 · 60 %\n- Amplitude envelope attack 3.2 · 31 ms\n- Amplitude envelope release 4.5 · 92 ms\n- Listen for: the chord opening like a horn section.",
+          "set": {
+            "fenv.attack": 4.6,
+            "fenv.decay": 7,
+            "fenv.sustain": 6,
+            "aenv.attack": 3.2,
+            "aenv.release": 4.5
+          }
+        }
+      ],
+      "context": {
+        "para.multi": "In this sound: each new chord blares again."
+      },
+      "tweaks": [
+        {
+          "id": "para.multi",
+          "try": "Switch it off and play overlapping chords",
+          "hear": "Only the first one swells."
+        },
+        {
+          "id": "fenv.attack",
+          "try": "Turn it to 6",
+          "hear": "A slow, sleepy swell."
+        }
+      ]
+    },
+    {
+      "id": "mt-duo-lead",
+      "name": "Two-Note Lead",
+      "ref": "Two keys, two oscillators to each, for lines that split into harmony",
+      "artist": "Various",
+      "tags": ["lead", "duophonic", "glide"],
+      "level": 1,
+      "blurb": "A singing lead that becomes two when you hold a second key.",
+      "how": "VOICE MODE at 2 gives Oscillators 1 and 2 to the first key and 3 and 4 to the second. Each pair is a saw and a square slightly apart, so both notes have the same thick tone.",
+      "phrase": {
+        "bpm": 88,
+        "loop": true,
+        "steps": [
+          [0, 60, 3.9],
+          [1, 67, 0.9],
+          [2, 65, 0.9],
+          [3, 63, 0.9],
+          [4, 58, 3.9],
+          [5, 65, 0.9],
+          [6, 63, 0.9],
+          [7, 62, 0.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Deal the oscillators out in pairs",
+          "module": "mode",
+          "why": "The first key takes Oscillators 1 and 2, the second 3 and 4.\n- Voice mode 2\n- Mixer: Oscillator 1 4 · 40 %\n- Mixer: Oscillator 2 4 · 40 %\n- Mixer: Oscillator 3 4 · 40 %\n- Mixer: Oscillator 4 4 · 40 %\n- Listen for: a held low note, with a tune moving above it.",
+          "set": {
+            "para.voices": "2",
+            "mix.osc1": 4,
+            "mix.osc2": 4,
+            "mix.osc3": 4,
+            "mix.osc4": 4
+          }
+        },
+        {
+          "title": "Make the pairs match",
+          "module": "osc",
+          "why": "A saw and a square in each pair, the square a touch sharp.\n- Oscillator 2 waveform Square\n- Oscillator 4 waveform Square\n- Oscillator 2 frequency 0.07 · +0.1 st\n- Oscillator 4 frequency 0.07 · +0.1 st\n- Listen for: a warmer, slightly moving tone on both notes.",
+          "set": {
+            "osc2.wave": "sq",
+            "osc4.wave": "sq",
+            "osc2.freq": 0.07,
+            "osc4.freq": 0.07
+          }
+        },
+        {
+          "title": "Smooth it",
+          "module": "filter",
+          "why": "Take the edge off, and join the notes with a little glide.\n- Cutoff 6 · 1.3 kHz\n- Resonance 1 3 · 30 %\n- Resonance 2 3 · 30 %\n- Keyboard tracking 5 · 50 %\n- Glide 2.6 · 60 ms: each note leans into the next\n- Amplitude envelope attack 2.4 · 15 ms\n- Amplitude envelope release 4.8 · 120 ms\n- Listen for: the tune sliding over the held note.",
+          "set": {
+            "vcf.cutoff": 6,
+            "vcf.res1": 3,
+            "vcf.res2": 3,
+            "vcf.kbd": 5,
+            "glide": 2.6,
+            "aenv.attack": 2.4,
+            "aenv.release": 4.8
+          }
+        },
+        {
+          "title": "Vibrato on the wheel",
+          "module": "mod",
+          "why": "Set how deep the vibrato can go. The MOD wheel does the rest.\n- Modulation rate 4.4 · 5.29 Hz\n- Pitch amount 1.1 · 11 %\n- Listen for: no change until you push the wheel up.",
+          "set": {
+            "lfo.rate": 4.4,
+            "lfo.pitch": 1.1
+          }
+        }
+      ],
+      "context": {
+        "para.voices": "In this sound: the second key gets its own pair."
+      },
+      "tweaks": [
+        {
+          "id": "para.voices",
+          "try": "Switch to 1",
+          "hear": "One thick note at a time, and the held one is lost."
+        },
+        {
+          "id": "lfo.assign",
+          "try": "Switch to 1 & 3, with the wheel up",
+          "hear": "Half of each pair wavers, like a chorus."
+        }
+      ]
+    },
+    {
+      "id": "mt-ping-pong-arp",
+      "name": "Ping Pong Arpeggio",
+      "ref": "A plain arpeggio thrown from side to side by the stereo delay, as in the sequencer music of the 1970s",
+      "artist": "1970s electronic music",
+      "tags": ["seq", "arp", "delay", "stereo"],
+      "level": 1,
+      "blurb": "Hold a chord and it plays itself, with echoes bouncing between your ears.",
+      "how": "The arpeggiator turns a held chord into a line. SYNC locks the delay to the same clock, so every echo lands on a step, and PING PONG sends each one to the other side.",
+      "phrase": {
+        "bpm": 110,
+        "loop": true,
+        "steps": [
+          [0, 48, 7.8],
+          [0, 55, 7.8],
+          [0, 60, 7.8],
+          [0, 63, 7.8],
+          [8, 46, 7.8],
+          [8, 53, 7.8],
+          [8, 58, 7.8],
+          [8, 62, 7.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Start the arpeggiator",
+          "module": "mode",
+          "why": "PLAY sets it running on whatever you hold.\n- Play lit\n- ARP/SEQ rate 6.5 · 111 BPM\n- ARP octaves / SEQ bank 2\n- Listen for: the chord taken apart, one note at a time, over two octaves.",
+          "set": {
+            "arp.play": true,
+            "arp.rate": 6.5,
+            "arp.oct": "2"
+          }
+        },
+        {
+          "title": "Make short, dark notes",
+          "module": "filter",
+          "why": "Leave space between the notes for the echoes.\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 6 · 60 %\n- Cutoff 4.4 · 418 Hz\n- Envelope amount 2.2 · +2.2 oct\n- Resonance 1 4 · 40 %\n- Resonance 2 4 · 40 %\n- Filter envelope decay 5.2 · 170 ms\n- Filter envelope sustain 0 · 0 %\n- Amplitude envelope decay 5.8 · 280 ms\n- Amplitude envelope sustain 0 · 0 %\n- Amplitude envelope release 4.5 · 92 ms\n- Listen for: small plucks with gaps after them.",
+          "set": {
+            "mix.osc1": 6,
+            "mix.osc2": 6,
+            "vcf.cutoff": 4.4,
+            "vcf.env": 2.2,
+            "vcf.res1": 4,
+            "vcf.res2": 4,
+            "fenv.decay": 5.2,
+            "fenv.sustain": 0,
+            "aenv.decay": 5.8,
+            "aenv.sustain": 0,
+            "aenv.release": 4.5
+          }
+        },
+        {
+          "title": "Throw it side to side",
+          "module": "fx",
+          "why": "Lock the delay to the clock and let the repeats change sides.\n- Delay sync / tap lit\n- Delay time 5 · 170 ms: with SYNC lit it steps through note lengths\n- Ping pong lit\n- Delay feedback 4 · 40 %\n- Delay mix 4 · 40 % wet\n- Listen for: on headphones, each echo answering from the other side.",
+          "set": {
+            "dly.sync": true,
+            "dly.time": 5,
+            "dly.pingpong": true,
+            "dly.fb": 4,
+            "dly.mix": 4
+          }
+        }
+      ],
+      "context": {
+        "dly.sync": "In this sound: it keeps every echo on the beat."
+      },
+      "tweaks": [
+        {
+          "id": "dly.fb",
+          "try": "Turn it up to 6.5",
+          "hear": "The echoes pile into a second pattern."
+        },
+        {
+          "id": "arp.dir",
+          "try": "Switch to RND",
+          "hear": "The same notes in no order at all."
+        }
+      ]
+    },
+    {
+      "id": "mt-sync-tear",
+      "name": "Patched Sync Lead",
+      "ref": "A synced oscillator swept by an envelope through a cable, the tearing lead of late-1970s new wave",
+      "artist": "Various",
+      "tags": ["lead", "sync", "patched"],
+      "level": 3,
+      "blurb": "A hard, tearing lead made with two cables and no modulation wheel.",
+      "how": "Hard sync ties Oscillator 2 to Oscillator 1’s pitch, so moving Oscillator 2 changes the tone and not the note. The filter envelope is patched through Attenuator 1 into its PITCH IN, and tears the tone downwards on every note.",
+      "phrase": {
+        "bpm": 116,
+        "loop": true,
+        "steps": [
+          [0, 57, 0.9],
+          [1, 60, 0.4],
+          [1.5, 62, 0.9],
+          [2.5, 64, 0.4],
+          [3, 62, 0.4],
+          [3.5, 60, 0.4],
+          [4, 57, 1.8],
+          [6, 55, 0.9],
+          [7, 52, 0.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Hear Oscillator 2 alone",
+          "module": "mixer",
+          "why": "The synced oscillator is the one that makes the sound.\n- Mixer: Oscillator 1 0 · 0 %\n- Mixer: Oscillator 2 5 · 50 %\n- Listen for: a plain sawtooth, for now.",
+          "set": {
+            "mix.osc1": 0,
+            "mix.osc2": 5
+          }
+        },
+        {
+          "title": "Sync it",
+          "module": "osc",
+          "why": "Both buttons have to be lit: the master switch, and the one that ties 2 to 1.\n- Sync enable lit\n- Sync 1 > 2 lit\n- Oscillator 2 frequency 3 · +3 st: synced, this changes the tone and leaves the note alone\n- Listen for: a hard, nasal edge on the same notes.",
+          "set": {
+            "osc.sync": true,
+            "osc2.sync": true,
+            "osc2.freq": 3
+          }
+        },
+        {
+          "title": "Patch the envelope to its pitch",
+          "module": "patch",
+          "why": "Through an attenuator, so its knob sets how far the sweep goes.\n- Attenuator 1 5 · +100 %: the size of the tear\n- Filter envelope decay 6.8 · 660 ms\n- Filter envelope sustain 0 · 0 %\n- Patch FILTER EG ENV OUT to ATTENUATOR 1 INPUT\n- Patch ATTENUATOR 1 OUTPUT to OSC 2 PITCH IN\n- Listen for: every note ripping down through its harmonics.",
+          "set": {
+            "att1.amount": 5,
+            "fenv.decay": 6.8,
+            "fenv.sustain": 0
+          },
+          "cables": [
+            ["j.fenv_out", "j.att1_in"],
+            ["j.att1_out", "j.osc2_pitch"]
+          ]
+        },
+        {
+          "title": "Add some room",
+          "module": "fx",
+          "why": "A short, quiet delay behind it.\n- Delay time 7.2 · 330 ms\n- Delay feedback 2.5 · 25 %\n- Delay mix 2 · 20 % wet\n- Listen for: the lead standing a little further back.",
+          "set": {
+            "dly.time": 7.2,
+            "dly.fb": 2.5,
+            "dly.mix": 2
+          }
+        }
+      ],
+      "context": {
+        "att1.amount": "In this sound: how far the envelope sweeps the tone.",
+        "osc2.freq": "In this sound: where the sweep comes to rest."
+      },
+      "tweaks": [
+        {
+          "id": "att1.amount",
+          "try": "Turn it to −5",
+          "hear": "The tear runs upwards instead."
+        },
+        {
+          "id": "osc.sync",
+          "try": "Switch it off",
+          "hear": "The same envelope, now bending the pitch."
+        }
+      ]
+    },
+    {
+      "id": "mt-series-voice",
+      "name": "Band-Passed Voice",
+      "ref": "A high-pass filter into a low-pass one, leaving a narrow, vocal band between them",
+      "artist": "Various",
+      "tags": ["lead", "vocal", "series"],
+      "level": 2,
+      "blurb": "A small, throaty voice, as if through an old telephone.",
+      "how": "On SERIES the sound goes through a high-pass filter and then a low-pass one, so only what lies between the two cutoffs is left. SPACING below the centre drops the high-pass under the low-pass and sets how wide that gap is.",
+      "phrase": {
+        "bpm": 84,
+        "loop": true,
+        "steps": [
+          [0, 55, 1.4],
+          [1.5, 58, 0.4],
+          [2, 60, 1.8],
+          [4, 58, 0.9],
+          [5, 55, 0.9],
+          [6, 53, 1.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A narrow pulse to work on",
+          "module": "osc",
+          "why": "The narrow pulse has a reedy tone, the nearest thing here to a voice.\n- Oscillator 1 waveform Narrow pulse\n- Mixer: Oscillator 1 6 · 60 %\n- Listen for: thin and nasal.",
+          "set": {
+            "osc1.wave": "narrow",
+            "mix.osc1": 6
+          }
+        },
+        {
+          "title": "One filter into the other",
+          "module": "filter",
+          "why": "SERIES makes Filter 1 a high-pass and feeds it into Filter 2.\n- Filter mode SERIES\n- Cutoff 6 · 1.3 kHz\n- Filter spacing −2.2 · −1.6 oct: the high-pass sits below the low-pass, and what is between them gets through\n- Resonance 1 4 · 40 %\n- Resonance 2 6 · 60 %\n- Keyboard tracking 3 · 30 %\n- Listen for: the lows and the highs both gone.",
+          "set": {
+            "vcf.mode": "series",
+            "vcf.cutoff": 6,
+            "vcf.spacing": -2.2,
+            "vcf.res1": 4,
+            "vcf.res2": 6,
+            "vcf.kbd": 3
+          }
+        },
+        {
+          "title": "Let it speak",
+          "module": "env",
+          "why": "The envelope opens the band on each note, like a mouth.\n- Envelope amount 1.6 · +1.4 oct\n- Filter envelope attack 5.2 · 170 ms\n- Filter envelope decay 7 · 780 ms\n- Filter envelope sustain 3 · 30 %\n- Amplitude envelope attack 3.5 · 39 ms\n- Amplitude envelope release 5 · 140 ms\n- Glide 2.2 · 46 ms\n- Listen for: a “wow” at the start of each note.",
+          "set": {
+            "vcf.env": 1.6,
+            "fenv.attack": 5.2,
+            "fenv.decay": 7,
+            "fenv.sustain": 3,
+            "aenv.attack": 3.5,
+            "aenv.release": 5,
+            "glide": 2.2
+          }
+        }
+      ],
+      "context": {
+        "vcf.spacing": "In this sound: the width of the band that gets through."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.spacing",
+          "try": "Turn it to −4",
+          "hear": "The band widens and the body comes back."
+        },
+        {
+          "id": "vcf.res2",
+          "try": "Turn it up to 7.5",
+          "hear": "The vowel turns into a whistle."
+        }
+      ]
+    },
+    {
+      "id": "mt-notch-sweep",
+      "name": "Sweeping Notch",
+      "ref": "Two filters side by side with a gap between them, moved by the second LFO like a phaser pedal",
+      "artist": "Various",
+      "tags": ["pad", "phaser", "patched", "parallel"],
+      "level": 3,
+      "blurb": "A held chord with a hole in it that travels up and down.",
+      "how": "On PARALLEL the high-pass and the low-pass run side by side and are added together, so the missing part is the gap between them. The second LFO, patched through an attenuator into CUTOFF 1 IN, moves both filters and the gap with them.",
+      "phrase": {
+        "bpm": 70,
+        "loop": true,
+        "steps": [
+          [0, 45, 7.8],
+          [0, 52, 7.8],
+          [0, 57, 7.8],
+          [0, 61, 7.8],
+          [8, 42, 7.8],
+          [8, 54, 7.8],
+          [8, 57, 7.8],
+          [8, 61, 7.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Four sawtooths, four notes",
+          "module": "mode",
+          "why": "A notch needs something with plenty of harmonics to cut.\n- Voice mode 4\n- Mixer: Oscillator 1 3.5 · 35 %\n- Mixer: Oscillator 2 3.5 · 35 %\n- Mixer: Oscillator 3 3.5 · 35 %\n- Mixer: Oscillator 4 3.5 · 35 %\n- Amplitude envelope attack 6.4 · 470 ms\n- Amplitude envelope release 7.4 · 1.1 s\n- Listen for: a bright, still chord.",
+          "set": {
+            "para.voices": "4",
+            "mix.osc1": 3.5,
+            "mix.osc2": 3.5,
+            "mix.osc3": 3.5,
+            "mix.osc4": 3.5,
+            "aenv.attack": 6.4,
+            "aenv.release": 7.4
+          }
+        },
+        {
+          "title": "Cut a hole in it",
+          "module": "filter",
+          "why": "The low-pass keeps what is below the gap, and the high-pass what is above.\n- Filter mode PARALLEL\n- Cutoff 5.4 · 834 Hz\n- Filter spacing 1.8 · +1.2 oct: the high-pass sits above the low-pass, and the gap is the notch\n- Listen for: the middle of the sound hollowed out.",
+          "set": {
+            "vcf.mode": "parallel",
+            "vcf.cutoff": 5.4,
+            "vcf.spacing": 1.8
+          }
+        },
+        {
+          "title": "Move it with the LFO",
+          "module": "patch",
+          "why": "The second LFO is wired to nothing until you patch it.\n- LFO rate 1.2 · 0.20 Hz\n- Attenuator 3 1.6 · +32 %: how far the notch travels\n- Patch TRI OUT to ATTENUATOR 3 INPUT\n- Patch ATTENUATOR 3 OUTPUT to CUTOFF 1 IN\n- Listen for: the hollow sliding slowly up and down.",
+          "set": {
+            "lfo2.rate": 1.2,
+            "att3.amount": 1.6
+          },
+          "cables": [
+            ["j.lfo2_tri", "j.att3_in"],
+            ["j.att3_out", "j.cutoff1"]
+          ]
+        }
+      ],
+      "context": {
+        "lfo2.rate": "In this sound: the speed of the sweep."
+      },
+      "tweaks": [
+        {
+          "id": "lfo2.rate",
+          "try": "Turn it up to 4",
+          "hear": "The slow sweep becomes a warble."
+        },
+        {
+          "id": "vcf.mode",
+          "try": "Switch to SERIES",
+          "hear": "Nearly nothing: the two filters no longer overlap."
+        }
+      ]
+    },
+    {
+      "id": "mt-split-sides",
+      "name": "Split Envelopes",
+      "ref": "A pluck in one ear and a swell in the other, from one key",
+      "artist": "Ambient music",
+      "tags": ["pluck", "swell", "stereo"],
+      "level": 2,
+      "blurb": "Each note is a slow swell on the left and a pluck on the right.",
+      "how": "VCA MODE on SPLIT gives the two sides an envelope each: the filter envelope opens the left and the amplitude envelope the right. With one slow and one fast, every note crosses from one ear to the other.",
+      "phrase": {
+        "bpm": 72,
+        "loop": true,
+        "steps": [
+          [0, 57, 2.6],
+          [3, 64, 0.9],
+          [4, 60, 2.6],
+          [7, 62, 0.9],
+          [8, 55, 2.6],
+          [11, 62, 0.9],
+          [12, 57, 3.6]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two soft oscillators",
+          "module": "osc",
+          "why": "A triangle, and a saw an octave above it for a little edge.\n- Oscillator 1 waveform Triangle\n- Oscillator 2 octave 4\n- Mixer: Oscillator 1 5 · 50 %\n- Mixer: Oscillator 2 2 · 20 %\n- Listen for: a round, quiet tone.",
+          "set": {
+            "osc1.wave": "tri",
+            "osc2.oct": "4",
+            "mix.osc1": 5,
+            "mix.osc2": 2
+          }
+        },
+        {
+          "title": "Give each side its own envelope",
+          "module": "amp",
+          "why": "SPLIT hands the left side to the filter envelope.\n- VCA mode SPLIT\n- Listen for: no change yet, as both envelopes are the same.",
+          "set": {
+            "vca.mode": "split"
+          }
+        },
+        {
+          "title": "One slow, one fast",
+          "module": "env",
+          "why": "A long rise for the left, a short fall for the right.\n- Filter envelope attack 7.6 · 1.3 s\n- Filter envelope release 7.8 · 1.5 s\n- Amplitude envelope attack 0 · 2 ms\n- Amplitude envelope decay 6.6 · 550 ms\n- Amplitude envelope sustain 0 · 0 %\n- Amplitude envelope release 6 · 330 ms\n- Listen for: a pluck on the right, then the note growing on the left.",
+          "set": {
+            "fenv.attack": 7.6,
+            "fenv.release": 7.8,
+            "aenv.attack": 0,
+            "aenv.decay": 6.6,
+            "aenv.sustain": 0,
+            "aenv.release": 6
+          }
+        },
+        {
+          "title": "Blur the edges",
+          "module": "fx",
+          "why": "Delay fills the space between the two.\n- Delay time 7.6 · 370 ms\n- Delay spacing 0.8 · +0.2 oct: the left delay runs a little longer than the right\n- Delay feedback 4.5 · 45 %\n- Delay mix 3.5 · 35 % wet\n- Cutoff 7.2 · 2.9 kHz\n- Listen for: each note leaving a trail behind it.",
+          "set": {
+            "dly.time": 7.6,
+            "dly.spacing": 0.8,
+            "dly.fb": 4.5,
+            "dly.mix": 3.5,
+            "vcf.cutoff": 7.2
+          }
+        }
+      ],
+      "context": {
+        "vca.mode": "In this sound: an envelope for each ear."
+      },
+      "tweaks": [
+        {
+          "id": "vca.mode",
+          "try": "Switch to AMP ENV",
+          "hear": "The swell goes, and both sides pluck."
+        },
+        {
+          "id": "fenv.attack",
+          "try": "Turn it to 5",
+          "hear": "The left side arrives almost with the right."
+        }
+      ]
+    },
+    {
+      "id": "mt-endless-drone",
+      "name": "Tidal Drone",
+      "ref": "A drone with no keys held, its two sides rising and falling against each other",
+      "artist": "Ambient music",
+      "tags": ["drone", "stereo", "patched"],
+      "level": 3,
+      "blurb": "It sounds by itself, and drifts from side to side.",
+      "how": "VCA MODE on DRONE holds both amplifiers open with no key down. The second LFO, copied by MULT 2, then opens the two filters in opposite directions: one side straight, the other turned upside down by an attenuator.",
+      "phrase": {
+        "bpm": 60,
+        "loop": true,
+        "steps": [[0, 36, 15.5]]
+      },
+      "steps": [
+        {
+          "title": "Hold the amplifiers open",
+          "module": "amp",
+          "why": "On DRONE the envelopes no longer decide when there is sound.\n- VCA mode DRONE\n- Main volume 6 · 60 %\n- Listen for: a note that does not stop when you let go.",
+          "set": {
+            "vca.mode": "drone",
+            "out.volume": 6
+          }
+        },
+        {
+          "title": "Stack a chord on one key",
+          "module": "osc",
+          "why": "With all four oscillators on one key, tune them into a wide, open chord.\n- Mixer: Oscillator 1 3.5 · 35 %\n- Mixer: Oscillator 2 3.5 · 35 %\n- Mixer: Oscillator 3 3 · 30 %\n- Mixer: Oscillator 4 2.5 · 25 %\n- Oscillator 1 octave 16\n- Oscillator 2 frequency 7 · +7 st: an octave and a fifth above Oscillator 1\n- Oscillator 3 frequency 0.06 · +0.1 st\n- Oscillator 4 octave 4: two octaves above it\n- Oscillator 4 frequency 0.05 · +0.1 st\n- Listen for: a wide chord from a single key.",
+          "set": {
+            "mix.osc1": 3.5,
+            "mix.osc2": 3.5,
+            "mix.osc3": 3,
+            "mix.osc4": 2.5,
+            "osc1.oct": "16",
+            "osc2.freq": 7,
+            "osc3.freq": 0.06,
+            "osc4.oct": "4",
+            "osc4.freq": 0.05
+          }
+        },
+        {
+          "title": "Close the filters",
+          "module": "filter",
+          "why": "Dark, so there is somewhere for them to open to.\n- Cutoff 4.4 · 418 Hz\n- Resonance 1 4 · 40 %\n- Resonance 2 4 · 40 %\n- Listen for: a low hum.",
+          "set": {
+            "vcf.cutoff": 4.4,
+            "vcf.res1": 4,
+            "vcf.res2": 4
+          }
+        },
+        {
+          "title": "Rock it from side to side",
+          "module": "patch",
+          "why": "One LFO, copied, with one copy turned over. A cable in CUTOFF 2 IN cuts the right side off from the left’s.\n- LFO rate 0.6 · 0.12 Hz\n- Attenuator 1 1.8 · +36 %\n- Attenuator 3 −1.8 · −36 %: the same depth, upside down\n- Patch TRI OUT to MULT 2 input\n- Patch MULT 2 copy (2) to ATTENUATOR 1 INPUT\n- Patch MULT 2 copy (3) to ATTENUATOR 3 INPUT\n- Patch ATTENUATOR 1 OUTPUT to CUTOFF 1 IN\n- Patch ATTENUATOR 3 OUTPUT to CUTOFF 2 IN\n- Listen for: one ear opening as the other closes.",
+          "set": {
+            "lfo2.rate": 0.6,
+            "att1.amount": 1.8,
+            "att3.amount": -1.8
+          },
+          "cables": [
+            ["j.lfo2_tri", "j.mult2_1"],
+            ["j.mult2_2", "j.att1_in"],
+            ["j.mult2_3", "j.att3_in"],
+            ["j.att1_out", "j.cutoff1"],
+            ["j.att3_out", "j.cutoff2"]
+          ]
+        }
+      ],
+      "context": {
+        "vca.mode": "In this sound: it keeps going with no key held."
+      },
+      "tweaks": [
+        {
+          "id": "att3.amount",
+          "try": "Turn it to +1.8",
+          "hear": "Both sides breathe together, and the width goes."
+        },
+        {
+          "id": "vcf.res1",
+          "try": "Turn it up to 7",
+          "hear": "Harmonics whistle past on the left."
+        }
+      ]
+    },
+    {
+      "id": "mt-looping-envelope",
+      "name": "Looping Envelope Pulse",
+      "ref": "An envelope that starts itself again, patched from its own end",
+      "artist": "Various",
+      "tags": ["seq", "pulse", "patched"],
+      "level": 3,
+      "blurb": "Hold one note and the filter pulses on its own.",
+      "how": "ENV END OUT goes high when an envelope finishes. Patched into the same envelope’s TRIGGER IN, it starts it again, so the envelope runs round and round. Its attack and decay set the speed, which makes it a third LFO with a shape you choose.",
+      "phrase": {
+        "bpm": 100,
+        "loop": true,
+        "steps": [
+          [0, 41, 3.8],
+          [4, 44, 3.8],
+          [8, 39, 3.8],
+          [12, 41, 3.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two oscillators an octave apart",
+          "module": "osc",
+          "why": "A saw with a square under it.\n- Oscillator 2 octave 16\n- Oscillator 2 waveform Square\n- Mixer: Oscillator 1 4 · 40 %\n- Mixer: Oscillator 2 4 · 40 %\n- Listen for: a thick, steady note.",
+          "set": {
+            "osc2.oct": "16",
+            "osc2.wave": "sq",
+            "mix.osc1": 4,
+            "mix.osc2": 4
+          }
+        },
+        {
+          "title": "Close the filters",
+          "module": "filter",
+          "why": "The envelope does all the opening.\n- Cutoff 3.4 · 209 Hz\n- Resonance 1 5 · 50 %\n- Resonance 2 5 · 50 %\n- Envelope amount 2.6 · +2.8 oct\n- Filter envelope attack 2 · 11 ms\n- Filter envelope decay 4.6 · 100 ms\n- Filter envelope sustain 0 · 0 %\n- Filter envelope release 4.6 · 100 ms\n- Listen for: one short pluck, then a dull note.",
+          "set": {
+            "vcf.cutoff": 3.4,
+            "vcf.res1": 5,
+            "vcf.res2": 5,
+            "vcf.env": 2.6,
+            "fenv.attack": 2,
+            "fenv.decay": 4.6,
+            "fenv.sustain": 0,
+            "fenv.release": 4.6
+          }
+        },
+        {
+          "title": "Feed the end back to the start",
+          "module": "patch",
+          "why": "Now the envelope fires itself, and no longer waits for a key.\n- Patch FILTER EG ENV END OUT to FILTER EG TRIGGER IN\n- Listen for: the pluck repeating for as long as you hold the note.",
+          "cables": [["j.fenv_end", "j.fenv_trig"]]
+        },
+        {
+          "title": "Echo it",
+          "module": "fx",
+          "why": "The pulses and their echoes drift past each other, as nothing locks them together.\n- Delay time 6.4 · 260 ms\n- Delay spacing 0.6 · +0.1 oct\n- Delay feedback 3.5 · 35 %\n- Delay mix 3 · 30 % wet\n- Listen for: a pattern that never quite repeats.",
+          "set": {
+            "dly.time": 6.4,
+            "dly.spacing": 0.6,
+            "dly.fb": 3.5,
+            "dly.mix": 3
+          }
+        }
+      ],
+      "context": {
+        "fenv.decay": "In this sound: the speed of the pulse, as well as its length."
+      },
+      "tweaks": [
+        {
+          "id": "fenv.decay",
+          "try": "Turn it to 6",
+          "hear": "The pulse slows down."
+        },
+        {
+          "id": "fenv.attack",
+          "try": "Turn it to 5",
+          "hear": "Each pulse becomes a swell."
+        }
+      ]
+    },
+    {
+      "id": "mt-ring-bell",
+      "name": "Ring-Modulated Bell",
+      "ref": "Two oscillators multiplied in an attenuator, for the clang of early electronic music",
+      "artist": "Various",
+      "tags": ["perc", "bell", "ring modulation", "patched"],
+      "level": 3,
+      "blurb": "A clanging bell from a synth that has no ring modulator.",
+      "how": "An attenuator multiplies its INPUT by its CV IN. With a sound in each, that is a ring modulator: neither note comes out, only their sum and their difference. The result goes back into the mixer in place of Oscillator 1.",
+      "phrase": {
+        "bpm": 76,
+        "loop": true,
+        "steps": [
+          [0, 60, 0.3],
+          [1.5, 67, 0.3],
+          [2.5, 63, 0.3],
+          [4, 58, 0.3],
+          [5.5, 65, 0.3],
+          [6.5, 62, 0.3]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two plain waves that clash",
+          "module": "osc",
+          "why": "Triangles have few harmonics, so the clang stays clear.\n- Oscillator 1 waveform Triangle\n- Oscillator 2 waveform Triangle\n- Oscillator 2 octave 4\n- Oscillator 2 frequency 5.4 · +5.4 st\n- Listen for: only Oscillator 1, soft and plain.",
+          "set": {
+            "osc1.wave": "tri",
+            "osc2.wave": "tri",
+            "osc2.oct": "4",
+            "osc2.freq": 5.4
+          }
+        },
+        {
+          "title": "Multiply them",
+          "module": "patch",
+          "why": "Attenuator 3 at its centre lets nothing through but the product.\n- Mixer: Oscillator 1 6.5 · 65 %\n- Patch OSC 1 WAVE OUT to ATTENUATOR 3 INPUT\n- Patch OSC 2 WAVE OUT to ATTENUATOR 3 CV IN\n- Patch ATTENUATOR 3 OUTPUT to Mixer OSC 1 IN\n- Listen for: a metallic tone with no clear note in it.",
+          "set": {
+            "mix.osc1": 6.5
+          },
+          "cables": [
+            ["j.osc1_out", "j.att3_in"],
+            ["j.osc2_out", "j.att3_cv"],
+            ["j.att3_out", "j.mix1"]
+          ]
+        },
+        {
+          "title": "Strike it",
+          "module": "env",
+          "why": "An instant start and a long fall.\n- Amplitude envelope decay 7.6 · 1.3 s\n- Amplitude envelope sustain 0 · 0 %\n- Amplitude envelope release 7.6 · 1.3 s\n- Listen for: a struck bell.",
+          "set": {
+            "aenv.decay": 7.6,
+            "aenv.sustain": 0,
+            "aenv.release": 7.6
+          }
+        },
+        {
+          "title": "Hang it in a room",
+          "module": "fx",
+          "why": "Echoes on both sides, at slightly different times.\n- Delay time 7.8 · 390 ms\n- Delay spacing −0.9 · −0.2 oct\n- Delay feedback 4 · 40 %\n- Delay mix 3 · 30 % wet\n- Listen for: the bell answering itself.",
+          "set": {
+            "dly.time": 7.8,
+            "dly.spacing": -0.9,
+            "dly.fb": 4,
+            "dly.mix": 3
+          }
+        }
+      ],
+      "context": {
+        "osc2.freq": "In this sound: which metal the bell is made of."
+      },
+      "tweaks": [
+        {
+          "id": "osc2.freq",
+          "try": "Turn it to 0",
+          "hear": "The clash goes, and a clear note comes back."
+        },
+        {
+          "id": "att3.amount",
+          "try": "Turn it up to 3",
+          "hear": "Oscillator 1 leaks through beside the clang."
+        }
+      ]
+    },
+    {
+      "id": "mt-linear-fm-keys",
+      "name": "Linear FM Keys",
+      "ref": "One oscillator bending another’s frequency, for the glassy electric pianos of 1980s pop",
+      "artist": "Various",
+      "tags": ["keys", "fm", "patched"],
+      "level": 2,
+      "blurb": "A glassy, bell-edged key sound from one cable and an attenuator.",
+      "how": "LIN FM IN bends an oscillator’s frequency equally up and down, so the note stays in tune while its tone changes. Oscillator 2 does the bending, through an attenuator that the filter envelope opens: bright at the strike, plain as it fades.",
+      "phrase": {
+        "bpm": 82,
+        "loop": true,
+        "steps": [
+          [0, 60, 0.9],
+          [1, 67, 0.4],
+          [1.5, 63, 0.9],
+          [3, 70, 0.9],
+          [4, 58, 0.9],
+          [5, 65, 0.4],
+          [5.5, 62, 0.9],
+          [7, 68, 0.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Start from a soft wave",
+          "module": "osc",
+          "why": "A triangle for the note, and another an octave up to bend it with.\n- Oscillator 1 waveform Triangle\n- Oscillator 2 waveform Triangle\n- Oscillator 2 octave 4\n- Mixer: Oscillator 1 6 · 60 %\n- Listen for: a plain, flute-like tone.",
+          "set": {
+            "osc1.wave": "tri",
+            "osc2.wave": "tri",
+            "osc2.oct": "4",
+            "mix.osc1": 6
+          }
+        },
+        {
+          "title": "Shape the strike",
+          "module": "env",
+          "why": "Both envelopes fall away, the filter one faster.\n- Filter envelope decay 6.2 · 390 ms\n- Filter envelope sustain 0 · 0 %\n- Filter envelope release 5 · 140 ms\n- Amplitude envelope decay 7.8 · 1.5 s\n- Amplitude envelope sustain 0 · 0 %\n- Amplitude envelope release 5.6 · 240 ms\n- Listen for: soft, struck notes.",
+          "set": {
+            "fenv.decay": 6.2,
+            "fenv.sustain": 0,
+            "fenv.release": 5,
+            "aenv.decay": 7.8,
+            "aenv.sustain": 0,
+            "aenv.release": 5.6
+          }
+        },
+        {
+          "title": "Bend one with the other",
+          "module": "patch",
+          "why": "The envelope at CV IN opens Attenuator 1, so there is FM only at the start of a note.\n- Attenuator 1 0.4 · +8 %: the little FM that is always there\n- Patch OSC 2 WAVE OUT to ATTENUATOR 1 INPUT\n- Patch FILTER EG ENV OUT to ATTENUATOR 1 CV IN\n- Patch ATTENUATOR 1 OUTPUT to OSC 1 LIN FM IN\n- Listen for: a glassy “tink” that melts into the soft tone.",
+          "set": {
+            "att1.amount": 0.4
+          },
+          "cables": [
+            ["j.osc2_out", "j.att1_in"],
+            ["j.fenv_out", "j.att1_cv"],
+            ["j.att1_out", "j.osc1_fm"]
+          ]
+        }
+      ],
+      "context": {
+        "fenv.decay": "In this sound: how long the glassy part lasts."
+      },
+      "tweaks": [
+        {
+          "id": "osc2.freq",
+          "try": "Turn it to 3",
+          "hear": "The glass turns to metal, as the two no longer agree."
+        },
+        {
+          "id": "att1.amount",
+          "try": "Turn it up to 3",
+          "hear": "The brightness stays all the way through."
+        }
+      ]
+    },
+    {
+      "id": "mt-random-burble",
+      "name": "Sample and Hold Burble",
+      "ref": "A random voltage on the filter at every step, the sound of the laboratory computer on 1970s records",
+      "artist": "1970s electronic music",
+      "tags": ["fx", "sample and hold", "patched"],
+      "level": 2,
+      "blurb": "A held note whose tone jumps at random, several times a second.",
+      "how": "The sample and hold takes a new random level at every cycle of the modulation oscillator, and it goes nowhere until you patch it. Here it moves the two filters, set close to whistling so each step has a pitch of its own.",
+      "phrase": {
+        "bpm": 96,
+        "loop": true,
+        "steps": [
+          [0, 48, 3.8],
+          [4, 51, 3.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Set the filters ringing",
+          "module": "filter",
+          "why": "High resonance turns each cutoff setting into a note.\n- Cutoff 5.4 · 834 Hz\n- Resonance 1 7 · 70 %\n- Resonance 2 7 · 70 %\n- Filter spacing 1 · +0.5 oct: the two ears ring at different pitches\n- Mixer: Oscillator 1 6 · 60 %\n- Listen for: a whistle on top of the note, different on each side.",
+          "set": {
+            "vcf.cutoff": 5.4,
+            "vcf.res1": 7,
+            "vcf.res2": 7,
+            "vcf.spacing": 1,
+            "mix.osc1": 6
+          }
+        },
+        {
+          "title": "Patch the random voltage",
+          "module": "patch",
+          "why": "Through an attenuator, to choose how wide the jumps are.\n- Modulation rate 4.6 · 6.44 Hz: the speed of the steps\n- Attenuator 1 1.8 · +36 %: the size of the jumps\n- Patch S/H OUT to ATTENUATOR 1 INPUT\n- Patch ATTENUATOR 1 OUTPUT to CUTOFF 1 IN\n- Listen for: the whistle hopping about.",
+          "set": {
+            "lfo.rate": 4.6,
+            "att1.amount": 1.8
+          },
+          "cables": [
+            ["j.sh_out", "j.att1_in"],
+            ["j.att1_out", "j.cutoff1"]
+          ]
+        },
+        {
+          "title": "Let it echo",
+          "module": "fx",
+          "why": "The delay turns single hops into a crowd.\n- Delay time 6.8 · 290 ms\n- Ping pong lit\n- Delay feedback 3.5 · 35 %\n- Delay mix 3 · 30 % wet\n- Listen for: bubbles crossing from side to side.",
+          "set": {
+            "dly.time": 6.8,
+            "dly.pingpong": true,
+            "dly.fb": 3.5,
+            "dly.mix": 3
+          }
+        }
+      ],
+      "context": {
+        "lfo.rate": "In this sound: how many steps there are each second."
+      },
+      "tweaks": [
+        {
+          "id": "lfo.rate",
+          "try": "Turn it up to 6",
+          "hear": "The hops blur into a gurgle."
+        },
+        {
+          "id": "att1.amount",
+          "try": "Turn it up to 4",
+          "hear": "Wild leaps from rumble to squeak."
+        }
+      ]
+    },
+    {
+      "id": "mt-delay-chorus",
+      "name": "Bucket-Brigade Chorus",
+      "ref": "Two very short delays pulled in opposite directions by one LFO, the way a stereo chorus works",
+      "artist": "Various",
+      "tags": ["strings", "chorus", "stereo", "patched"],
+      "level": 3,
+      "blurb": "The delay turned into a wide, shimmering chorus.",
+      "how": "A delay too short to hear as an echo thickens a sound, and moving its time bends its pitch a little. One LFO moves the left delay and, turned upside down, the right, so one side goes sharp as the other goes flat.",
+      "phrase": {
+        "bpm": 74,
+        "loop": true,
+        "steps": [
+          [0, 50, 3.8],
+          [0, 57, 3.8],
+          [0, 62, 3.8],
+          [0, 65, 3.8],
+          [4, 48, 3.8],
+          [4, 55, 3.8],
+          [4, 60, 3.8],
+          [4, 64, 3.8],
+          [8, 46, 3.8],
+          [8, 53, 3.8],
+          [8, 58, 3.8],
+          [8, 62, 3.8],
+          [12, 45, 3.8],
+          [12, 57, 3.8],
+          [12, 61, 3.8],
+          [12, 64, 3.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Simple strings",
+          "module": "mode",
+          "why": "Four sawtooth notes with a slow start.\n- Voice mode 4\n- Mixer: Oscillator 1 3.5 · 35 %\n- Mixer: Oscillator 2 3.5 · 35 %\n- Mixer: Oscillator 3 3.5 · 35 %\n- Mixer: Oscillator 4 3.5 · 35 %\n- Cutoff 7.2 · 2.9 kHz\n- Amplitude envelope attack 5.8 · 280 ms\n- Amplitude envelope release 6.8 · 660 ms\n- Listen for: a thin, still string chord in the middle.",
+          "set": {
+            "para.voices": "4",
+            "mix.osc1": 3.5,
+            "mix.osc2": 3.5,
+            "mix.osc3": 3.5,
+            "mix.osc4": 3.5,
+            "vcf.cutoff": 7.2,
+            "aenv.attack": 5.8,
+            "aenv.release": 6.8
+          }
+        },
+        {
+          "title": "The shortest delay",
+          "module": "fx",
+          "why": "No repeats, and an even mix of dry and delayed.\n- Delay time 0 · 35 ms\n- Delay feedback 0 · 0 %\n- Delay mix 5 · 50 % wet\n- Listen for: the chord a little hollow, but not moving.",
+          "set": {
+            "dly.time": 0,
+            "dly.fb": 0,
+            "dly.mix": 5
+          }
+        },
+        {
+          "title": "Pull the two sides apart",
+          "module": "patch",
+          "why": "Copy the LFO in MULT 2, then turn one copy over.\n- LFO rate 2.4 · 0.59 Hz\n- Attenuator 1 0.4 · +8 %\n- Attenuator 3 −0.4 · −8 %: the same movement upside down\n- Patch TRI OUT to MULT 2 input\n- Patch MULT 2 copy (2) to ATTENUATOR 1 INPUT\n- Patch MULT 2 copy (3) to ATTENUATOR 3 INPUT\n- Patch ATTENUATOR 1 OUTPUT to TIME 1 IN\n- Patch ATTENUATOR 3 OUTPUT to TIME 2 IN\n- Listen for: the chord spreading out and shimmering.",
+          "set": {
+            "lfo2.rate": 2.4,
+            "att1.amount": 0.4,
+            "att3.amount": -0.4
+          },
+          "cables": [
+            ["j.lfo2_tri", "j.mult2_1"],
+            ["j.mult2_2", "j.att1_in"],
+            ["j.mult2_3", "j.att3_in"],
+            ["j.att1_out", "j.dly_time1"],
+            ["j.att3_out", "j.dly_time2"]
+          ]
+        }
+      ],
+      "context": {
+        "dly.time": "In this sound: too short to be an echo."
+      },
+      "tweaks": [
+        {
+          "id": "lfo2.rate",
+          "try": "Turn it up to 4.6",
+          "hear": "The shimmer becomes a fast warble."
+        },
+        {
+          "id": "att3.amount",
+          "try": "Turn it to +0.4",
+          "hear": "Both sides move together, and the width shrinks."
+        }
+      ]
+    }
+  ]
+}

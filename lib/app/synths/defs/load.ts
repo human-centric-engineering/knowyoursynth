@@ -94,6 +94,7 @@ const LOADERS: Record<string, () => Promise<{ default: AppSynthDef }>> = {
   'prophet-5': () => import('@/lib/app/synths/defs/prophet-5'),
   'sub-phatty': () => import('@/lib/app/synths/defs/sub-phatty'),
   'behringer-wave': () => import('@/lib/app/synths/defs/behringer-wave'),
+  matriarch: () => import('@/lib/app/synths/defs/matriarch'),
 };
 
 /** Every id a loader exists for. */

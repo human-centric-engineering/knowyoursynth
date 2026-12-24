@@ -80,6 +80,7 @@ describe('nativeSynthProblems', () => {
       'native synth prophet-5 is not registered',
       'native synth sub-phatty is not registered',
       'native synth behringer-wave is not registered',
+      'native synth matriarch is not registered',
     ]);
   });
 

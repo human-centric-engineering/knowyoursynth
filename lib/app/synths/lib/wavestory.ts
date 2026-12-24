@@ -31,6 +31,7 @@ import type {
   EnvParams,
   NormalSource,
   OscParams,
+  MatriarchParams,
   ProtonParams,
   SynthDef,
   SynthModule,
@@ -195,6 +196,7 @@ const STAGES: [StageId, string, string[]][] = [
       'dual.level',
       'proton.noise',
       'proton.ext',
+      'matriarch.mix',
     ],
   ],
   [
@@ -213,12 +215,18 @@ const STAGES: [StageId, string, string[]][] = [
       'proton.vcf.env',
       'proton.vcf.soft',
       'proton.vcf.key',
+      'matriarch.mode',
+      'matriarch.cutoff',
+      'matriarch.spacing',
+      'matriarch.res',
+      'matriarch.env',
+      'matriarch.kbd',
     ],
   ],
   [
     'amp',
     'Swell and fall of each note',
-    ['env1', 'env2', 'env3', 'trap', 'vca', 'trig', 'proton.bias'],
+    ['env1', 'env2', 'env3', 'trap', 'vca', 'trig', 'proton.bias', 'matriarch.vca'],
   ],
   [
     'move',
@@ -241,9 +249,14 @@ const STAGES: [StageId, string, string[]][] = [
       'proton.link',
       'proton.asr',
       'proton.cvMix',
+      'matriarch.att',
     ],
   ],
-  ['dirt', 'Overdrive, chorus, echo and reverb', ['od', 'delay', 'rev', 'chorus']],
+  [
+    'dirt',
+    'Overdrive, chorus, echo and reverb',
+    ['od', 'delay', 'rev', 'chorus', 'matriarch.delay'],
+  ],
   ['level', 'Overall height', ['volume', 'a440', 'channels.pan', 'dual.pan']],
   ['other', 'Elsewhere in the voice', []],
 ];
@@ -299,6 +312,7 @@ function gated(path: string, p: StoryParams): boolean {
     return (c[2] !== 'vca.gain' && !voiceOn(p, Number(c[1]) + 1)) || gated(c[2], own);
   }
   if (p.proton) return ptnGated(path, p, p.proton);
+  if (p.matriarch && mtGated(path, p, p.matriarch)) return true;
   const m = /^osc\.(\d+)\.(mix|pw|semi|kbd|fixedNote|syncTo|syncWeak)/.exec(path);
   if (m) {
     const i = Number(m[1]);
@@ -431,13 +445,15 @@ const att1Most = (p: StoryParams): number =>
   );
 /** What an attenuator lets through of its input: `p.att`, all of it where the synth has none to set. */
 const passed = (p: StoryParams, sig: string): number =>
-  sig === 'att1'
-    ? p.att1Add
-      ? att1Most(p)
-      : (p.att?.[0] ?? 1)
-    : sig === 'att2'
-      ? (p.att?.[1] ?? 1)
-      : 1;
+  p.matriarch && /^mtAtt\d$/.test(sig)
+    ? mtAttOpen(p, p.matriarch, Number(sig.slice(-1)))
+    : sig === 'att1'
+      ? p.att1Add
+        ? att1Most(p)
+        : (p.att?.[0] ?? 1)
+      : sig === 'att2'
+        ? (p.att?.[1] ?? 1)
+        : 1;
 
 /** What reaches input `dst`, and how much of it: every source with some depth. */
 function feeds(p: StoryParams, dst: string): [src: string, amt: number][] {
@@ -482,6 +498,36 @@ const FEEDS: Record<string, readonly string[] | undefined> = {
   sh: ['shIn'],
 };
 
+/** What the parts of the Matriarch's own sound path are made from: a mixer channel counts while it is up. */
+function mtFeeds(q: MatriarchParams, sig: string): string[] | undefined {
+  const n = sig.slice(-1);
+  switch (sig) {
+    case 'mixer':
+      return [
+        ...q.mix.osc.flatMap((x, i) => (up(x) ? [`mtMix${i + 1}`] : [])),
+        ...(up(q.mix.noise) ? ['mtNoise'] : []),
+      ];
+    case 'vcf1':
+    case 'vcf2':
+      return [`mtVcf${n}In`];
+    case 'mtVca1':
+    case 'mtVca2':
+      return [`mtVca${n}In`];
+    case 'mtDly1':
+    case 'mtDly2':
+      return q.delay.pingPong ? ['mtDly1In', 'mtDly2In'] : [`mtDly${n}In`];
+    case 'mtAtt1':
+    case 'mtAtt2':
+    case 'mtAtt3':
+      return [`mtAtt${n}In`, `mtAtt${n}Cv`];
+    default:
+      return undefined;
+  }
+}
+/** What one of its attenuators lets through: its knob, or all of it with a cable moving it. */
+const mtAttOpen = (p: StoryParams, q: MatriarchParams, n: number): number =>
+  Object.keys(p.cables).some((k) => k.endsWith(`>mtAtt${n}Cv`)) ? 1 : q.att[n - 1];
+
 /** What some parts do to a voltage on its way through: the inputs each sums, and which way up it comes out. */
 const CV_THROUGH: Record<string, [inputs: string[], sign: 1 | -1] | undefined> = {
   att1: [['att1In'], 1],
@@ -493,6 +539,9 @@ const CV_THROUGH: Record<string, [inputs: string[], sign: 1 | -1] | undefined> =
   invert: [['invertIn'], -1],
   inv1: [['inv1In', 'inv1A', 'inv1B'], -1],
   inv2: [['inv2In', 'inv2A'], -1],
+  mtAtt1: [['mtAtt1In'], 1],
+  mtAtt2: [['mtAtt2In'], 1],
+  mtAtt3: [['mtAtt3In'], 1],
 };
 /** The voltages at input `dst` where they start, and how much of each arrives. The wheel at rest sends none. */
 function volts(p: StoryParams, dst: string, seen: string[] = []): Map<string, number> {
@@ -516,6 +565,15 @@ const isKeys = (sig: string): boolean => /^(ch\d+:)?kbd2?$/.test(sig);
  * whether something else moves it.
  */
 function levelOf(p: StoryParams, i: number): { at: number; moved: boolean } {
+  // on the Matriarch, the channels it is wired or patched to
+  if (p.matriarch)
+    return {
+      at: p.matriarch.mix.osc.reduce(
+        (sum, x, k) => (into(p, `mtMix${k + 1}`).includes(`osc${i + 1}`) ? sum + x : sum),
+        into(p, 'mtNoise').includes(`osc${i + 1}`) ? p.matriarch.mix.noise : 0
+      ),
+      moved: false,
+    };
   const { level } = p.osc[i];
   if (i > 1) return { at: level, moved: false };
   const cv = volts(p, `lvl${i + 1}`);
@@ -546,8 +604,17 @@ function back(p: StoryParams, from: string[], stop: readonly string[] = []): Set
       else seen.add('noise in the mixer');
     }
     seen.add(sig);
-    (FEEDS[sig] ?? []).forEach((d) => into(p, d).forEach(walk));
-    if (sig === 'mixer') {
+    ((p.matriarch && mtFeeds(p.matriarch, sig)) ?? FEEDS[sig] ?? []).forEach((d) =>
+      into(p, d).forEach(walk)
+    );
+    if (p.matriarch) {
+      if (sig === 'mtSum') ['vcf1', 'vcf2'].forEach(walk);
+      if (sig === 'mixer') {
+        seen.add('oscMix');
+        if (up(p.matriarch.mix.noise) && into(p, 'mtNoise').includes('noise'))
+          seen.add('noise in the mixer');
+      }
+    } else if (sig === 'mixer') {
       walk('oscMix');
       if (up(p.noise?.level) || into(p, 'noiseLvl').length) seen.add('noise in the mixer');
       if (p.ext?.level > 0 && into(p, 'extIn').length) walk('extIn');
@@ -559,13 +626,16 @@ function back(p: StoryParams, from: string[], stop: readonly string[] = []): Set
 }
 
 /** The signals at the output itself. */
-const ends = (p: StoryParams): string[] =>
-  (p.outAmps
-    ? p.outAmps.flatMap((a, i) =>
-        a.level > 0 || into(p, `out${i + 1}Lvl`).length ? [`out${i + 1}In`] : []
-      )
-    : ['dryIn', ...(p.rev?.on ? ['revIn'] : [])]
+const ends = (p: StoryParams): string[] => {
+  if (p.matriarch) return mtEnds(p, p.matriarch);
+  return (
+    p.outAmps
+      ? p.outAmps.flatMap((a, i) =>
+          a.level > 0 || into(p, `out${i + 1}Lvl`).length ? [`out${i + 1}In`] : []
+        )
+      : ['dryIn', ...(p.rev?.on ? ['revIn'] : [])]
   ).flatMap((d) => into(p, d));
+};
 
 const heardMemo = new WeakMap<StoryParams, Set<string>>();
 
@@ -608,6 +678,7 @@ function noiseHeard(p: StoryParams, on = heard(p)): 'mixer' | 'direct' | null {
 
 /** The signals cables bring in through the external input; some synths wire a source of their own to it. */
 function extHeard(p: StoryParams, on = heard(p)): string[] {
+  if (p.matriarch) return mtPatchedIn(p, on);
   const at = p.dfam
     ? p.cut.dfmExt && on.has('dfmNz')
       ? 'dfmExt'
@@ -757,13 +828,18 @@ function ringText(def: SynthDef, p: StoryParams, only: Source[], alone: boolean)
 const gateName = (def: SynthDef): string =>
   def.lowPassGate ? (def.signalNames?.vca ?? 'the low-pass gate') : '';
 
+/** The amplifiers in its sound path. */
+const amps = (p: StoryParams): string[] => (p.matriarch ? ['mtVca1', 'mtVca2'] : ['vca']);
+
 /** What the sound at the output has been through, for the one source `s`. */
 function hadBy(def: SynthDef, p: StoryParams, s: Source): string {
   const has = (on: Set<string>) => sources(def, p, on).some((x) => x.i === s.i);
   const by = [
     ...(heard(p).has('sh') && has(back(p, ['sh'])) ? ['the sample and hold'] : []),
     ...(filterIn(def, p) && has(filtered(p)) ? [gateName(def) || 'the filter'] : []),
-    ...(!gateName(def) && heard(p).has('vca') && has(back(p, ['vca'])) ? ['the amplifier'] : []),
+    ...(!gateName(def) && amps(p).some((a) => heard(p).has(a)) && has(back(p, amps(p)))
+      ? ['the amplifier']
+      : []),
   ];
   return by.length ? `, once ${list(by)} ${by.length > 1 ? 'have' : 'has'} had it` : '';
 }
@@ -799,7 +875,9 @@ function shapeText(def: SynthDef, p: StoryParams): string {
   const parts = src.map((s) => `${s.name} is ${list(s.words)}`);
   const mixedIn = src.every((s) => !s.direct);
   const bits: string[] = [];
-  if (src.length === 1)
+  const multiplied = p.matriarch ? mtRings(def, p, src) : null;
+  if (multiplied) bits.push(multiplied);
+  else if (src.length === 1)
     bits.push(
       `One source is ${mixedIn ? 'in the mixer' : 'heard'}: ${parts[0]}. Its shape is what you see${hadBy(def, p, src[0])}.`
     );
@@ -867,9 +945,20 @@ function quietText(def: SynthDef, p: StoryParams): string {
     : 'No oscillator or noise is reaching the output as it is patched. Check the cables and the switches on its way out.';
 }
 
+/** What reaches oscillator `i`'s own pitch input: on the Matriarch, the last PITCH IN cabled at or before it as well. */
+function ownPitch(p: StoryParams, i: number): Map<string, number> {
+  const all = volts(p, `pitch${i + 1}`);
+  if (!p.matriarch) return all;
+  for (let k = i + 1; k > 0; k--) {
+    if (!Object.keys(p.cables).some((c) => c.endsWith(`>mtPitch${k}`))) continue;
+    volts(p, `mtPitch${k}`).forEach((x, src) => all.set(src, (all.get(src) ?? 0) + x));
+    break;
+  }
+  return all;
+}
 /** What reaches oscillator `i`'s pitch, by its own input and the one all share. */
 const pitchVolts = (p: StoryParams, i: number): [string, number][] => [
-  ...volts(p, `pitch${i + 1}`),
+  ...ownPitch(p, i),
   ...volts(p, 'pitchAll'),
 ];
 /** Semitones oscillator `i` moves for each key: one by its own keyboard control, more or less by a voltage. */
@@ -893,9 +982,7 @@ const onKeys = (p: StoryParams, i: number): boolean =>
 const noteOf = (p: StoryParams, i: number): number => {
   const o = p.osc[i];
   return (
-    (o.kbd === false ? (o.fixedNote ?? 60) : 60) +
-    (o.semi || 0) +
-    (volts(p, `pitch${i + 1}`).get('one') ?? 0)
+    (o.kbd === false ? (o.fixedNote ?? 60) : 60) + (o.semi || 0) + (ownPitch(p, i).get('one') ?? 0)
   );
 };
 /**
@@ -903,7 +990,7 @@ const noteOf = (p: StoryParams, i: number): number => {
  * this is the same for both.
  */
 const bentBy = (p: StoryParams, i: number): string =>
-  [...volts(p, `pitch${i + 1}`)]
+  [...ownPitch(p, i)]
     .filter(([src, amt]) => !isKeys(src) && src !== 'one' && Math.abs(amt) >= 0.1)
     .map(([src, amt]) => `${src} ${amt.toFixed(2)}`)
     .sort()
@@ -1074,6 +1161,7 @@ function slopeWord(def: SynthDef, f: StoryParams['filter'], mode: string): strin
 
 function filterText(def: SynthDef, p: StoryParams): string {
   if (p.proton) return ptnFilter(def, p, p.proton);
+  if (p.matriarch) return mtFilter(def, p, p.matriarch);
   // told with the loudness, which it is one with
   if (gateName(def)) return '';
   const f = p.filter;
@@ -1151,6 +1239,7 @@ function trapText(def: SynthDef, src: string, t: TrapParams): string {
 
 function ampText(def: SynthDef, p: StoryParams): string {
   if (p.proton) return ptnAmp(def, p, p.proton);
+  if (p.matriarch) return mtAmp(def, p, p.matriarch);
   // a sound that goes round the amplifier is not shaped by it
   if (!heard(p).has('vca')) return '';
   if (gateName(def)) {
@@ -1219,13 +1308,24 @@ const MOVED: Record<string, string | undefined> = {
   pitch1: 'pitch',
   pitch2: 'pitch',
   pitch3: 'pitch',
+  pitch4: 'pitch',
   pw1: 'pulse width',
   pw2: 'pulse width',
   pw3: 'pulse width',
+  pw4: 'pulse width',
   cutoff: 'the filter cutoff',
   cutoffLin: 'the filter cutoff',
   res: 'resonance',
   amp: 'loudness',
+  ...Object.fromEntries([1, 2, 3, 4].map((n) => [`mtPitch${n}`, 'pitch'])),
+  mtCut1: 'the filter cutoff',
+  mtCut2: 'the filter cutoff',
+  mtVca1Cv: 'loudness',
+  mtVca2Cv: 'loudness',
+  mtTime1: 'the delay time',
+  mtTime2: 'the delay time',
+  mtFb1: 'the delay feedback',
+  mtDlyMix: 'the delay mix',
 };
 
 function moveText(def: SynthDef, p: StoryParams): string {
@@ -1273,6 +1373,7 @@ function moveText(def: SynthDef, p: StoryParams): string {
 }
 
 function dirtText(_def: SynthDef, p: StoryParams): string {
+  if (p.matriarch) return mtDelay(p, p.matriarch);
   const bits: string[] = [];
   if (p.od && p.od.on)
     bits.push(
@@ -1292,6 +1393,154 @@ function dirtText(_def: SynthDef, p: StoryParams): string {
 function levelText(_def: SynthDef, p: StoryParams): string {
   if (p.volume == null) return '';
   return `Output volume is at ${pct(p.volume)}. It scales the whole trace up and down without changing its shape — turn it up for a clearer picture, not a different sound.`;
+}
+
+// ── the Matriarch's own path ────────────────────────────────────────────────
+// Two filters, two VCAs and a stereo delay, read from `EngineParams.matriarch`; `mtFeeds` says what each hears.
+
+const mtCabled = (p: StoryParams, dst: string): boolean =>
+  Object.keys(p.cables).some((k) => k.endsWith(`>${dst}`));
+const mtWet = (p: StoryParams, q: MatriarchParams): boolean =>
+  up(q.delay.mix) || mtCabled(p, 'mtDlyMix');
+/** What its two outputs carry: the VCAs, the delays, or some of each. */
+const mtEnds = (p: StoryParams, q: MatriarchParams): string[] => [
+  ...(q.delay.mix < 0.995 || mtCabled(p, 'mtDlyMix') ? ['mtVca1', 'mtVca2'] : []),
+  ...(mtWet(p, q) ? ['mtDly1', 'mtDly2'] : []),
+];
+/** The signals cabled into its sound path that are none of its own sources of sound or stages. */
+const mtPatchedIn = (p: StoryParams, on: Set<string>): string[] => {
+  const { matriarch: q } = p;
+  if (!q) return [];
+  const inputs = [...on].flatMap((sig) => mtFeeds(q, sig) ?? []);
+  return [
+    ...new Set(
+      inputs
+        .filter((d) => p.cut[d])
+        .flatMap((d) => into(p, d))
+        .filter((sig) => !/^(osc\d|noise|mixer|vcf[12]|mt.*)$/.test(sig))
+    ),
+  ];
+};
+/** Two of its oscillators multiplied in an attenuator, when no other is heard beside them. */
+function mtRings(def: SynthDef, p: StoryParams, src: Source[]): string | null {
+  const [a, b] = src;
+  if (src.length !== 2) return null;
+  for (const n of [1, 2, 3]) {
+    const [by, other] = [`mtAtt${n}In`, `mtAtt${n}Cv`].map((d) => into(p, d));
+    const pair = [a, b].map((s) => `osc${s.i + 1}`);
+    if (!heard(p).has(`mtAtt${n}`) || src.some((s) => !s.direct)) continue;
+    const first = pair.findIndex((o) => by.includes(o));
+    if (first < 0 || !other.includes(pair[1 - first])) continue;
+    const [x, y] = first ? [b, a] : [a, b];
+    return `Attenuator ${n} multiplies ${x.name} by ${y.name}, so the trace is their product, ${PRODUCT}: ${x.name} is ${list(x.words)} and ${y.name} is ${list(y.words)}.`;
+  }
+  return null;
+}
+/** Its filters that are heard, the low-pass CUTOFF names first. */
+const mtFilters = (p: StoryParams): (1 | 2)[] =>
+  ([2, 1] as const).filter((n) => heard(p).has(`vcf${n}`));
+const mtCutoff = (q: MatriarchParams, n: 1 | 2): number =>
+  Math.max(20, Math.min(20000, n === 1 ? q.cutoff * Math.pow(2, q.spacing) : q.cutoff));
+
+/** `gated` for what is the Matriarch's own: a filter, a delay or an attenuator that nothing hears. */
+function mtGated(path: string, p: StoryParams, q: MatriarchParams): boolean {
+  const [head, a, b] = path.split('.');
+  const on = heard(p);
+  if (head === 'filter') return true;
+  if (head === 'lfo2') return !reads(p, ['lfo2', 'lfo2Sq']);
+  if (head !== 'matriarch') return false;
+  switch (a) {
+    case 'spacing':
+      return !on.has('vcf1');
+    case 'res':
+      return !on.has(b === '0' ? 'vcf1' : 'vcf2');
+    case 'cutoff':
+    case 'env':
+    case 'kbd':
+      return !on.has('vcf1') && !on.has('vcf2');
+    case 'delay':
+      return b !== 'mix' && !mtWet(p, q);
+    case 'att':
+      return !(reads(p, [`mtAtt${Number(b) + 1}`]) || (b === '0' && reads(p, ['mtAtt2'])));
+    default:
+      return false;
+  }
+}
+
+function mtFilter(def: SynthDef, p: StoryParams, q: MatriarchParams): string {
+  const filters = mtFilters(p).reverse();
+  if (!filters.length) return '';
+  const both = filters.length === 2;
+  const how = (n: 1 | 2) => (n === 1 && q.mode !== 'stereo' ? 'hp' : 'lp');
+  const bits = filters.map((n) => {
+    const res = q.res[n - 1];
+    const ring =
+      res >= 0.98
+        ? ' Its resonance is high enough to ring by itself, a tone of its own at the cutoff.'
+        : res > 0.25
+          ? ` Its resonance is at ${pct(res / 1.12)}: a wobble at the cutoff pitch after each edge.`
+          : '';
+    return `Filter ${n} is a 24 dB ${MODE_WORD[how(n)]} at ${hz(mtCutoff(q, n))}.${ring}`;
+  });
+  if (both)
+    bits.push(
+      {
+        series:
+          'they run in a row, high-pass into low-pass, so only the harmonics between the two cutoffs are left.',
+        stereo: 'they run side by side, Filter 1 on the left and Filter 2 on the right.',
+        parallel:
+          'they run side by side and are added together, so what is taken out lies between the two cutoffs.',
+      }[q.mode]
+    );
+  if (filters.some((n) => how(n) === 'lp'))
+    bits.push(
+      'a low-pass filter rounds the corners off the wave: the lower the cutoff, the rounder.'
+    );
+  if (q.env)
+    bits.push(
+      `${envName(def, 'env1')} moves ${both ? 'both cutoffs' : 'the cutoff'} by ${Math.abs(q.env).toFixed(1)} octaves ${q.env > 0 ? 'up' : 'down'} on each note.`
+    );
+  return sentences(bits);
+}
+
+function mtAmp(def: SynthDef, p: StoryParams, q: MatriarchParams): string {
+  const on = heard(p);
+  const vcas = ([1, 2] as const).filter((n) => on.has(`mtVca${n}`));
+  if (!vcas.length) return '';
+  const bits: string[] = [];
+  const envText = (sig: 'env1' | 'env2', what: string) => {
+    const e = envFor(p, sig);
+    bits.push(
+      `${envName(def, sig)} sets the height of ${what} over time: attack ${secs(e.a)}, decay ${secs(e.d)}, sustain ${pct(e.s)}, release ${secs(e.r)}.`
+    );
+    if (e.s === 0)
+      bits.push('Sustain is at zero, so it falls back to a flat line while the key is still down.');
+  };
+  if (q.vca === 'env') envText('env2', 'the trace');
+  if (q.vca === 'split')
+    vcas.forEach((n) => envText(`env${n}`, n === 1 ? 'the left side' : 'the right side'));
+  if (q.vca === 'drone' && vcas.some((n) => !mtCabled(p, `mtVca${n}Cv`)))
+    bits.push(
+      'VCA MODE is on DRONE, which holds the amplifiers open with no key down, so there is a trace on screen even when you are not playing.'
+    );
+  for (const n of vcas) {
+    const by = into(p, `mtVca${n}Cv`).map((s) => named(def, s));
+    if (by.length)
+      bits.push(
+        `${list(by)}, patched into VCA ${n} CV IN, ${q.vca === 'drone' ? 'sets' : 'scales'} the ${n === 1 ? 'left' : 'right'} side.`
+      );
+  }
+  return sentences(bits);
+}
+
+function mtDelay(p: StoryParams, q: MatriarchParams): string {
+  if (!mtWet(p, q)) return '';
+  const [left, right] = q.delay.time.map(secs);
+  return sentences([
+    `The stereo delay is on (${left === right ? left : `${left} on the left, ${right} on the right`}, ${pct(q.delay.mix)} mix): each repeat lands on top of what is already there, so the wave does not repeat exactly.`,
+    q.delay.pingPong && 'PING PONG sends each repeat to the other side.',
+    q.delay.fb >= 0.995 && 'Feedback is high enough for the repeats never to die away.',
+  ]);
 }
 
 // ── the PROTON's own path ───────────────────────────────────────────────────
@@ -1712,6 +1961,10 @@ function cutoffOf(def: SynthDef, p: StoryParams): number | null {
     const heard = ptnFilters(ptnHeard(p, p.proton));
     const n = heard.length === 2 ? (p.proton.mix > 0.5 ? 2 : 1) : heard[0];
     return n ? p.proton.vcf[n - 1].cutoff : null;
+  }
+  if (p.matriarch) {
+    const n = mtFilters(p)[0];
+    return n ? mtCutoff(p.matriarch, n) : null;
   }
   return p.filter && !ownVoice(p) && !filterless(def, p) ? p.filter.cutoff : null;
 }

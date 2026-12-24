@@ -101,6 +101,17 @@ const SIGNAL_NAMES: Record<string, string | undefined> = {
   ptnCv: 'the CV mixer',
   ptnSub1: 'the sub of Oscillator 1',
   ptnSub2: 'the sub of Oscillator 2',
+  lfo2Sq: 'the square LFO 2',
+  mtSum: 'both filters together',
+  mtVca1: 'VCA 1',
+  mtVca2: 'VCA 2',
+  mtDly1: 'Delay 1',
+  mtDly2: 'Delay 2',
+  mtEnd1: 'the end-of-envelope gate of Envelope 1',
+  mtEnd2: 'the end-of-envelope gate of Envelope 2',
+  mtAtt1: 'Attenuator 1',
+  mtAtt2: 'Attenuator 2',
+  mtAtt3: 'Attenuator 3',
 };
 const WAVE_WORD: Record<string, string> = {
   saw: 'sawtooth',
@@ -194,11 +205,18 @@ const UTIL_OF_DEST: Record<string, string | undefined> = {
   hp6In: 'hp6',
   ptnCvA: 'ptnCv',
   ptnCvB: 'ptnCv',
+  mtAtt1In: 'mtAtt1',
+  mtAtt1Cv: 'mtAtt1',
+  mtAtt2In: 'mtAtt2',
+  mtAtt2Cv: 'mtAtt2',
+  mtAtt3In: 'mtAtt3',
+  mtAtt3Cv: 'mtAtt3',
 };
 const AUDIO_STAGE: Record<string, number | undefined> = {
   osc1: 0,
   osc2: 0,
   osc3: 0,
+  osc4: 0,
   noise: 0,
   pink: 0,
   sub: 0,
@@ -218,6 +236,11 @@ const AUDIO_STAGE: Record<string, number | undefined> = {
   ptnWf: 1.4,
   ptnMix: 2,
   ptnVca2: 4,
+  mtSum: 2,
+  mtVca1: 4,
+  mtVca2: 4,
+  mtDly1: 5,
+  mtDly2: 5,
 };
 for (const n of [1, 2, 3]) for (const w of Object.keys(WAVE_WORD)) AUDIO_STAGE[`o${n}${w}`] = 0;
 const IN_STAGE: Record<string, number | undefined> = {
@@ -236,6 +259,17 @@ const IN_STAGE: Record<string, number | undefined> = {
   ptnVcf1In: 2,
   ptnVcf2In: 2,
   ptnVca2In: 4,
+  mtMix1: 1,
+  mtMix2: 1,
+  mtMix3: 1,
+  mtMix4: 1,
+  mtNoise: 1,
+  mtVcf1In: 2,
+  mtVcf2In: 2,
+  mtVca1In: 4,
+  mtVca2In: 4,
+  mtDly1In: 5,
+  mtDly2In: 5,
 };
 const STAGE_NAME: Record<number, string | undefined> = {
   1: 'the mixer',
@@ -258,9 +292,15 @@ const DEST_STAGE: Record<string, string | undefined> = {
   ptnVcf1In: 'VCF 1',
   ptnVcf2In: 'VCF 2',
   ptnVca2In: 'VCA 2',
+  mtVcf1In: 'Filter 1',
+  mtVcf2In: 'Filter 2',
+  mtVca1In: 'VCA 1',
+  mtVca2In: 'VCA 2',
+  mtDly1In: 'Delay 1',
+  mtDly2In: 'Delay 2',
 };
 /**
- * The PROTON's pairs side by side: one filter or VCA into the other is the two in a row, not a loop, though the stages
+ * The PROTON's and the Matriarch's pairs side by side: one filter or VCA into the other is the two in a row, not a loop, though the stages
  * alone say it comes back round.
  */
 const IN_A_ROW: Record<string, string | undefined> = {
@@ -268,15 +308,32 @@ const IN_A_ROW: Record<string, string | undefined> = {
   ptnVcf2In: 'vcf1',
   vcaIn: 'ptnVca2',
   ptnVca2In: 'vca',
+  mtVcf1In: 'vcf2',
+  mtVcf2In: 'vcf1',
+  mtVca1In: 'mtVca2',
+  mtVca2In: 'mtVca1',
+  mtDly1In: 'mtDly2',
+  mtDly2In: 'mtDly1',
 };
 /**
  * The filters a control input moves upwards: the synth's one, or whichever of the PROTON's two the input reaches. Its
- * LINK sends VCF 1's input on to VCF 2, on Inverse the other way up.
+ * LINK sends VCF 1's input on to VCF 2, on Inverse the other way up. The Matriarch's CUTOFF 2 IN moves Filter 2 alone;
+ * its other cutoff inputs move both.
  */
 function movedFilters(
-  ep: Pick<EngineParams, 'filter' | 'proton'>,
+  ep: Pick<EngineParams, 'filter' | 'proton' | 'matriarch'>,
   dest: string
 ): Pick<EngineParams['filter'], 'mode' | 'cutoff' | 'res'>[] {
+  const m = ep.matriarch;
+  if (m) {
+    const two = { mode: 'lp' as const, cutoff: m.cutoff, res: m.res[1] };
+    const one = {
+      mode: m.mode === 'stereo' ? ('lp' as const) : ('hp' as const),
+      cutoff: m.cutoff * Math.pow(2, m.spacing),
+      res: m.res[0],
+    };
+    return dest === 'mtCut2' ? [two] : [one, two];
+  }
   const p = ep.proton;
   if (!p) return [ep.filter];
   if (dest === 'ptnMod2' || dest === 'ptnRes2') return [p.vcf[1]];
@@ -344,6 +401,35 @@ const GROUP: Record<string, string | undefined> = {
   ptnGate1: 'trig',
   ptnGate2: 'trig',
   lfo2Trig: 'trig',
+  pw4: 'pw',
+  mtPitch1: 'pitch',
+  mtFm1: 'pitch',
+  mtPitch2: 'pitch',
+  mtFm2: 'pitch',
+  mtPitch3: 'pitch',
+  mtFm3: 'pitch',
+  mtPitch4: 'pitch',
+  mtFm4: 'pitch',
+  mtCut1: 'cutoff',
+  mtCut2: 'cutoff',
+  mtVca1Cv: 'amp',
+  mtVca2Cv: 'amp',
+  mtTime1: 'delayTime',
+  mtTime2: 'delayTime',
+  mtFb1: 'delayFb',
+  mtFb2: 'delayFb',
+  mtDlyMix: 'delayMix',
+  mtMix1: 'audioIn',
+  mtMix2: 'audioIn',
+  mtMix3: 'audioIn',
+  mtMix4: 'audioIn',
+  mtNoise: 'audioIn',
+  mtVcf1In: 'audioIn',
+  mtVcf2In: 'audioIn',
+  mtVca1In: 'audioIn',
+  mtVca2In: 'audioIn',
+  mtDly1In: 'audioIn',
+  mtDly2In: 'audioIn',
 };
 /** Inside-the-synth destinations, in running text, for routes that no single jack names. A SynthDef may override with `destNames`. */
 const DEST_NAMES: Record<string, string | undefined> = {
@@ -393,6 +479,41 @@ const DEST_NAMES: Record<string, string | undefined> = {
   lfo2Trig: 'the restart of LFO 2',
   lfoShape: 'the LFO’s wave',
   lfo2Shape: 'the wave of LFO 2',
+  pw4: 'Oscillator 4 pulse width',
+  mtPitch1: 'Oscillator 1 pitch',
+  mtFm1: 'the linear FM of Oscillator 1',
+  mtMix1: 'the mixer’s Oscillator 1 input',
+  mtPitch2: 'Oscillator 2 pitch',
+  mtFm2: 'the linear FM of Oscillator 2',
+  mtMix2: 'the mixer’s Oscillator 2 input',
+  mtPitch3: 'Oscillator 3 pitch',
+  mtFm3: 'the linear FM of Oscillator 3',
+  mtMix3: 'the mixer’s Oscillator 3 input',
+  mtPitch4: 'Oscillator 4 pitch',
+  mtFm4: 'the linear FM of Oscillator 4',
+  mtMix4: 'the mixer’s Oscillator 4 input',
+  mtNoise: 'the mixer’s noise input',
+  mtVcf1In: 'the Filter 1 input',
+  mtCut1: 'the Filter 1 cutoff',
+  mtVca1In: 'the VCA 1 input',
+  mtVca1Cv: 'VCA 1',
+  mtDly1In: 'the Delay 1 input',
+  mtTime1: 'the time of Delay 1',
+  mtFb1: 'the feedback of Delay 1',
+  mtVcf2In: 'the Filter 2 input',
+  mtCut2: 'the Filter 2 cutoff',
+  mtVca2In: 'the VCA 2 input',
+  mtVca2Cv: 'VCA 2',
+  mtDly2In: 'the Delay 2 input',
+  mtTime2: 'the time of Delay 2',
+  mtFb2: 'the feedback of Delay 2',
+  mtDlyMix: 'the delay mix',
+  mtAtt1In: 'the Attenuator 1 input',
+  mtAtt1Cv: 'the level of Attenuator 1',
+  mtAtt2In: 'the Attenuator 2 input',
+  mtAtt2Cv: 'the level of Attenuator 2',
+  mtAtt3In: 'the Attenuator 3 input',
+  mtAtt3Cv: 'the level of Attenuator 3',
 };
 const destName = (def: SynthDef, d: string) =>
   (def.destNames && def.destNames[d]) || DEST_NAMES[d] || d;
@@ -404,6 +525,8 @@ const KIND_LABEL: Record<string, string> = {
   amp: 'Loudness control',
   lfoRate: 'LFO speed control',
   delayTime: 'Delay-time modulation',
+  delayFb: 'Delay-feedback modulation',
+  delayMix: 'Delay-mix modulation',
   wave: 'Waveform modulation',
   level: 'Level control',
   trig: 'Trigger',
@@ -421,6 +544,8 @@ const UNIT: Record<string, string | undefined> = {
   amp: 'the loudness',
   lfoRate: 'the LFO speed',
   delayTime: 'the delay time',
+  delayFb: 'the delay feedback',
+  delayMix: 'the delay mix',
   envAmt: 'the envelope amount',
 };
 const LFO_SHAPES: Record<string, string | undefined> = {
@@ -429,6 +554,7 @@ const LFO_SHAPES: Record<string, string | undefined> = {
   rsaw: 'falling ramp',
   sq: 'square',
   sine: 'sine',
+  shg: 'smooth random',
 };
 
 const r1 = (n: number) => String(Math.round(n * 10) / 10).replace(/\.0$/, '');
@@ -469,6 +595,8 @@ interface Leaf {
   empty?: string;
   of?: string;
   gatedBy?: string | null;
+  /** The attenuator it gates, where that is not the voice's Attenuator 1. */
+  gate?: string;
   /** What moves the mixer this comes through (`att1Add`); `gain` is then the most that gets through. */
   mixedBy?: string;
   lagOnly?: boolean;
@@ -559,6 +687,7 @@ function resolve(ctx: Ctx, signal: string, seen: string[] = []): Leaf[] {
     const q = ctx.ep.proton?.asr[signal === 'ptnAsr1' ? 0 : 1];
     return [{ root: signal, sign: q?.invert ? -1 : 1, gain: 1, path: [signal] }];
   }
+  if (ctx.ep.matriarch && /^mtAtt[123]$/.test(signal)) return resolveMtAtt(ctx, signal, seen);
   const u = UTIL[signal];
   if (signal === 'osc1' && ctx.ep.noise?.asOsc1)
     return [{ root: 'noise', sign: 1, gain: 1, path: [signal] }];
@@ -613,6 +742,44 @@ function resolve(ctx: Ctx, signal: string, seen: string[] = []): Leaf[] {
     gatedBy: l.gatedBy || gatedBy,
     path: [signal, ...l.path],
   }));
+}
+
+/** One of the Matriarch's attenuators: its input times its knob and CV IN together, −1..1. */
+function resolveMtAtt(ctx: Ctx, signal: string, seen: string[]): Leaf[] {
+  if (seen.includes(signal))
+    return [{ root: 'none', sign: 1, gain: 1, path: [signal], loop: true }];
+  const on = [...seen, signal];
+  const knob = ctx.ep.matriarch?.att[Number(signal.slice(-1)) - 1] ?? 0;
+  const scaled = (sig: string, by: number): Leaf[] =>
+    resolve(ctx, sig, on).map((l) => ({
+      ...l,
+      sign: by < 0 ? -l.sign : l.sign,
+      gain: l.gain * Math.abs(by),
+      path: [signal, ...l.path],
+    }));
+  const cv = feedsAt(ctx, `${signal}Cv`);
+  const leaves = feedsAt(ctx, `${signal}In`).flatMap(({ sig, gain }) => {
+    if (!cv.length) return scaled(sig, gain * knob);
+    // with nothing patched in, a steady voltage times the CV is the CV
+    if (sig === 'one')
+      return [
+        ...cv.flatMap((c) => scaled(c.sig, c.gain * gain)),
+        ...(knob ? scaled(sig, gain * knob) : []),
+      ];
+    const by = resolve(ctx, cv[0].sig, on)[0].root;
+    return scaled(sig, gain * Math.min(1, Math.abs(knob) + 1)).map((l) => ({
+      ...l,
+      gatedBy: l.gatedBy || by,
+      gate: l.gate ?? sigName(ctx.def, signal),
+    }));
+  });
+  // Attenuator 1 adds into Attenuator 2 until its own OUTPUT has a cable
+  const chained =
+    signal === 'mtAtt2' && !ctx.cables.some((c) => signalOf(ctx.jm[c.from]) === 'mtAtt1')
+      ? resolve(ctx, 'mtAtt1', on)
+      : [];
+  const live = [...leaves, ...chained].filter((l) => l.root === 'none' || l.gain > 0.0005);
+  return live.length ? live : [...leaves, ...chained].slice(0, 1);
 }
 
 /**
@@ -703,7 +870,7 @@ const steps = (ctx: Ctx, leaf: Leaf) =>
 
 /** The oscillator a signal comes from (0-based), or -1. */
 const oscIndex = (r: string) => {
-  const m = OSC_OUT.exec(r) || /^osc([123])$/.exec(r);
+  const m = OSC_OUT.exec(r) || /^osc([1234])$/.exec(r);
   return m ? Number(m[1]) - 1 : -1;
 };
 /** Frequency of an oscillator that is not following the keyboard (a VCO switched to its LF range, say), else null. */
@@ -718,7 +885,7 @@ const leafHz = (ctx: Ctx, leaf: Leaf) =>
   freeOscHz(ctx, carried(ctx.ep, leaf.root)) || lfoOf(ctx.ep, carried(ctx.ep, leaf.root)).rate;
 /** The LFO a signal comes from: LFO 2 for `lfo2` and `lfo2Uni`, else the first. */
 const lfoOf = (ep: Voice, r: string): Pick<EngineParams['lfo'], 'rate' | 'mix'> =>
-  (r === 'lfo2' || r === 'lfo2Uni') && ep.lfo2 ? ep.lfo2 : ep.lfo;
+  (r === 'lfo2' || r === 'lfo2Uni' || r === 'lfo2Sq') && ep.lfo2 ? ep.lfo2 : ep.lfo;
 /**
  * The signal a leaf's `vib` carries when the LFO's `vibSrc` names one (the OSCar's INTRO), else the leaf's own root.
  * As in the engine, a `vibSrc` of 'vib' itself counts as unset, and a name the voice does not have carries nothing.
@@ -746,7 +913,7 @@ const OSC_OUT_SHAPE: Record<string, string> = { saw: 'saw', pulse: 'sq', tri: 't
 const lfoShape = (ctx: Ctx, vroot: string): string => {
   const root = carried(ctx.ep, vroot);
   if (root === 'lfoTri') return 'tri';
-  if (root === 'lfoSq') return 'sq';
+  if (root === 'lfoSq' || root === 'lfo2Sq') return 'sq';
   if (root === 'lfoSine' || root === 'vib') return 'sine';
   if (root === 'lfoSaw') return 'saw';
   const ow = OSC_OUT.exec(root);
@@ -775,6 +942,8 @@ const unipolar = (leaf: Leaf, ep: Voice) =>
     'lfo2Uni',
     'ptnAsr1',
     'ptnAsr2',
+    'mtEnd1',
+    'mtEnd2',
   ].includes(carried(ep, leaf.root));
 
 /** Set while `liveSource` describes what the vibrato carries, to stop at a loop back into the vibrato. */
@@ -877,7 +1046,9 @@ function carriesNow(ctx: Ctx, a: OutputJack, leaves: Leaf[]): string {
       if (l.path.includes('slew') && l.root !== 'gate')
         bits.push(`smoothed over ${fmtTime((ep.slew && ep.slew.time) || 0.1)}`);
       if (l.gatedBy)
-        bits.push(`let through only as far as ${sigName(def, l.gatedBy)} opens Attenuator 1`);
+        bits.push(
+          `let through only as far as ${sigName(def, l.gatedBy)} opens ${l.gate ?? 'Attenuator 1'}`
+        );
       if (l.mixedBy)
         bits.push(`its level moved by ${sigName(def, l.mixedBy)}, and this is the most of it`);
       if (l.path.includes('esw'))
@@ -1182,6 +1353,14 @@ function hearAudioIn(ctx: Ctx, _a: OutputJack, b: InputJack, x: JackHearContext)
       ? ` ${cap(x.normal)} is disconnected from ${into} while the cable is in.`
       : '';
   if (x.kind === 'none') return `Nothing: no signal is on this cable yet.${lost}`;
+  const mt = ep.matriarch;
+  const ownRes = !mt
+    ? null
+    : dest === 'mtVcf1In'
+      ? mt.res[0]
+      : dest === 'mtVcf2In'
+        ? mt.res[1]
+        : null;
   const mmIn = dest === 'vcfBpIn' ? 'band-pass' : dest === 'vcfHpIn' ? 'high-pass' : null;
   if (mmIn && ep.filter.type !== 'svf')
     return `Nothing: this filter has no separate ${mmIn} input, so the cable changes nothing.`;
@@ -1189,7 +1368,7 @@ function hearAudioIn(ctx: Ctx, _a: OutputJack, b: InputJack, x: JackHearContext)
     return `${cap(x.src)} is a slow control signal, not a sound, and this input only adds to ${into}, so the oscillators carry on as normal. What you get is a click or thump each time the signal jumps: an envelope with an instant attack puts a thump on the front of every note. The level knob for this input sets how hard.${lost}`;
   }
   if (x.kind !== 'audio' && x.kind !== 'noise' && x.kind !== 'fast') {
-    const res = dest === 'vcfIn' || mmIn ? ep.filter.res : 0;
+    const res = ownRes ?? (dest === 'vcfIn' || mmIn ? ep.filter.res : 0);
     const rings =
       res >= 0.98
         ? ' With resonance this high the filter rings on its own, and each click sets it ringing, so the filter itself becomes the sound source.'
@@ -1217,13 +1396,13 @@ function hearAudioIn(ctx: Ctx, _a: OutputJack, b: InputJack, x: JackHearContext)
       ? `The LFO is running at ${fmtHz(x.hz)}, fast enough to be heard as a tone, and it now feeds ${into}. Its pitch does not follow the keyboard.`
       : mixIn
         ? `${cap(x.src)} is mixed in alongside the oscillators, at the level set by this input’s level knob.`
-        : `${cap(into)} now hears ${x.src}${x.replaced && x.normal ? ` instead of ${x.normal}` : ''}.`;
+        : `${cap(into)} now hears ${x.src}${x.replaced && x.normal && x.normal !== x.src ? ` instead of ${x.normal}` : ''}.`;
   const skip =
     skipped.length && !mixIn && !b.add
       ? ` The signal skips ${list(skipped)}, so ${skipped.length > 1 ? 'their' : 'its'} controls no longer affect it.`
       : '';
   const after =
-    dest === 'vcaIn'
+    dest === 'vcaIn' || (/^mtVca[12]In$/.test(dest) && mt?.vca !== 'drone')
       ? ' It is still shaped by the loudness envelope.'
       : mmIn === 'band-pass'
         ? ' It comes out band-passed, only the band around the cutoff, added to what the filter’s other inputs give.'
@@ -1286,6 +1465,20 @@ function hearUtil(ctx: Ctx, b: InputJack, x: JackHearContext): string {
     ringB: `The ring modulator now multiplies ${x.src}${x.normal ? ` (added to ${x.normal})` : ''} with its other input. The result keeps neither pitch: you hear the sum and difference of the two, which is the clangy, bell-like ring-mod sound.`,
     envfIn: `The envelope follower now tracks how loud ${x.src} is and turns that into a control voltage.`,
     vibIn: `${cap(x.src)} is now added to the delayed vibrato signal.`,
+    ...Object.fromEntries(
+      [1, 2, 3].flatMap((n) => [
+        [
+          `mtAtt${n}In`,
+          `${cap(name)} now scales ${x.src} by its knob: full up it passes whole, at the centre not at all, and below that upside down.`,
+        ],
+        [
+          `mtAtt${n}Cv`,
+          x.kind === 'audio'
+            ? `${cap(x.src)} now multiplies whatever is patched into ${name}’s INPUT. With another sound there, that is ring modulation.`
+            : `${cap(x.src)} now adds to ${name}’s knob, so it fades whatever is patched into its INPUT in and out. With nothing there, it comes out as it went in.`,
+        ],
+      ])
+    ),
     hp6In: `The high-pass filter now takes ${x.src} and removes its low end below the cutoff set on the panel, so it comes out thinner.`,
   };
   const job = jobs[dest] || `${cap(name)} adds ${x.src} to whatever is on its other input.`;
@@ -1328,13 +1521,27 @@ function lfoInUse(ctx: Ctx): boolean {
   });
 }
 
+/** The oscillators one of the Matriarch's PITCH INs moves: its own and the later ones, up to the next with a cable. */
+function mtChain(ctx: Ctx, dest: string): number[] {
+  const from = Number(dest.slice(-1));
+  const out = [from];
+  for (let n = from + 1; n <= ctx.ep.osc.length; n++) {
+    if (ctx.cables.some((c) => destOf(ctx.jm[c.to]) === `mtPitch${n}`)) break;
+    out.push(n);
+  }
+  return out;
+}
+
 const targetName = (ctx: Ctx, dest: string): string => {
   const { def, ep } = ctx;
   if (dest === 'pitchAll') return ep.osc.length === 2 ? 'both oscillators' : 'all the oscillators';
+  if (/^mtPitch\d$/.test(dest)) return list(mtChain(ctx, dest).map((n) => sigName(def, `osc${n}`)));
+  if (/^mtFm\d$/.test(dest)) return sigName(def, `osc${dest.slice(-1)}`);
   if (dest.startsWith('pitch')) return sigName(def, `osc${dest.slice(5)}`);
   if (dest === 'pw1') return sigName(def, 'osc1');
   if (dest === 'pw2') return sigName(def, 'osc2');
   if (dest === 'pw3') return sigName(def, 'osc3');
+  if (dest === 'pw4') return sigName(def, 'osc4');
   if (/^(wave|lvl)[12]$/.test(dest)) return sigName(def, `osc${dest.slice(-1)}`);
   return '';
 };
@@ -1485,8 +1692,13 @@ export function explainCable(
   const hearOne = (leaf: Leaf): string => {
     const kind = kindOf(sctx, leaf);
     const amount = jackAmt * leaf.gain;
-    const oscIdx =
-      bDest.startsWith('pitch') && bDest !== 'pitchAll' ? Number(bDest.slice(5)) - 1 : -1;
+    const oscIdx = group === 'pitch' && bDest !== 'pitchAll' ? Number(bDest.slice(-1)) - 1 : -1;
+    // hard sync only: a weakly synced oscillator's pitch still moves
+    const synced =
+      oscIdx >= 0 &&
+      !!ep.osc[oscIdx] &&
+      (ep.osc[oscIdx].syncTo ?? -1) >= 0 &&
+      !((ep.osc[oscIdx].syncWeak ?? 0) > 0);
     const x: JackHearContext = {
       kind,
       root: leaf.root,
@@ -1501,8 +1713,12 @@ export function explainCable(
           ? `the slewed copy of ${nameOf(leaf.root, a.part)}`
           : nameOf(leaf.root, a.part),
       live: liveSource(sctx, leaf),
-      target: targetName(ctx, bDest),
-      plural: bDest === 'pitchAll',
+      // a synced oscillator is told on its own: the later ones a chained PITCH IN reaches move in pitch, not tone
+      target:
+        synced && /^mtPitch/.test(bDest)
+          ? sigName(def, `osc${oscIdx + 1}`)
+          : targetName(ctx, bDest),
+      plural: bDest === 'pitchAll' || (/^mtPitch\d$/.test(bDest) && mtChain(ctx, bDest).length > 1),
       uni: unipolar(leaf, sctx.ep),
       slewed: !leaf.lagOnly && leaf.path.includes('slew'),
       size: sizeText(group, amount),
@@ -1516,6 +1732,7 @@ export function explainCable(
         !crossed &&
         replaced &&
         normalSig === leaf.root &&
+        !leaf.gatedBy &&
         leaf.sign > 0 &&
         Math.abs(amount - (Array.isArray(normal) ? normal[1] : 1) * own) < 0.05,
       slowAttack: slowAttack(sctx.ep, carried(sctx.ep, leaf.root)),
@@ -1528,12 +1745,7 @@ export function explainCable(
       smooth: leaf.root === 'random' && shOf(ep).glide > 0.25,
       doubles: group === 'amp' && !replaced && leaf.root === ep.vca.envSrc,
       self: oscIdx >= 0 && leaf.root === `osc${oscIdx + 1}`,
-      // hard sync only: a weakly synced oscillator's pitch still moves
-      synced:
-        oscIdx >= 0 &&
-        !!ep.osc[oscIdx] &&
-        (ep.osc[oscIdx].syncTo ?? -1) >= 0 &&
-        !((ep.osc[oscIdx].syncWeak ?? 0) > 0),
+      synced,
     };
     if (leaf.cancel)
       return `Nothing. Two copies of ${sigName(def, leaf.cancel)} meet on the way to this cable, equal and opposite, so they cancel. Turn one of them down and the rest gets through.`;
@@ -1585,8 +1797,10 @@ export function explainCable(
     const gate = !x.gated
       ? ''
       : leaf.gatedBy === 'gate'
-        ? ' Attenuator 1 is opened by the key gate, so this only gets through while a key is held.'
-        : ` Attenuator 1 is opened and closed by ${x.gated}, so this only gets through while ${x.gated} is up, and in proportion to it.`;
+        ? ` ${leaf.gate ?? 'Attenuator 1'} is opened by the key gate, so this only gets through while a key is held.`
+        : leaf.gatedBy && leaf.gatedBy in AUDIO_STAGE && kind === 'audio'
+          ? ` ${leaf.gate ?? 'Attenuator 1'} multiplies it by ${x.gated}: ring modulation. Neither note comes through on its own, only the sums and differences of the two, which is a clangy, bell-like sound.`
+          : ` ${leaf.gate ?? 'Attenuator 1'} is opened and closed by ${x.gated}, so this only gets through while ${x.gated} is up, and in proportion to it.`;
     const floor =
       group === 'res' &&
       (movedFilters(ep, bDest)[0]?.res ?? 1) < 0.03 &&
@@ -1631,7 +1845,16 @@ export function explainCable(
   if (controlGroup && typeof b.amt === 'function' && Math.abs(jackAmt) < 0.0005 && !warnings.length)
     warnings.push('The depth knob for this input is at zero, so nothing gets through yet.');
   if (group === 'pw') {
-    const idx = bDest === 'pw1' ? [0] : bDest === 'pw3' ? [2] : ep.pwSplit ? [1] : [1, 2];
+    const idx =
+      bDest === 'pw1'
+        ? [0]
+        : bDest === 'pw3'
+          ? [2]
+          : bDest === 'pw4'
+            ? [3]
+            : ep.pwSplit
+              ? [1]
+              : [1, 2];
     const pulseOut = (k: number) => all.some((c) => signalOf(jm[c.from]) === `o${k + 1}pulse`);
     const hasPulse = idx.some((k) => {
       const o = ep.osc[k];
@@ -1654,8 +1877,12 @@ export function explainCable(
       bDest === 'pitchAll'
         ? ep.osc.map((_, k) => k)
         : bDest === 'pw2'
-          ? [1, 2]
-          : [Number(bDest.slice(-1)) - 1];
+          ? ep.pwSplit
+            ? [1]
+            : [1, 2]
+          : /^mtPitch/.test(bDest)
+            ? mtChain(ctx, bDest).map((n) => n - 1)
+            : [Number(bDest.slice(-1)) - 1];
     const silent = idx.every((k) => !ep.osc[k] || ep.osc[k].level < 0.005);
     if (silent && !ctx.cables.some((c) => /^(osc|o\d)/.test(signalOf(jm[c.from]) || '')))
       warnings.push(
@@ -1686,9 +1913,9 @@ export function explainCable(
       'The LFO is not moving anything at the moment, so changing its speed makes no audible difference yet. Send the LFO to pitch, the filter or pulse width first.'
     );
   const widest = Math.max(0, ...live.map((l) => Math.abs(l.gain * jackAmt)));
-  const syncedOsc = /^pitch\d$/.test(bDest) ? ep.osc[Number(bDest.slice(5)) - 1] : undefined;
+  const syncedOsc = /^(p|mtP)itch\d$/.test(bDest) ? ep.osc[Number(bDest.slice(-1)) - 1] : undefined;
   const synced = !!syncedOsc && (syncedOsc.syncTo ?? -1) >= 0 && !((syncedOsc.syncWeak ?? 0) > 0);
-  const viaAtt = live.some((l) => l.path.includes('att1') || l.path.includes('att2'));
+  const viaAtt = live.some((l) => l.path.some((s) => /^(att|mtAtt)\d$/.test(s)));
   if (
     group === 'pitch' &&
     widest > 2 &&
@@ -1696,7 +1923,7 @@ export function explainCable(
     !viaAtt &&
     typeof b.amt !== 'function' &&
     live.some((l) => ['env', 'random', 'lfo'].includes(kindOf(sctx, l))) &&
-    def.jacks.some((j) => j.dir === 'out' && j.signal === 'att1')
+    def.jacks.some((j) => j.dir === 'out' && /^(att|mtAtt)1$/.test(j.signal ?? ''))
   )
     warnings.push(
       'Pitch inputs are very sensitive. For a musical amount, send the signal through an attenuator first and set the depth with its knob.'

@@ -144,7 +144,15 @@ export const PASS_INPUTS: ReadonlySet<string> = new Set([
   'eswB',
   ...numbered(4, (n) => `t${n}In`),
   ...numbered(6, (n) => `q${n}In`),
+  ...numbered(3, (n) => `mtAtt${n}In`),
 ]);
+
+/**
+ * Control inputs of the same parts that take sound as well (the Matriarch's attenuators, which are ring modulators with
+ * a sound in each input): a cable into one carries sound when it comes from a part that makes or passes it.
+ */
+const RING_INPUTS: ReadonlySet<string> = new Set(numbered(3, (n) => `mtAtt${n}Cv`));
+const SOUNDING: ReadonlySet<string> = new Set(['osc', 'mixer', 'filter', 'amp']);
 
 /**
  * What an audio connection is labelled where it moves the part it reaches instead of being heard through it: it belongs
@@ -213,7 +221,8 @@ function readSignal(panel: TutorPanel, routing: SynthRouting): Signal {
     (c) =>
       c.live &&
       !sound(c) &&
-      PASS_INPUTS.has(into(c)) &&
+      (PASS_INPUTS.has(into(c)) ||
+        (RING_INPUTS.has(into(c)) && SOUNDING.has(byId.get(c.fromBlock)?.module ?? ''))) &&
       (into(c) === 'shIn' ||
         !routing.edges.some((e) => e.from === c.toBlock && e.signal === 'audio'))
   );
