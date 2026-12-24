@@ -1,0 +1,1955 @@
+{
+  "schema_version": "0.13.0",
+  "device": {
+    "id": "roland-sh-101",
+    "manufacturer": "Roland",
+    "model": "SH-101 Monophonic Synthesizer",
+    "category": "monophonic analogue synthesizer, 32 keys, with arpeggiator, 100-step sequencer and CV/gate; portable (battery, optional modulation grip)",
+    "based_on": "Original Roland design, 1982 (manual printed December 1982). Recreated as the Behringer MS-1 (modelled separately).",
+    "sources": [
+      {
+        "id": "manual",
+        "title": "Roland SH-101 Owner's Manual (Japanese and English)",
+        "kind": "user_manual",
+        "file": "Roland_SH-101_Owners_Manual.pdf",
+        "pages": 60,
+        "note": "Every panel control with numbered callouts, waveform and filter explanations, envelope trigger modes, arpeggio, sequencer loading and editing, hold, key transpose, CV/GATE and EXT CLK connections, modulation grip, power, 40 sample sounds drawn as panel charts, block diagram and specifications. No MIDI (the instrument has none)."
+      }
+    ]
+  },
+  "architecture": {
+    "synthesis": "subtractive",
+    "signal_path": "analogue",
+    "voices": 1,
+    "polyphony_mode": "monophonic; low-note priority in GATE and LFO trigger modes, last-note priority in GATE+TRIG",
+    "poly_chain_max_units": null,
+    "patch_memory": false,
+    "patch_memory_note": "No sound memory. The sequencer keeps up to 100 steps while batteries are fitted, even on AC power or switched off.",
+    "semi_modular": false,
+    "panel_counts": {
+      "keys": 32,
+      "sliders": 19,
+      "knobs": 3,
+      "rotary_selectors": 2,
+      "slide_switches": 6,
+      "buttons": 8,
+      "bender_lever": 1
+    },
+    "summary": "One VCO (16' to 2', ±50 cent tune) gives pulse and sawtooth at once; pulse width is set by hand or modulated by the LFO triangle or the envelope. A sub oscillator follows the VCO one or two octaves down. Pulse, saw, sub and noise each have a mixer level and feed a resonant low-pass VCF (10 Hz to 20 kHz, self-oscillating) with envelope, modulator and keyboard-follow depths. The VCA follows the ADSR or the plain gate. A single modulator (LFO triangle, LFO square, random step, or noise) acts on VCO pitch and VCF cutoff at separate depths; its rate also clocks the arpeggiator, sequencer and LFO-triggered envelope. The bender lever bends VCO and VCF by set amounts and, pushed, adds LFO modulation. Portamento (OFF, ON, AUTO for legato only), three transpose ranges, key transpose to any key, hold, a 3-mode arpeggiator and a 100-step sequencer complete the performance side."
+  },
+  "modules": [
+    {
+      "id": "kbd",
+      "type": "manual_controller",
+      "name": "Keyboard and CPU (key assigner, arpeggiator and sequencer host)",
+      "panel_section": "KEYBOARD / CPU",
+      "description": "32 keys, F to C, whose lowest C is middle C at 8' with TRANSPOSE on M. The CPU assigns one note (low or last priority by trigger mode), applies TRANSPOSE (L, M, H octave switch) and KEY TRANSPOSE, drives the D/A pitch CV and the gate, holds notes with HOLD, and runs the arpeggiator and sequencer from the clock.",
+      "properties": {
+        "keys": 32,
+        "key_range": "F to C; the lowest C is the 8th key",
+        "transpose_switch": ["L", "M", "H"],
+        "playable_span_keys": 56,
+        "cv_scale": "1 V/octave; 0 to 5 V across the keyboard and transpose span (diagram p.30)"
+      },
+      "inputs": ["kbd.notes_in", "kbd.clock_in", "kbd.hold_in"],
+      "outputs": ["kbd.keys", "kbd.cv", "kbd.gate", "kbd.clock"]
+    },
+    {
+      "id": "porta",
+      "type": "slew_limiter",
+      "name": "Portamento",
+      "panel_section": "CONTROLLER [PORTAMENTO]",
+      "description": "Glide between key CVs over 0 to 5 s; OFF, ON, or AUTO (only when notes overlap). Also acts on CV IN.",
+      "properties": {
+        "time_s": [0, 5]
+      },
+      "inputs": ["porta.in"],
+      "outputs": ["porta.out"]
+    },
+    {
+      "id": "bend",
+      "type": "manual_controller",
+      "name": "Bender lever and modulation grip",
+      "panel_section": "CONTROLLER [BENDER]",
+      "description": "Lever moves left/right to bend the VCO and VCF by the VCO and VCF BEND SENS amounts; pushed away it gates the LFO modulation. The optional MG-1 grip adds an up-only bender and an LFO MOD button.",
+      "properties": {
+        "vco_max_cents": 1200
+      },
+      "inputs": ["bend.grip_in"],
+      "outputs": ["bend.out", "bend.mod_gate"]
+    },
+    {
+      "id": "lfo",
+      "type": "lfo",
+      "name": "LFO / clock",
+      "panel_section": "MODULATOR [LFO/CLK RATE]",
+      "description": "Low-frequency oscillator, 0.1 to 30 Hz, giving triangle and square, and the internal clock for the arpeggiator, sequencer, random source and LFO trigger mode. Its rate is shown by the rate indicator.",
+      "properties": {
+        "rate_hz": [0.1, 30]
+      },
+      "inputs": [],
+      "outputs": ["lfo.tri", "lfo.square", "lfo.clk"]
+    },
+    {
+      "id": "sh",
+      "type": "sample_hold",
+      "name": "Random (sample and hold)",
+      "panel_section": "MODULATOR [RANDOM]",
+      "description": "A new random level at each LFO/clock period. The block diagram draws RANDOM coming from the CPU's D/A converter rather than a noise-sampling circuit.",
+      "inputs": ["sh.clock"],
+      "outputs": ["sh.out"]
+    },
+    {
+      "id": "noise",
+      "type": "noise",
+      "name": "Noise generator",
+      "panel_section": "SOURCE MIXER [NOISE]",
+      "description": "Noise for the mixer, and a fast random modulation source in the modulator's NOISE position.",
+      "inputs": [],
+      "outputs": ["noise.out"]
+    },
+    {
+      "id": "modsel",
+      "type": "cv_source_selector",
+      "name": "Modulator waveform selector",
+      "panel_section": "MODULATOR [WAVE FORM]",
+      "description": "Chooses triangle, square, random or noise as the modulation signal for the VCO MOD and VCF MOD depths.",
+      "inputs": ["modsel.tri", "modsel.square", "modsel.random", "modsel.noise"],
+      "outputs": ["modsel.out"]
+    },
+    {
+      "id": "lfomod",
+      "type": "vca",
+      "name": "LFO MOD gate",
+      "panel_section": "CONTROLLER [LFO MOD]",
+      "description": "Passes the LFO triangle, at LFO MOD depth, while the bender is pushed or the grip's LFO MOD button is held.",
+      "inputs": ["lfomod.in", "lfomod.gate"],
+      "outputs": ["lfomod.out"]
+    },
+    {
+      "id": "vco",
+      "type": "oscillator",
+      "name": "VCO",
+      "panel_section": "VCO",
+      "description": "Voltage-controlled oscillator, 16' to 2' in octaves, ±50 cent tune, pulse and sawtooth outputs at once. Pulse width 50 % down to minimum, by hand or by PWM from the LFO triangle or the envelope.",
+      "properties": {
+        "ranges_feet": [16, 8, 4, 2],
+        "pulse_width": "50 % to minimum"
+      },
+      "inputs": ["vco.pitch_cv", "vco.pw_cv"],
+      "outputs": ["vco.pulse", "vco.saw"]
+    },
+    {
+      "id": "sub",
+      "type": "oscillator",
+      "name": "Sub oscillator",
+      "panel_section": "SOURCE MIXER [SUB OSC]",
+      "description": "Divider following the VCO: square one octave down, square two octaves down, or a narrow pulse two octaves down.",
+      "inputs": ["sub.in"],
+      "outputs": ["sub.oct1_square", "sub.oct2_square", "sub.oct2_pulse"]
+    },
+    {
+      "id": "mixer",
+      "type": "mixer",
+      "name": "Source mixer",
+      "panel_section": "SOURCE MIXER",
+      "description": "Levels for pulse, saw, sub oscillator and noise into the VCF.",
+      "inputs": ["mixer.pulse", "mixer.saw", "mixer.sub", "mixer.noise"],
+      "outputs": ["mixer.out"]
+    },
+    {
+      "id": "vcf",
+      "type": "filter",
+      "name": "VCF",
+      "panel_section": "VCF",
+      "description": "Resonant low-pass filter, 10 Hz to 20 kHz, self-oscillating at maximum resonance; cutoff moved by envelope, modulator, keyboard (0-100 %) and bender.",
+      "properties": {
+        "mode": "low-pass",
+        "cutoff_hz": [10, 20000],
+        "self_oscillates": true
+      },
+      "inputs": ["vcf.in", "vcf.cutoff_cv"],
+      "outputs": ["vcf.out"]
+    },
+    {
+      "id": "trig",
+      "type": "gate_logic",
+      "name": "Trigger generator",
+      "panel_section": "ENV [GATE/TRIG]",
+      "description": "Turns the gate into envelope triggers: GATE+TRIG retriggers on every new key, GATE only after all keys are released, LFO repeatedly at the LFO rate while a key is held.",
+      "inputs": ["trig.gate", "trig.lfo"],
+      "outputs": ["trig.out", "trig.gate_out"]
+    },
+    {
+      "id": "env",
+      "type": "envelope",
+      "name": "Envelope generator",
+      "panel_section": "ENV",
+      "description": "ADSR: attack 1.5 ms to 4 s, decay 2 ms to 10 s, sustain 0-100 %, release 2 ms to 10 s. Feeds the VCF, the VCA and PWM.",
+      "properties": {
+        "stages": ["attack", "decay", "sustain", "release"]
+      },
+      "inputs": ["env.gate"],
+      "outputs": ["env.out"]
+    },
+    {
+      "id": "vca",
+      "type": "vca",
+      "name": "VCA",
+      "panel_section": "VCA",
+      "description": "Amplifier controlled by the envelope or by the plain gate.",
+      "inputs": ["vca.in", "vca.cv"],
+      "outputs": ["vca.out"]
+    },
+    {
+      "id": "arp",
+      "type": "arpeggiator",
+      "name": "Arpeggio",
+      "panel_section": "ARPEGGIO",
+      "description": "UP, U&D or DOWN through held keys at the clock rate; plays only while two or more keys are held (or with HOLD).",
+      "inputs": ["arp.keys", "arp.clock"],
+      "outputs": ["arp.notes"]
+    },
+    {
+      "id": "seq",
+      "type": "sequencer",
+      "name": "Sequencer",
+      "panel_section": "SEQUENCER",
+      "description": "Up to 100 steps of pitch, rest and legato/tie, loaded from the keyboard one step per note and played at the clock rate.",
+      "properties": {
+        "max_steps": 100
+      },
+      "inputs": ["seq.keys", "seq.clock"],
+      "outputs": ["seq.notes"]
+    },
+    {
+      "id": "out",
+      "type": "output",
+      "name": "Output",
+      "panel_section": "OUTPUT / VOLUME",
+      "description": "VOLUME to the output (0 dBm maximum) and stereo phones.",
+      "inputs": ["out.in"],
+      "outputs": ["out.main", "out.phones"]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "vco.tune",
+      "module": "vco",
+      "label": "TUNE",
+      "kind": "continuous",
+      "physical": {
+        "min": -50,
+        "max": 50,
+        "unit": "cent"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fine tuning of the VCO, ±50 cents."
+    },
+    {
+      "id": "lfo.rate",
+      "module": "lfo",
+      "label": "LFO/CLK RATE",
+      "kind": "continuous",
+      "manual_ref": "MOD 2",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "physical": {
+        "min": 0.1,
+        "max": 30,
+        "unit": "Hz"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Speed of the LFO and random source, and tempo of arpeggio and sequencer (unless EXT CLK IN is used)."
+    },
+    {
+      "id": "mod.waveform",
+      "module": "modsel",
+      "label": "WAVE FORM",
+      "kind": "enum",
+      "manual_ref": "MOD 1",
+      "values": [
+        {
+          "value": "triangle",
+          "meaning": "vibrato, growl"
+        },
+        {
+          "value": "square",
+          "meaning": "trill"
+        },
+        {
+          "value": "random",
+          "meaning": "random notes or filter steps at LFO rate"
+        },
+        {
+          "value": "noise",
+          "meaning": "fast noise modulation"
+        }
+      ],
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "Modulation signal for VCO MOD and VCF MOD."
+    },
+    {
+      "id": "vco.mod",
+      "module": "vco",
+      "label": "MOD",
+      "kind": "continuous",
+      "manual_ref": "VCO 4",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Depth of the modulator on VCO pitch."
+    },
+    {
+      "id": "vco.range",
+      "module": "vco",
+      "label": "RANGE",
+      "kind": "enum",
+      "manual_ref": "VCO 1",
+      "values": [
+        {
+          "value": "16'"
+        },
+        {
+          "value": "8'"
+        },
+        {
+          "value": "4'"
+        },
+        {
+          "value": "2'"
+        }
+      ],
+      "default": "8'",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "VCO octave. At 8' with TRANSPOSE on M the lowest C is middle C."
+    },
+    {
+      "id": "vco.pw",
+      "module": "vco",
+      "label": "PULSE WIDTH",
+      "kind": "continuous",
+      "manual_ref": "VCO 3",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "MAN: the pulse width (50 % down to minimum). LFO or ENV: the depth of pulse width modulation."
+    },
+    {
+      "id": "vco.pwm_mode",
+      "module": "vco",
+      "label": "PWM mode",
+      "kind": "enum",
+      "manual_ref": "VCO 2",
+      "values": [
+        {
+          "value": "lfo"
+        },
+        {
+          "value": "man",
+          "label": "MAN"
+        },
+        {
+          "value": "env"
+        }
+      ],
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Source for the pulse width."
+    },
+    {
+      "id": "mix.pulse",
+      "module": "mixer",
+      "label": "Pulse level",
+      "kind": "continuous",
+      "manual_ref": "MIX 1",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Pulse level into the VCF."
+    },
+    {
+      "id": "mix.saw",
+      "module": "mixer",
+      "label": "Saw level",
+      "kind": "continuous",
+      "manual_ref": "MIX 2",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Sawtooth level into the VCF."
+    },
+    {
+      "id": "mix.sub",
+      "module": "mixer",
+      "label": "SUB OSC level",
+      "kind": "continuous",
+      "manual_ref": "MIX 3",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Sub oscillator level."
+    },
+    {
+      "id": "sub.wave",
+      "module": "sub",
+      "label": "SUB OSC waveform",
+      "kind": "enum",
+      "manual_ref": "MIX 4",
+      "values": [
+        {
+          "value": "oct1_square",
+          "label": "1 OCT DOWN (square)"
+        },
+        {
+          "value": "oct2_square",
+          "label": "2 OCT DOWN (square)"
+        },
+        {
+          "value": "oct2_pulse",
+          "label": "2 OCT DOWN (pulse)"
+        }
+      ],
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Pitch and shape of the sub oscillator."
+    },
+    {
+      "id": "mix.noise",
+      "module": "mixer",
+      "label": "NOISE level",
+      "kind": "continuous",
+      "manual_ref": "MIX 5",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Noise level."
+    },
+    {
+      "id": "vcf.freq",
+      "module": "vcf",
+      "label": "FREQ",
+      "kind": "continuous",
+      "manual_ref": "VCF 6",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "physical": {
+        "min": 10,
+        "max": 20000,
+        "unit": "Hz"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Cutoff frequency; fully up passes the sound unchanged, fully down silences it."
+    },
+    {
+      "id": "vcf.res",
+      "module": "vcf",
+      "label": "RES",
+      "kind": "continuous",
+      "manual_ref": "VCF 7",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Resonance at the cutoff; self-oscillation at maximum."
+    },
+    {
+      "id": "vcf.env",
+      "module": "vcf",
+      "label": "ENV",
+      "kind": "continuous",
+      "manual_ref": "VCF 8",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Depth of the envelope on cutoff."
+    },
+    {
+      "id": "vcf.mod",
+      "module": "vcf",
+      "label": "MOD",
+      "kind": "continuous",
+      "manual_ref": "VCF 9",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Depth of the modulator on cutoff."
+    },
+    {
+      "id": "vcf.kybd",
+      "module": "vcf",
+      "label": "KYBD",
+      "kind": "continuous",
+      "manual_ref": "VCF 10",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "physical": {
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Keyboard follow on cutoff, 0 to 100 %; usually at maximum."
+    },
+    {
+      "id": "vca.mode",
+      "module": "vca",
+      "label": "VCA ENV/GATE",
+      "kind": "enum",
+      "manual_ref": "VCA 11",
+      "values": [
+        {
+          "value": "env"
+        },
+        {
+          "value": "gate"
+        }
+      ],
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "VCA follows the envelope or the gate."
+    },
+    {
+      "id": "env.trigger",
+      "module": "trig",
+      "label": "GATE/TRIG",
+      "kind": "enum",
+      "manual_ref": "ENV 5",
+      "values": [
+        {
+          "value": "gate_trig",
+          "label": "GATE+TRIG",
+          "meaning": "retrigger on every key; last-note priority"
+        },
+        {
+          "value": "gate",
+          "label": "GATE",
+          "meaning": "retrigger only after release (legato keeps the envelope); low-note priority"
+        },
+        {
+          "value": "lfo",
+          "label": "LFO",
+          "meaning": "repeat at LFO rate while held; low-note priority"
+        }
+      ],
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Envelope trigger mode and note priority."
+    },
+    {
+      "id": "env.attack",
+      "module": "env",
+      "label": "A",
+      "kind": "continuous",
+      "manual_ref": "ENV 1",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "physical": {
+        "min": 0.0015,
+        "max": 4,
+        "unit": "s"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Attack time."
+    },
+    {
+      "id": "env.decay",
+      "module": "env",
+      "label": "D",
+      "kind": "continuous",
+      "manual_ref": "ENV 2",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "physical": {
+        "min": 0.002,
+        "max": 10,
+        "unit": "s"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Decay time to the sustain level; no audible effect when sustain is high."
+    },
+    {
+      "id": "env.sustain",
+      "module": "env",
+      "label": "S",
+      "kind": "continuous",
+      "manual_ref": "ENV 3",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "physical": {
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Sustain level; also the level HOLD sustains at."
+    },
+    {
+      "id": "env.release",
+      "module": "env",
+      "label": "R",
+      "kind": "continuous",
+      "manual_ref": "ENV 4",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "physical": {
+        "min": 0.002,
+        "max": 10,
+        "unit": "s"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Release time."
+    },
+    {
+      "id": "out.volume",
+      "module": "out",
+      "label": "VOLUME",
+      "kind": "continuous",
+      "manual_ref": "CTRL 1",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Output and phones level."
+    },
+    {
+      "id": "porta.time",
+      "module": "porta",
+      "label": "PORTAMENTO",
+      "kind": "continuous",
+      "manual_ref": "CTRL 2",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "physical": {
+        "min": 0,
+        "max": 5,
+        "unit": "s"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Glide time."
+    },
+    {
+      "id": "porta.mode",
+      "module": "porta",
+      "label": "PORTAMENTO mode",
+      "kind": "enum",
+      "manual_ref": "CTRL 3",
+      "values": [
+        {
+          "value": "auto"
+        },
+        {
+          "value": "off"
+        },
+        {
+          "value": "on"
+        }
+      ],
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "OFF never; ON always; AUTO only when the next key is pressed before the last is released."
+    },
+    {
+      "id": "kbd.transpose",
+      "module": "kbd",
+      "label": "TRANSPOSE",
+      "kind": "enum",
+      "manual_ref": "CTRL 4",
+      "values": [
+        {
+          "value": "L"
+        },
+        {
+          "value": "M"
+        },
+        {
+          "value": "H"
+        }
+      ],
+      "default": "M",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Shifts the keyboard (and key follow) an octave down or up. Ignored while the sequencer plays."
+    },
+    {
+      "id": "bend.vco",
+      "module": "bend",
+      "label": "VCO (BENDER)",
+      "kind": "continuous",
+      "manual_ref": "CTRL 5",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "physical": {
+        "min": 0,
+        "max": 1200,
+        "unit": "cent"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Maximum bend of VCO pitch from the lever (up to 1200 cents)."
+    },
+    {
+      "id": "bend.vcf",
+      "module": "bend",
+      "label": "VCF (BENDER)",
+      "kind": "continuous",
+      "manual_ref": "CTRL 6",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Maximum bend of VCF cutoff from the lever."
+    },
+    {
+      "id": "bend.lfo_mod",
+      "module": "lfomod",
+      "label": "LFO MOD",
+      "kind": "continuous",
+      "manual_ref": "CTRL 7",
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "fader"
+        }
+      ],
+      "function": "Depth of LFO triangle added while the lever is pushed or the grip button held."
+    },
+    {
+      "id": "bend.lever",
+      "module": "bend",
+      "label": "BENDER",
+      "kind": "continuous",
+      "manual_ref": "CTRL 8",
+      "physical": {
+        "min": -1,
+        "max": 1,
+        "unit": "normalised"
+      },
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "move the bender lever left or right",
+          "when": "any_time"
+        }
+      ],
+      "function": "Left/right bends pitch and cutoff both ways by the VCO and VCF amounts."
+    },
+    {
+      "id": "bend.push",
+      "module": "bend",
+      "label": "BENDER (push)",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "push the bender lever away from you",
+          "when": "any_time"
+        }
+      ],
+      "function": "Pushing the lever away adds LFO modulation at LFO MOD depth."
+    },
+    {
+      "id": "bend.grip",
+      "module": "bend",
+      "label": "MG-1 grip bender",
+      "kind": "continuous",
+      "physical": {
+        "min": 0,
+        "max": 1,
+        "unit": "normalised"
+      },
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "move the MG-1 grip bender upwards",
+          "when": "any_time"
+        }
+      ],
+      "function": "Optional grip bender; raises pitch and cutoff only, by the BEND SENS amounts; works with the main lever."
+    },
+    {
+      "id": "bend.grip_mod",
+      "module": "bend",
+      "label": "MG-1 LFO MOD button",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold the LFO MOD button on the MG-1 grip",
+          "when": "any_time"
+        }
+      ],
+      "function": "Same as pushing the lever: adds LFO modulation while held."
+    },
+    {
+      "id": "kbd.power",
+      "module": "kbd",
+      "label": "POWER",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Power on/off. Its indicator blinks at the LFO rate when batteries need replacing."
+    },
+    {
+      "id": "arp.mode",
+      "module": "arp",
+      "label": "ARPEGGIO UP / U&D / DOWN",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "off"
+        },
+        {
+          "value": "up"
+        },
+        {
+          "value": "up_down",
+          "label": "U&D"
+        },
+        {
+          "value": "down"
+        }
+      ],
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "UP, U&D and DOWN buttons, each with an indicator"
+        }
+      ],
+      "function": "Press a button to arpeggiate in that order (indicator lit); press it again to return to normal playing."
+    },
+    {
+      "id": "kbd.hold",
+      "module": "kbd",
+      "label": "HOLD",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Keeps notes after release at the sustain level (nothing with S at 0); keeps an arpeggio running. HOLD pedal acts the same way."
+    },
+    {
+      "id": "kbd.key_transpose",
+      "module": "kbd",
+      "label": "KEY TRANSPOSE",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Hold and press a key to transpose the keyboard by that key's distance from the lowest C; hold and press a C to cancel. Indicator lit while transposed."
+    },
+    {
+      "id": "kbd.key_transpose_interval",
+      "module": "kbd",
+      "label": "Key transpose interval",
+      "kind": "integer",
+      "range": {
+        "min": -7,
+        "max": 12
+      },
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold KEY TRANSPOSE and press a key",
+          "when": "any_time"
+        }
+      ],
+      "function": "Semitone offset set with KEY TRANSPOSE: keys below the lowest C transpose down, keys above it up; the upper Cs give an octave.",
+      "confidence": "inferred",
+      "note": "Range follows from a F-to-C keyboard whose 8th key is the reference C; the manual gives examples rather than limits."
+    },
+    {
+      "id": "seq.load",
+      "module": "seq",
+      "label": "LOAD",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Starts loading (indicator lit): each key press stores one step of pitch; press again to finish."
+    },
+    {
+      "id": "seq.play",
+      "module": "seq",
+      "label": "PLAY",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Starts and stops sequence playback, looping from the last step."
+    },
+    {
+      "id": "seq.rest",
+      "module": "seq",
+      "label": "REST",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "KEY TRANSPOSE button while loading"
+        }
+      ],
+      "function": "In LOAD mode stores a rest step."
+    },
+    {
+      "id": "seq.legato",
+      "module": "seq",
+      "label": "LEGATO",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "HOLD button while loading"
+        }
+      ],
+      "function": "In LOAD mode, hold while pressing the next key to tie or slur it to the previous step."
+    },
+    {
+      "id": "kbd.key",
+      "module": "kbd",
+      "label": "keys",
+      "kind": "integer",
+      "range": {
+        "min": 1,
+        "max": 32
+      },
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "press one of the 32 keys",
+          "when": "any_time"
+        }
+      ],
+      "function": "Play a note; with several held the trigger mode decides priority."
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack.output",
+      "label": "OUTPUT",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "1/4 inch phone",
+      "node": "out.main",
+      "function": "Main output, 0 dBm maximum."
+    },
+    {
+      "id": "jack.phones",
+      "label": "PHONES",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "stereo 1/4 inch phone",
+      "node": "out.phones",
+      "function": "Stereo headphones, 8 ohm."
+    },
+    {
+      "id": "jack.cv_out",
+      "label": "CV OUT",
+      "location": "rear",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm mini",
+      "node": "kbd.cv",
+      "function": "Keyboard or sequencer pitch CV, 1 V/octave, 0.415 to 5 V; follows transpose and arpeggio.",
+      "confidence": "inferred",
+      "note": "Connector size not stated; mini jacks inferred from the panel drawing and the PCS-4 adaptor cord for 1/4 inch gear."
+    },
+    {
+      "id": "jack.gate_out",
+      "label": "GATE OUT",
+      "location": "rear",
+      "direction": "out",
+      "signal": "gate",
+      "connector": "3.5 mm mini",
+      "node": "kbd.gate",
+      "function": "Keyboard or sequencer gate: 0 V off, 10 V on (100 kohm load).",
+      "confidence": "inferred"
+    },
+    {
+      "id": "jack.cv_in",
+      "label": "CV IN",
+      "location": "rear",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm mini",
+      "node": "porta.in",
+      "function": "External pitch CV, 1 V/octave, 0 to 7 V. A plug cuts the internal CV; portamento, bender and key transpose still act.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "jack.gate_in",
+      "label": "GATE IN",
+      "location": "rear",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm mini",
+      "node": "trig.gate",
+      "function": "External gate, +2.5 V or more. A plug cuts the internal gate.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "jack.ext_clk",
+      "label": "EXT CLK IN",
+      "location": "rear",
+      "direction": "in",
+      "signal": "clock",
+      "connector": "1/4 inch phone",
+      "node": "kbd.clock_in",
+      "function": "External clock, +2.5 V or more, one step per pulse, for arpeggio and sequencer. A plug cuts the internal clock; LFO/CLK RATE then sets only the LFO.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "jack.hold",
+      "label": "HOLD",
+      "location": "rear",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "1/4 inch phone",
+      "node": "kbd.hold_in",
+      "function": "Pedal switch (DP-2): hold while pressed, like a damper pedal.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "jack.grip",
+      "label": "Modulation Grip jacks",
+      "location": "rear",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "grip connector",
+      "node": "bend.grip_in",
+      "function": "Plugs for the optional MG-1 grip's bender and LFO MOD button."
+    },
+    {
+      "id": "power.dc",
+      "label": "DC IN",
+      "location": "rear",
+      "direction": "in",
+      "signal": "power",
+      "connector": "DC barrel",
+      "node": null,
+      "function": "9 to 12 V DC from a BOSS PSA adaptor; six UM-2 (C) cells otherwise. Keep batteries fitted to retain the sequence."
+    }
+  ],
+  "connections": [
+    {
+      "id": "c01",
+      "from": "kbd.cv",
+      "to": "porta.in",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.cv_in",
+      "note": "Internal key CV until a plug is in CV IN."
+    },
+    {
+      "id": "c02",
+      "from": "porta.out",
+      "to": "vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "Glide applies per PORTAMENTO mode (AUTO: overlapping notes only); not during arpeggio except with ON."
+    },
+    {
+      "id": "c03",
+      "from": "bend.out",
+      "to": "vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "bend.vco"
+    },
+    {
+      "id": "c04",
+      "from": "modsel.out",
+      "to": "vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vco.mod"
+    },
+    {
+      "id": "c05",
+      "from": "lfomod.out",
+      "to": "vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "bend.vco",
+      "confidence": "inferred",
+      "note": "Block diagram routes LFO MOD into the bender lines, so the VCO BEND SENS scales it."
+    },
+    {
+      "id": "c06",
+      "from": "lfo.tri",
+      "to": "modsel.tri",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mod.waveform",
+        "equals": "triangle"
+      }
+    },
+    {
+      "id": "c07",
+      "from": "lfo.square",
+      "to": "modsel.square",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mod.waveform",
+        "equals": "square"
+      }
+    },
+    {
+      "id": "c08",
+      "from": "sh.out",
+      "to": "modsel.random",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mod.waveform",
+        "equals": "random"
+      }
+    },
+    {
+      "id": "c09",
+      "from": "noise.out",
+      "to": "modsel.noise",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mod.waveform",
+        "equals": "noise"
+      }
+    },
+    {
+      "id": "c10",
+      "from": "lfo.clk",
+      "to": "sh.clock",
+      "signal": "clock",
+      "kind": "fixed"
+    },
+    {
+      "id": "c11",
+      "from": "lfo.tri",
+      "to": "lfomod.in",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "bend.lfo_mod"
+    },
+    {
+      "id": "c12",
+      "from": "bend.mod_gate",
+      "to": "lfomod.gate",
+      "signal": "gate",
+      "kind": "fixed",
+      "note": "Lever pushed or grip button held."
+    },
+    {
+      "id": "c13",
+      "from": "lfo.tri",
+      "to": "vco.pw_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco.pwm_mode",
+        "equals": "lfo"
+      },
+      "amount": "vco.pw"
+    },
+    {
+      "id": "c14",
+      "from": "env.out",
+      "to": "vco.pw_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco.pwm_mode",
+        "equals": "env"
+      },
+      "amount": "vco.pw"
+    },
+    {
+      "id": "c15",
+      "from": "vco.pulse",
+      "to": "mixer.pulse",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mix.pulse"
+    },
+    {
+      "id": "c16",
+      "from": "vco.saw",
+      "to": "mixer.saw",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mix.saw"
+    },
+    {
+      "id": "c17",
+      "from": "vco.pulse",
+      "to": "sub.in",
+      "signal": "sync",
+      "kind": "fixed",
+      "note": "Sub oscillator divides the VCO.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "c18",
+      "from": "sub.oct1_square",
+      "to": "mixer.sub",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "sub.wave",
+        "equals": "oct1_square"
+      },
+      "amount": "mix.sub"
+    },
+    {
+      "id": "c19",
+      "from": "sub.oct2_square",
+      "to": "mixer.sub",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "sub.wave",
+        "equals": "oct2_square"
+      },
+      "amount": "mix.sub"
+    },
+    {
+      "id": "c20",
+      "from": "sub.oct2_pulse",
+      "to": "mixer.sub",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "sub.wave",
+        "equals": "oct2_pulse"
+      },
+      "amount": "mix.sub"
+    },
+    {
+      "id": "c21",
+      "from": "noise.out",
+      "to": "mixer.noise",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mix.noise"
+    },
+    {
+      "id": "c22",
+      "from": "mixer.out",
+      "to": "vcf.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c23",
+      "from": "env.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf.env"
+    },
+    {
+      "id": "c24",
+      "from": "modsel.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf.mod"
+    },
+    {
+      "id": "c25",
+      "from": "porta.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf.kybd",
+      "confidence": "inferred",
+      "note": "Key follow taken after portamento; it follows TRANSPOSE but not KEY TRANSPOSE (p.36)."
+    },
+    {
+      "id": "c26",
+      "from": "bend.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "bend.vcf"
+    },
+    {
+      "id": "c27",
+      "from": "lfomod.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "bend.vcf",
+      "confidence": "inferred"
+    },
+    {
+      "id": "c28",
+      "from": "vcf.out",
+      "to": "vca.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c29",
+      "from": "env.out",
+      "to": "vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vca.mode",
+        "equals": "env"
+      }
+    },
+    {
+      "id": "c30",
+      "from": "trig.gate_out",
+      "to": "vca.cv",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vca.mode",
+        "equals": "gate"
+      }
+    },
+    {
+      "id": "c31",
+      "from": "vca.out",
+      "to": "out.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "out.volume"
+    },
+    {
+      "id": "c32",
+      "from": "kbd.gate",
+      "to": "trig.gate",
+      "signal": "gate",
+      "kind": "normalled",
+      "broken_by": "jack.gate_in"
+    },
+    {
+      "id": "c33",
+      "from": "lfo.clk",
+      "to": "trig.lfo",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "env.trigger",
+        "equals": "lfo"
+      }
+    },
+    {
+      "id": "c34",
+      "from": "trig.out",
+      "to": "env.gate",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c35",
+      "from": "lfo.clk",
+      "to": "kbd.clock_in",
+      "signal": "clock",
+      "kind": "normalled",
+      "broken_by": "jack.ext_clk"
+    },
+    {
+      "id": "c36",
+      "from": "kbd.clock",
+      "to": "arp.clock",
+      "signal": "clock",
+      "kind": "fixed"
+    },
+    {
+      "id": "c37",
+      "from": "kbd.clock",
+      "to": "seq.clock",
+      "signal": "clock",
+      "kind": "fixed"
+    },
+    {
+      "id": "c38",
+      "from": "kbd.keys",
+      "to": "arp.keys",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "arp.mode",
+        "not_equals": "off"
+      }
+    },
+    {
+      "id": "c39",
+      "from": "arp.notes",
+      "to": "kbd.notes_in",
+      "signal": "gate",
+      "kind": "fixed",
+      "note": "Arpeggiated notes; also on CV/GATE OUT."
+    },
+    {
+      "id": "c40",
+      "from": "kbd.keys",
+      "to": "seq.keys",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "seq.load",
+        "equals": true
+      },
+      "note": "Only the SH-101's own keyboard can load the sequencer."
+    },
+    {
+      "id": "c41",
+      "from": "seq.notes",
+      "to": "kbd.notes_in",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "seq.play",
+        "equals": true
+      }
+    }
+  ],
+  "indicators": [
+    {
+      "id": "power_led",
+      "module": "kbd",
+      "label": "power indicator",
+      "kind": "led",
+      "function": "On with power; blinks at the LFO/CLK rate when batteries are low (replace within an hour)."
+    },
+    {
+      "id": "rate_led",
+      "module": "lfo",
+      "label": "LFO/CLK RATE indicator",
+      "kind": "led",
+      "function": "Blinks at the LFO/clock rate."
+    },
+    {
+      "id": "button_leds",
+      "module": "kbd",
+      "label": "button indicators",
+      "kind": "led",
+      "function": "LOAD, PLAY, UP, U&D, DOWN, HOLD and KEY TRANSPOSE light when active."
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "b01",
+      "name": "Signal path",
+      "applies_to": ["vco", "sub", "noise", "mixer", "vcf", "vca", "out"],
+      "rule": "VCO pulse and saw, sub oscillator and noise are mixed into the low-pass VCF, then the VCA (envelope or gate), then VOLUME to output and phones."
+    },
+    {
+      "id": "b02",
+      "name": "Pulse width",
+      "applies_to": ["vco"],
+      "rule": "MAN: PULSE WIDTH sets the width from 50 % (square) to minimum. LFO or ENV: the same slider sets how far the LFO triangle or envelope moves the width. Width 1/n removes every nth harmonic."
+    },
+    {
+      "id": "b03",
+      "name": "One modulator, two depths",
+      "applies_to": ["modsel", "lfo", "sh", "noise", "vco", "vcf"],
+      "rule": "WAVE FORM picks one signal for both VCO MOD and VCF MOD: triangle (vibrato, growl), square (trill), random (a new step each LFO period: random notes or filter) or noise (fast noise modulation)."
+    },
+    {
+      "id": "b04",
+      "name": "Trigger modes and note priority",
+      "applies_to": ["trig", "env", "kbd"],
+      "rule": "GATE+TRIG: every new key restarts the envelope even when played legato; last-note priority. GATE: a new envelope only after all keys are released; low-note priority. LFO: the envelope repeats at the LFO rate while a key is held, the LFO restarting from its start at key-down; low-note priority."
+    },
+    {
+      "id": "b05",
+      "name": "Envelope extremes",
+      "applies_to": ["env"],
+      "rule": "With A, D, S and R all at 0 the note is an extremely short click. With a high sustain, decay has little effect."
+    },
+    {
+      "id": "b06",
+      "name": "Key follow and transposition",
+      "applies_to": ["vcf", "kbd"],
+      "rule": "KYBD at maximum keeps tone constant across the keyboard. The TRANSPOSE switch moves key follow with the pitch; KEY TRANSPOSE does not, so a self-oscillating VCF used as a source stays put."
+    },
+    {
+      "id": "b07",
+      "name": "Bender and LFO MOD",
+      "applies_to": ["bend", "lfomod", "vco", "vcf"],
+      "rule": "Lever left/right bends pitch and cutoff both ways by the VCO and VCF BEND SENS sliders (VCO up to an octave). Pushing it, or holding the grip's LFO MOD button, adds the LFO triangle at LFO MOD depth for vibrato or growl. The grip's bender only raises pitch and cutoff; both benders work together."
+    },
+    {
+      "id": "b08",
+      "name": "Portamento",
+      "applies_to": ["porta"],
+      "rule": "OFF: none. ON: always. AUTO: only when a key is pressed before the previous one is released. Works with the sequencer; with the arpeggiator only in ON."
+    },
+    {
+      "id": "b09",
+      "name": "Arpeggio",
+      "applies_to": ["arp", "kbd"],
+      "rule": "With UP, U&D or DOWN lit, chords arpeggiate at the LFO/CLK RATE (or external clock); single non-legato notes play normally. Press chord keys together or the first cycle may be uneven. Runs only while keys are held unless HOLD is on; a new chord replaces the held one. The trigger mode shapes each note; in GATE with sustain at 0 notes vanish quickly."
+    },
+    {
+      "id": "b10",
+      "name": "Sequencer loading",
+      "applies_to": ["seq", "kbd"],
+      "rule": "In LOAD only pitches are stored, one step per key press regardless of timing; each step is the shortest note value. Longer notes and slurs use LEGATO (hold while pressing the next key; the same key gives a tie), rests use REST. Up to 100 steps; at 100 the SH-101 leaves LOAD by itself. Only its own keyboard can load; the TRANSPOSE switch extends loading to 56 keys."
+    },
+    {
+      "id": "b11",
+      "name": "Sequencer playback and editing",
+      "applies_to": ["seq"],
+      "rule": "PLAY loops the sequence at the clock rate, non-legato except loaded slurs (which need the GATE trigger mode). To edit, press LOAD while the note before the change plays and load on; a shorter edit leaves the old later steps playing. Loading from the start clears the old sequence. With only shortest values and no slurs, the LFO trigger mode gives a different feel. Bender and portamento work during playback; the TRANSPOSE switch does not, but KEY TRANSPOSE does."
+    },
+    {
+      "id": "b12",
+      "name": "Hold",
+      "applies_to": ["kbd", "env"],
+      "rule": "HOLD keeps the note at the sustain level, so decaying sounds (S = 0) cannot be held. A DP-2 pedal in HOLD holds while pressed. Held notes and held arpeggios can be key-transposed."
+    },
+    {
+      "id": "b13",
+      "name": "Key transpose",
+      "applies_to": ["kbd"],
+      "rule": "Hold KEY TRANSPOSE and press a key: keys below the lowest C transpose down by their distance from it, keys above it up; the upper Cs give an octave up. Hold it and press a C to cancel."
+    },
+    {
+      "id": "b14",
+      "name": "CV and gate",
+      "applies_to": ["kbd", "porta", "trig"],
+      "rule": "CV/GATE OUT carry the keyboard, arpeggio and sequencer at 1 V/octave. A plug in CV IN or GATE IN cuts the internal CV or gate, making the SH-101 a module for another keyboard or sequencer (CSQ-100/600, MC-4); portamento, bender and key transpose still work."
+    },
+    {
+      "id": "b15",
+      "name": "Clock",
+      "applies_to": ["lfo", "kbd", "arp", "seq"],
+      "rule": "LFO/CLK RATE is the tempo for arpeggio and sequencer. A plug in EXT CLK IN cuts it: one step per pulse (rhythm machine trigger or gate outputs), and the rate slider sets only the LFO. Patching GATE OUT to EXT CLK IN with the modulator on RANDOM steps the VCF to a new random cutoff on every note."
+    },
+    {
+      "id": "b16",
+      "name": "Power and memory",
+      "applies_to": ["kbd", "seq"],
+      "rule": "Runs on six UM-2 cells (about 10 hours) or a BOSS PSA adaptor. With batteries fitted the sequence survives switch-off and adaptor removal; three cells in the rear row keep memory only (replace yearly). Changing cells within a minute keeps the sequence."
+    }
+  ],
+  "example_patches": [
+    {
+      "id": "tuba",
+      "name": "Tuba (sample sound 6)",
+      "source": "manual p.43",
+      "settings": {
+        "kbd.transpose": "L"
+      },
+      "description": "Play with TRANSPOSE down; attack time and VCF ENV matter most.",
+      "confidence": "stated"
+    },
+    {
+      "id": "violin",
+      "name": "Violin (sample sound 7)",
+      "source": "manual p.43",
+      "settings": {
+        "porta.mode": "auto",
+        "porta.time": 3
+      },
+      "description": "Portamento AUTO around 3; vibrato from the LFO MOD slider; adding pulse changes the colour.",
+      "confidence": "stated"
+    },
+    {
+      "id": "e_bass",
+      "name": "Electric bass guitar (sample sound 8)",
+      "source": "manual p.43",
+      "settings": {
+        "kbd.transpose": "L"
+      },
+      "description": "TRANSPOSE on L; shape with VCF FREQ and ENV.",
+      "confidence": "stated"
+    },
+    {
+      "id": "synth_drum",
+      "name": "Synthe drum (sample sound 17)",
+      "source": "manual p.46",
+      "settings": {
+        "mod.waveform": "triangle",
+        "vcf.mod": 5
+      },
+      "description": "Modulator triangle or square, VCF MOD about 5, LFO rate high.",
+      "confidence": "stated"
+    },
+    {
+      "id": "jazz_organ_1",
+      "name": "Jazz organ I (sample sound 20)",
+      "source": "manual p.46",
+      "settings": {
+        "env.attack": 0,
+        "env.decay": 0,
+        "env.sustain": 0,
+        "env.release": 0
+      },
+      "description": "ADSR all at 0 drives the VCF with a key click; VCF ENV sets its level.",
+      "confidence": "stated"
+    },
+    {
+      "id": "funny_cat",
+      "name": "Funny cat (sample sound 24)",
+      "source": "manual p.47",
+      "settings": {
+        "env.decay": 3,
+        "env.sustain": 2
+      },
+      "description": "Play non-legato.",
+      "confidence": "stated"
+    },
+    {
+      "id": "barking",
+      "name": "Barking (sample sound 30)",
+      "source": "manual p.49",
+      "settings": {
+        "env.sustain": 7
+      },
+      "description": "Sustain around 7 gives a howl.",
+      "confidence": "stated"
+    },
+    {
+      "id": "wind",
+      "name": "Wind (sample sound 32)",
+      "source": "manual p.49",
+      "settings": {
+        "kbd.hold": true
+      },
+      "description": "HOLD on; RES changes the character.",
+      "confidence": "stated"
+    },
+    {
+      "id": "surf",
+      "name": "Surf (sample sound 33)",
+      "source": "manual p.50",
+      "settings": {
+        "kbd.hold": true
+      },
+      "description": "HOLD on; adjust VCF MOD and ENV.",
+      "confidence": "stated"
+    },
+    {
+      "id": "space_1",
+      "name": "Space sound I (sample sound 36)",
+      "source": "manual p.50",
+      "settings": {
+        "env.attack": 10
+      },
+      "description": "Attack at 10.",
+      "confidence": "stated"
+    },
+    {
+      "id": "random_notes",
+      "name": "Random filter per note (applied connection)",
+      "source": "manual p.38",
+      "cords": [["jack.gate_out", "jack.ext_clk"]],
+      "settings": {
+        "mod.waveform": "random"
+      },
+      "description": "GATE OUT to EXT CLK IN, modulator on RANDOM: a new random cutoff on every note; high resonance recommended.",
+      "confidence": "stated"
+    }
+  ],
+  "midi": {
+    "receives": [],
+    "transmits": [],
+    "note": "None. External control is by CV/GATE (1 V/octave) and the external clock input."
+  },
+  "specifications": {
+    "keyboard": "32 keys (F to C)",
+    "vco": {
+      "ranges": ["16'", "8'", "4'", "2'"],
+      "tune_cents": [-50, 50],
+      "pulse_width": "50 % to minimum"
+    },
+    "vcf_cutoff_hz": [10, 20000],
+    "vcf_key_follow_pct": [0, 100],
+    "envelope": {
+      "attack_s": [0.0015, 4],
+      "decay_s": [0.002, 10],
+      "sustain_pct": [0, 100],
+      "release_s": [0.002, 10]
+    },
+    "lfo_hz": [0.1, 30],
+    "portamento_s": [0, 5],
+    "bender_vco_max_cents": 1200,
+    "sequencer_steps": 100,
+    "outputs": {
+      "output": "0 dBm max",
+      "phones": "stereo, 8 ohm"
+    },
+    "cv_gate": {
+      "cv_out": "1 V/octave, 0.415 to 5 V",
+      "gate_out": "0 V off, 10 V on at 100 kohm",
+      "cv_in": "1 V/octave, 0 to 7 V",
+      "gate_in": "+2.5 V or more",
+      "ext_clk_in": "+2.5 V or more"
+    },
+    "power": {
+      "dc_in_v": [9, 12],
+      "adaptor": "BOSS PSA-120/220/240",
+      "batteries": "6 x UM-2",
+      "consumption_w": 1,
+      "battery_life_h": 10
+    },
+    "dimensions_mm": {
+      "width": 570,
+      "depth": 311,
+      "height": 80
+    },
+    "weight_kg": 4.1,
+    "accessories": "2.5 m connection cord, 6 x BR-2 (UM-2) cells",
+    "options": [
+      "RH-10 headphones",
+      "DP-2 pedal switch",
+      "MGS-1 modulation grip set",
+      "SC-101 case",
+      "PSA adaptor"
+    ]
+  },
+  "omitted_from_source": [
+    "the Japanese half of the manual, used only to cross-check the English",
+    "29 of the 40 sample sounds, which are given only as drawn panel charts without stated values (names: flute, clarinet, oboe, trumpet, horn, harpsichord, electric piano I and II, accordion, xylophone, vibraphone, glockenspiel, claves, fuzz guitar, funky, jazz organ II, effect sound I and II, pulsar, gong, funky bass, synthe voice, whistle, chirping, steam locomotive, machine gun, space sound II, boat, thunder)",
+    "the blank sound synthesis memo charts, effects unit suggestions and safety notes"
+  ],
+  "not_in_source": [
+    "MIDI (none on the instrument)",
+    "the filter slope and circuit; the manual says only low-pass",
+    "the LFO's square duty cycle and the random source's range",
+    "the noise colour",
+    "whether CV OUT includes portamento",
+    "the bender's VCF range in physical units",
+    "connector sizes for CV, gate, hold and clock jacks (mini jacks inferred)",
+    "the trigger point of the envelope's LFO mode relative to the LFO cycle beyond 'starts from its head'"
+  ],
+  "source_inconsistencies": [
+    "The VCO section opens by saying the VCO creates three types of waveform, then says there are two (pulse and saw) (p.24).",
+    "The Controllers page says portamento does not work during an arpeggio (p.31); the Arpeggio page says it does with the mode switch at ON (p.32).",
+    "Key transpose: keys below the lowest C transpose down, yet 'any G key' transposes up a fifth, including the G below the lowest C (p.36).",
+    "Key transpose: 'the two upper C keys' transpose up an octave, but 'any C except the highest' cancels transposition (p.36).",
+    "Hold pedal: hold lasts while the pedal is pressed (p.39), but the sequencer page says stepping on and releasing it stops the sequence (p.34).",
+    "VCF BEND SENS is described as controlling 'the pitch of the VCF' (cutoff is meant) (p.31).",
+    "Phones are 8 ohm in the English specifications and 8-150 ohm in the Japanese; the adaptor is PSA-120/220/240 in English and PSA-100 in Japanese.",
+    "The keyboard is listed as '32 key, F-scale' but the text refers to the lowest C as the bottom note; the transpose diagram shows keys below it, so the range is taken as F to C."
+  ],
+  "modelling_gaps": [
+    {
+      "topic": "Random source",
+      "detail": "The block diagram draws RANDOM from the CPU's D/A converter; modelled as a sample-and-hold clocked by the LFO."
+    },
+    {
+      "topic": "LFO MOD routing",
+      "detail": "Taken from the block diagram as passing through the VCO and VCF BEND SENS sliders; the text says only that it reaches the VCO or VCF."
+    },
+    {
+      "topic": "Sample sounds",
+      "detail": "Only settings stated in text are recorded as example patches; the drawn slider positions are not reliable enough to transcribe."
+    },
+    {
+      "topic": "Circuit values",
+      "detail": "No chip or curve information; physical ranges are the specification figures."
+    }
+  ]
+}

@@ -21,7 +21,7 @@ python3 validate_synth.py --schema synth-blueprint.schema.json */*.synth.json
 
 Without `jsonschema` installed it runs the referential checks only.
 
-## In the app (72)
+## In the app (74)
 
 | Folder                                                     | Synth                                                                                                                                                            | Spec schema |
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
@@ -67,6 +67,7 @@ Without `jsonschema` installed it runs the referential checks only.
 | [`mother-32`](./mother-32/README.md)                       | Moog Mother-32                                                                                                                                                   | 0.13.0      |
 | [`perfourmer-mk2`](./perfourmer-mk2/README.md)             | Vermona PERfourMER MKII                                                                                                                                          | 0.13.0      |
 | [`motor-synth-mkii`](./motor-synth-mkii/README.md)         | Gamechanger Audio MOTOR Synth MKII                                                                                                                               | 0.13.0      |
+| [`ms-1`](./ms-1/README.md)                                 | Behringer MS-1                                                                                                                                                   | 0.13.0      |
 | [`ms-5`](./ms-5/README.md)                                 | Behringer MS-5                                                                                                                                                   | 0.13.0      |
 | [`neutron`](./neutron/README.md)                           | Behringer NEUTRON                                                                                                                                                | 0.2.0       |
 | [`nymphes`](./nymphes/README.md)                           | Dreadbox Nymphes                                                                                                                                                 | 0.12.0      |
@@ -82,6 +83,7 @@ Without `jsonschema` installed it runs the referential checks only.
 | [`se-02`](./se-02/README.md)                               | Roland SE-02 (designed with Studio Electronics)                                                                                                                  | 0.13.0      |
 | [`sh-09`](./sh-09/README.md)                               | Roland SH-09                                                                                                                                                     | 0.13.0      |
 | [`sh-5`](./sh-5/README.md)                                 | Roland SH-5                                                                                                                                                      | 0.13.0      |
+| [`sh-101`](./sh-101/README.md)                             | Roland SH-101                                                                                                                                                    | 0.13.0      |
 | [`solar-42n`](./solar-42n/README.md)                       | Elta Music SOLAR 42N (spec: the original SOLAR 42 Ambient Machine)                                                                                               | 0.12.0      |
 | [`sub-37`](./sub-37/README.md)                             | Moog Music Sub 37 Tribute Edition                                                                                                                                | 0.11.0      |
 | [`sub-phatty`](./sub-phatty/README.md)                     | Moog Sub Phatty                                                                                                                                                  | 0.13.0      |

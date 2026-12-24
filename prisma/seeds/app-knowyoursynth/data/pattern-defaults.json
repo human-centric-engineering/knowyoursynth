@@ -3615,6 +3615,14 @@
       "pattern": "researched:the-cars/lets-go-riff"
     },
     {
+      "sound": "sh-101/sh101-pacific-bass",
+      "pattern": "researched:808-state/pacific-bass"
+    },
+    {
+      "sound": "sh-101/sh101-worn-tape-lead",
+      "pattern": "researched:boards-of-canada/olson-melody"
+    },
+    {
       "sound": "solar-42n/solar-airport-loops",
       "pattern": "researched:brian-eno/airports-2-1-tones"
     },

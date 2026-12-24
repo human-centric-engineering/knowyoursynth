@@ -104,6 +104,8 @@ const EXPORTED: {
   { id: 'sub-phatty', sounds: 15, timeline: 5, relatives: 3, unusual: 15, limits: 4 },
   { id: 'behringer-wave', sounds: 14, timeline: 5, relatives: 3, unusual: 15, limits: 4 },
   { id: 'matriarch', sounds: 15, timeline: 5, relatives: 3, unusual: 16, limits: 5 },
+  { id: 'sh-101', sounds: 15, timeline: 6, relatives: 3, unusual: 10, limits: 3 },
+  { id: 'ms-1', sounds: 8, timeline: 4, relatives: 3, unusual: 11, limits: 3 },
   { id: 'jupiter-4', sounds: 150, timeline: 5, relatives: 3, unusual: 12, limits: 8 },
   { id: 'jupiter-6', sounds: 150, timeline: 5, relatives: 3, unusual: 25, limits: 10 },
   { id: 'jupiter-8', sounds: 150, timeline: 5, relatives: 3, unusual: 15, limits: 6 },
@@ -203,6 +205,8 @@ describe('the exported content', () => {
       { id: 'sub-phatty', order: 69, listed: true },
       { id: 'behringer-wave', order: 70, listed: true },
       { id: 'matriarch', order: 71, listed: true },
+      { id: 'sh-101', order: 72, listed: true },
+      { id: 'ms-1', order: 73, listed: true },
     ]);
   });
 

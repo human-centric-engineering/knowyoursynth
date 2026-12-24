@@ -1,0 +1,21 @@
+{
+  "id": "sh-101",
+  "name": "SH-101",
+  "defaultMember": "ms-1",
+  "members": [
+    {
+      "slug": "ms-1",
+      "label": "MS-1",
+      "instrument": "behringer-ms-1",
+      "synth": "ms-1",
+      "differences": "Behringer’s version of the SH-101, first sold as the MS-101: the same voice, sliders and 32 keys. It adds a triangle and an audio input to the mixer, audio-rate modulation of the filter, three ranges for the LFO, an accent, a 32-step sequencer with 64 patterns, an arpeggiator with eight orders and its own tempo, MIDI and USB, a filter CV input and a velocity output. The first version’s glide has no AUTO, and there is no KEY TRANSPOSE."
+    },
+    {
+      "slug": "sh-101",
+      "label": "SH-101",
+      "instrument": "roland-sh-101",
+      "synth": "sh-101",
+      "differences": "The original, Roland’s small monosynth of 1982, which runs on batteries and takes an optional grip so it can be worn on a strap. Its LFO is also the clock of its arpeggiator and its 100-step sequencer, its portamento has an AUTO position that slides only between joined notes, and it has CV, gate and clock sockets but no MIDI."
+    }
+  ]
+}

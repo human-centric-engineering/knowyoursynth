@@ -158,6 +158,14 @@
     {
       "sound": "motor-synth-mkii/ms-glide-bass",
       "reason": "It names a style, not one work: the lesson is the motors’ ACCEL and BRAKE as portamento, and the bassline is its own, not a part from a record."
+    },
+    {
+      "sound": "sh-101/sh101-lfo-chug",
+      "reason": "It names a style, not one work: the lesson is one held key that the LFO strikes over and over, so its riff is three long notes of its own, not a part from a record."
+    },
+    {
+      "sound": "ms-1/ms1-accent-acid",
+      "reason": "It names a style, not one work, and the batch’s acid patterns are written for other sounds. The line is the lesson’s own, with the hard notes that set off the accent."
     }
   ],
   "patterns": [
@@ -4947,7 +4955,12 @@
         ],
         "chain": [0]
       },
-      "sounds": ["b2600/state808-acid-bass", "tb-303/tb-808-state", "cat/cat-pacific-seq"],
+      "sounds": [
+        "b2600/state808-acid-bass",
+        "tb-303/tb-808-state",
+        "cat/cat-pacific-seq",
+        "sh-101/sh101-pacific-bass"
+      ],
       "research": {
         "work": "808 State, “Pacific 707”, 90, 1989 (the album version of “Pacific State”)",
         "part": "The snaking sixteenth-note bass around D, G and C, four bars.",

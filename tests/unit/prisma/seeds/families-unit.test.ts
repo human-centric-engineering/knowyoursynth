@@ -96,6 +96,7 @@ describe('the 007-families seed unit', () => {
       'polivoks',
       'pro-one',
       'prophet-600',
+      'sh-101',
       'sh-5',
       'syncussion-sy-1',
       'tb-303',

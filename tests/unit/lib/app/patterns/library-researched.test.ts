@@ -129,7 +129,7 @@ describe('the research batches', () => {
   const rosters: [string, string[], number][] = [
     ['t-127', ['Kraftwerk', 'Depeche Mode'], 68],
     ['t-128', ['Daft Punk', 'Jean-Michel Jarre', 'Tangerine Dream'], 115],
-    ['t-129', ['Brian Eno', 'Daniel Lanois', 'Vangelis', 'Boards of Canada'], 111],
+    ['t-129', ['Brian Eno', 'Daniel Lanois', 'Vangelis', 'Boards of Canada'], 112],
     [
       't-160',
       [
@@ -366,7 +366,7 @@ describe('the research batches', () => {
         'Robin S',
         'Second Phase',
       ],
-      181,
+      184,
     ],
     [
       't-166',

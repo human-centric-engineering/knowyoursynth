@@ -164,6 +164,25 @@ describe('heardFor for a native synth', () => {
     'sub-phatty': [],
     'behringer-wave': [],
     matriarch: [],
+    // the databank's records of the SH-101, which the MS-1 stands in for as well
+    'sh-101': [
+      ['a-guy-called-gerald-voodoo-ray'],
+      ['808-state-newbuild'],
+      ['808-state-pacific-state'],
+      ['aphex-twin-selected-ambient-works-85-92'],
+      ['boards-of-canada-music-has-the-right-to-children'],
+      ['aphex-twin-analord'],
+      ['kelly-lee-owens-inner-song'],
+    ],
+    'ms-1': [
+      ['a-guy-called-gerald-voodoo-ray'],
+      ['808-state-newbuild'],
+      ['808-state-pacific-state'],
+      ['aphex-twin-selected-ambient-works-85-92'],
+      ['boards-of-canada-music-has-the-right-to-children'],
+      ['aphex-twin-analord'],
+      ['kelly-lee-owens-inner-song'],
+    ],
   };
   const records = (list: HeardEntry[]): [string, string?][] =>
     list.map((e) => (e.sound === undefined ? [e.song ?? ''] : [e.song ?? '', e.sound]));

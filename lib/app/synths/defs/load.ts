@@ -95,6 +95,8 @@ const LOADERS: Record<string, () => Promise<{ default: AppSynthDef }>> = {
   'sub-phatty': () => import('@/lib/app/synths/defs/sub-phatty'),
   'behringer-wave': () => import('@/lib/app/synths/defs/behringer-wave'),
   matriarch: () => import('@/lib/app/synths/defs/matriarch'),
+  'sh-101': () => import('@/lib/app/synths/defs/sh-101'),
+  'ms-1': () => import('@/lib/app/synths/defs/ms-1'),
 };
 
 /** Every id a loader exists for. */

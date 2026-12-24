@@ -71,6 +71,8 @@
     { "id": "prophet-5", "order": 68, "listed": true },
     { "id": "sub-phatty", "order": 69, "listed": true },
     { "id": "behringer-wave", "order": 70, "listed": true },
-    { "id": "matriarch", "order": 71, "listed": true }
+    { "id": "matriarch", "order": 71, "listed": true },
+    { "id": "sh-101", "order": 72, "listed": true },
+    { "id": "ms-1", "order": 73, "listed": true }
   ]
 }

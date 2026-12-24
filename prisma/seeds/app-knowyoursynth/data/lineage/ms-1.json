@@ -1,0 +1,47 @@
+{
+  "synth": "ms-1",
+  "title": "From the Roland SH-101 to the Behringer MS-1",
+  "intro": "Behringer’s version of the SH-101 came out in 2019, first under the name MS-101. It keeps the layout slider for slider, along with the 32 keys and the grip, and adds MIDI and USB, more places to patch and a rougher way to move the filter.",
+  "timeline": [
+    {
+      "year": "1982",
+      "name": "Roland SH-101",
+      "tag": "The original",
+      "text": "One VCO with a sub-oscillator, one filter, one envelope and one LFO, in a light case that runs on batteries."
+    },
+    {
+      "year": "2019",
+      "name": "Behringer MS-1",
+      "tag": "This synth",
+      "text": "The same voice with a 3340 oscillator, adding a triangle, filter FM, an accent, an audio input, a 32-step sequencer, eight arpeggio orders, MIDI and USB."
+    },
+    {
+      "year": "2024",
+      "name": "Behringer MS-5",
+      "text": "Behringer’s version of an older and larger Roland SH, the two-oscillator SH-5."
+    },
+    {
+      "year": "Later",
+      "name": "Behringer MS-1 MK II",
+      "text": "A revised model, whose GLIDE switch has the original’s AUTO position again. The app’s MS-1 is the first version."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Roland SH-101",
+      "years": "1982",
+      "text": "The synth the MS-1 follows, also in the app. Its LFO clocks its arpeggiator, and its portamento can slide between joined notes only."
+    },
+    {
+      "name": "Behringer MS-5",
+      "years": "2024",
+      "text": "Its larger relative, also in the app, after the Roland SH-5."
+    },
+    {
+      "name": "Behringer TD-3",
+      "years": "2019",
+      "text": "Behringer’s version of the TB-303, also in the app, for the other half of an acid house pair."
+    }
+  ],
+  "note": "Players who have compared the two report that the MS-1’s narrowest pulse is wider, its envelope moves in straighter lines and its filter is steadier (Zoë Blade)."
+}

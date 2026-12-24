@@ -1,0 +1,62 @@
+{
+  "synth": "sh-101",
+  "unusual": [
+    {
+      "target": "mix.pulse",
+      "text": "The mixer blends the waves of one oscillator. The pulse, the sawtooth and the sub-oscillator all come from the same VCO, so they are always in tune with each other and there is nothing to beat against."
+    },
+    {
+      "target": "lfo.rate",
+      "text": "This is the clock as well as the LFO. The arpeggiator steps once for each cycle, so a filter wobble lasts exactly one note, at any speed."
+    },
+    {
+      "target": "vco.pwm_mode",
+      "text": "On LFO the pulse is always swept by the triangle, even when WAVE FORM is on something else. So the pitch can jump at random while the pulse width moves smoothly."
+    },
+    {
+      "target": "env.trigger",
+      "text": "This switch also decides which key wins. On GATE + TRIG it is the last one pressed. On GATE and LFO it is the lowest, so you can hold a low note and tap below it but not above."
+    },
+    {
+      "target": "env.attack",
+      "text": "With all four envelope sliders at 0 and the VCA on GATE, the envelope is over in a few milliseconds. Sent to the filter it is a key click, which is how the manual makes its jazz organ."
+    },
+    {
+      "target": "porta.mode",
+      "text": "AUTO slides only when you press the next key before letting go of the last. You choose the slides with your fingers, with no switch to reach for."
+    },
+    {
+      "target": "bend.lfo_mod",
+      "text": "Vibrato from the lever goes through the two sliders beside it. With the bender’s VCO slider at 0 this one does nothing to the pitch, however far it is up."
+    },
+    {
+      "target": "kbd.transpose",
+      "text": "TRANSPOSE moves the filter with the keys, as far as KYBD lets it, and CV OUT too. RANGE moves only the oscillator, so the same note can sound duller or brighter by which one you use."
+    },
+    {
+      "target": "vcf.res",
+      "text": "Near the top the filter sings by itself. With the mixer down and KYBD at 10 you can play that whistle from the keys, as a second sound source."
+    },
+    {
+      "target": "j.ext_clk",
+      "text": "Patch GATE OUT in here and the RANDOM modulator takes a new value with every key you play. The manual uses it for random notes and random tones."
+    }
+  ],
+  "limits": {
+    "intro": "The whole voice is modelled: the oscillator with its two waves at once, the sub-oscillator’s three, the noise, the modulator with all four waves, the pulse width’s three modes, the filter up to where it sings, the envelope with its three triggers, the VCA, portamento, the bender, HOLD, the arpeggiator and the CV and gate sockets.",
+    "items": [
+      {
+        "title": "Playing it from the keys",
+        "text": "The app’s keyboard plays the synth, the pitch wheel is the bender lever moved sideways and the mod wheel is the lever pushed. LOAD and PLAY work the app’s sequencer, and KEY TRANSPOSE puts in a rest. The app’s sequencer runs at its own tempo, where the hardware’s steps with LFO/CLK RATE."
+      },
+      {
+        "title": "What is not modelled",
+        "text": "KEY TRANSPOSE as a transposer, the HOLD socket (the button works), the modulation grip, and a clock in EXT CLK IN for the arpeggiator and the sequencer: here it steps only the RANDOM modulator. The arpeggiator does nothing while a cable is in GATE IN."
+      },
+      {
+        "title": "What the sources leave open",
+        "text": "The manual gives the ends of most ranges, and they are used here. It does not give the filter’s slope, which is modelled as 24 dB per octave. The tapers of the sliders between their ends, how far the MOD and ENV sliders reach, and the width of the narrowest pulse are the app’s estimates."
+      }
+    ]
+  }
+}
