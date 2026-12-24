@@ -1154,6 +1154,17 @@
       "app": ["oscar"],
       "text": "A programmable monophonic synthesiser from Oxford that also plays two notes at once: two digital oscillators with five pre-set special waveforms and five more built from up to 24 harmonics, a dual 12 dB filter whose cut-offs can be pulled up to four octaves apart, an arpeggiator, a sequencer and 37 keys. MIDI was fitted at the factory or added as a kit.",
       "source": "https://en.wikipedia.org/wiki/OSC_OSCar"
+    },
+    {
+      "id": "behringer-wave",
+      "name": "Behringer Wave",
+      "maker": "Behringer",
+      "year": "2024",
+      "kind": "poly",
+      "recreationOf": "ppg-wave-2",
+      "app": ["behringer-wave"],
+      "text": "A recreation of the PPG Wave 2.2 and 2.3: an eight-voice multitimbral hybrid wavetable synth with 16 digital oscillators, a 24dB analogue low-pass filter and 49 keys with aftertouch.",
+      "source": "https://musictech.com/news/gear/behringer-wave-ppg-synth/"
     }
   ]
 }

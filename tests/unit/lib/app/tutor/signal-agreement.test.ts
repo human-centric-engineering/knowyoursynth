@@ -30,6 +30,7 @@ const NOT_SOURCES: Record<string, string[]> = {
   'pearl-syncussion': ['ch1_tune', 'ch2_tune'],
   'behringer-syncussion': ['ch1_tune', 'ch2_tune'],
   'jp-8080': ['ring', 'lo_ring'],
+  'behringer-wave': ['ring', 'b_ring'],
 };
 
 const channel = ({ voice }: WaveSource) => `ch${voice + 1}`;
@@ -65,6 +66,10 @@ const DRAWN_AS: Record<string, (s: WaveSource) => string[] | undefined> = {
   'behringer-syncussion': (s) => [`${channel(s)}_${s.source}`],
   'super-gemini': (s) => GEMINI[s.source].map((b) => `${s.voice ? 'lo' : 'up'}_${b}`),
   'jp-8080': (s) => [`${lower(s)}${s.source}`],
+  // the sub oscillator turns into the noise (SW 6)
+  'behringer-wave': (s) => [
+    `${s.voice ? 'b_' : ''}${s.source === 'osc1' ? 'osc_main' : 'osc_sub'}`,
+  ],
   'syntrx-ii': (s) => (s.source === 'osc4' ? ['osc2'] : undefined),
   mantis: (s) => (s.source === 'osc3' ? ['osc2'] : s.source === 'osc4' ? ['sub'] : undefined),
   microfreak: () => ['osc'],

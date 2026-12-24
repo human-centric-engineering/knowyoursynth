@@ -71,6 +71,7 @@ export const GENERATED: Record<string, () => Promise<SpecModule>> = {
   'perfourmer-mk2': () => import('@/scripts/app/sounds/perfourmer-mk2/sounds'),
   'prophet-5': () => import('@/scripts/app/sounds/prophet-5/sounds'),
   'sub-phatty': () => import('@/scripts/app/sounds/sub-phatty/sounds'),
+  'behringer-wave': () => import('@/scripts/app/sounds/behringer-wave/sounds'),
   proton: () => import('@/scripts/app/sounds/proton/sounds'),
   'motor-synth-mkii': () => import('@/scripts/app/sounds/motor-synth-mkii/sounds'),
   'ms-5': () => import('@/scripts/app/sounds/ms-5/sounds'),
