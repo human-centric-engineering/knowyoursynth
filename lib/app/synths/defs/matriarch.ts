@@ -97,12 +97,11 @@ const SYNC_MAX = 2;
 const LAST_DIV = DIVISIONS.length - 1;
 const synced = (v: ControlValues, spacing = 0): { seconds: number; name: string } => {
   const step = 15 / arpBpm(num(v, 'arp.rate'));
-  let at = clamp(
-    Math.round((num(v, 'dly.time') / 10) * LAST_DIV) + Math.round(spacing),
-    0,
-    LAST_DIV
-  );
-  while (at > 0 && DIVISIONS[at].n * step > SYNC_MAX) at--;
+  let last = LAST_DIV;
+  while (last > 0 && DIVISIONS[last].n * step > SYNC_MAX) last--;
+  // SPACING counts from the note TIME really gives, so none of its travel is lost at a slow clock
+  const time = Math.min(Math.round((num(v, 'dly.time') / 10) * LAST_DIV), last);
+  const at = clamp(time + Math.round(spacing), 0, last);
   return { seconds: DIVISIONS[at].n * step, name: DIVISIONS[at].name };
 };
 const delayTimes = (v: ControlValues): [number, number] => {

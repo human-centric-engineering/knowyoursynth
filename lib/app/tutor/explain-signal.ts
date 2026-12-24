@@ -441,7 +441,7 @@ function wholeText(s: Signal): string {
     `CABLES IN\n${
       state.cables.length
         ? take(
-            state.cables.map((c) => cableRow(s, c)),
+            oncePerCable(state.cables).map((c) => cableRow(s, c)),
             LIST_CHARS.cables
           )
         : 'None.'
@@ -453,6 +453,16 @@ function wholeText(s: Signal): string {
   ]
     .filter(Boolean)
     .join('\n\n');
+}
+
+/** A cable that reaches several blocks once only, heard if it is heard in any of them. */
+function oncePerCable(cables: RoutingCableState[]): RoutingCableState[] {
+  const byJacks = new Map<string, RoutingCableState>();
+  for (const c of cables) {
+    const key = `${c.from}>${c.to}`;
+    if (!byJacks.has(key) || (c.live && !byJacks.get(key)?.live)) byJacks.set(key, c);
+  }
+  return [...byJacks.values()];
 }
 
 /** Short items on one line, up to `max` characters. */

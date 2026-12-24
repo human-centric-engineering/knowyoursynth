@@ -548,8 +548,13 @@ function mtAttVolts(
   const moved = mtMoved(p, n);
   // with nothing patched in, a steady voltage times the CV is the CV
   const steady = [...input.keys()].every((src) => src === 'one');
-  add(input, moved && !steady ? 1 : q.att[n - 1]);
-  if (moved && steady) add(volts(p, `mtAtt${n}Cv`, seen), 1);
+  const cv = moved ? volts(p, `mtAtt${n}Cv`, seen) : new Map<string, number>();
+  const still = [...cv.keys()].every((src) => src === 'one');
+  // knob and any steady voltage in CV IN set it together, never past full; anything else there may open it all the way
+  const open = Math.max(-1, Math.min(1, q.att[n - 1] + (cv.get('one') ?? 0)));
+  add(input, still || steady ? open : 1);
+  cv.delete('one');
+  if (steady) add(cv, input.get('one') ?? 0);
   if (n === 2 && mtJoined(p)) add(mtAttVolts(p, q, 1, [...seen, 'mtAtt1']), 1);
   for (const [src, x] of all) if (!x) all.delete(src);
   return all;

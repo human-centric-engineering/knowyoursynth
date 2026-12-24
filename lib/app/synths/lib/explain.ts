@@ -597,8 +597,9 @@ interface Leaf {
   gatedBy?: string | null;
   /** The attenuator it gates, where that is not the voice's Attenuator 1. */
   gate?: string;
-  /** With `gate`, off its centre: what moves how far it is open, about its knob's setting. `gain` is the knob's. */
+  /** What moves how far the attenuator `movedAt` is open, about its knob's setting; `gain` is then the furthest it goes. */
   movedBy?: string;
+  movedAt?: string;
   /** What moves the mixer this comes through (`att1Add`); `gain` is then the most that gets through. */
   mixedBy?: string;
   lagOnly?: boolean;
@@ -768,13 +769,26 @@ function resolveMtAtt(ctx: Ctx, signal: string, seen: string[]): Leaf[] {
         ...cv.flatMap((c) => scaled(c.sig, c.gain * gain)),
         ...(knob ? scaled(sig, gain * knob) : []),
       ];
-    const by = resolve(ctx, cv[0].sig, on)[0].root;
-    // in the centre the CV alone opens it; anywhere else it is open already, and the CV moves it from there
-    const open = Math.abs(knob) > 0.03;
-    return scaled(sig, open ? gain * knob : gain).map((l) => ({
+    const [cvLeaf] = resolve(ctx, cv[0].sig, on);
+    const by = cvLeaf.root;
+    const name = sigName(ctx.def, signal);
+    // in the centre the CV alone opens it
+    if (Math.abs(knob) <= 0.03)
+      return scaled(sig, gain).map((l) => ({
+        ...l,
+        gate: l.gatedBy ? l.gate : name,
+        gatedBy: l.gatedBy || by,
+      }));
+    // anywhere else it is open already, and the CV moves it from there: `gain` is the furthest it goes, either way up
+    const reach = cvLeaf.sign * cvLeaf.gain * cv[0].gain;
+    const ends = [knob + reach, unipolar(cvLeaf, ctx.ep) ? knob : knob - reach].map((x) =>
+      Math.max(-1, Math.min(1, x))
+    );
+    const most = Math.abs(ends[0]) > Math.abs(ends[1]) ? ends[0] : ends[1];
+    return scaled(sig, gain * most).map((l) => ({
       ...l,
-      ...(open ? { movedBy: l.movedBy || by } : { gatedBy: l.gatedBy || by }),
-      gate: l.gate ?? sigName(ctx.def, signal),
+      movedAt: l.movedBy ? l.movedAt : name,
+      movedBy: l.movedBy || by,
     }));
   });
   // Attenuator 1 adds into Attenuator 2 until its own OUTPUT has a cable
@@ -1058,7 +1072,9 @@ function carriesNow(ctx: Ctx, a: OutputJack, leaves: Leaf[]): string {
           `let through only as far as ${sigName(def, l.gatedBy)} opens ${l.gate ?? 'Attenuator 1'}`
         );
       if (l.movedBy)
-        bits.push(`with ${sigName(def, l.movedBy)} moving ${l.gate} up and down from its knob`);
+        bits.push(
+          `with ${sigName(def, l.movedBy)} moving ${l.movedAt} up and down from its knob, and this is the most of it`
+        );
       if (l.mixedBy)
         bits.push(`its level moved by ${sigName(def, l.mixedBy)}, and this is the most of it`);
       if (l.path.includes('esw'))
@@ -1821,8 +1837,8 @@ export function explainCable(
     const moved = !leaf.movedBy
       ? ''
       : leaf.movedBy in AUDIO_STAGE && kind === 'audio'
-        ? ` ${leaf.gate} multiplies it by ${sigName(def, leaf.movedBy)}, which adds ring modulation, but its knob is off the centre, so the sound itself comes through as well.`
-        : ` ${leaf.gate}’s knob holds it open already, and ${sigName(def, leaf.movedBy)} moves it up and down from there, never past full.`;
+        ? ` ${leaf.movedAt} multiplies it by ${sigName(def, leaf.movedBy)}, which adds ring modulation, but its knob is off the centre, so the sound itself comes through as well.`
+        : ` ${leaf.movedAt}’s knob holds it open already, and ${sigName(def, leaf.movedBy)} moves it up and down from there, never past full.`;
     const mixed = leaf.mixedBy
       ? ` That is the most of it: ${sigName(def, leaf.mixedBy)} moves the mixer, so how much gets through changes with it.`
       : '';

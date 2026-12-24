@@ -143,6 +143,15 @@ describe('Matriarch filters, amplifiers and delay', () => {
     }
   });
 
+  it('counts SPACING from the note TIME really gives', () => {
+    const left = (spacing: number) =>
+      mt({ 'dly.sync': true, 'dly.time': 10, 'arp.rate': 0, 'dly.spacing': spacing }).delay.time;
+    // at 20 BPM a half note gives way to an eighth, and one step down from that is an eighth triplet
+    expect(left(0)).toEqual([1.5, 1.5]);
+    expect(left(-1)).toEqual([1, 1.5]);
+    expect(left(-2)).toEqual([0.75, 1.5]);
+  });
+
   it('reads TIME and SPACING as note lengths with SYNC lit', () => {
     const read = (id: string, v: number, set: ControlValues) => {
       const c = controlMap(matriarch)[id];
@@ -278,6 +287,28 @@ describe('Matriarch cables, explained', () => {
     expect(shape).toContain('Oscillator 1 comes through as well');
   });
 
+  it('names each of two attenuators in a row by what moves it', () => {
+    const chain = wires(
+      ['j.osc1_out', 'j.att3_in'],
+      ['j.fenv_out', 'j.att3_cv'],
+      ['j.att3_out', 'j.att2_in'],
+      ['j.lfo2_tri', 'j.att2_cv']
+    );
+    const { carries, hear } = say('j.att2_out', 'j.mix1', { 'att2.amount': 5 }, chain);
+    expect(carries).toContain('the filter envelope opens Attenuator 3');
+    expect(carries).toContain('the second LFO moving Attenuator 2');
+    expect(hear).toContain('Attenuator 2’s knob holds it open already');
+  });
+
+  it('gives the furthest a CV opens an attenuator, not what its knob gives alone', () => {
+    const cv = wires(['j.lfo2_tri', 'j.att3_in'], ['j.fenv_out', 'j.att3_cv']);
+    for (const amount of [0.5, -0.5]) {
+      const { carries } = say('j.att3_out', 'j.cutoff1', { 'att3.amount': amount }, cv);
+      expect(carries).not.toContain('10% strength');
+      expect(carries).not.toContain('upside down');
+    }
+  });
+
   it('speaks of the synced oscillator alone when its PITCH IN is swept', () => {
     const set = { 'osc.sync': true, 'osc2.sync': true, 'mix.osc2': 5 };
     const { hear } = say('j.fenv_out', 'j.osc2_pitch', set);
@@ -355,6 +386,24 @@ describe('Matriarch on the scope', () => {
     // side by side the two are in tune; swept by the LFO they stand at no fixed distance to speak of
     expect(said([])[0].text).toContain('on the same pitch');
     expect(said(cables)).toEqual([]);
+  });
+
+  it('adds up steady voltages as the attenuators do: scaled, upside down, and never past full', () => {
+    const pitch = (set: ControlValues, c: CableLike[]) =>
+      waveWords(matriarch, at({ 'mix.osc2': 5, ...set }), c, 0).find((x) => x.id === 'pitch')?.text;
+    const out = ['j.att3_out', 'j.osc2_pitch'] as [string, string];
+    const one = pitch({ 'att3.amount': 5 }, wires(out));
+    // a full knob and a full voltage in CV IN are still full
+    const both = wires(['j.att1_out', 'j.att3_cv'], out);
+    expect(pitch({ 'att1.amount': 5, 'att3.amount': 5 }, both)).toBe(one);
+    // −1 times the knob's +1 is an octave down, which is no more the same pitch than an octave up
+    const down = wires(['j.att1_out', 'j.att3_in'], out);
+    expect(pitch({ 'att1.amount': -5, 'att3.amount': 5 }, down)).not.toBe(pitch({}, []));
+    // half a volt times a full CV, against half a knob
+    const half = wires(['j.att1_out', 'j.att3_in'], ['j.att2_out', 'j.att3_cv'], out);
+    expect(pitch({ 'att1.amount': 2.5, 'att2.amount': 5 }, half)).toBe(
+      pitch({ 'att3.amount': 2.5 }, wires(out))
+    );
   });
 
   it('names the smooth random wave in words', () => {
