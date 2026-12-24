@@ -25,8 +25,7 @@
  * - the slider laws between the stated ends, and the depth of VCO MOD, VCF MOD, VCF ENV, the bender's VCF slider, LFO MOD
  *   and FM AMOUNT;
  * - the narrowest pulse. The MS-1's is said to be wider than the SH-101's, so it is here, by a guess at how much;
- * - the MS-1's tempo range, how far a volt at VCF CV IN moves the filter, and the size of its accent. The accent follows
- *   the panel's envelope here; the hardware gives it a small envelope of its own.
+ * - the MS-1's tempo range, how far a volt at VCF CV IN moves the filter, and the size and length of its accent.
  */
 import type {
   ButtonControl,
@@ -86,8 +85,8 @@ const ENV_OCT = 7;
 const FM_OCT = 5;
 /** What a volt at VCF CV IN does to the cutoff, in octaves. */
 export const CV_OCT = 0.6;
-/** The MS-1's accent: octaves of cutoff, and the seconds it takes to rise and to fall. */
-const ACCENT = { cut: 1.6, rise: 0.003, fall: 0.18, amp: 0 };
+/** The MS-1's accent, an envelope of its own: octaves of cutoff, and the time constants it rises and falls by, in seconds. */
+const ACCENT = { cut: 1.6, rise: 0.003, fall: 0.18, amp: 0, strike: true };
 /** The app plays an ordinary note at 0.8, above the hardware's threshold of 96, so an accent here starts higher. */
 const ACCENT_FROM = 0.9;
 /** The loudest any one source is into the filter. */
@@ -305,9 +304,7 @@ export function sh101Engine(v: ControlValues, ctx: EngineContext, variant: Varia
           },
         }
       : {}),
-    ...(ms1
-      ? { acid: { ...ACCENT, decay: d, thresh: ACCENT_FROM, force: !!v['kbd.accent'] } }
-      : {}),
+    ...(ms1 ? { acid: { ...ACCENT, thresh: ACCENT_FROM, force: !!v['kbd.accent'] } } : {}),
     ...(shift ? { kbdBend: shift } : {}),
     tune: num(v, 'vco.tune') / 100 + bend * toVco,
     volume: level10(num(v, 'out.volume'), 1),

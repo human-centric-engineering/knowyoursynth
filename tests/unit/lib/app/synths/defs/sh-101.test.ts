@@ -12,6 +12,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { CablePair, ControlValues, EngineContext } from '@/lib/app/synths/contract';
+import ms1 from '@/lib/app/synths/defs/ms-1';
 import sh101 from '@/lib/app/synths/defs/sh-101';
 import { engineOf } from '@/lib/app/synths/lib/predict';
 import type { SynthMessage } from '@/lib/app/synths/audio/dsp-core';
@@ -315,6 +316,18 @@ describe('SH-101 arpeggio and HOLD', () => {
   });
 });
 
+/** How much of note `n`'s fundamental there is. */
+const at = (b: Float32Array, n: number): number => {
+  const w = (2 * Math.PI * 440 * 2 ** ((n - 69) / 12)) / SR;
+  let re = 0;
+  let im = 0;
+  b.forEach((x, i) => {
+    re += x * Math.cos(w * i);
+    im += x * Math.sin(w * i);
+  });
+  return Math.hypot(re, im) / b.length;
+};
+
 describe('SH-101 HOLD, pressed while playing', () => {
   const params = (set: ControlValues): SynthMessage => ({
     type: 'params',
@@ -333,17 +346,6 @@ describe('SH-101 HOLD, pressed while playing', () => {
   });
 
   it('fades on the note that was sounding, whichever key was let go first', () => {
-    // how much of note `n`'s fundamental there is
-    const at = (b: Float32Array, n: number): number => {
-      const w = (2 * Math.PI * 440 * 2 ** ((n - 69) / 12)) / SR;
-      let re = 0;
-      let im = 0;
-      b.forEach((x, i) => {
-        re += x * Math.cos(w * i);
-        im += x * Math.sin(w * i);
-      });
-      return Math.hypot(re, im) / b.length;
-    };
     const slow = { 'env.release': 7 };
     const b = play(
       { ...slow, 'kbd.hold': true },
@@ -362,6 +364,26 @@ describe('SH-101 HOLD, pressed while playing', () => {
     expect(nearer(tail)).toBeGreaterThan(3);
   });
 
+  it('fades on the lowest key when GATE’s note priority chose it before HOLD was pressed', () => {
+    const slow = { 'env.release': 7, 'env.trigger': 'gate' };
+    const b = play(
+      slow,
+      [
+        on(60),
+        on(67, SR / 8),
+        [SR / 4, params({ ...slow, 'kbd.hold': true })],
+        off(60, SR / 2),
+        off(67, SR / 2),
+        [SR, params(slow)],
+      ],
+      [],
+      1.5 * SR
+    );
+    const tail = b.subarray(SR + 2400, 1.25 * SR);
+    expect(rms(tail)).toBeGreaterThan(1e-3);
+    expect(at(tail, 60)).toBeGreaterThan(3 * at(tail, 67));
+  });
+
   it('stops an arpeggio it was holding once no key is down', () => {
     const arp = { 'arp.mode': 'up', 'lfo.rate': 8 };
     const b = play(
@@ -375,7 +397,32 @@ describe('SH-101 HOLD, pressed while playing', () => {
   });
 });
 
+describe('SH-101 arpeggio speed', () => {
+  it('follows LFO/CLK RATE at once when it is raised from very slow', () => {
+    const arp = (rate: number) => ({ 'arp.mode': 'up', 'lfo.rate': rate, 'mix.sub': 0 });
+    const faster: SynthMessage = {
+      type: 'params',
+      p: engineOf(sh101, { ...sh101.init, ...arp(8) }, [], 0),
+    };
+    // the first note is struck at the slowest rate, whose next step is ten seconds off
+    const b = play(arp(0), [on(60), on(67), [SR / 2, faster]], [], 2 * SR);
+    expect(at(b.subarray(0, SR / 2), 67)).toBeLessThan(0.05 * at(b.subarray(0, SR / 2), 60));
+    expect(at(b.subarray(SR), 67)).toBeGreaterThan(0.1 * at(b.subarray(SR), 60));
+  });
+});
+
 describe('SH-101 sockets', () => {
+  it('goes on pulsing from a steady voltage in GATE IN after the last key is let go', () => {
+    const set = { 'env.trigger': 'lfo', 'env.release': 0, 'env.sustain': 10, 'lfo.rate': 7 };
+    const wires = [{ from: 'j.velocity_out', to: 'j.gate_in' }];
+    const b = render(engineOf(ms1, { ...ms1.init, ...set }, wires, 0), {
+      sr: SR,
+      len: 2 * SR,
+      events: [on(60), off(60, SR / 4)],
+    }).out;
+    expect(rms(b.subarray(1.5 * SR))).toBeGreaterThan(0.02);
+  });
+
   it('is as loud from GATE IN as from the keys with the VCA on GATE', () => {
     const steady = (b: Float32Array) => rms(b.subarray(SR / 4));
     const cable: CablePair[] = [['j.gate_out', 'j.gate_in']];

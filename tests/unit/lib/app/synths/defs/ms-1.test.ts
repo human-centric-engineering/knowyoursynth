@@ -97,6 +97,15 @@ describe('MS-1 accent', () => {
     expect(bright(play({ ...dark, 'kbd.accent': true }, 0.8))).toBeGreaterThan(soft * 1.15);
   });
 
+  it('falls back by itself while the note is held, however long SUSTAIN holds the envelope', () => {
+    const full = { 'vcf.freq': 5, 'vcf.env': 0, 'env.attack': 0, 'env.sustain': 10 };
+    const lift = (from: number, to: number) =>
+      bright(play({ ...full, 'kbd.accent': true }, 0.8, [], 36).subarray(from, to)) /
+      bright(play(full, 0.8, [], 36).subarray(from, to));
+    expect(lift(480, 4800)).toBeGreaterThan(1.3);
+    expect(lift(SR / 2 - 480 * 5, SR / 2)).toBeLessThan(1.15);
+  });
+
   it('leaves a note at the app’s ordinary velocity alone', () => {
     expect(run().acid?.thresh).toBeGreaterThan(0.85);
     expect(run().acid?.force).toBe(false);

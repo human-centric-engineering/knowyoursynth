@@ -433,6 +433,8 @@ interface Voice {
   S: Float64Array;
   /** Some cable reads the other voice. */
   linked: () => boolean;
+  /** The key the voice is playing, or glides to: of several held, the one its note priority gave it. */
+  sounding: () => number;
   /** Puts `y` on this voice's `out` signal, where another voice's cable reads it. */
   setOut: (y: number) => void;
 }
@@ -991,7 +993,8 @@ function createVoice(
   let noteHit = false;
   // EngineParams `acid` (TB-303): whether the note playing is accented, and the accent sweep circuit's capacitor
   let accOn = false,
-    accSweep = 0;
+    accSweep = 0,
+    accEnv = 0; // with `acid.strike`, the accent's own envelope
   // `oscAssign` (Poly D): each oscillator plays a note of its own. slotKey = the key it was given (−1 none), slotHeld =
   // that key is still down, slotN / slotNT its (gliding) pitch, slotG / slotGT its on/off gain, slotT when it was given it.
   const slotKey = new Int32Array(4).fill(-1),
@@ -3227,7 +3230,7 @@ function createVoice(
         if (cabled[DI.gate1] && env[0].stage === 1) g1 = true;
         if (cabled[DI.gate2] && env[1].stage === 1) g2 = true;
       }
-      if (ac) env[0].cd = accOn ? accCd : env[0].cdBase!;
+      if (ac && !ac.strike) env[0].cd = accOn ? accCd : env[0].cdBase!;
       // dests `env2Rate` (Envelope 2's attack, decay and release) and `env1DecRate` (Envelope 1's decay and release), in octaves of rate
       if (env2RateOn) env[1].rA = env[1].rD = rateMul(ev(DI.env2Rate));
       // dest `env1Rate` (Sub 37 EG TIME): all of Envelope 1's timed stages, times whatever `env1DecRate` adds
@@ -3297,10 +3300,18 @@ function createVoice(
       let accCut = 0,
         accAmp = 0;
       if (ac) {
-        const tgt = accOn ? S[SI.env1] : 0;
-        accSweep += (tgt - accSweep) * (tgt > accSweep ? accRiseC : accFallC);
+        if (ac.strike) {
+          // struck by the note and falling by itself, whatever Envelope 1 does
+          if (hitKey && accOn) accEnv = 1;
+          else accEnv -= accEnv * accFallC;
+          accSweep += (accEnv - accSweep) * accRiseC;
+          accAmp = accSweep * (ac.amp || 0);
+        } else {
+          const tgt = accOn ? S[SI.env1] : 0;
+          accSweep += (tgt - accSweep) * (tgt > accSweep ? accRiseC : accFallC);
+          accAmp = accOn ? S[SI.env1] * (ac.amp || 0) : 0;
+        }
         accCut = accSweep * (ac.cut || 0);
-        accAmp = accOn ? S[SI.env1] * (ac.amp || 0) : 0;
       }
 
       // ── utilities ──
@@ -4237,8 +4248,13 @@ function createVoice(
           P.proton &&
           (P.proton.bias[0] > 0 || P.proton.bias[1] > 0 || ptn.gain2() >= 1e-6 || ptn.busy())
         ) &&
-        // a cable in an `awake` synth's trigger input may start its envelope with no key
-        !(P.poly?.awake && cabled[DI.gateIn]) &&
+        // a cable in an `awake` synth's trigger input (or the mult its envelope is wired to) may start its envelope with no key
+        !(
+          P.poly?.awake &&
+          (cabled[DI.gateIn] || (cabled[DI.multIn] && P.normals?.gate1 === 'mult'))
+        ) &&
+        // a struck accent still falling would wait, and open the filter for the next note
+        !(P.acid?.strike && accEnv > 1e-3) &&
         // the Matriarch's delays repeat after the note, and a cable in TRIGGER IN may start an envelope with no key
         !(P.matriarch && (mtr.busy() || cabled[DI.gate1] || cabled[DI.gate2])) &&
         env[vcaEnvIdx()].stage === 0 &&
@@ -4260,6 +4276,7 @@ function createVoice(
     },
     S,
     linked: () => xNeed.some((q) => q.length > 0),
+    sounding: () => noteT,
     setOut: (y) => {
       S[SI.out] = y;
     },
@@ -4515,9 +4532,6 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   let lo: number | null = null;
   // `poly.hold` / `layer.hold` (the Jupiters' HOLD): let-go keys whose notes are held, and whether each side holds
   const sustained = new Set<number>();
-  /** When each key was last struck, as a count: the order a held chord is let go in. */
-  const struckAt = new Map<number, number>();
-  let strikes = 0;
   let holdUp = false,
     holdLo = false;
   /** How many stacks each note takes: one per voice setting. */
@@ -4634,6 +4648,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   function setParams(p: EngineParams) {
     P = p;
     const r = (on: boolean | undefined, hz: number): number => (on ? Math.min(hz, sr * 0.4) : 0);
+    const hzWas = lfoRates[0];
     lfoRates[0] = r(p.lfo.common, p.lfo.rate);
     lfoRates[1] = p.lfo2 ? r(p.lfo2.common, p.lfo2.rate) : 0;
     lfoRates[2] = p.lfo3 ? r(p.lfo3.common, p.lfo3.rate) : 0;
@@ -4686,11 +4701,13 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     }
     holdUp = !!q.hold;
     holdLo = split !== null ? !!layerHold : holdUp;
-    // HOLD let go: the notes it kept stop, unless their keys are down again. The last struck goes last: it is the one a
-    // mono voice is playing, and letting it go first would send the fading note to an older key's pitch
-    const kept = Array.from(sustained).sort(
-      (a, b) => (struckAt.get(a) ?? 0) - (struckAt.get(b) ?? 0)
-    );
+    // HOLD let go: the notes it kept stop, unless their keys are down again. The one a mono voice is playing goes
+    // last: letting it go first would send the fading note to another key's pitch
+    const kept = Array.from(sustained);
+    if (q.mono && kept.length > 1) {
+      const playing = new Set(voices.slice(0, blockOf()).map((v) => v.sounding()));
+      kept.sort((a, b) => Number(playing.has(a)) - Number(playing.has(b)));
+    }
     for (const k of kept)
       if (!holds(k)) {
         sustained.delete(k);
@@ -4711,6 +4728,19 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       voice(0);
     }
     if (!(p.arp && p.arp.on) && arpRun) arpStop();
+    // a new LFO speed moves the wrap the next step waits for, and the end of the note playing with it
+    if (
+      arpRun &&
+      p.arp?.lfoClock &&
+      hzWas &&
+      lfoRates[0] &&
+      lfoRates[0] !== hzWas &&
+      arpWait > 0.5
+    ) {
+      const was = arpWait;
+      arpWait = arpLen();
+      if (arpOff > 0.5) arpOff = Math.max(1, Math.round((arpOff * arpWait) / was));
+    }
     // the latch let go: the arpeggio keeps only the keys still down
     if (p.arp && p.arp.on && !p.arp.hold) arpNotes = arpNotes.filter((k) => keys.includes(k));
     // the arpeggio now takes only the keys below a split: those from it up leave it, to be played as keys again
@@ -5374,7 +5404,6 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       return;
     }
     sustained.delete(n);
-    struckAt.set(n, ++strikes);
     voiceOn(n);
   }
   function keyUp(n: number) {

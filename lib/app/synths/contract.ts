@@ -2372,9 +2372,9 @@ export interface PolyParams {
    */
   hold?: boolean;
   /**
-   * The voices are there from the first settings, and one whose dest `gateIn` has a cable keeps running with no key
-   * held. So a drone (`vca.bias`) sounds before the first key, and an LFO firing the envelope goes on after the last
-   * (the Grandmother and Model 15). For a one-voice synth.
+   * The voices are there from the first settings, and one whose dest `gateIn` has a cable (or `multIn`, with `gate1`
+   * normalled to `mult`) keeps running with no key held. So a drone (`vca.bias`) sounds before the first key, and an LFO
+   * firing the envelope goes on after the last (the Grandmother, Model 15 and SH-101). For a one-voice synth.
    */
   awake?: boolean;
 }
@@ -2612,6 +2612,11 @@ export interface AcidParams {
   cut: number;
   /** Envelope 1 × amp added to the VCA. */
   amp: number;
+  /**
+   * The accent has an envelope of its own (the MS-1): it jumps up over `rise` when an accented note strikes and falls
+   * over `fall`, whatever Envelope 1 does, and `decay` is not used.
+   */
+  strike?: boolean;
 }
 
 /** Trapezoid generator replacing Envelope 1 (VCS3); signal `trap` = 1 − 2 × env1. */
