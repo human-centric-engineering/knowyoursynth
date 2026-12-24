@@ -332,6 +332,36 @@ describe('SH-101 HOLD, pressed while playing', () => {
     expect(rms(b.subarray(1.5 * SR))).toBeLessThan(1e-3);
   });
 
+  it('fades on the note that was sounding, whichever key was let go first', () => {
+    // how much of note `n`'s fundamental there is
+    const at = (b: Float32Array, n: number): number => {
+      const w = (2 * Math.PI * 440 * 2 ** ((n - 69) / 12)) / SR;
+      let re = 0;
+      let im = 0;
+      b.forEach((x, i) => {
+        re += x * Math.cos(w * i);
+        im += x * Math.sin(w * i);
+      });
+      return Math.hypot(re, im) / b.length;
+    };
+    const slow = { 'env.release': 7 };
+    const b = play(
+      { ...slow, 'kbd.hold': true },
+      [on(60), on(64, SR / 8), off(64, SR / 4), off(60, SR / 2), [SR, params(slow)]],
+      [],
+      1.5 * SR
+    );
+    const held = b.subarray(SR / 2, SR);
+    const tail = b.subarray(SR + 2400, 1.25 * SR);
+    const nearer = (x: Float32Array) => {
+      const p = [52, 48, 64, 60].map((n) => at(x, n));
+      return Math.max(p[0], p[2]) / Math.max(p[1], p[3]);
+    };
+    expect(rms(tail)).toBeGreaterThan(1e-3);
+    expect(nearer(held)).toBeGreaterThan(3);
+    expect(nearer(tail)).toBeGreaterThan(3);
+  });
+
   it('stops an arpeggio it was holding once no key is down', () => {
     const arp = { 'arp.mode': 'up', 'lfo.rate': 8 };
     const b = play(

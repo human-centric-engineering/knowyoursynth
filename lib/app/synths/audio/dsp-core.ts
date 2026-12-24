@@ -4515,6 +4515,9 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   let lo: number | null = null;
   // `poly.hold` / `layer.hold` (the Jupiters' HOLD): let-go keys whose notes are held, and whether each side holds
   const sustained = new Set<number>();
+  /** When each key was last struck, as a count: the order a held chord is let go in. */
+  const struckAt = new Map<number, number>();
+  let strikes = 0;
   let holdUp = false,
     holdLo = false;
   /** How many stacks each note takes: one per voice setting. */
@@ -4683,8 +4686,12 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     }
     holdUp = !!q.hold;
     holdLo = split !== null ? !!layerHold : holdUp;
-    // HOLD let go: the notes it kept stop, unless their keys are down again
-    for (const k of Array.from(sustained))
+    // HOLD let go: the notes it kept stop, unless their keys are down again. The last struck goes last: it is the one a
+    // mono voice is playing, and letting it go first would send the fading note to an older key's pitch
+    const kept = Array.from(sustained).sort(
+      (a, b) => (struckAt.get(a) ?? 0) - (struckAt.get(b) ?? 0)
+    );
+    for (const k of kept)
       if (!holds(k)) {
         sustained.delete(k);
         if (!keys.includes(k)) voiceOff(k, sideOf(k));
@@ -5367,6 +5374,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       return;
     }
     sustained.delete(n);
+    struckAt.set(n, ++strikes);
     voiceOn(n);
   }
   function keyUp(n: number) {
