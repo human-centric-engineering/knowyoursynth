@@ -1784,6 +1784,13 @@ function createVoice(
     lab.panic();
     ptn.panic();
     mtr.panic();
+    // its envelopes stop dead: a release would play on into the delays just emptied, to repeat for ever at high FEEDBACK
+    if (P?.matriarch)
+      for (const e of env) {
+        e.stage = 0;
+        e.level = 0;
+        e.prevGate = false;
+      }
     keyStrike = false;
     phraseHeld.clear();
     slotKey.fill(-1);
@@ -3661,7 +3668,9 @@ function createVoice(
         }
         // as do the Matriarch's mixer, filters, VCAs and delays, which leave in stereo
         if (mt) {
-          mt.voice(kbdOct, assign ? slotG : null);
+          // droning, or looping its envelopes, it is heard before any key has been given an oscillator
+          const keyed = slotLast >= 0 || !(mt.drones() || cabled[DI.gate1] || cabled[DI.gate2]);
+          mt.voice(kbdOct, assign && keyed ? slotG : null);
           fcNow = mt.cutoff();
           vcaGain = mt.gain();
           break core;
@@ -4653,7 +4662,12 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       phaseLfo3(i);
     }
     // a droning Matriarch, or one looping its envelopes, sounds before the first key
-    if (p.matriarch) voice(0);
+    if (p.matriarch) {
+      // and the voices a bigger synth before it left would drone along with it
+      voices.length = Math.min(voices.length, n * st);
+      lfo3Phased.length = voices.length;
+      voice(0);
+    }
     if (!(p.arp && p.arp.on) && arpRun) arpStop();
     // the arpeggio now takes only the keys below a split: those from it up leave it, to be played as keys again
     if (arpBelow()) {

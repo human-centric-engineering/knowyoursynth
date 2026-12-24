@@ -114,8 +114,10 @@ export interface Matriarch {
   set: (p: MatriarchParams, out1: boolean) => void;
   /** The voice has left the Matriarch: the next `set` starts afresh. */
   off: () => void;
-  /** Panic: the delays empty at once. */
+  /** Panic: the VCAs shut and the delays empty at once. */
   panic: () => void;
+  /** VCA MODE is on DRONE. */
+  drones: () => boolean;
   /** Sounding with no key down: droning, a VCA still open, or a repeat still to come. */
   busy: () => boolean;
   /** The knobs and the attenuators, before the oscillators hear them. */
@@ -231,6 +233,7 @@ export function createMatriarch(
   }
 
   function panic() {
+    vcaG[0] = vcaG[1] = 0;
     // empty already: a panic on every change of synth costs nothing
     if (quiet > mask) return;
     for (const l of lines) {
@@ -245,7 +248,6 @@ export function createMatriarch(
     P = null;
     panic();
     for (const f of vcf) f.s1 = f.s2 = f.s3 = f.s4 = f.prev = 0;
-    vcaG[0] = vcaG[1] = 0;
     fmDc.fill(0);
     for (const n of MATRIARCH_SIGNALS) S[SI[n]] = 0;
   }
@@ -403,6 +405,7 @@ export function createMatriarch(
     set,
     off,
     panic,
+    drones: () => P?.vca === 'drone',
     busy: () => !!P && (P.vca === 'drone' || gain() >= 1e-6 || quiet <= mask),
     control,
     pitch: (k) => chained(PITCH[0], k),

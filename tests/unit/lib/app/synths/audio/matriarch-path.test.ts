@@ -501,6 +501,34 @@ describe('in the voice', () => {
     expect(rms(out, 9600, 13000)).toBeLessThan(0.002);
   });
 
+  it('drones on all four oscillators in the paraphonic modes until a key takes one', () => {
+    const p = synth({ vca: 'drone', mix: osc(3) }, { oscAssign: { mode: 'poly', damp: true } });
+    expect(settled(render(p, { events: [], len: 9600 }).out)).toBeGreaterThan(0.05);
+    expect(settled(render(p, { events: hold(60), len: 24000 }).out)).toBeLessThan(1e-3);
+  });
+
+  it('drones on one voice, whatever the synth before it left playing', () => {
+    const chord = monoParams({ poly: { voices: 4, stack: 1, mono: false } });
+    const p = synth({ vca: 'drone' });
+    const { out } = render(chord, {
+      events: [...hold(60, 64, 67), [4800, { type: 'params', p }]],
+      len: SR,
+    });
+    const [a, b, c] = [60, 64, 67].map((n) => tone(out, n));
+    expect(a).toBeGreaterThan(0.05);
+    expect(Math.max(b, c)).toBeLessThan(a * 0.05);
+  });
+
+  it('is silent for good after a panic in mid-note, with the delay past self-oscillation', () => {
+    const delay = { time: [0.1, 0.1] as [number, number], fb: 1.3, mix: 0.5, pingPong: false };
+    const { out } = render(synth({ delay }, { env2: { a: 0.002, d: 0.1, s: 1, r: 0.3 } }), {
+      events: [...hold(60), [9600, { type: 'panic' }]],
+      len: SR * 2,
+    });
+    expect(rms(out, 4800, 9600)).toBeGreaterThan(0.05);
+    expect(settled(out)).toBeLessThan(1e-3);
+  });
+
   it('loops an envelope patched from its ENV END to its TRIGGER IN, without a key', () => {
     const loop = [{ src: 'mtEnd2', dst: 'gate2', amt: 1 }];
     const env2 = { a: 0.05, d: 0.05, s: 1, r: 0.05 };

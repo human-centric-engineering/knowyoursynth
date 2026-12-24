@@ -81,8 +81,16 @@ export function renderGesture(p: EngineParams, notes: number[], short = false): 
     // A synth with an effects engine is stereo, and some of its controls (pan, width, ping-pong) change only the
     // difference between the sides. Its gesture is the left channel followed by the right, so those count too.
     // A two-module synth (`dual`) and one of `channels` are stereo too, as each voice has its own pan, and so is one with
-    // a stereo chorus or the CS-80's tremolo.
-    const stereo = !!(p.fx || p.dual || p.channels || p.chorus || p.outAmps || p.tremolo);
+    // a stereo chorus, the CS-80's tremolo or the Matriarch's two sides.
+    const stereo = !!(
+      p.fx ||
+      p.dual ||
+      p.channels ||
+      p.chorus ||
+      p.outAmps ||
+      p.tremolo ||
+      p.matriarch
+    );
     const buf = new Float32Array(stereo ? len * 2 : len);
     const syn = createSynth(PROBE_SR, () => {});
     syn.handle({ type: 'params', p });

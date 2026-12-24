@@ -51,6 +51,19 @@ describe('renderGesture', () => {
       NOTES
     );
     expect(tremolo.length).toBe(2 * Math.round(0.84 * PROBE_SR));
+    const matriarch = {
+      mix: { osc: [0.4, 0, 0, 0] as [number, number, number, number], noise: 0, ext: 0 },
+      mode: 'stereo' as const,
+      cutoff: 1000,
+      spacing: 0,
+      res: [0, 0] as [number, number],
+      env: 0,
+      kbd: 0,
+      vca: 'env' as const,
+      delay: { time: [0.1, 0.1] as [number, number], fb: 0, mix: 0, pingPong: false },
+      att: [0, 0, 0] as [number, number, number],
+    };
+    expect(renderGesture(monoParams({ matriarch }), NOTES).length).toBe(stereo.length);
   });
 
   it('puts Math.random back even when the render throws', () => {
