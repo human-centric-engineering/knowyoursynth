@@ -311,6 +311,58 @@ describe('WAVE sound', () => {
   });
 });
 
+describe('WAVE readouts', () => {
+  const read = (id: string, v: number | string, set: ControlValues = {}) => {
+    const c = wave.controls.find((x) => x.id === id);
+    if (!c || !('fmt' in c) || !c.fmt) throw new Error(`${id} has no readout`);
+    return (c.fmt as (v: number | string, values?: ControlValues) => string)(v, {
+      ...wave.init,
+      ...set,
+    });
+  };
+
+  it.each([
+    ['out.basis', 0, 'mono'],
+    ['out.basis', 10, 'full stereo'],
+    ['out.basis', 4, '4.0'],
+    ['a.lfoDelay', 0, 'off'],
+    ['a.lfoWave', 'ramp', 'Ramp'],
+    ['a.wave', 7, '07'],
+    ['a.wave', 61, '61 pulse'],
+    ['a.env1Wave', 10, '63 waves'],
+    ['a.e1s', 5, '5.0'],
+    ['kbd.splt', 60, 'C4'],
+    ['kbd.splt', 42, 'F♯2'],
+    ['sys.tune', 440, '440 Hz'],
+    ['a.semit', 0, '0'],
+    ['a.semit', 7, '+7 semitones'],
+    ['seq.bpm', 120, '120'],
+    ['seq.gat', 50, '50 %'],
+  ])('%s at %s reads %s', (id, v, text) => {
+    expect(read(id, v)).toBe(text);
+  });
+
+  it('reads times and frequencies in their units', () => {
+    expect(read('a.lfoRate', 10)).toMatch(/12.* Hz/);
+    expect(read('a.cutoff', 10)).toMatch(/20.*kHz/);
+    expect(read('a.lfoDelay', 10)).toMatch(/10.* s/);
+    expect(read('a.e2a', 0)).toMatch(/ms/);
+    expect(read('a.e3d', 10)).toMatch(/20.* s/);
+  });
+
+  it('reads WAVES-SUB as the noise at SW 6', () => {
+    expect(read('b.subWave', 40, { 'b.sw': 6 })).toBe('noise 40');
+    expect(read('b.subWave', 40, { 'b.sw': 1 })).toBe('40');
+  });
+
+  it('reads ENV 3 ATT by where envelope 3 goes', () => {
+    expect(read('a.e3att', 10, { 'a.eo': 1 })).toBe('+24.0 st');
+    expect(read('a.e3att', 0, { 'a.es': 'on' })).toBe('−24.0 st');
+    expect(read('a.e3att', 10, { 'a.sw': 2 })).toBe('63 waves');
+    expect(read('a.e3att', 5)).toBe('5.0');
+  });
+});
+
 describe('WAVE marks', () => {
   it('tags the maker’s name and the model as brand marks', () => {
     const words = (wave.decor ?? []).filter(
