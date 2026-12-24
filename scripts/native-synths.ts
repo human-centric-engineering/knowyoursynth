@@ -56,6 +56,7 @@ export const NATIVE_SYNTHS: readonly string[] = [
   'prophet-5',
   'sub-phatty',
   'behringer-wave',
+  'matriarch',
 ];
 
 export const isNativeSynth = (id: string): boolean => NATIVE_SYNTHS.includes(id);

@@ -1,0 +1,50 @@
+{
+  "synth": "matriarch",
+  "title": "Two filters, four oscillators and a delay on a Grandmother’s panel",
+  "intro": "The Matriarch followed the Grandmother by a year and keeps its idea: a keyboard, a colour-coded panel, circuits taken from Moog’s modular systems, and a voice that plays before any cable goes in. What it adds is a second of nearly everything. There are four oscillators where there were two, two ladder filters, two full envelopes and two amplifiers, so the sound can split into a left and a right. In place of the Grandmother’s spring reverb is a stereo analogue delay.",
+  "timeline": [
+    {
+      "year": "1964",
+      "name": "Moog modular",
+      "text": "Robert Moog’s voltage-controlled modules, joined by patch cords. The Matriarch’s manual traces its mixer, filters, envelopes and amplifiers to them: the CP3, 904A, 911 and 902."
+    },
+    {
+      "year": "1970",
+      "name": "Minimoog Model D",
+      "text": "The modular’s voice in one case with a keyboard and two wheels, wired inside so that it needed no cables. The Matriarch’s default path follows the same order: oscillators, mixer, filter, amplifier."
+    },
+    {
+      "year": "2002",
+      "name": "Minimoog Voyager",
+      "text": "The Minimoog brought up to date with patch memory, and with two filters whose cutoffs could be spaced apart for a stereo sound. The Matriarch’s oscillators come from its circuits."
+    },
+    {
+      "year": "2018",
+      "name": "Moog Grandmother",
+      "text": "A semi-modular keyboard with two oscillators, one ladder filter, one envelope, a spring reverb and patch points beside the controls they belong to."
+    },
+    {
+      "year": "2019",
+      "name": "Moog Matriarch",
+      "tag": "This synth",
+      "text": "Four oscillators that play one, two or four notes, two ladder filters in series, in parallel or one a side, two envelopes, two amplifiers, a stereo delay, an arpeggiator and sequencer, 49 keys and 90 patch points."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Moog Grandmother",
+      "years": "2018",
+      "text": "The smaller sibling, and the closest relative in this app. It has one of most things the Matriarch has two of, plus a separate high-pass filter and a spring reverb."
+    },
+    {
+      "name": "Behringer Model 15",
+      "years": "2022",
+      "text": "Behringer’s copy of the Grandmother, without the keys. Its panel is laid out in the same way, so what you learn on one carries over to the other."
+    },
+    {
+      "name": "Behringer Poly D",
+      "years": "2019",
+      "text": "The other four-oscillator, paraphonic keyboard in this app: a Minimoog layout with a fourth oscillator, one filter and no patch bay."
+    }
+  ]
+}

@@ -110,7 +110,7 @@ describe('explain_signal over every synth', () => {
         expect(other, `${def.id} ${b.id}`).not.toContain(`[${b.id}]`);
       }
       expect(text, def.id).toContain('WHAT MOVES WHAT');
-      expect(list(text, 'CABLES IN')).toHaveLength(Math.max(1, state.cables.length));
+      expect(list(text, 'CABLES IN')).toHaveLength(Math.max(1, cablesOf(def).length));
     }
   });
 
@@ -195,6 +195,16 @@ describe('the inputs that take sound', () => {
       });
     });
     expect(unknown).toEqual([]);
+  });
+
+  it('lists a cable that reaches several oscillators once, as heard if any of them is', async () => {
+    const text = await explain(synth('matriarch'), {
+      values: { 'mix.osc1': 0, 'mix.osc4': 5 },
+      cables: [['j.lfo2_tri', 'j.osc1_pitch']],
+    });
+    const rows = list(text, 'CABLES IN');
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).not.toContain('not heard');
   });
 
   it('follows the sound back through a multiple and a spare VCA', async () => {

@@ -995,6 +995,16 @@
       "source": "https://en.wikipedia.org/wiki/Korg_Minilogue"
     },
     {
+      "id": "moog-matriarch",
+      "name": "Moog Matriarch",
+      "maker": "Moog Music",
+      "year": "2019",
+      "kind": "semi-modular",
+      "app": ["matriarch"],
+      "text": "A semi-modular with a 49-key keyboard, four oscillators playable as four-note paraphonic and 90 patch points, working with no cables.",
+      "source": "https://musictech.com/news/moog-matriarch-shipping/"
+    },
+    {
       "id": "moog-sub-phatty",
       "name": "Moog Sub Phatty",
       "maker": "Moog Music",

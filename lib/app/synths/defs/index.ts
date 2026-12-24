@@ -84,6 +84,7 @@ import darkEnergy3 from '@/lib/app/synths/defs/dark-energy-iii';
 import prophet5 from '@/lib/app/synths/defs/prophet-5';
 import subPhatty from '@/lib/app/synths/defs/sub-phatty';
 import behringerWave from '@/lib/app/synths/defs/behringer-wave';
+import matriarch from '@/lib/app/synths/defs/matriarch';
 
 /** A definition as the app holds it: always versioned. */
 export type AppSynthDef = SynthDef & { version: number };
@@ -161,6 +162,7 @@ export const SYNTH_DEFS: readonly AppSynthDef[] = [
   prophet5,
   subPhatty,
   behringerWave,
+  matriarch,
 ];
 
 const byId = new Map(SYNTH_DEFS.map((d) => [d.id, d]));
