@@ -1176,6 +1176,16 @@
       "app": ["behringer-wave"],
       "text": "A recreation of the PPG Wave 2.2 and 2.3: an eight-voice multitimbral hybrid wavetable synth with 16 digital oscillators, a 24dB analogue low-pass filter and 49 keys with aftertouch.",
       "source": "https://musictech.com/news/gear/behringer-wave-ppg-synth/"
+    },
+    {
+      "id": "powertran-transcendent-2000",
+      "name": "Powertran Transcendent 2000",
+      "maker": "Powertran",
+      "year": "1978",
+      "kind": "mono",
+      "app": ["transcendent-2000"],
+      "text": "A one-oscillator monosynth designed by Tim Orr, printed as a project in Electronics Today International and sold by Powertran as a kit to build at home. It has a 12 dB low-pass and band-pass filter, two envelopes that can repeat by themselves, and 37 keys.",
+      "source": "https://vintagesynth.com/powertran/transcendent-2000"
     }
   ]
 }

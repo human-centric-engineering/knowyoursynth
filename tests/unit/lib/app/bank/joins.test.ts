@@ -183,6 +183,7 @@ describe('heardFor for a native synth', () => {
       ['aphex-twin-analord'],
       ['kelly-lee-owens-inner-song'],
     ],
+    'transcendent-2000': [],
   };
   const records = (list: HeardEntry[]): [string, string?][] =>
     list.map((e) => (e.sound === undefined ? [e.song ?? ''] : [e.song ?? '', e.sound]));

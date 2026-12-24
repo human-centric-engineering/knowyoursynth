@@ -200,7 +200,7 @@ describe('the research batches', () => {
         'The Cure',
         'Tubeway Army',
       ],
-      118,
+      119,
     ],
     [
       't-162',

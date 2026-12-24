@@ -1,0 +1,1013 @@
+{
+  "synth": "transcendent-2000",
+  "version": 1,
+  "sounds": [
+    {
+      "id": "t2k-damped-piano",
+      "name": "Damped Piano",
+      "ref": "The piano-like envelope the ETI article describes, July 1978",
+      "artist": "Various",
+      "tags": ["keys", "70s"],
+      "level": 1,
+      "blurb": "A mellow, struck note that fades while you hold it and stops when you let go.",
+      "how": "A piano string is hit, dies away slowly, and is damped when the key comes up. The article gets that from the ADSR: a fast attack, a slowish decay, sustain at 4 and a quicker release. Bending the ramp half way to a triangle takes off the buzz, and the AD opens the filter for a moment as the hammer lands.",
+      "phrase": {
+        "bpm": 92,
+        "loop": true,
+        "steps": [
+          [0, 60, 0.9],
+          [1, 64, 0.9],
+          [2, 67, 0.9],
+          [3, 72, 0.9],
+          [4, 71, 1.4],
+          [5.5, 67, 0.4],
+          [6, 64, 1.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Soften the ramp",
+          "module": "osc",
+          "why": "SHAPE part of the way up bends the ramp towards a triangle, so it buzzes less.\n- Shape 6\n- Listen for: a rounder, plainer tone.",
+          "set": {
+            "vco.shape": 6
+          }
+        },
+        {
+          "title": "Give the hammer an edge",
+          "module": "filter",
+          "why": "FREQUENCY comes down and follows the keys. AD SWEEP turned towards the ⋀ opens it for an instant at the start of each note.\n- Filter frequency 5.9 · 229 Hz\n- Filter control (CONTROL under FILTER VCF) KB\n- AD sweep −2 · up 1.7 oct\n- AD decay 5.3 · 340 ms",
+          "set": {
+            "vcf.frequency": 5.9,
+            "vcf.control": "kb",
+            "vcf.ad_sweep": -2,
+            "vcfad.decay": 5.3
+          }
+        },
+        {
+          "title": "Set the article’s envelope",
+          "module": "env",
+          "why": "Fast attack, moderate decay, sustain at 4 and a faster release, which stands for the damper.\n- Decay 7.5 · 1.4 s\n- Sustain 4 · 40 %\n- Release 4.6 · 250 ms\n- Listen for: each note falling away while the key is held, then stopping softly.",
+          "set": {
+            "adsr.decay": 7.5,
+            "adsr.sustain": 4,
+            "adsr.release": 4.6
+          }
+        }
+      ],
+      "context": {
+        "adsr.sustain": "In this sound: the article’s own setting, 4. Higher and it turns into an organ."
+      },
+      "tweaks": [
+        {
+          "id": "adsr.sustain",
+          "try": "Turn S down to 0",
+          "hear": "A note that dies away completely."
+        },
+        {
+          "id": "vco.shape",
+          "try": "Turn SHAPE back to 0",
+          "hear": "A brighter, harpsichord-like edge."
+        }
+      ]
+    },
+    {
+      "id": "t2k-kb-gate-banjo",
+      "name": "Fast Banjo",
+      "ref": "The “fast plucked banjo” the ETI article gives as a use for REPEAT, July 1978",
+      "artist": "Traditional folk",
+      "tags": ["pluck", "folk", "70s"],
+      "level": 1,
+      "blurb": "Hold a key and it picks the note over and over, like fingers on a banjo.",
+      "how": "REPEAT on KB GATE hands the envelopes to the slow oscillator for as long as a key is down. Each cycle plays them again, so SPEED is how fast the player picks. A narrow pulse and a short decay give the thin, dry twang.",
+      "phrase": {
+        "bpm": 104,
+        "loop": true,
+        "steps": [
+          [0, 55, 0.95],
+          [1, 59, 0.95],
+          [2, 62, 0.95],
+          [3, 67, 0.95],
+          [4, 64, 0.95],
+          [5, 60, 0.95],
+          [6, 59, 0.95],
+          [7, 55, 0.95]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Pick a thin pulse",
+          "module": "osc",
+          "why": "The square, narrowed by SHAPE until it is nasal.\n- Waveform Square\n- Shape 7",
+          "set": {
+            "vco.waveform": "square",
+            "vco.shape": 7
+          }
+        },
+        {
+          "title": "Make each pluck short",
+          "module": "env",
+          "why": "No sustain, and a decay of a fraction of a second.\n- Decay 4.4 · 220 ms\n- Sustain 0 · 0 %\n- Release 3.7 · 150 ms",
+          "set": {
+            "adsr.decay": 4.4,
+            "adsr.sustain": 0,
+            "adsr.release": 3.7
+          }
+        },
+        {
+          "title": "Let the slow oscillator do the picking",
+          "module": "lfo",
+          "why": "REPEAT on KB GATE, with SPEED at about eight picks a second.\n- Repeat KB GATE\n- Slow oscillator speed 8.4 · 7.90 Hz\n- Listen for: one held key becoming a stream of notes.",
+          "set": {
+            "rpt.mode": "kb_gate",
+            "lfo.speed": 8.4
+          }
+        },
+        {
+          "title": "Take out the body",
+          "module": "filter",
+          "why": "The band-pass leaves only the twang around FREQUENCY.\n- Filter shape (SHAPE under FILTER VCF) BP\n- Filter frequency 7.8 · 1.3 kHz\n- Resonance 3",
+          "set": {
+            "vcf.shape": "bp",
+            "vcf.frequency": 7.8,
+            "vcf.resonance": 3
+          }
+        }
+      ],
+      "context": {
+        "lfo.speed": "In this sound: the picking hand."
+      },
+      "tweaks": [
+        {
+          "id": "lfo.speed",
+          "try": "Turn SPEED up to 9.5",
+          "hear": "The picking blur into a tremolo."
+        },
+        {
+          "id": "rpt.mode",
+          "try": "Move REPEAT to NORM",
+          "hear": "One pluck for each key."
+        }
+      ]
+    },
+    {
+      "id": "t2k-npd-run",
+      "name": "Fast-Run Bass",
+      "ref": "The short plucked sounds the ETI article added its new pitch detector for, July 1978",
+      "artist": "Various",
+      "tags": ["bass", "pluck", "70s"],
+      "level": 2,
+      "blurb": "A tight, plucky bass that speaks on every note, however sloppily you play.",
+      "how": "On most simple synths a note played before the last one is let go gets no new attack, so with no sustain it is silent. NPD, the new pitch detector, listens for a change of pitch and starts both envelopes again. The riff overlaps nearly all its notes to prove it.",
+      "phrase": {
+        "bpm": 116,
+        "loop": true,
+        "steps": [
+          [0, 36, 0.35],
+          [0.25, 43, 0.35],
+          [0.5, 46, 0.35],
+          [0.75, 48, 0.35],
+          [1, 51, 0.35],
+          [1.25, 53, 0.35],
+          [1.5, 55, 0.35],
+          [1.75, 58, 0.2],
+          [2, 36, 0.7],
+          [3, 41, 0.35],
+          [3.25, 43, 0.35],
+          [3.5, 46, 0.4]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Shape a short pluck",
+          "module": "env",
+          "why": "Sustain at 0 and a quick decay: all attack and no body.\n- Decay 5.4 · 410 ms\n- Sustain 0 · 0 %\n- Release 3.4 · 120 ms\n- Listen for: in the riff most of the notes are missing: they overlap, so they get no envelope.",
+          "set": {
+            "adsr.decay": 5.4,
+            "adsr.sustain": 0,
+            "adsr.release": 3.4
+          }
+        },
+        {
+          "title": "Switch the pitch detector on",
+          "module": "env",
+          "why": "PITCH to NPD. Now every new pitch counts as a new note.\n- New pitch detector NPD\n- Listen for: all the missing notes, back in place.",
+          "set": {
+            "kbd.npd": "npd"
+          }
+        },
+        {
+          "title": "Pluck the filter too",
+          "module": "filter",
+          "why": "The AD has the same trigger, so AD SWEEP snaps the filter open with each note.\n- Filter frequency 5.6 · 174 Hz\n- Resonance 4\n- AD sweep −3.2 · up 3.0 oct\n- AD decay 5 · 290 ms",
+          "set": {
+            "vcf.frequency": 5.6,
+            "vcf.resonance": 4,
+            "vcf.ad_sweep": -3.2,
+            "vcfad.decay": 5
+          }
+        }
+      ],
+      "context": {
+        "kbd.npd": "In this sound: what lets a fast run keep all its notes."
+      },
+      "tweaks": [
+        {
+          "id": "kbd.npd",
+          "try": "Move PITCH back to NORM",
+          "hear": "The run fall full of holes."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Turn RESONANCE up to 7",
+          "hear": "A wetter, rubbery pluck."
+        }
+      ]
+    },
+    {
+      "id": "t2k-two-from-one",
+      "name": "Two Oscillators from One",
+      "ref": "The article’s square wave with its shape swept at about 1 Hz, which “can sound like two VCOs”",
+      "artist": "Various",
+      "tags": ["lead", "pwm", "70s"],
+      "level": 1,
+      "blurb": "A wide, moving lead that seems to have a second oscillator behind it.",
+      "how": "Two oscillators nearly in tune beat against each other, and their harmonics swell and fade. Sweeping the width of one square does much the same to its harmonics. The slow oscillator does it here, about once a second, through the shape knob marked with a sine.",
+      "phrase": {
+        "bpm": 88,
+        "loop": true,
+        "steps": [
+          [0, 57, 1.9],
+          [2, 60, 0.9],
+          [3, 64, 0.9],
+          [4, 62, 1.9],
+          [6, 59, 0.9],
+          [7, 55, 0.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Start from a square that can move both ways",
+          "module": "osc",
+          "why": "The square, with SHAPE a little under half way so the sweep has room on both sides.\n- Waveform Square\n- Shape 4.5",
+          "set": {
+            "vco.waveform": "square",
+            "vco.shape": 4.5
+          }
+        },
+        {
+          "title": "Sweep its width",
+          "module": "mod",
+          "why": "The shape modulation up, and SPEED down to one cycle a second.\n- Shape modulation (the ∿ above SHAPE CONTROL) 4\n- Slow oscillator speed 4.8 · 0.98 Hz\n- Listen for: a slow chorus, though only one oscillator is playing.",
+          "set": {
+            "vco.shape_mod": 4,
+            "lfo.speed": 4.8
+          }
+        },
+        {
+          "title": "Round it off",
+          "module": "filter",
+          "why": "The filter down from the top and following the keys, which hides the thinnest part of the sweep.\n- Filter frequency 6.9 · 575 Hz\n- Filter control (CONTROL under FILTER VCF) KB",
+          "set": {
+            "vcf.frequency": 6.9,
+            "vcf.control": "kb"
+          }
+        },
+        {
+          "title": "Let the notes breathe",
+          "module": "env",
+          "why": "A soft attack and a longer release, with a touch of glide.\n- Attack 2.6 · 59 ms\n- Release 5.7 · 490 ms\n- Portamento 6 · 51 ms",
+          "set": {
+            "adsr.attack": 2.6,
+            "adsr.release": 5.7,
+            "kbd.portamento": 6
+          }
+        }
+      ],
+      "context": {
+        "vco.shape_mod": "In this sound: the second oscillator that is not there."
+      },
+      "tweaks": [
+        {
+          "id": "lfo.speed",
+          "try": "Turn SPEED up to 8",
+          "hear": "The chorus turn into a warble."
+        },
+        {
+          "id": "vco.waveform",
+          "try": "Switch to the ramp",
+          "hear": "A softer sweep, buzz to flute."
+        }
+      ]
+    },
+    {
+      "id": "t2k-random-filter",
+      "name": "Random Filter",
+      "ref": "The “ever popular random filtering sound” of the ETI panel guide",
+      "artist": "1970s electronic music",
+      "tags": ["seq", "70s", "sci-fi"],
+      "level": 1,
+      "blurb": "A held note whose colour jumps about like a thinking computer.",
+      "how": "The slow oscillator is a clock. On each cycle a sample-and-hold circuit takes one reading of the noise and keeps it until the next. With CONTROL on RANDOM each reading moves the filter, and high resonance makes each new frequency ring out.",
+      "phrase": {
+        "bpm": 100,
+        "loop": true,
+        "steps": [
+          [0, 48, 3.8],
+          [4, 55, 3.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Make the filter sing out",
+          "module": "filter",
+          "why": "FREQUENCY to the middle and RESONANCE high, so the peak is the loudest thing you hear.\n- Filter frequency 7.1 · 692 Hz\n- Resonance 8",
+          "set": {
+            "vcf.frequency": 7.1,
+            "vcf.resonance": 8
+          }
+        },
+        {
+          "title": "Hand it to chance",
+          "module": "mod",
+          "why": "CONTROL to RANDOM, with the slow oscillator at six steps a second.\n- Filter control (CONTROL under FILTER VCF) RANDOM\n- Slow oscillator speed 7.9 · 5.91 Hz\n- Listen for: a stream of blips, no two quite the same.",
+          "set": {
+            "vcf.control": "random",
+            "lfo.speed": 7.9
+          }
+        },
+        {
+          "title": "Give each step its own pluck",
+          "module": "env",
+          "why": "REPEAT on KB GATE runs from the same clock, so every new colour gets a new attack.\n- Repeat KB GATE\n- Decay 4.6 · 250 ms\n- Sustain 2 · 20 %",
+          "set": {
+            "rpt.mode": "kb_gate",
+            "adsr.decay": 4.6,
+            "adsr.sustain": 2
+          }
+        }
+      ],
+      "context": {
+        "lfo.speed": "In this sound: the clock for the random steps and for the envelope together."
+      },
+      "tweaks": [
+        {
+          "id": "vco.mod_noise_sh",
+          "try": "Turn NOISE S & H up to 6",
+          "hear": "The pitch jump with the filter, from the same random values."
+        },
+        {
+          "id": "vco.level",
+          "try": "Turn the oscillator’s LEVEL to 3",
+          "hear": "More ring, less buzz."
+        }
+      ]
+    },
+    {
+      "id": "t2k-stepped-glide",
+      "name": "Stepped Glide",
+      "ref": "The “series of exponentially decreasing steps between the notes” of the ETI panel guide",
+      "artist": "Sound effects",
+      "tags": ["fx", "70s", "sci-fi"],
+      "level": 2,
+      "blurb": "Each new note is reached by a staircase of smaller and smaller steps.",
+      "how": "The synth remembers the pitch of a key on a capacitor. With CONTROL on OSC it is topped up only for an instant on each cycle of the slow oscillator, and portamento limits how much it moves each time. So the pitch covers part of the distance, then part of what is left, and so on.",
+      "phrase": {
+        "bpm": 80,
+        "loop": true,
+        "steps": [
+          [0, 48, 3.8],
+          [4, 67, 3.8],
+          [8, 43, 3.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Read the keyboard in snapshots",
+          "module": "glide",
+          "why": "CONTROL to OSC, with the slow oscillator taking about nine readings a second.\n- Keyboard control OSC\n- Slow oscillator speed 8.6 · 8.87 Hz",
+          "set": {
+            "ksh.control": "osc",
+            "lfo.speed": 8.6
+          }
+        },
+        {
+          "title": "Slow each reading down",
+          "module": "glide",
+          "why": "PORTAMENTO a little way up is enough: each reading has only a moment to work in.\n- Portamento 3.2 · 6 ms\n- Listen for: big steps first, then small ones as the note is reached.",
+          "set": {
+            "kbd.portamento": 3.2
+          }
+        },
+        {
+          "title": "Make the steps clear",
+          "module": "filter",
+          "why": "A hollow square, and some resonance that follows the pitch up and down the stairs.\n- Waveform Square\n- Filter frequency 5.4 · 145 Hz\n- Resonance 6\n- Filter control (CONTROL under FILTER VCF) KB",
+          "set": {
+            "vco.waveform": "square",
+            "vcf.frequency": 5.4,
+            "vcf.resonance": 6,
+            "vcf.control": "kb"
+          }
+        }
+      ],
+      "context": {
+        "kbd.portamento": "In this sound: how much of the distance each step covers."
+      },
+      "tweaks": [
+        {
+          "id": "kbd.portamento",
+          "try": "Turn PORTAMENTO up to 4.5",
+          "hear": "Many more, smaller steps."
+        },
+        {
+          "id": "ksh.control",
+          "try": "Move CONTROL to KB",
+          "hear": "The steps vanish, and nearly all the glide."
+        }
+      ]
+    },
+    {
+      "id": "t2k-played-filter",
+      "name": "Whistling Filter",
+      "ref": "The filter turned oscillator and played from the keyboard, as the ETI article describes",
+      "artist": "Various",
+      "tags": ["lead", "gentle", "70s"],
+      "level": 2,
+      "blurb": "A pure, breathy whistle with no oscillator in it at all.",
+      "how": "With RESONANCE at the top the filter feeds itself and becomes a sine oscillator. The VCO is turned right down, so the filter is all you hear, and CONTROL on KB makes it follow the keys in tune. FREQUENCY is then the tuning knob.",
+      "phrase": {
+        "bpm": 84,
+        "loop": true,
+        "steps": [
+          [0, 60, 1.4],
+          [1.5, 62, 0.45],
+          [2, 64, 1.9],
+          [4, 67, 1.4],
+          [5.5, 64, 0.45],
+          [6, 62, 1.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Make the filter ring",
+          "module": "filter",
+          "why": "RESONANCE to 10, marked OSC on the panel. FREQUENCY tunes it, and CONTROL on KB lets the keys play it.\n- Resonance 10\n- Filter frequency 4.54 · 65 Hz\n- Filter control (CONTROL under FILTER VCF) KB",
+          "set": {
+            "vcf.resonance": 10,
+            "vcf.frequency": 4.54,
+            "vcf.control": "kb"
+          }
+        },
+        {
+          "title": "Take the oscillator away",
+          "module": "mixer",
+          "why": "The oscillator’s LEVEL to 0, with a little noise for breath.\n- Oscillator level 0\n- Noise level 1.5\n- Listen for: a sine wave, pure and steady, from the filter alone.",
+          "set": {
+            "vco.level": 0,
+            "noise.level": 1.5
+          }
+        },
+        {
+          "title": "Whistle with it",
+          "module": "env",
+          "why": "A soft start and end, a slight glide, and the slow oscillator’s sine on the filter for vibrato.\n- Attack 3.3 · 90 ms\n- Release 5.1 · 340 ms\n- Portamento 6.8 · 92 ms\n- Filter sweep (∿ SWEEP) 0.2\n- Slow oscillator speed 7.6 · 4.96 Hz",
+          "set": {
+            "adsr.attack": 3.3,
+            "adsr.release": 5.1,
+            "kbd.portamento": 6.8,
+            "vcf.sweep": 0.2,
+            "lfo.speed": 7.6
+          }
+        }
+      ],
+      "context": {
+        "vcf.frequency": "In this sound: the tuning knob. A hair either way puts it out of tune.",
+        "vcf.sweep": "In this sound: the vibrato, since the pitch heard is the filter’s."
+      },
+      "tweaks": [
+        {
+          "id": "noise.level",
+          "try": "Turn the noise LEVEL up to 5",
+          "hear": "A breathier, windier whistle."
+        },
+        {
+          "id": "vco.level",
+          "try": "Turn the oscillator’s LEVEL up to 3",
+          "hear": "A reedy tone joins in."
+        }
+      ]
+    },
+    {
+      "id": "t2k-remember-hum",
+      "name": "Cold Room Hum",
+      "ref": "The low synthesizer hum of Joy Division’s “I Remember Nothing” (Unknown Pleasures, 1979), on Bernard Sumner’s kit-built Transcendent 2000",
+      "artist": "Joy Division",
+      "tags": ["drone", "70s", "new wave"],
+      "level": 2,
+      "blurb": "A dark, slow hum that swells out of the floor and hangs there.",
+      "how": "The ramp, two octaves down, goes through a filter that is nearly shut. The slow oscillator moves the filter a little and bends the shape of the wave, so the hum is never still. The long attack and release leave no edges. The riff is this lesson’s own, not taken from the record.",
+      "phrase": {
+        "bpm": 60,
+        "loop": true,
+        "steps": [
+          [0, 57, 3.6],
+          [4, 55, 3.6],
+          [8, 52, 6]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Drop two octaves",
+          "module": "osc",
+          "why": "TRANSPOSE at −2 OCT, with some SHAPE to thin the buzz.\n- Transpose −2 OCT\n- Shape 2",
+          "set": {
+            "vco.transpose": "down",
+            "vco.shape": 2
+          }
+        },
+        {
+          "title": "Shut most of it out",
+          "module": "filter",
+          "why": "FREQUENCY low, with a small peak from RESONANCE that growls on the lowest harmonics.\n- Filter frequency 5.8 · 209 Hz\n- Resonance 5\n- Listen for: a hum with a throat to it.",
+          "set": {
+            "vcf.frequency": 5.8,
+            "vcf.resonance": 5
+          }
+        },
+        {
+          "title": "Keep it from standing still",
+          "module": "lfo",
+          "why": "One cycle about every four seconds, on the filter and on the shape.\n- Slow oscillator speed 2.5 · 0.26 Hz\n- Filter sweep (∿ SWEEP) 3.5\n- Shape modulation (the ∿ above SHAPE CONTROL) 2",
+          "set": {
+            "lfo.speed": 2.5,
+            "vcf.sweep": 3.5,
+            "vco.shape_mod": 2
+          }
+        },
+        {
+          "title": "Take off the edges",
+          "module": "env",
+          "why": "A slow attack and a slow release, so each note grows out of the last.\n- Attack 7.1 · 880 ms\n- Release 8.2 · 2.2 s",
+          "set": {
+            "adsr.attack": 7.1,
+            "adsr.release": 8.2
+          }
+        },
+        {
+          "title": "Add a little air",
+          "module": "mixer",
+          "why": "A trace of noise under the note, like an empty room.\n- Noise level 2",
+          "set": {
+            "noise.level": 2
+          }
+        }
+      ],
+      "context": {
+        "vcf.sweep": "In this sound: a slow movement you notice only if you wait."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.frequency",
+          "try": "Raise FREQUENCY slowly to 7",
+          "hear": "The hum tear open into a snarl."
+        },
+        {
+          "id": "vca.bypass",
+          "try": "Move BYPASS to ON",
+          "hear": "The hum carry on with no key held."
+        }
+      ]
+    },
+    {
+      "id": "t2k-bypass-drone",
+      "name": "Always-On Drone",
+      "ref": "BYPASS, which leaves the sound “continuously on”",
+      "artist": "Ambient music",
+      "tags": ["drone", "ambient"],
+      "level": 2,
+      "blurb": "A turning, hollow drone that plays by itself while you work the knobs.",
+      "how": "BYPASS holds the amplifier open, so the synth sounds with no key down. The slow oscillator takes about eight seconds over each cycle, sweeping the square’s width and the band-pass filter together. Play a key and the drone slides to it and stays.",
+      "phrase": {
+        "bpm": 60,
+        "loop": true,
+        "steps": [
+          [0, 43, 1],
+          [8, 38, 1]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Leave the door open",
+          "module": "amp",
+          "why": "BYPASS to ON. Keys now only choose the pitch.\n- Bypass ON\n- Listen for: the note going on after you let go.",
+          "set": {
+            "vca.bypass": "on"
+          }
+        },
+        {
+          "title": "Turn the square inside out, slowly",
+          "module": "osc",
+          "why": "The square, with the slow oscillator sweeping its shape over about eight seconds.\n- Waveform Square\n- Shape 4\n- Shape modulation (the ∿ above SHAPE CONTROL) 4\n- Slow oscillator speed 1.3 · 0.13 Hz",
+          "set": {
+            "vco.waveform": "square",
+            "vco.shape": 4,
+            "vco.shape_mod": 4,
+            "lfo.speed": 1.3
+          }
+        },
+        {
+          "title": "Look at it through a slot",
+          "module": "filter",
+          "why": "The band-pass with a good deal of resonance picks out a few harmonics, and ∿ SWEEP moves the slot along them.\n- Filter shape (SHAPE under FILTER VCF) BP\n- Filter frequency 6.6 · 437 Hz\n- Resonance 7.5\n- Filter sweep (∿ SWEEP) 8\n- Listen for: single harmonics rising out of the drone in turn.",
+          "set": {
+            "vcf.shape": "bp",
+            "vcf.frequency": 6.6,
+            "vcf.resonance": 7.5,
+            "vcf.sweep": 8
+          }
+        },
+        {
+          "title": "Slide between notes",
+          "module": "glide",
+          "why": "A long PORTAMENTO, for when you do play a key.\n- Portamento 9.7 · 790 ms",
+          "set": {
+            "kbd.portamento": 9.7
+          }
+        }
+      ],
+      "context": {
+        "vca.bypass": "In this sound: why it never stops. Move it to ADSR for silence."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.resonance",
+          "try": "Turn RESONANCE up to 9.5",
+          "hear": "The harmonics begin to whistle."
+        },
+        {
+          "id": "kbd.pitch_bend",
+          "try": "Turn PITCH BEND by hand",
+          "hear": "The whole drone lean and settle."
+        }
+      ]
+    },
+    {
+      "id": "t2k-closing-bass",
+      "name": "Upside-Down Bass",
+      "ref": "AD SWEEP turned towards the ⋁, so that each note closes the filter",
+      "artist": "Various",
+      "tags": ["bass", "filter"],
+      "level": 2,
+      "blurb": "A bass that starts dull and opens after the note, like a slow “wow”.",
+      "how": "Most envelopes open a filter and let it fall. AD SWEEP also works the other way: clockwise of 0 it pushes the filter down on each note, and the sound opens again as the AD dies away. With HOLD ON it would stay shut for as long as you held the key.",
+      "phrase": {
+        "bpm": 96,
+        "loop": true,
+        "steps": [
+          [0, 41, 1.4],
+          [1.5, 41, 0.4],
+          [2, 44, 0.9],
+          [3, 39, 0.9],
+          [4, 41, 1.4],
+          [5.5, 48, 0.4],
+          [6, 46, 1.7]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Start with the filter part open",
+          "module": "filter",
+          "why": "FREQUENCY where the note should end up, with some resonance to mark the movement.\n- Filter frequency 7.4 · 912 Hz\n- Resonance 6",
+          "set": {
+            "vcf.frequency": 7.4,
+            "vcf.resonance": 6
+          }
+        },
+        {
+          "title": "Turn the envelope over",
+          "module": "filter",
+          "why": "AD SWEEP clockwise, to the ⋁ side: the attack now shuts the filter and the decay opens it.\n- AD sweep 3 · down 2.8 oct\n- AD decay 6.4 · 680 ms\n- Listen for: each note opening its mouth after it has begun.",
+          "set": {
+            "vcf.ad_sweep": 3,
+            "vcfad.decay": 6.4
+          }
+        },
+        {
+          "title": "Hold the note under it",
+          "module": "env",
+          "why": "A high sustain, so there is still something to hear when the filter opens.\n- Sustain 9 · 90 %\n- Release 3.7 · 150 ms",
+          "set": {
+            "adsr.sustain": 9,
+            "adsr.release": 3.7
+          }
+        }
+      ],
+      "context": {
+        "vcf.ad_sweep": "In this sound: on the ⋁ side, so the envelope closes the filter."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.ad_sweep",
+          "try": "Turn AD SWEEP to 3 on the ⋀ side",
+          "hear": "The usual way up: a bright pluck."
+        },
+        {
+          "id": "vcfad.decay",
+          "try": "Turn the AD’s D up to 8",
+          "hear": "A slower mouth, barely open by the end."
+        }
+      ]
+    },
+    {
+      "id": "t2k-kit-brass",
+      "name": "Kit Brass",
+      "ref": "A brass section from one ramp and a filter that opens with the breath",
+      "artist": "Various",
+      "tags": ["brass", "lead", "70s"],
+      "level": 2,
+      "blurb": "A firm, warm brass tone that brightens as it speaks.",
+      "how": "A brass note gets brighter as it gets louder. Here two envelopes do that together: the ADSR brings the loudness up, and the AD, on HOLD ON, opens the filter and keeps it there until you let go. A trace of the ADSR on the pitch makes the note settle upwards into tune.",
+      "phrase": {
+        "bpm": 100,
+        "loop": true,
+        "steps": [
+          [0, 53, 0.7],
+          [1, 53, 0.4],
+          [1.5, 57, 0.4],
+          [2, 60, 1.8],
+          [4, 58, 0.7],
+          [5, 57, 0.4],
+          [5.5, 55, 0.4],
+          [6, 53, 1.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Shut the filter over the ramp",
+          "module": "filter",
+          "why": "FREQUENCY low, following the keys so the top notes stay as open as the low ones.\n- Filter frequency 4.9 · 91 Hz\n- Resonance 1.5\n- Filter control (CONTROL under FILTER VCF) KB",
+          "set": {
+            "vcf.frequency": 4.9,
+            "vcf.resonance": 1.5,
+            "vcf.control": "kb"
+          }
+        },
+        {
+          "title": "Open it with the breath",
+          "module": "env",
+          "why": "AD SWEEP to the ⋀ side, a short attack, and HOLD ON so the filter stays open with the key.\n- AD sweep −2.6 · up 2.4 oct\n- AD attack 3.8 · 110 ms\n- AD decay 5.1 · 300 ms\n- AD mode HOLD ON\n- Listen for: the note opening as it starts, then holding its colour.",
+          "set": {
+            "vcf.ad_sweep": -2.6,
+            "vcfad.attack": 3.8,
+            "vcfad.decay": 5.1,
+            "vcfad.mode": "hold"
+          }
+        },
+        {
+          "title": "Bring the loudness up with it",
+          "module": "env",
+          "why": "A slight attack and a short release.\n- Attack 2.9 · 71 ms\n- Release 4.2 · 200 ms",
+          "set": {
+            "adsr.attack": 2.9,
+            "adsr.release": 4.2
+          }
+        },
+        {
+          "title": "Add a little vibrato",
+          "module": "mod",
+          "why": "The slow oscillator’s sine on the pitch, only just enough to hear.\n- Vibrato (the ∿ under PITCH CONTROL) 0.3\n- Slow oscillator speed 7.6 · 4.96 Hz",
+          "set": {
+            "vco.mod_sine": 0.3,
+            "lfo.speed": 7.6
+          }
+        }
+      ],
+      "context": {
+        "vcfad.mode": "In this sound: on HOLD ON, so the AD works like an attack and a release."
+      },
+      "tweaks": [
+        {
+          "id": "vcfad.mode",
+          "try": "Move AD to SINGLE SHOT",
+          "hear": "A bright start that falls dull: a muted stab."
+        },
+        {
+          "id": "vcfad.attack",
+          "try": "Turn the AD’s A up to 6",
+          "hear": "A slow swell."
+        }
+      ]
+    },
+    {
+      "id": "t2k-zap-tom",
+      "name": "Zap Tom",
+      "ref": "The ADSR sent to the pitch as well as the loudness, the usual way to a synth tom",
+      "artist": "Various",
+      "tags": ["perc", "drums", "80s"],
+      "level": 1,
+      "blurb": "A falling, electronic tom: tight at the bottom, a laser at the top.",
+      "how": "A drum skin is tightest when it is hit, so its pitch falls as it rings. The ADSR already shapes the loudness, and the knob marked ADSR sends the same curve to the pitch, so both fall together. A triangle has the drum’s plain tone, and a little noise is the stick.",
+      "phrase": {
+        "bpm": 110,
+        "loop": true,
+        "steps": [
+          [0, 48, 0.4],
+          [0.75, 48, 0.2],
+          [1, 45, 0.4],
+          [2, 41, 0.4],
+          [2.5, 41, 0.2],
+          [3, 36, 0.6]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Start from a triangle",
+          "module": "osc",
+          "why": "The ramp with SHAPE at 10 is a triangle, close to the tone of a drum.\n- Shape 10",
+          "set": {
+            "vco.shape": 10
+          }
+        },
+        {
+          "title": "Let it ring and stop",
+          "module": "env",
+          "why": "No sustain and a decay of about half a second, the same after you let go.\n- Decay 6 · 580 ms\n- Sustain 0 · 0 %\n- Release 6 · 580 ms",
+          "set": {
+            "adsr.decay": 6,
+            "adsr.sustain": 0,
+            "adsr.release": 6
+          }
+        },
+        {
+          "title": "Drop the pitch with it",
+          "module": "mod",
+          "why": "ADSR up a quarter of the way: the pitch starts an octave or so high and falls as the drum dies.\n- ADSR to pitch 2.5\n- Listen for: a “dooom” instead of a plain note.",
+          "set": {
+            "vco.mod_adsr": 2.5
+          }
+        },
+        {
+          "title": "Hit it with a stick",
+          "module": "mixer",
+          "why": "Noise beside the triangle, with the filter closing on it straight after the hit.\n- Noise level 5\n- Filter frequency 6.2 · 302 Hz\n- AD sweep −3 · up 2.8 oct\n- AD decay 3.6 · 120 ms",
+          "set": {
+            "noise.level": 5,
+            "vcf.frequency": 6.2,
+            "vcf.ad_sweep": -3,
+            "vcfad.decay": 3.6
+          }
+        }
+      ],
+      "context": {
+        "vco.mod_adsr": "In this sound: how far the drum falls."
+      },
+      "tweaks": [
+        {
+          "id": "vco.mod_adsr",
+          "try": "Turn ADSR up to 9",
+          "hear": "A laser gun."
+        },
+        {
+          "id": "noise.level",
+          "try": "Turn the noise LEVEL up to 9",
+          "hear": "Something nearer a snare."
+        }
+      ]
+    },
+    {
+      "id": "t2k-steam-engine",
+      "name": "Steam Engine",
+      "ref": "REPEAT on ON: noise in puffs, with nobody at the keys",
+      "artist": "Sound effects",
+      "tags": ["fx", "noise", "70s"],
+      "level": 2,
+      "blurb": "A locomotive that starts by itself and changes speed with one knob.",
+      "how": "With REPEAT on ON the slow oscillator plays both envelopes over and over, key or no key. Each one lets out a puff of noise, and the AD opens the filter for the chuff at its front. SPEED is the regulator.",
+      "phrase": {
+        "bpm": 90,
+        "loop": true,
+        "steps": [[0, 48, 7.8]]
+      },
+      "steps": [
+        {
+          "title": "Swap the oscillator for noise",
+          "module": "mixer",
+          "why": "The oscillator’s LEVEL to 0 and the noise up.\n- Oscillator level 0\n- Noise level 10",
+          "set": {
+            "vco.level": 0,
+            "noise.level": 10
+          }
+        },
+        {
+          "title": "Let it puff by itself",
+          "module": "env",
+          "why": "REPEAT to ON, at about three puffs a second, each with a soft front and a short tail.\n- Repeat ON\n- Slow oscillator speed 6.7 · 2.94 Hz\n- Attack 1.5 · 31 ms\n- Decay 4.9 · 300 ms\n- Sustain 4 · 40 %\n- Release 4.6 · 250 ms\n- Listen for: the engine running with your hands off the keys.",
+          "set": {
+            "rpt.mode": "on",
+            "lfo.speed": 6.7,
+            "adsr.attack": 1.5,
+            "adsr.decay": 4.9,
+            "adsr.sustain": 4,
+            "adsr.release": 4.6
+          }
+        },
+        {
+          "title": "Shape the chuff",
+          "module": "filter",
+          "why": "FREQUENCY part way down, and AD SWEEP opening it at the start of each puff.\n- Filter frequency 7.6 · 1.1 kHz\n- Resonance 3.5\n- AD sweep −2.4 · up 2.2 oct\n- AD decay 4.1 · 160 ms",
+          "set": {
+            "vcf.frequency": 7.6,
+            "vcf.resonance": 3.5,
+            "vcf.ad_sweep": -2.4,
+            "vcfad.decay": 4.1
+          }
+        }
+      ],
+      "context": {
+        "lfo.speed": "In this sound: the regulator. Turn it slowly and the train pulls away."
+      },
+      "tweaks": [
+        {
+          "id": "lfo.speed",
+          "try": "Turn SPEED from 3 up to 9",
+          "hear": "The train leave the station."
+        },
+        {
+          "id": "rpt.mode",
+          "try": "Move REPEAT to KB GATE",
+          "hear": "It run only while you hold a key."
+        }
+      ]
+    },
+    {
+      "id": "t2k-storm-wind",
+      "name": "Storm Wind",
+      "ref": "Noise through the band-pass filter, moved at random",
+      "artist": "Sound effects",
+      "tags": ["wind", "fx", "noise"],
+      "level": 1,
+      "blurb": "Wind round the corner of a house, with a whistle in the gusts.",
+      "how": "Noise has every pitch in it at once. The band-pass filter keeps a narrow band, and resonance makes that band whistle. The slow oscillator’s sine moves the band up and down over several seconds, which the ear takes for gusts.",
+      "phrase": {
+        "bpm": 60,
+        "loop": true,
+        "steps": [[0, 60, 11]]
+      },
+      "steps": [
+        {
+          "title": "Only noise",
+          "module": "mixer",
+          "why": "The oscillator off and the noise right up.\n- Oscillator level 0\n- Noise level 10",
+          "set": {
+            "vco.level": 0,
+            "noise.level": 10
+          }
+        },
+        {
+          "title": "Keep a narrow band of it",
+          "module": "filter",
+          "why": "SHAPE on BP, FREQUENCY in the middle and RESONANCE high enough to whistle.\n- Filter shape (SHAPE under FILTER VCF) BP\n- Filter frequency 7 · 631 Hz\n- Resonance 8.4\n- Listen for: the hiss turning into a howl.",
+          "set": {
+            "vcf.shape": "bp",
+            "vcf.frequency": 7,
+            "vcf.resonance": 8.4
+          }
+        },
+        {
+          "title": "Make it gust",
+          "module": "lfo",
+          "why": "∿ SWEEP well up, with the slow oscillator at about one cycle in five seconds.\n- Filter sweep (∿ SWEEP) 9\n- Slow oscillator speed 2.1 · 0.20 Hz",
+          "set": {
+            "vcf.sweep": 9,
+            "lfo.speed": 2.1
+          }
+        },
+        {
+          "title": "Let it rise and die away",
+          "module": "env",
+          "why": "A slow attack and release.\n- Attack 7.6 · 1.2 s\n- Release 8.7 · 2.9 s",
+          "set": {
+            "adsr.attack": 7.6,
+            "adsr.release": 8.7
+          }
+        }
+      ],
+      "context": {
+        "vcf.resonance": "In this sound: how much the wind whistles."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.frequency",
+          "try": "Turn FREQUENCY slowly by hand",
+          "hear": "You play the wind."
+        },
+        {
+          "id": "vcf.control",
+          "try": "Move CONTROL to RANDOM and SPEED up to 6",
+          "hear": "A broken, gusty flutter."
+        }
+      ]
+    }
+  ]
+}

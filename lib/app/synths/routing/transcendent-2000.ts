@@ -1,0 +1,298 @@
+/**
+ * Powertran Transcendent 2000 signal routing, projected from its spec
+ * (`.context/app/synth-data/transcendent-2000/transcendent-2000.synth.json`, 0.13.0). Block ids are the spec's module
+ * ids and edge ids its connection ids.
+ */
+import type { RoutingWhen, SynthRouting } from '@/lib/app/synths/contract';
+
+const repeating: RoutingWhen = { id: 'rpt.mode', in: ['on', 'kb_gate'] };
+const npd: RoutingWhen = { id: 'kbd.npd', eq: 'npd' };
+
+export const routing: SynthRouting = {
+  synth: 'transcendent-2000',
+  out: 'out',
+  blocks: [
+    {
+      id: 'kbd',
+      name: 'Keyboard',
+      module: 'glide',
+      description:
+        'The keys, one note at a time: the highest one held. They send a pitch voltage and a gate, and PITCH BEND adds to the pitch.',
+      specs: [
+        { label: 'Keys', value: '37' },
+        { label: 'Priority', value: 'highest note' },
+        { label: 'Pitch bend', value: 'about half an octave either way' },
+      ],
+      controls: ['kbd.pitch_bend'],
+      meter: 'gate',
+      symbol: 'pitch',
+    },
+    {
+      id: 'ksh',
+      name: 'Pitch memory',
+      module: 'glide',
+      description:
+        'Holds the pitch of the last key, and slides to the next with PORTAMENTO. With CONTROL on OSC it reads the keys only on each cycle of the slow oscillator, so the slide goes in steps.',
+      controls: ['kbd.portamento', 'ksh.control'],
+      passes: true,
+      symbol: 'pitch',
+    },
+    {
+      id: 'npd',
+      name: 'New pitch detector',
+      module: 'env',
+      description:
+        'Notices when a new note is played while another is still held, and starts both envelopes again.',
+      controls: ['kbd.npd'],
+      passes: true,
+      symbol: 'util',
+    },
+    {
+      id: 'lfo',
+      name: 'Slow oscillator',
+      module: 'lfo',
+      description:
+        'A sine and a square from one speed. The sine sweeps the pitch, the shape and the filter; the square makes trills and is the clock for the random steps, the stepped glide and REPEAT.',
+      specs: [{ label: 'Range', value: '0.06 to 20 Hz' }],
+      controls: ['lfo.speed'],
+      meter: 'lfo',
+    },
+    {
+      id: 'noise',
+      name: 'Noise',
+      module: 'mixer',
+      description: 'A digital pseudo-random noise source, for the filter and the random steps.',
+      controls: ['noise.level'],
+      symbol: 'noise',
+    },
+    {
+      id: 'nsh',
+      name: 'Random steps',
+      module: 'mod',
+      description: 'Takes a new random value from the noise on every cycle of the slow oscillator.',
+      passes: true,
+      symbol: 'mod',
+    },
+    {
+      id: 'vco',
+      name: 'Oscillator',
+      module: 'osc',
+      description:
+        'The one oscillator: a ramp that SHAPE bends into a triangle, or a square that it narrows to a thin pulse.',
+      specs: [
+        { label: 'Waves', value: 'ramp to triangle, square to pulse' },
+        { label: 'Transpose', value: 'two octaves down or up' },
+      ],
+      controls: [
+        'vco.waveform',
+        'vco.shape',
+        'vco.shape_mod',
+        'vco.level',
+        'vco.transpose',
+        'vco.mod_noise_sh',
+        'vco.mod_adsr',
+        'vco.mod_sine',
+        'vco.mod_square',
+      ],
+      meter: 'osc1',
+    },
+    {
+      id: 'mix',
+      name: 'Mixer',
+      module: 'mixer',
+      description:
+        'Adds the oscillator, the noise and whatever is plugged into VCF AUDIO IN, on their way to the filter.',
+      passes: true,
+    },
+    {
+      id: 'vcf',
+      name: 'Filter',
+      module: 'filter',
+      description:
+        'A state-variable filter, low-pass or band-pass, that turns into a sine oscillator with RESONANCE at the top.',
+      specs: [
+        { label: 'Slope', value: '12 dB per octave' },
+        { label: 'Range', value: '1 Hz to 10 kHz' },
+      ],
+      controls: [
+        'vcf.frequency',
+        'vcf.resonance',
+        'vcf.sweep',
+        'vcf.ad_sweep',
+        'vcf.control',
+        'vcf.shape',
+      ],
+      passes: true,
+      makes: { id: 'vcf.resonance', from: 9.5 },
+    },
+    {
+      id: 'vcfad',
+      name: 'AD',
+      module: 'env',
+      description:
+        'The filter’s own envelope: a rise and a fall, or with HOLD ON a rise that waits for you to let go.',
+      controls: ['vcfad.attack', 'vcfad.decay', 'vcfad.mode'],
+      meter: 'env1',
+      stages: { attack: 'vcfad.attack', decay: 'vcfad.decay', release: 'vcfad.decay' },
+    },
+    {
+      id: 'rpt',
+      name: 'Repeat',
+      module: 'env',
+      description:
+        'Decides what starts the envelopes: the keys, the slow oscillator while a key is held, or the slow oscillator all the time.',
+      controls: ['rpt.mode'],
+      passes: true,
+      symbol: 'util',
+    },
+    {
+      id: 'adsr',
+      name: 'ADSR',
+      module: 'env',
+      description:
+        'The envelope that shapes the loudness of each note. It can also bend the pitch.',
+      controls: ['adsr.attack', 'adsr.decay', 'adsr.sustain', 'adsr.release'],
+      meter: 'env2',
+      stages: {
+        attack: 'adsr.attack',
+        decay: 'adsr.decay',
+        sustain: 'adsr.sustain',
+        release: 'adsr.release',
+      },
+    },
+    {
+      id: 'vca',
+      name: 'VCA',
+      module: 'amp',
+      description:
+        'The amplifier that lets each note through, following the ADSR. BYPASS holds it open.',
+      controls: ['vca.bypass'],
+      passes: true,
+    },
+    {
+      id: 'out',
+      name: 'Output',
+      module: 'out',
+      description: 'HIGH OUT, at line level, and LOW OUT, about ten times quieter.',
+      passes: true,
+    },
+  ],
+  edges: [
+    { id: 'c01', from: 'kbd', to: 'ksh', signal: 'cv', label: 'pitch' },
+    {
+      id: 'c03',
+      from: 'lfo',
+      to: 'ksh',
+      signal: 'gate',
+      label: 'clock',
+      when: { id: 'ksh.control', eq: 'osc' },
+    },
+    { id: 'c04', from: 'ksh', to: 'vco', signal: 'cv', label: 'pitch' },
+    {
+      id: 'c05',
+      from: 'kbd',
+      to: 'vco',
+      signal: 'cv',
+      label: 'pitch bend',
+      levels: [{ id: 'kbd.pitch_bend', off: 0 }],
+    },
+    {
+      id: 'c06',
+      from: 'nsh',
+      to: 'vco',
+      signal: 'cv',
+      label: 'pitch',
+      levels: ['vco.mod_noise_sh'],
+    },
+    { id: 'c07', from: 'adsr', to: 'vco', signal: 'cv', label: 'pitch', levels: ['vco.mod_adsr'] },
+    {
+      id: 'c08',
+      from: 'lfo',
+      to: 'vco',
+      signal: 'cv',
+      label: 'vibrato',
+      levels: ['vco.mod_sine'],
+    },
+    { id: 'c09', from: 'lfo', to: 'vco', signal: 'cv', label: 'trill', levels: ['vco.mod_square'] },
+    { id: 'c10', from: 'lfo', to: 'vco', signal: 'cv', label: 'shape', levels: ['vco.shape_mod'] },
+    { id: 'c11', from: 'noise', to: 'nsh', signal: 'cv' },
+    { id: 'c12', from: 'lfo', to: 'nsh', signal: 'gate', label: 'clock' },
+    { id: 'c14', from: 'kbd', to: 'npd', signal: 'gate', when: npd },
+    {
+      id: 'c15',
+      from: 'vco',
+      to: 'mix',
+      signal: 'audio',
+      levels: [{ id: 'vco.level', pow: 1.7 }],
+    },
+    {
+      id: 'c16',
+      from: 'noise',
+      to: 'mix',
+      signal: 'audio',
+      levels: [{ id: 'noise.level', pow: 1.7 }],
+    },
+    { id: 'c17', from: 'mix', to: 'vcf', signal: 'audio' },
+    {
+      id: 'c18',
+      from: 'ksh',
+      to: 'vcf',
+      signal: 'cv',
+      label: 'cutoff',
+      when: { id: 'vcf.control', eq: 'kb' },
+    },
+    {
+      id: 'c19',
+      from: 'nsh',
+      to: 'vcf',
+      signal: 'cv',
+      label: 'cutoff',
+      when: { id: 'vcf.control', eq: 'random' },
+    },
+    { id: 'c20', from: 'lfo', to: 'vcf', signal: 'cv', label: 'cutoff', levels: ['vcf.sweep'] },
+    {
+      id: 'c21',
+      from: 'vcfad',
+      to: 'vcf',
+      signal: 'cv',
+      label: 'cutoff',
+      levels: [{ id: 'vcf.ad_sweep', off: 0 }],
+    },
+    { id: 'c22', from: 'vcf', to: 'vca', signal: 'audio' },
+    {
+      id: 'c24',
+      from: 'kbd',
+      to: 'rpt',
+      signal: 'gate',
+      when: { id: 'rpt.mode', in: ['norm', 'kb_gate'] },
+    },
+    { id: 'c25', from: 'lfo', to: 'rpt', signal: 'gate', label: 'clock', when: repeating },
+    { id: 'c26', from: 'rpt', to: 'vcfad', signal: 'gate' },
+    { id: 'c27', from: 'rpt', to: 'adsr', signal: 'gate' },
+    { id: 'c28', from: 'npd', to: 'vcfad', signal: 'gate', label: 'restart', when: npd },
+    { id: 'c29', from: 'npd', to: 'adsr', signal: 'gate', label: 'restart', when: npd },
+    {
+      id: 'c30',
+      from: 'adsr',
+      to: 'vca',
+      signal: 'cv',
+      label: 'loudness',
+      when: { id: 'vca.bypass', eq: 'adsr' },
+    },
+    { id: 'c31', from: 'vca', to: 'out', signal: 'audio' },
+  ],
+  jacks: {
+    'j.pedal': 'vcf',
+    'j.ext_vc': 'vco',
+    'j.ext_gate': 'kbd',
+    'j.vcf_audio_in': 'mix',
+    'j.low_out': 'out',
+    'j.high_out': 'out',
+  },
+  audioJacks: ['j.vcf_audio_in', 'j.low_out', 'j.high_out'],
+  omitted: {
+    c02: 'The key’s gate that makes the pitch memory read a new key: drawn as the pitch it reads.',
+    c13: 'Drawn with the gate, on one line into the new pitch detector.',
+    c23: 'The band-pass output is drawn with the low-pass, on one line: SHAPE picks between them.',
+  },
+};
