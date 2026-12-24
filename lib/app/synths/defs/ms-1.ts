@@ -515,17 +515,14 @@ const areas: Area[] = [
     keywords:
       'tempo gate length swing hold rest reset accent arp pattern bank shift page play stop rec location kybd step order',
     rects: [B(208, 701)],
-    help: 'A 32-step sequencer with 64 patterns, and an arpeggiator with eight orders, both at TEMPO. Here the buttons work the app’s sequencer; ARP, STEP ►, HOLD and ACCENT also work the synth.',
+    help: 'A 32-step sequencer with 64 patterns, and an arpeggiator with eight orders, both at TEMPO. Here PLAY/STOP, REC and the eight steps work the app’s sequencer, and ARP, STEP ►, HOLD and ACCENT the synth.',
   },
 ];
 
+// HOLD, ACCENT and STEP ► stay the synth's own: the sequencer would take their lamps and presses while it is open
 const seqButtons: Record<string, SeqButton> = {
   'seq.play': 'run',
   'seq.rec': 'record',
-  'kbd.hold': 'rest',
-  'kbd.accent': 'accent',
-  'seq.kybd': 'back',
-  'arp.order': 'next',
 };
 for (let i = 0; i < 8; i++) seqButtons[`seq.step${i + 1}`] = { step: i };
 

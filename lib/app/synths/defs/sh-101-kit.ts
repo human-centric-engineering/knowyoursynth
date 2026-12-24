@@ -16,7 +16,8 @@
  *   two bender sliders, as the SH-101's block diagram draws it.
  * - GATE + TRIG plays the last key pressed; GATE and LFO play the lowest.
  * - VCA on GATE is the key gate itself, so the LFO trigger mode, which chops the envelope's gate, leaves it alone.
- * - The arpeggiator and HOLD need `poly`, with one voice. Without them the voice stays bare.
+ * - The arpeggiator and HOLD need `poly`, with one voice. It is there whether they are on or not, since the engine drops
+ *   the keys held when a synth gains or loses it, and pressing HOLD must not cut the note it is to hold.
  * - CV IN and GATE IN take over from the keys, as a plug does on the hardware: the CV arrives through the slew and the
  *   gate through the multiple. EXT CLK IN steps the RANDOM modulator (the S/H), which is as far as it goes here.
  *
@@ -130,8 +131,8 @@ const ARP_MS1: Record<string, Arp> = {
   random: { mode: 'random', octaves: 1, from: 0 },
   up_2_plus_1oct: { mode: 'up', octaves: 2, from: 0 },
   down_2_plus_1oct: { mode: 'down', octaves: 2, from: 0 },
-  up_3_minus_1oct: { mode: 'up', octaves: 3, from: -1 },
-  down_3_minus_1oct: { mode: 'down', octaves: 3, from: -1 },
+  up_3_minus_1oct: { mode: 'up', octaves: 2, from: -1 },
+  down_3_minus_1oct: { mode: 'down', octaves: 2, from: -1 },
 };
 
 // ── Engine mapping ─────────────────────────────────────────────────────────
@@ -208,7 +209,10 @@ export function sh101Engine(v: ControlValues, ctx: EngineContext, variant: Varia
   // The envelope and the VCA
   const trigger = String(v['env.trigger']);
   const gated = v['vca.mode'] === 'gate';
-  if (gated) route(gateIn ? 'mult' : 'gate', 'amp', 1);
+  // A cable in GATE IN opens the VCA through envelope 2, whose gate has the hardware's 2.5 V threshold, so its voltage
+  // does not set the loudness. The LFO trigger mode chops that gate too, so there the cable opens the VCA directly: 1 at 10 V.
+  const gateEnv = gated && gateIn && trigger !== 'lfo';
+  if (gated && !gateEnv) route(gateIn ? 'mult' : 'gate', 'amp', gateIn ? 0.5 : 1);
   const d = decayS(num(v, 'env.decay'));
 
   const porta = String(v['porta.mode']);
@@ -252,9 +256,9 @@ export function sh101Engine(v: ControlValues, ctx: EngineContext, variant: Varia
       s: share('env.sustain'),
       r: decayS(num(v, 'env.release')),
     },
-    // unused: there is one envelope, and VCA GATE is the gate itself, routed above
+    // no second envelope on the panel: a plain gate, for GATE IN with the VCA on GATE
     env2: { a: 0.002, d: 0.05, s: 1, r: 0.004 },
-    vca: { envSrc: gated ? 'none' : 'env1', bias: 0 },
+    vca: { envSrc: gateEnv ? 'env2' : gated ? 'none' : 'env1', bias: 0 },
     lfo: {
       rate,
       mix: lfoMix,
@@ -274,16 +278,20 @@ export function sh101Engine(v: ControlValues, ctx: EngineContext, variant: Varia
     routes,
     normals: {
       ...(ms1 ? { extIn: 'preamp' } : {}),
-      ...(gateIn ? { gate1: 'mult' } : {}),
+      ...(gateIn ? { gate1: 'mult', gate2: 'mult' } : {}),
     },
     od: { on: false },
     delay: { on: false },
     sh: { rate: 5, glide: 0 },
     slew: { time: cvIn && porta === 'on' ? portaS(num(v, 'porta.time')) : 0 },
     att: [1, 1],
-    ...(arp || hold
-      ? { poly: { voices: 1, stack: 1, mono: true, ...(hold && !arp ? { hold: true } : {}) } }
-      : {}),
+    poly: {
+      voices: 1,
+      stack: 1,
+      mono: true,
+      hold: hold && !arp,
+      ...(gateIn ? { awake: true } : {}),
+    },
     ...(arp
       ? {
           arp: {
@@ -614,7 +622,7 @@ export function sh101Specs(variant: Variant): Record<string, ControlSpec> {
       module: 'mode',
       label: ms1 ? 'HOLD / REST' : 'HOLD',
       name: ms1 ? 'HOLD / REST' : 'HOLD',
-      help: `Keeps the note, or the arpeggio, going after you let go, at the sustain level: with SUSTAIN at 0 there is nothing to hold. ${ms1 ? 'While a pattern is being recorded it puts in a rest, as it does on the app’s sequencer.' : 'While a sequence is being loaded it joins notes together, which here you do on the app’s sequencer.'}`,
+      help: `Keeps the note, or the arpeggio, going after you let go, at the sustain level: with SUSTAIN at 0 there is nothing to hold. ${ms1 ? 'On the hardware it also puts in a rest while a pattern is being recorded, which here you do on the app’s sequencer.' : 'While a sequence is being loaded it joins notes together, which here you do on the app’s sequencer.'}`,
     },
   };
   if (ms1) addMs1(s);
@@ -722,7 +730,7 @@ function addMs1(s: Record<string, ControlSpec>): void {
     def: false,
     module: 'mode',
     label: 'RESET / ACCENT',
-    help: 'Accents every note while it is lit: the filter opens further, then falls back. A key struck hard is accented without it. On the hardware it also takes a running pattern back to step 1; on the app’s sequencer it accents the chosen step.',
+    help: 'Accents every note while it is lit: the filter opens further, then falls back. A key struck hard is accented without it. On the hardware it also takes a running pattern back to step 1, and accents a step while one is being recorded; here you do both on the app’s sequencer.',
   };
   s['arp.on'] = {
     kind: 'enum',
@@ -747,13 +755,13 @@ function addMs1(s: Record<string, ControlSpec>): void {
       { v: 'random', label: 'Random' },
       { v: 'up_2_plus_1oct', label: 'Up, 2 octaves' },
       { v: 'down_2_plus_1oct', label: 'Down, 2 octaves' },
-      { v: 'up_3_minus_1oct', label: 'Up, 3 octaves from 1 below' },
-      { v: 'down_3_minus_1oct', label: 'Down, 3 octaves to 1 below' },
+      { v: 'up_3_minus_1oct', label: 'Up, 2 octaves from 1 below' },
+      { v: 'down_3_minus_1oct', label: 'Down, 2 octaves to 1 below' },
     ],
     module: 'mode',
     label: 'STEP ►',
     name: 'Arpeggio order (STEP ►)',
-    help: 'Steps through the arpeggiator’s eight orders. The LOCATION lamps show which: 1 up, 2 down, 3 down and up, 4 random, 5 and 6 up and down over two octaves, 7 and 8 over three, starting an octave below. With the app’s sequencer open it moves to the next step instead.',
+    help: 'Steps through the arpeggiator’s eight orders. The LOCATION lamps show which: 1 up, 2 down, 3 down and up, 4 random, 5 and 6 up and down over two octaves, 7 and 8 the same an octave lower.',
   };
   s['seq.pattern'] = {
     ...button,
@@ -784,7 +792,7 @@ function addMs1(s: Record<string, ControlSpec>): void {
     ...button,
     label: '◄ KYBD',
     name: '◄ KYBD',
-    help: 'On the hardware it steps back through patterns and arpeggio orders, and with SHIFT picks the keyboard mode. Here it moves the app’s sequencer back a step; STEP ► goes round the arpeggio orders.',
+    help: 'On the hardware it steps back through patterns and arpeggio orders, and with SHIFT picks the keyboard mode. Not modelled here: STEP ► goes round the arpeggio orders.',
   };
   for (let i = 1; i <= 8; i++)
     s[`seq.step${i}`] = {

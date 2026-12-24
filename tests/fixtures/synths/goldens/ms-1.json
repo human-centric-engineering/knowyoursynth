@@ -187,6 +187,7 @@
         { "kbd": true, "level": 0, "mix": { "pulse": 1 }, "pw": 0.5, "semi": -12, "syncTo": -1 }
       ],
       "paraphonic": false,
+      "poly": { "hold": false, "mono": true, "stack": 1, "voices": 1 },
       "preamp": { "gain": 1 },
       "routes": [],
       "sh": { "glide": 0, "rate": 5 },
@@ -869,13 +870,11 @@
     },
     "arp.on=\"on\"": {
       "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": true },
-      "lfo": { "common": true, "keySync": false, "mix": { "tri": 1 }, "rate": 1.7320508075688776 },
-      "poly": { "mono": true, "stack": 1, "voices": 1 }
+      "lfo": { "common": true, "keySync": false, "mix": { "tri": 1 }, "rate": 1.7320508075688776 }
     },
     "arp.on=\"latched\"": {
       "arp": { "bpm": 120, "gate": 0.5, "hold": true, "mode": "up", "octaves": 1, "on": true },
-      "lfo": { "common": true, "keySync": false, "mix": { "tri": 1 }, "rate": 1.7320508075688776 },
-      "poly": { "mono": true, "stack": 1, "voices": 1 }
+      "lfo": { "common": true, "keySync": false, "mix": { "tri": 1 }, "rate": 1.7320508075688776 }
     },
     "seq.pattern=true": {},
     "seq.shift=true": {},
@@ -973,7 +972,10 @@
     "patched:j.velocity_out": {},
     "patched:j.gate_out": {},
     "patched:j.cv_out": {},
-    "patched:j.gate_in": { "normals": { "extIn": "preamp", "gate1": "mult" } },
+    "patched:j.gate_in": {
+      "normals": { "extIn": "preamp", "gate1": "mult", "gate2": "mult" },
+      "poly": { "awake": true, "hold": false, "mono": true, "stack": 1, "voices": 1 }
+    },
     "patched:j.cv_in": {
       "routes": [
         { "amt": -12, "dst": "pitchAll", "src": "kbd" },
@@ -987,7 +989,8 @@
     "patched:j.phones": {},
     "patched:j.output": {},
     "patched:*": {
-      "normals": { "extIn": "preamp", "gate1": "mult" },
+      "normals": { "extIn": "preamp", "gate1": "mult", "gate2": "mult" },
+      "poly": { "awake": true, "hold": false, "mono": true, "stack": 1, "voices": 1 },
       "routes": [
         { "amt": -12, "dst": "pitchAll", "src": "kbd" },
         { "amt": 12, "dst": "pitchAll", "src": "slew" }
@@ -1597,14 +1600,7 @@
         { "amt": 1, "dst": "cutoff", "src": "slew" }
       ]
     },
-    "patched:* vca.mode=\"gate\"": {
-      "routes": [
-        { "amt": -12, "dst": "pitchAll", "src": "kbd" },
-        { "amt": 12, "dst": "pitchAll", "src": "slew" },
-        { "amt": 1, "dst": "amp", "src": "mult" }
-      ],
-      "vca": { "bias": 0, "envSrc": "none" }
-    },
+    "patched:* vca.mode=\"gate\"": { "vca": { "bias": 0, "envSrc": "env2" } },
     "patched:* env.trigger=\"gate\"": {
       "keyPriority": "low",
       "trig": { "drone": false, "repeat": false, "retrig": false }
@@ -1706,7 +1702,9 @@
     "patched:* seq.tempo=5": {},
     "patched:* seq.tempo=7.5": {},
     "patched:* seq.tempo=10": {},
-    "patched:* kbd.hold=true": { "poly": { "hold": true, "mono": true, "stack": 1, "voices": 1 } },
+    "patched:* kbd.hold=true": {
+      "poly": { "awake": true, "hold": true, "mono": true, "stack": 1, "voices": 1 }
+    },
     "patched:* kbd.accent=true": {
       "acid": {
         "amp": 0,

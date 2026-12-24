@@ -4704,6 +4704,8 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       voice(0);
     }
     if (!(p.arp && p.arp.on) && arpRun) arpStop();
+    // the latch let go: the arpeggio keeps only the keys still down
+    if (p.arp && p.arp.on && !p.arp.hold) arpNotes = arpNotes.filter((k) => keys.includes(k));
     // the arpeggio now takes only the keys below a split: those from it up leave it, to be played as keys again
     if (arpBelow()) {
       arpNotes = arpNotes.filter((k) => k < split!);

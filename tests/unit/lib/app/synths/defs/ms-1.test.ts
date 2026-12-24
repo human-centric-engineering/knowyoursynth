@@ -120,8 +120,8 @@ describe('MS-1 arpeggiator', () => {
     ['random', 'random', 1, 0],
     ['up_2_plus_1oct', 'up', 2, 0],
     ['down_2_plus_1oct', 'down', 2, 0],
-    ['up_3_minus_1oct', 'up', 3, -12],
-    ['down_3_minus_1oct', 'down', 3, -12],
+    ['up_3_minus_1oct', 'up', 2, -12],
+    ['down_3_minus_1oct', 'down', 2, -12],
   ])(
     'order %s goes %s over %d octaves, starting %d semitones from the keys',
     (o, mode, oct, st) => {
@@ -160,11 +160,14 @@ describe('MS-1 panel', () => {
     expect(ms1.seqButtons).toMatchObject({
       'seq.play': 'run',
       'seq.rec': 'record',
-      'kbd.hold': 'rest',
-      'kbd.accent': 'accent',
       'seq.step1': { step: 0 },
       'seq.step8': { step: 7 },
     });
+  });
+
+  it('keeps every button that changes the sound out of the sequencer’s hands', () => {
+    const ui = new Set(ms1.controls.filter((c) => c.ui).map((c) => c.id));
+    expect(Object.keys(ms1.seqButtons ?? {}).filter((id) => !ui.has(id))).toEqual([]);
   });
 
   it('tags the maker’s marks as brand', () => {

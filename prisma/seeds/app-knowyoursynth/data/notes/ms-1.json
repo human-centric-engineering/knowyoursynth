@@ -27,7 +27,7 @@
     },
     {
       "target": "arp.order",
-      "text": "Four orders are the usual ones and four climb or fall over two or three octaves, so three keys can make a run of nine notes. The LOCATION lamps show which you are on."
+      "text": "Four orders are the usual ones and four climb or fall over two octaves, so three keys can make a run of six notes. The LOCATION lamps show which you are on."
     },
     {
       "target": "porta.mode",
@@ -51,7 +51,7 @@
     "items": [
       {
         "title": "Playing it from the keys",
-        "text": "The app’s keyboard plays the synth, the pitch wheel is the bender lever moved sideways and the mod wheel is the lever pushed. PLAY/STOP and REC work the app’s sequencer, the eight step buttons choose its steps, HOLD / REST puts in a rest and RESET / ACCENT an accent."
+        "text": "The app’s keyboard plays the synth, the pitch wheel is the bender lever moved sideways and the mod wheel is the lever pushed. PLAY/STOP and REC work the app’s sequencer, and the eight step buttons choose its steps. HOLD, ACCENT and STEP ► work the synth, so rests and accents go in on the app’s sequencer."
       },
       {
         "title": "What is not modelled",

@@ -14,6 +14,7 @@ import { describe, expect, it } from 'vitest';
 import type { CablePair, ControlValues, EngineContext } from '@/lib/app/synths/contract';
 import sh101 from '@/lib/app/synths/defs/sh-101';
 import { engineOf } from '@/lib/app/synths/lib/predict';
+import type { SynthMessage } from '@/lib/app/synths/audio/dsp-core';
 import { allFinite, render, rms, type Timed } from '@/tests/unit/lib/app/synths/audio/render';
 
 const CTX: EngineContext = { wheel: 0, patched: {} };
@@ -87,8 +88,8 @@ describe('SH-101 at the init patch', () => {
     expect(p.routes).toEqual([]);
   });
 
-  it('is one bare voice shaped by its one envelope, the last key first', () => {
-    expect(p.poly).toBeUndefined();
+  it('is one voice shaped by its one envelope, the last key first', () => {
+    expect(p.poly).toEqual({ voices: 1, stack: 1, mono: true, hold: false });
     expect(p.arp).toBeUndefined();
     expect(p.vca).toEqual({ envSrc: 'env1', bias: 0 });
     expect(p.trig).toEqual({ retrig: true, drone: false, repeat: false });
@@ -314,7 +315,46 @@ describe('SH-101 arpeggio and HOLD', () => {
   });
 });
 
+describe('SH-101 HOLD, pressed while playing', () => {
+  const params = (set: ControlValues): SynthMessage => ({
+    type: 'params',
+    p: engineOf(sh101, { ...sh101.init, ...set }, [], 0),
+  });
+
+  it('takes hold of the note that is down, and lets it go when pressed again', () => {
+    const b = play(
+      {},
+      [on(60), [SR / 4, params({ 'kbd.hold': true })], off(60, SR / 2), [SR, params({})]],
+      [],
+      2 * SR
+    );
+    expect(rms(b.subarray(SR / 2 + 4800, SR))).toBeGreaterThan(0.05);
+    expect(rms(b.subarray(1.5 * SR))).toBeLessThan(1e-3);
+  });
+
+  it('stops an arpeggio it was holding once no key is down', () => {
+    const arp = { 'arp.mode': 'up', 'lfo.rate': 8 };
+    const b = play(
+      { ...arp, 'kbd.hold': true },
+      [on(60), on(64), off(60, SR / 4), off(64, SR / 4), [SR, params(arp)]],
+      [],
+      2 * SR
+    );
+    expect(rms(b.subarray(SR / 2, SR))).toBeGreaterThan(0.03);
+    expect(rms(b.subarray(1.5 * SR))).toBeLessThan(1e-3);
+  });
+});
+
 describe('SH-101 sockets', () => {
+  it('is as loud from GATE IN as from the keys with the VCA on GATE', () => {
+    const steady = (b: Float32Array) => rms(b.subarray(SR / 4));
+    const cable: CablePair[] = [['j.gate_out', 'j.gate_in']];
+    for (const trigger of ['gate_trig', 'lfo']) {
+      const set = { 'vca.mode': 'gate', 'env.trigger': trigger };
+      expect(steady(play(set, [on(60)], cable))).toBeCloseTo(steady(play(set)), 2);
+    }
+  });
+
   it('CV IN takes the pitch from the keys, and GATE IN the gate', () => {
     // the keyboard's own CV back in: the same note, whatever plays it
     near(pitch(play({}, [on(67)], [['j.cv_out', 'j.cv_in']])), 392);

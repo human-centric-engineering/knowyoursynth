@@ -361,12 +361,12 @@
     {
       "id": "ms1-latched-octaves",
       "name": "Latched Octave Run",
-      "ref": "The MS-1’s arpeggiator pressed twice, climbing over three octaves while your hands are on the sliders",
+      "ref": "The MS-1’s arpeggiator pressed twice, climbing two octaves while your hands are on the sliders",
       "artist": "Trance",
       "tags": ["seq", "arp", "90s"],
       "level": 2,
       "blurb": "A chord that goes on climbing by itself while the filter sweeps over it.",
-      "how": "The SH-101’s arpeggiator plays the keys you hold and no others. The MS-1’s order 7 starts an octave below them and climbs over three octaves, so three keys make a nine-note run. A second press of ARP latches it, and a slow modulator then has time to sweep across many notes, because the arpeggio runs at TEMPO and not at the LFO’s speed.",
+      "how": "The SH-101’s arpeggiator plays the keys you hold and no others. The MS-1’s order 7 starts an octave below them and climbs over two octaves, so three keys make a six-note run. A second press of ARP latches it, and a slow modulator then has time to sweep across many notes, because the arpeggio runs at TEMPO and not at the LFO’s speed.",
       "phrase": {
         "bpm": 132,
         "loop": true,
@@ -380,7 +380,7 @@
         {
           "title": "Latch a chord",
           "module": "mode",
-          "why": "ARP pressed twice, and STEP ► pressed until lamp 7 lights.\n- ARP Latched\n- Arpeggio order (STEP ►) Up, 3 octaves from 1 below\n- TEMPO / GATE LENGTH 7 · 133 BPM\n- Listen for: three keys turning into a climb of nine notes.",
+          "why": "ARP pressed twice, and STEP ► pressed until lamp 7 lights.\n- ARP Latched\n- Arpeggio order (STEP ►) Up, 2 octaves from 1 below\n- TEMPO / GATE LENGTH 7 · 133 BPM\n- Listen for: three keys turning into a climb of six notes.",
           "set": {
             "arp.on": "latched",
             "arp.order": "up_3_minus_1oct",
