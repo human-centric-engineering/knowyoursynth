@@ -1,0 +1,56 @@
+{
+  "synth": "transcendent-2000",
+  "title": "A synthesizer from a magazine",
+  "intro": "Tim Orr had worked for EMS, the London company behind the VCS3, when he designed the Transcendent 2000 for the British magazine Electronics Today International. The magazine printed every circuit in July and August 1978, and Powertran, in Andover, sold the parts as a kit for £186.50 plus VAT. So every one was built by its owner, on one large circuit board that carries all the knobs and switches.",
+  "timeline": [
+    {
+      "year": "1969",
+      "name": "EMS VCS3",
+      "text": "The first synthesizer from EMS, where Tim Orr later worked. It is patched with pins in a matrix; the Transcendent 2000 is wired inside, and switches choose between the routes."
+    },
+    {
+      "year": "1978",
+      "name": "Powertran Transcendent 2000",
+      "tag": "This synth",
+      "text": "One oscillator whose waves bend from ramp to triangle and square to pulse, a low-pass and band-pass filter with an envelope of its own, an ADSR that can repeat by itself, and 37 keys."
+    },
+    {
+      "year": "1979",
+      "name": "Unknown Pleasures",
+      "text": "Joy Division’s first album, produced by Martin Hannett. Peter Hook has recalled Bernard Sumner’s kit-built Transcendent 2000 on it, above all on “I Remember Nothing”."
+    },
+    {
+      "year": "1979",
+      "name": "Powertran Transcendent DPX",
+      "text": "A later kit: a five-octave keyboard with piano, string and brass sounds, all keys sounding at once."
+    },
+    {
+      "year": "1980–81",
+      "name": "Powertran Transcendent Polysynth",
+      "text": "Tim Orr’s polyphonic design, printed in Electronics Today International from December 1980 to March 1981 and sold by Powertran as a kit or ready built."
+    },
+    {
+      "year": "2022",
+      "name": "Transcendent 2000 for Reason",
+      "text": "A software version by Jiggery-Pokery Sound, for the Reason music program."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "EMS VCS3",
+      "years": "1969",
+      "text": "From the company Tim Orr had worked for, also in the app. It has three oscillators and patches anything to anything, where this has one and a fixed path."
+    },
+    {
+      "name": "EDP Wasp",
+      "years": "1978",
+      "text": "The other cheap British synth of the same year, bought ready made. It has two digital oscillators, a filter that also offers band-pass, and keys you touch instead of press. Behringer’s version is in the app."
+    },
+    {
+      "name": "Powertran Transcendent Polysynth",
+      "years": "1980–81",
+      "text": "The polyphonic kit that followed, from the same designer, magazine and supplier."
+    }
+  ],
+  "note": "Accounts differ on whose Transcendent 2000 is on Unknown Pleasures: some say Bernard Sumner’s, some Martin Hannett’s. Many surviving ones have been modified by their owners."
+}

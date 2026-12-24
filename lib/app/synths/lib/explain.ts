@@ -102,6 +102,7 @@ const SIGNAL_NAMES: Record<string, string | undefined> = {
   ptnSub1: 'the sub of Oscillator 1',
   ptnSub2: 'the sub of Oscillator 2',
   lfo2Sq: 'the square LFO 2',
+  lfoSh: 'the LFO’s sample and hold',
   mtSum: 'both filters together',
   mtVca1: 'VCA 1',
   mtVca2: 'VCA 2',
@@ -942,6 +943,7 @@ const lfoShape = (ctx: Ctx, vroot: string): string => {
   if (root === 'lfoSq' || root === 'lfo2Sq') return 'sq';
   if (root === 'lfoSine' || root === 'vib') return 'sine';
   if (root === 'lfoSaw') return 'saw';
+  if (root === 'lfoSh') return 'sh';
   const ow = OSC_OUT.exec(root);
   if (ow) return OSC_OUT_SHAPE[ow[2]];
   const mix: Record<string, number | undefined> = { ...lfoOf(ctx.ep, root).mix };
@@ -991,7 +993,7 @@ function liveSource(ctx: Ctx, leaf: Leaf): string {
   const slow = freeOscHz(ctx, r);
   if (slow != null && slow < 20)
     return `${sigName(def, r)}, running as a slow modulation source at ${fmtHz(slow)}`;
-  if (r === 'lfoTri' || r === 'lfoSq' || r === 'lfoSine' || r === 'lfoSaw')
+  if (r === 'lfoTri' || r === 'lfoSq' || r === 'lfoSine' || r === 'lfoSaw' || r === 'lfoSh')
     return `${sigName(def, r)} (${fmtHz(ep.lfo.rate)})`;
   if (r === 'vib' && carried(ep, r) !== r) {
     // a carried utility fed from the vibrato itself comes back here: the engine plays it as a loop, one sample late

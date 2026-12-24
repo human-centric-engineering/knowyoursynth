@@ -83,6 +83,7 @@ describe('nativeSynthProblems', () => {
       'native synth matriarch is not registered',
       'native synth sh-101 is not registered',
       'native synth ms-1 is not registered',
+      'native synth transcendent-2000 is not registered',
     ]);
   });
 

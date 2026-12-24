@@ -1,0 +1,86 @@
+{
+  "synth": "transcendent-2000",
+  "unusual": [
+    {
+      "target": "vco.shape",
+      "text": "One knob bends both waves. On most synths a triangle and a sawtooth are two positions of a switch. Here they are the two ends of SHAPE, with everything between."
+    },
+    {
+      "target": "vcf.ad_sweep",
+      "text": "The zero is at the top. Turn it one way and each note opens the filter; turn it the other and each note closes it. The article does not say which side is which: the app reads the ⋀ and ⋁ printed at the two ends."
+    },
+    {
+      "target": "vcfad.mode",
+      "text": "The filter’s envelope has no sustain knob, only this switch. SINGLE SHOT ignores how long you hold the key, and HOLD ON waits for you to let go."
+    },
+    {
+      "target": "kbd.npd",
+      "text": "Most simple synths only start an envelope when every key was up. NPD, the new pitch detector, listens for the pitch to change instead, so overlapped notes each get an attack."
+    },
+    {
+      "target": "rpt.mode",
+      "text": "ON plays the envelopes over and over with no key down at all. KB GATE does it only while you hold one."
+    },
+    {
+      "target": "ksh.control",
+      "text": "The keyboard’s pitch goes through a memory circuit, and on OSC that memory is refreshed only once per cycle of the slow oscillator. With PORTAMENTO at 0 it turns fast playing into notes locked to that clock."
+    },
+    {
+      "target": "vcf.control",
+      "text": "KB and RANDOM share one switch, so the filter can follow the keys or jump at random, never both."
+    },
+    {
+      "target": "vcf.frequency",
+      "text": "With CONTROL on KB the filter counts up from the lowest key, so the switch also makes the sound brighter. Turn FREQUENCY down to make up for it."
+    },
+    {
+      "target": "vcf.resonance",
+      "text": "The far end is marked OSC because the filter becomes an oscillator there, a clean sine that is a good deal louder than the filtered sound. Turn the oscillator’s LEVEL down and you can play it from the keys."
+    },
+    {
+      "target": "kbd.pitch_bend",
+      "text": "The bend is a knob with no spring. The dead zone at the centre is there so that you can find the right pitch again in a hurry."
+    },
+    {
+      "target": "vco.transpose",
+      "text": "The switch jumps two octaves, not one. There is no position for a single octave."
+    },
+    {
+      "target": "vco.mod_adsr",
+      "text": "The envelope can only push the pitch up. While the note sustains it stays pushed up, so for a pitch that settles in tune the sustain has to be at 0."
+    },
+    {
+      "target": "lfo.speed",
+      "text": "The panel calls the LFO the slow oscillator, OSC. for short. The oscillator you hear is the VCO."
+    },
+    {
+      "target": "vca.bypass",
+      "text": "The VCA has no section of its own on the panel. This switch and the ADSR above it are all there is."
+    },
+    {
+      "target": "j.low_out",
+      "text": "There is no volume knob. You choose between two outputs, one about ten times louder than the other."
+    }
+  ],
+  "limits": {
+    "intro": "The whole voice is modelled: the oscillator with both of its bending waves, the noise and the random steps taken from it, the slow oscillator, the stepped and smooth glides, the filter up to where it sings, both envelopes with their repeat and retrigger switches, the bypass, and five of the six sockets on the back.",
+    "items": [
+      {
+        "title": "What is not modelled",
+        "text": "TUNE, which is a trimmer turned with a screwdriver, so the synth is always in tune. EXT GATE IN and the mains switch do nothing here. The thump that owners hear in the VCA at the fastest settings is left out, and so is the slow drift of the pitch with temperature."
+      },
+      {
+        "title": "Playing it from the keys",
+        "text": "The app’s keyboard plays the synth, and there is no pitch or mod wheel, as on the hardware. The hardware glides only while a key is held; here a glide always finishes. With NPD, letting go of a high key to uncover a lower one starts the envelopes again on the hardware, and does not here."
+      },
+      {
+        "title": "What the sources leave open",
+        "text": "The article gives the ends of the main ranges, and they are used here. It does not say how the knobs travel between them. How far each modulation knob reaches is worked out from the resistors on the circuit diagrams, not measured. The pitch of the lowest key is not stated either: the app takes it as C2."
+      },
+      {
+        "title": "No two are the same",
+        "text": "Every Transcendent 2000 was built at home, many have been changed since, and the magazine printed corrections. This one follows the published design."
+      }
+    ]
+  }
+}

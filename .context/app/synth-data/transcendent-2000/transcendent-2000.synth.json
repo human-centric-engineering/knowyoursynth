@@ -1,0 +1,1700 @@
+{
+  "schema_version": "0.13.0",
+  "device": {
+    "id": "powertran-transcendent-2000",
+    "manufacturer": "Powertran Electronics (kit) / ETI (design publication)",
+    "model": "Transcendent 2000",
+    "category": "monophonic pre-patched analogue synthesiser, 37-note keyboard, home-build kit",
+    "based_on": "Designed for Electronics Today International by Tim Orr (formerly of EMS) and published as a construction project in ETI, July and August 1978. Powertran Electronics (Andover, Hants) sold the only kit and PCB: GBP 186.50 + VAT, or GBP 172 + VAT before 30 July 1978. Single main PCB carrying all pots and switches; wooden case. Because it was home-built, finished units vary in appearance and parts. Powertran adverts ran until at least June 1981; later Powertran designs include the Transcendent Polysynth and Transcendent DPX. Reportedly Joy Division's first synthesiser, used with producer Martin Hannett.",
+    "sources": [
+      {
+        "id": "eti",
+        "title": "ETI 'Transcendent 2000' Music Synthesizer, parts 1 and 2 (Electronics Today International, July and August 1978)",
+        "kind": "other",
+        "file": "Transcendent_2000_Synthesizer.pdf",
+        "pages": 20,
+        "note": "Design article, not a user manual: block diagram, panel guide ('What does what and where'), full schematics with How It Works, PSU, parts list, PCB overlays, rear panel wiring, alignment, program sheet and corrections. The panel guide page is printed sideways but legible."
+      },
+      {
+        "id": "science_museum",
+        "title": "Science Museum Group, 'Synthesizer. Powertran 2000 (Synthesizer PT2000) from a design by Tim Orr', object 2009-63/1",
+        "kind": "other",
+        "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8185590/synthesizer-powertran-2000-synthesizer-pt2000-from-a-design-by-tim-orr",
+        "note": "Kit built in 1978 by David Waters for an engineering diploma. Overall 190 x 650 mm, 0.31 kg; wood, metal, plastic, rubber."
+      },
+      {
+        "id": "cykong",
+        "title": "cykong.com Transcendent 2000 pages (owner notes and mods)",
+        "kind": "other",
+        "url": "https://cykong.com/Synths/Transcendent2000/Transcendent2000.htm",
+        "note": "Stock unit: external CV slightly out of tune with standard converters and not through portamento; external gate is an S-trigger that fires only with a key held; pedal jack on +/-12 V, not switching; flying mains lead; main PCB longer than 19 inches; VCA thump at fast settings (trimmer RV22); poor signal-to-noise; stiff switches; slow oscillator has no sync input."
+      },
+      {
+        "id": "vse",
+        "title": "Vintage Synth Explorer, Powertran Transcendent 2000",
+        "kind": "other",
+        "url": "https://vintagesynth.com/powertran/transcendent-2000",
+        "note": "Pitch bend pot has no centre detent; CV is not 1 V/octave; external gate only triggers with a key held; Joy Division and Martin Hannett."
+      },
+      {
+        "id": "matrixsynth",
+        "title": "MATRIXSYNTH, 'Rare birds: Powertran Transcendent 2000' (Feb 2024)",
+        "kind": "other",
+        "url": "https://www.matrixsynth.com/2024/02/rare-birds-powertran-transcendent-2000.html",
+        "note": "Owner hears a slight constant LFO wobble on pitch; stock CV/gate not standard 1 V/oct V-trigger."
+      },
+      {
+        "id": "sequencer_de",
+        "title": "sequencer.de Synth DB, Powertran Transcendent 2000",
+        "kind": "other",
+        "url": "https://www.sequencer.de/syns/powertran/Transcendent2000.html",
+        "note": "Lists a 1982 build; 2-pole LP/BP filter; gate needs 12 V."
+      },
+      {
+        "id": "rack_extension",
+        "title": "Jiggery-Pokery Sound 'Transcendent 2000' Reason Rack Extension (2022)",
+        "kind": "other",
+        "url": "https://reasonstudios.com/shop/rack-extension/transcendent-2000",
+        "note": "Software emulation; confirms triangle/saw and square/PWM shaping, key-gated and free-running repeat."
+      }
+    ]
+  },
+  "architecture": {
+    "synthesis": "subtractive",
+    "synthesis_note": "Single VCO (ramp or square, with a shape modulator turning the ramp into a triangle or the square into a thin pulse), mixed with digital noise and an external input into a 12 dB state-variable filter, then a VCA.",
+    "signal_path": "analogue",
+    "signal_path_note": "All analogue except the noise source, a pseudo-random shift register clocked at about 30 kHz.",
+    "voices": 1,
+    "polyphony_mode": "monophonic, highest-note priority",
+    "poly_chain_max_units": null,
+    "patch_memory": false,
+    "patch_memory_note": "No memory. ETI sold printed program sheets (six for 50p) for recording settings by hand.",
+    "semi_modular": false,
+    "panel_counts": {
+      "pots": 22,
+      "switches": 9,
+      "keys": 37,
+      "rear_jacks": 6,
+      "rear_power_switch": 1
+    },
+    "panel_counts_note": "Pre-patched. Panel sections, left to right: KB (Portamento; Pitch Bend; PITCH switch NORM/NPD), OSCILLATOR VCO (waveform switch; SHAPE CONTROL: Shape and slow-osc shape mod; Level; PITCH CONTROL: Noise S&H, ADSR, slow-osc sine, slow-osc square; CONTROL switch KB/OSC; TUNE; TRANSPOSE -2/0/+2 oct), NOISE (Level), OSC (Speed), FILTER VCF (Resonance, Frequency, Sweep, AD Sweep; CONTROL KB/OFF/RANDOM; SHAPE BP/LP), VCFAD (A, D; AD SINGLE SHOT/HOLD ON), ENVELOPE (A, D, S, R; REPEAT ON/NORM/KB GATE; BYPASS ON/ADSR). Jacks and power switch are on the back panel.",
+    "summary": "The keyboard sample and hold (with portamento) sets the VCO pitch, which can also be moved by pitch bend, transpose, the ADSR, random noise S&H and the slow oscillator. VCO and noise levels mix with an external input into the filter, swept manually, by the keyboard or random S&H, by the slow oscillator, by a foot pedal and by its own bipolar AD envelope. The ADSR shapes the VCA, or the VCA can be left on. The REPEAT switch lets the slow oscillator retrigger both envelopes, freely or only while a key is held, and the NPD retriggers them on every new note in legato playing."
+  },
+  "modules": [
+    {
+      "id": "kbd",
+      "type": "manual_controller",
+      "name": "Keyboard",
+      "panel_section": "KB",
+      "description": "37-note (3 octave, C to C) keyboard with constant-current resistor chain (27R4 per note, 2.526 mA): highest note wins. Gate via a Schmitt trigger. Pitch bend pot with a central dead zone.",
+      "properties": {
+        "keys": 37,
+        "range": "C to C",
+        "priority": "highest note",
+        "pitch_scale_mv_per_semitone": 69.2,
+        "pitch_scale_mv_per_octave": 830
+      },
+      "inputs": ["kbd.ext_gate"],
+      "outputs": ["kbd.pitch", "kbd.gate", "kbd.bend"]
+    },
+    {
+      "id": "ksh",
+      "type": "sample_hold",
+      "name": "Keyboard sample and hold with portamento",
+      "panel_section": "KB [PORTAMENTO] / OSCILLATOR [CONTROL]",
+      "description": "FET-switched sample and hold (330n polystyrene, guard ring) storing the keyboard voltage; portamento is a variable charging resistor. Triggered by the keyboard gate or by slow-oscillator pulses (stepped glide).",
+      "properties": {
+        "droop": "about 0.1 mV/s measured (about 692 s per semitone)",
+        "portamento_time_constant_s": [0.0002, 0.33]
+      },
+      "inputs": ["ksh.in", "ksh.trig"],
+      "outputs": ["ksh.out"]
+    },
+    {
+      "id": "npd",
+      "type": "gate_logic",
+      "name": "New Pitch Detector",
+      "panel_section": "KB [PITCH NORM/NPD]",
+      "description": "Amplifies changes on the keyboard pitch line and on new gates, and outputs a short pulse per new note (up or down). With NPD selected the pulse retriggers the AD and ADSR, so legato runs still articulate.",
+      "inputs": ["npd.pitch", "npd.gate"],
+      "outputs": ["npd.out"]
+    },
+    {
+      "id": "lfo",
+      "type": "lfo",
+      "name": "Slow oscillator",
+      "panel_section": "OSC [SPEED]",
+      "description": "Integrator/Schmitt triangle-square oscillator, 0.06 Hz to 20 Hz (300:1). The triangle is diode-bent into a sine. Sine: VCO vibrato, VCO shape modulation, filter sweep. Square: VCO two-tone, sampling pulses for both S&Hs, envelope REPEAT.",
+      "properties": {
+        "range_hz": [0.06, 20],
+        "outputs": ["sine (bent triangle)", "square"],
+        "sync_input": false
+      },
+      "inputs": [],
+      "outputs": ["lfo.sine", "lfo.square"]
+    },
+    {
+      "id": "noise",
+      "type": "noise",
+      "name": "Noise generator",
+      "panel_section": "NOISE",
+      "description": "Digital pseudo-random noise: 18-stage shift register (4006) with XOR feedback (4030), clocked at about 30 kHz; the sequence repeats about once a second, which is inaudible. Flat-spectrum (white-like).",
+      "properties": {
+        "type": "pseudo-random shift register",
+        "clock_hz": 30000,
+        "repeat_s": 1
+      },
+      "inputs": [],
+      "outputs": ["noise.out"]
+    },
+    {
+      "id": "nsh",
+      "type": "sample_hold",
+      "name": "Random sample and hold",
+      "panel_section": "OSCILLATOR [PITCH CONTROL: NOISE S&H] / FILTER [CONTROL: RANDOM]",
+      "description": "Samples the noise at the slow-oscillator rate to give random stepped voltages for VCO pitch and filter frequency.",
+      "inputs": ["nsh.in", "nsh.clock"],
+      "outputs": ["nsh.out"]
+    },
+    {
+      "id": "vco",
+      "type": "oscillator",
+      "name": "VCO",
+      "panel_section": "OSCILLATOR VCO",
+      "description": "Exponential relaxation oscillator (CA3046 pair, copper-wire tempco resistor), 1 Hz to 10 kHz. Ramp or square output; the shape modulator turns the ramp towards a triangle (full-wave rectification) or narrows the square to a thin pulse. Pitch is the sum of keyboard S&H, external VC, pitch bend, tune, transpose and four modulation pots.",
+      "properties": {
+        "range_hz": [1, 10000],
+        "waveforms": ["ramp", "square"],
+        "transpose_octaves": [-2, 0, 2],
+        "expo_mv_per_octave": 18
+      },
+      "inputs": ["vco.pitch", "vco.ext_vc", "vco.shape_mod"],
+      "outputs": ["vco.out"]
+    },
+    {
+      "id": "mix",
+      "type": "mixer",
+      "name": "Source mixer",
+      "panel_section": "OSCILLATOR [LEVEL] / NOISE [LEVEL]",
+      "description": "Sums the VCO and noise (each with a level pot) into the filter input, where the external audio input also joins (no level control).",
+      "inputs": ["mix.vco", "mix.noise", "mix.ext"],
+      "outputs": ["mix.out"]
+    },
+    {
+      "id": "vcf",
+      "type": "filter",
+      "name": "VCF",
+      "panel_section": "FILTER VCF",
+      "description": "Voltage-controlled state-variable filter (CA3080 integrators, 2-pole) with lowpass and bandpass outputs selected by SHAPE. Resonance from Q 1 to self-oscillation, which gives a low-distortion sine about 10 dB louder than the filtered signal. Same exponential response as the VCO.",
+      "properties": {
+        "poles": 2,
+        "slope_db_per_oct": 12,
+        "outputs": ["lowpass", "bandpass"],
+        "self_oscillation": true
+      },
+      "inputs": ["vcf.in", "vcf.cv", "vcf.ad", "vcf.pedal"],
+      "outputs": ["vcf.lp", "vcf.bp"]
+    },
+    {
+      "id": "vcfad",
+      "type": "envelope",
+      "name": "VCF AD envelope",
+      "panel_section": "VCFAD",
+      "description": "Attack-decay envelope (exponential, 4 ms to 2 s) used only to sweep the filter, through the bipolar AD SWEEP pot. SINGLE SHOT runs attack then decay; HOLD ON holds at the peak until the key is released.",
+      "properties": {
+        "stages": "AD",
+        "times_s": [0.004, 2],
+        "peak_v": 8.7
+      },
+      "inputs": ["vcfad.gate", "vcfad.retrig"],
+      "outputs": ["vcfad.out"]
+    },
+    {
+      "id": "rpt",
+      "type": "gate_logic",
+      "name": "Repeat control",
+      "panel_section": "ENVELOPE [REPEAT]",
+      "description": "Chooses what starts the AD and ADSR: the keyboard gate (NORM), the slow-oscillator square continuously (ON), or the slow-oscillator square only while a key is held (KB GATE).",
+      "inputs": ["rpt.gate", "rpt.clock"],
+      "outputs": ["rpt.out"]
+    },
+    {
+      "id": "adsr",
+      "type": "envelope",
+      "name": "ADSR",
+      "panel_section": "ENVELOPE",
+      "description": "Exponential ADSR, time constants 5 ms to 2 s, sustain from full on to off. Drives the VCA and is also available as a VCO pitch source. Always goes to release when the gate ends.",
+      "properties": {
+        "stages": "ADSR",
+        "times_s": [0.005, 2]
+      },
+      "inputs": ["adsr.gate", "adsr.retrig"],
+      "outputs": ["adsr.out"]
+    },
+    {
+      "id": "vca",
+      "type": "vca",
+      "name": "VCA",
+      "panel_section": "ENVELOPE [BYPASS]",
+      "description": "CA3080 VCA. BYPASS ON feeds a fixed current so the output stays on regardless of the ADSR. Off level is set by preset RV28 (at least 40 dB attenuation at sustain 0).",
+      "inputs": ["vca.in", "vca.cv"],
+      "outputs": ["vca.out"]
+    },
+    {
+      "id": "out",
+      "type": "output",
+      "name": "Output buffer",
+      "panel_section": "rear panel",
+      "description": "Buffer with two outputs: HIGH (typically 0 dBm) and LOW (typically -20 dBm, via a 1k/100R divider).",
+      "properties": {
+        "high_dbm": 0,
+        "low_dbm": -20
+      },
+      "inputs": ["out.in"],
+      "outputs": ["out.high", "out.low"]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "kbd.portamento",
+      "module": "ksh",
+      "label": "PORTAMENTO",
+      "kind": "continuous",
+      "manual_ref": "Jul 44, Jul 46",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "FAST 0 - 10 SLOW"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV2, 1M log"
+        }
+      ],
+      "function": "Glide between notes, set by the sample and hold charging resistance.",
+      "note": "How It Works gives a charging time of about 0.2 ms (anticlockwise) to 330 ms (clockwise); the panel guide says glide rates up to several seconds (logged)."
+    },
+    {
+      "id": "kbd.pitch_bend",
+      "module": "kbd",
+      "label": "PITCH BEND",
+      "kind": "continuous",
+      "manual_ref": "Jul 38, Jul 44",
+      "panel_scale": {
+        "min": -1,
+        "max": 1,
+        "note": "drawn as DOWN / UP with arrows; centre is a dead zone"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV4, 10k lin; no physical centre detent (VSE)"
+        }
+      ],
+      "function": "Bends the VCO about +/-1/2 octave; two diodes give a dead zone in the centre so the tuning can be found again."
+    },
+    {
+      "id": "kbd.npd",
+      "module": "npd",
+      "label": "PITCH (NORM / NPD)",
+      "kind": "enum",
+      "manual_ref": "Jul 40, Jul 44",
+      "values": [
+        {
+          "value": "norm",
+          "label": "NORM",
+          "meaning": "envelopes start only from a new keyboard gate"
+        },
+        {
+          "value": "npd",
+          "label": "NPD",
+          "meaning": "new pitch (or repressed key) also retriggers AD and ADSR"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "NPD retriggers the AD and ADSR on every new pitch so fast legato runs articulate; NORM needs a new key press for a new envelope.",
+      "note": "Corrections (Aug 53): C17 changed to 4n7 to increase NPD sensitivity; C9 removed to stop clicking on keyboard operation."
+    },
+    {
+      "id": "ksh.control",
+      "module": "ksh",
+      "label": "CONTROL (KB / OSC)",
+      "kind": "enum",
+      "manual_ref": "Jul 38, Jul 44",
+      "values": [
+        {
+          "value": "kb",
+          "label": "KB",
+          "meaning": "keyboard gate: normal playing"
+        },
+        {
+          "value": "osc",
+          "label": "OSC",
+          "meaning": "slow-oscillator pulses: pitch moves towards each new note in exponentially decreasing steps"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "What triggers the keyboard sample and hold driving the VCO."
+    },
+    {
+      "id": "vco.waveform",
+      "module": "vco",
+      "label": "Waveform",
+      "kind": "enum",
+      "manual_ref": "Jul 41, Jul 44",
+      "values": [
+        {
+          "value": "ramp",
+          "label": "Ramp",
+          "meaning": "odd and even harmonics; shaping turns it towards a triangle"
+        },
+        {
+          "value": "square",
+          "label": "Square",
+          "meaning": "odd harmonics; shaping narrows it to a thin pulse"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch",
+          "note": "SW4, 1-pole 2-way rotary"
+        }
+      ],
+      "function": "VCO output waveform."
+    },
+    {
+      "id": "vco.shape",
+      "module": "vco",
+      "label": "SHAPE",
+      "kind": "continuous",
+      "manual_ref": "Jul 44, Aug 48",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "MIN 0 - 10 MAX"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV14, 10k lin"
+        }
+      ],
+      "function": "Manual waveform shape: ramp towards triangle, or square towards thin pulse."
+    },
+    {
+      "id": "vco.shape_mod",
+      "module": "vco",
+      "label": "SHAPE CONTROL (slow osc sine)",
+      "kind": "continuous",
+      "manual_ref": "Jul 38, Jul 44",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "OFF 0 - 10 MAX"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV10, 10k lin; legend is a sine symbol"
+        }
+      ],
+      "function": "Depth of shape modulation by the slow-oscillator sine (pulse-width modulation on the square; at about 1 Hz it can sound like two VCOs)."
+    },
+    {
+      "id": "vco.level",
+      "module": "mix",
+      "label": "LEVEL (VCO)",
+      "kind": "continuous",
+      "manual_ref": "Jul 44",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "OFF 0 - 10 MAX"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV16, 100k log"
+        }
+      ],
+      "function": "VCO level into the filter."
+    },
+    {
+      "id": "vco.mod_noise_sh",
+      "module": "vco",
+      "label": "NOISE S&H",
+      "kind": "continuous",
+      "manual_ref": "Jul 38, Jul 44",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "OFF 0 - 10 MAX"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV6, 10k lin"
+        }
+      ],
+      "function": "Random pitch from the noise sample and hold, changing at the slow-oscillator rate."
+    },
+    {
+      "id": "vco.mod_adsr",
+      "module": "vco",
+      "label": "ADSR",
+      "kind": "continuous",
+      "manual_ref": "Jul 38, Jul 44",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "OFF 0 - 10 MAX"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV7, 10k lin"
+        }
+      ],
+      "function": "ADSR bends the VCO pitch (autobend)."
+    },
+    {
+      "id": "vco.mod_sine",
+      "module": "vco",
+      "label": "PITCH CONTROL (slow osc sine)",
+      "kind": "continuous",
+      "manual_ref": "Jul 38, Jul 44",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "OFF 0 - 10 MAX"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV8, 10k lin"
+        }
+      ],
+      "function": "Vibrato from the slow-oscillator sine.",
+      "note": "Schematic labels RV8 'RAMP' although the panel and text describe the slow-oscillator sine (vibrato)."
+    },
+    {
+      "id": "vco.mod_square",
+      "module": "vco",
+      "label": "PITCH CONTROL (slow osc square)",
+      "kind": "continuous",
+      "manual_ref": "Jul 38, Jul 44",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "OFF 0 - 10 MAX"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV9, 10k lin"
+        }
+      ],
+      "function": "Two-tone (trill) modulation from the slow-oscillator square."
+    },
+    {
+      "id": "vco.tune",
+      "module": "vco",
+      "label": "TUNE",
+      "kind": "continuous",
+      "manual_ref": "Jul 38, Jul 44",
+      "panel_scale": {
+        "min": -1,
+        "max": 1,
+        "note": "unmarked; centre nominal"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV5, 100k lin; screwdriver adjustment through the panel"
+        }
+      ],
+      "function": "Manual tuning to match other instruments.",
+      "note": "The article calls it a screwdriver-adjusted pot; the panel shows TUNE above a small access hole."
+    },
+    {
+      "id": "vco.transpose",
+      "module": "vco",
+      "label": "TRANSPOSE",
+      "kind": "enum",
+      "manual_ref": "Jul 38, Jul 44",
+      "values": [
+        {
+          "value": "-2",
+          "label": "-2 OCT"
+        },
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "+2",
+          "label": "+2 OCT"
+        }
+      ],
+      "default": "0",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch",
+          "note": "SW5 (corrected from SW3), 3-position double-pole slide"
+        }
+      ],
+      "function": "Shifts the VCO by two octaves either way, giving a 7-octave keyboard range."
+    },
+    {
+      "id": "noise.level",
+      "module": "mix",
+      "label": "LEVEL (NOISE)",
+      "kind": "continuous",
+      "manual_ref": "Jul 44, Jul 45",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "OFF 0 - 10 MAX"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV33, 10k log"
+        }
+      ],
+      "function": "Noise level into the filter."
+    },
+    {
+      "id": "lfo.speed",
+      "module": "lfo",
+      "label": "SPEED",
+      "kind": "continuous",
+      "manual_ref": "Jul 44, Jul 45",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "SLOW 0 - 10 FAST"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV32, 100k log"
+        }
+      ],
+      "function": "Slow oscillator rate, 0.06 Hz to 20 Hz. Also sets the random S&H rate, the S&H stepped glide rate and the envelope repeat rate."
+    },
+    {
+      "id": "vcf.resonance",
+      "module": "vcf",
+      "label": "RESONANCE",
+      "kind": "continuous",
+      "manual_ref": "Jul 43, Jul 44",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "MIN 0 - 10 OSC"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV19, 10k log"
+        }
+      ],
+      "function": "Filter Q from 1 to self-oscillation (a low-distortion sine)."
+    },
+    {
+      "id": "vcf.frequency",
+      "module": "vcf",
+      "label": "FREQUENCY",
+      "kind": "continuous",
+      "manual_ref": "Jul 44",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "MIN 0 - 10 MAX"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV17, 10k lin, -12 V to +12 V"
+        }
+      ],
+      "function": "Manual filter frequency over the audio range."
+    },
+    {
+      "id": "vcf.sweep",
+      "module": "vcf",
+      "label": "SWEEP (slow osc sine)",
+      "kind": "continuous",
+      "manual_ref": "Jul 44",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "OFF 0 - 10 MAX"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV18, 10k lin"
+        }
+      ],
+      "function": "Filter sweep depth from the slow-oscillator sine."
+    },
+    {
+      "id": "vcf.ad_sweep",
+      "module": "vcf",
+      "label": "AD SWEEP",
+      "kind": "continuous",
+      "manual_ref": "Aug 50, Jul 44",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "0 at top centre, 1-5 each side"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV30/31, 10k lin dual gang"
+        }
+      ],
+      "function": "Depth and direction of the AD envelope sweep: one way sweeps up, the other down, with a dead zone at 0. The second gang shifts DC so FREQUENCY needn't be retuned.",
+      "note": "Which side sweeps up is not marked; the panel shows envelope symbols at each end."
+    },
+    {
+      "id": "vcf.control",
+      "module": "vcf",
+      "label": "CONTROL (KB / OFF / RANDOM)",
+      "kind": "enum",
+      "manual_ref": "Jul 44, Aug 50",
+      "values": [
+        {
+          "value": "kb",
+          "label": "KB",
+          "meaning": "filter tracks the keyboard (aligned to 1 octave per octave by preset RV20)"
+        },
+        {
+          "value": "off",
+          "label": "OFF",
+          "meaning": "no extra source"
+        },
+        {
+          "value": "random",
+          "label": "RANDOM",
+          "meaning": "random S&H voltage: the 'random filtering' sound"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch",
+          "note": "SW10 (named in the corrections), 3-position double-pole slide"
+        }
+      ],
+      "function": "Extra filter frequency source."
+    },
+    {
+      "id": "vcf.shape",
+      "module": "vcf",
+      "label": "SHAPE (BP / LP)",
+      "kind": "enum",
+      "manual_ref": "Jul 43, Jul 44",
+      "values": [
+        {
+          "value": "bp",
+          "label": "BP",
+          "meaning": "bandpass: quieter, only harmonics near resonance pass"
+        },
+        {
+          "value": "lp",
+          "label": "LP",
+          "meaning": "lowpass"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch",
+          "note": "SW6"
+        }
+      ],
+      "function": "Which filter output goes to the VCA."
+    },
+    {
+      "id": "vcf.pedal",
+      "module": "vcf",
+      "label": "Foot pedal",
+      "kind": "continuous",
+      "manual_ref": "Jul 43",
+      "panel_scale": {
+        "min": -1,
+        "max": 1,
+        "note": "pedal travel; -12 V to +12 V"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "move the foot pedal",
+          "when": "any_time"
+        }
+      ],
+      "function": "Optional pedal (100k pot RV21 across +/-12 V via 2k2 resistors) sweeps the filter frequency.",
+      "note": "Kit option ('one foot pedal unit with cable (optional)')."
+    },
+    {
+      "id": "vcfad.attack",
+      "module": "vcfad",
+      "label": "VCFAD A",
+      "kind": "continuous",
+      "manual_ref": "Jul 42, Jul 44",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "FAST 0 - 10 SLOW"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV26, 1M log"
+        }
+      ],
+      "function": "AD attack time."
+    },
+    {
+      "id": "vcfad.decay",
+      "module": "vcfad",
+      "label": "VCFAD D",
+      "kind": "continuous",
+      "manual_ref": "Jul 42, Jul 44",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "FAST 0 - 10 SLOW"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV23, 1M log"
+        }
+      ],
+      "function": "AD decay time."
+    },
+    {
+      "id": "vcfad.mode",
+      "module": "vcfad",
+      "label": "AD (SINGLE SHOT / HOLD ON)",
+      "kind": "enum",
+      "manual_ref": "Jul 40, Jul 42, Jul 44",
+      "values": [
+        {
+          "value": "single_shot",
+          "label": "SINGLE SHOT",
+          "meaning": "attacks to the peak and decays even if the key is still down"
+        },
+        {
+          "value": "hold_on",
+          "label": "HOLD ON",
+          "meaning": "holds at the peak until the key is released"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch",
+          "note": "SW8"
+        }
+      ],
+      "function": "AD behaviour while the key is held."
+    },
+    {
+      "id": "adsr.attack",
+      "module": "adsr",
+      "label": "ENVELOPE A",
+      "kind": "continuous",
+      "manual_ref": "Jul 42, Jul 44",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "FAST 0 - 10 SLOW"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV24, 1M log"
+        }
+      ],
+      "function": "ADSR attack time."
+    },
+    {
+      "id": "adsr.decay",
+      "module": "adsr",
+      "label": "ENVELOPE D",
+      "kind": "continuous",
+      "manual_ref": "Jul 44",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "FAST 0 - 10 SLOW"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV25 or RV27, 1M log"
+        }
+      ],
+      "function": "ADSR decay time.",
+      "confidence": "inferred",
+      "note": "The text does not say which of RV25 and RV27 is decay and which is release."
+    },
+    {
+      "id": "adsr.sustain",
+      "module": "adsr",
+      "label": "ENVELOPE S",
+      "kind": "continuous",
+      "manual_ref": "Jul 40, Jul 44",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "QUIET 0 - 10 LOUD"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV29, 10k lin"
+        }
+      ],
+      "function": "Sustain level: 10 removes the decay (attack-hold-release); 0 gives an AD envelope."
+    },
+    {
+      "id": "adsr.release",
+      "module": "adsr",
+      "label": "ENVELOPE R",
+      "kind": "continuous",
+      "manual_ref": "Jul 44",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "FAST 0 - 10 SLOW"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "RV25 or RV27, 1M log"
+        }
+      ],
+      "function": "ADSR release time.",
+      "confidence": "inferred",
+      "note": "See adsr.decay."
+    },
+    {
+      "id": "rpt.mode",
+      "module": "rpt",
+      "label": "REPEAT",
+      "kind": "enum",
+      "manual_ref": "Jul 40, Jul 44",
+      "values": [
+        {
+          "value": "on",
+          "label": "ON",
+          "meaning": "slow-oscillator square retriggers both envelopes continuously"
+        },
+        {
+          "value": "norm",
+          "label": "NORM",
+          "meaning": "keyboard gate only (one cycle per key press)"
+        },
+        {
+          "value": "kb_gate",
+          "label": "KB GATE",
+          "meaning": "slow-oscillator retriggers only while a key is held, e.g. a fast plucked 'banjo'"
+        }
+      ],
+      "default": "norm",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch",
+          "note": "SW7, 3-position double-pole slide"
+        }
+      ],
+      "function": "What starts the AD and ADSR."
+    },
+    {
+      "id": "vca.bypass",
+      "module": "vca",
+      "label": "BYPASS (ON / ADSR)",
+      "kind": "enum",
+      "manual_ref": "Jul 43, Jul 44",
+      "values": [
+        {
+          "value": "on",
+          "label": "ON",
+          "meaning": "VCA held on: constant output, unaffected by the ADSR"
+        },
+        {
+          "value": "adsr",
+          "label": "ADSR",
+          "meaning": "VCA follows the ADSR"
+        }
+      ],
+      "default": "adsr",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch",
+          "note": "SW9"
+        }
+      ],
+      "function": "VCA control."
+    },
+    {
+      "id": "power",
+      "module": "out",
+      "label": "POWER",
+      "kind": "boolean",
+      "manual_ref": "Aug 53",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch",
+          "note": "SW1, DPDT 250 V AC; back panel"
+        }
+      ],
+      "function": "Mains on/off (switch with neon)."
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack.pedal",
+      "label": "VCF FOOT PEDAL",
+      "location": "rear",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "1/4 inch stereo jack",
+      "node": "vcf.pedal",
+      "function": "Foot pedal for filter sweep: stereo jack carrying +12 V and -12 V through 2k2 resistors to the pedal pot; the wiper returns the control voltage.",
+      "manual_ref": "Jul 43, Aug 53",
+      "note": "Not a switching jack (cykong)."
+    },
+    {
+      "id": "jack.ext_vc",
+      "label": "EXT VC IN",
+      "location": "rear",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "1/4 inch mono jack",
+      "node": "vco.ext_vc",
+      "function": "External pitch CV, summed with the keyboard at the VCO.",
+      "manual_ref": "Jul 38, Jul 41, Aug 53",
+      "note": "Enters through 56k against about 46k for the 830 mV/oct keyboard, so about 1 V/oct by resistor ratio but with no trimmer; bypasses portamento."
+    },
+    {
+      "id": "jack.ext_gate",
+      "label": "EXT GATE IN",
+      "location": "rear",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "1/4 inch mono jack",
+      "node": "kbd.ext_gate",
+      "function": "External trigger/gate joining the keyboard gate line ('allows a sequencer to be wired').",
+      "manual_ref": "Jul 46, Aug 53",
+      "note": "Owners report a negative-going S-trigger that only works while a key is held on a stock unit (cykong, VSE)."
+    },
+    {
+      "id": "jack.vcf_audio_in",
+      "label": "VCF AUDIO IN",
+      "location": "rear",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "1/4 inch mono jack",
+      "node": "mix.ext",
+      "function": "External audio into the filter input; about 1 V for best results; no level control.",
+      "manual_ref": "Jul 45, Aug 53"
+    },
+    {
+      "id": "jack.low_out",
+      "label": "LOW OUT",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "1/4 inch mono jack",
+      "node": "out.low",
+      "function": "Output, typically -20 dBm.",
+      "manual_ref": "Jul 43, Aug 53"
+    },
+    {
+      "id": "jack.high_out",
+      "label": "HIGH OUT",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "1/4 inch mono jack",
+      "node": "out.high",
+      "function": "Output, typically 0 dBm.",
+      "manual_ref": "Jul 43, Aug 53"
+    },
+    {
+      "id": "power.mains",
+      "label": "Mains",
+      "location": "rear",
+      "direction": "in",
+      "signal": "power",
+      "connector": "fixed mains lead",
+      "node": null,
+      "function": "Fixed three-core mains lead through a hole in the back panel; 0.5 A fuse; 240 V to 15-0-15 V transformer; regulated +/-12 V (80 mA per rail).",
+      "manual_ref": "Jul 40, Aug 47"
+    }
+  ],
+  "connections": [
+    {
+      "id": "c01",
+      "from": "kbd.pitch",
+      "to": "ksh.in",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c02",
+      "from": "kbd.gate",
+      "to": "ksh.trig",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ksh.control",
+        "equals": "kb"
+      }
+    },
+    {
+      "id": "c03",
+      "from": "lfo.square",
+      "to": "ksh.trig",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ksh.control",
+        "equals": "osc"
+      },
+      "note": "stepped glide between notes"
+    },
+    {
+      "id": "c04",
+      "from": "ksh.out",
+      "to": "vco.pitch",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "830 mV/octave from the S&H, attenuated to 18 mV/octave at the expo converter (pitch spread preset RV3)"
+    },
+    {
+      "id": "c05",
+      "from": "kbd.bend",
+      "to": "vco.pitch",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "kbd.pitch_bend"
+    },
+    {
+      "id": "c06",
+      "from": "nsh.out",
+      "to": "vco.pitch",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vco.mod_noise_sh"
+    },
+    {
+      "id": "c07",
+      "from": "adsr.out",
+      "to": "vco.pitch",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vco.mod_adsr"
+    },
+    {
+      "id": "c08",
+      "from": "lfo.sine",
+      "to": "vco.pitch",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vco.mod_sine"
+    },
+    {
+      "id": "c09",
+      "from": "lfo.square",
+      "to": "vco.pitch",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vco.mod_square"
+    },
+    {
+      "id": "c10",
+      "from": "lfo.sine",
+      "to": "vco.shape_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vco.shape_mod"
+    },
+    {
+      "id": "c11",
+      "from": "noise.out",
+      "to": "nsh.in",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c12",
+      "from": "lfo.square",
+      "to": "nsh.clock",
+      "signal": "clock",
+      "kind": "fixed"
+    },
+    {
+      "id": "c13",
+      "from": "kbd.pitch",
+      "to": "npd.pitch",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c14",
+      "from": "kbd.gate",
+      "to": "npd.gate",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c15",
+      "from": "vco.out",
+      "to": "mix.vco",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "vco.level"
+    },
+    {
+      "id": "c16",
+      "from": "noise.out",
+      "to": "mix.noise",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "noise.level"
+    },
+    {
+      "id": "c17",
+      "from": "mix.out",
+      "to": "vcf.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c18",
+      "from": "ksh.out",
+      "to": "vcf.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.control",
+        "equals": "kb"
+      },
+      "note": "keyboard tracking"
+    },
+    {
+      "id": "c19",
+      "from": "nsh.out",
+      "to": "vcf.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.control",
+        "equals": "random"
+      }
+    },
+    {
+      "id": "c20",
+      "from": "lfo.sine",
+      "to": "vcf.cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf.sweep"
+    },
+    {
+      "id": "c21",
+      "from": "vcfad.out",
+      "to": "vcf.ad",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf.ad_sweep"
+    },
+    {
+      "id": "c22",
+      "from": "vcf.lp",
+      "to": "vca.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.shape",
+        "equals": "lp"
+      }
+    },
+    {
+      "id": "c23",
+      "from": "vcf.bp",
+      "to": "vca.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.shape",
+        "equals": "bp"
+      }
+    },
+    {
+      "id": "c24",
+      "from": "kbd.gate",
+      "to": "rpt.gate",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c25",
+      "from": "lfo.square",
+      "to": "rpt.clock",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "rpt.mode",
+            "equals": "on"
+          },
+          {
+            "param": "rpt.mode",
+            "equals": "kb_gate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c26",
+      "from": "rpt.out",
+      "to": "vcfad.gate",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c27",
+      "from": "rpt.out",
+      "to": "adsr.gate",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c28",
+      "from": "npd.out",
+      "to": "vcfad.retrig",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "kbd.npd",
+        "equals": "npd"
+      }
+    },
+    {
+      "id": "c29",
+      "from": "npd.out",
+      "to": "adsr.retrig",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "kbd.npd",
+        "equals": "npd"
+      }
+    },
+    {
+      "id": "c30",
+      "from": "adsr.out",
+      "to": "vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vca.bypass",
+        "equals": "adsr"
+      }
+    },
+    {
+      "id": "c31",
+      "from": "vca.out",
+      "to": "out.in",
+      "signal": "audio",
+      "kind": "fixed"
+    }
+  ],
+  "indicators": [
+    {
+      "id": "neon",
+      "module": "out",
+      "label": "power switch neon",
+      "kind": "led",
+      "function": "Neon lamp in the mains switch, lit when power is on (no LEDs on the panel).",
+      "confidence": "inferred",
+      "note": "The rear panel wiring caption says the supplied mains switch contains a neon; its visibility from the front is not stated."
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "b01",
+      "name": "Highest-note priority",
+      "applies_to": ["kbd"],
+      "rule": "With several keys down the resistor chain gives the voltage of the highest note."
+    },
+    {
+      "id": "b02",
+      "name": "Analogue memory",
+      "applies_to": ["ksh"],
+      "rule": "The keyboard voltage is held in a sample and hold after release; droop is about 0.1 mV/s (roughly 11.5 minutes per semitone)."
+    },
+    {
+      "id": "b03",
+      "name": "Portamento in the S&H",
+      "applies_to": ["ksh"],
+      "rule": "Portamento slows the S&H charging, so it acts on keyboard pitch only; external VC enters later and does not glide."
+    },
+    {
+      "id": "b04",
+      "name": "Stepped glide",
+      "applies_to": ["ksh", "lfo"],
+      "rule": "With CONTROL on OSC, the S&H samples at the slow-oscillator rate, so the VCO steps towards each new note in exponentially decreasing steps."
+    },
+    {
+      "id": "b05",
+      "name": "New Pitch Detector",
+      "applies_to": ["npd", "vcfad", "adsr"],
+      "rule": "NPD outputs a pulse whenever the pitch line changes (up or down) or a key is re-pressed, and retriggers both envelopes; releasing the last note gives no pulse."
+    },
+    {
+      "id": "b06",
+      "name": "Contact order hiccup",
+      "applies_to": ["kbd"],
+      "rule": "If a key's gate contact closes before its pitch contact, the envelope starts at the previous pitch for 10-20 ms; the fix is to bend the gate contact."
+    },
+    {
+      "id": "b07",
+      "name": "Repeat",
+      "applies_to": ["rpt", "vcfad", "adsr"],
+      "rule": "REPEAT ON retriggers both envelopes from the slow-oscillator square continuously; KB GATE only while a key is held; NORM from the keyboard only."
+    },
+    {
+      "id": "b08",
+      "name": "Release always wins",
+      "applies_to": ["vcfad", "adsr"],
+      "rule": "Whatever the mode, releasing the key sends the AD into decay and the ADSR into release, even mid-attack."
+    },
+    {
+      "id": "b09",
+      "name": "ADSR extremes",
+      "applies_to": ["adsr"],
+      "rule": "Sustain 10 gives attack-hold-release with no decay; sustain 0 gives a plain AD; sustain about 4 with fast attack, moderate decay and faster release suggests a piano."
+    },
+    {
+      "id": "b10",
+      "name": "Bipolar AD sweep",
+      "applies_to": ["vcf", "vcfad"],
+      "rule": "AD SWEEP sweeps up on one side of centre and down on the other, with a dead zone at 0; the second gang compensates DC so the filter frequency stays put."
+    },
+    {
+      "id": "b11",
+      "name": "Self-oscillation",
+      "applies_to": ["vcf"],
+      "rule": "At full resonance the filter becomes a stable sine oscillator about 10 dB louder than in filter mode; with CONTROL on KB it can be played from the keyboard."
+    },
+    {
+      "id": "b12",
+      "name": "Bandpass level",
+      "applies_to": ["vcf"],
+      "rule": "The bandpass output is generally quieter than the lowpass."
+    },
+    {
+      "id": "b13",
+      "name": "Random filtering",
+      "applies_to": ["vcf", "nsh"],
+      "rule": "CONTROL on RANDOM moves the filter to a new random frequency at the slow-oscillator rate."
+    },
+    {
+      "id": "b14",
+      "name": "Two VCOs from one",
+      "applies_to": ["vco", "lfo"],
+      "rule": "Square wave with shape modulation from the slow oscillator at about 1 Hz can sound like two oscillators."
+    },
+    {
+      "id": "b15",
+      "name": "Bypass drone",
+      "applies_to": ["vca"],
+      "rule": "BYPASS ON holds the VCA open, so sound continues with no key held (the ADSR can still bend pitch)."
+    },
+    {
+      "id": "b16",
+      "name": "VCA thump",
+      "applies_to": ["vca"],
+      "rule": "Fast attack and decay can cause audible thumps through the VCA; preset RV22 sets the minimum (owners report it is never fully removed)."
+    },
+    {
+      "id": "b17",
+      "name": "External CV",
+      "applies_to": ["vco"],
+      "rule": "EXT VC is summed directly into the VCO at about 1 V/octave with no calibration trimmer; owners find it slightly out of tune with standard converters."
+    },
+    {
+      "id": "b18",
+      "name": "External gate",
+      "applies_to": ["kbd"],
+      "rule": "The article presents EXT GATE IN as a sequencer input; owners report it is a negative-going S-trigger that works only while a key is held, fixed by a jumper."
+    },
+    {
+      "id": "b19",
+      "name": "Drift",
+      "applies_to": ["vco"],
+      "rule": "Pitch is temperature- and supply-sensitive; the design uses a tempco resistor and a tightly regulated supply, and the PSU stays in regulation down to about 190 V AC mains."
+    }
+  ],
+  "example_patches": [
+    {
+      "id": "piano",
+      "name": "Piano-like envelope",
+      "source": "ETI Jul 40",
+      "settings": {
+        "adsr.attack": 0,
+        "adsr.decay": 5,
+        "adsr.sustain": 4,
+        "adsr.release": 3,
+        "vca.bypass": "adsr",
+        "rpt.mode": "norm"
+      },
+      "description": "Fast attack, moderately slow decay, sustain at 4 and a faster release to imitate string damping. Decay and release values are illustrative.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "banjo",
+      "name": "Fast plucked banjo",
+      "source": "ETI Jul 40",
+      "settings": {
+        "rpt.mode": "kb_gate",
+        "lfo.speed": 7,
+        "adsr.attack": 0,
+        "adsr.decay": 2,
+        "adsr.sustain": 0,
+        "adsr.release": 1
+      },
+      "description": "REPEAT on KB GATE retriggers the envelope while a key is held. Rate and times are illustrative.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "ahr",
+      "name": "Attack, hold, release",
+      "source": "ETI Jul 40",
+      "settings": {
+        "adsr.sustain": 10
+      },
+      "description": "Sustain at 10 removes the decay phase.",
+      "confidence": "stated"
+    },
+    {
+      "id": "legato_pluck",
+      "name": "Short plucks in fast runs",
+      "source": "ETI Jul 40, Jul 44",
+      "settings": {
+        "adsr.sustain": 0,
+        "adsr.attack": 0,
+        "adsr.decay": 2,
+        "kbd.npd": "npd"
+      },
+      "description": "Sustain 0 gives an AD envelope; NPD retriggers it on every new note so legato runs don't drop notes. Decay value illustrative.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "two_vco",
+      "name": "Two-VCO effect",
+      "source": "ETI Jul 38",
+      "settings": {
+        "vco.waveform": "square",
+        "vco.shape_mod": 5,
+        "lfo.speed": 3
+      },
+      "description": "Modulating the square's mark-space ratio at about 1 Hz sounds like two oscillators. Speed setting for about 1 Hz is illustrative.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "random_filter",
+      "name": "Random filtering",
+      "source": "ETI Jul 44, Aug 50",
+      "settings": {
+        "vcf.control": "random",
+        "vcf.resonance": 6,
+        "vco.waveform": "ramp"
+      },
+      "description": "The filter jumps to random frequencies at the slow-oscillator rate. Resonance value illustrative.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "stepped_glide",
+      "name": "Stepped glide",
+      "source": "ETI Jul 38, Jul 44",
+      "settings": {
+        "ksh.control": "osc",
+        "lfo.speed": 6
+      },
+      "description": "The VCO moves between notes in exponentially decreasing steps.",
+      "confidence": "inferred"
+    }
+  ],
+  "midi": {
+    "receives": [],
+    "transmits": [],
+    "note": "None (1978). Control by EXT VC IN and EXT GATE IN; owners have added MIDI-to-CV converters."
+  },
+  "specifications": {
+    "voices": 1,
+    "keys": 37,
+    "keyboard_range": "C to C, 3 octaves",
+    "vco_range_hz": [1, 10000],
+    "transpose_octaves": 2,
+    "keyboard_span_octaves": 7,
+    "pitch_bend": "about +/-1/2 octave with centre dead zone",
+    "slow_osc_hz": [0.06, 20],
+    "noise_clock_hz": 30000,
+    "vcf": "2-pole state variable, LP/BP, Q 1 to self-oscillation",
+    "vcf_ad_times_s": [0.004, 2],
+    "adsr_times_s": [0.005, 2],
+    "adsr_sustain_off_attenuation_db": 40,
+    "keyboard_cv_mv_per_octave": 830,
+    "ext_vc": "about 1 V/octave (by design)",
+    "ext_audio_level_v": 1,
+    "outputs": {
+      "high_dbm": 0,
+      "low_dbm": -20
+    },
+    "supply": "+/-12 V regulated (uA723 + tracking negative rail), 80 mA per rail, 240 V AC mains, 0.5 A fuse",
+    "dimensions_mm": [650, 190],
+    "dimensions_note": "Width x front-to-back from the Science Museum record of one kit build; height not recorded. Builds vary.",
+    "weight_note": "The Science Museum record gives 0.31 kg, which cannot be right for a wooden case with a mains transformer.",
+    "kit_price": "GBP 186.50 + VAT (introductory GBP 172 + VAT before 30 July 1978)",
+    "construction": "single main PCB with all pots and switches mounted on it, PSU board, three keyboard contact boards, wooden case"
+  },
+  "omitted_from_source": [
+    "component-level How It Works detail beyond what affects behaviour",
+    "parts list values",
+    "PCB overlays",
+    "keyboard mechanical fitting and contact block assembly",
+    "alignment procedures; internal presets RV1 (+12 V), RV3 (keyboard pitch spread), RV11 and RV15 (shape), RV12/RV13 (transpose), RV20 (VCF spread), RV22 (VCA balance), RV28 (VCA off level)",
+    "PSU circuit detail"
+  ],
+  "not_in_source": [
+    "case height and a usable weight",
+    "output impedance",
+    "which of RV25 and RV27 is ADSR decay or release",
+    "which side of AD SWEEP sweeps up",
+    "slow oscillator speed against dial position",
+    "pot values for times other than the end points",
+    "Research filled: Science Museum dimensions; owner reports on external CV, external gate, pedal jack wiring, mains lead, PCB length, VCA thump, noise, stiff switches and no LFO sync; Joy Division and Martin Hannett; later Powertran models; the Rack Extension emulation. See device.sources."
+  ],
+  "source_inconsistencies": [
+    "'9 switch functions, 22 pots and 6 input jacks' (Jul 38): the six jacks are four inputs and two outputs.",
+    "Keyboard S&H droop: 'about 15 minutes per semitone' (Jul 38) versus 0.1 mV/s giving 692 s (about 11.5 minutes) per semitone (Jul 46); the same paragraph is also printed with '6922 seconds'.",
+    "Portamento: the panel guide says glide rates up to several seconds; How It Works gives a charging time of 0.2 ms to 330 ms.",
+    "VCF AD fast time: '5 to 10 mS' on the panel guide versus 'of the order of 4 mS' in How It Works.",
+    "Pitch bend: the VCO alignment text says the bend voltage is fed in via 180k; the schematic and parts list give R32 as 680k.",
+    "The Transpose switch is labelled SW3 on the schematic; the August corrections say SW5. The undesignated KB/Noise (filter CONTROL) switch is SW10.",
+    "VCO shape alignment (Aug 48) says to rotate preset RV15 to hear modulation at the slow-oscillator rate; on the schematic the slow-oscillator shape modulation pot is RV10 and RV15 is a preset.",
+    "The schematic labels pitch pot RV8 'RAMP' while the panel and text describe it as the slow-oscillator sine (vibrato).",
+    "Between sources: the article says EXT VC IN has 1 V/octave sensitivity and EXT GATE IN lets a sequencer drive the synth; owners report the external CV is out of tune with standard converters and the gate only fires with a key held (cykong, VSE, MATRIXSYNTH).",
+    "Between sources: Science Museum weight 0.31 kg is implausible; sequencer.de lists a 1982 build although the design dates from 1978 (kits sold for several years)."
+  ],
+  "modelling_gaps": [
+    {
+      "topic": "Kit variation",
+      "detail": "Every unit was home-built, and many were modified (MIDI, sub-oscillator, CV fixes). The model follows the published ETI design and notes owner-reported stock behaviour separately."
+    },
+    {
+      "topic": "Rear jacks as patch points",
+      "detail": "The six jacks are fixed inputs and outputs, not patch points; the internal routing is pre-patched and modelled as fixed and switched connections."
+    },
+    {
+      "topic": "Dial scales",
+      "detail": "Pots are recorded with their printed 0-10 dial (panel_scale); the article gives physical units only at the ends of some ranges."
+    },
+    {
+      "topic": "Envelope retrigger paths",
+      "detail": "The repeat control, NPD reset and release-on-key-up are behaviours; the schema has no field for envelope reset priority."
+    },
+    {
+      "topic": "Tune pot",
+      "detail": "TUNE is a screwdriver adjustment through the panel; recorded as a knob with a note, as the schema has no trimmer control type."
+    },
+    {
+      "topic": "Memory",
+      "detail": "No memory; ETI's paper program sheets are noted in architecture only."
+    }
+  ]
+}

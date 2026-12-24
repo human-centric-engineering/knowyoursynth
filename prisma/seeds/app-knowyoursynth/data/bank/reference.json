@@ -7646,6 +7646,24 @@
       "kind": "mono",
       "text": "The last Odyssey, ARP's models 2820 to 2823, from 1978 until ARP's bankruptcy in 1981: orange on black, with the four-pole 4075 filter, an XLR output and three pressure-sensitive pads for pitch bend and vibrato.",
       "source": "https://en.wikipedia.org/wiki/ARP_Odyssey"
+    },
+    {
+      "id": "powertran-transcendent-dpx",
+      "name": "Powertran Transcendent DPX",
+      "maker": "Powertran",
+      "year": "1979",
+      "kind": "poly",
+      "text": "A kit keyboard on which every key can sound at once, with piano, string and brass voices divided down from one master oscillator and chosen by interlocking switches.",
+      "source": "https://www.vintagesynth.com/index.php/node/12051"
+    },
+    {
+      "id": "powertran-transcendent-polysynth",
+      "name": "Powertran Transcendent Polysynth",
+      "maker": "Powertran",
+      "year": "1980",
+      "kind": "poly",
+      "text": "Tim Orr's polyphonic design, printed in Electronics Today International from December 1980 to March 1981 and sold by Powertran as a kit, starting from one voice, or fully assembled.",
+      "source": "https://sdiy.info/wiki/Powertran_Transcendent_polysynth"
     }
   ]
 }

@@ -21,7 +21,7 @@ python3 validate_synth.py --schema synth-blueprint.schema.json */*.synth.json
 
 Without `jsonschema` installed it runs the referential checks only.
 
-## In the app (74)
+## In the app (75)
 
 | Folder                                                     | Synth                                                                                                                                                            | Spec schema |
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
@@ -97,6 +97,7 @@ Without `jsonschema` installed it runs the referential checks only.
 | [`tb-303`](./tb-303/README.md)                             | Roland TB-303 Computer Controlled Bass Line                                                                                                                      | 0.10.0      |
 | [`td-3`](./td-3/README.md)                                 | Behringer TD-3 Analog Bass Line Synthesizer                                                                                                                      | 0.10.0      |
 | [`teo-5`](./teo-5/README.md)                               | Oberheim TEO-5                                                                                                                                                   | 0.12.0      |
+| [`transcendent-2000`](./transcendent-2000/README.md)       | Powertran Transcendent 2000                                                                                                                                      | 0.13.0      |
 | [`ub-xa-d`](./ub-xa-d/README.md)                           | Behringer UB-Xa D                                                                                                                                                | 0.7.0       |
 | [`wasp-deluxe`](./wasp-deluxe/README.md)                   | Behringer WASP Deluxe                                                                                                                                            | 0.7.0       |
 

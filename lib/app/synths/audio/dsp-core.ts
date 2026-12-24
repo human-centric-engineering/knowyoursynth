@@ -581,6 +581,8 @@ export const SIGNALS: string[] = [
   ...MATRIARCH_SIGNALS,
   // LFO 2's square, whatever its `mix` (the Matriarch's TRI OUT and SQUARE OUT, both at once)
   'lfo2Sq',
+  // LFO 1's sample and hold, whatever its `mix` (the Transcendent 2000's, beside the sine and square)
+  'lfoSh',
 ];
 export const DESTS: string[] = [
   'pitchAll',
@@ -1093,6 +1095,8 @@ function createVoice(
     driftN = 0;
   let shPhase = 0,
     shHeld = 0,
+    // `sh.follow: false` takes a first reading as it starts
+    shPrime = true,
     shOut = 0,
     shClkPrev = 0,
     slewOut = 0;
@@ -1393,6 +1397,7 @@ function createVoice(
     // read again after a time unread: they start from rest, as on a new voice, not from where they stopped
     if (utilOn && !wasUtil) {
       shPhase = shHeld = shOut = shClkPrev = slewOut = hp6Lp = 0;
+      shPrime = true;
       ringHp = ringHpB = efLevel = 0;
       for (const n of UTILITY_SIGNALS) S[SI[n]] = 0;
     }
@@ -2908,7 +2913,9 @@ function createVoice(
     const lShM = lm.sh || 0,
       lShgM = lm.shg || 0,
       lShOn = lShM !== 0 || lShgM !== 0;
-    const shgC1 = lShOn ? expCoef(0.3 / Math.max(upLfo ? up!.lfoHz : p.lfo.rate, 0.01)) : 0;
+    // drawn for the mix, or for signal `lfoSh`: a random number no one hears would move every other synth's
+    const lfoShOn = lShOn || sigRead[SI.lfoSh] === 1;
+    const shgC1 = lfoShOn ? expCoef(0.3 / Math.max(upLfo ? up!.lfoHz : p.lfo.rate, 0.01)) : 0;
     const lDly = p.lfo.delay || 0;
     const L2 = p.lfo2 || null;
     const m2: LfoMix | null = L2 ? (lfo2ScanOn ? lfo2W : L2.mix || {}) : null;
@@ -3072,7 +3079,7 @@ function createVoice(
         lfoPhase = (trig > 0.5 && lfoTrigPrev <= 0.5 && p.lfo.trigPhase) || 0;
         lfoFired = oneShot;
         // a one-shot never wraps, so its sample and hold takes its new value as it restarts
-        if (oneShot && lShOn) lfoSh = Math.random() * 2 - 1;
+        if (oneShot && lfoShOn) lfoSh = Math.random() * 2 - 1;
       }
       lfoTrigPrev = trig;
       lfoPhase += lfoHz / sr;
@@ -3114,7 +3121,7 @@ function createVoice(
       // the sine only where something hears it: the LFO's own mix, signal `lfoSine`, or the vibrato (t-392)
       const sineV = lfoSineOn ? Math.sin(TWO_PI * lfoPhase) : 0;
       let lfoV = triV * lTri + sawV * lSaw - sawV * lRsaw + sqV * lSq + sineV * lSine;
-      if (lShOn) {
+      if (lfoShOn) {
         if (lfoWrapped) lfoSh = lCom ? cycleRandom(lfoCyc[0], 0) : Math.random() * 2 - 1;
         lfoShg += (lfoSh - lfoShg) * shgC1;
         lfoV += lfoSh * lShM + lfoShg * lShgM;
@@ -3138,6 +3145,7 @@ function createVoice(
       S[SI.lfoSq] = sqV;
       S[SI.lfoSine] = sineV;
       S[SI.lfoSaw] = sawV;
+      S[SI.lfoSh] = lfoSh;
       S[SI.lfo] = lfoV;
       S[SI.lfoUni] = (lfoV + 1) * 0.5;
       if (L2) {
@@ -3334,7 +3342,9 @@ function createVoice(
           }
           S[SI.shClk] = shPhase < 0.5 ? 1 : 0;
         }
-        if (tick) shHeld = ev(DI.shIn);
+        // `sh.follow`: the input itself while true; held from there once false (the Transcendent 2000's keyboard CONTROL)
+        if (tick || sh.follow || (shPrime && sh.follow === false)) shHeld = ev(DI.shIn);
+        shPrime = false;
         shOut += (shHeld - shOut) * shGlideC;
         S[SI.sh] = shOut;
         let slewX = ev(DI.slewIn);

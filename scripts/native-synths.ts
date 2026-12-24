@@ -59,6 +59,7 @@ export const NATIVE_SYNTHS: readonly string[] = [
   'matriarch',
   'sh-101',
   'ms-1',
+  'transcendent-2000',
 ];
 
 export const isNativeSynth = (id: string): boolean => NATIVE_SYNTHS.includes(id);
