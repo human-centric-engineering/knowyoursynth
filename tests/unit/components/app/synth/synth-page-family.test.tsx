@@ -377,6 +377,20 @@ describe('an unmodelled member (t-321)', () => {
     back.mockRestore();
   });
 
+  it('sends no settings under the blank panel, and the panel’s again on the way back', () => {
+    // settings wake a synth that drones, which the panic on the way in put to rest
+    page(0);
+    vi.spyOn(window.history, 'back').mockImplementation(() => undefined);
+    const sent = () => engine.send.mock.calls.map(([m]) => (m as { type: string }).type);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Unmodelled' }));
+    const under = sent();
+    expect(under.lastIndexOf('panic')).toBeGreaterThan(under.lastIndexOf('params'));
+    fireEvent.click(screen.getByRole('button', { name: 'Back to the TD-3' }));
+
+    expect(sent().slice(under.length)).toContain('params');
+  });
+
   it('stays on the page from a second blank panel chosen on an address it arrived on', () => {
     const second = {
       ...TB_303_FAMILY,

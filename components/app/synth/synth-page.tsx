@@ -1335,7 +1335,9 @@ function Synth({
   // the same '') chains an update onto every one, which React reports as an update loop.
   const engineErrorRef = useRef('');
   useEffect(() => {
-    if (!engine) return;
+    // Under a blank panel nothing sounds (`enterBlank` sent a panic), and settings would wake a synth that drones or fires
+    // its own envelope. They go when the panel is back, which brings such a synth back with it.
+    if (!engine || blankSlug) return;
     let error = '';
     try {
       const p = engineParams(sess.values);
@@ -1346,7 +1348,7 @@ function Synth({
     if (error === engineErrorRef.current) return;
     engineErrorRef.current = error;
     setEngineError(error);
-  }, [engineParams, sess.values, engine]);
+  }, [engineParams, sess.values, engine, blankSlug]);
 
   // A fresh identity whenever the panel moves, so the scope can hold the shape from just before the move.
   const traceKey = useMemo(
@@ -1803,7 +1805,10 @@ function Synth({
     queue(null);
     setPlaying(false);
     stopPattern();
-  }, [queue, stopPattern]);
+    // a synth that drones, or fires its envelope from a cable, plays on without a key: Stop rests it too, until the next
+    // key or change of its settings
+    if (engine?.lastParams?.poly?.awake) engine.send({ type: 'panic' });
+  }, [queue, stopPattern, engine]);
   // The riff or pattern held for a load, to start again from its top, counted in, once the panel is set (t-278).
   // Following a MIDI clock it runs on, muted, rather than stop: the clock is not the page's to stop, and the run keeps
   // its place on the clock's beat. The riff then still starts again as the new sound's; a pattern simply comes back in.

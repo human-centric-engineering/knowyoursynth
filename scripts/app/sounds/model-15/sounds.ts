@@ -2813,7 +2813,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         id: 'vca.mode',
         try: 'Set to ENV',
-        hear: 'The pulse stops; the notes just hold.',
+        hear: 'The pulse goes on, but the envelope now shapes each note, and it stops with the key.',
       },
     ],
   },

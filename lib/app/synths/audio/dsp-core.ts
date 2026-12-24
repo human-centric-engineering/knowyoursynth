@@ -1783,6 +1783,17 @@ function createVoice(
       }
     }
   }
+  /** A rested voice runs again. Its spring starts empty: what rang in it stopped with the voice, and would sound now. */
+  function wake() {
+    if (!resting) return;
+    resting = false;
+    rvComb.forEach((b) => b.fill(0));
+    rvAp.forEach((b) => b.fill(0));
+    rvCombLp.fill(0);
+    rvDisp.fill(0);
+    // nor the last sample it held on its way out
+    for (const s of ['vca', 'out', 'rev', 'master']) S[SI[s]] = 0;
+  }
   function panic() {
     held.length = 0;
     gate = 0;
@@ -1906,11 +1917,11 @@ function createVoice(
   function handle(m: VoiceMessage) {
     switch (m.type) {
       case 'params':
-        resting = false;
+        wake();
         setParams(m.p);
         break;
       case 'noteOn':
-        resting = false;
+        wake();
         noteOn(m.n, m.v);
         break;
       case 'noteOff':
@@ -3420,8 +3431,9 @@ function createVoice(
             if (hz < 0) hz = 0;
           }
           if (k === 1 && linFmOn) {
-            hz *= 1 + ev(DI.linFm2);
-            if (hz < 0) hz = 0;
+            // all but stopped at the bottom of the swing: at a dead stop, a triangle patched into its own FM never leaves it
+            const by = 1 + ev(DI.linFm2);
+            hz *= by > 0.005 ? by : 0.005;
           }
           if (mt) {
             hz *= 1 + mt.fm(k);

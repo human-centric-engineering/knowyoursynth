@@ -229,6 +229,40 @@ describe.each(CASES)('%s', (_name, c) => {
     expect(rms(out, SR * 0.75)).toBeLessThan(1e-6);
   });
 
+  it('wakes from a panic with nothing left ringing in its spring', () => {
+    // a loud drone into the spring, a panic, and settings that run the voice with its VCA held shut
+    const drone = { 'vca.mode': c.drone, 'rev.mix': 8 };
+    const loud = settings(c.def, drone);
+    const shut = settings(c.def, drone, [['j.gate_out', 'j.vca_cv']]);
+    const { out } = render(loud, {
+      len: SR * 2,
+      events: [
+        [SR / 2, { type: 'panic' }],
+        [SR, { type: 'params', p: shut }],
+      ],
+    });
+
+    expect(rms(out, SR / 4, SR * 0.45)).toBeGreaterThan(0.01);
+    expect(rms(out, SR)).toBeLessThan(1e-6);
+  });
+
+  it('keeps Oscillator 2 running with its own triangle in its FM input', () => {
+    const v = {
+      [c.osc1]: 0,
+      [c.osc2]: 7,
+      'osc2.wave': 'tri',
+      'env.sustain': 10,
+      'vcf.cutoff': 9,
+    };
+    const { out } = render(settings(c.def, v, [['j.osc2_out', 'j.osc2_fm']]), {
+      len: SR,
+      events: [press(0)],
+    });
+
+    expect(rms(out, SR / 2)).toBeGreaterThan(0.05);
+    expect(risesHz(out, SR / 2, SR)).toBeGreaterThan(20);
+  });
+
   it('meters its drone after a synth with many voices', () => {
     // Arrange: the last of four voices was the one the panel's lamps followed
     const four = monoParams({ poly: { voices: 4, stack: 1, mono: false } });

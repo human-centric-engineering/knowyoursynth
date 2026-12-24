@@ -25,7 +25,7 @@ export function linFmHear(_v: ControlValues, x: JackHearContext): string | null 
     case 'audio':
     case 'fast':
       return x.self
-        ? 'Oscillator 2 bends its own frequency, which leans its wave over and makes the tone brighter and rougher.'
+        ? 'Oscillator 2 bends its own frequency, which leans its wave over: the tone turns brighter and rougher, and drops in pitch.'
         : `Linear FM: ${x.src} shakes Oscillator 2 many times a cycle. You hear new, bell-like or metallic overtones, and the note keeps its pitch as the depth goes up.`;
     case 'noise':
       return 'Noise roughens Oscillator 2 into a pitched hiss.';
