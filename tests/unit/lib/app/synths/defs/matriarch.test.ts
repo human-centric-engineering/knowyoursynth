@@ -373,7 +373,7 @@ describe('Matriarch on the scope', () => {
   it('hears a sound that goes from Attenuator 1 into Attenuator 2 inside', () => {
     const cables = wires(['j.osc2_out', 'j.att1_in'], ['j.att2_out', 'j.mix1']);
     const heard = (set: ControlValues, more: CableLike[] = []) =>
-      waveSources(matriarch, at(set), [...cables, ...more], 0).map((x) => x.source);
+      waveSources(matriarch, at(set), [...cables, ...more]).map((x) => x.source);
     expect(heard({ 'att1.amount': 5 })).toContain('osc2');
     expect(heard({})).not.toContain('osc2');
     expect(heard({ 'att1.amount': 5 }, wires(['j.att1_out', 'j.cutoff1']))).not.toContain('osc2');
