@@ -216,7 +216,10 @@ describe('WAVE modulation menus', () => {
     // a route, so the cutoff at its top still opens a filter that key tracking pulls down
     expect(at(2).filter.cutoff).toBeCloseTo(20000, 6);
     expect(amounts(at(2).routes, 'one', 'cutoff')).toEqual([-1]);
-    expect(at(3).osc.map((o) => o.macro?.timbre)).toEqual([8 / 59, 18 / 59]);
+    // a route too, so it adds to an envelope that has moved the wave
+    expect(at(3).osc.map((o) => o.macro?.timbre)).toEqual([20 / 59, 30 / 59]);
+    expect(amounts(at(3).routes, 'one', 'wave1')).toEqual([-12 / 59]);
+    expect(amounts(at(3).routes, 'one', 'wave2')).toEqual([-12 / 59]);
     expect(semis(5)).toEqual([-12, -12]);
     expect(amounts(at(5).routes, 'one', 'cutoff')).toEqual([-1]);
   });

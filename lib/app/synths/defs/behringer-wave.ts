@@ -1092,7 +1092,7 @@ for (const g of GROUPS) {
     def: '2',
     module: 'mod',
     name: `${G} Bend range (BI)`,
-    help: 'How far the pitch wheel bends at either end. Stepped moves an octave a semitone at a time, like a glissando. On the filter or the waves it sets how far they move.',
+    help: 'How far the pitch wheel bends at either end. Stepped moves an octave a semitone at a time, like a glissando. On the filter or the waves it sets how far they move. The readout on the wheel beside the keys always says two semitones, whatever is set here.',
     ...at,
   });
   menu('digital', `${g}.tw`, 'TW', 2, 2, 1, {
@@ -1400,11 +1400,7 @@ const LFO_MIX: Record<string, LfoMix> = {
 const PULSE: MacroOscParams = { model: 'bank', table: 41, wave: 0, timbre: 7 / 31, shape: 0 };
 
 /** What an oscillator plays at `wave` 0–63, and whether modulation can move it: the four plain waves stand still. */
-function waveAt(
-  table: number,
-  wave: number,
-  shift: number
-): { macro: MacroOscParams; moves: boolean } {
+function waveAt(table: number, wave: number): { macro: MacroOscParams; moves: boolean } {
   const n = clamp(Math.round(wave), 0, 63);
   const plain = (t: number): MacroOscParams => ({
     model: 'bank',
@@ -1422,7 +1418,7 @@ function waveAt(
   return {
     macro: {
       ...plain((TABLES[Math.round(table)] ?? TABLES[0]).bank),
-      timbre: clamp(pos(n + shift), 0, 1),
+      timbre: pos(n),
     },
     moves: true,
   };
@@ -1452,10 +1448,9 @@ function groupVoice(
 
   // ── oscillators ──
   const sw = n('sw');
-  const shift = to.waves ? bend : 0;
-  const main = waveAt(n('table'), n('wave'), shift);
+  const main = waveAt(n('table'), n('wave'));
   // SW 0 plays the main's wave; every other role reads WAVES-SUB
-  const sub = sw === 0 ? main : waveAt(n('table'), n('subWave'), sw < 3 ? shift : 0);
+  const sub = sw === 0 ? main : waveAt(n('table'), n('subWave'));
   const osc = (macro: MacroOscParams, level: number, semi: number, syncTo = -1): OscParams => ({
     level,
     semi,
@@ -1480,6 +1475,7 @@ function groupVoice(
     if (mw === 1) route('lfo', dst, pos(MW_WHEEL_LFO), 'wheel');
     if (mw === 2) route('wheel', dst, pos(63));
     route('lfo', dst, pos(mwLfo(mw)));
+    if (to.waves) route('one', dst, pos(bend));
   };
   const env1Wave = pos(waveSteps(n('env1Wave')));
   if (main.moves) {

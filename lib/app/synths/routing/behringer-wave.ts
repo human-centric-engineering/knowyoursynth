@@ -6,8 +6,9 @@
  *
  * The spec models one group's voice and the WAVE plays two, so one builder draws both: group A under the spec's own ids,
  * group B under the same ids with `b_` in front. They share the keyboard, the sequencer and the output. KEYB and GROUP
- * decide which of them sounds, so each group's way out holds only while it plays. The meters follow the engine's first
- * voice, which is group A unless KEYB plays one group and GROUP picks B, so only group A's blocks carry one.
+ * decide which of them sounds, so each group's way out holds only while it plays. The engine reports one voice:
+ * group A's, group B's when KEYB plays B alone, and in a split the side of the last key. Only group A's blocks carry the
+ * meters, since a block's meter cannot change with the keys, so a bass key in a split moves A's (as on the JP-8080).
  *
  * Edges with a letter after the spec's number are its connection to the second oscillator, which the definition wires
  * the same way: the spec draws the wave routes to the main one only. The `ring` block and the edges `x…` are derived
