@@ -63,7 +63,7 @@
     "items": [
       {
         "title": "Where the guide is unclear",
-        "text": "The Quick Start Guide states only that the filter feeds the VCA; the other normals (the oscillators into the mixer, the gate into the envelope, the VCA into the reverb, the sample and hold reading noise on each LFO cycle) follow the Moog Grandmother the Model 15 copies. The guide also does not say how OSC 2’s waveform switch chooses the sub-oscillator, what VCA MODE RELEASE does, or where AUDIO input enters. Here the positions under the SUB bracket put the sub-oscillator on mixer channel 3 in place of the noise, RELEASE gives full level while a key is held with the envelope’s release on the end, and AUDIO input takes mixer channel 3’s place."
+        "text": "The Quick Start Guide states only that the filter feeds the VCA; the other normals (the oscillators into the mixer, the gate into the envelope, the VCA into the reverb, the sample and hold reading noise on each LFO cycle) follow the Moog Grandmother the Model 15 copies. The guide also does not say how OSC 2’s waveform switch chooses the sub-oscillator, what VCA MODE RELEASE does, or where AUDIO input enters. Here the positions under the SUB bracket put the sub-oscillator on mixer channel 3 in place of the noise, RELEASE gives full level while a key is held with the envelope’s release on the end, and AUDIO input takes mixer channel 3’s place. The guide says only that VCA CV influences the overall volume: here it multiplies the level, as the Grandmother’s does. Nor does it say how strong OSC 2 FM is: here a full wave swings Oscillator 2 between a stop and an octave up."
       },
       {
         "title": "Ranges are estimates",

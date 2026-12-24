@@ -609,6 +609,23 @@ describe('SynthPage engine', () => {
     expect(meterStore.get().power).toBe(false);
   });
 
+  it('rests a synth that sounds without a key when the riff is stopped', async () => {
+    storeSound(def, FAT_BASS);
+    page();
+    await act(async () => {
+      fireEvent.click(button('Play'));
+    });
+    const own = Object.getOwnPropertyDescriptor(engine, 'lastParams');
+    Object.assign(engine, { lastParams: { poly: { voices: 1, awake: true } } });
+    try {
+      fireEvent.click(button('Stop'));
+      expect(sentNow().slice(-2)).toEqual([{ type: 'stopPattern' }, { type: 'panic' }]);
+    } finally {
+      if (own) Object.defineProperty(engine, 'lastParams', own);
+      else Reflect.deleteProperty(engine, 'lastParams');
+    }
+  });
+
   it("plays the sound's riff, starting audio first, and stops it", async () => {
     storeSound(def, FAT_BASS);
     page();

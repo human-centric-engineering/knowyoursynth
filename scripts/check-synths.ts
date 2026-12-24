@@ -163,6 +163,8 @@ function definitionDrift(ported: SynthDef, prototype: SynthDef): string | null {
     // names and a caution for the words about a patch (t-439), which the prototype did not have
     'voiceParts',
     'slopeUnstated',
+    // the controls the phone player shows first (t-408), which the prototype did not have
+    'mainControls',
   ]);
   // the controls the app adds to a ported panel (the System 55's 960 CLOCK, t-291), their print and their init values
   const appOwn = new Set(ported.controls.filter((c) => c.appOnly).map((c) => c.id));

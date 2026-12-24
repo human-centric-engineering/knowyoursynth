@@ -498,6 +498,19 @@ describe('Engine', () => {
     expect(engine.lastFx).toEqual({ on: false });
   });
 
+  it('sends the settings again when resumed, so a drone the suspend put to rest sounds', async () => {
+    const { engine } = setup('ok');
+    await engine.start();
+    engine.send({ type: 'params', p: monoParams() });
+    await engine.suspend();
+    const { sent } = FakeWorkletNode.made[0].port;
+    expect(sent.at(-1)).toEqual({ type: 'panic' });
+
+    await engine.resume();
+
+    expect(sent.at(-1)).toEqual({ type: 'params', p: monoParams() });
+  });
+
   it('remembers params and drops other messages until it starts', async () => {
     const { engine } = setup('ok');
     await engine.suspend();

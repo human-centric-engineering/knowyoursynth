@@ -413,6 +413,8 @@ const GROUP: Record<string, string | undefined> = {
   mtCut1: 'cutoff',
   mtCut2: 'cutoff',
   mtVca1Cv: 'amp',
+  ampMul: 'amp',
+  linFm2: 'pitch',
   mtVca2Cv: 'amp',
   mtTime1: 'delayTime',
   mtTime2: 'delayTime',
@@ -481,6 +483,8 @@ const DEST_NAMES: Record<string, string | undefined> = {
   lfo2Shape: 'the wave of LFO 2',
   pw4: 'Oscillator 4 pulse width',
   mtPitch1: 'Oscillator 1 pitch',
+  linFm2: 'the linear FM of Oscillator 2',
+  ampMul: 'the amplifier’s level',
   mtFm1: 'the linear FM of Oscillator 1',
   mtMix1: 'the mixer’s Oscillator 1 input',
   mtPitch2: 'Oscillator 2 pitch',
@@ -1562,7 +1566,7 @@ const targetName = (ctx: Ctx, dest: string): string => {
   const { def, ep } = ctx;
   if (dest === 'pitchAll') return ep.osc.length === 2 ? 'both oscillators' : 'all the oscillators';
   if (/^mtPitch\d$/.test(dest)) return list(mtChain(ctx, dest).map((n) => sigName(def, `osc${n}`)));
-  if (/^mtFm\d$/.test(dest)) return sigName(def, `osc${dest.slice(-1)}`);
+  if (/^(mt|lin)Fm\d$/.test(dest)) return sigName(def, `osc${dest.slice(-1)}`);
   if (dest.startsWith('pitch')) return sigName(def, `osc${dest.slice(5)}`);
   if (dest === 'pw1') return sigName(def, 'osc1');
   if (dest === 'pw2') return sigName(def, 'osc2');
@@ -1945,7 +1949,9 @@ export function explainCable(
       'The LFO is not moving anything at the moment, so changing its speed makes no audible difference yet. Send the LFO to pitch, the filter or pulse width first.'
     );
   const widest = Math.max(0, ...live.map((l) => Math.abs(l.gain * jackAmt)));
-  const syncedOsc = /^(p|mtP)itch\d$/.test(bDest) ? ep.osc[Number(bDest.slice(-1)) - 1] : undefined;
+  const syncedOsc = /^((p|mtP)itch|linFm)\d$/.test(bDest)
+    ? ep.osc[Number(bDest.slice(-1)) - 1]
+    : undefined;
   const synced = !!syncedOsc && (syncedOsc.syncTo ?? -1) >= 0 && !((syncedOsc.syncWeak ?? 0) > 0);
   const viaAtt = live.some((l) => l.path.some((s) => /^(att|mtAtt)\d$/.test(s)));
   if (

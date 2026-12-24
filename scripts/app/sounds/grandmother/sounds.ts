@@ -7356,7 +7356,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['keys', 'celesta', 'classical', 'beautiful'],
     level: 2,
     blurb: 'A delicate, bell-like celesta, sparkling and fragile.',
-    how: "A triangle with a sine-like Oscillator 1 two octaves up modulating it through LIN FM, very gently: the celesta's glassy bars. A short strike and a medium ring.",
+    how: "A triangle an octave up, with Oscillator 1's soft triangle at the same pitch modulating it through LIN FM: the celesta's glassy bars. A short strike and a medium ring.",
     bpm: 80,
     riff: [
       [0, 79, 0.25],
@@ -8207,7 +8207,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['keys', 'world', 'caribbean', 'steelpan'],
     level: 2,
     blurb: 'A bright, ringing, metallic steelpan with a soft mallet attack.',
-    how: "Oscillator 1 a fifth above modulates Oscillator 2 through LIN FM, giving the pan's ringing overtones; a soft strike and medium ring.",
+    how: "Oscillator 1 an octave above modulates Oscillator 2 through LIN FM, giving the pan's ringing overtones; a soft strike and medium ring.",
     bpm: 112,
     riff: [
       [0, 67, 0.3],
@@ -10850,9 +10850,9 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.wave': 'tri',
           'osc2.oct': '8',
           'osc2.wave': 'tri',
-          'osc2.freq': 0.35,
+          'osc2.freq': 0.5,
           'mix.osc1': 0,
-          'mix.osc2': 6,
+          'mix.osc2': 8,
           'vcf.cutoff': 5.5,
           'vcf.res': 1,
           'vcf.kbd': 'full',
@@ -10862,7 +10862,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.decay': 9,
           'env.sustain': 0,
           'env.release': 9,
-          'rev.mix': 5,
+          'rev.mix': 4,
         },
         notes: {
           'osc2.oct': 'off a simple ratio, so the partials clash and beat.',

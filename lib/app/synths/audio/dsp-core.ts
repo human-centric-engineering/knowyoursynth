@@ -689,6 +689,11 @@ export const DESTS: string[] = [
   'cutoffLin',
   ...MATRIARCH_DESTS,
   'pw4',
+  // linear FM of Oscillator 2 (the Grandmother's LIN FM IN, the Model 15's OSC 2 FM): 1 adds its frequency again, −1
+  // stops it. DC coupled, so a steady voltage shifts the pitch; the Matriarch's own LIN FM INs are not
+  'linFm2',
+  // multiplies the VCA's `bias` and envelope, 0 with a negative voltage (the same two synths' VCA CV inputs)
+  'ampMul',
 ];
 
 /** Audio path and gates the voice always has unless a SynthDef's `normals` or a cable overrides them. */
@@ -980,6 +985,8 @@ function createVoice(
   let retrigFlag = false;
   /** A key was struck since the DFAM's core last ran, legato or not: the EDGE's MIDI note fires its bus every time. */
   let keyStrike = false;
+  /** An `awake` voice told to panic: shut, and at rest, until its next note or settings, whatever its drone or cables say. */
+  let resting = false;
   /** A note started on this sample (the envelopes' retrigger), kept for `mix.vpm`'s internal envelope. */
   let noteHit = false;
   // EngineParams `acid` (TB-303): whether the note playing is accented, and the accent sweep circuit's capacitor
@@ -1776,16 +1783,29 @@ function createVoice(
       }
     }
   }
+  /** A rested voice runs again. Its spring starts empty: what rang in it stopped with the voice, and would sound now. */
+  function wake() {
+    if (!resting) return;
+    resting = false;
+    rvComb.forEach((b) => b.fill(0));
+    rvAp.forEach((b) => b.fill(0));
+    rvCombLp.fill(0);
+    rvDisp.fill(0);
+    // nor the last sample it held on its way out
+    for (const s of ['vca', 'out', 'rev', 'master']) S[SI[s]] = 0;
+  }
   function panic() {
     held.length = 0;
     gate = 0;
+    resting = !!P?.poly?.awake;
     solar.panic();
     dfam.panic();
     lab.panic();
     ptn.panic();
     mtr.panic();
-    // its envelopes stop dead: a release would play on into the delays just emptied, to repeat for ever at high FEEDBACK
-    if (P?.matriarch)
+    // its envelopes stop dead: a release would play on into the delays just emptied, to repeat for ever at high FEEDBACK.
+    // A voice at rest does not run, so its release would wait, and sound when it is woken
+    if (P?.matriarch || resting)
       for (const e of env) {
         e.stage = 0;
         e.level = 0;
@@ -1897,9 +1917,11 @@ function createVoice(
   function handle(m: VoiceMessage) {
     switch (m.type) {
       case 'params':
+        wake();
         setParams(m.p);
         break;
       case 'noteOn':
+        wake();
         noteOn(m.n, m.v);
         break;
       case 'noteOff':
@@ -2750,6 +2772,8 @@ function createVoice(
     const hp1 = f.hpPoles === 1;
     const morph = f.morph == null ? 0 : f.morph < 0 ? 0 : f.morph > 2 ? 2 : f.morph;
     const cutLinOn = destSrc[DI.cutoffLin].length > 0;
+    const linFmOn = destSrc[DI.linFm2].length > 0;
+    const ampMulOn = destSrc[DI.ampMul].length > 0;
     const vcaLaw = p.vca.law;
     const glideC = expCoef(Math.max(p.glide.time, 0.001) / 3);
     const gliss = !!p.glide.steps;
@@ -3406,6 +3430,11 @@ function createVoice(
             if (fd > 0) hz *= 1 + fd * S[OSC_SI[o.fmFrom]];
             if (hz < 0) hz = 0;
           }
+          if (k === 1 && linFmOn) {
+            // all but stopped at the bottom of the swing: at a dead stop, a triangle patched into its own FM never leaves it
+            const by = 1 + ev(DI.linFm2);
+            hz *= by > 0.005 ? by : 0.005;
+          }
           if (mt) {
             hz *= 1 + mt.fm(k);
             if (hz < 0) hz = 0;
@@ -3977,16 +4006,17 @@ function createVoice(
         // ── VCA ──
         // `ampExp` is an exponential control input: small voltages barely open the VCA, the top of the range opens it fast
         const ex = ev(DI.ampExp);
-        const envTerm = vcaSrcIdx >= 0 ? (pn ? slotMax : S[vcaSrcIdx]) : 0;
+        const by = ampMulOn ? Math.max(0, ev(DI.ampMul)) : 1;
+        const envTerm = vcaSrcIdx >= 0 ? (pn ? slotMax : S[vcaSrcIdx]) * by : 0;
         let ga =
-          p.vca.bias +
+          p.vca.bias * by +
           envTerm +
           ev(DI.amp) +
           accAmp +
           (ex > 0 ? (Math.exp(2 * ex) - 1) / 6.389 : 0);
         // with a note's own envelope, the rest of the VCA's control (bias, cables, accent) for next sample's note levels
         if (pn) vcaRest = ga - envTerm;
-        ga = ga < 0 ? 0 : ga > 1.6 ? 1.6 : ga;
+        ga = ga < 0 || resting ? 0 : ga > 1.6 ? 1.6 : ga;
         if (vcaLaw) ga = vcaGainAt(vcaLaw, ga);
         vcaGain += (ga - vcaGain) * vcaC;
         let y = ev(DI.vcaIn) * vcaGain;
@@ -4192,6 +4222,7 @@ function createVoice(
   /** Nothing held, the loudness envelope finished and the VCA shut: the voice is silent until its next note. */
   const idle = () =>
     !P ||
+    (resting && vcaGain < 1e-6) ||
     // the Labyrinth's own envelopes and VCAs make its sound: the fixed voice's envelope and vcaGain never move on it
     (P.labyrinth
       ? held.length === 0 && !lab.busy()
@@ -4206,6 +4237,8 @@ function createVoice(
           P.proton &&
           (P.proton.bias[0] > 0 || P.proton.bias[1] > 0 || ptn.gain2() >= 1e-6 || ptn.busy())
         ) &&
+        // a cable in an `awake` synth's trigger input may start its envelope with no key
+        !(P.poly?.awake && cabled[DI.gateIn]) &&
         // the Matriarch's delays repeat after the note, and a cable in TRIGGER IN may start an envelope with no key
         !(P.matriarch && (mtr.busy() || cabled[DI.gate1] || cabled[DI.gate2])) &&
         env[vcaEnvIdx()].stage === 0 &&
@@ -4661,11 +4694,13 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       voices[i].handle({ type: 'params', p: paramsFor(i) });
       phaseLfo3(i);
     }
-    // a droning Matriarch, or one looping its envelopes, sounds before the first key
-    if (p.matriarch) {
+    // a synth that drones, or whose envelopes a cable can fire, sounds before the first key
+    if (p.matriarch || q.awake) {
       // and the voices a bigger synth before it left would drone along with it
       voices.length = Math.min(voices.length, n * st);
       lfo3Phased.length = voices.length;
+      // the panel's lamps and meters follow a voice that is still there
+      if (lead >= voices.length) lead = 0;
       voice(0);
     }
     if (!(p.arp && p.arp.on) && arpRun) arpStop();

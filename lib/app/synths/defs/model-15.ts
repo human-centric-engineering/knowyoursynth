@@ -41,6 +41,12 @@ import type {
   ViewRect,
   WaveShape,
 } from '@/lib/app/synths/contract';
+import {
+  LIN_FM_DOES,
+  linFmHear,
+  vcaCvDoes,
+  vcaCvHear,
+} from '@/lib/app/synths/defs/grandmother-kit';
 import { type OmitEach, num } from '@/lib/app/synths/lib/def-kit';
 import { clamp, expMap, fmtHz, fmtSemi, fmtTime, level10 } from '@/lib/app/synths/lib/maps';
 
@@ -1007,11 +1013,13 @@ const BAY: [
     C.yellow,
     {
       dir: 'in',
-      dest: 'pitch2',
-      amt: 12,
+      dest: 'linFm2',
+      amt: 1,
       add: true,
+      does: LIN_FM_DOES,
+      hear: linFmHear,
       name: 'OSC 2 FM input',
-      help: 'Frequency modulation of Oscillator 2. A slow signal bends its pitch; an audio-rate one, such as Oscillator 1, gives clangy, bell-like and metallic tones.',
+      help: 'Linear frequency modulation of Oscillator 2: an audio-rate signal here, such as Oscillator 1, gives clangy, bell-like and metallic tones that keep their pitch. A slow signal or a steady voltage bends the pitch.',
     },
   ],
   [
@@ -1080,11 +1088,12 @@ const BAY: [
     C.white,
     {
       dir: 'in',
-      dest: 'amp',
+      dest: 'ampMul',
       amt: 1,
-      add: true,
+      does: vcaCvDoes,
+      hear: vcaCvHear,
       name: 'VCA CV input',
-      help: 'Opens the VCA. In VCA MODE ON a cable here takes over the level, so the patched signal sets the loudness; in the other modes it adds to the envelope.',
+      help: 'Scales the overall volume. In VCA MODE ENV and RELEASE each note is multiplied by it, so an LFO here gives tremolo; in ON a cable here sets the level alone. No voltage, or a negative one, is silence.',
     },
   ],
   [
@@ -1726,7 +1735,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     env2: { a: 0.002, d: 0.01, s: 1, r },
     vca:
       mode === 'on'
-        ? { envSrc: 'none', bias: patched['j.vca_cv'] ? 0 : 1 }
+        ? { envSrc: 'none', bias: 1 }
         : { envSrc: mode === 'release' ? 'env2' : 'env1', bias: 0 },
     lfo: { rate, mix: LFO_MIX[String(v['lfo.wave'])], keySync: false },
     glide: { time: glideTime(num(v, 'glide')), legato: false },
@@ -1741,7 +1750,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     sh: { rate, glide: 0, clock: 'lfo' },
     slew: { time: 0.1 },
     att: [clamp(num(v, 'att.amount') / 5, -1, 1), 1],
-    poly: { voices: 1, stack: 1, mono: true },
+    poly: { voices: 1, stack: 1, mono: true, awake: true },
     arp: {
       on: !!v['arp.play'],
       bpm: arpBpm(num(v, 'arp.rate')),

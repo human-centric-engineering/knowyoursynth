@@ -75,7 +75,7 @@
       },
       {
         "title": "Jacks that work differently here",
-        "text": "VCA AMT IN adds to the envelope in ENV and KB RLS, where the hardware scales the envelope by it. In the app the top-left MULT jack is the input and the other three are copies."
+        "text": "The manual describes VCA AMT IN two ways: multiplied with the ENV and KB RLS level in one place, summed with it in another. Here it multiplies, which gives the tremolo the manual suggests it for. The manual does not say how strong LIN FM IN is: here a full wave swings Oscillator 2 between a stop and an octave up. In the app the top-left MULT jack is the input and the other three are copies."
       },
       {
         "title": "The keyboard and the rear panel",

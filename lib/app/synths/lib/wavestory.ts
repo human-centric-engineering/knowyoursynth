@@ -982,9 +982,16 @@ function quietText(def: SynthDef, p: StoryParams): string {
     : 'No oscillator or noise is reaching the output as it is patched. Check the cables and the switches on its way out.';
 }
 
-/** What reaches oscillator `i`'s own pitch input: on the Matriarch, the last PITCH IN cabled at or before it as well. */
+/**
+ * What reaches oscillator `i`'s own pitch input: on the Matriarch, the last PITCH IN cabled at or before it as well. A
+ * steady voltage at Oscillator 2's linear FM input is told in semitones; one that moves counts as far as it goes up.
+ */
 function ownPitch(p: StoryParams, i: number): Map<string, number> {
   const all = volts(p, `pitch${i + 1}`);
+  if (i === 1)
+    volts(p, 'linFm2').forEach((x, src) =>
+      all.set(src, (all.get(src) ?? 0) + 12 * Math.log2(Math.max(1 + x, 1e-3)))
+    );
   if (!p.matriarch) return all;
   for (let k = i + 1; k > 0; k--) {
     if (!Object.keys(p.cables).some((c) => c.endsWith(`>mtPitch${k}`))) continue;
@@ -1308,7 +1315,15 @@ function ampText(def: SynthDef, p: StoryParams): string {
         'Sustain is at zero, so the trace falls back to a flat line while the key is still down.'
       );
   }
-  if (p.vca && p.vca.bias > 0)
+  // a cable that scales the VCA: a drone's level is then the cable's alone
+  const by = list(into(p, 'ampMul').map((s) => named(def, s)));
+  if (by)
+    bits.push(
+      p.vca.bias > 0
+        ? `${by} alone sets how far the amplifier opens, key or no key, and at zero or below the trace is flat.`
+        : `${by} multiplies that height, and at zero or below the trace is flat.`
+    );
+  else if (p.vca && p.vca.bias > 0)
     bits.push(
       `The amplifier is held ${pct(p.vca.bias)} open with no key down (a drone), so there is a trace on screen even when you are not playing.`
     );
@@ -1355,6 +1370,8 @@ const MOVED: Record<string, string | undefined> = {
   cutoffLin: 'the filter cutoff',
   res: 'resonance',
   amp: 'loudness',
+  ampMul: 'loudness',
+  linFm2: 'pitch',
   ...Object.fromEntries([1, 2, 3, 4].map((n) => [`mtPitch${n}`, 'pitch'])),
   mtCut1: 'the filter cutoff',
   mtCut2: 'the filter cutoff',
