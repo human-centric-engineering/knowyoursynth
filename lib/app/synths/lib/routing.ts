@@ -176,7 +176,7 @@ function sends(def: SynthDef, id: string, values: ControlValues): boolean {
  * Which blocks, edges and cables of `routing` the patch uses. A cable into a jack that breaks a normal takes the
  * normal's place, and is heard only under the normal's switches and levels, unless they are its `ownLevels`. A cable from a jack whose gain is at
  * zero carries nothing, nor does one into a jack its switches shut out (`breaksWhen`). A cable is listed once for each
- * block it reaches: its jack's, and any that `follows` that jack.
+ * block it reaches: its jack's, any that `follows` that jack, and any its `chains` bring it to.
  */
 export function routingState(
   def: SynthDef,
@@ -221,7 +221,14 @@ export function routingState(
     const also = routing.edges
       .filter((e) => e.follows === c.to && (!e.when || holds(e.when, input.values)))
       .map((e) => ({ ...cable, toBlock: e.to, on: carries && enabled(def, e, input) }));
-    return [{ ...cable, toBlock, on }, ...also];
+    const chain = Object.hasOwn(routing.chains ?? {}, c.to) ? (routing.chains?.[c.to] ?? []) : [];
+    const cut = chain.findIndex((x) => !!x.until && patched.has(x.until));
+    const chained = (cut < 0 ? chain : chain.slice(0, cut)).map((x) => ({
+      ...cable,
+      toBlock: x.to,
+      on: carries,
+    }));
+    return [{ ...cable, toBlock, on }, ...also, ...chained];
   });
 
   // Walk forward from the blocks that make signal, then back from the output over what carries it.
@@ -495,6 +502,14 @@ export function routingProblems(def: SynthDef, routing: SynthRouting): string[] 
   for (const [id, b] of Object.entries(routing.jacks)) {
     if (!jacks[id]) problems.push(`jacks: no jack ${id}`);
     block(`jack ${id}`, b);
+  }
+  for (const [id, chain] of Object.entries(routing.chains ?? {})) {
+    if (jacks[id]?.dir !== 'in') problems.push(`chains: ${id} is not an input`);
+    for (const { to, until } of chain) {
+      block(`chains ${id}`, to);
+      if (until && routing.jacks[until] !== to)
+        problems.push(`chains ${id}: ${until} does not feed ${to}`);
+    }
   }
   for (const j of def.jacks)
     if (!(j.id in routing.jacks)) problems.push(`jack ${j.id} belongs to no block`);

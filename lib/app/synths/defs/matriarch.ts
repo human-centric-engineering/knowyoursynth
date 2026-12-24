@@ -52,7 +52,7 @@ type KnobRest = Omit<ControlCommon, 'id' | 'x' | 'y'> &
     min?: number;
     max?: number;
     def?: number;
-    fmt?: (v: number) => string;
+    fmt?: (v: number, values?: ControlValues) => string;
   };
 type SwitchRest = Pick<ControlCommon, 'name' | 'module' | 'help'>;
 type JackRest = OmitEach<Jack, 'id' | 'x' | 'y' | 'r' | 'labelPos'>;
@@ -92,21 +92,23 @@ const DIVISIONS: readonly { n: number; name: string }[] = [
   { n: 6, name: 'a dotted quarter' },
   { n: 8, name: 'a half' },
 ];
-/** The longest synced delay, in seconds: as far as the engine's delay reaches. */
+/** The longest synced delay, in seconds, as far as the engine's reaches: a longer note gives way to the next that fits. */
 const SYNC_MAX = 2;
 const LAST_DIV = DIVISIONS.length - 1;
-const division = (time: number, spacing = 0): { n: number; name: string } =>
-  DIVISIONS[clamp(Math.round((time / 10) * LAST_DIV) + Math.round(spacing), 0, LAST_DIV)];
+const synced = (v: ControlValues, spacing = 0): { seconds: number; name: string } => {
+  const step = 15 / arpBpm(num(v, 'arp.rate'));
+  let at = clamp(
+    Math.round((num(v, 'dly.time') / 10) * LAST_DIV) + Math.round(spacing),
+    0,
+    LAST_DIV
+  );
+  while (at > 0 && DIVISIONS[at].n * step > SYNC_MAX) at--;
+  return { seconds: DIVISIONS[at].n * step, name: DIVISIONS[at].name };
+};
 const delayTimes = (v: ControlValues): [number, number] => {
   const time = num(v, 'dly.time'),
     space = num(v, 'dly.spacing');
-  if (v['dly.sync']) {
-    const step = 15 / arpBpm(num(v, 'arp.rate'));
-    return [
-      Math.min(division(time, space).n * step, SYNC_MAX),
-      Math.min(division(time).n * step, SYNC_MAX),
-    ];
-  }
+  if (v['dly.sync']) return [synced(v, space).seconds, synced(v).seconds];
   const t = delayTime(time);
   return [clamp(t * Math.pow(2, delaySpacing(space)), DELAY_MIN, DELAY_MAX), t];
 };
@@ -992,7 +994,8 @@ knob('dly.time', 3628, 304, {
   def: 5,
   name: 'Delay time',
   module: 'fx',
-  fmt: (v) => fmtTime(delayTime(v)),
+  fmt: (v, values) =>
+    values?.['dly.sync'] ? synced({ ...values, 'dly.time': v }).name : fmtTime(delayTime(v)),
   help: 'The time between the repeats, from 35 to 780 milliseconds, for both delays. With SYNC lit it steps through note lengths of the ARP/SEQ clock, from a sixteenth to a half note.',
 });
 name(3625, 375, 'TIME', DARK);
@@ -1002,7 +1005,8 @@ knob('dly.spacing', 3535, 473, {
   max: 5,
   name: 'Delay spacing',
   module: 'fx',
-  fmt: signedOct(2),
+  fmt: (v, values) =>
+    values?.['dly.sync'] ? `Delay 1: ${synced(values, v).name}` : signedOct(2)(v),
   help: 'Makes Delay 1 (left) longer or shorter than Delay 2 (right), so the two sides repeat at different times. An octave up is twice the time. With SYNC lit it moves Delay 1 along the note lengths.',
 });
 bipolarArc(3535, 473, DARK, 70);

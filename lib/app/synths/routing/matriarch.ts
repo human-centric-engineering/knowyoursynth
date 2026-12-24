@@ -100,6 +100,7 @@ const cutoffEdges = (n: 1 | 2, ids: [string, string, string]): RoutingEdge[] => 
     signal: 'cv',
     label: 'cutoff',
     levels: [{ id: 'vcf.env', off: 0, pow: 1.4 }],
+    raisedBy: 'j.env_amt',
   },
   {
     id: ids[1],
@@ -447,8 +448,24 @@ export const routing: SynthRouting = {
       label: 'dry right',
       levels: [{ id: 'dly.mix', off: 10 }],
     },
-    { id: 'c66', from: 'dly', to: 'out', signal: 'audio', label: 'wet left', levels: ['dly.mix'] },
-    { id: 'c67', from: 'dly', to: 'out', signal: 'audio', label: 'wet right', levels: ['dly.mix'] },
+    {
+      id: 'c66',
+      from: 'dly',
+      to: 'out',
+      signal: 'audio',
+      label: 'wet left',
+      levels: ['dly.mix'],
+      raisedBy: 'j.dly_mix',
+    },
+    {
+      id: 'c67',
+      from: 'dly',
+      to: 'out',
+      signal: 'audio',
+      label: 'wet right',
+      levels: ['dly.mix'],
+      raisedBy: 'j.dly_mix',
+    },
     { id: 'c68', from: 'noise', to: 'snh', signal: 'cv', label: 'sampled' },
     { id: 'c69', from: 'modosc', to: 'snh', signal: 'gate', label: 'clock' },
     {
@@ -523,6 +540,16 @@ export const routing: SynthRouting = {
     'j.lfo2_rate': 'lfo2',
     'j.lfo2_tri': 'lfo2',
     'j.lfo2_sq': 'lfo2',
+  },
+  chains: {
+    ...Object.fromEntries(
+      [1, 2, 3].map((n) => [
+        `j.osc${n}_pitch`,
+        OSCS.filter((k) => k > n).map((k) => ({ to: `osc${k}`, until: `j.osc${k}_pitch` })),
+      ])
+    ),
+    'j.cutoff1': [{ to: 'vcf2', until: 'j.cutoff2' }],
+    'j.env_amt': [{ to: 'vcf2' }],
   },
   omitted: {
     pitchbus: 'The chain of PITCH IN normals, drawn as the oscillators’ own jacks.',

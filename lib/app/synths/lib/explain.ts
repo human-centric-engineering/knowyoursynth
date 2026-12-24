@@ -597,6 +597,8 @@ interface Leaf {
   gatedBy?: string | null;
   /** The attenuator it gates, where that is not the voice's Attenuator 1. */
   gate?: string;
+  /** With `gate`, off its centre: what moves how far it is open, about its knob's setting. `gain` is the knob's. */
+  movedBy?: string;
   /** What moves the mixer this comes through (`att1Add`); `gain` is then the most that gets through. */
   mixedBy?: string;
   lagOnly?: boolean;
@@ -767,9 +769,11 @@ function resolveMtAtt(ctx: Ctx, signal: string, seen: string[]): Leaf[] {
         ...(knob ? scaled(sig, gain * knob) : []),
       ];
     const by = resolve(ctx, cv[0].sig, on)[0].root;
-    return scaled(sig, gain * Math.min(1, Math.abs(knob) + 1)).map((l) => ({
+    // in the centre the CV alone opens it; anywhere else it is open already, and the CV moves it from there
+    const open = Math.abs(knob) > 0.03;
+    return scaled(sig, open ? gain * knob : gain).map((l) => ({
       ...l,
-      gatedBy: l.gatedBy || by,
+      ...(open ? { movedBy: l.movedBy || by } : { gatedBy: l.gatedBy || by }),
       gate: l.gate ?? sigName(ctx.def, signal),
     }));
   });
@@ -793,9 +797,13 @@ function combine(leaves: Leaf[]): Leaf[] {
   const groups = new Map<string, Leaf[]>();
   for (const l of leaves) {
     if (l.root === 'none') continue;
-    const key = [l.root, l.of || '', l.gatedBy || '', l.path.includes('esw') ? 'esw' : ''].join(
-      '|'
-    );
+    const key = [
+      l.root,
+      l.of || '',
+      l.gatedBy || '',
+      l.movedBy || '',
+      l.path.includes('esw') ? 'esw' : '',
+    ].join('|');
     const g = groups.get(key);
     if (g) g.push(l);
     else groups.set(key, [l]);
@@ -1049,6 +1057,8 @@ function carriesNow(ctx: Ctx, a: OutputJack, leaves: Leaf[]): string {
         bits.push(
           `let through only as far as ${sigName(def, l.gatedBy)} opens ${l.gate ?? 'Attenuator 1'}`
         );
+      if (l.movedBy)
+        bits.push(`with ${sigName(def, l.movedBy)} moving ${l.gate} up and down from its knob`);
       if (l.mixedBy)
         bits.push(`its level moved by ${sigName(def, l.mixedBy)}, and this is the most of it`);
       if (l.path.includes('esw'))
@@ -1733,6 +1743,7 @@ export function explainCable(
         replaced &&
         normalSig === leaf.root &&
         !leaf.gatedBy &&
+        !leaf.movedBy &&
         leaf.sign > 0 &&
         Math.abs(amount - (Array.isArray(normal) ? normal[1] : 1) * own) < 0.05,
       slowAttack: slowAttack(sctx.ep, carried(sctx.ep, leaf.root)),
@@ -1807,10 +1818,15 @@ export function explainCable(
       (!unipolar(leaf, sctx.ep) || leaf.sign < 0)
         ? ' The resonance knob is at 0 and resonance cannot go below zero, so only the upward half of the swing does anything.'
         : '';
+    const moved = !leaf.movedBy
+      ? ''
+      : leaf.movedBy in AUDIO_STAGE && kind === 'audio'
+        ? ` ${leaf.gate} multiplies it by ${sigName(def, leaf.movedBy)}, which adds ring modulation, but its knob is off the centre, so the sound itself comes through as well.`
+        : ` ${leaf.gate}’s knob holds it open already, and ${sigName(def, leaf.movedBy)} moves it up and down from there, never past full.`;
     const mixed = leaf.mixedBy
       ? ` That is the most of it: ${sigName(def, leaf.mixedBy)} moves the mixer, so how much gets through changes with it.`
       : '';
-    return `${text}${floor}${gate}${mixed}`;
+    return `${text}${floor}${gate}${moved}${mixed}`;
   };
   const normalKept = replaced && live.some((l) => l.root === normalSig);
   // Both filter outputs added together: the classic way to get a filter shape the MODE button does not offer.

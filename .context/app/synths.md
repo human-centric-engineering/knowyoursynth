@@ -456,7 +456,8 @@ release }`, and `delay`, `hold` where a synth has them); a stage takes `{ id, wh
   on LFO), unless the edge has `ownLevels`: they then come before the jack (the PERfourMER's VOLUME, before INSERT). `breaksWhen` names the
   switch positions in which a jack is heard at all (the PROTON's WF IN, ignored with the folder bypassed). An edge
   that `follows` a jack is replaced by a cable there too, and the cable is drawn to its target as well (the PROTON's
-  LINK, which sends VCF1 FREQ on to VCF 2). `ownWhen` puts only the switch before the jack (the Model 15's mixer
+  LINK, which sends VCF1 FREQ on to VCF 2). The routing's own `chains` lists the further blocks an input's cable
+  reaches, each up to the next input with a cable in it (the Matriarch's PITCH IN 1, which moves every later oscillator). `ownWhen` puts only the switch before the jack (the Model 15's mixer
   channel 3, sub or noise, with MIX 3 taking the place of either). `mutedBy` lists jacks whose cable silences the edge
   without taking its place: an `add` jack that switches its own normal off (the 2600's VCF AUDIO row), or an output
   that works as an insert (the Kobol's VCO 2 OUT). `raisedBy` names an input whose cable opens the edge with its levels

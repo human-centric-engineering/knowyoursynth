@@ -410,7 +410,7 @@
         {
           "title": "Throw it side to side",
           "module": "fx",
-          "why": "Lock the delay to the clock and let the repeats change sides.\n- Delay sync / tap lit\n- Delay time 5 · 170 ms: with SYNC lit it steps through note lengths\n- Ping pong lit\n- Delay feedback 4 · 40 %\n- Delay mix 4 · 40 % wet\n- Listen for: on headphones, each echo answering from the other side.",
+          "why": "Lock the delay to the clock and let the repeats change sides.\n- Delay sync / tap lit\n- Delay time 5 · a dotted eighth: with SYNC lit it steps through note lengths\n- Ping pong lit\n- Delay feedback 4 · 40 %\n- Delay mix 4 · 40 % wet\n- Listen for: on headphones, each echo answering from the other side.",
           "set": {
             "dly.sync": true,
             "dly.time": 5,

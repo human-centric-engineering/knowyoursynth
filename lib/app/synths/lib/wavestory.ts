@@ -446,7 +446,7 @@ const att1Most = (p: StoryParams): number =>
 /** What an attenuator lets through of its input: `p.att`, all of it where the synth has none to set. */
 const passed = (p: StoryParams, sig: string): number =>
   p.matriarch && /^mtAtt\d$/.test(sig)
-    ? mtAttOpen(p, p.matriarch, Number(sig.slice(-1)))
+    ? Number(mtAttPasses(p, p.matriarch, Number(sig.slice(-1))))
     : sig === 'att1'
       ? p.att1Add
         ? att1Most(p)
@@ -499,7 +499,7 @@ const FEEDS: Record<string, readonly string[] | undefined> = {
 };
 
 /** What the parts of the Matriarch's own sound path are made from: a mixer channel counts while it is up. */
-function mtFeeds(q: MatriarchParams, sig: string): string[] | undefined {
+function mtFeeds(p: StoryParams, q: MatriarchParams, sig: string): string[] | undefined {
   const n = sig.slice(-1);
   switch (sig) {
     case 'mixer':
@@ -519,14 +519,41 @@ function mtFeeds(q: MatriarchParams, sig: string): string[] | undefined {
     case 'mtAtt1':
     case 'mtAtt2':
     case 'mtAtt3':
-      return [`mtAtt${n}In`, `mtAtt${n}Cv`];
+      return up(Math.abs(mtAttOpen(p, q, Number(n)))) ? [`mtAtt${n}In`, `mtAtt${n}Cv`] : [];
     default:
       return undefined;
   }
 }
 /** What one of its attenuators lets through: its knob, or all of it with a cable moving it. */
 const mtAttOpen = (p: StoryParams, q: MatriarchParams, n: number): number =>
-  Object.keys(p.cables).some((k) => k.endsWith(`>mtAtt${n}Cv`)) ? 1 : q.att[n - 1];
+  mtMoved(p, n) ? 1 : q.att[n - 1];
+const mtMoved = (p: StoryParams, n: number): boolean =>
+  Object.keys(p.cables).some((k) => k.endsWith(`>mtAtt${n}Cv`));
+/** Whether Attenuator 1 adds into Attenuator 2: until a cable leaves its own OUTPUT. */
+const mtJoined = (p: StoryParams): boolean =>
+  !Object.keys(p.cables).some((k) => k.startsWith('mtAtt1>'));
+const mtAttPasses = (p: StoryParams, q: MatriarchParams, n: number): boolean =>
+  mtAttOpen(p, q, n) !== 0 || (n === 2 && mtJoined(p) && mtAttOpen(p, q, 1) !== 0);
+/** The voltages out of attenuator `n`, −1..1 of each: its input times its knob and CV IN together. */
+function mtAttVolts(
+  p: StoryParams,
+  q: MatriarchParams,
+  n: number,
+  seen: string[]
+): Map<string, number> {
+  const all = new Map<string, number>();
+  const add = (m: Map<string, number>, by: number) =>
+    m.forEach((x, src) => all.set(src, (all.get(src) ?? 0) + x * by));
+  const input = volts(p, `mtAtt${n}In`, seen);
+  const moved = mtMoved(p, n);
+  // with nothing patched in, a steady voltage times the CV is the CV
+  const steady = [...input.keys()].every((src) => src === 'one');
+  add(input, moved && !steady ? 1 : q.att[n - 1]);
+  if (moved && steady) add(volts(p, `mtAtt${n}Cv`, seen), 1);
+  if (n === 2 && mtJoined(p)) add(mtAttVolts(p, q, 1, [...seen, 'mtAtt1']), 1);
+  for (const [src, x] of all) if (!x) all.delete(src);
+  return all;
+}
 
 /** What some parts do to a voltage on its way through: the inputs each sums, and which way up it comes out. */
 const CV_THROUGH: Record<string, [inputs: string[], sign: 1 | -1] | undefined> = {
@@ -539,15 +566,19 @@ const CV_THROUGH: Record<string, [inputs: string[], sign: 1 | -1] | undefined> =
   invert: [['invertIn'], -1],
   inv1: [['inv1In', 'inv1A', 'inv1B'], -1],
   inv2: [['inv2In', 'inv2A'], -1],
-  mtAtt1: [['mtAtt1In'], 1],
-  mtAtt2: [['mtAtt2In'], 1],
-  mtAtt3: [['mtAtt3In'], 1],
 };
 /** The voltages at input `dst` where they start, and how much of each arrives. The wheel at rest sends none. */
 function volts(p: StoryParams, dst: string, seen: string[] = []): Map<string, number> {
   const all = new Map<string, number>();
   const add = (src: string, amt: number) => all.set(src, (all.get(src) ?? 0) + amt);
   for (const [src, amt] of feeds(p, dst)) {
+    if (p.matriarch && /^mtAtt\d$/.test(src)) {
+      if (!seen.includes(src))
+        mtAttVolts(p, p.matriarch, Number(src.slice(-1)), [...seen, src]).forEach((x, from) =>
+          add(from, x * amt)
+        );
+      continue;
+    }
     const through = seen.includes(src) ? undefined : CV_THROUGH[src];
     if (through)
       for (const d of through[0])
@@ -604,11 +635,12 @@ function back(p: StoryParams, from: string[], stop: readonly string[] = []): Set
       else seen.add('noise in the mixer');
     }
     seen.add(sig);
-    ((p.matriarch && mtFeeds(p.matriarch, sig)) ?? FEEDS[sig] ?? []).forEach((d) =>
+    ((p.matriarch && mtFeeds(p, p.matriarch, sig)) ?? FEEDS[sig] ?? []).forEach((d) =>
       into(p, d).forEach(walk)
     );
     if (p.matriarch) {
       if (sig === 'mtSum') ['vcf1', 'vcf2'].forEach(walk);
+      if (sig === 'mtAtt2' && mtJoined(p)) walk('mtAtt1');
       if (sig === 'mixer') {
         seen.add('oscMix');
         if (up(p.matriarch.mix.noise) && into(p, 'mtNoise').includes('noise'))
@@ -1302,6 +1334,7 @@ const LFO_WORD: Record<string, string | undefined> = {
   rsaw: 'reverse sawtooth',
   sq: 'square',
   sine: 'sine',
+  shg: 'smooth random',
 };
 const MOVED: Record<string, string | undefined> = {
   pitchAll: 'pitch',
@@ -1411,7 +1444,7 @@ const mtEnds = (p: StoryParams, q: MatriarchParams): string[] => [
 const mtPatchedIn = (p: StoryParams, on: Set<string>): string[] => {
   const { matriarch: q } = p;
   if (!q) return [];
-  const inputs = [...on].flatMap((sig) => mtFeeds(q, sig) ?? []);
+  const inputs = [...on].flatMap((sig) => mtFeeds(p, q, sig) ?? []);
   return [
     ...new Set(
       inputs
@@ -1432,7 +1465,10 @@ function mtRings(p: StoryParams, src: Source[]): string | null {
     const first = pair.findIndex((o) => by.includes(o));
     if (first < 0 || !other.includes(pair[1 - first])) continue;
     const [x, y] = first ? [b, a] : [a, b];
-    return `Attenuator ${n} multiplies ${x.name} by ${y.name}, so the trace is their product, ${PRODUCT}: ${x.name} is ${list(x.words)} and ${y.name} is ${list(y.words)}.`;
+    const leak = up(Math.abs(p.matriarch?.att[n - 1] ?? 0))
+      ? ` Its knob is off the centre, so ${x.name} comes through as well.`
+      : '';
+    return `Attenuator ${n} multiplies ${x.name} by ${y.name}, so the trace is their product, ${PRODUCT}: ${x.name} is ${list(x.words)} and ${y.name} is ${list(y.words)}.${leak}`;
   }
   return null;
 }

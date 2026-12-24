@@ -1508,6 +1508,11 @@ export interface SynthRouting {
    * cables place the blocks (a modular, a pin matrix) rather than the routing's own edges.
    */
   audioJacks?: string[];
+  /**
+   * Blocks an input's cable reaches beyond its own, by jack: each while no cable is in its `until`, the input it is
+   * normalled to (the Matriarch's PITCH IN 1, which moves every later oscillator up to the next PITCH IN with a cable).
+   */
+  chains?: Record<string, { to: string; until?: string }[]>;
   /** Spec modules and connections the routing leaves out, by spec id, with the reason. */
   omitted?: Record<string, string>;
 }

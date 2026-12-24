@@ -12,8 +12,11 @@ import { describe, expect, it } from 'vitest';
 import type { ControlValues, EngineContext } from '@/lib/app/synths/contract';
 import matriarch from '@/lib/app/synths/defs/matriarch';
 import { explainCable } from '@/lib/app/synths/lib/explain';
-import type { CableLike } from '@/lib/app/synths/lib/patch';
+import { controlMap, type CableLike } from '@/lib/app/synths/lib/patch';
+import { routingState } from '@/lib/app/synths/lib/routing';
 import { waveStory, waveWords, waveSources } from '@/lib/app/synths/lib/wavestory';
+import { routing } from '@/lib/app/synths/routing/matriarch';
+import { soundPath } from '@/lib/app/tutor/explain-signal';
 
 const at = (set: ControlValues = {}): ControlValues => ({ ...matriarch.init, ...set });
 const run = (set: ControlValues = {}, ctx: Partial<EngineContext> = {}) =>
@@ -125,6 +128,33 @@ describe('Matriarch filters, amplifiers and delay', () => {
     expect(n).toBeGreaterThanOrEqual(1);
   });
 
+  it('steps down to a note the delay can hold at a slow clock, so it stays on the beat', () => {
+    for (const rate of [0, 2, 4]) {
+      const [left, right] = mt({
+        'dly.sync': true,
+        'dly.time': 10,
+        'dly.spacing': 5,
+        'arp.rate': rate,
+      }).delay.time;
+      const n = right / (15 / exp(rate / 10, 20, 280));
+      expect([1, 4 / 3, 2, 3, 4, 6, 8].some((d) => Math.abs(d - n) < 1e-9)).toBe(true);
+      expect(right).toBeLessThanOrEqual(2);
+      expect(left).toBe(right);
+    }
+  });
+
+  it('reads TIME and SPACING as note lengths with SYNC lit', () => {
+    const read = (id: string, v: number, set: ControlValues) => {
+      const c = controlMap(matriarch)[id];
+      return c?.kind === 'cont' ? c.fmt?.(v, at(set)) : undefined;
+    };
+    const lit = { 'dly.sync': true, 'arp.rate': 5, 'dly.time': 5 };
+    expect(read('dly.time', 5, lit)).toBe('a dotted eighth');
+    expect(read('dly.spacing', 1, lit)).toBe('Delay 1: a quarter');
+    expect(read('dly.time', 5, {})).toBe('170 ms');
+    expect(read('dly.spacing', 5, {})).toBe('+2.0 oct');
+  });
+
   it('holds the repeats for ever from 7 on FEEDBACK', () => {
     expect(mt({ 'dly.fb': 7 }).delay.fb).toBe(1);
     expect(mt({ 'dly.fb': 10 }).delay.fb).toBeCloseTo(1.3, 12);
@@ -229,6 +259,25 @@ describe('Matriarch cables, explained', () => {
     expect(shape).not.toContain('sum, not any one');
   });
 
+  it('does not call a sound gated when the attenuator’s knob is open already', () => {
+    const cv = wires(['j.osc1_out', 'j.att3_in'], ['j.fenv_out', 'j.att3_cv']);
+    const shut = say('j.att3_out', 'j.mix1', {}, cv).hear;
+    expect(shut).toContain('only gets through while');
+    const open = say('j.att3_out', 'j.mix1', { 'att3.amount': 5 }, cv).hear;
+    expect(open).toContain('holds it open already');
+    expect(open).not.toContain('only gets through while');
+    expect(open).not.toContain('does not change');
+
+    const ring = wires(['j.osc1_out', 'j.att3_in'], ['j.osc2_out', 'j.att3_cv']);
+    const set = { 'att3.amount': -3 };
+    const leak = say('j.att3_out', 'j.mix1', set, ring);
+    expect(leak.hear).toContain('the sound itself comes through as well');
+    expect(leak.carries).toContain('turned upside down');
+    const all = [...ring, ...wires(['j.att3_out', 'j.mix1'])];
+    const shape = waveWords(matriarch, at(set), all, 0).find((x) => x.id === 'shape')?.text;
+    expect(shape).toContain('Oscillator 1 comes through as well');
+  });
+
   it('speaks of the synced oscillator alone when its PITCH IN is swept', () => {
     const set = { 'osc.sync': true, 'osc2.sync': true, 'mix.osc2': 5 };
     const { hear } = say('j.fenv_out', 'j.osc2_pitch', set);
@@ -290,6 +339,31 @@ describe('Matriarch on the scope', () => {
   const words = (set: ControlValues = {}, cables: CableLike[] = [], wheel = 0) =>
     Object.fromEntries(waveWords(matriarch, at(set), cables, wheel).map((s) => [s.id, s.text]));
 
+  it('hears a sound that goes from Attenuator 1 into Attenuator 2 inside', () => {
+    const cables = wires(['j.osc2_out', 'j.att1_in'], ['j.att2_out', 'j.mix1']);
+    const heard = (set: ControlValues, more: CableLike[] = []) =>
+      waveSources(matriarch, at(set), [...cables, ...more], 0).map((x) => x.source);
+    expect(heard({ 'att1.amount': 5 })).toContain('osc2');
+    expect(heard({})).not.toContain('osc2');
+    expect(heard({ 'att1.amount': 5 }, wires(['j.att1_out', 'j.cutoff1']))).not.toContain('osc2');
+  });
+
+  it('takes an attenuator with only a CV for that CV, not for a steady voltage', () => {
+    const cables = wires(['j.lfo2_tri', 'j.att3_cv'], ['j.att3_out', 'j.osc2_pitch']);
+    const said = (c: CableLike[]) =>
+      waveWords(matriarch, at({ 'mix.osc2': 5 }), c, 0).filter((x) => x.id === 'pitch');
+    // side by side the two are in tune; swept by the LFO they stand at no fixed distance to speak of
+    expect(said([])[0].text).toContain('on the same pitch');
+    expect(said(cables)).toEqual([]);
+  });
+
+  it('names the smooth random wave in words', () => {
+    const words = waveWords(matriarch, at({ 'lfo.wave': 'random', 'lfo.cutoff': 5 }), [], 1);
+    const text = words.map((x) => x.text).join(' ');
+    expect(text).toContain('smooth random');
+    expect(text).not.toContain('shg');
+  });
+
   it('names the oscillators the mixer lets through, or a cable brings', () => {
     const heard = (set: ControlValues, cables: CableLike[] = []) =>
       waveSources(matriarch, at(set), cables)?.map((s) => s.source);
@@ -343,5 +417,60 @@ describe('Matriarch on the scope', () => {
 
   it('says a cable that is neither an oscillator nor noise is patched in as a sound', () => {
     expect(words({}, wires(['j.lfo2_tri', 'j.mix1'])).shape).toContain('patched in as a sound');
+  });
+});
+
+describe('Matriarch signal flow', () => {
+  const state = (set: ControlValues, cables: CableLike[]) =>
+    routingState(matriarch, routing, { values: at(set), cables });
+  const sound = (set: ControlValues, cables: CableLike[]) =>
+    soundPath(
+      { def: matriarch, values: at(set), cables: cables.map((c) => [c.from, c.to]) },
+      routing
+    ).path;
+
+  it('lights what a cable alone raises: the delay from MIX IN, the envelope from ENV AMT IN', () => {
+    const none = { 'dly.mix': 0, 'vcf.env': 0 };
+    expect(state(none, []).edges).toMatchObject({ c41: false, c44: false, c66: false, c67: false });
+    const up = state(none, wires(['j.fenv_out', 'j.dly_mix'], ['j.lfo2_tri', 'j.env_amt']));
+    expect(up.edges).toMatchObject({ c41: true, c44: true, c66: true, c67: true });
+  });
+
+  it('carries PITCH IN 1 on to each later oscillator, as far as the next cable', () => {
+    const reach = (cables: CableLike[]) =>
+      state({ 'mix.osc1': 0, 'mix.osc4': 5 }, cables)
+        .cables.filter((c) => c.to === 'j.osc1_pitch')
+        .map((c) => [c.toBlock, c.live]);
+    const one = wires(['j.lfo2_tri', 'j.osc1_pitch']);
+    expect(reach(one)).toEqual([
+      ['osc1', false],
+      ['osc2', false],
+      ['osc3', false],
+      ['osc4', true],
+    ]);
+    expect(reach([...one, ...wires(['j.fenv_out', 'j.osc3_pitch'])]).map(([b]) => b)).toEqual([
+      'osc1',
+      'osc2',
+    ]);
+  });
+
+  it('keeps every oscillator on the sound path through the attenuators and a mult', () => {
+    const inside = wires(['j.osc2_out', 'j.att1_in'], ['j.att2_out', 'j.mix1']);
+    expect(sound({ 'att1.amount': 5 }, inside)).toEqual(
+      expect.arrayContaining(['osc2', 'att1', 'att2', 'mixer'])
+    );
+    const ring = wires(
+      ['j.osc1_out', 'j.att3_in'],
+      ['j.osc2_out', 'j.mult1_1'],
+      ['j.mult1_2', 'j.att3_cv'],
+      ['j.att3_out', 'j.mix1']
+    );
+    expect(sound({}, ring)).toEqual(expect.arrayContaining(['osc1', 'osc2', 'mult1', 'att3']));
+    const swept = wires(
+      ['j.osc1_out', 'j.att3_in'],
+      ['j.lfo2_tri', 'j.att3_cv'],
+      ['j.att3_out', 'j.mix1']
+    );
+    expect(sound({}, swept)).not.toContain('lfo2');
   });
 });

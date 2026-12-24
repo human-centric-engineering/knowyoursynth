@@ -149,7 +149,7 @@ export const PASS_INPUTS: ReadonlySet<string> = new Set([
 
 /**
  * Control inputs of the same parts that take sound as well (the Matriarch's attenuators, which are ring modulators with
- * a sound in each input): a cable into one carries sound when it comes from a part that makes or passes it.
+ * a sound in each input): a cable into one carries sound when it comes from a part that makes sound or has some patched into it.
  */
 const RING_INPUTS: ReadonlySet<string> = new Set(numbered(3, (n) => `mtAtt${n}Cv`));
 const SOUNDING: ReadonlySet<string> = new Set(['osc', 'mixer', 'filter', 'amp']);
@@ -182,6 +182,8 @@ interface Signal {
   name: (block: string) => string;
   /** Whether each cable carries sound rather than control. */
   sound: (c: RoutingCableState) => boolean;
+  /** Wires inside between spare parts that carry sound patched into the first (`inner`). */
+  inner: ReadonlySet<RoutingEdge>;
   /** Live connections that carry sound, between blocks; one that leads nowhere on the path is in here too. */
   audio: [from: string, to: string][];
   /** The blocks the sound passes through, in order. */
@@ -207,7 +209,20 @@ function readSignal(panel: TutorPanel, routing: SynthRouting): Signal {
     )
   );
   const sound = (c: RoutingCableState) => carrying.has(c);
+  // Parts that make sound, and those a cable brings it to: a ring input's cable carries sound when it comes from one
+  const patch = (id: string) => byId.get(id)?.module === 'patch';
+  const sounding = new Set(routing.blocks.filter((b) => SOUNDING.has(b.module)).map((b) => b.id));
+  /** Wires inside from one spare part to the next, which carry what is patched into the first (Attenuator 1 into 2). */
+  const inner = routing.edges.filter((e) => state.edges[e.id] && patch(e.from) && patch(e.to));
+  for (let before = -1; before !== sounding.size;) {
+    before = sounding.size;
+    for (const c of state.cables)
+      if (c.live && patch(c.toBlock) && sounding.has(c.fromBlock)) sounding.add(c.toBlock);
+    for (const e of inner) if (sounding.has(e.from)) sounding.add(e.to);
+  }
+  const innerSound = new Set<RoutingEdge>();
   const links = (): [string, string][] => [
+    ...[...innerSound].map((e): [string, string] => [e.from, e.to]),
     ...routing.edges
       .filter((e) => state.edges[e.id] && heardThrough(e))
       .map((e): [string, string] => [e.from, e.to]),
@@ -221,14 +236,14 @@ function readSignal(panel: TutorPanel, routing: SynthRouting): Signal {
     (c) =>
       c.live &&
       !sound(c) &&
-      (PASS_INPUTS.has(into(c)) ||
-        (RING_INPUTS.has(into(c)) && SOUNDING.has(byId.get(c.fromBlock)?.module ?? ''))) &&
+      (PASS_INPUTS.has(into(c)) || (RING_INPUTS.has(into(c)) && sounding.has(c.fromBlock))) &&
       (into(c) === 'shIn' ||
         !routing.edges.some((e) => e.from === c.toBlock && e.signal === 'audio'))
   );
-  for (let before = -1; before !== carrying.size;) {
-    before = carrying.size;
+  for (let before = -1; before !== carrying.size + innerSound.size;) {
+    before = carrying.size + innerSound.size;
     const reach = reachBack(routing.out, links());
+    for (const e of inner) if (reach.has(e.to) && sounding.has(e.from)) innerSound.add(e);
     for (const c of passing) if (reach.has(c.toBlock)) carrying.add(c);
   }
   const audio = links();
@@ -238,6 +253,7 @@ function readSignal(panel: TutorPanel, routing: SynthRouting): Signal {
     state,
     name: (id) => byId.get(id)?.name ?? id,
     sound,
+    inner: innerSound,
     audio,
     path: inOrder(routing, audio),
   };
@@ -307,7 +323,7 @@ const amountIds = (e: RoutingEdge): string[] =>
 function modulation(s: Signal): string[] {
   const onPath = new Set(s.path.map((b) => b.id));
   const rows = s.routing.edges
-    .filter((e) => s.state.edges[e.id] && !(heardThrough(e) && onPath.has(e.to)))
+    .filter((e) => s.state.edges[e.id] && !s.inner.has(e) && !(heardThrough(e) && onPath.has(e.to)))
     .map((e) => {
       const by = amountIds(e);
       return `${s.name(e.from)} > ${s.name(e.to)}${e.label ? `: ${e.label}` : ''}${e.signal === 'gate' ? ' (gate)' : ''}${by.length ? ` | amount ${some(by, ROW_IDS)}` : ''}`;
