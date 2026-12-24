@@ -16,8 +16,8 @@
  * (`sfold`, a triangle at `fold` 0.5), and square to narrow pulse its pulse width. Where the slow oscillator would take
  * the shape past either end the circuit clips; here the swing is narrowed to what fits. Modulation depths are worked out
  * from the resistors on the schematics (the keyboard's 0.83 V an octave through 46k sets the scale), so they are the
- * design's, not measured. The slow oscillator's `lfo` signal is its random sample and hold; its sine and square are
- * `lfoSine` and `lfoSq`. The filter's own envelope, the AD, is Envelope 1, and the ADSR Envelope 2.
+ * design's, not measured. The slow oscillator's sine and square are the signals `lfoSine` and `lfoSq`, and its random steps
+ * `lfoSh`. The filter's own envelope, the AD, is Envelope 1, and the ADSR Envelope 2.
  */
 import type {
   Area,
@@ -81,6 +81,7 @@ const AD_OCT = 5;
 const RANDOM_OCT = 0.8;
 /** The keyboard's voltage counts up from its lowest key, so on KB every key above that opens the filter. */
 const KEY_LOW = 36;
+const ENGINE_LOW_HZ = 10;
 const PEDAL_OCT = 0.25;
 const EXT_LEVEL = 0.36;
 
@@ -763,7 +764,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
   route('lfoSine', 'pw1', (square ? -0.46 : 0.5) * ((hi - lo) / 2));
 
   // The oscillator's pitch. None of it reaches the filter.
-  route('lfo', 'pitch1', NOISE_SEMI * at('vco.mod_noise_sh'));
+  route('lfoSh', 'pitch1', NOISE_SEMI * at('vco.mod_noise_sh'));
   route('env2', 'pitch1', ADSR_SEMI * at('vco.mod_adsr'));
   route('lfoSine', 'pitch1', SINE_SEMI * at('vco.mod_sine'));
   route('lfoSq', 'pitch1', SQUARE_SEMI * at('vco.mod_square'));
@@ -780,8 +781,11 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
   if (follow === 'kb') {
     route('one', 'cutoff', (60 - KEY_LOW) / 12);
     if (stepped) route('sh', 'cutoff', 1);
-  } else if (follow === 'random') route('lfo', 'cutoff', RANDOM_OCT);
+  } else if (follow === 'random') route('lfoSh', 'cutoff', RANDOM_OCT);
   route('lfoSine', 'cutoff', SWEEP_OCT * at('vcf.sweep'));
+  // The engine's own cutoff stops at 10 Hz, so the bottom of the dial goes on as octaves below it.
+  const hz = cutHz(num(v, 'vcf.frequency'));
+  if (hz < ENGINE_LOW_HZ) route('one', 'cutoff', Math.log2(hz / ENGINE_LOW_HZ));
 
   const npd = v['kbd.npd'] === 'npd';
   const repeat = String(v['rpt.mode']);
@@ -808,7 +812,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     filter: {
       type: 'svf',
       mode: v['vcf.shape'] === 'bp' ? 'bp' : 'lp',
-      cutoff: cutHz(num(v, 'vcf.frequency')),
+      cutoff: Math.max(hz, ENGINE_LOW_HZ),
       res: at('vcf.resonance') * 1.06,
       envAmt: adSweepOct(num(v, 'vcf.ad_sweep')),
       envSrc: 'env1',
@@ -829,7 +833,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
       free,
     },
     vca: v['vca.bypass'] === 'on' ? { envSrc: 'none', bias: 1 } : { envSrc: 'env2', bias: 0 },
-    lfo: { rate, mix: { sh: 1 }, keySync: false },
+    lfo: { rate, mix: { sine: 1 }, keySync: false },
     glide: {
       time: stepped ? Math.min(180, porta / Math.min(1, SAMPLE_S * rate)) : porta,
       legato: false,
@@ -846,7 +850,8 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     normals: { extIn: 'preamp', shIn: 'kbd' },
     od: { on: false },
     delay: { on: false },
-    sh: { rate: 5, glide: 0, clock: 'lfo' },
+    // one memory for both positions of CONTROL, so moving to OSC stays on the note
+    sh: { rate: 5, glide: 0, clock: 'lfo', follow: !stepped },
     slew: { time: 0.1 },
     att: [1, 1],
     tune: 0,
@@ -885,7 +890,8 @@ const transcendent2000: SynthDef & { version: number } = {
   signalNames: {
     env1: 'the AD',
     env2: 'the ADSR',
-    lfo: 'the random sample and hold',
+    lfo: 'the slow oscillator’s sine',
+    lfoSh: 'the random sample and hold',
     lfoSine: 'the slow oscillator’s sine',
     lfoSq: 'the slow oscillator’s square',
     sh: 'the stepped keyboard pitch',

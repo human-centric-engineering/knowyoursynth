@@ -169,7 +169,7 @@
       },
       "glide": { "legato": false, "time": 0 },
       "keyPriority": "high",
-      "lfo": { "keySync": false, "mix": { "sh": 1 }, "rate": 1.9582967247219532 },
+      "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 1.9582967247219532 },
       "noise": { "color": "white", "level": 0 },
       "normals": { "extIn": "preamp", "shIn": "kbd" },
       "od": { "on": false },
@@ -188,7 +188,7 @@
       "paraphonic": false,
       "preamp": { "gain": 1 },
       "routes": [],
-      "sh": { "clock": "lfo", "glide": 0, "rate": 5 },
+      "sh": { "clock": "lfo", "follow": true, "glide": 0, "rate": 5 },
       "slew": { "time": 0.1 },
       "trig": { "drone": false, "repeat": false, "retrig": false },
       "tune": 0,
@@ -456,10 +456,10 @@
         }
       ]
     },
-    "vco.mod_noise_sh=2.5": { "routes": [{ "amt": 2, "dst": "pitch1", "src": "lfo" }] },
-    "vco.mod_noise_sh=5": { "routes": [{ "amt": 4, "dst": "pitch1", "src": "lfo" }] },
-    "vco.mod_noise_sh=7.5": { "routes": [{ "amt": 6, "dst": "pitch1", "src": "lfo" }] },
-    "vco.mod_noise_sh=10": { "routes": [{ "amt": 8, "dst": "pitch1", "src": "lfo" }] },
+    "vco.mod_noise_sh=2.5": { "routes": [{ "amt": 2, "dst": "pitch1", "src": "lfoSh" }] },
+    "vco.mod_noise_sh=5": { "routes": [{ "amt": 4, "dst": "pitch1", "src": "lfoSh" }] },
+    "vco.mod_noise_sh=7.5": { "routes": [{ "amt": 6, "dst": "pitch1", "src": "lfoSh" }] },
+    "vco.mod_noise_sh=10": { "routes": [{ "amt": 8, "dst": "pitch1", "src": "lfoSh" }] },
     "vco.mod_adsr=2.5": { "routes": [{ "amt": 13.25, "dst": "pitch1", "src": "env2" }] },
     "vco.mod_adsr=5": { "routes": [{ "amt": 26.5, "dst": "pitch1", "src": "env2" }] },
     "vco.mod_adsr=7.5": { "routes": [{ "amt": 39.75, "dst": "pitch1", "src": "env2" }] },
@@ -487,7 +487,8 @@
           "syncTo": -1
         }
       ],
-      "routes": [{ "amt": 12, "dst": "pitch1", "src": "sh" }]
+      "routes": [{ "amt": 12, "dst": "pitch1", "src": "sh" }],
+      "sh": { "clock": "lfo", "follow": false, "glide": 0, "rate": 5 }
     },
     "vco.transpose=\"down\"": {
       "osc": [
@@ -521,13 +522,17 @@
     "noise.level=5": { "noise": { "color": "white", "level": 0.12311444133449163 } },
     "noise.level=7.5": { "noise": { "color": "white", "level": 0.245281130453104 } },
     "noise.level=10": { "noise": { "color": "white", "level": 0.4 } },
-    "lfo.speed=0": { "lfo": { "keySync": false, "mix": { "sh": 1 }, "rate": 0.06 } },
+    "lfo.speed=0": { "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 0.06 } },
     "lfo.speed=2.5": {
-      "lfo": { "keySync": false, "mix": { "sh": 1 }, "rate": 0.2563722038377404 }
+      "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 0.2563722038377404 }
     },
-    "lfo.speed=5": { "lfo": { "keySync": false, "mix": { "sh": 1 }, "rate": 1.0954451150103321 } },
-    "lfo.speed=7.5": { "lfo": { "keySync": false, "mix": { "sh": 1 }, "rate": 4.680694638641432 } },
-    "lfo.speed=10": { "lfo": { "keySync": false, "mix": { "sh": 1 }, "rate": 20 } },
+    "lfo.speed=5": {
+      "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 1.0954451150103321 }
+    },
+    "lfo.speed=7.5": {
+      "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 4.680694638641432 }
+    },
+    "lfo.speed=10": { "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 20 } },
     "vcf.resonance=2.5": {
       "filter": {
         "cutoff": 10000,
@@ -574,14 +579,15 @@
     },
     "vcf.frequency=0": {
       "filter": {
-        "cutoff": 1,
+        "cutoff": 10,
         "envAmt": 0,
         "envSrc": "env1",
         "kbd": 0,
         "mode": "lp",
         "res": 0,
         "type": "svf"
-      }
+      },
+      "routes": [{ "amt": -3.321928094887362, "dst": "cutoff", "src": "one" }]
     },
     "vcf.frequency=2.5": {
       "filter": {
@@ -678,7 +684,7 @@
       },
       "routes": [{ "amt": 2, "dst": "cutoff", "src": "one" }]
     },
-    "vcf.control=\"random\"": { "routes": [{ "amt": 0.8, "dst": "cutoff", "src": "lfo" }] },
+    "vcf.control=\"random\"": { "routes": [{ "amt": 0.8, "dst": "cutoff", "src": "lfoSh" }] },
     "vcf.shape=\"bp\"": {
       "filter": {
         "cutoff": 10000,
@@ -1090,10 +1096,10 @@
         }
       ]
     },
-    "patched:* vco.mod_noise_sh=2.5": { "routes": [{ "amt": 2, "dst": "pitch1", "src": "lfo" }] },
-    "patched:* vco.mod_noise_sh=5": { "routes": [{ "amt": 4, "dst": "pitch1", "src": "lfo" }] },
-    "patched:* vco.mod_noise_sh=7.5": { "routes": [{ "amt": 6, "dst": "pitch1", "src": "lfo" }] },
-    "patched:* vco.mod_noise_sh=10": { "routes": [{ "amt": 8, "dst": "pitch1", "src": "lfo" }] },
+    "patched:* vco.mod_noise_sh=2.5": { "routes": [{ "amt": 2, "dst": "pitch1", "src": "lfoSh" }] },
+    "patched:* vco.mod_noise_sh=5": { "routes": [{ "amt": 4, "dst": "pitch1", "src": "lfoSh" }] },
+    "patched:* vco.mod_noise_sh=7.5": { "routes": [{ "amt": 6, "dst": "pitch1", "src": "lfoSh" }] },
+    "patched:* vco.mod_noise_sh=10": { "routes": [{ "amt": 8, "dst": "pitch1", "src": "lfoSh" }] },
     "patched:* vco.mod_adsr=2.5": { "routes": [{ "amt": 13.25, "dst": "pitch1", "src": "env2" }] },
     "patched:* vco.mod_adsr=5": { "routes": [{ "amt": 26.5, "dst": "pitch1", "src": "env2" }] },
     "patched:* vco.mod_adsr=7.5": { "routes": [{ "amt": 39.75, "dst": "pitch1", "src": "env2" }] },
@@ -1123,7 +1129,8 @@
           "syncTo": -1
         }
       ],
-      "routes": [{ "amt": 12, "dst": "pitch1", "src": "sh" }]
+      "routes": [{ "amt": 12, "dst": "pitch1", "src": "sh" }],
+      "sh": { "clock": "lfo", "follow": false, "glide": 0, "rate": 5 }
     },
     "patched:* vco.transpose=\"down\"": {
       "osc": [
@@ -1157,17 +1164,17 @@
     "patched:* noise.level=5": { "noise": { "color": "white", "level": 0.12311444133449163 } },
     "patched:* noise.level=7.5": { "noise": { "color": "white", "level": 0.245281130453104 } },
     "patched:* noise.level=10": { "noise": { "color": "white", "level": 0.4 } },
-    "patched:* lfo.speed=0": { "lfo": { "keySync": false, "mix": { "sh": 1 }, "rate": 0.06 } },
+    "patched:* lfo.speed=0": { "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 0.06 } },
     "patched:* lfo.speed=2.5": {
-      "lfo": { "keySync": false, "mix": { "sh": 1 }, "rate": 0.2563722038377404 }
+      "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 0.2563722038377404 }
     },
     "patched:* lfo.speed=5": {
-      "lfo": { "keySync": false, "mix": { "sh": 1 }, "rate": 1.0954451150103321 }
+      "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 1.0954451150103321 }
     },
     "patched:* lfo.speed=7.5": {
-      "lfo": { "keySync": false, "mix": { "sh": 1 }, "rate": 4.680694638641432 }
+      "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 4.680694638641432 }
     },
-    "patched:* lfo.speed=10": { "lfo": { "keySync": false, "mix": { "sh": 1 }, "rate": 20 } },
+    "patched:* lfo.speed=10": { "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 20 } },
     "patched:* vcf.resonance=2.5": {
       "filter": {
         "cutoff": 10000,
@@ -1214,14 +1221,15 @@
     },
     "patched:* vcf.frequency=0": {
       "filter": {
-        "cutoff": 1,
+        "cutoff": 10,
         "envAmt": 0,
         "envSrc": "env1",
         "kbd": 0,
         "mode": "lp",
         "res": 0,
         "type": "svf"
-      }
+      },
+      "routes": [{ "amt": -3.321928094887362, "dst": "cutoff", "src": "one" }]
     },
     "patched:* vcf.frequency=2.5": {
       "filter": {
@@ -1319,7 +1327,7 @@
       "routes": [{ "amt": 2, "dst": "cutoff", "src": "one" }]
     },
     "patched:* vcf.control=\"random\"": {
-      "routes": [{ "amt": 0.8, "dst": "cutoff", "src": "lfo" }]
+      "routes": [{ "amt": 0.8, "dst": "cutoff", "src": "lfoSh" }]
     },
     "patched:* vcf.shape=\"bp\"": {
       "filter": {

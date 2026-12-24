@@ -107,7 +107,27 @@ describe('Transcendent 2000 ranges, as the article states them', () => {
   it('runs the slow oscillator from 0.06 to 20 Hz and the filter from 1 Hz to 10 kHz', () => {
     expect(run({ 'lfo.speed': 0 }).lfo.rate).toBeCloseTo(0.06, 10);
     expect(run({ 'lfo.speed': 10 }).lfo.rate).toBeCloseTo(20, 8);
-    expect(run({ 'vcf.frequency': 0 }).filter.cutoff).toBeCloseTo(1, 10);
+    expect(run({ 'vcf.frequency': 2.5 }).filter.cutoff).toBeCloseTo(10, 8);
+  });
+
+  it('carries the filter on below the engine’s 10 Hz, so AD SWEEP and KB start from the dial', () => {
+    const p = run({ 'vcf.frequency': 0 });
+    expect(p.filter.cutoff).toBe(10);
+    expect(amt(p, 'one', 'cutoff')).toBeCloseTo(-Math.log2(10), 10);
+    const rung = (freq: number) =>
+      pitch(
+        play({
+          'vcf.frequency': freq,
+          'vcf.control': 'kb',
+          'vcf.resonance': 10,
+          'vco.level': 0,
+          'noise.level': 1,
+          'vcf.ad_sweep': -5,
+          'vcfad.mode': 'hold',
+        })
+      );
+    // half a decade on the dial, all of it under 10 Hz
+    expect(rung(1.25) / rung(0)).toBeCloseTo(Math.sqrt(10), 1);
   });
 
   it('spreads each envelope’s times over its time constants, up to 2 seconds', () => {
@@ -180,12 +200,13 @@ describe('Transcendent 2000 oscillator', () => {
       'vco.mod_square': 10,
     });
     expect(p.routes).toEqual([
-      { src: 'lfo', dst: 'pitch1', amt: 8 },
+      { src: 'lfoSh', dst: 'pitch1', amt: 8 },
       { src: 'env2', dst: 'pitch1', amt: 53 },
       { src: 'lfoSine', dst: 'pitch1', amt: 3.6 },
       { src: 'lfoSq', dst: 'pitch1', amt: 0.76 },
     ]);
-    expect(p.lfo.mix).toEqual({ sh: 1 });
+    // the routing view's lamp follows `lfo`, so it is the wave and not the random steps
+    expect(p.lfo.mix).toEqual({ sine: 1 });
   });
 });
 
@@ -220,6 +241,13 @@ describe('Transcendent 2000 keyboard', () => {
     near(pitch(out, 8.5 * SR), C4 * 2);
   });
 
+  it('CONTROL moved to OSC stays on the note it was playing until the next reading', () => {
+    const set = { ...TONE, 'vca.bypass': 'on', 'lfo.speed': 0 };
+    const osc = { ...t2000.init, ...set, 'ksh.control': 'osc' };
+    const change: Timed = [SR / 2, { type: 'params', p: engineOf(t2000, osc, [], 0) }];
+    near(pitch(play(set, [on(36), change], 1.5 * SR), SR / 2 + SR / 10), C4 / 4);
+  });
+
   it('CONTROL on OSC with no portamento lands on the key at the next reading', () => {
     near(pitch(play({ ...TONE, 'ksh.control': 'osc', 'lfo.speed': 10 })), C4);
   });
@@ -246,7 +274,7 @@ describe('Transcendent 2000 filter', () => {
   });
 
   it('RANDOM moves it from the random steps, and OFF leaves it still', () => {
-    expect(amt(run({ 'vcf.control': 'random' }), 'lfo', 'cutoff')).toBeCloseTo(0.8, 10);
+    expect(amt(run({ 'vcf.control': 'random' }), 'lfoSh', 'cutoff')).toBeCloseTo(0.8, 10);
     expect(run({ 'vcf.control': 'random' }).filter.kbd).toBe(0);
     expect(run({ 'vcf.control': 'off' }).routes).toEqual([]);
   });

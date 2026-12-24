@@ -2323,6 +2323,12 @@ export interface SampleHoldParams {
   glide: number;
   /** `'lfo'`: clocked by each rise of the LFO square (a cable into `shClock` still wins). */
   clock?: 'lfo';
+  /**
+   * One hold for two ways of playing (the Transcendent 2000's keyboard CONTROL). `true`: the output is the input itself.
+   * `false`: it holds, on the clock, and when it starts it takes a reading at once, so it carries on from where the
+   * input is. Absent, it holds from zero until the first clock.
+   */
+  follow?: boolean;
 }
 
 /** A resonant 24 dB high-pass in series before the main filter (MS-20 pair), output signal `vcfHp`, cutoff dest `cutoffHp`. */
