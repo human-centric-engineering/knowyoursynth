@@ -71,6 +71,7 @@ import { routing as darkEnergy2 } from '@/lib/app/synths/routing/dark-energy-ii'
 import { routing as darkEnergy3 } from '@/lib/app/synths/routing/dark-energy-iii';
 import { routing as prophet5 } from '@/lib/app/synths/routing/prophet-5';
 import { routing as subPhatty } from '@/lib/app/synths/routing/sub-phatty';
+import { routing as behringerWave } from '@/lib/app/synths/routing/behringer-wave';
 import { routing as crema } from '@/lib/app/synths/routing/crema';
 import { routing as sh09 } from '@/lib/app/synths/routing/sh-09';
 import { routing as sh5 } from '@/lib/app/synths/routing/sh-5';
@@ -146,6 +147,7 @@ export const SYNTH_ROUTINGS: SynthRouting[] = [
   darkEnergy3,
   prophet5,
   subPhatty,
+  behringerWave,
 ];
 
 /** The routings built from their definition, by synth id. */

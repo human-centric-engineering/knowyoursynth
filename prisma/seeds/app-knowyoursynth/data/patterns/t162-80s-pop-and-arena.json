@@ -4,6 +4,10 @@
   "researchedAt": "2026-11-02",
   "notRecreated": [
     {
+      "sound": "behringer-wave/wv-sync-lead",
+      "reason": "A technique: an oscillator synced to another and bent by an envelope. It names a style, not one work, and the tune is the lesson’s own."
+    },
+    {
       "sound": "sub-phatty/sp-sync-lead",
       "reason": "A technique: an oscillator synced to another and swept by the filter envelope. It names a style, not one work, and the tune is the lesson’s own."
     },

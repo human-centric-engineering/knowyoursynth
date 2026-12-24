@@ -55,6 +55,7 @@ export const NATIVE_SYNTHS: readonly string[] = [
   'dark-energy-iii',
   'prophet-5',
   'sub-phatty',
+  'behringer-wave',
 ];
 
 export const isNativeSynth = (id: string): boolean => NATIVE_SYNTHS.includes(id);

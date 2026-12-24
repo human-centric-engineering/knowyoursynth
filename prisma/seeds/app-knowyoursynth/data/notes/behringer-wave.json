@@ -1,0 +1,86 @@
+{
+  "synth": "behringer-wave",
+  "unusual": [
+    {
+      "target": "modifiers",
+      "text": "The WAVE is half digital, half analogue. The oscillators are numbers read from memory; the filter and the amplifier after them are analogue circuits, as on the PPG."
+    },
+    {
+      "target": "a.wave",
+      "text": "A wavetable is a row of 64 waves, and WAVES-OSC picks one by number. Moving along the row changes the shape of the tone. The hardware steps from wave to wave, and those steps are part of its sound; here one wave fades into the next."
+    },
+    {
+      "target": "a.env1Wave",
+      "text": "Envelope 1 has two depths, one for the filter and one for the wavetable, so one envelope can move the analogue and digital tone together or either alone."
+    },
+    {
+      "target": "a.sw",
+      "text": "The sub oscillator has seven jobs on one setting: follow the main, play its own wave, take envelope 3 instead of 1, stay silent, sync the main, ring-modulate it, or turn into noise."
+    },
+    {
+      "target": "a.subWave",
+      "text": "At SW 6 the sub becomes noise, and the knob that picked its wave becomes the noise level. Nothing on the panel says so."
+    },
+    {
+      "target": "a.e3att",
+      "text": "ENV 3 ATT changes meaning with its target. On pitch the middle is nothing and each side bends a different way; on the sub’s waves the bottom is nothing."
+    },
+    {
+      "target": "a.eo",
+      "text": "One setting does two unrelated things: 1 lets envelope 3 bend the main oscillator, and 2 to 9 do that and add portamento as well."
+    },
+    {
+      "target": "a.kw",
+      "text": "The keyboard can scan the wavetable, so neighbouring keys can have quite different tones."
+    },
+    {
+      "target": "a.detu",
+      "text": "DETU runs from a slight detune straight into whole intervals: a fourth, then octaves up, then octaves down."
+    },
+    {
+      "target": "kbd.group",
+      "text": "A program is two whole sounds, A and B, behind one set of knobs. GROUP picks the one the panel shows."
+    },
+    {
+      "target": "kbd.keyb",
+      "text": "One number shares out the voices and the two groups: eight notes, four layered, two fat ones, one enormous one, or six kinds of split."
+    },
+    {
+      "target": "a.level",
+      "text": "There is no mixer. ENV 2 → LOUDNESS doubles as the group’s level, and the two oscillators have no levels at all."
+    },
+    {
+      "target": "a.kl",
+      "text": "KL balances loudness across the keyboard either way, so it can favour the left hand or the right."
+    },
+    {
+      "target": "ui.page",
+      "text": "Most of the routing lives in the display under two-letter codes: a source letter, then a destination. MF is modulation to filter, KW keyboard to waves."
+    },
+    {
+      "target": "seq.mod",
+      "text": "The two arpeggiators hide in the sequencer’s settings, reached with SHIFT and REST/TIE."
+    }
+  ],
+  "limits": {
+    "intro": "Both groups are modelled in full: the main and sub oscillators on 30 wavetables with sync, ring modulation and noise, the 24 dB filter, the three envelopes and the LFO, every menu setting that moves the waves, filter, loudness or pitch from the keys, wheels, velocity and LFO, all the keyboard modes and the arpeggiators.",
+    "items": [
+      {
+        "title": "The wavetables are not Behringer’s",
+        "text": "The WAVE’s factory tables are not published. Each table here has the hardware’s number and name, and plays waves chosen to fit that name, so it shares the idea and not the exact sound. On the hardware a sweep past wave 59 runs on into the saw, pulse, square and triangle; here it stops at 59, and those four waves stand still when you choose them."
+      },
+      {
+        "title": "What is not modelled",
+        "text": "User wavetables and the short samples called transients, the upper wavetable (UW), and the choice between the 2.2’s and 2.3’s oscillator quality are left out. So is the WAVE’s own step sequencer, as this app has one. The app’s keyboard sends no aftertouch, so the touch settings do nothing. The CV and pedal inputs, the voice outputs, the numeric keypad, and the bank, transfer and MIDI menus are drawn or described only."
+      },
+      {
+        "title": "Where the app differs",
+        "text": "A sweep through a table is smooth, where the hardware’s moves in steps. When group B plays under group A, each of its notes has its own LFO, so a chord’s notes do not wobble together as they do when B plays alone. The voices are mono, so BASIS changes nothing. The GROUP button picks A or B, where the hardware can also set both at once, and SEMIT tunes a whole group instead of each voice. On the hardware a slow attack on envelopes 1 and 2 finishes even if you let go early; here letting go ends the attack of all three envelopes. With KEYB at 5, 6 or 7 the single-voice side forgets a key you are still holding once you play another; at 3 and 8 it goes back to it. The display is drawn larger than the real two-line one so that its settings can be read."
+      },
+      {
+        "title": "Ranges that are the app’s own",
+        "text": "The source gives the LFO’s 0.2 to 12 Hz and its delay of up to 10 seconds, envelope 3’s reach in waves, the key tracking’s 100 % and 200 %, and DETU’s intervals. It does not give the envelopes’ times, the cutoff’s range, the size of the slight detunes, the portamento times, or how far each numbered menu setting reaches. Those are reasoned here."
+      }
+    ]
+  }
+}

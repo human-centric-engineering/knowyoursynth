@@ -1,0 +1,50 @@
+{
+  "synth": "behringer-wave",
+  "title": "The PPG Wave, remade in blue",
+  "intro": "In 1981 Wolfgang Palm’s small Hamburg company PPG put digital oscillators in front of analogue filters and called the result the Wave 2. Its oscillators stepped through stored rows of waves, wavetables, and gave the early 1980s a cold, glassy sound no analogue synth could make. The Wave 2.2 and 2.3 followed, and were expensive and made in small numbers. Behringer’s WAVE, released in 2024 after four years in development, copies those two: the blue panel, the numeric menus with their two-letter codes, two oscillators a voice, a 24 dB analogue filter and two sounds in each program.",
+  "timeline": [
+    {
+      "year": "1981",
+      "name": "PPG Wave 2",
+      "text": "Wolfgang Palm’s hybrid synth: digital oscillators that sweep through stored wavetables, then analogue filters."
+    },
+    {
+      "year": "1982–84",
+      "name": "PPG Wave 2.2 and 2.3",
+      "text": "The versions the Behringer is based on, with two oscillators for each of eight voices."
+    },
+    {
+      "year": "1987",
+      "name": "PPG closes",
+      "text": "Palm’s company shuts. Its idea lives on at Waldorf, whose Microwave of 1989 was developed from the Wave."
+    },
+    {
+      "year": "1989",
+      "name": "Waldorf Microwave",
+      "text": "Waldorf’s first synthesiser, a rack wavetable synth with 64 tables and a custom oscillator chip."
+    },
+    {
+      "year": "2024",
+      "name": "Behringer WAVE",
+      "tag": "This synth",
+      "text": "The Wave 2.2 and 2.3 in one keyboard: 30 factory wavetables and room for 64 of your own, eight voices, 49 keys with aftertouch, a small oscilloscope display and an output for every voice."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Waldorf Protein",
+      "years": "2025",
+      "text": "The other wavetable synth in this app that descends from the PPG. Its filter is digital, and it has effects and four layers where the WAVE has two groups."
+    },
+    {
+      "name": "Groove Synthesis 3rd Wave",
+      "years": "2022",
+      "text": "A larger modern successor to the PPG Wave, with 24 voices in four parts and three oscillators in each voice."
+    },
+    {
+      "name": "Waldorf M",
+      "years": "2021",
+      "text": "A desktop hybrid of eight voices, with two digital wavetable oscillators each."
+    }
+  ]
+}

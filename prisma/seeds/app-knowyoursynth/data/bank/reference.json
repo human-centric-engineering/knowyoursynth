@@ -780,16 +780,6 @@
       "source": "https://www.sonicstate.com/news/2024/07/17/-behringer-ub-xa-d-is-now-available"
     },
     {
-      "id": "behringer-wave",
-      "name": "Behringer Wave",
-      "maker": "Behringer",
-      "year": "2024",
-      "kind": "poly",
-      "recreationOf": "ppg-wave-2",
-      "text": "A recreation of the PPG Wave 2.2 and 2.3: an eight-voice multitimbral hybrid wavetable synth with 16 digital oscillators, a 24dB analogue low-pass filter and 49 keys with aftertouch.",
-      "source": "https://musictech.com/news/gear/behringer-wave-ppg-synth/"
-    },
-    {
       "id": "behringer-2-xm",
       "name": "Behringer 2-XM",
       "maker": "Behringer",

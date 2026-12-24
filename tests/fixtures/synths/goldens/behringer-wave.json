@@ -1,0 +1,3729 @@
+{
+  "id": "behringer-wave",
+  "readouts": {
+    "out.basis": [
+      "mono",
+      "1.0",
+      "2.0",
+      "3.0",
+      "4.0",
+      "5.0",
+      "6.0",
+      "7.0",
+      "8.0",
+      "9.0",
+      "full stereo"
+    ],
+    "out.volume": ["0.0", "1.0", "2.0", "3.0", "4.0", "5.0", "6.0", "7.0", "8.0", "9.0", "10.0"],
+    "a.lfoDelay": [
+      "off",
+      "100 ms",
+      "400 ms",
+      "900 ms",
+      "1.6 s",
+      "2.5 s",
+      "3.6 s",
+      "4.9 s",
+      "6.4 s",
+      "8.1 s",
+      "10 s"
+    ],
+    "a.lfoRate": [
+      "0.20 Hz",
+      "0.30 Hz",
+      "0.45 Hz",
+      "0.68 Hz",
+      "1.03 Hz",
+      "1.55 Hz",
+      "2.33 Hz",
+      "3.51 Hz",
+      "5.29 Hz",
+      "7.97 Hz",
+      "12 Hz"
+    ],
+    "a.e1a": [
+      "1 ms",
+      "3 ms",
+      "6 ms",
+      "16 ms",
+      "40 ms",
+      "100 ms",
+      "250 ms",
+      "630 ms",
+      "1.6 s",
+      "4.0 s",
+      "10 s"
+    ],
+    "a.e1d": [
+      "5 ms",
+      "11 ms",
+      "26 ms",
+      "60 ms",
+      "140 ms",
+      "320 ms",
+      "720 ms",
+      "1.7 s",
+      "3.8 s",
+      "8.7 s",
+      "20 s"
+    ],
+    "a.e1s": ["0.0", "1.0", "2.0", "3.0", "4.0", "5.0", "6.0", "7.0", "8.0", "9.0", "10.0"],
+    "a.e1r": [
+      "5 ms",
+      "11 ms",
+      "26 ms",
+      "60 ms",
+      "140 ms",
+      "320 ms",
+      "720 ms",
+      "1.7 s",
+      "3.8 s",
+      "8.7 s",
+      "20 s"
+    ],
+    "a.e2a": [
+      "1 ms",
+      "3 ms",
+      "6 ms",
+      "16 ms",
+      "40 ms",
+      "100 ms",
+      "250 ms",
+      "630 ms",
+      "1.6 s",
+      "4.0 s",
+      "10 s"
+    ],
+    "a.e2d": [
+      "5 ms",
+      "11 ms",
+      "26 ms",
+      "60 ms",
+      "140 ms",
+      "320 ms",
+      "720 ms",
+      "1.7 s",
+      "3.8 s",
+      "8.7 s",
+      "20 s"
+    ],
+    "a.e2s": ["0.0", "1.0", "2.0", "3.0", "4.0", "5.0", "6.0", "7.0", "8.0", "9.0", "10.0"],
+    "a.e2r": [
+      "5 ms",
+      "11 ms",
+      "26 ms",
+      "60 ms",
+      "140 ms",
+      "320 ms",
+      "720 ms",
+      "1.7 s",
+      "3.8 s",
+      "8.7 s",
+      "20 s"
+    ],
+    "a.cutoff": [
+      "20 Hz",
+      "40 Hz",
+      "80 Hz",
+      "159 Hz",
+      "317 Hz",
+      "632 Hz",
+      "1.3 kHz",
+      "2.5 kHz",
+      "5.0 kHz",
+      "10 kHz",
+      "20 kHz"
+    ],
+    "a.res": ["0.0", "1.0", "2.0", "3.0", "4.0", "5.0", "6.0", "7.0", "8.0", "9.0", "10.0"],
+    "a.wave": ["00", "06", "13", "19", "25", "32", "38", "44", "50", "57", "63 triangle"],
+    "a.subWave": ["00", "06", "13", "19", "25", "32", "38", "44", "50", "57", "63 triangle"],
+    "a.e3a": [
+      "1 ms",
+      "3 ms",
+      "6 ms",
+      "16 ms",
+      "40 ms",
+      "100 ms",
+      "250 ms",
+      "630 ms",
+      "1.6 s",
+      "4.0 s",
+      "10 s"
+    ],
+    "a.e3d": [
+      "5 ms",
+      "11 ms",
+      "26 ms",
+      "60 ms",
+      "140 ms",
+      "320 ms",
+      "720 ms",
+      "1.7 s",
+      "3.8 s",
+      "8.7 s",
+      "20 s"
+    ],
+    "a.e3att": ["0.0", "1.0", "2.0", "3.0", "4.0", "5.0", "6.0", "7.0", "8.0", "9.0", "10.0"],
+    "a.env1Vcf": ["0.0", "1.0", "2.0", "3.0", "4.0", "5.0", "6.0", "7.0", "8.0", "9.0", "10.0"],
+    "a.level": ["0.0", "1.0", "2.0", "3.0", "4.0", "5.0", "6.0", "7.0", "8.0", "9.0", "10.0"],
+    "a.env1Wave": [
+      "0 waves",
+      "6 waves",
+      "13 waves",
+      "19 waves",
+      "25 waves",
+      "32 waves",
+      "38 waves",
+      "44 waves",
+      "50 waves",
+      "57 waves",
+      "63 waves"
+    ],
+    "b.lfoDelay": [
+      "off",
+      "100 ms",
+      "400 ms",
+      "900 ms",
+      "1.6 s",
+      "2.5 s",
+      "3.6 s",
+      "4.9 s",
+      "6.4 s",
+      "8.1 s",
+      "10 s"
+    ],
+    "b.lfoRate": [
+      "0.20 Hz",
+      "0.30 Hz",
+      "0.45 Hz",
+      "0.68 Hz",
+      "1.03 Hz",
+      "1.55 Hz",
+      "2.33 Hz",
+      "3.51 Hz",
+      "5.29 Hz",
+      "7.97 Hz",
+      "12 Hz"
+    ],
+    "b.e1a": [
+      "1 ms",
+      "3 ms",
+      "6 ms",
+      "16 ms",
+      "40 ms",
+      "100 ms",
+      "250 ms",
+      "630 ms",
+      "1.6 s",
+      "4.0 s",
+      "10 s"
+    ],
+    "b.e1d": [
+      "5 ms",
+      "11 ms",
+      "26 ms",
+      "60 ms",
+      "140 ms",
+      "320 ms",
+      "720 ms",
+      "1.7 s",
+      "3.8 s",
+      "8.7 s",
+      "20 s"
+    ],
+    "b.e1s": ["0.0", "1.0", "2.0", "3.0", "4.0", "5.0", "6.0", "7.0", "8.0", "9.0", "10.0"],
+    "b.e1r": [
+      "5 ms",
+      "11 ms",
+      "26 ms",
+      "60 ms",
+      "140 ms",
+      "320 ms",
+      "720 ms",
+      "1.7 s",
+      "3.8 s",
+      "8.7 s",
+      "20 s"
+    ],
+    "b.e2a": [
+      "1 ms",
+      "3 ms",
+      "6 ms",
+      "16 ms",
+      "40 ms",
+      "100 ms",
+      "250 ms",
+      "630 ms",
+      "1.6 s",
+      "4.0 s",
+      "10 s"
+    ],
+    "b.e2d": [
+      "5 ms",
+      "11 ms",
+      "26 ms",
+      "60 ms",
+      "140 ms",
+      "320 ms",
+      "720 ms",
+      "1.7 s",
+      "3.8 s",
+      "8.7 s",
+      "20 s"
+    ],
+    "b.e2s": ["0.0", "1.0", "2.0", "3.0", "4.0", "5.0", "6.0", "7.0", "8.0", "9.0", "10.0"],
+    "b.e2r": [
+      "5 ms",
+      "11 ms",
+      "26 ms",
+      "60 ms",
+      "140 ms",
+      "320 ms",
+      "720 ms",
+      "1.7 s",
+      "3.8 s",
+      "8.7 s",
+      "20 s"
+    ],
+    "b.cutoff": [
+      "20 Hz",
+      "40 Hz",
+      "80 Hz",
+      "159 Hz",
+      "317 Hz",
+      "632 Hz",
+      "1.3 kHz",
+      "2.5 kHz",
+      "5.0 kHz",
+      "10 kHz",
+      "20 kHz"
+    ],
+    "b.res": ["0.0", "1.0", "2.0", "3.0", "4.0", "5.0", "6.0", "7.0", "8.0", "9.0", "10.0"],
+    "b.wave": ["00", "06", "13", "19", "25", "32", "38", "44", "50", "57", "63 triangle"],
+    "b.subWave": ["00", "06", "13", "19", "25", "32", "38", "44", "50", "57", "63 triangle"],
+    "b.e3a": [
+      "1 ms",
+      "3 ms",
+      "6 ms",
+      "16 ms",
+      "40 ms",
+      "100 ms",
+      "250 ms",
+      "630 ms",
+      "1.6 s",
+      "4.0 s",
+      "10 s"
+    ],
+    "b.e3d": [
+      "5 ms",
+      "11 ms",
+      "26 ms",
+      "60 ms",
+      "140 ms",
+      "320 ms",
+      "720 ms",
+      "1.7 s",
+      "3.8 s",
+      "8.7 s",
+      "20 s"
+    ],
+    "b.e3att": ["0.0", "1.0", "2.0", "3.0", "4.0", "5.0", "6.0", "7.0", "8.0", "9.0", "10.0"],
+    "b.env1Vcf": ["0.0", "1.0", "2.0", "3.0", "4.0", "5.0", "6.0", "7.0", "8.0", "9.0", "10.0"],
+    "b.level": ["0.0", "1.0", "2.0", "3.0", "4.0", "5.0", "6.0", "7.0", "8.0", "9.0", "10.0"],
+    "b.env1Wave": [
+      "0 waves",
+      "6 waves",
+      "13 waves",
+      "19 waves",
+      "25 waves",
+      "32 waves",
+      "38 waves",
+      "44 waves",
+      "50 waves",
+      "57 waves",
+      "63 waves"
+    ],
+    "kbd.splt": ["C1", "G1", "D2", "A♯2", "F3", "C4", "G4", "D5", "A♯5", "F6", "C7"],
+    "sys.tune": [
+      "400 Hz",
+      "410 Hz",
+      "420 Hz",
+      "430 Hz",
+      "440 Hz",
+      "450 Hz",
+      "459 Hz",
+      "469 Hz",
+      "479 Hz",
+      "489 Hz",
+      "499 Hz"
+    ],
+    "a.semit": [
+      "0",
+      "+6 semitones",
+      "+13 semitones",
+      "+19 semitones",
+      "+25 semitones",
+      "+32 semitones",
+      "+38 semitones",
+      "+44 semitones",
+      "+50 semitones",
+      "+57 semitones",
+      "+63 semitones"
+    ],
+    "b.semit": [
+      "0",
+      "+6 semitones",
+      "+13 semitones",
+      "+19 semitones",
+      "+25 semitones",
+      "+32 semitones",
+      "+38 semitones",
+      "+44 semitones",
+      "+50 semitones",
+      "+57 semitones",
+      "+63 semitones"
+    ],
+    "seq.bpm": ["40", "60", "80", "100", "120", "140", "160", "180", "200", "220", "240"],
+    "seq.gat": [
+      "1 %",
+      "11 %",
+      "21 %",
+      "30 %",
+      "40 %",
+      "50 %",
+      "60 %",
+      "70 %",
+      "79 %",
+      "89 %",
+      "99 %"
+    ]
+  },
+  "engine": {
+    "init": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false },
+      "delay": { "on": false },
+      "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 },
+      "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 },
+      "env3": { "a": 0.001, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 },
+      "ext": { "level": 0 },
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "glide": { "legato": false, "time": 0 },
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "tri": 1 },
+        "rate": 2.333032269952246
+      },
+      "noise": { "level": 0 },
+      "od": { "on": false },
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ],
+      "poly": { "mono": false, "stack": 1, "voices": 8 },
+      "routes": [],
+      "trig": { "drone": false, "repeat": false, "retrig": true },
+      "tune": 0,
+      "vca": { "bias": 0, "envSrc": "env2", "gain": 1 },
+      "volume": 0.5453391388693143
+    },
+    "out.basis=2.5": {},
+    "out.basis=5": {},
+    "out.basis=7.5": {},
+    "out.basis=10": {},
+    "out.volume=0": { "volume": 0 },
+    "out.volume=2.5": { "volume": 0.09473228540689989 },
+    "out.volume=5": { "volume": 0.3077861033362291 },
+    "out.volume=7.5": { "volume": 0.61320282613276 },
+    "out.volume=10": { "volume": 1 },
+    "a.lfoDelay=2.5": {
+      "lfo": {
+        "common": true,
+        "delay": 0.625,
+        "keySync": false,
+        "mix": { "tri": 1 },
+        "rate": 2.333032269952246
+      }
+    },
+    "a.lfoDelay=5": {
+      "lfo": {
+        "common": true,
+        "delay": 2.5,
+        "keySync": false,
+        "mix": { "tri": 1 },
+        "rate": 2.333032269952246
+      }
+    },
+    "a.lfoDelay=7.5": {
+      "lfo": {
+        "common": true,
+        "delay": 5.625,
+        "keySync": false,
+        "mix": { "tri": 1 },
+        "rate": 2.333032269952246
+      }
+    },
+    "a.lfoDelay=10": {
+      "lfo": {
+        "common": true,
+        "delay": 10,
+        "keySync": false,
+        "mix": { "tri": 1 },
+        "rate": 2.333032269952246
+      }
+    },
+    "a.lfoWave=\"ramp\"": {
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "saw": 1 },
+        "rate": 2.333032269952246
+      }
+    },
+    "a.lfoWave=\"sawtooth\"": {
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "rsaw": 1 },
+        "rate": 2.333032269952246
+      }
+    },
+    "a.lfoWave=\"square\"": {
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "sq": 1 },
+        "rate": 2.333032269952246
+      }
+    },
+    "a.lfoRate=0": {
+      "lfo": { "common": true, "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 0.2 }
+    },
+    "a.lfoRate=2.5": {
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "tri": 1 },
+        "rate": 0.5566315367427481
+      }
+    },
+    "a.lfoRate=5": {
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "tri": 1 },
+        "rate": 1.5491933384829668
+      }
+    },
+    "a.lfoRate=7.5": {
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "tri": 1 },
+        "rate": 4.3116493435570105
+      }
+    },
+    "a.lfoRate=10": {
+      "lfo": { "common": true, "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 12 }
+    },
+    "a.e1a=2.5": {
+      "env1": { "a": 0.01, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 }
+    },
+    "a.e1a=5": { "env1": { "a": 0.1, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 } },
+    "a.e1a=7.5": { "env1": { "a": 1, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 } },
+    "a.e1a=10": { "env1": { "a": 10, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 } },
+    "a.e1d=0": { "env1": { "a": 0.001, "d": 0.005, "r": 0.06019882323092767, "s": 0 } },
+    "a.e1d=2.5": {
+      "env1": { "a": 0.001, "d": 0.03976353643835253, "r": 0.06019882323092767, "s": 0 }
+    },
+    "a.e1d=7.5": {
+      "env1": { "a": 0.001, "d": 2.514866859365871, "r": 0.06019882323092767, "s": 0 }
+    },
+    "a.e1d=10": { "env1": { "a": 0.001, "d": 20, "r": 0.06019882323092767, "s": 0 } },
+    "a.e1s=2.5": {
+      "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0.25 }
+    },
+    "a.e1s=5": {
+      "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0.5 }
+    },
+    "a.e1s=7.5": {
+      "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0.75 }
+    },
+    "a.e1s=10": {
+      "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 1 }
+    },
+    "a.e1r=0": { "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.005, "s": 0 } },
+    "a.e1r=2.5": {
+      "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.03976353643835253, "s": 0 }
+    },
+    "a.e1r=5": {
+      "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 }
+    },
+    "a.e1r=7.5": {
+      "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 2.514866859365871, "s": 0 }
+    },
+    "a.e1r=10": { "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 20, "s": 0 } },
+    "a.e2a=2.5": {
+      "env2": { "a": 0.01, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 }
+    },
+    "a.e2a=5": {
+      "env2": { "a": 0.1, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 }
+    },
+    "a.e2a=7.5": {
+      "env2": { "a": 1, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 }
+    },
+    "a.e2a=10": {
+      "env2": { "a": 10, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 }
+    },
+    "a.e2d=0": { "env2": { "a": 0.001, "d": 0.005, "r": 0.026265278044037676, "s": 1 } },
+    "a.e2d=2.5": {
+      "env2": { "a": 0.001, "d": 0.03976353643835253, "r": 0.026265278044037676, "s": 1 }
+    },
+    "a.e2d=7.5": {
+      "env2": { "a": 0.001, "d": 2.514866859365871, "r": 0.026265278044037676, "s": 1 }
+    },
+    "a.e2d=10": { "env2": { "a": 0.001, "d": 20, "r": 0.026265278044037676, "s": 1 } },
+    "a.e2s=0": {
+      "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 0 }
+    },
+    "a.e2s=2.5": {
+      "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 0.25 }
+    },
+    "a.e2s=5": {
+      "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 0.5 }
+    },
+    "a.e2s=7.5": {
+      "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 0.75 }
+    },
+    "a.e2r=0": { "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.005, "s": 1 } },
+    "a.e2r=2.5": {
+      "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.03976353643835253, "s": 1 }
+    },
+    "a.e2r=5": {
+      "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 1 }
+    },
+    "a.e2r=7.5": {
+      "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 2.514866859365871, "s": 1 }
+    },
+    "a.e2r=10": { "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 20, "s": 1 } },
+    "a.cutoff=0": {
+      "filter": {
+        "cutoff": 20,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "a.cutoff=2.5": {
+      "filter": {
+        "cutoff": 112.46826503806983,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "a.cutoff=5": {
+      "filter": {
+        "cutoff": 632.4555320336758,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "a.cutoff=7.5": {
+      "filter": {
+        "cutoff": 3556.5588200778457,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "a.res=2.5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.2625,
+        "type": "ladder"
+      }
+    },
+    "a.res=5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.525,
+        "type": "ladder"
+      }
+    },
+    "a.res=7.5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.7875000000000001,
+        "type": "ladder"
+      }
+    },
+    "a.res=10": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 1.05,
+        "type": "ladder"
+      }
+    },
+    "a.wave=0": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 0, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.wave=15.75": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": {
+            "model": "bank",
+            "shape": 0,
+            "table": 0,
+            "timbre": 0.2711864406779661,
+            "wave": 0
+          },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.wave=31.5": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": {
+            "model": "bank",
+            "shape": 0,
+            "table": 0,
+            "timbre": 0.5423728813559322,
+            "wave": 0
+          },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.wave=47.25": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": {
+            "model": "bank",
+            "shape": 0,
+            "table": 0,
+            "timbre": 0.7966101694915254,
+            "wave": 0
+          },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.wave=63": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 64, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.subWave=0": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 0, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.subWave=15.75": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": {
+            "model": "bank",
+            "shape": 0,
+            "table": 0,
+            "timbre": 0.2711864406779661,
+            "wave": 0
+          },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.subWave=31.5": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": {
+            "model": "bank",
+            "shape": 0,
+            "table": 0,
+            "timbre": 0.5423728813559322,
+            "wave": 0
+          },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.subWave=47.25": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": {
+            "model": "bank",
+            "shape": 0,
+            "table": 0,
+            "timbre": 0.7966101694915254,
+            "wave": 0
+          },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.subWave=63": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 64, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.e3a=2.5": {
+      "env3": { "a": 0.01, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 }
+    },
+    "a.e3a=5": { "env3": { "a": 0.1, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 } },
+    "a.e3a=7.5": { "env3": { "a": 1, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 } },
+    "a.e3a=10": { "env3": { "a": 10, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 } },
+    "a.e3d=0": { "env3": { "a": 0.001, "d": 0.005, "r": 0.005, "s": 0 } },
+    "a.e3d=2.5": {
+      "env3": { "a": 0.001, "d": 0.03976353643835253, "r": 0.03976353643835253, "s": 0 }
+    },
+    "a.e3d=7.5": { "env3": { "a": 0.001, "d": 2.514866859365871, "r": 2.514866859365871, "s": 0 } },
+    "a.e3d=10": { "env3": { "a": 0.001, "d": 20, "r": 20, "s": 0 } },
+    "a.e3att=0": {},
+    "a.e3att=2.5": {},
+    "a.e3att=7.5": {},
+    "a.e3att=10": {},
+    "a.env1Vcf=2.5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 2,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "a.env1Vcf=5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 4,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "a.env1Vcf=7.5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 6,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "a.env1Vcf=10": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 8,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "a.level=0": { "vca": { "bias": 0, "envSrc": "env2", "gain": 0 } },
+    "a.level=2.5": { "vca": { "bias": 0, "envSrc": "env2", "gain": 0.09473228540689989 } },
+    "a.level=5": { "vca": { "bias": 0, "envSrc": "env2", "gain": 0.3077861033362291 } },
+    "a.level=7.5": { "vca": { "bias": 0, "envSrc": "env2", "gain": 0.61320282613276 } },
+    "a.env1Wave=2.5": {},
+    "a.env1Wave=5": {},
+    "a.env1Wave=7.5": {},
+    "a.env1Wave=10": {},
+    "b.lfoDelay=2.5": {},
+    "b.lfoDelay=5": {},
+    "b.lfoDelay=7.5": {},
+    "b.lfoDelay=10": {},
+    "b.lfoWave=\"ramp\"": {},
+    "b.lfoWave=\"sawtooth\"": {},
+    "b.lfoWave=\"square\"": {},
+    "b.lfoRate=0": {},
+    "b.lfoRate=2.5": {},
+    "b.lfoRate=5": {},
+    "b.lfoRate=7.5": {},
+    "b.lfoRate=10": {},
+    "b.e1a=2.5": {},
+    "b.e1a=5": {},
+    "b.e1a=7.5": {},
+    "b.e1a=10": {},
+    "b.e1d=0": {},
+    "b.e1d=2.5": {},
+    "b.e1d=7.5": {},
+    "b.e1d=10": {},
+    "b.e1s=2.5": {},
+    "b.e1s=5": {},
+    "b.e1s=7.5": {},
+    "b.e1s=10": {},
+    "b.e1r=0": {},
+    "b.e1r=2.5": {},
+    "b.e1r=5": {},
+    "b.e1r=7.5": {},
+    "b.e1r=10": {},
+    "b.e2a=2.5": {},
+    "b.e2a=5": {},
+    "b.e2a=7.5": {},
+    "b.e2a=10": {},
+    "b.e2d=0": {},
+    "b.e2d=2.5": {},
+    "b.e2d=7.5": {},
+    "b.e2d=10": {},
+    "b.e2s=0": {},
+    "b.e2s=2.5": {},
+    "b.e2s=5": {},
+    "b.e2s=7.5": {},
+    "b.e2r=0": {},
+    "b.e2r=2.5": {},
+    "b.e2r=5": {},
+    "b.e2r=7.5": {},
+    "b.e2r=10": {},
+    "b.cutoff=0": {},
+    "b.cutoff=2.5": {},
+    "b.cutoff=5": {},
+    "b.cutoff=7.5": {},
+    "b.res=2.5": {},
+    "b.res=5": {},
+    "b.res=7.5": {},
+    "b.res=10": {},
+    "b.wave=0": {},
+    "b.wave=15.75": {},
+    "b.wave=31.5": {},
+    "b.wave=47.25": {},
+    "b.wave=63": {},
+    "b.subWave=0": {},
+    "b.subWave=15.75": {},
+    "b.subWave=31.5": {},
+    "b.subWave=47.25": {},
+    "b.subWave=63": {},
+    "b.e3a=2.5": {},
+    "b.e3a=5": {},
+    "b.e3a=7.5": {},
+    "b.e3a=10": {},
+    "b.e3d=0": {},
+    "b.e3d=2.5": {},
+    "b.e3d=7.5": {},
+    "b.e3d=10": {},
+    "b.e3att=0": {},
+    "b.e3att=2.5": {},
+    "b.e3att=7.5": {},
+    "b.e3att=10": {},
+    "b.env1Vcf=2.5": {},
+    "b.env1Vcf=5": {},
+    "b.env1Vcf=7.5": {},
+    "b.env1Vcf=10": {},
+    "b.level=0": {},
+    "b.level=2.5": {},
+    "b.level=5": {},
+    "b.level=7.5": {},
+    "b.env1Wave=2.5": {},
+    "b.env1Wave=5": {},
+    "b.env1Wave=7.5": {},
+    "b.env1Wave=10": {},
+    "ui.page=\"digital\"": {},
+    "ui.page=\"tuning\"": {},
+    "ui.page=\"analog\"": {},
+    "ui.page=\"settings\"": {},
+    "kbd.group=\"b\"": {},
+    "kbd.keyb=1": {
+      "layer": {
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 },
+        "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 },
+        "env3": { "a": 0.001, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 2.333032269952246 },
+        "noise": { "level": 0 },
+        "od": { "on": false },
+        "osc": [
+          {
+            "level": 0.42,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          },
+          {
+            "level": 0,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "routes": [],
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 0.75 }
+      },
+      "poly": { "mono": false, "stack": 1, "voices": 4 },
+      "vca": { "bias": 0, "envSrc": "env2", "gain": 0.75 }
+    },
+    "kbd.keyb=2": { "poly": { "detune": 0.05, "mono": false, "stack": 4, "voices": 8 } },
+    "kbd.keyb=3": { "poly": { "detune": 0.08, "mono": true, "stack": 8, "voices": 8 } },
+    "kbd.keyb=4": {
+      "layer": {
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 },
+        "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 },
+        "env3": { "a": 0.001, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 2.333032269952246 },
+        "noise": { "level": 0 },
+        "od": { "on": false },
+        "osc": [
+          {
+            "level": 0.42,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          },
+          {
+            "level": 0,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "routes": [],
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 1 },
+        "voices": 4
+      }
+    },
+    "kbd.keyb=5": {
+      "layer": {
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 },
+        "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 },
+        "env3": { "a": 0.001, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 2.333032269952246 },
+        "noise": { "level": 0 },
+        "od": { "on": false },
+        "osc": [
+          {
+            "level": 0.42,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          },
+          {
+            "level": 0,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "routes": [],
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 1 },
+        "voices": 4
+      },
+      "poly": { "mono": false, "stack": 1, "voices": 5 }
+    },
+    "kbd.keyb=6": {
+      "layer": {
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 },
+        "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 },
+        "env3": { "a": 0.001, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 2.333032269952246 },
+        "noise": { "level": 0 },
+        "od": { "on": false },
+        "osc": [
+          {
+            "level": 0.42,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          },
+          {
+            "level": 0,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "routes": [],
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 1 },
+        "voices": 7
+      }
+    },
+    "kbd.keyb=7": {
+      "layer": {
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 },
+        "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 },
+        "env3": { "a": 0.001, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 2.333032269952246 },
+        "noise": { "level": 0 },
+        "od": { "on": false },
+        "osc": [
+          {
+            "level": 0.42,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          },
+          {
+            "level": 0,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "routes": [],
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 1 },
+        "voices": 1
+      }
+    },
+    "kbd.keyb=8": {
+      "layer": {
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 },
+        "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 },
+        "env3": { "a": 0.001, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 2.333032269952246 },
+        "noise": { "level": 0 },
+        "od": { "on": false },
+        "osc": [
+          {
+            "level": 0.42,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          },
+          {
+            "level": 0,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "routes": [],
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 1 }
+      },
+      "poly": { "mono": true, "stack": 1, "voices": 1 }
+    },
+    "kbd.keyb=9": {},
+    "kbd.splt=24": {},
+    "kbd.splt=42": {},
+    "kbd.splt=78": {},
+    "kbd.splt=96": {},
+    "sys.tune=400": { "tune": -1.6500422849992196 },
+    "sys.tune=424.75": { "tune": -0.610674916085269 },
+    "sys.tune=449.5": { "tune": 0.36981110387745103 },
+    "sys.tune=474.25": { "tune": 1.2977309986417933 },
+    "sys.tune=499": { "tune": 2.1784355017512103 },
+    "a.table=1": {},
+    "a.table=2": {},
+    "a.table=3": {},
+    "a.table=4": {},
+    "a.table=5": {},
+    "a.table=6": {},
+    "a.table=7": {},
+    "a.table=8": {},
+    "a.table=9": {},
+    "a.table=10": {},
+    "a.table=11": {},
+    "a.table=12": {},
+    "a.table=13": {},
+    "a.table=14": {},
+    "a.table=15": {},
+    "a.table=16": {},
+    "a.table=17": {},
+    "a.table=18": {},
+    "a.table=19": {},
+    "a.table=20": {},
+    "a.table=21": {},
+    "a.table=22": {},
+    "a.table=23": {},
+    "a.table=24": {},
+    "a.table=25": {},
+    "a.table=26": {},
+    "a.table=27": {},
+    "a.table=28": {},
+    "a.table=29": {},
+    "a.sw=0": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.sw=1": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.sw=2": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.sw=4": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": 1
+        },
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.sw=5": {
+      "normals": { "ringA": "osc1", "ringB": "osc2" },
+      "ring": {},
+      "routes": [{ "amt": 0.42, "dst": "vcfIn", "src": "ring" }]
+    },
+    "a.sw=6": { "noise": { "level": 0.39999999999999997 } },
+    "a.kw=1": {},
+    "a.kw=2": {},
+    "a.kw=3": {},
+    "a.kw=4": {},
+    "a.kw=5": {},
+    "a.kw=6": {},
+    "a.kw=7": {},
+    "a.kf=1": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0.33,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "a.kf=2": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0.67,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "a.kf=3": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 1,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "a.kf=4": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 1.25,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "a.kf=5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 1.5,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "a.kf=6": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 1.75,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "a.kf=7": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 2,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "a.kl=0": { "routes": [{ "amt": 0.18, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "a.kl=1": { "routes": [{ "amt": 0.135, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "a.kl=2": { "routes": [{ "amt": 0.09, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "a.kl=3": { "routes": [{ "amt": 0.045, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "a.kl=5": { "routes": [{ "amt": -0.045, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "a.kl=6": { "routes": [{ "amt": -0.09, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "a.kl=7": { "routes": [{ "amt": -0.135, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "a.mw=1": {},
+    "a.mw=2": {},
+    "a.mw=3": {},
+    "a.mw=4": {},
+    "a.mw=5": {},
+    "a.mw=6": {},
+    "a.mw=7": {},
+    "a.mw=8": {},
+    "a.mw=9": {},
+    "a.mf=1": { "routes": [{ "amt": 2, "by": "wheel", "dst": "cutoff", "src": "lfo" }] },
+    "a.mf=2": { "routes": [{ "amt": 5, "dst": "cutoff", "src": "wheel" }] },
+    "a.mf=3": { "routes": [{ "amt": 0.9, "dst": "res", "src": "wheel" }] },
+    "a.mf=4": { "routes": [{ "amt": 0.5, "dst": "cutoff", "src": "lfo" }] },
+    "a.mf=5": { "routes": [{ "amt": 1, "dst": "cutoff", "src": "lfo" }] },
+    "a.mf=6": { "routes": [{ "amt": 1.5, "dst": "cutoff", "src": "lfo" }] },
+    "a.mf=7": { "routes": [{ "amt": 2, "dst": "cutoff", "src": "lfo" }] },
+    "a.mf=8": { "routes": [{ "amt": 2.5, "dst": "cutoff", "src": "lfo" }] },
+    "a.mf=9": { "routes": [{ "amt": 3, "dst": "cutoff", "src": "lfo" }] },
+    "a.ml=\"on\"": { "routes": [{ "amt": 0.45, "by": "lfo", "dst": "vcaIn", "src": "od" }] },
+    "a.uw=0": {},
+    "a.uw=1": {},
+    "a.bd=0": {},
+    "a.bd=2": {},
+    "a.bd=3": {},
+    "a.bd=4": {},
+    "a.bd=5": {},
+    "a.bd=6": {},
+    "a.bd=7": {},
+    "a.bi=\"4\"": {},
+    "a.bi=\"7\"": {},
+    "a.bi=\"12\"": {},
+    "a.bi=\"24\"": {},
+    "a.bi=\"step\"": {},
+    "a.tw=1": {},
+    "a.tw=2": {},
+    "a.tf=1": {},
+    "a.tf=2": {},
+    "a.tl=1": {},
+    "a.tl=2": {},
+    "a.tm=\"on\"": {},
+    "a.vf=\"low\"": { "routes": [{ "amt": 1, "dst": "cutoff", "src": "vel" }] },
+    "a.vf=\"medium\"": { "routes": [{ "amt": 2, "dst": "cutoff", "src": "vel" }] },
+    "a.vf=\"high\"": { "routes": [{ "amt": 3.5, "dst": "cutoff", "src": "vel" }] },
+    "a.vl=\"low\"": {
+      "routes": [
+        { "amt": -0.35, "dst": "amp", "src": "env2" },
+        { "amt": 0.35, "by": "vel", "dst": "amp", "src": "env2" }
+      ]
+    },
+    "a.vl=\"medium\"": {
+      "routes": [
+        { "amt": -0.65, "dst": "amp", "src": "env2" },
+        { "amt": 0.65, "by": "vel", "dst": "amp", "src": "env2" }
+      ]
+    },
+    "a.vl=\"high\"": {
+      "routes": [
+        { "amt": -1, "dst": "amp", "src": "env2" },
+        { "amt": 1, "by": "vel", "dst": "amp", "src": "env2" }
+      ]
+    },
+    "a.detu=1": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0.03,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.detu=2": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0.06,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.detu=3": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0.11,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.detu=4": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0.18,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.detu=5": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 5,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.detu=6": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 12,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.detu=7": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 24,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.detu=8": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": -12,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.detu=9": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": -24,
+          "syncTo": -1
+        }
+      ]
+    },
+    "a.semit=15.75": { "tune": 16 },
+    "a.semit=31.5": { "tune": 32 },
+    "a.semit=47.25": { "tune": 47 },
+    "a.semit=63": { "tune": 63 },
+    "a.mo=\"on\"": { "routes": [{ "amt": 1, "by": "wheel", "dst": "pitch1", "src": "lfo" }] },
+    "a.ms=\"on\"": { "routes": [{ "amt": 1, "by": "wheel", "dst": "pitch2", "src": "lfo" }] },
+    "a.eo=1": {},
+    "a.eo=2": { "glide": { "legato": false, "time": 0.03 } },
+    "a.eo=3": { "glide": { "legato": false, "time": 0.05466126098963232 } },
+    "a.eo=4": { "glide": { "legato": false, "time": 0.09959511509922334 } },
+    "a.eo=5": { "glide": { "legato": false, "time": 0.18146648599103726 } },
+    "a.eo=6": { "glide": { "legato": false, "time": 0.3306395650542515 } },
+    "a.eo=7": { "glide": { "legato": false, "time": 0.602439185297632 } },
+    "a.eo=8": { "glide": { "legato": false, "time": 1.0976695179311775 } },
+    "a.eo=9": { "glide": { "legato": false, "time": 2 } },
+    "a.es=\"on\"": {},
+    "b.table=1": {},
+    "b.table=2": {},
+    "b.table=3": {},
+    "b.table=4": {},
+    "b.table=5": {},
+    "b.table=6": {},
+    "b.table=7": {},
+    "b.table=8": {},
+    "b.table=9": {},
+    "b.table=10": {},
+    "b.table=11": {},
+    "b.table=12": {},
+    "b.table=13": {},
+    "b.table=14": {},
+    "b.table=15": {},
+    "b.table=16": {},
+    "b.table=17": {},
+    "b.table=18": {},
+    "b.table=19": {},
+    "b.table=20": {},
+    "b.table=21": {},
+    "b.table=22": {},
+    "b.table=23": {},
+    "b.table=24": {},
+    "b.table=25": {},
+    "b.table=26": {},
+    "b.table=27": {},
+    "b.table=28": {},
+    "b.table=29": {},
+    "b.sw=0": {},
+    "b.sw=1": {},
+    "b.sw=2": {},
+    "b.sw=4": {},
+    "b.sw=5": {},
+    "b.sw=6": {},
+    "b.kw=1": {},
+    "b.kw=2": {},
+    "b.kw=3": {},
+    "b.kw=4": {},
+    "b.kw=5": {},
+    "b.kw=6": {},
+    "b.kw=7": {},
+    "b.kf=1": {},
+    "b.kf=2": {},
+    "b.kf=3": {},
+    "b.kf=4": {},
+    "b.kf=5": {},
+    "b.kf=6": {},
+    "b.kf=7": {},
+    "b.kl=0": {},
+    "b.kl=1": {},
+    "b.kl=2": {},
+    "b.kl=3": {},
+    "b.kl=5": {},
+    "b.kl=6": {},
+    "b.kl=7": {},
+    "b.mw=1": {},
+    "b.mw=2": {},
+    "b.mw=3": {},
+    "b.mw=4": {},
+    "b.mw=5": {},
+    "b.mw=6": {},
+    "b.mw=7": {},
+    "b.mw=8": {},
+    "b.mw=9": {},
+    "b.mf=1": {},
+    "b.mf=2": {},
+    "b.mf=3": {},
+    "b.mf=4": {},
+    "b.mf=5": {},
+    "b.mf=6": {},
+    "b.mf=7": {},
+    "b.mf=8": {},
+    "b.mf=9": {},
+    "b.ml=\"on\"": {},
+    "b.uw=0": {},
+    "b.uw=1": {},
+    "b.bd=0": {},
+    "b.bd=2": {},
+    "b.bd=3": {},
+    "b.bd=4": {},
+    "b.bd=5": {},
+    "b.bd=6": {},
+    "b.bd=7": {},
+    "b.bi=\"4\"": {},
+    "b.bi=\"7\"": {},
+    "b.bi=\"12\"": {},
+    "b.bi=\"24\"": {},
+    "b.bi=\"step\"": {},
+    "b.tw=1": {},
+    "b.tw=2": {},
+    "b.tf=1": {},
+    "b.tf=2": {},
+    "b.tl=1": {},
+    "b.tl=2": {},
+    "b.tm=\"on\"": {},
+    "b.vf=\"low\"": {},
+    "b.vf=\"medium\"": {},
+    "b.vf=\"high\"": {},
+    "b.vl=\"low\"": {},
+    "b.vl=\"medium\"": {},
+    "b.vl=\"high\"": {},
+    "b.detu=1": {},
+    "b.detu=2": {},
+    "b.detu=3": {},
+    "b.detu=4": {},
+    "b.detu=5": {},
+    "b.detu=6": {},
+    "b.detu=7": {},
+    "b.detu=8": {},
+    "b.detu=9": {},
+    "b.semit=15.75": {},
+    "b.semit=31.5": {},
+    "b.semit=47.25": {},
+    "b.semit=63": {},
+    "b.mo=\"on\"": {},
+    "b.ms=\"on\"": {},
+    "b.eo=1": {},
+    "b.eo=2": {},
+    "b.eo=3": {},
+    "b.eo=4": {},
+    "b.eo=5": {},
+    "b.eo=6": {},
+    "b.eo=7": {},
+    "b.eo=8": {},
+    "b.eo=9": {},
+    "b.es=\"on\"": {},
+    "seq.mod=11": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": true }
+    },
+    "seq.mod=12": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "down", "octaves": 1, "on": true }
+    },
+    "seq.mod=13": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "updown", "octaves": 1, "on": true }
+    },
+    "seq.mod=14": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "random", "octaves": 1, "on": true }
+    },
+    "seq.mod=15": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": true }
+    },
+    "seq.mod=21": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": true }
+    },
+    "seq.mod=22": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "down", "octaves": 1, "on": true }
+    },
+    "seq.mod=23": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "updown", "octaves": 1, "on": true }
+    },
+    "seq.mod=24": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "random", "octaves": 1, "on": true }
+    },
+    "seq.mod=25": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": true }
+    },
+    "seq.div=\"1/4\"": {
+      "arp": { "bpm": 30, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "seq.div=\"1/8\"": {
+      "arp": { "bpm": 60, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "seq.div=\"1/32\"": {
+      "arp": { "bpm": 240, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "seq.div=\"1/4T\"": {
+      "arp": { "bpm": 45, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "seq.div=\"1/8T\"": {
+      "arp": { "bpm": 90, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "seq.div=\"1/16T\"": {
+      "arp": { "bpm": 180, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "seq.bpm=40": {
+      "arp": { "bpm": 40, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "seq.bpm=90": {
+      "arp": { "bpm": 90, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "seq.bpm=140": {
+      "arp": { "bpm": 140, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "seq.bpm=190": {
+      "arp": { "bpm": 190, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "seq.bpm=240": {
+      "arp": { "bpm": 240, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "seq.gat=1": {
+      "arp": { "bpm": 120, "gate": 0.01, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "seq.gat=25.5": {
+      "arp": { "bpm": 120, "gate": 0.255, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "seq.gat=74.5": {
+      "arp": { "bpm": 120, "gate": 0.745, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "seq.gat=99": {
+      "arp": { "bpm": 120, "gate": 0.99, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "wheel=1": {},
+    "patched:*": {},
+    "patched:* out.basis=2.5": {},
+    "patched:* out.basis=5": {},
+    "patched:* out.basis=7.5": {},
+    "patched:* out.basis=10": {},
+    "patched:* out.volume=0": { "volume": 0 },
+    "patched:* out.volume=2.5": { "volume": 0.09473228540689989 },
+    "patched:* out.volume=5": { "volume": 0.3077861033362291 },
+    "patched:* out.volume=7.5": { "volume": 0.61320282613276 },
+    "patched:* out.volume=10": { "volume": 1 },
+    "patched:* a.lfoDelay=2.5": {
+      "lfo": {
+        "common": true,
+        "delay": 0.625,
+        "keySync": false,
+        "mix": { "tri": 1 },
+        "rate": 2.333032269952246
+      }
+    },
+    "patched:* a.lfoDelay=5": {
+      "lfo": {
+        "common": true,
+        "delay": 2.5,
+        "keySync": false,
+        "mix": { "tri": 1 },
+        "rate": 2.333032269952246
+      }
+    },
+    "patched:* a.lfoDelay=7.5": {
+      "lfo": {
+        "common": true,
+        "delay": 5.625,
+        "keySync": false,
+        "mix": { "tri": 1 },
+        "rate": 2.333032269952246
+      }
+    },
+    "patched:* a.lfoDelay=10": {
+      "lfo": {
+        "common": true,
+        "delay": 10,
+        "keySync": false,
+        "mix": { "tri": 1 },
+        "rate": 2.333032269952246
+      }
+    },
+    "patched:* a.lfoWave=\"ramp\"": {
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "saw": 1 },
+        "rate": 2.333032269952246
+      }
+    },
+    "patched:* a.lfoWave=\"sawtooth\"": {
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "rsaw": 1 },
+        "rate": 2.333032269952246
+      }
+    },
+    "patched:* a.lfoWave=\"square\"": {
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "sq": 1 },
+        "rate": 2.333032269952246
+      }
+    },
+    "patched:* a.lfoRate=0": {
+      "lfo": { "common": true, "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 0.2 }
+    },
+    "patched:* a.lfoRate=2.5": {
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "tri": 1 },
+        "rate": 0.5566315367427481
+      }
+    },
+    "patched:* a.lfoRate=5": {
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "tri": 1 },
+        "rate": 1.5491933384829668
+      }
+    },
+    "patched:* a.lfoRate=7.5": {
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "tri": 1 },
+        "rate": 4.3116493435570105
+      }
+    },
+    "patched:* a.lfoRate=10": {
+      "lfo": { "common": true, "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 12 }
+    },
+    "patched:* a.e1a=2.5": {
+      "env1": { "a": 0.01, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 }
+    },
+    "patched:* a.e1a=5": {
+      "env1": { "a": 0.1, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 }
+    },
+    "patched:* a.e1a=7.5": {
+      "env1": { "a": 1, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 }
+    },
+    "patched:* a.e1a=10": {
+      "env1": { "a": 10, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 }
+    },
+    "patched:* a.e1d=0": { "env1": { "a": 0.001, "d": 0.005, "r": 0.06019882323092767, "s": 0 } },
+    "patched:* a.e1d=2.5": {
+      "env1": { "a": 0.001, "d": 0.03976353643835253, "r": 0.06019882323092767, "s": 0 }
+    },
+    "patched:* a.e1d=7.5": {
+      "env1": { "a": 0.001, "d": 2.514866859365871, "r": 0.06019882323092767, "s": 0 }
+    },
+    "patched:* a.e1d=10": { "env1": { "a": 0.001, "d": 20, "r": 0.06019882323092767, "s": 0 } },
+    "patched:* a.e1s=2.5": {
+      "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0.25 }
+    },
+    "patched:* a.e1s=5": {
+      "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0.5 }
+    },
+    "patched:* a.e1s=7.5": {
+      "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0.75 }
+    },
+    "patched:* a.e1s=10": {
+      "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 1 }
+    },
+    "patched:* a.e1r=0": { "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.005, "s": 0 } },
+    "patched:* a.e1r=2.5": {
+      "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.03976353643835253, "s": 0 }
+    },
+    "patched:* a.e1r=5": {
+      "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 }
+    },
+    "patched:* a.e1r=7.5": {
+      "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 2.514866859365871, "s": 0 }
+    },
+    "patched:* a.e1r=10": { "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 20, "s": 0 } },
+    "patched:* a.e2a=2.5": {
+      "env2": { "a": 0.01, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 }
+    },
+    "patched:* a.e2a=5": {
+      "env2": { "a": 0.1, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 }
+    },
+    "patched:* a.e2a=7.5": {
+      "env2": { "a": 1, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 }
+    },
+    "patched:* a.e2a=10": {
+      "env2": { "a": 10, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 }
+    },
+    "patched:* a.e2d=0": { "env2": { "a": 0.001, "d": 0.005, "r": 0.026265278044037676, "s": 1 } },
+    "patched:* a.e2d=2.5": {
+      "env2": { "a": 0.001, "d": 0.03976353643835253, "r": 0.026265278044037676, "s": 1 }
+    },
+    "patched:* a.e2d=7.5": {
+      "env2": { "a": 0.001, "d": 2.514866859365871, "r": 0.026265278044037676, "s": 1 }
+    },
+    "patched:* a.e2d=10": { "env2": { "a": 0.001, "d": 20, "r": 0.026265278044037676, "s": 1 } },
+    "patched:* a.e2s=0": {
+      "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 0 }
+    },
+    "patched:* a.e2s=2.5": {
+      "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 0.25 }
+    },
+    "patched:* a.e2s=5": {
+      "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 0.5 }
+    },
+    "patched:* a.e2s=7.5": {
+      "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 0.75 }
+    },
+    "patched:* a.e2r=0": { "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.005, "s": 1 } },
+    "patched:* a.e2r=2.5": {
+      "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.03976353643835253, "s": 1 }
+    },
+    "patched:* a.e2r=5": {
+      "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 1 }
+    },
+    "patched:* a.e2r=7.5": {
+      "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 2.514866859365871, "s": 1 }
+    },
+    "patched:* a.e2r=10": { "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 20, "s": 1 } },
+    "patched:* a.cutoff=0": {
+      "filter": {
+        "cutoff": 20,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.cutoff=2.5": {
+      "filter": {
+        "cutoff": 112.46826503806983,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.cutoff=5": {
+      "filter": {
+        "cutoff": 632.4555320336758,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.cutoff=7.5": {
+      "filter": {
+        "cutoff": 3556.5588200778457,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.res=2.5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.2625,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.res=5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.525,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.res=7.5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.7875000000000001,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.res=10": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 1.05,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.wave=0": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 0, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.wave=15.75": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": {
+            "model": "bank",
+            "shape": 0,
+            "table": 0,
+            "timbre": 0.2711864406779661,
+            "wave": 0
+          },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.wave=31.5": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": {
+            "model": "bank",
+            "shape": 0,
+            "table": 0,
+            "timbre": 0.5423728813559322,
+            "wave": 0
+          },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.wave=47.25": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": {
+            "model": "bank",
+            "shape": 0,
+            "table": 0,
+            "timbre": 0.7966101694915254,
+            "wave": 0
+          },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.wave=63": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 64, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.subWave=0": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 0, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.subWave=15.75": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": {
+            "model": "bank",
+            "shape": 0,
+            "table": 0,
+            "timbre": 0.2711864406779661,
+            "wave": 0
+          },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.subWave=31.5": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": {
+            "model": "bank",
+            "shape": 0,
+            "table": 0,
+            "timbre": 0.5423728813559322,
+            "wave": 0
+          },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.subWave=47.25": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": {
+            "model": "bank",
+            "shape": 0,
+            "table": 0,
+            "timbre": 0.7966101694915254,
+            "wave": 0
+          },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.subWave=63": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 64, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.e3a=2.5": {
+      "env3": { "a": 0.01, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 }
+    },
+    "patched:* a.e3a=5": {
+      "env3": { "a": 0.1, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 }
+    },
+    "patched:* a.e3a=7.5": {
+      "env3": { "a": 1, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 }
+    },
+    "patched:* a.e3a=10": {
+      "env3": { "a": 10, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 }
+    },
+    "patched:* a.e3d=0": { "env3": { "a": 0.001, "d": 0.005, "r": 0.005, "s": 0 } },
+    "patched:* a.e3d=2.5": {
+      "env3": { "a": 0.001, "d": 0.03976353643835253, "r": 0.03976353643835253, "s": 0 }
+    },
+    "patched:* a.e3d=7.5": {
+      "env3": { "a": 0.001, "d": 2.514866859365871, "r": 2.514866859365871, "s": 0 }
+    },
+    "patched:* a.e3d=10": { "env3": { "a": 0.001, "d": 20, "r": 20, "s": 0 } },
+    "patched:* a.e3att=0": {},
+    "patched:* a.e3att=2.5": {},
+    "patched:* a.e3att=7.5": {},
+    "patched:* a.e3att=10": {},
+    "patched:* a.env1Vcf=2.5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 2,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.env1Vcf=5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 4,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.env1Vcf=7.5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 6,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.env1Vcf=10": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 8,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.level=0": { "vca": { "bias": 0, "envSrc": "env2", "gain": 0 } },
+    "patched:* a.level=2.5": {
+      "vca": { "bias": 0, "envSrc": "env2", "gain": 0.09473228540689989 }
+    },
+    "patched:* a.level=5": { "vca": { "bias": 0, "envSrc": "env2", "gain": 0.3077861033362291 } },
+    "patched:* a.level=7.5": { "vca": { "bias": 0, "envSrc": "env2", "gain": 0.61320282613276 } },
+    "patched:* a.env1Wave=2.5": {},
+    "patched:* a.env1Wave=5": {},
+    "patched:* a.env1Wave=7.5": {},
+    "patched:* a.env1Wave=10": {},
+    "patched:* b.lfoDelay=2.5": {},
+    "patched:* b.lfoDelay=5": {},
+    "patched:* b.lfoDelay=7.5": {},
+    "patched:* b.lfoDelay=10": {},
+    "patched:* b.lfoWave=\"ramp\"": {},
+    "patched:* b.lfoWave=\"sawtooth\"": {},
+    "patched:* b.lfoWave=\"square\"": {},
+    "patched:* b.lfoRate=0": {},
+    "patched:* b.lfoRate=2.5": {},
+    "patched:* b.lfoRate=5": {},
+    "patched:* b.lfoRate=7.5": {},
+    "patched:* b.lfoRate=10": {},
+    "patched:* b.e1a=2.5": {},
+    "patched:* b.e1a=5": {},
+    "patched:* b.e1a=7.5": {},
+    "patched:* b.e1a=10": {},
+    "patched:* b.e1d=0": {},
+    "patched:* b.e1d=2.5": {},
+    "patched:* b.e1d=7.5": {},
+    "patched:* b.e1d=10": {},
+    "patched:* b.e1s=2.5": {},
+    "patched:* b.e1s=5": {},
+    "patched:* b.e1s=7.5": {},
+    "patched:* b.e1s=10": {},
+    "patched:* b.e1r=0": {},
+    "patched:* b.e1r=2.5": {},
+    "patched:* b.e1r=5": {},
+    "patched:* b.e1r=7.5": {},
+    "patched:* b.e1r=10": {},
+    "patched:* b.e2a=2.5": {},
+    "patched:* b.e2a=5": {},
+    "patched:* b.e2a=7.5": {},
+    "patched:* b.e2a=10": {},
+    "patched:* b.e2d=0": {},
+    "patched:* b.e2d=2.5": {},
+    "patched:* b.e2d=7.5": {},
+    "patched:* b.e2d=10": {},
+    "patched:* b.e2s=0": {},
+    "patched:* b.e2s=2.5": {},
+    "patched:* b.e2s=5": {},
+    "patched:* b.e2s=7.5": {},
+    "patched:* b.e2r=0": {},
+    "patched:* b.e2r=2.5": {},
+    "patched:* b.e2r=5": {},
+    "patched:* b.e2r=7.5": {},
+    "patched:* b.e2r=10": {},
+    "patched:* b.cutoff=0": {},
+    "patched:* b.cutoff=2.5": {},
+    "patched:* b.cutoff=5": {},
+    "patched:* b.cutoff=7.5": {},
+    "patched:* b.res=2.5": {},
+    "patched:* b.res=5": {},
+    "patched:* b.res=7.5": {},
+    "patched:* b.res=10": {},
+    "patched:* b.wave=0": {},
+    "patched:* b.wave=15.75": {},
+    "patched:* b.wave=31.5": {},
+    "patched:* b.wave=47.25": {},
+    "patched:* b.wave=63": {},
+    "patched:* b.subWave=0": {},
+    "patched:* b.subWave=15.75": {},
+    "patched:* b.subWave=31.5": {},
+    "patched:* b.subWave=47.25": {},
+    "patched:* b.subWave=63": {},
+    "patched:* b.e3a=2.5": {},
+    "patched:* b.e3a=5": {},
+    "patched:* b.e3a=7.5": {},
+    "patched:* b.e3a=10": {},
+    "patched:* b.e3d=0": {},
+    "patched:* b.e3d=2.5": {},
+    "patched:* b.e3d=7.5": {},
+    "patched:* b.e3d=10": {},
+    "patched:* b.e3att=0": {},
+    "patched:* b.e3att=2.5": {},
+    "patched:* b.e3att=7.5": {},
+    "patched:* b.e3att=10": {},
+    "patched:* b.env1Vcf=2.5": {},
+    "patched:* b.env1Vcf=5": {},
+    "patched:* b.env1Vcf=7.5": {},
+    "patched:* b.env1Vcf=10": {},
+    "patched:* b.level=0": {},
+    "patched:* b.level=2.5": {},
+    "patched:* b.level=5": {},
+    "patched:* b.level=7.5": {},
+    "patched:* b.env1Wave=2.5": {},
+    "patched:* b.env1Wave=5": {},
+    "patched:* b.env1Wave=7.5": {},
+    "patched:* b.env1Wave=10": {},
+    "patched:* ui.page=\"digital\"": {},
+    "patched:* ui.page=\"tuning\"": {},
+    "patched:* ui.page=\"analog\"": {},
+    "patched:* ui.page=\"settings\"": {},
+    "patched:* kbd.group=\"b\"": {},
+    "patched:* kbd.keyb=1": {
+      "layer": {
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 },
+        "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 },
+        "env3": { "a": 0.001, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 2.333032269952246 },
+        "noise": { "level": 0 },
+        "od": { "on": false },
+        "osc": [
+          {
+            "level": 0.42,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          },
+          {
+            "level": 0,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "routes": [],
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 0.75 }
+      },
+      "poly": { "mono": false, "stack": 1, "voices": 4 },
+      "vca": { "bias": 0, "envSrc": "env2", "gain": 0.75 }
+    },
+    "patched:* kbd.keyb=2": { "poly": { "detune": 0.05, "mono": false, "stack": 4, "voices": 8 } },
+    "patched:* kbd.keyb=3": { "poly": { "detune": 0.08, "mono": true, "stack": 8, "voices": 8 } },
+    "patched:* kbd.keyb=4": {
+      "layer": {
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 },
+        "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 },
+        "env3": { "a": 0.001, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 2.333032269952246 },
+        "noise": { "level": 0 },
+        "od": { "on": false },
+        "osc": [
+          {
+            "level": 0.42,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          },
+          {
+            "level": 0,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "routes": [],
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 1 },
+        "voices": 4
+      }
+    },
+    "patched:* kbd.keyb=5": {
+      "layer": {
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 },
+        "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 },
+        "env3": { "a": 0.001, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 2.333032269952246 },
+        "noise": { "level": 0 },
+        "od": { "on": false },
+        "osc": [
+          {
+            "level": 0.42,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          },
+          {
+            "level": 0,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "routes": [],
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 1 },
+        "voices": 4
+      },
+      "poly": { "mono": false, "stack": 1, "voices": 5 }
+    },
+    "patched:* kbd.keyb=6": {
+      "layer": {
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 },
+        "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 },
+        "env3": { "a": 0.001, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 2.333032269952246 },
+        "noise": { "level": 0 },
+        "od": { "on": false },
+        "osc": [
+          {
+            "level": 0.42,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          },
+          {
+            "level": 0,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "routes": [],
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 1 },
+        "voices": 7
+      }
+    },
+    "patched:* kbd.keyb=7": {
+      "layer": {
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 },
+        "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 },
+        "env3": { "a": 0.001, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 2.333032269952246 },
+        "noise": { "level": 0 },
+        "od": { "on": false },
+        "osc": [
+          {
+            "level": 0.42,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          },
+          {
+            "level": 0,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "routes": [],
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 1 },
+        "voices": 1
+      }
+    },
+    "patched:* kbd.keyb=8": {
+      "layer": {
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 },
+        "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.026265278044037676, "s": 1 },
+        "env3": { "a": 0.001, "d": 0.31622776601683794, "r": 0.31622776601683794, "s": 0 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 2.333032269952246 },
+        "noise": { "level": 0 },
+        "od": { "on": false },
+        "osc": [
+          {
+            "level": 0.42,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          },
+          {
+            "level": 0,
+            "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "routes": [],
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 1 }
+      },
+      "poly": { "mono": true, "stack": 1, "voices": 1 }
+    },
+    "patched:* kbd.keyb=9": {},
+    "patched:* kbd.splt=24": {},
+    "patched:* kbd.splt=42": {},
+    "patched:* kbd.splt=78": {},
+    "patched:* kbd.splt=96": {},
+    "patched:* sys.tune=400": { "tune": -1.6500422849992196 },
+    "patched:* sys.tune=424.75": { "tune": -0.610674916085269 },
+    "patched:* sys.tune=449.5": { "tune": 0.36981110387745103 },
+    "patched:* sys.tune=474.25": { "tune": 1.2977309986417933 },
+    "patched:* sys.tune=499": { "tune": 2.1784355017512103 },
+    "patched:* a.table=1": {},
+    "patched:* a.table=2": {},
+    "patched:* a.table=3": {},
+    "patched:* a.table=4": {},
+    "patched:* a.table=5": {},
+    "patched:* a.table=6": {},
+    "patched:* a.table=7": {},
+    "patched:* a.table=8": {},
+    "patched:* a.table=9": {},
+    "patched:* a.table=10": {},
+    "patched:* a.table=11": {},
+    "patched:* a.table=12": {},
+    "patched:* a.table=13": {},
+    "patched:* a.table=14": {},
+    "patched:* a.table=15": {},
+    "patched:* a.table=16": {},
+    "patched:* a.table=17": {},
+    "patched:* a.table=18": {},
+    "patched:* a.table=19": {},
+    "patched:* a.table=20": {},
+    "patched:* a.table=21": {},
+    "patched:* a.table=22": {},
+    "patched:* a.table=23": {},
+    "patched:* a.table=24": {},
+    "patched:* a.table=25": {},
+    "patched:* a.table=26": {},
+    "patched:* a.table=27": {},
+    "patched:* a.table=28": {},
+    "patched:* a.table=29": {},
+    "patched:* a.sw=0": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.sw=1": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.sw=2": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.sw=4": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": 1
+        },
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.sw=5": {
+      "normals": { "ringA": "osc1", "ringB": "osc2" },
+      "ring": {},
+      "routes": [{ "amt": 0.42, "dst": "vcfIn", "src": "ring" }]
+    },
+    "patched:* a.sw=6": { "noise": { "level": 0.39999999999999997 } },
+    "patched:* a.kw=1": {},
+    "patched:* a.kw=2": {},
+    "patched:* a.kw=3": {},
+    "patched:* a.kw=4": {},
+    "patched:* a.kw=5": {},
+    "patched:* a.kw=6": {},
+    "patched:* a.kw=7": {},
+    "patched:* a.kf=1": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0.33,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.kf=2": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0.67,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.kf=3": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 1,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.kf=4": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 1.25,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.kf=5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 1.5,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.kf=6": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 1.75,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.kf=7": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 2,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* a.kl=0": { "routes": [{ "amt": 0.18, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "patched:* a.kl=1": { "routes": [{ "amt": 0.135, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "patched:* a.kl=2": { "routes": [{ "amt": 0.09, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "patched:* a.kl=3": { "routes": [{ "amt": 0.045, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "patched:* a.kl=5": { "routes": [{ "amt": -0.045, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "patched:* a.kl=6": { "routes": [{ "amt": -0.09, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "patched:* a.kl=7": { "routes": [{ "amt": -0.135, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "patched:* a.mw=1": {},
+    "patched:* a.mw=2": {},
+    "patched:* a.mw=3": {},
+    "patched:* a.mw=4": {},
+    "patched:* a.mw=5": {},
+    "patched:* a.mw=6": {},
+    "patched:* a.mw=7": {},
+    "patched:* a.mw=8": {},
+    "patched:* a.mw=9": {},
+    "patched:* a.mf=1": { "routes": [{ "amt": 2, "by": "wheel", "dst": "cutoff", "src": "lfo" }] },
+    "patched:* a.mf=2": { "routes": [{ "amt": 5, "dst": "cutoff", "src": "wheel" }] },
+    "patched:* a.mf=3": { "routes": [{ "amt": 0.9, "dst": "res", "src": "wheel" }] },
+    "patched:* a.mf=4": { "routes": [{ "amt": 0.5, "dst": "cutoff", "src": "lfo" }] },
+    "patched:* a.mf=5": { "routes": [{ "amt": 1, "dst": "cutoff", "src": "lfo" }] },
+    "patched:* a.mf=6": { "routes": [{ "amt": 1.5, "dst": "cutoff", "src": "lfo" }] },
+    "patched:* a.mf=7": { "routes": [{ "amt": 2, "dst": "cutoff", "src": "lfo" }] },
+    "patched:* a.mf=8": { "routes": [{ "amt": 2.5, "dst": "cutoff", "src": "lfo" }] },
+    "patched:* a.mf=9": { "routes": [{ "amt": 3, "dst": "cutoff", "src": "lfo" }] },
+    "patched:* a.ml=\"on\"": {
+      "routes": [{ "amt": 0.45, "by": "lfo", "dst": "vcaIn", "src": "od" }]
+    },
+    "patched:* a.uw=0": {},
+    "patched:* a.uw=1": {},
+    "patched:* a.bd=0": {},
+    "patched:* a.bd=2": {},
+    "patched:* a.bd=3": {},
+    "patched:* a.bd=4": {},
+    "patched:* a.bd=5": {},
+    "patched:* a.bd=6": {},
+    "patched:* a.bd=7": {},
+    "patched:* a.bi=\"4\"": {},
+    "patched:* a.bi=\"7\"": {},
+    "patched:* a.bi=\"12\"": {},
+    "patched:* a.bi=\"24\"": {},
+    "patched:* a.bi=\"step\"": {},
+    "patched:* a.tw=1": {},
+    "patched:* a.tw=2": {},
+    "patched:* a.tf=1": {},
+    "patched:* a.tf=2": {},
+    "patched:* a.tl=1": {},
+    "patched:* a.tl=2": {},
+    "patched:* a.tm=\"on\"": {},
+    "patched:* a.vf=\"low\"": { "routes": [{ "amt": 1, "dst": "cutoff", "src": "vel" }] },
+    "patched:* a.vf=\"medium\"": { "routes": [{ "amt": 2, "dst": "cutoff", "src": "vel" }] },
+    "patched:* a.vf=\"high\"": { "routes": [{ "amt": 3.5, "dst": "cutoff", "src": "vel" }] },
+    "patched:* a.vl=\"low\"": {
+      "routes": [
+        { "amt": -0.35, "dst": "amp", "src": "env2" },
+        { "amt": 0.35, "by": "vel", "dst": "amp", "src": "env2" }
+      ]
+    },
+    "patched:* a.vl=\"medium\"": {
+      "routes": [
+        { "amt": -0.65, "dst": "amp", "src": "env2" },
+        { "amt": 0.65, "by": "vel", "dst": "amp", "src": "env2" }
+      ]
+    },
+    "patched:* a.vl=\"high\"": {
+      "routes": [
+        { "amt": -1, "dst": "amp", "src": "env2" },
+        { "amt": 1, "by": "vel", "dst": "amp", "src": "env2" }
+      ]
+    },
+    "patched:* a.detu=1": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0.03,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.detu=2": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0.06,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.detu=3": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0.11,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.detu=4": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0.18,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.detu=5": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 5,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.detu=6": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 12,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.detu=7": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 24,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.detu=8": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": -12,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.detu=9": {
+      "osc": [
+        {
+          "level": 0.42,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": 0,
+          "syncTo": -1
+        },
+        {
+          "level": 0,
+          "macro": { "model": "bank", "shape": 0, "table": 66, "timbre": 0, "wave": 0 },
+          "mix": { "macro": 1 },
+          "pw": 0.5,
+          "semi": -24,
+          "syncTo": -1
+        }
+      ]
+    },
+    "patched:* a.semit=15.75": { "tune": 16 },
+    "patched:* a.semit=31.5": { "tune": 32 },
+    "patched:* a.semit=47.25": { "tune": 47 },
+    "patched:* a.semit=63": { "tune": 63 },
+    "patched:* a.mo=\"on\"": {
+      "routes": [{ "amt": 1, "by": "wheel", "dst": "pitch1", "src": "lfo" }]
+    },
+    "patched:* a.ms=\"on\"": {
+      "routes": [{ "amt": 1, "by": "wheel", "dst": "pitch2", "src": "lfo" }]
+    },
+    "patched:* a.eo=1": {},
+    "patched:* a.eo=2": { "glide": { "legato": false, "time": 0.03 } },
+    "patched:* a.eo=3": { "glide": { "legato": false, "time": 0.05466126098963232 } },
+    "patched:* a.eo=4": { "glide": { "legato": false, "time": 0.09959511509922334 } },
+    "patched:* a.eo=5": { "glide": { "legato": false, "time": 0.18146648599103726 } },
+    "patched:* a.eo=6": { "glide": { "legato": false, "time": 0.3306395650542515 } },
+    "patched:* a.eo=7": { "glide": { "legato": false, "time": 0.602439185297632 } },
+    "patched:* a.eo=8": { "glide": { "legato": false, "time": 1.0976695179311775 } },
+    "patched:* a.eo=9": { "glide": { "legato": false, "time": 2 } },
+    "patched:* a.es=\"on\"": {},
+    "patched:* b.table=1": {},
+    "patched:* b.table=2": {},
+    "patched:* b.table=3": {},
+    "patched:* b.table=4": {},
+    "patched:* b.table=5": {},
+    "patched:* b.table=6": {},
+    "patched:* b.table=7": {},
+    "patched:* b.table=8": {},
+    "patched:* b.table=9": {},
+    "patched:* b.table=10": {},
+    "patched:* b.table=11": {},
+    "patched:* b.table=12": {},
+    "patched:* b.table=13": {},
+    "patched:* b.table=14": {},
+    "patched:* b.table=15": {},
+    "patched:* b.table=16": {},
+    "patched:* b.table=17": {},
+    "patched:* b.table=18": {},
+    "patched:* b.table=19": {},
+    "patched:* b.table=20": {},
+    "patched:* b.table=21": {},
+    "patched:* b.table=22": {},
+    "patched:* b.table=23": {},
+    "patched:* b.table=24": {},
+    "patched:* b.table=25": {},
+    "patched:* b.table=26": {},
+    "patched:* b.table=27": {},
+    "patched:* b.table=28": {},
+    "patched:* b.table=29": {},
+    "patched:* b.sw=0": {},
+    "patched:* b.sw=1": {},
+    "patched:* b.sw=2": {},
+    "patched:* b.sw=4": {},
+    "patched:* b.sw=5": {},
+    "patched:* b.sw=6": {},
+    "patched:* b.kw=1": {},
+    "patched:* b.kw=2": {},
+    "patched:* b.kw=3": {},
+    "patched:* b.kw=4": {},
+    "patched:* b.kw=5": {},
+    "patched:* b.kw=6": {},
+    "patched:* b.kw=7": {},
+    "patched:* b.kf=1": {},
+    "patched:* b.kf=2": {},
+    "patched:* b.kf=3": {},
+    "patched:* b.kf=4": {},
+    "patched:* b.kf=5": {},
+    "patched:* b.kf=6": {},
+    "patched:* b.kf=7": {},
+    "patched:* b.kl=0": {},
+    "patched:* b.kl=1": {},
+    "patched:* b.kl=2": {},
+    "patched:* b.kl=3": {},
+    "patched:* b.kl=5": {},
+    "patched:* b.kl=6": {},
+    "patched:* b.kl=7": {},
+    "patched:* b.mw=1": {},
+    "patched:* b.mw=2": {},
+    "patched:* b.mw=3": {},
+    "patched:* b.mw=4": {},
+    "patched:* b.mw=5": {},
+    "patched:* b.mw=6": {},
+    "patched:* b.mw=7": {},
+    "patched:* b.mw=8": {},
+    "patched:* b.mw=9": {},
+    "patched:* b.mf=1": {},
+    "patched:* b.mf=2": {},
+    "patched:* b.mf=3": {},
+    "patched:* b.mf=4": {},
+    "patched:* b.mf=5": {},
+    "patched:* b.mf=6": {},
+    "patched:* b.mf=7": {},
+    "patched:* b.mf=8": {},
+    "patched:* b.mf=9": {},
+    "patched:* b.ml=\"on\"": {},
+    "patched:* b.uw=0": {},
+    "patched:* b.uw=1": {},
+    "patched:* b.bd=0": {},
+    "patched:* b.bd=2": {},
+    "patched:* b.bd=3": {},
+    "patched:* b.bd=4": {},
+    "patched:* b.bd=5": {},
+    "patched:* b.bd=6": {},
+    "patched:* b.bd=7": {},
+    "patched:* b.bi=\"4\"": {},
+    "patched:* b.bi=\"7\"": {},
+    "patched:* b.bi=\"12\"": {},
+    "patched:* b.bi=\"24\"": {},
+    "patched:* b.bi=\"step\"": {},
+    "patched:* b.tw=1": {},
+    "patched:* b.tw=2": {},
+    "patched:* b.tf=1": {},
+    "patched:* b.tf=2": {},
+    "patched:* b.tl=1": {},
+    "patched:* b.tl=2": {},
+    "patched:* b.tm=\"on\"": {},
+    "patched:* b.vf=\"low\"": {},
+    "patched:* b.vf=\"medium\"": {},
+    "patched:* b.vf=\"high\"": {},
+    "patched:* b.vl=\"low\"": {},
+    "patched:* b.vl=\"medium\"": {},
+    "patched:* b.vl=\"high\"": {},
+    "patched:* b.detu=1": {},
+    "patched:* b.detu=2": {},
+    "patched:* b.detu=3": {},
+    "patched:* b.detu=4": {},
+    "patched:* b.detu=5": {},
+    "patched:* b.detu=6": {},
+    "patched:* b.detu=7": {},
+    "patched:* b.detu=8": {},
+    "patched:* b.detu=9": {},
+    "patched:* b.semit=15.75": {},
+    "patched:* b.semit=31.5": {},
+    "patched:* b.semit=47.25": {},
+    "patched:* b.semit=63": {},
+    "patched:* b.mo=\"on\"": {},
+    "patched:* b.ms=\"on\"": {},
+    "patched:* b.eo=1": {},
+    "patched:* b.eo=2": {},
+    "patched:* b.eo=3": {},
+    "patched:* b.eo=4": {},
+    "patched:* b.eo=5": {},
+    "patched:* b.eo=6": {},
+    "patched:* b.eo=7": {},
+    "patched:* b.eo=8": {},
+    "patched:* b.eo=9": {},
+    "patched:* b.es=\"on\"": {},
+    "patched:* seq.mod=11": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": true }
+    },
+    "patched:* seq.mod=12": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "down", "octaves": 1, "on": true }
+    },
+    "patched:* seq.mod=13": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "updown", "octaves": 1, "on": true }
+    },
+    "patched:* seq.mod=14": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "random", "octaves": 1, "on": true }
+    },
+    "patched:* seq.mod=15": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": true }
+    },
+    "patched:* seq.mod=21": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": true }
+    },
+    "patched:* seq.mod=22": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "down", "octaves": 1, "on": true }
+    },
+    "patched:* seq.mod=23": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "updown", "octaves": 1, "on": true }
+    },
+    "patched:* seq.mod=24": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "random", "octaves": 1, "on": true }
+    },
+    "patched:* seq.mod=25": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": true }
+    },
+    "patched:* seq.div=\"1/4\"": {
+      "arp": { "bpm": 30, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "patched:* seq.div=\"1/8\"": {
+      "arp": { "bpm": 60, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "patched:* seq.div=\"1/32\"": {
+      "arp": { "bpm": 240, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "patched:* seq.div=\"1/4T\"": {
+      "arp": { "bpm": 45, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "patched:* seq.div=\"1/8T\"": {
+      "arp": { "bpm": 90, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "patched:* seq.div=\"1/16T\"": {
+      "arp": { "bpm": 180, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "patched:* seq.bpm=40": {
+      "arp": { "bpm": 40, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "patched:* seq.bpm=90": {
+      "arp": { "bpm": 90, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "patched:* seq.bpm=140": {
+      "arp": { "bpm": 140, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "patched:* seq.bpm=190": {
+      "arp": { "bpm": 190, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "patched:* seq.bpm=240": {
+      "arp": { "bpm": 240, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "patched:* seq.gat=1": {
+      "arp": { "bpm": 120, "gate": 0.01, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "patched:* seq.gat=25.5": {
+      "arp": { "bpm": 120, "gate": 0.255, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "patched:* seq.gat=74.5": {
+      "arp": { "bpm": 120, "gate": 0.745, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    },
+    "patched:* seq.gat=99": {
+      "arp": { "bpm": 120, "gate": 0.99, "hold": false, "mode": "up", "octaves": 1, "on": false }
+    }
+  },
+  "checks": {},
+  "depths": {},
+  "hears": {}
+}
