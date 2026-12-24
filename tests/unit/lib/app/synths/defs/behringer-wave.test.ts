@@ -405,7 +405,7 @@ describe('WAVE readouts', () => {
 describe('WAVE marks', () => {
   it('tags the maker’s name and the model as brand marks', () => {
     const words = (wave.decor ?? []).filter(
-      (d) => d.t === 'text' && /behringer|wave$/.test(d.text)
+      (d) => d.t === 'text' && /^(behringer|wave)$/.test(d.text)
     );
     expect(words).toHaveLength(2);
     expect(words.every((d) => d.brand === true)).toBe(true);
