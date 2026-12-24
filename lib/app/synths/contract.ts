@@ -2207,6 +2207,8 @@ export interface LfoParams {
   trigPhase?: number;
   /** Read only while something reaches dest `lfoShape`; `mix` holds the same shape for when nothing does. */
   scan?: LfoScan;
+  /** Hz: the shape is sampled and held on a free-running clock at this rate (the Matriarch's STAIRCASE). Not `lfoTri` and the rest. */
+  stepHz?: number;
 }
 
 /** A second LFO: signals `lfo2` and `lfo2Uni`. The same shape is the third LFO, `lfo3`. */
@@ -2481,6 +2483,12 @@ export interface OscAssignParams {
   mode: 'poly' | 'unison';
   /** A let-go note stops at once while other keys are held. */
   damp?: boolean;
+  /**
+   * With `mode` 'poly': a key takes two oscillators, 1 and 2 or 3 and 4 (the Matriarch's VOICE MODE 2). Not with `env`.
+   */
+  pairs?: boolean;
+  /** With `mode` 'poly': with no other key held, the next one takes Oscillator 1 again rather than the next in turn. */
+  reset?: boolean;
   /**
    * With `mode` 'poly', each oscillator's note has its own copy of the VCA's envelope (the MicroFreak's paraphony; 'unison'
    * ignores it, since it deals keys out again as they come and go): a note opens on its own
@@ -3042,6 +3050,42 @@ export interface ProtonParams {
 }
 
 /**
+ * The Moog Matriarch's mixer, two ladder filters, two VCAs, stereo delay and attenuators, after the fixed voice's
+ * oscillators (see `audio/matriarch-core.ts`). The voice is then stereo, alone or as the one voice of a `poly` synth.
+ */
+export interface MatriarchParams {
+  /** 0..1 each; a full wave starts to round above about 0.4. `ext` is the instrument input, its gain included. */
+  mix: { osc: [number, number, number, number]; noise: number; ext: number };
+  /**
+   * FILTER MODE. `series`: high-pass into low-pass; `stereo`: two low-passes, one a side; `parallel`: high-pass plus
+   * low-pass. Here it sets only what VCF 1 is: the definition's `normals` say what each input hears.
+   */
+  mode: 'series' | 'stereo' | 'parallel';
+  /** Hz: VCF 2's cutoff, and VCF 1's moved by `spacing` octaves. */
+  cutoff: number;
+  spacing: number;
+  /** Each ladder rings by itself from about 1. */
+  res: [number, number];
+  /** Octaves the filter envelope sweeps both by, −/+. */
+  env: number;
+  /** 0..1; 1 is an octave per octave from C4. */
+  kbd: number;
+  /** `env`: Envelope 2 opens both VCAs; `split`: Envelope 1 the left, Envelope 2 the right; `drone`: neither. */
+  vca: 'env' | 'split' | 'drone';
+  delay: {
+    /** Seconds, one a side. */
+    time: [number, number];
+    /** 0..1.3; from about 1 the repeats never die away. */
+    fb: number;
+    /** 0 is dry, 1 the delays alone. */
+    mix: number;
+    pingPong: boolean;
+  };
+  /** Three attenuators, −1 (inverted) .. 1. */
+  att: [number, number, number];
+}
+
+/**
  * The Moog Labyrinth's whole sound path, run in place of the fixed voice (see `audio/labyrinth-core.ts`): a sine VCO
  * and a triangle MOD VCO with thru-zero FM and a ring modulator, a mixer with noise, a wavefolder (VCW) and a 2-pole
  * state-variable filter (VCF) in parallel or in series, each with its own VCA on EG2, crossfaded by BLEND; two
@@ -3233,8 +3277,8 @@ export interface EngineParams {
   a440?: boolean;
   /** Separate waveform signals `o1saw o1pulse o1tri o1sine … o3sine`. */
   oscOuts?: boolean;
-  /** Oscillator 3 gets its own pulse-width destination `pw3`. */
-  pwSplit?: boolean;
+  /** Oscillator 3 gets its own pulse-width destination `pw3`; with `'all'`, Oscillator 4 its own `pw4` too. */
+  pwSplit?: boolean | 'all';
   /** Duophonic keyboard: `kbd` is the lowest key held, `kbd2` the highest. */
   duo?: boolean;
   /**
@@ -3317,6 +3361,11 @@ export interface EngineParams {
    * filter, overdrive and VCA (see `audio/proton-core.ts`).
    */
   proton?: ProtonParams;
+  /**
+   * The Matriarch's mixer, two filters, two VCAs, stereo delay and attenuators, after the fixed voice's oscillators and
+   * in place of its mixer, filter, VCA and delay (see `audio/matriarch-core.ts`).
+   */
+  matriarch?: MatriarchParams;
   /**
    * The synth's own sequencer runs only on the clock of whatever plays its riff or a pattern (the `clock` messages the
    * riff and pattern players send), and stands still otherwise: the app's transport is its master clock

@@ -58,6 +58,11 @@ import {
   type LabyrinthMeters,
 } from '@/lib/app/synths/audio/labyrinth-core';
 import { createProton, PROTON_SIGNALS, PROTON_DESTS } from '@/lib/app/synths/audio/proton-core';
+import {
+  createMatriarch,
+  MATRIARCH_SIGNALS,
+  MATRIARCH_DESTS,
+} from '@/lib/app/synths/audio/matriarch-core';
 import { createMacroOsc, type MacroOsc } from '@/lib/app/synths/audio/macro-osc';
 import { createMotor, type Motor } from '@/lib/app/synths/audio/motor-osc';
 import { DEFAULT_VELOCITY, noteEvents } from '@/lib/app/synths/audio/note-events';
@@ -571,6 +576,9 @@ export const SIGNALS: string[] = [
   'bpf',
   ...LABYRINTH_SIGNALS,
   ...PROTON_SIGNALS,
+  ...MATRIARCH_SIGNALS,
+  // LFO 2's square, whatever its `mix` (the Matriarch's TRI OUT and SQUARE OUT, both at once)
+  'lfo2Sq',
 ];
 export const DESTS: string[] = [
   'pitchAll',
@@ -679,6 +687,8 @@ export const DESTS: string[] = [
   'lfo2Shape',
   // linear FM of the main filter's cutoff (the Dark Energy's LFM): 1 adds the cutoff again, −1 takes it to the bottom
   'cutoffLin',
+  ...MATRIARCH_DESTS,
+  'pw4',
 ];
 
 /** Audio path and gates the voice always has unless a SynthDef's `normals` or a cable overrides them. */
@@ -1035,6 +1045,9 @@ function createVoice(
   let lfoPhase = 0,
     lfoTrigPrev = 0,
     lfo2TrigPrev = 0,
+    // `lfo.stepHz`: its clock, and the value held (the clock starts due, so the first step is the LFO as it is)
+    lfoStepPh = 1,
+    lfoHeld = 0,
     // the phase a channel's LFO last took from the channel before it
     lfoFollow = 0;
   // Opt-in extras (added for the DeepMind): LFO delay + fade-in, sample-and-hold shapes, a second LFO, a per-voice pitch
@@ -1265,6 +1278,11 @@ function createVoice(
   // Behringer PROTON (EngineParams `proton`): its wavefolder, two filters, two VCAs and two ASRs, after the fixed
   // voice's oscillators, see proton-core.ts.
   const ptn = createProton(sr, S, SI, DI, (d) => ev(d), cabled);
+  // the destination of each oscillator's pulse width: 3 and 4 follow 2's unless they have their own (`pwSplit`)
+  const PW_DI = [DI.pw1, DI.pw2, DI.pw2, DI.pw2];
+  // Moog Matriarch (EngineParams `matriarch`): its mixer, two filters, two VCAs, stereo delay and attenuators, after the
+  // fixed voice's oscillators, see matriarch-core.ts.
+  const mtr = createMatriarch(sr, S, SI, DI, (d) => ev(d), cabled);
   // phrase player
   let phrase: VoicePhrase | null = null,
     phrasePos = 0,
@@ -1388,6 +1406,14 @@ function createVoice(
     else lab.off();
     if (p.proton) ptn.set(p.proton);
     else ptn.off();
+    PW_DI[2] = p.pwSplit ? DI.pw3 : DI.pw2;
+    PW_DI[3] = p.pwSplit === 'all' ? DI.pw4 : DI.pw2;
+    if (p.matriarch)
+      mtr.set(
+        p.matriarch,
+        (p.cables || []).some((c) => c.src === 'mtAtt1')
+      );
+    else mtr.off();
     nOsc = Math.min(4, p.osc.length);
     for (let i = 0; i < 4; i++) {
       const o = osc[i];
@@ -1548,7 +1574,8 @@ function createVoice(
       t.loop = !!e.loop;
       t.loopAll = !!e.loop && !!e.loopAll;
       t.freeze = !!e.freeze;
-      t.free = !!e.free;
+      // a cable in the Matriarch's TRIGGER IN takes the keyboard's gate off that envelope, retriggers and all
+      t.free = !!e.free || (!!p.matriarch && i < 2 && cabled[i ? DI.gate2 : DI.gate1] === 1);
       if (t.curved !== wasCurved) curveSwitched(t);
     });
     if (first) {
@@ -1699,7 +1726,12 @@ function createVoice(
       giveSlot(own, n, v);
       return;
     }
-    let pick = ks.find((k) => slotKey[k] === n && slotHeld[k]);
+    // `pairs`: the even oscillator of a pair stands for both, and the note given to it goes to its partner too
+    const pairs = !!P!.oscAssign!.pairs;
+    const lead = pairs ? ks.filter((k) => k % 2 === 0) : ks;
+    if (!lead.length) return;
+    if (P!.oscAssign!.reset && held.length === 1) slotLast = -1;
+    let pick = lead.find((k) => slotKey[k] === n && slotHeld[k]);
     if (pick == null) {
       // a let-go note rings on (without AUTO DAMP) until the next new note, which silences it
       for (let k = 0; k < 4; k++)
@@ -1707,13 +1739,14 @@ function createVoice(
           slotKey[k] = -1;
           slotGT[k] = 0;
         }
-      const from = ks.findIndex((k) => k > slotLast);
-      const order = from < 0 ? ks : [...ks.slice(from), ...ks.slice(0, from)];
+      const from = lead.findIndex((k) => k > slotLast);
+      const order = from < 0 ? lead : [...lead.slice(from), ...lead.slice(0, from)];
       pick = order.find((k) => slotKey[k] < 0);
-      if (pick == null) pick = ks.reduce((a, k) => (slotT[k] < slotT[a] ? k : a), ks[0]);
+      if (pick == null) pick = lead.reduce((a, k) => (slotT[k] < slotT[a] ? k : a), lead[0]);
     }
     slotLast = pick;
     giveSlot(pick, n);
+    if (pairs && ks.includes(pick + 1)) giveSlot(pick + 1, n);
   }
   function dealUnison(ks: number[]) {
     const keys = held.slice(-4);
@@ -1750,6 +1783,14 @@ function createVoice(
     dfam.panic();
     lab.panic();
     ptn.panic();
+    mtr.panic();
+    // its envelopes stop dead: a release would play on into the delays just emptied, to repeat for ever at high FEEDBACK
+    if (P?.matriarch)
+      for (const e of env) {
+        e.stage = 0;
+        e.level = 0;
+        e.prevGate = false;
+      }
     keyStrike = false;
     phraseHeld.clear();
     slotKey.fill(-1);
@@ -2232,6 +2273,9 @@ function createVoice(
     }
     return e.level;
   }
+
+  /** An envelope back at rest, or as good as: the last of an RC release is far below hearing and as long again. */
+  const envDone = (e: VoiceEnv): boolean => e.stage === 0 || (e.stage === 4 && e.level < 0.01);
 
   /**
    * Where an envelope is, by name. The curved envelope has a sustain stage of its own; the RC one decays towards the
@@ -2736,9 +2780,10 @@ function createVoice(
     const att1Add = !!p.att1Add;
     const slewRange = p.slew?.range;
     const kbdBend = p.kbdBend || 0;
+    const lfoStepC = Math.min(Math.max(p.lfo.stepHz || 0, 0) / sr, 1);
     const lfoMaxHz = Math.min(p.lfo.maxHz ?? Infinity, sr * 0.4);
-    const outs = !!p.oscOuts,
-      pwSplit = !!p.pwSplit;
+    const outs = !!p.oscOuts;
+    const mt = p.matriarch ? mtr : null;
     const fDrive = f.drive == null ? 0.8 : f.drive;
     // `sep` (the OSCar's dual filter): two 12 dB sections, a half of `sep` octaves either side of the cutoff
     const fSep =
@@ -3054,6 +3099,14 @@ function createVoice(
         if (lfoT < 1e6) lfoT += 1 / sr;
         if (lDly > 0) lfoV *= fadeOf(lfoT, lDly);
       }
+      if (lfoStepC) {
+        lfoStepPh += lfoStepC;
+        if (lfoStepPh >= 1) {
+          lfoStepPh -= Math.floor(lfoStepPh);
+          lfoHeld = lfoV;
+        }
+        lfoV = lfoHeld;
+      }
       S[SI.lfoTri] = triV;
       S[SI.lfoSq] = sqV;
       S[SI.lfoSine] = sineV;
@@ -3090,6 +3143,7 @@ function createVoice(
           y2 += lfo2.sh * (m2!.sh || 0) + lfo2.shg * (m2!.shg || 0);
         }
         if (l2Dly > 0) y2 *= fadeOf(lfoT, l2Dly);
+        S[SI.lfo2Sq] = sq2;
         S[SI.lfo2] = y2;
         S[SI.lfo2Uni] = (y2 + 1) * 0.5;
       }
@@ -3134,16 +3188,21 @@ function createVoice(
       keyStrike = false;
       const tr = p.trig;
       const rep = tr.repeat ? sqV > 0 : true;
-      const g1 = trigSrc
+      let g1 = trigSrc
         ? gateFor(tr, 0, trigSrc[0], rep, sqV)
         : tr.drone
           ? true
           : ev(DI.gate1) > 0.5 && rep;
-      const g2 = trigSrc
+      let g2 = trigSrc
         ? gateFor(tr, 1, trigSrc[1], rep, sqV)
         : tr.drone
           ? true
           : ev(DI.gate2) > 0.5 && rep;
+      if (mt) {
+        // a pulse in TRIGGER IN lets the attack finish, so ENV END, which drops as the attack starts, can loop it
+        if (cabled[DI.gate1] && env[0].stage === 1) g1 = true;
+        if (cabled[DI.gate2] && env[1].stage === 1) g2 = true;
+      }
       if (ac) env[0].cd = accOn ? accCd : env[0].cdBase!;
       // dests `env2Rate` (Envelope 2's attack, decay and release) and `env1DecRate` (Envelope 1's decay and release), in octaves of rate
       if (env2RateOn) env[1].rA = env[1].rD = rateMul(ev(DI.env2Rate));
@@ -3170,6 +3229,10 @@ function createVoice(
           st1 === 'idle' || st1 === 'attack' || st1 === 'delay' || env[0].level < SUSTAIN_NEAR
             ? 0
             : 1;
+      }
+      if (mt) {
+        S[SI.mtEnd1] = envDone(env[0]) ? 1 : 0;
+        S[SI.mtEnd2] = envDone(env[1]) ? 1 : 0;
       }
       S[SI.env1v] = S[SI.env1] * vel;
       S[SI.env2v] = S[SI.env2] * vel;
@@ -3302,6 +3365,7 @@ function createVoice(
         if (p.dfam) dfam.step(struck, vel);
         // the PROTON's ASRs and CV MIX likewise
         if (p.proton) ptn.control(struck);
+        if (mt) mt.control();
         // ── oscillators ──
         const pmAll = ev(DI.pitchAll);
         if (dAmt > 0) {
@@ -3322,6 +3386,7 @@ function createVoice(
           const kn = assign ? slotN[k] : (hiMask >> k) & 1 && p.paraphonic ? note2 : note;
           const base = o.kbd ? kn + pmAll + (p.tune || 0) + vOff + drift : o.fixed;
           let nn = base + o.semi + ev(PITCH_DI[k]);
+          if (mt) nn += mt.pitch(k);
           // a motor turns towards the pitch, with its inertia and ACCEL / BRAKE; linear FM then works on its reading
           if (o.motOn) nn = o.mot!.step(nn, gate > 0, hitKey);
           // the MULTI ENGINE's key tracking follows the pitch the oscillator sounds (octave, tune, bend, pitch mod), as
@@ -3339,6 +3404,10 @@ function createVoice(
             // the CV adds to the knob, and a negative sum shuts the FM rather than inverting it
             const fd = o.fmDepth + ev(DI.fmLinAmt);
             if (fd > 0) hz *= 1 + fd * S[OSC_SI[o.fmFrom]];
+            if (hz < 0) hz = 0;
+          }
+          if (mt) {
+            hz *= 1 + mt.fm(k);
             if (hz < 0) hz = 0;
           }
           if (upFm && k === 0) {
@@ -3426,7 +3495,7 @@ function createVoice(
               y = tri * (1 - t) + saw * t;
             } else {
               const t = m < 2 / 3 ? 1 : (m - 2 / 3) * 3;
-              let pw = m < 2 / 3 ? 0.5 : 0.5 - 0.3 * t + ev(DI.pw1 + (k > 1 ? 1 : k)) * t;
+              let pw = m < 2 / 3 ? 0.5 : 0.5 - 0.3 * t + ev(PW_DI[k]) * t;
               pw = pw < 0.03 ? 0.03 : pw > 0.97 ? 0.97 : pw;
               let ph2 = ph - pw;
               if (ph2 < 0) ph2 += 1;
@@ -3481,7 +3550,7 @@ function createVoice(
           if (o.sine) y += sine * o.sine;
           let pulse = 0;
           if (outs || o.pulse || o.tmod) {
-            let pw = o.pw + ev(k === 2 && pwSplit ? DI.pw3 : DI.pw1 + (k > 1 ? 1 : k));
+            let pw = o.pw + ev(PW_DI[k]);
             const shut = o.pwMute && (pw <= 0 || pw >= 1);
             pw = pw < 0.03 ? 0.03 : pw > 0.97 ? 0.97 : pw;
             let ph2 = ph - pw;
@@ -3492,7 +3561,7 @@ function createVoice(
           }
           if (o.notch) {
             // DeepMind OSC2 TONE MOD: a square whose every half cycle starts with a gap of `pw` (0..0.6) of the half cycle
-            let wd = o.pw + ev(DI.pw1 + (k > 1 ? 1 : k));
+            let wd = o.pw + ev(PW_DI[k]);
             wd = wd < 0 ? 0 : wd > 0.6 ? 0.6 : wd;
             const a = wd * 0.5;
             const fr = (x: number): number => (x < 0 ? x + 1 : x);
@@ -3519,15 +3588,8 @@ function createVoice(
             if (p.proton && k < 2) S[k ? SI.ptnSub2 : SI.ptnSub1] = sq;
           }
           if (o.ssaw || o.fbk || o.tfold || o.fnoise || o.ovt || o.sfold)
-            y += jpWaves(
-              o,
-              k === 2 && pwSplit ? DI.pw3 : DI.pw1 + (k > 1 ? 1 : k),
-              k < 2 ? DI.wave1 + k : -1,
-              saw,
-              tri
-            );
-          if (o.mnoise || o.vpm)
-            y += multiEngine(o, k === 2 && pwSplit ? DI.pw3 : DI.pw1 + (k > 1 ? 1 : k), oscNote[k]);
+            y += jpWaves(o, PW_DI[k], k < 2 ? DI.wave1 + k : -1, saw, tri);
+          if (o.mnoise || o.vpm) y += multiEngine(o, PW_DI[k], oscNote[k]);
           if (o.macro) {
             o.macW += (o.macWT - o.macW) * sm;
             o.macT += (o.macTT - o.macT) * sm;
@@ -3602,6 +3664,15 @@ function createVoice(
           ptn.voice(kbdOct);
           fcNow = ptn.cutoff();
           vcaGain = ptn.gain();
+          break core;
+        }
+        // as do the Matriarch's mixer, filters, VCAs and delays, which leave in stereo
+        if (mt) {
+          // droning, or looping its envelopes, it is heard before any key has been given an oscillator
+          const keyed = slotLast >= 0 || !(mt.drones() || cabled[DI.gate1] || cabled[DI.gate2]);
+          mt.voice(kbdOct, assign && keyed ? slotG : null);
+          fcNow = mt.cutoff();
+          vcaGain = mt.gain();
           break core;
         }
 
@@ -3963,7 +4034,7 @@ function createVoice(
           fo += w * rvMix;
         }
       }
-      if (oa || sol) {
+      if (oa || sol || mt) {
         // Two output amplifiers (VCS3): signal in on out1In / out2In, a level that is itself a control voltage (panel
         // setting plus out1Lvl / out2Lvl), a tone control, and a pan between the left and right outputs.
         for (let c = 0; c < 2 && oa; c++) {
@@ -3980,13 +4051,15 @@ function createVoice(
           oaY[c] = yc;
         }
         if (oa) for (let k = 0; k < 4; k++) oaPan[k] += (oaPanT[k] - oaPan[k]) * sm;
-        // the SOLAR 42's path writes its two sides itself
-        const l = sol ? S[SI.solL] : oaY[0] * oaPan[0] + oaY[1] * oaPan[2],
-          r = sol ? S[SI.solR] : oaY[0] * oaPan[1] + oaY[1] * oaPan[3];
+        // the SOLAR 42's path writes its two sides itself, as does the Matriarch's
+        const l = mt ? S[SI.mtL] : sol ? S[SI.solL] : oaY[0] * oaPan[0] + oaY[1] * oaPan[2],
+          r = mt ? S[SI.mtR] : sol ? S[SI.solR] : oaY[0] * oaPan[1] + oaY[1] * oaPan[3];
         fo = (l + r) * 0.5;
         S[SI.master] = fo;
         if (part) {
-          out[i] = fo;
+          // the one voice of a `poly` Matriarch hands back both sides; any other, the middle of them
+          out[i] = mt && outR ? l : fo;
+          if (mt && outR) outR[i] = r;
           continue;
         }
         const dl = l - oaDc[0] + 0.9975 * oaDc[1];
@@ -4133,6 +4206,8 @@ function createVoice(
           P.proton &&
           (P.proton.bias[0] > 0 || P.proton.bias[1] > 0 || ptn.gain2() >= 1e-6 || ptn.busy())
         ) &&
+        // the Matriarch's delays repeat after the note, and a cable in TRIGGER IN may start an envelope with no key
+        !(P.matriarch && (mtr.busy() || cabled[DI.gate1] || cabled[DI.gate2])) &&
         env[vcaEnvIdx()].stage === 0 &&
         !(perNote() && slotEnv.some((e) => e.stage !== 0)) &&
         vcaGain < 1e-6);
@@ -4379,6 +4454,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   // output stage
   let bLp = 0,
     hLp = 0,
+    hLpR = 0, // the right side's, for a stereo voice
     vol = 0.7,
     meterCount = 0;
   const cBoost = 1 - Math.exp((-TWO_PI * 110) / sr);
@@ -4437,7 +4513,16 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     !(q.cables && q.cables.length) &&
     !q.normals &&
     !q.outAmps &&
-    !(q.easel || q.moog || q.solar || q.subharm || q.dfam || q.labyrinth || q.proton) &&
+    !(
+      q.easel ||
+      q.moog ||
+      q.solar ||
+      q.subharm ||
+      q.dfam ||
+      q.labyrinth ||
+      q.proton ||
+      q.matriarch
+    ) &&
     !(q.routes || []).some((r) => POST_VCA_DESTS.has(r.dst));
   /** Which settings voice `i` plays: 0 the top level, 1 the layer, 2 the third layer. */
   const stackIndex = (i: number): number =>
@@ -4575,6 +4660,13 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       voices[i].handle({ type: 'offset', semi: offsetOf(i % st), unit: unitOf(i) });
       voices[i].handle({ type: 'params', p: paramsFor(i) });
       phaseLfo3(i);
+    }
+    // a droning Matriarch, or one looping its envelopes, sounds before the first key
+    if (p.matriarch) {
+      // and the voices a bigger synth before it left would drone along with it
+      voices.length = Math.min(voices.length, n * st);
+      lfo3Phased.length = voices.length;
+      voice(0);
     }
     if (!(p.arp && p.arp.on) && arpRun) arpStop();
     // the arpeggio now takes only the keys below a split: those from it up leave it, to be played as keys again
@@ -5363,7 +5455,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
           stopPhrase(true);
           polyOn = false;
         }
-        monoStereo = !!(m.p.outAmps || m.p.solar);
+        monoStereo = !!(m.p.outAmps || m.p.solar || m.p.matriarch);
         mono.handle(m);
         return;
       }
@@ -5473,14 +5565,21 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       fxR = new Float32Array(n);
     }
     out.fill(0, 0, n);
+    // the Matriarch's one voice is stereo: its right side is summed beside the left, and takes no effects
+    const wide = !!P.matriarch;
+    if (wide) {
+      if (bufB.length < n) bufB = new Float32Array(n);
+      fxR.fill(0, 0, n);
+    }
     let i = 0;
     while (i < n) {
       const k = Math.min(events(n - i), n - i);
       const buf = scratch.subarray(0, k);
       for (let v = 0; v < voices.length; v++) {
         if (silentLayer[stackIndex(v)] || voices[v].idle()) continue;
-        voices[v].process(buf, k);
+        voices[v].process(buf, k, wide ? bufB : undefined);
         for (let s = 0; s < k; s++) out[i + s] += buf[s];
+        if (wide) for (let s = 0; s < k; s++) fxR[i + s] += bufB[s];
       }
       for (let j = 0; j < 3; j++) if (lfoRates[j]) lfoShared[j] += (lfoRates[j] * k) / sr;
       if (phrase) phrasePos += k;
@@ -5503,6 +5602,12 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       hLp += (x - hLp) * cH;
       out[s] = x - hLp;
     }
+    if (wide)
+      for (let s = 0; s < n; s++) {
+        const x = fxR[s] * vGain;
+        hLpR += (x - hLpR) * cH;
+        fxR[s] = x - hLpR;
+      }
     if (P.ringMod) {
       // switched on again: its speed envelope starts from rest, not where it was when it went off
       if (!ringOn) rmStage = rmEnv = 0;
@@ -5510,7 +5615,8 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     } else ringFire = false; // a key pressed while it is off does not fire it later
     ringOn = !!P.ringMod;
     // the effects sit after the high-pass and before the output level, as on the hardware
-    fx.process(out, fxL, fxR, n);
+    if (wide) fxL.set(out.subarray(0, n));
+    else fx.process(out, fxL, fxR, n);
     if (P.chorus) chorus.process(fxL, fxR, n, P.chorus);
     const trem = !!(P.tremolo && P.tremolo.on);
     if (trem && !tremOn) tremolo.reset();
