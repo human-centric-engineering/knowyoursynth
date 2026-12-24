@@ -1,0 +1,66 @@
+{
+  "synth": "ms-1",
+  "unusual": [
+    {
+      "target": "vcf.fm_amount",
+      "text": "This moves the filter at the speed of a sound, hundreds of times a second, so you hear a new and rougher tone in place of a wobble. The SH-101 has nothing like it."
+    },
+    {
+      "target": "vcf.fm_source",
+      "text": "The source is taken before the mixer. The noise or a sub wave can shake the filter without being heard itself."
+    },
+    {
+      "target": "mix.tri",
+      "text": "The triangle is the MS-1’s own. It has so little on top that you get a pure, deep bass with the filter wide open."
+    },
+    {
+      "target": "lfo.range",
+      "text": "On H the LFO reaches 120 Hz, which is a low note. On the pitch it stops being vibrato and turns the sound into a clang."
+    },
+    {
+      "target": "kbd.accent",
+      "text": "A key struck hard opens the filter further and lets it fall back. With this lit, every key does. The SH-101’s keys do not sense how hard they are struck."
+    },
+    {
+      "target": "arp.on",
+      "text": "The first press plays the keys you hold, the second latches them, and the third stops. It runs at TEMPO, so the LFO is free to be slow, which on the SH-101 would slow the arpeggio too."
+    },
+    {
+      "target": "arp.order",
+      "text": "Four orders are the usual ones and four climb or fall over two or three octaves, so three keys can make a run of nine notes. The LOCATION lamps show which you are on."
+    },
+    {
+      "target": "porta.mode",
+      "text": "There is no AUTO on this first version, so every note slides or none do. Behringer brought AUTO back on the MK II."
+    },
+    {
+      "target": "env.trigger",
+      "text": "This switch also decides which key wins: the last one pressed on GATE + TRIG, the lowest on GATE and LFO."
+    },
+    {
+      "target": "mix.ext",
+      "text": "Outside sound goes through the filter and the VCA, so you hear it only while a key is down. Patch PHONES into EXT AUDIO and this slider becomes an overdrive."
+    },
+    {
+      "target": "j.velocity_out",
+      "text": "Velocity as a voltage. Patch it into VCF CV and your touch sets the brightness, a little at a time, where the accent is all or nothing."
+    }
+  ],
+  "limits": {
+    "intro": "The whole voice is modelled: the oscillator with its three waves at once, the sub-oscillator’s three, the noise, EXT AUDIO, the modulator in its three ranges, the filter with its FM, the envelope with its three triggers, the accent, the VCA, glide, the bender, HOLD, the arpeggiator with its eight orders, and the CV, gate and velocity sockets.",
+    "items": [
+      {
+        "title": "Playing it from the keys",
+        "text": "The app’s keyboard plays the synth, the pitch wheel is the bender lever moved sideways and the mod wheel is the lever pushed. PLAY/STOP and REC work the app’s sequencer, the eight step buttons choose its steps, HOLD / REST puts in a rest and RESET / ACCENT an accent."
+      },
+      {
+        "title": "What is not modelled",
+        "text": "The hardware’s stored patterns, SHIFT and PAGE, swing, gate length and ratchets; MIDI and USB; the HOLD socket (the button works); the modulation grip; and a clock in EXT CLK IN for the arpeggiator and the sequencer: here it steps only the RANDOM modulator. The arpeggiator does nothing while a cable is in GATE IN."
+      },
+      {
+        "title": "What the sources leave open",
+        "text": "The panel is drawn from a photo of the MK II, with the first version’s GLIDE switch. The guide does not say how large the accent is or how long it lasts; here it follows the panel’s envelope. The range of TEMPO, how far a volt moves the filter, how far FM AMOUNT and the MOD and ENV sliders reach, the tapers of the sliders and the width of the narrowest pulse are the app’s estimates."
+      }
+    ]
+  }
+}

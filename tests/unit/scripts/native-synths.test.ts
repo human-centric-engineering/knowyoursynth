@@ -81,6 +81,8 @@ describe('nativeSynthProblems', () => {
       'native synth sub-phatty is not registered',
       'native synth behringer-wave is not registered',
       'native synth matriarch is not registered',
+      'native synth sh-101 is not registered',
+      'native synth ms-1 is not registered',
     ]);
   });
 

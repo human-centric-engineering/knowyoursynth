@@ -1,0 +1,1133 @@
+{
+  "synth": "sh-101",
+  "version": 1,
+  "sounds": [
+    {
+      "id": "sh101-pacific-bass",
+      "name": "Snaking Octave Bass",
+      "ref": "The bass line of 808 State’s “Pacific State” (1989), which an SH-101 plays in running sixteenths",
+      "artist": "808 State",
+      "tags": ["bass", "seq", "80s"],
+      "level": 1,
+      "blurb": "A round, quick bass that hops between octaves without losing its weight.",
+      "how": "The sawtooth gives the edge and the sub-oscillator, a square an octave down, gives the floor. The filter starts low, and the envelope opens it a little on each note and closes it again before the next. With some KYBD the high notes stay as clear as the low ones, so the octave jumps sound even.",
+      "phrase": {
+        "bpm": 122,
+        "loop": true,
+        "steps": [
+          [0, 38, 0.2],
+          [0.25, 38, 0.2],
+          [0.5, 50, 0.2],
+          [0.75, 38, 0.2],
+          [1, 41, 0.2],
+          [1.25, 53, 0.2],
+          [1.5, 38, 0.2],
+          [1.75, 50, 0.2],
+          [2, 36, 0.2],
+          [2.25, 48, 0.2],
+          [2.5, 36, 0.2],
+          [2.75, 43, 0.2],
+          [3, 45, 0.2],
+          [3.25, 57, 0.2],
+          [3.5, 48, 0.2],
+          [3.75, 50, 0.2]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Put a floor under the sawtooth",
+          "module": "mixer",
+          "why": "The sub-oscillator up beside the sawtooth, on the square an octave down.\n- Mixer SAW 7\n- Mixer SUB OSC 7\n- Listen for: a second, deeper voice that follows every note exactly.",
+          "set": {
+            "mix.saw": 7,
+            "mix.sub": 7
+          }
+        },
+        {
+          "title": "Close the filter and let each note open it",
+          "module": "filter",
+          "why": "FREQ low, with the envelope lifting it by a few octaves. KYBD half up keeps the top notes from going dull.\n- VCF FREQ 3.7 · 166 Hz\n- VCF RES 2.5\n- VCF ENV 5\n- VCF KYBD 5 · 50 %",
+          "set": {
+            "vcf.freq": 3.7,
+            "vcf.res": 2.5,
+            "vcf.env": 5,
+            "vcf.kybd": 5
+          }
+        },
+        {
+          "title": "Keep the notes short and round",
+          "module": "env",
+          "why": "A quick decay to a low sustain, and a release just long enough to avoid a click.\n- Envelope DECAY 5.5 · 220 ms\n- Envelope SUSTAIN 2 · 20 %\n- Envelope RELEASE 4 · 60 ms\n- Listen for: sixteenths that stay separate, each with a soft pluck.",
+          "set": {
+            "env.decay": 5.5,
+            "env.sustain": 2,
+            "env.release": 4
+          }
+        }
+      ],
+      "context": {
+        "mix.sub": "In this sound: half of the weight. Pull it down and the line turns thin."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.freq",
+          "try": "Raise FREQ slowly to 6 as it runs",
+          "hear": "The line climbing out of the mix, ready for a chorus."
+        },
+        {
+          "id": "sub.wave",
+          "try": "Move the SUB OSC switch to 2 octaves down, square",
+          "hear": "A deeper, darker line that needs big speakers."
+        }
+      ]
+    },
+    {
+      "id": "sh101-voodoo-sequence",
+      "name": "Layered Sequence Riff",
+      "ref": "The main riffs of A Guy Called Gerald’s “Voodoo Ray” (1988): two SH-101 sequences layered to sound like a polysynth",
+      "artist": "A Guy Called Gerald",
+      "tags": ["seq", "pluck", "80s"],
+      "level": 2,
+      "blurb": "A hollow, bubbling pluck, one of the two layers that make the riff.",
+      "how": "Gerald Simpson ran two SH-101s together, so each only had to play one simple line. This is one layer: a narrowed pulse, with a resonant filter the envelope snaps shut. Record it, then play a second line over it an octave up and the pair begins to sound like chords.",
+      "phrase": {
+        "bpm": 118,
+        "loop": true,
+        "steps": [
+          [0, 57, 0.2],
+          [0.5, 60, 0.2],
+          [0.75, 57, 0.2],
+          [1.25, 64, 0.2],
+          [1.75, 62, 0.2],
+          [2, 57, 0.2],
+          [2.5, 60, 0.2],
+          [3, 55, 0.2],
+          [3.25, 57, 0.2],
+          [3.75, 67, 0.2]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Swap the sawtooth for a narrow pulse",
+          "module": "osc",
+          "why": "The pulse alone, narrowed by hand until it is hollow with a nasal edge.\n- Mixer SAW 0\n- Mixer PULSE 8\n- PULSE WIDTH 4",
+          "set": {
+            "mix.saw": 0,
+            "mix.pulse": 8,
+            "vco.pw": 4
+          }
+        },
+        {
+          "title": "Snap the filter shut",
+          "module": "filter",
+          "why": "FREQ low with a good deal of resonance, and the envelope throwing it open.\n- VCF FREQ 4.6 · 330 Hz\n- VCF RES 6\n- VCF ENV 5.5\n- VCF KYBD 4 · 40 %\n- Listen for: a wet “bwip” at the front of each note.",
+          "set": {
+            "vcf.freq": 4.6,
+            "vcf.res": 6,
+            "vcf.env": 5.5,
+            "vcf.kybd": 4
+          }
+        },
+        {
+          "title": "Make it bubble",
+          "module": "env",
+          "why": "No sustain and a short decay, so the notes fall away and the gaps between them become part of the rhythm.\n- Envelope DECAY 5.3 · 180 ms\n- Envelope SUSTAIN 0 · 0 %\n- Envelope RELEASE 4.8 · 120 ms",
+          "set": {
+            "env.decay": 5.3,
+            "env.sustain": 0,
+            "env.release": 4.8
+          }
+        }
+      ],
+      "context": {
+        "vcf.res": "In this sound: high enough to bubble, not to whistle."
+      },
+      "tweaks": [
+        {
+          "id": "env.decay",
+          "try": "Raise D to 6.5",
+          "hear": "Longer, wetter notes that run into each other."
+        },
+        {
+          "id": "vco.range",
+          "try": "Turn RANGE to 4’",
+          "hear": "The second layer: the same part an octave up."
+        }
+      ]
+    },
+    {
+      "id": "sh101-worn-tape-lead",
+      "name": "Worn Tape Lead",
+      "ref": "The slowly wavering synth leads of Boards of Canada’s Music Has the Right to Children (1998), the SH-101 among their instruments",
+      "artist": "Boards of Canada",
+      "tags": ["lead", "pwm", "90s"],
+      "level": 2,
+      "blurb": "A soft, faded lead that drifts in and out of tune like an old tape.",
+      "how": "One slow triangle does two jobs. A little of it on the pitch makes the note sag and recover, like tape running unevenly. The same triangle sweeps the pulse width, which thickens the tone. The filter is low and the attack soft, so nothing sounds new.",
+      "phrase": {
+        "bpm": 84,
+        "loop": true,
+        "steps": [
+          [0, 69, 1.4],
+          [1.5, 72, 0.9],
+          [2.5, 67, 1.4],
+          [4, 64, 2.4],
+          [6.5, 62, 0.9],
+          [7.5, 64, 0.45],
+          [8, 60, 3.6]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Sweep the pulse",
+          "module": "osc",
+          "why": "The pulse up, with the pulse width switch on LFO. The sweep makes one oscillator sound like two.\n- Mixer SAW 2\n- Mixer PULSE 7\n- Pulse width switch LFO\n- PULSE WIDTH 5",
+          "set": {
+            "mix.saw": 2,
+            "mix.pulse": 7,
+            "vco.pwm_mode": "lfo",
+            "vco.pw": 5
+          }
+        },
+        {
+          "title": "Let the pitch wander",
+          "module": "lfo",
+          "why": "A slow rate, and just enough VCO MOD to be a fraction of a semitone.\n- LFO/CLK RATE 3 · 0.55 Hz\n- VCO MOD 1.6\n- Listen for: long notes that never sit quite still.",
+          "set": {
+            "lfo.rate": 3,
+            "vco.mod": 1.6
+          }
+        },
+        {
+          "title": "Take the shine off",
+          "module": "filter",
+          "why": "FREQ down until the top has gone, following the keys a little.\n- VCF FREQ 5.8 · 821 Hz\n- VCF RES 1.5\n- VCF KYBD 4 · 40 %",
+          "set": {
+            "vcf.freq": 5.8,
+            "vcf.res": 1.5,
+            "vcf.kybd": 4
+          }
+        },
+        {
+          "title": "Soften both ends",
+          "module": "env",
+          "why": "A slight attack and a longer release, with a short slide between the notes you join.\n- Envelope ATTACK 4.7 · 61 ms\n- Envelope RELEASE 6.5 · 510 ms\n- PORTAMENTO switch AUTO\n- PORTAMENTO time 1.5 · 110 ms",
+          "set": {
+            "env.attack": 4.7,
+            "env.release": 6.5,
+            "porta.mode": "auto",
+            "porta.time": 1.5
+          }
+        }
+      ],
+      "context": {
+        "lfo.rate": "In this sound: slow enough to be heard as age, not as vibrato."
+      },
+      "tweaks": [
+        {
+          "id": "vco.mod",
+          "try": "Raise VCO MOD to 2.5",
+          "hear": "A badly worn tape."
+        },
+        {
+          "id": "lfo.rate",
+          "try": "Raise LFO/CLK RATE to 7",
+          "hear": "The wobble becomes a vibrato."
+        }
+      ]
+    },
+    {
+      "id": "sh101-deep-pulse-bass",
+      "name": "Deep Pulse Bass",
+      "ref": "The SH-101 bass lines of Kelly Lee Owens’s Inner Song (2020): few notes, a lot of weight",
+      "artist": "Kelly Lee Owens",
+      "tags": ["bass", "techno", "2020s"],
+      "level": 1,
+      "blurb": "A dark, steady bass that is mostly sub-oscillator.",
+      "how": "Here the sub-oscillator leads and the VCO only colours it. A square two octaves down is close to a pure low note once the filter is this far shut. A little pulse on top gives small speakers something to hold on to, and the envelope adds a knock.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 53, 0.7],
+          [1.5, 53, 0.4],
+          [2, 56, 0.7],
+          [3.5, 51, 0.4],
+          [4, 53, 0.7],
+          [5.5, 53, 0.4],
+          [6, 48, 1.4]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Let the sub lead",
+          "module": "mixer",
+          "why": "SUB OSC high on the square two octaves down, with the pulse low beside it and no sawtooth.\n- Mixer SAW 0\n- Mixer PULSE 4\n- Mixer SUB OSC 9\n- Sub-oscillator switch 2 octaves down, square",
+          "set": {
+            "mix.saw": 0,
+            "mix.pulse": 4,
+            "mix.sub": 9,
+            "sub.wave": "oct2_square"
+          }
+        },
+        {
+          "title": "Shut the filter down",
+          "module": "filter",
+          "why": "FREQ low enough to leave a few harmonics, and the envelope adding a small knock.\n- VCF FREQ 3.5 · 143 Hz\n- VCF RES 3\n- VCF ENV 3\n- Listen for: a round thud at the start of each note, then a steady hum.",
+          "set": {
+            "vcf.freq": 3.5,
+            "vcf.res": 3,
+            "vcf.env": 3
+          }
+        },
+        {
+          "title": "Hold it steady",
+          "module": "env",
+          "why": "A middling sustain keeps the note going under the knock.\n- Envelope DECAY 5.4 · 200 ms\n- Envelope SUSTAIN 6 · 60 %\n- Envelope RELEASE 4.3 · 78 ms",
+          "set": {
+            "env.decay": 5.4,
+            "env.sustain": 6,
+            "env.release": 4.3
+          }
+        }
+      ],
+      "context": {
+        "mix.sub": "In this sound: the main voice, not a support."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.freq",
+          "try": "Raise FREQ to 5",
+          "hear": "The square’s hollow buzz coming through."
+        },
+        {
+          "id": "mix.noise",
+          "try": "Raise NOISE to 2",
+          "hear": "A breath of dirt on the knock."
+        }
+      ]
+    },
+    {
+      "id": "sh101-tuba",
+      "name": "Tuba",
+      "ref": "The owner’s manual’s Tuba, played with TRANSPOSE on L",
+      "artist": "Brass band",
+      "tags": ["brass", "bass"],
+      "level": 1,
+      "blurb": "A soft, round brass bass with a push at the start of each note.",
+      "how": "Brass players start a note with the lips, so it takes a moment to speak and gets brighter as it gets louder. The manual says two sliders matter most here: A, for how fast it speaks, and the filter’s ENV, for how much brighter it gets.",
+      "phrase": {
+        "bpm": 96,
+        "loop": true,
+        "steps": [
+          [0, 53, 0.8],
+          [1, 60, 0.8],
+          [2, 53, 0.8],
+          [3, 60, 0.8],
+          [4, 58, 0.8],
+          [5, 60, 0.4],
+          [5.5, 58, 0.4],
+          [6, 53, 1.7]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Go down to where a tuba plays",
+          "module": "mode",
+          "why": "TRANSPOSE on L drops the keyboard an octave.\n- TRANSPOSE L",
+          "set": {
+            "kbd.transpose": "L"
+          }
+        },
+        {
+          "title": "Let the filter follow the breath",
+          "module": "filter",
+          "why": "FREQ low, with the envelope opening it as the note swells.\n- VCF FREQ 3.2 · 114 Hz\n- VCF RES 1\n- VCF ENV 4\n- VCF KYBD 4 · 40 %",
+          "set": {
+            "vcf.freq": 3.2,
+            "vcf.res": 1,
+            "vcf.env": 4,
+            "vcf.kybd": 4
+          }
+        },
+        {
+          "title": "Slow the start",
+          "module": "env",
+          "why": "An attack of a few hundredths of a second, then a fall to a steady level.\n- Envelope ATTACK 4.4 · 48 ms\n- Envelope DECAY 6.1 · 360 ms\n- Envelope SUSTAIN 6.5 · 65 %\n- Envelope RELEASE 4.5 · 92 ms\n- Listen for: the “b” of “bom” at the front of each note.",
+          "set": {
+            "env.attack": 4.4,
+            "env.decay": 6.1,
+            "env.sustain": 6.5,
+            "env.release": 4.5
+          }
+        }
+      ],
+      "context": {
+        "env.attack": "In this sound: how fast the player’s lips speak."
+      },
+      "tweaks": [
+        {
+          "id": "env.attack",
+          "try": "Raise A to 6",
+          "hear": "A slower, sleepier player."
+        },
+        {
+          "id": "vcf.env",
+          "try": "Raise ENV to 5.5",
+          "hear": "Closer to a trombone."
+        }
+      ]
+    },
+    {
+      "id": "sh101-violin",
+      "name": "Violin",
+      "ref": "The owner’s manual’s Violin, with PORTAMENTO on AUTO and vibrato from the lever",
+      "artist": "Classical strings",
+      "tags": ["strings", "lead"],
+      "level": 2,
+      "blurb": "A bowed solo string that slides between joined notes, with vibrato under your hand.",
+      "how": "A bow drags the string into a sawtooth shape, so the sawtooth is the place to start. The manual sets PORTAMENTO to AUTO at around 3, so only notes you join slide, as a finger does along a string. Vibrato comes from pushing the lever, which is the mod wheel here, so you can bring it in late on a long note.",
+      "phrase": {
+        "bpm": 76,
+        "loop": true,
+        "steps": [
+          [0, 74, 1.05],
+          [1, 76, 0.55],
+          [1.5, 78, 0.55],
+          [2, 81, 1.8],
+          [4, 79, 1.05],
+          [5, 78, 0.55],
+          [5.5, 76, 0.55],
+          [6, 74, 1.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Draw the bow",
+          "module": "env",
+          "why": "A slow attack for the bow taking hold, full sustain, and a short tail.\n- Envelope ATTACK 5.4 · 110 ms\n- Envelope RELEASE 5.7 · 260 ms",
+          "set": {
+            "env.attack": 5.4,
+            "env.release": 5.7
+          }
+        },
+        {
+          "title": "Shape the body",
+          "module": "filter",
+          "why": "FREQ takes off the electric top. The manual uses it to choose between a soft and a hard violin.\n- VCF FREQ 7.3 · 2.6 kHz\n- VCF RES 2\n- VCF KYBD 5 · 50 %",
+          "set": {
+            "vcf.freq": 7.3,
+            "vcf.res": 2,
+            "vcf.kybd": 5
+          }
+        },
+        {
+          "title": "Slide between joined notes",
+          "module": "glide",
+          "why": "AUTO, around 3 as the manual says.\n- PORTAMENTO switch AUTO\n- PORTAMENTO time 2.5 · 310 ms\n- Listen for: overlapping notes sliding, and separate ones starting clean.",
+          "set": {
+            "porta.mode": "auto",
+            "porta.time": 2.5
+          }
+        },
+        {
+          "title": "Put vibrato on the lever",
+          "module": "mod",
+          "why": "LFO MOD sets how much, and the bender’s VCO slider lets it through to the pitch. Push the mod wheel to hear it.\n- LFO/CLK RATE 7.1 · 5.74 Hz\n- Bender LFO MOD 5\n- Bender VCO 2 · ±2.4 semitones",
+          "set": {
+            "lfo.rate": 7.1,
+            "bend.lfo_mod": 5,
+            "bend.vco": 2
+          }
+        }
+      ],
+      "context": {
+        "bend.lfo_mod": "In this sound: the vibrato the mod wheel brings in."
+      },
+      "tweaks": [
+        {
+          "id": "mix.pulse",
+          "try": "Raise PULSE to 5",
+          "hear": "A slightly different instrument, as the manual promises."
+        },
+        {
+          "id": "vcf.freq",
+          "try": "Raise FREQ to 8.5",
+          "hear": "A harder, scratchier bow."
+        }
+      ]
+    },
+    {
+      "id": "sh101-electric-bass",
+      "name": "Electric Bass",
+      "ref": "The owner’s manual’s Electric Bass, played with TRANSPOSE on L",
+      "artist": "Funk",
+      "tags": ["bass", "pluck"],
+      "level": 1,
+      "blurb": "A fingered bass: a firm pluck, then a note that slowly dies.",
+      "how": "A plucked string is brightest as the finger leaves it and then darkens as it fades. One envelope does both here. The manual points at FREQ and ENV: together they decide whether it sounds like fingers, a thumb or a pick.",
+      "phrase": {
+        "bpm": 102,
+        "loop": true,
+        "steps": [
+          [0, 52, 0.4],
+          [0.75, 52, 0.2],
+          [1, 55, 0.4],
+          [1.5, 57, 0.4],
+          [2.25, 52, 0.2],
+          [2.5, 62, 0.4],
+          [3, 59, 0.4],
+          [3.5, 57, 0.4]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Go down an octave",
+          "module": "mode",
+          "why": "TRANSPOSE on L puts the keys where a bass plays.\n- TRANSPOSE L",
+          "set": {
+            "kbd.transpose": "L"
+          }
+        },
+        {
+          "title": "Mix a string",
+          "module": "mixer",
+          "why": "The pulse, a little off square, with some sawtooth for the metal of the string.\n- Mixer SAW 4\n- Mixer PULSE 7\n- PULSE WIDTH 3",
+          "set": {
+            "mix.saw": 4,
+            "mix.pulse": 7,
+            "vco.pw": 3
+          }
+        },
+        {
+          "title": "Pluck it",
+          "module": "env",
+          "why": "An instant attack, a long decay to nothing, and a short release for the finger stopping the string.\n- Envelope DECAY 7.2 · 920 ms\n- Envelope SUSTAIN 0 · 0 %\n- Envelope RELEASE 4.2 · 72 ms",
+          "set": {
+            "env.decay": 7.2,
+            "env.sustain": 0,
+            "env.release": 4.2
+          }
+        },
+        {
+          "title": "Bright first, then dark",
+          "module": "filter",
+          "why": "FREQ low, with the envelope opening it at the pluck.\n- VCF FREQ 3.4 · 133 Hz\n- VCF RES 2\n- VCF ENV 5\n- VCF KYBD 3 · 30 %\n- Listen for: the edge at the front of each note, gone before the note is.",
+          "set": {
+            "vcf.freq": 3.4,
+            "vcf.res": 2,
+            "vcf.env": 5,
+            "vcf.kybd": 3
+          }
+        }
+      ],
+      "context": {
+        "vcf.env": "In this sound: how hard the string is plucked."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.env",
+          "try": "Raise ENV to 6.5",
+          "hear": "A pick, close to the bridge."
+        },
+        {
+          "id": "vcf.res",
+          "try": "Raise RES to 5",
+          "hear": "A 1980s synth bass rather than a string."
+        }
+      ]
+    },
+    {
+      "id": "sh101-synth-drum",
+      "name": "Synth Drum",
+      "ref": "The owner’s manual’s Synthe Drum, with its suggestion of a fast modulator on the filter",
+      "artist": "Disco",
+      "tags": ["perc", "drum", "80s"],
+      "level": 2,
+      "blurb": "A ringing electronic tom that falls as it fades.",
+      "how": "There is almost no oscillator in this. With RES at the top the filter whistles by itself, and the envelope drags that whistle down as the note dies, which the ear takes for a drum skin going slack. The manual suggests a fast triangle or square with VCF MOD at about 5, for a drum with a rattle in it.",
+      "phrase": {
+        "bpm": 112,
+        "loop": true,
+        "steps": [
+          [0, 60, 0.3],
+          [0.75, 60, 0.3],
+          [1.5, 67, 0.3],
+          [2, 64, 0.3],
+          [2.5, 60, 0.3],
+          [3, 55, 0.3],
+          [3.5, 52, 0.3]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Make the filter ring",
+          "module": "filter",
+          "why": "RES at the top so the filter sounds by itself, and FREQ where the drum is tuned. KYBD at 10 lets the keys tune it.\n- Mixer SAW 0\n- VCF RES 10\n- VCF FREQ 3.2 · 114 Hz\n- VCF KYBD 10 · 100 %",
+          "set": {
+            "mix.saw": 0,
+            "vcf.res": 10,
+            "vcf.freq": 3.2,
+            "vcf.kybd": 10
+          }
+        },
+        {
+          "title": "Give it a stick",
+          "module": "mixer",
+          "why": "A little noise and sub-oscillator for the skin and the body.\n- Mixer NOISE 3\n- Mixer SUB OSC 4",
+          "set": {
+            "mix.noise": 3,
+            "mix.sub": 4
+          }
+        },
+        {
+          "title": "Drop the pitch as it fades",
+          "module": "env",
+          "why": "The envelope opens the filter at the hit and lets it fall. No sustain, and release the same as decay, so a tap rings in full.\n- VCF ENV 3\n- Envelope DECAY 6.2 · 390 ms\n- Envelope SUSTAIN 0 · 0 %\n- Envelope RELEASE 6.2 · 390 ms\n- Listen for: the “doo” sliding downwards.",
+          "set": {
+            "vcf.env": 3,
+            "env.decay": 6.2,
+            "env.sustain": 0,
+            "env.release": 6.2
+          }
+        }
+      ],
+      "context": {
+        "vcf.env": "In this sound: how far the drum falls."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.mod",
+          "try": "Raise VCF MOD to 5 and LFO/CLK RATE to 9.5",
+          "hear": "The manual’s version: a rattling, robotic drum."
+        },
+        {
+          "id": "mix.noise",
+          "try": "Raise NOISE to 7",
+          "hear": "More snare than tom."
+        }
+      ]
+    },
+    {
+      "id": "sh101-jazz-organ",
+      "name": "Clicky Jazz Organ",
+      "ref": "The owner’s manual’s Jazz Organ I: all four envelope sliders at 0, for the click of the key",
+      "artist": "Jazz organ",
+      "tags": ["keys", "organ"],
+      "level": 2,
+      "blurb": "An organ with a small click as each key goes down.",
+      "how": "An organ note is on or off, so the VCA goes on GATE and the envelope is left with nothing to do. The manual finds it a job. With A, D, S and R all at 0 it is over in a few thousandths of a second, just long enough to kick the filter open and leave the click that old organs make.",
+      "phrase": {
+        "bpm": 126,
+        "loop": true,
+        "steps": [
+          [0, 67, 0.4],
+          [0.667, 70, 0.3],
+          [1, 72, 0.6],
+          [1.667, 73, 0.3],
+          [2, 72, 0.4],
+          [2.667, 70, 0.3],
+          [3, 67, 0.8],
+          [4, 65, 0.4],
+          [4.667, 67, 0.3],
+          [5, 70, 0.6],
+          [5.667, 67, 0.3],
+          [6, 60, 1.6]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Pull two drawbars",
+          "module": "mixer",
+          "why": "The square and the sub-oscillator an octave below it. No sawtooth.\n- Mixer SAW 0\n- Mixer PULSE 7\n- Mixer SUB OSC 7",
+          "set": {
+            "mix.saw": 0,
+            "mix.pulse": 7,
+            "mix.sub": 7
+          }
+        },
+        {
+          "title": "Switch it like an organ",
+          "module": "amp",
+          "why": "VCA on GATE: full on while the key is down.\n- VCA switch GATE",
+          "set": {
+            "vca.mode": "gate"
+          }
+        },
+        {
+          "title": "Turn the envelope into a click",
+          "module": "env",
+          "why": "All four at 0, so it is over almost before it starts.\n- Envelope ATTACK 0 · 2 ms\n- Envelope DECAY 0 · 2 ms\n- Envelope SUSTAIN 0 · 0 %\n- Envelope RELEASE 0 · 2 ms",
+          "set": {
+            "env.attack": 0,
+            "env.decay": 0,
+            "env.sustain": 0,
+            "env.release": 0
+          }
+        },
+        {
+          "title": "Aim the click at the filter",
+          "module": "filter",
+          "why": "FREQ well down to round off the squares. ENV is the level of the click.\n- VCF FREQ 5.4 · 606 Hz\n- VCF RES 1\n- VCF ENV 8\n- VCF KYBD 5 · 50 %\n- Listen for: a tick at the front of each note, then a hollow, even tone.",
+          "set": {
+            "vcf.freq": 5.4,
+            "vcf.res": 1,
+            "vcf.env": 8,
+            "vcf.kybd": 5
+          }
+        }
+      ],
+      "context": {
+        "vcf.env": "In this sound: the loudness of the key click."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.env",
+          "try": "Lower ENV to 0",
+          "hear": "The same organ with the click gone."
+        },
+        {
+          "id": "vco.mod",
+          "try": "Raise VCO MOD to 1 and LFO/CLK RATE to 7",
+          "hear": "A rotating speaker, more or less."
+        }
+      ]
+    },
+    {
+      "id": "sh101-funny-cat",
+      "name": "Funny Cat",
+      "ref": "The owner’s manual’s Funny Cat, with D at 3 and S at 2 and the notes kept apart",
+      "artist": "Cartoon sound effects",
+      "tags": ["fx", "vocal"],
+      "level": 2,
+      "blurb": "A small, cross miaow on every key.",
+      "how": "A miaow is a mouth opening and closing on a nasal note. The thin pulse is the voice, the resonant filter is the mouth, and a slowish attack opens it. The manual says to play the notes apart, so that the mouth shuts between them, and to try D at 3 and S at 2.",
+      "phrase": {
+        "bpm": 92,
+        "loop": true,
+        "steps": [
+          [0, 72, 0.5],
+          [1, 74, 0.5],
+          [2, 77, 0.8],
+          [4, 72, 0.4],
+          [4.75, 72, 0.4],
+          [5.5, 69, 0.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Find the cat’s voice",
+          "module": "osc",
+          "why": "A thin pulse on its own.\n- Mixer SAW 0\n- Mixer PULSE 8\n- PULSE WIDTH 7.5",
+          "set": {
+            "mix.saw": 0,
+            "mix.pulse": 8,
+            "vco.pw": 7.5
+          }
+        },
+        {
+          "title": "Shape the mouth",
+          "module": "filter",
+          "why": "A resonant filter, some way down, that the envelope opens.\n- VCF FREQ 5.1 · 483 Hz\n- VCF RES 7\n- VCF ENV 4\n- VCF KYBD 5 · 50 %",
+          "set": {
+            "vcf.freq": 5.1,
+            "vcf.res": 7,
+            "vcf.env": 4,
+            "vcf.kybd": 5
+          }
+        },
+        {
+          "title": "Open and close it",
+          "module": "env",
+          "why": "A slow attack is the “mi”. The manual’s D and S let the filter close again under the held note.\n- Envelope ATTACK 5.8 · 150 ms\n- Envelope DECAY 3 · 26 ms\n- Envelope SUSTAIN 2 · 20 %\n- Envelope RELEASE 5.9 · 300 ms\n- Listen for: the vowel changing: “mi”, “a”, “ow”.",
+          "set": {
+            "env.attack": 5.8,
+            "env.decay": 3,
+            "env.sustain": 2,
+            "env.release": 5.9
+          }
+        }
+      ],
+      "context": {
+        "env.attack": "In this sound: how slowly the mouth opens."
+      },
+      "tweaks": [
+        {
+          "id": "env.sustain",
+          "try": "Raise S to 7",
+          "hear": "A louder cat that will not stop."
+        },
+        {
+          "id": "porta.time",
+          "try": "Set PORTAMENTO to ON and its time to 2",
+          "hear": "Each miaow slides from the last."
+        }
+      ]
+    },
+    {
+      "id": "sh101-funky-bass",
+      "name": "Funky Bass",
+      "ref": "The owner’s manual’s Funky Bass, whose tone hangs on FREQ, RES and ENV",
+      "artist": "Electro-funk",
+      "tags": ["bass", "80s", "funk"],
+      "level": 2,
+      "blurb": "A rubbery, talking bass with a snap to every note.",
+      "how": "The manual says the three filter sliders change this one drastically, and they pull against each other. FREQ is where the note rests, ENV how far it is thrown, and RES how much of a “yow” it makes on the way back. The narrow sub pulse two octaves down keeps the low end busy.",
+      "phrase": {
+        "bpm": 108,
+        "loop": true,
+        "steps": [
+          [0, 43, 0.3],
+          [0.5, 43, 0.15],
+          [0.75, 55, 0.15],
+          [1.25, 53, 0.2],
+          [1.5, 50, 0.2],
+          [2, 43, 0.3],
+          [2.75, 46, 0.2],
+          [3, 48, 0.2],
+          [3.25, 49, 0.2],
+          [3.5, 50, 0.3]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Stack the oscillator",
+          "module": "mixer",
+          "why": "The sawtooth with the narrow sub pulse two octaves down.\n- Mixer SAW 7\n- Mixer SUB OSC 6\n- Sub-oscillator switch 2 octaves down, pulse",
+          "set": {
+            "mix.saw": 7,
+            "mix.sub": 6,
+            "sub.wave": "oct2_pulse"
+          }
+        },
+        {
+          "title": "Make it talk",
+          "module": "filter",
+          "why": "A low FREQ, plenty of RES and a long throw from ENV.\n- VCF FREQ 3.3 · 123 Hz\n- VCF RES 7\n- VCF ENV 6\n- Listen for: a “yow” falling through every note.",
+          "set": {
+            "vcf.freq": 3.3,
+            "vcf.res": 7,
+            "vcf.env": 6
+          }
+        },
+        {
+          "title": "Tighten it",
+          "module": "env",
+          "why": "A short decay and no sustain, with the release to match.\n- Envelope DECAY 5.6 · 240 ms\n- Envelope SUSTAIN 0 · 0 %\n- Envelope RELEASE 4.8 · 120 ms",
+          "set": {
+            "env.decay": 5.6,
+            "env.sustain": 0,
+            "env.release": 4.8
+          }
+        }
+      ],
+      "context": {
+        "vcf.res": "In this sound: how clearly the filter speaks."
+      },
+      "tweaks": [
+        {
+          "id": "env.decay",
+          "try": "Raise D to 7",
+          "hear": "Slower, lazier vowels."
+        },
+        {
+          "id": "vcf.env",
+          "try": "Lower ENV to 4",
+          "hear": "A muted, thumbed version."
+        }
+      ]
+    },
+    {
+      "id": "sh101-surf",
+      "name": "Surf",
+      "ref": "The owner’s manual’s Surf: noise, a slow modulator and a filter that never stops moving",
+      "artist": "Ambient music",
+      "tags": ["fx", "noise", "ambient"],
+      "level": 1,
+      "blurb": "Waves coming in and drawing back, for as long as you hold a key.",
+      "how": "Surf is noise whose brightness rises and falls. The LFO’s slow triangle opens the filter as each wave comes in and closes it as the water runs back. The manual has HOLD on, so the sea carries on by itself. Here you hold a key, or press HOLD.",
+      "phrase": {
+        "bpm": 60,
+        "loop": true,
+        "steps": [[0, 60, 15.5]]
+      },
+      "steps": [
+        {
+          "title": "Nothing but noise",
+          "module": "mixer",
+          "why": "NOISE up and the sawtooth down.\n- Mixer SAW 0\n- Mixer NOISE 10",
+          "set": {
+            "mix.saw": 0,
+            "mix.noise": 10
+          }
+        },
+        {
+          "title": "Roll the waves in",
+          "module": "filter",
+          "why": "FREQ in the middle, and VCF MOD moving it with a wave about every seven seconds.\n- VCF FREQ 6.5 · 1.4 kHz\n- VCF RES 2\n- VCF MOD 5\n- LFO/CLK RATE 0.6 · 0.14 Hz\n- Listen for: the hiss swelling, breaking and drawing back.",
+          "set": {
+            "vcf.freq": 6.5,
+            "vcf.res": 2,
+            "vcf.mod": 5,
+            "lfo.rate": 0.6
+          }
+        },
+        {
+          "title": "Start and end gently",
+          "module": "env",
+          "why": "A slow attack and a slow release, so the sea fades in and out.\n- Envelope ATTACK 7.6 · 600 ms\n- Envelope RELEASE 8.4 · 2.6 s",
+          "set": {
+            "env.attack": 7.6,
+            "env.release": 8.4
+          }
+        }
+      ],
+      "context": {
+        "lfo.rate": "In this sound: how often a wave comes in."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.res",
+          "try": "Raise RES to 7",
+          "hear": "Wind in a gap rather than water."
+        },
+        {
+          "id": "kbd.hold",
+          "try": "Press HOLD, then let go of the key",
+          "hear": "The sea running by itself."
+        }
+      ]
+    },
+    {
+      "id": "sh101-random-filter",
+      "name": "A New Tone Every Note",
+      "ref": "The owner’s manual’s patch for a random filter: GATE OUT into EXT CLK IN, so each key draws a new value",
+      "artist": "Techno",
+      "tags": ["seq", "random", "techno"],
+      "level": 3,
+      "blurb": "A plain sequence whose brightness changes on every note and never repeats.",
+      "how": "RANDOM normally takes a new value on each cycle of the LFO, so the changes drift against the notes. One cable fixes that. GATE OUT goes high with every note, and in EXT CLK IN it becomes the clock, so each note draws its own value and keeps it.",
+      "phrase": {
+        "bpm": 128,
+        "loop": true,
+        "steps": [
+          [0, 45, 0.2],
+          [0.25, 45, 0.2],
+          [0.5, 57, 0.2],
+          [0.75, 45, 0.2],
+          [1, 48, 0.2],
+          [1.25, 45, 0.2],
+          [1.5, 55, 0.2],
+          [1.75, 45, 0.2],
+          [2, 45, 0.2],
+          [2.25, 57, 0.2],
+          [2.5, 45, 0.2],
+          [2.75, 60, 0.2],
+          [3, 45, 0.2],
+          [3.25, 43, 0.2],
+          [3.5, 55, 0.2],
+          [3.75, 43, 0.2]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Turn the modulator to RANDOM",
+          "module": "lfo",
+          "why": "With VCF MOD up, the filter jumps to a new place at the LFO’s speed, whatever you play.\n- Modulator WAVE FORM Random\n- VCF MOD 6",
+          "set": {
+            "mod.waveform": "random",
+            "vcf.mod": 6
+          }
+        },
+        {
+          "title": "Clock it from the keys",
+          "module": "patch",
+          "why": "GATE OUT into EXT CLK IN. Now it jumps once a note, at the moment the note starts.\n- Patch GATE OUT to EXT CLK IN\n- Listen for: each note with a tone of its own, held until the next.",
+          "cables": [["j.gate_out", "j.ext_clk"]]
+        },
+        {
+          "title": "Make the jumps speak",
+          "module": "filter",
+          "why": "High RES, as the manual says, so the ear follows the peak.\n- VCF FREQ 5.4 · 606 Hz\n- VCF RES 7.5",
+          "set": {
+            "vcf.freq": 5.4,
+            "vcf.res": 7.5
+          }
+        },
+        {
+          "title": "Clip the notes",
+          "module": "env",
+          "why": "A short decay and no sustain.\n- Envelope DECAY 5.4 · 200 ms\n- Envelope SUSTAIN 0 · 0 %\n- Envelope RELEASE 4.6 · 100 ms",
+          "set": {
+            "env.decay": 5.4,
+            "env.sustain": 0,
+            "env.release": 4.6
+          }
+        }
+      ],
+      "context": {
+        "mod.waveform": "In this sound: a new value for every key, because of the cable."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.mod",
+          "try": "Lower VCF MOD to 3",
+          "hear": "Small differences, like a player’s touch."
+        },
+        {
+          "id": "vco.mod",
+          "try": "Raise VCO MOD to 4",
+          "hear": "The pitches go random too: the manual’s Random Notes."
+        }
+      ]
+    },
+    {
+      "id": "sh101-clocked-arp",
+      "name": "One Clock for Everything",
+      "ref": "The SH-101’s arpeggiator, which steps once for every cycle of its LFO",
+      "artist": "Synth-pop",
+      "tags": ["seq", "arp", "80s"],
+      "level": 2,
+      "blurb": "Hold a chord and it runs up and down, each note wearing the same small filter wobble.",
+      "how": "LFO/CLK RATE is the arpeggiator’s speed as well as the modulator’s. So a wave that lasts one cycle lasts exactly one note, and anything the modulator does happens at the same point in each. Here the triangle opens the filter and closes it again once a note, and it stays in step at any speed.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 57, 3.9],
+          [0, 60, 3.9],
+          [0, 64, 3.9],
+          [0, 69, 3.9],
+          [4, 53, 3.9],
+          [4, 57, 3.9],
+          [4, 60, 3.9],
+          [4, 65, 3.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Start the arpeggio",
+          "module": "mode",
+          "why": "Press U & D and hold a chord. The rate gives eight notes a second.\n- ARPEGGIO U & D\n- LFO/CLK RATE 7.7 · 8.08 Hz\n- Listen for: the chord running up and back down.",
+          "set": {
+            "arp.mode": "up_down",
+            "lfo.rate": 7.7
+          }
+        },
+        {
+          "title": "Thin the wave",
+          "module": "osc",
+          "why": "The pulse with some of the sub-oscillator under it.\n- Mixer SAW 0\n- Mixer PULSE 7\n- PULSE WIDTH 4\n- Mixer SUB OSC 4",
+          "set": {
+            "mix.saw": 0,
+            "mix.pulse": 7,
+            "vco.pw": 4,
+            "mix.sub": 4
+          }
+        },
+        {
+          "title": "Move the filter in step",
+          "module": "filter",
+          "why": "VCF MOD with the triangle: one swing for each note.\n- VCF FREQ 6.2 · 1.1 kHz\n- VCF RES 4.5\n- VCF MOD 4",
+          "set": {
+            "vcf.freq": 6.2,
+            "vcf.res": 4.5,
+            "vcf.mod": 4
+          }
+        },
+        {
+          "title": "Separate the notes",
+          "module": "env",
+          "why": "A short decay to a low sustain.\n- Envelope DECAY 5.1 · 150 ms\n- Envelope SUSTAIN 3 · 30 %\n- Envelope RELEASE 4 · 60 ms",
+          "set": {
+            "env.decay": 5.1,
+            "env.sustain": 3,
+            "env.release": 4
+          }
+        }
+      ],
+      "context": {
+        "lfo.rate": "In this sound: the tempo and the wobble, both at once."
+      },
+      "tweaks": [
+        {
+          "id": "lfo.rate",
+          "try": "Slide LFO/CLK RATE down and back up",
+          "hear": "Notes and wobble slowing and quickening together."
+        },
+        {
+          "id": "mod.waveform",
+          "try": "Turn WAVE FORM to RANDOM",
+          "hear": "A different tone on every note, with no cable needed."
+        }
+      ]
+    },
+    {
+      "id": "sh101-lfo-chug",
+      "name": "Chugging Held Note",
+      "ref": "The envelope’s LFO position, which turns one held key into a steady rhythm",
+      "artist": "Electro",
+      "tags": ["bass", "rhythm", "80s"],
+      "level": 2,
+      "blurb": "Hold one key and it chugs in even notes by itself.",
+      "how": "With the trigger switch on LFO, each cycle starts the envelope again for as long as a key is down. One held note becomes a run of short ones, and you only have to change the pitch. In this mode the lowest key wins, so you can hold a bass note and tap others below it.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 45, 3.95],
+          [4, 41, 1.95],
+          [6, 43, 1.95]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Let the LFO play the envelope",
+          "module": "env",
+          "why": "The switch on LFO, the rate at eight a second, and a decay short enough to leave a gap.\n- Envelope trigger switch LFO\n- LFO/CLK RATE 7.7 · 8.08 Hz\n- Envelope DECAY 4.8 · 120 ms\n- Envelope SUSTAIN 0 · 0 %\n- Envelope RELEASE 3.8 · 51 ms\n- Listen for: a machine-like chug from one key.",
+          "set": {
+            "env.trigger": "lfo",
+            "lfo.rate": 7.7,
+            "env.decay": 4.8,
+            "env.sustain": 0,
+            "env.release": 3.8
+          }
+        },
+        {
+          "title": "Give it weight",
+          "module": "mixer",
+          "why": "The sub-oscillator under the sawtooth.\n- Mixer SAW 7\n- Mixer SUB OSC 6",
+          "set": {
+            "mix.saw": 7,
+            "mix.sub": 6
+          }
+        },
+        {
+          "title": "Shape each hit",
+          "module": "filter",
+          "why": "FREQ low, with the envelope opening it on every pulse.\n- VCF FREQ 3.9 · 194 Hz\n- VCF RES 4\n- VCF ENV 5",
+          "set": {
+            "vcf.freq": 3.9,
+            "vcf.res": 4,
+            "vcf.env": 5
+          }
+        }
+      ],
+      "context": {
+        "env.trigger": "In this sound: the LFO strikes the notes, and you choose them."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.freq",
+          "try": "Raise FREQ slowly to 6 while you hold a key",
+          "hear": "The chug opening into a buzz."
+        },
+        {
+          "id": "lfo.rate",
+          "try": "Raise LFO/CLK RATE to 9.5",
+          "hear": "The hits blurring into a rasp."
+        }
+      ]
+    }
+  ]
+}

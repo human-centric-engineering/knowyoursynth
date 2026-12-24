@@ -13,6 +13,7 @@ import { MOTHER_32_FAMILY } from '@/lib/app/synths/families/mother-32';
 import { DARK_ENERGY_FAMILY } from '@/lib/app/synths/families/dark-energy';
 import { CS_80_FAMILY } from '@/lib/app/synths/families/cs-80';
 import { SH_5_FAMILY } from '@/lib/app/synths/families/sh-5';
+import { SH_101_FAMILY } from '@/lib/app/synths/families/sh-101';
 import { MINIMOOG_FAMILY } from '@/lib/app/synths/families/minimoog';
 
 export const FAMILY_MAPS: readonly FamilyMap[] = [
@@ -25,5 +26,6 @@ export const FAMILY_MAPS: readonly FamilyMap[] = [
   DARK_ENERGY_FAMILY,
   CS_80_FAMILY,
   SH_5_FAMILY,
+  SH_101_FAMILY,
   MINIMOOG_FAMILY,
 ];

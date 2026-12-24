@@ -1,0 +1,56 @@
+{
+  "synth": "sh-101",
+  "title": "Roland’s SH line, down to the SH-101",
+  "intro": "The SH-101 came out in 1982, at the end of Roland’s line of SH monosynths. It kept the plan of the SH-09, one oscillator with a sub-oscillator, one filter and one envelope, and put it in a light plastic case that runs on batteries. Roland sold it with an optional grip, so that it could be worn on a strap and played standing up. It found its lasting audience later, in house, techno and other dance music.",
+  "timeline": [
+    {
+      "year": "1973",
+      "name": "Roland SH-1000",
+      "text": "Roland’s first synthesizer, and the first made in Japan: a monosynth with preset voices beside its own panel."
+    },
+    {
+      "year": "1978–80",
+      "name": "Roland SH-09",
+      "text": "One VCO with a sub-oscillator, one ADSR and 32 keys: the plan the SH-101 follows."
+    },
+    {
+      "year": "1981",
+      "name": "Roland TB-303",
+      "text": "Roland’s one-oscillator bass machine with a sequencer, from the year before."
+    },
+    {
+      "year": "1982",
+      "name": "Roland SH-101",
+      "tag": "This synth",
+      "text": "One VCO whose waves are mixed by sliders, a sub-oscillator, a 100-step sequencer, an arpeggiator, and CV, gate and clock sockets, but no MIDI."
+    },
+    {
+      "year": "1988",
+      "name": "“Voodoo Ray”",
+      "text": "A Guy Called Gerald builds the main riffs of the record from two SH-101 sequences, layered to sound like a polysynth."
+    },
+    {
+      "year": "2019",
+      "name": "Behringer MS-1",
+      "text": "Behringer’s recreation, first sold as the MS-101, with MIDI, a longer list of patterns and extra modulation."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Behringer MS-1",
+      "years": "2019",
+      "text": "The recreation, also in the app. It adds a triangle, filter FM, an accent, an audio input, MIDI and USB, and drops the AUTO position of the portamento switch."
+    },
+    {
+      "name": "Roland SH-09",
+      "years": "1978–80",
+      "text": "The SH before it, also in the app. Its oscillator plays one wave at a time where the SH-101’s sliders mix them, and it has no sequencer or arpeggiator."
+    },
+    {
+      "name": "Roland TB-303",
+      "years": "1981",
+      "text": "The bass machine often run beside it on early house and acid records, also in the app."
+    }
+  ],
+  "note": "The owner’s manual gives most ranges but not the slope of the filter, so the app does not state one."
+}

@@ -73,6 +73,8 @@ import { routing as prophet5 } from '@/lib/app/synths/routing/prophet-5';
 import { routing as subPhatty } from '@/lib/app/synths/routing/sub-phatty';
 import { routing as behringerWave } from '@/lib/app/synths/routing/behringer-wave';
 import { routing as matriarch } from '@/lib/app/synths/routing/matriarch';
+import { routing as sh101 } from '@/lib/app/synths/routing/sh-101';
+import { routing as ms1 } from '@/lib/app/synths/routing/ms-1';
 import { routing as crema } from '@/lib/app/synths/routing/crema';
 import { routing as sh09 } from '@/lib/app/synths/routing/sh-09';
 import { routing as sh5 } from '@/lib/app/synths/routing/sh-5';
@@ -150,6 +152,8 @@ export const SYNTH_ROUTINGS: SynthRouting[] = [
   subPhatty,
   behringerWave,
   matriarch,
+  sh101,
+  ms1,
 ];
 
 /** The routings built from their definition, by synth id. */
