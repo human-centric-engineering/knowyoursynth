@@ -1482,7 +1482,8 @@ function groupVoice(
     route('env1', 'wave1', env1Wave);
     moveWaves('wave1');
   }
-  if (sub.moves && sw < 3) {
+  // heard itself, or in the sync or the ring product; at SW 3 it is off and at SW 6 it is noise
+  if (sub.moves && sw !== 3 && sw !== 6) {
     if (sw === 2) route('env3', 'wave2', pos(waveSteps(n('e3att'))));
     else route('env1', 'wave2', env1Wave);
     moveWaves('wave2');

@@ -10,6 +10,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { ControlValues, EngineContext, EngineRoute } from '@/lib/app/synths/contract';
+import { SOUNDS } from '@/scripts/app/sounds/behringer-wave/sounds';
 import wave from '@/lib/app/synths/defs/behringer-wave';
 import type { SynthMessage } from '@/lib/app/synths/audio/dsp-core';
 import { render, rms } from '@/tests/unit/lib/app/synths/audio/render';
@@ -105,6 +106,17 @@ describe('WAVE oscillators', () => {
     expect(p.normals).toEqual({ ringA: 'osc1', ringB: 'osc2' });
     expect(amounts(p.routes, 'ring', 'vcfIn')).toEqual([0.42]);
     expect(p.osc[1].level).toBe(0);
+  });
+
+  it.each([
+    [1, true],
+    [3, false],
+    [4, true],
+    [5, true],
+    [6, false],
+  ])('at SW %i envelope 1 moves the sub’s waves: %s', (sw, moves) => {
+    const { routes } = run({ ...MOVING, 'a.env1Wave': 10, 'a.sw': sw });
+    expect(amounts(routes, 'env1', 'wave2').length > 0).toBe(moves);
   });
 
   it('SW 6 makes noise, WAVES-SUB its level', () => {
@@ -398,4 +410,23 @@ describe('WAVE marks', () => {
     expect(words).toHaveLength(2);
     expect(words.every((d) => d.brand === true)).toBe(true);
   });
+});
+
+describe('WAVE lessons', () => {
+  it.each(SOUNDS.map((x) => [x.id, x] as const))(
+    '%s sets each menu on the display page it has open',
+    (_, sound) => {
+      let page = wave.init['ui.page'];
+      const hidden: string[] = [];
+      for (const step of sound.steps) {
+        page = step.set?.['ui.page'] ?? page;
+        for (const id of Object.keys(step.set ?? {})) {
+          const show = wave.controls.find((c) => c.id === id)?.show;
+          const at = [show ?? []].flat().find((w) => 'id' in w && w.id === 'ui.page');
+          if (at && 'eq' in at && at.eq !== page) hidden.push(`${step.title}: ${id}`);
+        }
+      }
+      expect(hidden).toEqual([]);
+    }
+  );
 });

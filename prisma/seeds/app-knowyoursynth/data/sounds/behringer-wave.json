@@ -10,7 +10,7 @@
       "tags": ["keys", "wavetable", "digital", "synth-pop"],
       "level": 1,
       "blurb": "The WAVE’s calling card: each note slides through a row of digital waves as it fades.",
-      "how": "A wavetable is a row of 64 single waves. Envelope 1 pushes the oscillator up the row at the start of each note and lets it fall back, so the tone changes in many small steps instead of closing smoothly as a filter would. The filter only takes the edge off the top.",
+      "how": "A wavetable is a row of 64 single waves. Envelope 1 pushes the oscillator up the row at the start of each note and lets it fall back, so the tone itself changes shape, where a filter would only make it duller. The filter only takes the edge off the top.",
       "phrase": {
         "bpm": 104,
         "loop": true,
@@ -62,7 +62,7 @@
         {
           "title": "Slow the fall",
           "module": "env",
-          "why": "A longer decay lets you hear the waves go by.\n- Group A Env 1 Decay 7 · 1.7 s\n- Group A Env 1 Release 6.5 · 1.1 s\n- Group A Env 2 Release 6 · 720 ms\n- Listen for: a slower slide, with small steps in it, that carries on after you let go.",
+          "why": "A longer decay lets you hear the waves go by.\n- Group A Env 1 Decay 7 · 1.7 s\n- Group A Env 1 Release 6.5 · 1.1 s\n- Group A Env 2 Release 6 · 720 ms\n- Listen for: a slower slide from wave to wave that carries on after you let go.",
           "set": {
             "a.e1d": 7,
             "a.e1r": 6.5,
@@ -672,12 +672,11 @@
         {
           "title": "Turn the sub into noise",
           "module": "osc",
-          "why": "Set SW, then use WAVES-SUB as the noise level. A soft wave on the main keeps it out of the way.\n- Display page Digital\n- Group A Sub oscillator (SW) 6 Noise\n- Group A Waves Sub 60 · noise 60\n- Group A Wavetable (WAVE) 00 Harmonic Bliss\n- Group A Waves Osc 0 · 00\n- Listen for: a rush of hiss with a faint tone in it.",
+          "why": "Set SW, then use WAVES-SUB as the noise level. A soft wave on the main keeps it out of the way.\n- Display page Digital\n- Group A Sub oscillator (SW) 6 Noise\n- Group A Waves Sub 60 · noise 60\n- Group A Waves Osc 0 · 00\n- Listen for: a rush of hiss with a faint tone in it.",
           "set": {
             "ui.page": "digital",
             "a.sw": 6,
             "a.subWave": 60,
-            "a.table": 0,
             "a.wave": 0
           }
         },
@@ -1059,8 +1058,9 @@
         {
           "title": "Choose the pulses",
           "module": "osc",
-          "why": "PulseShift, whose waves run from wide pulses to narrow.\n- Group A Wavetable (WAVE) 29 PulseShift Modulation\n- Group A Waves Osc 26\n- Listen for: a hollow, woody tone.",
+          "why": "PulseShift, whose waves run from wide pulses to narrow.\n- Display page Program\n- Group A Wavetable (WAVE) 29 PulseShift Modulation\n- Group A Waves Osc 26\n- Listen for: a hollow, woody tone.",
           "set": {
+            "ui.page": "program",
             "a.table": 29,
             "a.wave": 26
           }
@@ -1068,8 +1068,9 @@
         {
           "title": "Drift through them",
           "module": "lfo",
-          "why": "MW sends the slow LFO to the waves.\n- Group A Modulation to waves (MW) 6 LFO 4\n- Group A LFO Rate 0.6 · 0.26 Hz\n- Listen for: the tone thinning and filling over several bars.",
+          "why": "MW sends the slow LFO to the waves.\n- Display page Digital\n- Group A Modulation to waves (MW) 6 LFO 4\n- Group A LFO Rate 0.6 · 0.26 Hz\n- Listen for: the tone thinning and filling over several bars.",
           "set": {
+            "ui.page": "digital",
             "a.mw": 6,
             "a.lfoRate": 0.6
           }

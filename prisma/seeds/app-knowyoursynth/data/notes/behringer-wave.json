@@ -7,7 +7,7 @@
     },
     {
       "target": "a.wave",
-      "text": "A wavetable is a row of 64 waves, and WAVES-OSC picks one by number. Moving along the row moves in steps, and those steps are part of the sound."
+      "text": "A wavetable is a row of 64 waves, and WAVES-OSC picks one by number. Moving along the row changes the shape of the tone. The hardware steps from wave to wave, and those steps are part of its sound; here one wave fades into the next."
     },
     {
       "target": "a.env1Wave",
@@ -75,7 +75,7 @@
       },
       {
         "title": "Where the app differs",
-        "text": "The voices are mono, so BASIS changes nothing. The GROUP button picks A or B, where the hardware can also set both at once, and SEMIT tunes a whole group instead of each voice. On the hardware a slow attack on envelopes 1 and 2 finishes even if you let go early; here letting go ends the attack of all three envelopes. With KEYB at 5, 6 or 7 the single-voice side forgets a key you are still holding once you play another; at 3 and 8 it goes back to it. The display is drawn larger than the real two-line one so that its settings can be read."
+        "text": "A sweep through a table is smooth, where the hardware’s moves in steps. When group B plays under group A, each of its notes has its own LFO, so a chord’s notes do not wobble together as they do when B plays alone. The voices are mono, so BASIS changes nothing. The GROUP button picks A or B, where the hardware can also set both at once, and SEMIT tunes a whole group instead of each voice. On the hardware a slow attack on envelopes 1 and 2 finishes even if you let go early; here letting go ends the attack of all three envelopes. With KEYB at 5, 6 or 7 the single-voice side forgets a key you are still holding once you play another; at 3 and 8 it goes back to it. The display is drawn larger than the real two-line one so that its settings can be read."
       },
       {
         "title": "Ranges that are the app’s own",

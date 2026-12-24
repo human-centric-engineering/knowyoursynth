@@ -56,11 +56,14 @@ function group(g: Group): { blocks: RoutingBlock[]; edges: RoutingEdge[] } {
     ],
   };
   const mainMoves = is('wave', ...MOVING);
-  /** The sub on SW 0 plays the main's wave, and on SW 1 and 2 its own. */
+  /** The sub on SW 0 plays the main's wave, and on SW 1, 2, 4 and 5 its own. */
   const subMoves: RoutingWhen = {
-    any: [{ all: [is('sw', 0), mainMoves] }, { all: [is('sw', 1, 2), is('subWave', ...MOVING)] }],
+    any: [
+      { all: [is('sw', 0), mainMoves] },
+      { all: [is('sw', 1, 2, 4, 5), is('subWave', ...MOVING)] },
+    ],
   };
-  const subByEnv1: RoutingWhen = { all: [is('sw', 0, 1), subMoves] };
+  const subByEnv1: RoutingWhen = { all: [is('sw', 0, 1, 4, 5), subMoves] };
   const subByEnv3: RoutingWhen = { all: [is('sw', 2), subMoves] };
   const both = (...w: RoutingWhen[]): RoutingWhen => ({ all: w });
   const ringOn = is('sw', 5);

@@ -24,7 +24,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['keys', 'wavetable', 'digital', 'synth-pop'],
     level: 1,
     blurb: 'The WAVE’s calling card: each note slides through a row of digital waves as it fades.',
-    how: 'A wavetable is a row of 64 single waves. Envelope 1 pushes the oscillator up the row at the start of each note and lets it fall back, so the tone changes in many small steps instead of closing smoothly as a filter would. The filter only takes the edge off the top.',
+    how: 'A wavetable is a row of 64 single waves. Envelope 1 pushes the oscillator up the row at the start of each note and lets it fall back, so the tone itself changes shape, where a filter would only make it duller. The filter only takes the edge off the top.',
     bpm: 104,
     riff: [
       ...chord(0, 1.4, [48, 60, 64, 67]),
@@ -56,7 +56,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'env',
         why: 'A longer decay lets you hear the waves go by.',
         set: { 'a.e1d': 7, 'a.e1r': 6.5, 'a.e2r': 6 },
-        listen: 'a slower slide, with small steps in it, that carries on after you let go.',
+        listen: 'a slower slide from wave to wave that carries on after you let go.',
       },
       {
         title: 'Round off the top',
@@ -522,7 +522,6 @@ export const SOUNDS: SoundSpec[] = [
           'ui.page': 'digital',
           'a.sw': 6,
           'a.subWave': 60,
-          'a.table': 0,
           'a.wave': 0,
         },
         listen: 'a rush of hiss with a faint tone in it.',
@@ -779,14 +778,14 @@ export const SOUNDS: SoundSpec[] = [
         title: 'Choose the pulses',
         module: 'osc',
         why: 'PulseShift, whose waves run from wide pulses to narrow.',
-        set: { 'a.table': 29, 'a.wave': 26 },
+        set: { 'ui.page': 'program', 'a.table': 29, 'a.wave': 26 },
         listen: 'a hollow, woody tone.',
       },
       {
         title: 'Drift through them',
         module: 'lfo',
         why: 'MW sends the slow LFO to the waves.',
-        set: { 'a.mw': 6, 'a.lfoRate': 0.6 },
+        set: { 'ui.page': 'digital', 'a.mw': 6, 'a.lfoRate': 0.6 },
         listen: 'the tone thinning and filling over several bars.',
       },
       {
