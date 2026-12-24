@@ -300,7 +300,7 @@ export const routing: SynthRouting = {
       id: 'kbd',
       name: 'Keyboard and the two groups',
       module: 'mode',
-      symbol: 'keys',
+      symbol: 'midi',
       meter: 'gate',
       controls: [
         'kbd.keyb',
