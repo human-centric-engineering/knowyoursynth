@@ -10,6 +10,7 @@
 // (EngineParams `hp6`), only in circuit when patched. The reverb is the engine's spring in `unit` mode, so REVERB MIX is
 // a true dry/wet blend. Engine features added for this synth: signals `pink`, `sub`, `hp6`, dest `hp6In`,
 // oscillator `subLevel` and EngineParams `subOut` / `hp6`.
+import { LIN_FM_DOES, linFmHear, vcaCvDoes, vcaCvHear } from './grandmother-kit.js';
 import { annotate, clamp, expMap, level10, fmtTime, fmtHz, fmtSemi } from '@/lib/maps.js';
 import moreSounds from '@/synths/sounds/model-15.js';
 import lineage from '@/synths/lineage/model-15.js';
@@ -406,8 +407,8 @@ const BAY = [
     help: 'Adds to ENV AMT, so velocity or an LFO can change how far the envelope moves the cutoff on each note. A positive voltage opens the sweep further; a negative one closes it, and past zero turns it downwards.' }],
   [2, 2, 'j.cutoff', 'CUTOFF', C.red, { dir: 'in', dest: 'cutoff', amt: 5, add: true, name: 'CUTOFF input',
     help: 'Moves the filter cutoff, adding to the CUTOFF knob, the envelope and the LFO.' }],
-  [0, 3, 'j.osc2_fm', 'OSC 2 FM', C.yellow, { dir: 'in', dest: 'pitch2', amt: 12, add: true, name: 'OSC 2 FM input',
-    help: 'Frequency modulation of Oscillator 2. A slow signal bends its pitch; an audio-rate one, such as Oscillator 1, gives clangy, bell-like and metallic tones.' }],
+  [0, 3, 'j.osc2_fm', 'OSC 2 FM', C.yellow, { dir: 'in', dest: 'linFm2', amt: 1, add: true, name: 'OSC 2 FM input', does: LIN_FM_DOES, hear: linFmHear,
+    help: 'Linear frequency modulation of Oscillator 2: an audio-rate signal here, such as Oscillator 1, gives clangy, bell-like and metallic tones that keep their pitch. A slow signal or a steady voltage bends the pitch.' }],
   [1, 3, 'j.osc1_cv', 'OSC 1 CV', C.yellow, { dir: 'in', dest: 'pitch1', amt: 12, add: true, name: 'OSC 1 CV input',
     help: 'Moves the pitch of Oscillator 1, added to the keys.' }],
   [2, 3, 'j.osc2_cv', 'OSC 2 CV', C.yellow, { dir: 'in', dest: 'pitch2', amt: 12, add: true, name: 'OSC 2 CV input',
@@ -416,8 +417,8 @@ const BAY = [
     help: 'Fires the envelope, in place of the keys. A square LFO here plays the envelope over and over by itself.' }],
   [1, 4, 'j.vca_in', 'VCA', C.white, { dir: 'in', dest: 'vcaIn', amt: 1, name: 'VCA input',
     help: 'Audio into the VCA, in place of the filter output.' }],
-  [2, 4, 'j.vca_cv', 'VCA CV', C.white, { dir: 'in', dest: 'amp', amt: 1, add: true, name: 'VCA CV input',
-    help: 'Opens the VCA. In VCA MODE ON a cable here takes over the level, so the patched signal sets the loudness; in the other modes it adds to the envelope.' }],
+  [2, 4, 'j.vca_cv', 'VCA CV', C.white, { dir: 'in', dest: 'ampMul', amt: 1, name: 'VCA CV input', does: vcaCvDoes, hear: vcaCvHear,
+    help: 'Scales the overall volume. In VCA MODE ENV and RELEASE each note is multiplied by it, so an LFO here gives tremolo; in ON a cable here sets the level alone. No voltage, or a negative one, is silence.' }],
   [0, 5, 'j.lfo_trig', 'LFO TRIG', C.white, { dir: 'in', dest: 'lfoTrig', amt: 1, name: 'LFO TRIG input',
     help: 'Restarts the LFO’s cycle on each rising edge, for example from GATE so every note starts its vibrato or wah from the same point.' }],
   [1, 5, 'j.lfo_rate', 'LFO RATE', C.white, { dir: 'in', dest: 'lfoRate', amt: 4, add: true, name: 'LFO RATE input',
@@ -577,7 +578,7 @@ function toEngine(v, ctx = {}) {
     env1: { a, d, s: v['env.sustain'] / 10, r },
     // VCA MODE RELEASE: the loudness is a plain gate with the envelope's release on the end
     env2: { a: 0.002, d: 0.01, s: 1, r },
-    vca: mode === 'on' ? { envSrc: 'none', bias: patched['j.vca_cv'] ? 0 : 1 } : { envSrc: mode === 'release' ? 'env2' : 'env1', bias: 0 },
+    vca: mode === 'on' ? { envSrc: 'none', bias: 1 } : { envSrc: mode === 'release' ? 'env2' : 'env1', bias: 0 },
     lfo: { rate, mix: LFO_MIX[v['lfo.wave']], keySync: false },
     glide: { time: glideTime(v['glide']), legato: false },
     // both envelopes fire from ENV TRIG, which is normalled to the key gate
@@ -588,7 +589,7 @@ function toEngine(v, ctx = {}) {
     rev: { on: true, unit: true, mix: (v['rev.mix'] / 10) * 0.85, decay: 0.8, damp: 0.45 },
     od: { on: false }, delay: { on: false },
     sh: { rate, glide: 0, clock: 'lfo' }, slew: { time: 0.1 }, att: [clamp(v['att.amount'] / 5, -1, 1), 1],
-    poly: { voices: 1, stack: 1, mono: true },
+    poly: { voices: 1, stack: 1, mono: true, awake: true },
     arp: { on: !!v['arp.play'], bpm: arpBpm(v['arp.rate']), gate: 0.5, mode: ARP_ORDER[v['arp.dir']], octaves: Number(v['arp.oct']), hold: !!v['arp.hold'] },
     tune: v['osc.fine'],
     volume: level10(v['out.volume'], 1),

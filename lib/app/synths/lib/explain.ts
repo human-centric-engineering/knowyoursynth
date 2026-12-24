@@ -413,6 +413,8 @@ const GROUP: Record<string, string | undefined> = {
   mtCut1: 'cutoff',
   mtCut2: 'cutoff',
   mtVca1Cv: 'amp',
+  ampMul: 'amp',
+  linFm2: 'pitch',
   mtVca2Cv: 'amp',
   mtTime1: 'delayTime',
   mtTime2: 'delayTime',
@@ -481,6 +483,8 @@ const DEST_NAMES: Record<string, string | undefined> = {
   lfo2Shape: 'the wave of LFO 2',
   pw4: 'Oscillator 4 pulse width',
   mtPitch1: 'Oscillator 1 pitch',
+  linFm2: 'the linear FM of Oscillator 2',
+  ampMul: 'the amplifier’s level',
   mtFm1: 'the linear FM of Oscillator 1',
   mtMix1: 'the mixer’s Oscillator 1 input',
   mtPitch2: 'Oscillator 2 pitch',
@@ -1562,7 +1566,7 @@ const targetName = (ctx: Ctx, dest: string): string => {
   const { def, ep } = ctx;
   if (dest === 'pitchAll') return ep.osc.length === 2 ? 'both oscillators' : 'all the oscillators';
   if (/^mtPitch\d$/.test(dest)) return list(mtChain(ctx, dest).map((n) => sigName(def, `osc${n}`)));
-  if (/^mtFm\d$/.test(dest)) return sigName(def, `osc${dest.slice(-1)}`);
+  if (/^(mt|lin)Fm\d$/.test(dest)) return sigName(def, `osc${dest.slice(-1)}`);
   if (dest.startsWith('pitch')) return sigName(def, `osc${dest.slice(5)}`);
   if (dest === 'pw1') return sigName(def, 'osc1');
   if (dest === 'pw2') return sigName(def, 'osc2');

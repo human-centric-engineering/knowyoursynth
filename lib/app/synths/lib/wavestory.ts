@@ -1308,7 +1308,15 @@ function ampText(def: SynthDef, p: StoryParams): string {
         'Sustain is at zero, so the trace falls back to a flat line while the key is still down.'
       );
   }
-  if (p.vca && p.vca.bias > 0)
+  // a cable that scales the VCA: a drone's level is then the cable's alone
+  const by = list(into(p, 'ampMul').map((s) => named(def, s)));
+  if (by)
+    bits.push(
+      p.vca.bias > 0
+        ? `${by} alone sets how far the amplifier opens, key or no key, and at zero or below the trace is flat.`
+        : `${by} multiplies that height, and at zero or below the trace is flat.`
+    );
+  else if (p.vca && p.vca.bias > 0)
     bits.push(
       `The amplifier is held ${pct(p.vca.bias)} open with no key down (a drone), so there is a trace on screen even when you are not playing.`
     );
@@ -1355,6 +1363,8 @@ const MOVED: Record<string, string | undefined> = {
   cutoffLin: 'the filter cutoff',
   res: 'resonance',
   amp: 'loudness',
+  ampMul: 'loudness',
+  linFm2: 'pitch',
   ...Object.fromEntries([1, 2, 3, 4].map((n) => [`mtPitch${n}`, 'pitch'])),
   mtCut1: 'the filter cutoff',
   mtCut2: 'the filter cutoff',

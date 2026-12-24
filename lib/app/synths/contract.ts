@@ -2371,6 +2371,12 @@ export interface PolyParams {
    * would, so they ring on after it stops until `hold` is off. The arpeggiator's own latch is `arp.hold`.
    */
   hold?: boolean;
+  /**
+   * The voices are there from the first settings, and one whose dest `gateIn` has a cable keeps running with no key
+   * held. So a drone (`vca.bias`) sounds before the first key, and an LFO firing the envelope goes on after the last
+   * (the Grandmother and Model 15). For a one-voice synth.
+   */
+  awake?: boolean;
 }
 
 /** How many voices one note takes in `poly`: its chord's length (up to `voices`), or `stack`; at least one. */

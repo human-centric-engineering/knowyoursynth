@@ -7029,7 +7029,7 @@
       "tags": ["keys", "celesta", "classical", "beautiful"],
       "level": 2,
       "blurb": "A delicate, bell-like celesta, sparkling and fragile.",
-      "how": "A triangle with a sine-like Oscillator 1 two octaves up modulating it through LIN FM, very gently: the celesta's glassy bars. A short strike and a medium ring.",
+      "how": "A triangle an octave up, with Oscillator 1's soft triangle at the same pitch modulating it through LIN FM: the celesta's glassy bars. A short strike and a medium ring.",
       "phrase": {
         "bpm": 80,
         "loop": true,
@@ -7897,7 +7897,7 @@
       "tags": ["keys", "world", "caribbean", "steelpan"],
       "level": 2,
       "blurb": "A bright, ringing, metallic steelpan with a soft mallet attack.",
-      "how": "Oscillator 1 a fifth above modulates Oscillator 2 through LIN FM, giving the pan's ringing overtones; a soft strike and medium ring.",
+      "how": "Oscillator 1 an octave above modulates Oscillator 2 through LIN FM, giving the pan's ringing overtones; a soft strike and medium ring.",
       "phrase": {
         "bpm": 112,
         "loop": true,
@@ -10593,15 +10593,15 @@
         {
           "title": "Metal partials",
           "module": "patch",
-          "why": "Patch Oscillator 1 WAVE OUT to Oscillator 2 LIN FM IN.\n- Oscillator 1 octave 4\n- Oscillator 1 waveform Triangle\n- Oscillator 2 octave 8: off a simple ratio, so the partials clash and beat.\n- Oscillator 2 waveform Triangle\n- Oscillator 2 frequency 0.35 · +0.4 st\n- Mixer: Oscillator 1 0 · 0 %\n- Mixer: Oscillator 2 6 · 60 %\n- Cutoff 5.5 · 893 Hz\n- Resonance 1 · 10 %\n- Keyboard tracking 1:1\n- Envelope amount 0.5 · +0.3 oct\n- High pass 2 · 66 Hz\n- Attack 1 · 5 ms\n- Decay 9 · 4.3 s\n- Sustain 0 · 0 %\n- Release 9 · 4.3 s\n- Reverb mix 5 · 50 % wet\n- Patch OSC 1 WAVE OUT to OSC 2 LIN FM IN\n- Listen for: a beating, shimmering ring that fades for seconds.",
+          "why": "Patch Oscillator 1 WAVE OUT to Oscillator 2 LIN FM IN.\n- Oscillator 1 octave 4\n- Oscillator 1 waveform Triangle\n- Oscillator 2 octave 8: off a simple ratio, so the partials clash and beat.\n- Oscillator 2 waveform Triangle\n- Oscillator 2 frequency 0.5 · +0.5 st\n- Mixer: Oscillator 1 0 · 0 %\n- Mixer: Oscillator 2 8 · 80 %\n- Cutoff 5.5 · 893 Hz\n- Resonance 1 · 10 %\n- Keyboard tracking 1:1\n- Envelope amount 0.5 · +0.3 oct\n- High pass 2 · 66 Hz\n- Attack 1 · 5 ms\n- Decay 9 · 4.3 s\n- Sustain 0 · 0 %\n- Release 9 · 4.3 s\n- Reverb mix 4 · 40 % wet\n- Patch OSC 1 WAVE OUT to OSC 2 LIN FM IN\n- Listen for: a beating, shimmering ring that fades for seconds.",
           "set": {
             "osc1.oct": "4",
             "osc1.wave": "tri",
             "osc2.oct": "8",
             "osc2.wave": "tri",
-            "osc2.freq": 0.35,
+            "osc2.freq": 0.5,
             "mix.osc1": 0,
-            "mix.osc2": 6,
+            "mix.osc2": 8,
             "vcf.cutoff": 5.5,
             "vcf.res": 1,
             "vcf.kbd": "full",
@@ -10611,7 +10611,7 @@
             "env.decay": 9,
             "env.sustain": 0,
             "env.release": 9,
-            "rev.mix": 5
+            "rev.mix": 4
           },
           "cables": [["j.osc1_out", "j.osc2_fm"]]
         }

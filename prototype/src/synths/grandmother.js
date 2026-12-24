@@ -12,6 +12,7 @@
 // and PULSE WIDTH AMT set how far it can go and the wheel how much of that is used. The 6 dB HIGH PASS is a separate
 // utility (EngineParams `hp6`), only in circuit when patched. MIX crossfades the dry VCA output with the engine's spring,
 // and REVERB IN feeds only the spring. Mixer levels past 1 o'clock drive the filter input harder (`filter.drive`).
+import { LIN_FM_DOES, linFmHear, vcaCvDoes, vcaCvHear } from './grandmother-kit.js';
 import { annotate, clamp, expMap, level10, fmtTime, fmtHz, fmtSemi } from '@/lib/maps.js';
 import moreSounds from '@/synths/sounds/grandmother.js';
 import lineage from '@/synths/lineage/grandmother.js';
@@ -368,8 +369,8 @@ jack('j.osc2_out', 1497, 178, 'out', { label: 'WAVE OUT', name: 'OSC 2 WAVE OUT'
 plate(1497, 238, 'WAVE OUT', DARK, C.blue, 118);
 jack('j.osc2_pitch', 1417, 294, 'in', { label: 'PITCH IN', name: 'OSC 2 PITCH IN', dest: 'pitch2', amt: 12, add: true, help: 'Moves the pitch of Oscillator 2, added to the keys.' });
 text(1417, 355, 'PITCH IN', 12, { fill: DARK, weight: 700 });
-jack('j.osc2_fm', 1578, 294, 'in', { label: 'LIN FM IN', name: 'OSC 2 LIN FM IN', dest: 'pitch2', amt: 12, add: true,
-  help: 'Frequency modulation of Oscillator 2. A slow signal bends its pitch; an audio-rate one, such as Oscillator 1, gives clangy, bell-like and metallic tones.' });
+jack('j.osc2_fm', 1578, 294, 'in', { label: 'LIN FM IN', name: 'OSC 2 LIN FM IN', dest: 'linFm2', amt: 1, add: true, does: LIN_FM_DOES, hear: linFmHear,
+  help: 'Linear frequency modulation of Oscillator 2: an audio-rate signal here, such as Oscillator 1, gives clangy, bell-like and metallic tones that keep their pitch. A slow signal or a steady voltage bends the pitch.' });
 text(1578, 355, 'LIN FM IN', 12, { fill: DARK, weight: 700 });
 // Mixer
 jack('j.mix1', 1744, 178, 'in', { label: 'OSC 1 IN', name: 'Mixer OSC 1 IN', dest: 'extIn', amt: lvl('mix.osc1'), check: levelCheck('mix.osc1', 'OSCILLATOR 1'),
@@ -420,8 +421,8 @@ plate(3081, 345, '+ ENV OUT', INK, DARK, 112);
 jack('j.env_neg', 3367, 290, 'out', { label: '− ENV OUT', signal: 'env1', gain: -1, help: 'The envelope upside down: it falls when the envelope rises.' });
 plate(3367, 345, '− ENV OUT', INK, DARK, 112);
 // Output
-jack('j.vca_cv', 3689, 165, 'in', { label: 'VCA AMT IN', dest: 'amp', amt: 1, add: true,
-  help: 'Opens the VCA. In DRONE a cable here takes over the level, so the patched signal sets the loudness; in ENV and KB RLS the hardware scales the envelope by it, and here it adds to the envelope.' });
+jack('j.vca_cv', 3689, 165, 'in', { label: 'VCA AMT IN', dest: 'ampMul', amt: 1, does: vcaCvDoes, hear: vcaCvHear,
+  help: 'Scales the loudness. In ENV and KB RLS each note is multiplied by it, so an LFO here gives tremolo; in DRONE a cable here sets the level alone. No voltage, or a negative one, is silence.' });
 text(3689, 225, 'VCA AMT IN', 12, { weight: 700 });
 jack('j.vca_in', 3614, 285, 'in', { label: 'VCA IN', dest: 'vcaIn', amt: 1, help: 'Audio into the VCA, in place of the filter output.' });
 text(3614, 343, 'VCA IN', 12, { weight: 700 });
@@ -519,7 +520,7 @@ function toEngine(v, ctx = {}) {
     env1: { a, d, s: v['env.sustain'] / 10, r },
     // VCA MODE KB RLS: the loudness is a plain gate with the envelope's release on the end
     env2: { a: 0.002, d: 0.01, s: 1, r },
-    vca: mode === 'drone' ? { envSrc: 'none', bias: patched['j.vca_cv'] ? 0 : 1 } : { envSrc: mode === 'kbrls' ? 'env2' : 'env1', bias: 0 },
+    vca: mode === 'drone' ? { envSrc: 'none', bias: 1 } : { envSrc: mode === 'kbrls' ? 'env2' : 'env1', bias: 0 },
     lfo: { rate, mix: LFO_MIX[v['lfo.wave']], keySync: false },
     glide: { time: glideTime(v['glide']), legato: false },
     // both envelopes fire from TRIGGER IN, which is normalled to the key gate
@@ -531,7 +532,7 @@ function toEngine(v, ctx = {}) {
     rev: { on: true, mix: wet, decay: 0.8, damp: 0.45 },
     od: { on: false }, delay: { on: false },
     sh: { rate, glide: 0, clock: 'lfo' }, slew: { time: 0.1 }, att: [clamp(v['att.amount'] / 5, -1, 1), 1],
-    poly: { voices: 1, stack: 1, mono: true },
+    poly: { voices: 1, stack: 1, mono: true, awake: true },
     arp: { on: !!v['arp.play'], bpm: arpBpm(v['arp.rate']), gate: 0.5, mode: ARP_ORDER[v['arp.dir']], octaves: Number(v['arp.oct']), hold: !!v['arp.hold'] },
     tune: 0,
     volume: level10(v['out.volume'], 1),

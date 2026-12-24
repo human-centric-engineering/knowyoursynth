@@ -47,6 +47,12 @@ import type {
   WaveDecor,
   WaveShape,
 } from '@/lib/app/synths/contract';
+import {
+  LIN_FM_DOES,
+  linFmHear,
+  vcaCvDoes,
+  vcaCvHear,
+} from '@/lib/app/synths/defs/grandmother-kit';
 import { type OmitEach, num } from '@/lib/app/synths/lib/def-kit';
 import { clamp, expMap, fmtHz, fmtSemi, fmtTime, level10 } from '@/lib/app/synths/lib/maps';
 
@@ -1018,10 +1024,12 @@ jack('j.osc2_fm', 1578, 294, {
   dir: 'in',
   label: 'LIN FM IN',
   name: 'OSC 2 LIN FM IN',
-  dest: 'pitch2',
-  amt: 12,
+  dest: 'linFm2',
+  amt: 1,
   add: true,
-  help: 'Frequency modulation of Oscillator 2. A slow signal bends its pitch; an audio-rate one, such as Oscillator 1, gives clangy, bell-like and metallic tones.',
+  does: LIN_FM_DOES,
+  hear: linFmHear,
+  help: 'Linear frequency modulation of Oscillator 2: an audio-rate signal here, such as Oscillator 1, gives clangy, bell-like and metallic tones that keep their pitch. A slow signal or a steady voltage bends the pitch.',
 });
 text(1578, 355, 'LIN FM IN', 12, { fill: DARK, weight: 700 });
 // Mixer
@@ -1193,10 +1201,11 @@ plate(3367, 345, '− ENV OUT', INK, DARK, 112);
 jack('j.vca_cv', 3689, 165, {
   dir: 'in',
   label: 'VCA AMT IN',
-  dest: 'amp',
+  dest: 'ampMul',
   amt: 1,
-  add: true,
-  help: 'Opens the VCA. In DRONE a cable here takes over the level, so the patched signal sets the loudness; in ENV and KB RLS the hardware scales the envelope by it, and here it adds to the envelope.',
+  does: vcaCvDoes,
+  hear: vcaCvHear,
+  help: 'Scales the loudness. In ENV and KB RLS each note is multiplied by it, so an LFO here gives tremolo; in DRONE a cable here sets the level alone. No voltage, or a negative one, is silence.',
 });
 text(3689, 225, 'VCA AMT IN', 12, { weight: 700 });
 jack('j.vca_in', 3614, 285, {
@@ -1419,7 +1428,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     env2: { a: 0.002, d: 0.01, s: 1, r },
     vca:
       mode === 'drone'
-        ? { envSrc: 'none', bias: patched['j.vca_cv'] ? 0 : 1 }
+        ? { envSrc: 'none', bias: 1 }
         : { envSrc: mode === 'kbrls' ? 'env2' : 'env1', bias: 0 },
     lfo: { rate, mix: LFO_MIX[String(v['lfo.wave'])], keySync: false },
     glide: { time: glideTime(num(v, 'glide')), legato: false },
@@ -1435,7 +1444,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     sh: { rate, glide: 0, clock: 'lfo' },
     slew: { time: 0.1 },
     att: [clamp(num(v, 'att.amount') / 5, -1, 1), 1],
-    poly: { voices: 1, stack: 1, mono: true },
+    poly: { voices: 1, stack: 1, mono: true, awake: true },
     arp: {
       on: !!v['arp.play'],
       bpm: arpBpm(num(v, 'arp.rate')),

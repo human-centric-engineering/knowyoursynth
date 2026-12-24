@@ -322,7 +322,7 @@
         },
         { "kbd": true, "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
       ],
-      "poly": { "mono": true, "stack": 1, "voices": 1 },
+      "poly": { "awake": true, "mono": true, "stack": 1, "voices": 1 },
       "rev": { "damp": 0.45, "decay": 0.8, "mix": 0.2, "on": true },
       "routes": [],
       "sh": { "clock": "lfo", "glide": 0, "rate": 9.539392014169456 },
@@ -1889,7 +1889,7 @@
     "patched:* out.volume=7.5": { "volume": 0.61320282613276 },
     "patched:* out.volume=10": { "volume": 1 },
     "patched:* vca.mode=\"kbrls\"": { "vca": { "bias": 0, "envSrc": "env2" } },
-    "patched:* vca.mode=\"drone\"": { "vca": { "bias": 0, "envSrc": "none" } },
+    "patched:* vca.mode=\"drone\"": { "vca": { "bias": 1, "envSrc": "none" } },
     "patched:* rev.mix=0": {
       "normals": { "att1In": ["one", 0.8], "dryIn": ["out", 1], "gateIn": "gate", "revIn": "out" },
       "rev": { "damp": 0.45, "decay": 0.8, "mix": 0, "on": true }
@@ -2004,5 +2004,30 @@
       "mix.noise=10": 1
     }
   },
-  "hears": {}
+  "hears": {
+    "j.osc2_fm": {
+      "lfo@init": "The LFO is slow enough to hear as a bend: Oscillator 2’s pitch swings up and down at 5.00 Hz, further down than up. For FM, patch an oscillator’s output here.",
+      "audio@init": "Linear FM: oscillator 1 shakes Oscillator 2 many times a cycle. You hear new, bell-like or metallic overtones, and the note keeps its pitch as the depth goes up.",
+      "noise@init": "Noise roughens Oscillator 2 into a pitched hiss.",
+      "fast@init": "Linear FM: the fast LFO shakes Oscillator 2 many times a cycle. You hear new, bell-like or metallic overtones, and the note keeps its pitch as the depth goes up.",
+      "env@init": "Oscillator 2 swoops up as the envelope rises, and falls back to pitch as it falls.",
+      "kbd@init": "The keys already set Oscillator 2’s pitch, and this moves it again: by nothing at middle C and by more the further you play from it, so it no longer plays in tune.",
+      "kbd2@init": "The keys already set Oscillator 2’s pitch, and this moves it again: by nothing at middle C and by more the further you play from it, so it no longer plays in tune."
+    },
+    "j.vca_cv": {
+      "lfo@init": "Tremolo: the volume rises and falls at 5.00 Hz. During the lower half of each cycle the VCA is shut, so the sound comes in pulses. It works inside each note, so nothing sounds between them.",
+      "lfo@vca.mode=\"drone\"": "Tremolo: the volume rises and falls at 5.00 Hz. During the lower half of each cycle the VCA is shut, so the sound comes in pulses. It goes on with no key held.",
+      "audio@init": "Amplitude modulation: oscillator 1 opens and shuts the VCA many times a second, which adds ring-modulator-like overtones. It works inside each note, so nothing sounds between them.",
+      "audio@vca.mode=\"drone\"": "Amplitude modulation: oscillator 1 opens and shuts the VCA many times a second, which adds ring-modulator-like overtones. It goes on with no key held.",
+      "noise@init": "Noise shakes the volume, which makes the sound gritty and torn. It works inside each note, so nothing sounds between them.",
+      "noise@vca.mode=\"drone\"": "Noise shakes the volume, which makes the sound gritty and torn. It goes on with no key held.",
+      "fast@init": "Amplitude modulation: the fast LFO opens and shuts the VCA many times a second, which adds ring-modulator-like overtones. It works inside each note, so nothing sounds between them.",
+      "fast@vca.mode=\"drone\"": "Amplitude modulation: the fast LFO opens and shuts the VCA many times a second, which adds ring-modulator-like overtones. It goes on with no key held.",
+      "env@init": "Each note’s loudness is multiplied by the envelope a second time, so it falls away faster.",
+      "env@vca.mode=\"kbrls\"": "Each note takes the envelope’s shape while its key is held, instead of staying at full level.",
+      "env@vca.mode=\"drone\"": "The envelope sets the loudness, so notes swell and fade even though the VCA is held open.",
+      "kbd@init": "Higher notes are louder. From middle C down the voltage is zero or less, so those notes are silent.",
+      "kbd2@init": "Higher notes are louder. From middle C down the voltage is zero or less, so those notes are silent."
+    }
+  }
 }

@@ -4304,7 +4304,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'mod',
         why: 'PINK into the attenuator, then OSC 2 FM: a little random pitch jitter. Cable Pink noise output to ATT input. Cable ATT output to OSC 2 FM input.',
         set: {
-          'att.amount': 0.3,
+          'att.amount': 0.2,
         },
         notes: {
           'att.amount': 'just enough to unsettle it.',
@@ -5033,10 +5033,10 @@ export const SOUNDS: SoundSpec[] = [
         module: 'mod',
         why: 'OSC 1 into the attenuator, then OSC 2 FM. Cable OSC 1 output to ATT input. Cable ATT output to OSC 2 FM input.',
         set: {
-          'att.amount': 1,
+          'att.amount': 0.7,
         },
         notes: {
-          'att.amount': 'a fifth of Oscillator 1: growl, not clang.',
+          'att.amount': 'a seventh of Oscillator 1: growl, not clang.',
         },
         cables: [
           ['j.osc1_out', 'j.att_in'],
@@ -5657,7 +5657,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'mod',
         why: 'ENV through the attenuator into OSC 2 FM. Cable ENV output to ATT input. Cable ATT output to OSC 2 FM input.',
         set: {
-          'att.amount': 0.4,
+          'att.amount': 0.3,
         },
         notes: {
           'att.amount': 'about a semitone sharp at the pluck.',
@@ -7052,7 +7052,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'osc',
         why: 'OSC 1 output into ATT input, and ATT output into OSC 2 FM. Cable OSC 1 output to ATT input. Cable ATT output to OSC 2 FM input.',
         set: {
-          'att.amount': 0.8,
+          'att.amount': 0.55,
         },
         notes: {
           'att.amount': 'a gentle depth, so the tone rings rather than clangs.',
@@ -9584,7 +9584,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 8.5,
-          'att.amount': 2,
+          'att.amount': 1.4,
         },
         notes: {
           'lfo.rate': 'about 300 Hz.',
@@ -12191,7 +12191,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'osc',
         why: 'OSC 1 output into ATT input, and ATT output into OSC 2 FM. Cable OSC 1 output to ATT input. Cable ATT output to OSC 2 FM input.',
         set: {
-          'att.amount': 1.2,
+          'att.amount': 0.85,
         },
         notes: {
           'att.amount': 'a light touch of audio-rate FM.',
@@ -14672,7 +14672,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Cross FM',
         module: 'osc',
-        why: 'OSC 1 output into OSC 2 FM. Cable OSC 1 output to OSC 2 FM input: Oscillator 1 bends Oscillator 2 an octave each way, hundreds of times a second.',
+        why: 'OSC 1 output into OSC 2 FM. Cable OSC 1 output to OSC 2 FM input: Oscillator 1 swings Oscillator 2’s frequency from nothing to an octave up, many times a cycle.',
         set: {},
         cables: [['j.osc1_out', 'j.osc2_fm']],
         listen: 'a clangy, metallic tone.',
@@ -14709,7 +14709,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         id: 'osc1.oct',
         try: 'Set to 8’',
-        hear: 'A one-to-one ratio: a hollow, reedy tone.',
+        hear: 'A two-to-three ratio: a lower, rougher clang.',
       },
       {
         id: 'osc1.wave',
