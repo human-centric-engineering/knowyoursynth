@@ -985,6 +985,8 @@ function createVoice(
   let retrigFlag = false;
   /** A key was struck since the DFAM's core last ran, legato or not: the EDGE's MIDI note fires its bus every time. */
   let keyStrike = false;
+  /** An `awake` voice told to panic: shut, and at rest, until its next note or settings, whatever its drone or cables say. */
+  let resting = false;
   /** A note started on this sample (the envelopes' retrigger), kept for `mix.vpm`'s internal envelope. */
   let noteHit = false;
   // EngineParams `acid` (TB-303): whether the note playing is accented, and the accent sweep circuit's capacitor
@@ -1784,6 +1786,7 @@ function createVoice(
   function panic() {
     held.length = 0;
     gate = 0;
+    resting = !!P?.poly?.awake;
     solar.panic();
     dfam.panic();
     lab.panic();
@@ -1902,9 +1905,11 @@ function createVoice(
   function handle(m: VoiceMessage) {
     switch (m.type) {
       case 'params':
+        resting = false;
         setParams(m.p);
         break;
       case 'noteOn':
+        resting = false;
         noteOn(m.n, m.v);
         break;
       case 'noteOff':
@@ -3998,7 +4003,7 @@ function createVoice(
           (ex > 0 ? (Math.exp(2 * ex) - 1) / 6.389 : 0);
         // with a note's own envelope, the rest of the VCA's control (bias, cables, accent) for next sample's note levels
         if (pn) vcaRest = ga - envTerm;
-        ga = ga < 0 ? 0 : ga > 1.6 ? 1.6 : ga;
+        ga = ga < 0 || resting ? 0 : ga > 1.6 ? 1.6 : ga;
         if (vcaLaw) ga = vcaGainAt(vcaLaw, ga);
         vcaGain += (ga - vcaGain) * vcaC;
         let y = ev(DI.vcaIn) * vcaGain;
@@ -4204,6 +4209,7 @@ function createVoice(
   /** Nothing held, the loudness envelope finished and the VCA shut: the voice is silent until its next note. */
   const idle = () =>
     !P ||
+    (resting && vcaGain < 1e-6) ||
     // the Labyrinth's own envelopes and VCAs make its sound: the fixed voice's envelope and vcaGain never move on it
     (P.labyrinth
       ? held.length === 0 && !lab.busy()
@@ -4680,6 +4686,8 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       // and the voices a bigger synth before it left would drone along with it
       voices.length = Math.min(voices.length, n * st);
       lfo3Phased.length = voices.length;
+      // the panel's lamps and meters follow a voice that is still there
+      if (lead >= voices.length) lead = 0;
       voice(0);
     }
     if (!(p.arp && p.arp.on) && arpRun) arpStop();

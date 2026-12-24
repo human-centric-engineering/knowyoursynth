@@ -982,9 +982,16 @@ function quietText(def: SynthDef, p: StoryParams): string {
     : 'No oscillator or noise is reaching the output as it is patched. Check the cables and the switches on its way out.';
 }
 
-/** What reaches oscillator `i`'s own pitch input: on the Matriarch, the last PITCH IN cabled at or before it as well. */
+/**
+ * What reaches oscillator `i`'s own pitch input: on the Matriarch, the last PITCH IN cabled at or before it as well. A
+ * steady voltage at Oscillator 2's linear FM input is told in semitones; one that moves counts as far as it goes up.
+ */
 function ownPitch(p: StoryParams, i: number): Map<string, number> {
   const all = volts(p, `pitch${i + 1}`);
+  if (i === 1)
+    volts(p, 'linFm2').forEach((x, src) =>
+      all.set(src, (all.get(src) ?? 0) + 12 * Math.log2(Math.max(1 + x, 1e-3)))
+    );
   if (!p.matriarch) return all;
   for (let k = i + 1; k > 0; k--) {
     if (!Object.keys(p.cables).some((c) => c.endsWith(`>mtPitch${k}`))) continue;

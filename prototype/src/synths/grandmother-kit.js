@@ -16,6 +16,11 @@ export const LIN_FM_DOES =
 
 /** What a cable into Oscillator 2's linear FM input sounds like. The input passes steady voltages too. */
 export function linFmHear(_v, x) {
+  // a synced oscillator keeps its master's pitch, so what is slow enough to follow sweeps its tone
+  if (x.synced && !['none', 'audio', 'fast', 'noise'].includes(x.kind))
+    return x.kind === 'env'
+      ? 'Oscillator 2 is hard-synced, so its pitch cannot move. The envelope sweeps its tone instead, the tearing sync sweep.'
+      : `Oscillator 2 is hard-synced, so its pitch cannot move. ${cap(x.src)} moves its tone instead.`;
   switch (x.kind) {
     case 'none':
       return null;

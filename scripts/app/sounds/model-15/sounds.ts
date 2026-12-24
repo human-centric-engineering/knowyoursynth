@@ -9758,8 +9758,8 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['seq', 'ambient-techno', 'pulse', 'self-playing'],
     level: 2,
     blurb:
-      'A soft, steady pulse of fifths, plucked by itself in eighth notes from the first key, under a slow drift of notes.',
-    how: 'A square LFO into ENV TRIG plays the envelope over and over without the keys, in eighth notes at the phrase’s tempo. GATE into LFO TRIG restarts the LFO when a key goes down, so the pulse starts exactly with the first key. The keys now only choose the pitch, slowly, while the LFO keeps time.',
+      'A soft, steady pulse of fifths, plucked by itself in eighth notes, under a slow drift of notes.',
+    how: 'A square LFO into ENV TRIG plays the envelope over and over without the keys, in eighth notes at the phrase’s tempo. GATE into LFO TRIG restarts the LFO when a key goes down, so the pulse falls in step with it. The keys now only choose the pitch, slowly, while the LFO keeps time.',
     bpm: 100,
     riff: [
       [0, 45, 15.8],
@@ -9796,7 +9796,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Self-playing pulse',
         module: 'env',
-        why: 'LFO output into ENV TRIG; GATE output into LFO TRIG. Cable LFO output to ENV TRIG input: the LFO plays the envelope. Cable GATE output to LFO TRIG input: the pulse starts with the key.',
+        why: 'LFO output into ENV TRIG; GATE output into LFO TRIG. Cable LFO output to ENV TRIG input: the LFO plays the envelope. Cable GATE output to LFO TRIG input: the pulse falls in step with the key.',
         set: {
           'lfo.wave': 'square',
           'lfo.rate': 3.9,
@@ -12760,7 +12760,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 3,
     blurb:
       'A crisp snare drum playing single hits and quick rolls, the longer the key is held the longer the roll.',
-    how: 'A snare is noise with a short body. Here the keys do not hit the drum, they hold the sticks: VCA MODE RELEASE opens the loudness while a key is down, and a square LFO into ENV TRIG fires the envelope about fourteen times a second, each fire flicking the filter open on the noise: one stroke. GATE into LFO TRIG restarts the LFO with each key, so a tap is a single hit and a held key is a roll.',
+    how: 'A snare is noise with a short body. Here the keys do not hit the drum, they hold the sticks: GATE into VCA CV opens the loudness only while a key is down, and a square LFO into ENV TRIG fires the envelope about fourteen times a second, each fire flicking the filter open on the noise: one stroke. MULTI 2 splits GATE, and its other copy into LFO TRIG restarts the LFO with each key, so a tap is a single hit and a held key is a roll.',
     bpm: 104,
     riff: [
       [0.5, 62, 0.06],
@@ -12811,7 +12811,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sticks',
         module: 'env',
-        why: 'VCA MODE RELEASE; LFO output into ENV TRIG; GATE output into LFO TRIG. Cable LFO output to ENV TRIG input: the LFO plays the strokes. Cable GATE output to LFO TRIG input: each key starts on a stroke.',
+        why: 'VCA MODE RELEASE; LFO output into ENV TRIG; GATE output through MULTI 2 into LFO TRIG and VCA CV. Cable LFO output to ENV TRIG input: the LFO plays the strokes. Cable GATE output to MULTI 2 input. Cable MULTI 2 copy (2) to LFO TRIG input: each key starts on a stroke. Cable MULTI 2 copy (3) to VCA CV input: no key, no sound.',
         set: {
           'vca.mode': 'release',
           'lfo.wave': 'square',
@@ -12821,18 +12821,20 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'lfo.rate': 'about fourteen strokes a second.',
-          'env.release': 'the drum’s tail after the sticks stop.',
+          'env.release': 'the tail of each stroke.',
         },
         cables: [
           ['j.lfo_out', 'j.env_trig'],
-          ['j.gate_out', 'j.lfo_trig'],
+          ['j.gate_out', 'j.m2a'],
+          ['j.m2b', 'j.lfo_trig'],
+          ['j.m2c', 'j.vca_cv'],
         ],
         listen: 'taps for single hits, held keys for rolls.',
       },
     ],
     context: {
       'lfo.rate': 'In this sound: how fast the roll is.',
-      'vca.mode': 'In this sound: the keys hold the sticks.',
+      'vca.mode': 'In this sound: RELEASE gives each stroke its full level.',
       'mix.1': 'In this sound: the drum shell.',
     },
     tweaks: [
@@ -13064,7 +13066,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['perc', 'clap', 'house', 'noise'],
     level: 3,
     blurb: 'A snappy hand clap on two and four, its several quick slaps smeared into one.',
-    how: 'A clap is several hands hitting a few milliseconds apart. A square LFO at about eighty cycles a second fires the envelope, and each fire flicks the filter open on the noise: a burst of tiny slaps. VCA MODE RELEASE lets the key set how long it lasts, and the slaps blur into a clap’s tail as the release fades. GATE into LFO TRIG starts every clap on a slap.',
+    how: 'A clap is several hands hitting a few milliseconds apart. A square LFO at about eighty cycles a second fires the envelope, and each fire flicks the filter open on the noise: a burst of tiny slaps. MULTI 2 splits GATE: one copy into VCA CV lets the key set how long the clap lasts, the other into LFO TRIG starts every clap on a slap. VCA MODE RELEASE smears the slaps into one, and the spring gives the tail.',
     bpm: 122,
     riff: [
       [1, 60, 0.08],
@@ -13094,7 +13096,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slaps',
         module: 'env',
-        why: 'A filter snapped open by a tiny envelope; LFO output into ENV TRIG; GATE output into LFO TRIG. Cable LFO output to ENV TRIG input. Cable GATE output to LFO TRIG input.',
+        why: 'A filter snapped open by a tiny envelope; LFO output into ENV TRIG; GATE output through MULTI 2 into LFO TRIG and VCA CV. Cable LFO output to ENV TRIG input. Cable GATE output to MULTI 2 input. Cable MULTI 2 copy (2) to LFO TRIG input. Cable MULTI 2 copy (3) to VCA CV input: the sound stops with the key.',
         set: {
           'vcf.cutoff': 4,
           'vcf.res': 2,
@@ -13110,7 +13112,9 @@ export const SOUNDS: SoundSpec[] = [
         },
         cables: [
           ['j.lfo_out', 'j.env_trig'],
-          ['j.gate_out', 'j.lfo_trig'],
+          ['j.gate_out', 'j.m2a'],
+          ['j.m2b', 'j.lfo_trig'],
+          ['j.m2c', 'j.vca_cv'],
         ],
         listen: 'a buzzing burst of tiny slaps.',
       },
@@ -13129,7 +13133,7 @@ export const SOUNDS: SoundSpec[] = [
     ],
     context: {
       'lfo.rate': 'In this sound: how tight the flam is.',
-      'env.release': 'In this sound: the tail.',
+      'env.release': 'In this sound: how far the slaps blur together.',
       'hpf.cutoff': 'In this sound: how thin the hands are.',
     },
     tweaks: [
@@ -13141,7 +13145,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         id: 'env.release',
         try: 'Raise to 5.5',
-        hear: 'A long, roomy clap.',
+        hear: 'The slaps smear into one burst.',
       },
       {
         id: 'hpf.cutoff',
@@ -14038,7 +14042,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['fx', 'insects', 'nature', 'self-playing'],
     level: 3,
     blurb: 'Crickets chirping on a summer night: short trills of high, buzzing pulses.',
-    how: 'A cricket chirp is a few very fast pulses of a high tone. VCA MODE RELEASE makes each chirp as long as the key; inside it, a square LFO at about thirty cycles a second fires the envelope, and each fire flicks a nearly closed filter open on a high triangle: one pulse of the wings.',
+    how: 'A cricket chirp is a few very fast pulses of a high tone. GATE into VCA CV makes each chirp as long as the key; inside it, a square LFO at about thirty cycles a second fires the envelope, and each fire flicks a nearly closed filter open on a high triangle: one pulse of the wings.',
     bpm: 100,
     riff: [
       [0, 98, 0.22],
@@ -14091,18 +14095,19 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Chirps',
         module: 'amp',
-        why: 'VCA MODE RELEASE, with a very short release.',
+        why: 'VCA MODE RELEASE, with a very short release; GATE output into VCA CV. Cable GATE output to VCA CV input: each chirp stops with its key.',
         set: {
           'vca.mode': 'release',
           'env.release': 2.5,
           'rev.mix': 4,
         },
+        cables: [['j.gate_out', 'j.vca_cv']],
         listen: 'short, trilling chirps in the dark.',
       },
     ],
     context: {
       'lfo.rate': 'In this sound: the wing speed.',
-      'vca.mode': 'In this sound: chirps as long as the keys.',
+      'vca.mode': 'In this sound: RELEASE gives each pulse its full level.',
       'osc1.oct': 'In this sound: how big the cricket is.',
     },
     tweaks: [
@@ -14325,7 +14330,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['fx', 'robot', 'sample-and-hold', 'radiophonic'],
     level: 3,
     blurb: 'A little robot chattering and burbling in random beeps whenever a key is held.',
-    how: 'The sample and hold picks a new random level on every LFO cycle. Through the attenuator into OSC 1 CV it throws Oscillator 1 to a new pitch each time, and the same square LFO into ENV TRIG fires the envelope, so each new pitch is its own blip through the filter. VCA MODE RELEASE lets the keys switch the chatter on and off, and GATE into LFO TRIG starts every phrase on a beep.',
+    how: 'The sample and hold picks a new random level on every LFO cycle. Through the attenuator into OSC 1 CV it throws Oscillator 1 to a new pitch each time, and the same square LFO into ENV TRIG fires the envelope, so each new pitch is its own blip through the filter. MULTI 2 splits GATE: one copy into VCA CV lets the keys switch the chatter on and off, the other into LFO TRIG starts every phrase on a beep.',
     bpm: 120,
     riff: [
       [0, 72, 1.8],
@@ -14363,7 +14368,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Blips',
         module: 'env',
-        why: 'LFO output into ENV TRIG; GATE output into LFO TRIG. Cable LFO output to ENV TRIG input. Cable GATE output to LFO TRIG input.',
+        why: 'LFO output into ENV TRIG; GATE output through MULTI 2 into LFO TRIG and VCA CV. Cable LFO output to ENV TRIG input. Cable GATE output to MULTI 2 input. Cable MULTI 2 copy (2) to LFO TRIG input. Cable MULTI 2 copy (3) to VCA CV input: the keys switch it on and off.',
         set: {
           'lfo.wave': 'square',
           'lfo.rate': 5.1,
@@ -14373,7 +14378,9 @@ export const SOUNDS: SoundSpec[] = [
         },
         cables: [
           ['j.lfo_out', 'j.env_trig'],
-          ['j.gate_out', 'j.lfo_trig'],
+          ['j.gate_out', 'j.m2a'],
+          ['j.m2b', 'j.lfo_trig'],
+          ['j.m2c', 'j.vca_cv'],
         ],
         listen: 'the tone blipping quickly.',
       },

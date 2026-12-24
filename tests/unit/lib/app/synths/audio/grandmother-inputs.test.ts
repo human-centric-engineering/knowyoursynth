@@ -13,6 +13,7 @@ import grandmother from '@/lib/app/synths/defs/grandmother';
 import model15 from '@/lib/app/synths/defs/model-15';
 import { explainCable } from '@/lib/app/synths/lib/explain';
 import { engineOf } from '@/lib/app/synths/lib/predict';
+import { waveStory } from '@/lib/app/synths/lib/wavestory';
 import {
   monoParams,
   render,
@@ -192,6 +193,75 @@ describe.each(CASES)('%s', (_name, c) => {
 
   const hear = (from: string, to: string, v: ControlValues = {}) =>
     explainCable(c.def, from, to, { ...c.def.init, [c.osc2]: 7, ...v }, [])?.hear;
+
+  it.each([
+    ['a drone', { 'vca.mode': c.drone }, []],
+    [
+      'an LFO in the trigger input',
+      { 'lfo.wave': 'square', 'lfo.rate': 6 },
+      [['j.lfo_out', c.trig]],
+    ],
+  ] as [string, ControlValues, [string, string][]][])(
+    'stops %s on a panic, until the next key',
+    (_what, v, cables) => {
+      // leaving the synth's page sends a panic and nothing after it, and the engine runs on
+      const p = settings(c.def, { ...v, 'env.sustain': 5 }, cables);
+      const { out } = render(p, {
+        len: SR * 3,
+        events: [press(0), [SR, { type: 'panic' }], press(SR * 2)],
+      });
+
+      expect(rms(out, SR / 2, SR * 0.9)).toBeGreaterThan(0.005);
+      expect(rms(out, SR * 1.2, SR * 1.9)).toBeLessThan(1e-6);
+      expect(rms(out, SR * 2.1)).toBeGreaterThan(0.005);
+    }
+  );
+
+  it('meters its drone after a synth with many voices', () => {
+    // Arrange: the last of four voices was the one the panel's lamps followed
+    const four = monoParams({ poly: { voices: 4, stack: 1, mono: false } });
+    const chord: Timed[] = [48, 52, 55, 60].map((n) => [0, { type: 'noteOn', n, v: 0.9 }]);
+    const p = settings(c.def, { 'vca.mode': c.drone });
+
+    // Act
+    const { events } = render(four, {
+      len: SR,
+      events: [...chord, [SR / 2, { type: 'params', p }]],
+    });
+
+    // Assert: the meter reads the voice that is sounding, its VCA open
+    expect(events.filter((e) => e.type === 'meter').at(-1)).toMatchObject({
+      amp: expect.closeTo(1, 1),
+    });
+  });
+
+  it('says a synced Oscillator 2 changes tone, not pitch', () => {
+    const synced = { 'osc2.sync': true };
+    expect(hear(c.env, 'j.osc2_fm')).toMatch(/swoops up/);
+    expect(hear(c.env, 'j.osc2_fm', synced)).toMatch(/hard-synced, so its pitch cannot move/);
+    expect(hear(c.kbd, 'j.osc2_fm', synced)).toMatch(/moves its tone instead/);
+    expect(hear('j.osc1_out', 'j.osc2_fm', synced)).toMatch(/^Linear FM/);
+  });
+
+  it('does not tell the scope both oscillators share a pitch while the FM input moves one', () => {
+    const v = {
+      ...c.def.init,
+      [c.osc1]: 7,
+      [c.osc2]: 7,
+      'osc1.oct': '8',
+      'osc2.oct': '8',
+      'osc2.freq': 0,
+      'att.amount': 2.5,
+    };
+    const story = (cables: { from: string; to: string }[]) =>
+      waveStory(c.def, v, cables, 0)
+        .stages.map((s) => s.text)
+        .join(' ');
+
+    expect(story([])).toMatch(/on the same pitch/);
+    expect(story([{ from: 'j.att_out', to: 'j.osc2_fm' }])).not.toMatch(/on the same pitch/);
+    expect(story([{ from: c.env, to: 'j.osc2_fm' }])).not.toMatch(/on the same pitch/);
+  });
 
   it('says how the keys and the envelope reach each input', () => {
     // the keyboard voltage is nothing at middle C, so it neither tracks nor opens the VCA below it

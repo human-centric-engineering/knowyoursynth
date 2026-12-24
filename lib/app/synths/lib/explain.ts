@@ -1949,7 +1949,9 @@ export function explainCable(
       'The LFO is not moving anything at the moment, so changing its speed makes no audible difference yet. Send the LFO to pitch, the filter or pulse width first.'
     );
   const widest = Math.max(0, ...live.map((l) => Math.abs(l.gain * jackAmt)));
-  const syncedOsc = /^(p|mtP)itch\d$/.test(bDest) ? ep.osc[Number(bDest.slice(-1)) - 1] : undefined;
+  const syncedOsc = /^((p|mtP)itch|linFm)\d$/.test(bDest)
+    ? ep.osc[Number(bDest.slice(-1)) - 1]
+    : undefined;
   const synced = !!syncedOsc && (syncedOsc.syncTo ?? -1) >= 0 && !((syncedOsc.syncWeak ?? 0) > 0);
   const viaAtt = live.some((l) => l.path.some((s) => /^(att|mtAtt)\d$/.test(s)));
   if (
