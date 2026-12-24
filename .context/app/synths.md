@@ -290,6 +290,7 @@ when absent**, added synth by synth:
 | Folder and filter, bit sequencers       | `labyrinth` (replaces the fixed voice; presses `LabyrinthPress`; meter `lab`)                                                                                                                                                                  | Moog Labyrinth              |
 | Four different channels, chained        | `channels` (`rest`, `assign`, `pairs`, `memory`, `pan`), and `chain` on each channel after the first (`sync`, `phase`, `fm`, `cut`); meter `chans` (stereo)                                                                                    | Vermona PERfourMER MKII     |
 | Folder, two filters, looping ASRs       | `proton` (after the fixed oscillators, in place of the mixer, filter and VCA); osc `waveScan.step` / `gain`; `scan` on `lfo` / `lfo2` with dests `lfoShape` / `lfo2Shape`; dest `lfo2Trig`                                                     | Behringer PROTON            |
+| Two ladders, stereo delay, note pairs   | `matriarch` (after the fixed oscillators, in place of the mixer, filter, VCA and delay; stereo, alone or as a one-voice `poly`); `oscAssign.pairs` / `reset`; `pwSplit: 'all'` with dest `pw4`; `lfo.stepHz`; signal `lfo2Sq`                  | Moog Matriarch              |
 
 `channels` runs up to four whole voices, each with its own settings: the top-level params are the first and
 `channels.rest` the others. Each one's level is its `vca.gain`, `pan` places it, and `volume` is the master. A channel's
@@ -331,6 +332,16 @@ no new names. Its own `ptn*` destinations have no built-in normals: a definition
 `filter`, `noise.level`, `ext.level` and `vca` do nothing to its sound; `proton.noise` and `proton.ext` go straight into
 both filters. `ptnMod1` / `ptnMod2` take a source at full scale, since `vcf[n].mod` is the depth and `link` is worked
 out in the core. `audio/proton-core.ts` lists what the spec leaves open and the app chose.
+`matriarch` keeps the fixed voice's oscillators, noise, LFOs, `env1` / `env2` and utilities too, and puts after them a
+mixer whose channels drive, two 24 dB ladders (`mode`: high-pass into low-pass, a low-pass a side, or high-pass plus
+low-pass), two VCAs (`vca`: Envelope 2, one envelope a side, or a drone), two delays (`pingPong` crosses their feedback)
+and three attenuators that invert. It writes the voice's `mixer`, `vcf1` and `vcf2`, and the middle of its two sides to
+`vca` and `out`; it reads `envAmt` and `cutoff`, which move both filters. A definition's `normals` name every audio
+input's and attenuator's source, and follow the filter mode: in series `mtVcf2In` ← `vcf1` and both VCAs ← `vcf2`, in
+stereo `mtVca1In` ← `vcf1`, in parallel both VCAs ← `mtSum`. The chained jacks (`mtPitch1`–`4`, `mtCut1` / `2`, `mtFb1` / `2`)
+take none: a cable reaches the later ones up to the next cable. A cable at `gate1` / `gate2` takes the keyboard off that
+envelope and lets its attack finish, so `mtEnd1` / `mtEnd2` (high once an envelope is done) can loop it. The voice
+exists from the first params, so a drone sounds before a key. `audio/matriarch-core.ts` lists what the app chose.
 RESET, NEXT and TRIGGER are not settings: a `button` with `press` (and `ui: true`) holds no value, and each click sends
 the engine a `{ type: 'press', name }` message. A press carried in the settings would fire again whenever a sound
 loads, an undo lands or a lane moves the panel.
@@ -342,7 +353,7 @@ its own disc and the meter reports it under that number. A `common` LFO keeps on
 for every voice of a poly synth (the wrapper hands it to a voice on each note), and its sample and hold
 gives every voice the same value; `keySync` and `lfoTrig` are ignored on it, and nothing should route to `lfoRate`. `lfo.maxHz` caps how fast a cable at `lfoRate` drives the LFO, `slew.range` stops a voltage where the knob it joins stops, `att1Add` makes `att1CV` add to attenuator 1's knob, and `kbdBend` bends signal `kbd` with the pitch wheel (the Mother-32 uses all four). A `lfo.trigPhase` puts the wave at that phase on a rise at `lfoTrig` (LFO 2 has its own), dest `cutoffLin` multiplies the cutoff by one plus what arrives, `filter.morph` goes on from high-pass at 1 to band-pass at 2, `trig.gateDip` drops signal `gate` for a sample when a key retriggers over a held one, and `vca.law` holds the amplifier’s sum at fully open and gives it a `linear`, `exp` or `toe` curve (the Dark Energys use all five). `pulse` makes signal `velp` (each note's
 velocity, dying away from its key) and `keyEnds` makes `kbdLo` / `kbdHi` (0 mid-keyboard,
-rising to 1 at each end). `fx`, `dual`, `chorus`, `tremolo` and `outAmps` make the synth
+rising to 1 at each end). `fx`, `dual`, `chorus`, `tremolo`, `matriarch` and `outAmps` make the synth
 stereo, and the sound-map probe renders it in stereo. A one-voice synth that needs the arpeggiator or chorus uses
 `poly: { voices: 1, stack: 1, mono: true }`. The app adds `cables` and `wheel` to the params
 after `toEngine()`; a definition never returns them.
