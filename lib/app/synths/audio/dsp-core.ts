@@ -1792,8 +1792,9 @@ function createVoice(
     lab.panic();
     ptn.panic();
     mtr.panic();
-    // its envelopes stop dead: a release would play on into the delays just emptied, to repeat for ever at high FEEDBACK
-    if (P?.matriarch)
+    // its envelopes stop dead: a release would play on into the delays just emptied, to repeat for ever at high FEEDBACK.
+    // A voice at rest does not run, so its release would wait, and sound when it is woken
+    if (P?.matriarch || resting)
       for (const e of env) {
         e.stage = 0;
         e.level = 0;

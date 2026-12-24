@@ -273,6 +273,8 @@ export class Engine {
       void resumed?.catch(() => {});
       return this.start();
     }
+    // `suspend` sent a panic, which puts an `awake` synth to rest until its next settings: a drone sounds again
+    if (this.lastParams) this.send({ type: 'params', p: this.lastParams });
     await resumed;
     return this.mode;
   }

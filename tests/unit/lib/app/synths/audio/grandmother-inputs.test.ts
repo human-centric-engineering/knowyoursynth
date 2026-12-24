@@ -217,6 +217,18 @@ describe.each(CASES)('%s', (_name, c) => {
     }
   );
 
+  it('does not play the rest of a note stopped by a panic when its settings next arrive', () => {
+    // a held note with a long release, a panic, and settings with no key down
+    const p = settings(c.def, { 'vca.mode': 'env', 'env.sustain': 10, 'env.release': 8 });
+    const { out } = render(p, {
+      len: SR * 2,
+      events: [press(0), [SR / 2, { type: 'panic' }], [SR, { type: 'params', p }]],
+    });
+
+    expect(rms(out, SR / 4, SR * 0.45)).toBeGreaterThan(0.01);
+    expect(rms(out, SR * 0.75)).toBeLessThan(1e-6);
+  });
+
   it('meters its drone after a synth with many voices', () => {
     // Arrange: the last of four voices was the one the panel's lamps followed
     const four = monoParams({ poly: { voices: 4, stack: 1, mono: false } });

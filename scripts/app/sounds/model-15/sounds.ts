@@ -3642,7 +3642,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['seq', 'berlin-school', 'ratchet', 'patched'],
     level: 3,
     blurb: 'A sequence where every step fires twice in quick succession, a stuttering ratchet.',
-    how: 'A cable from the LFO into ENV TRIG lets the LFO’s square fire the envelope in place of the keys, about twice per arpeggio step. A second cable, GATE into LFO TRIG, restarts the LFO with every step so the double hits stay locked to the pattern.',
+    how: 'A cable from the LFO into ENV TRIG lets the LFO’s square fire the envelope in place of the keys, about twice per arpeggio step. A second cable, GATE into LFO TRIG, restarts the LFO with every step so the double hits stay locked to the pattern. The LFO does not wait for the keys: let the chord go and the last note goes on ratcheting.',
     bpm: 98,
     riff: [
       [0, 45, 15.8],
@@ -5812,7 +5812,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['lead', 'synth-pop', 'stutter', 'patched'],
     level: 3,
     blurb: 'A pulsing pop lead whose long notes stutter in sixteenths by themselves.',
-    how: 'The LFO’s square goes into ENV TRIG, so it fires the envelope over and over, about eight times a second, whether or not a key is new. A second cable, GATE into LFO TRIG, starts that pulse afresh with each new note so it lines up with the melody. Long notes become a pulsing stream.',
+    how: 'The LFO’s square goes into ENV TRIG, so it fires the envelope over and over, about eight times a second, whether or not a key is new. MULTI 2 splits GATE: one copy into LFO TRIG starts that pulse afresh with each new note so it lines up with the melody, the other into VCA CV stops it when the key is let go. Long notes become a pulsing stream.',
     bpm: 117,
     riff: [
       [0, 73, 1.9],
@@ -5851,7 +5851,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The LFO plays the envelope',
         module: 'mod',
-        why: 'LFO square into ENV TRIG; GATE into LFO TRIG. Cable LFO output to ENV TRIG input: the LFO fires the envelope. Cable GATE output to LFO TRIG input: each new note restarts the LFO.',
+        why: 'LFO square into ENV TRIG; GATE through MULTI 2 into LFO TRIG and VCA CV. Cable LFO output to ENV TRIG input: the LFO fires the envelope. Cable GATE output to MULTI 2 input. Cable MULTI 2 copy (2) to LFO TRIG input: each new note restarts the LFO. Cable MULTI 2 copy (3) to VCA CV input: the pulse stops with the key.',
         set: {
           'lfo.wave': 'square',
           'lfo.rate': 4.8,
@@ -5862,7 +5862,9 @@ export const SOUNDS: SoundSpec[] = [
         },
         cables: [
           ['j.lfo_out', 'j.env_trig'],
-          ['j.gate_out', 'j.lfo_trig'],
+          ['j.gate_out', 'j.m2a'],
+          ['j.m2b', 'j.lfo_trig'],
+          ['j.m2c', 'j.vca_cv'],
         ],
         listen: 'each held note pulsing in sixteenths, a heartbeat under the melody.',
       },
