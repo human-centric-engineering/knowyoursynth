@@ -590,7 +590,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['brass', 'lead', '70s'],
     level: 2,
     blurb: 'A firm, warm brass tone that brightens as it speaks.',
-    how: 'A brass note gets brighter as it gets louder. Here two envelopes do that together: the ADSR brings the loudness up, and the AD, on HOLD ON, opens the filter and keeps it there until you let go. A trace of the ADSR on the pitch makes the note settle upwards into tune.',
+    how: 'A brass note gets brighter as it gets louder. Here two envelopes do that together: the ADSR brings the loudness up, and the AD, on HOLD ON, opens the filter and keeps it there until you let go. A trace of vibrato from the slow oscillator keeps a held note alive.',
     bpm: 100,
     riff: [
       [0, 53, 0.7],

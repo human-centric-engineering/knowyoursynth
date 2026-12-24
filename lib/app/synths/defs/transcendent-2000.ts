@@ -236,7 +236,8 @@ jack('j.pedal', 0, 'VCF FOOT PEDAL', {
 });
 jack('j.ext_vc', 1, 'EXT VC IN', {
   dir: 'in',
-  dest: 'pitchAll',
+  // the oscillator itself: `pitchAll` misses it while CONTROL on OSC takes it off the keyboard
+  dest: 'pitch1',
   amt: 12,
   add: true,
   name: 'EXT VC IN',

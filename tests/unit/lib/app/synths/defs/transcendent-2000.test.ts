@@ -11,7 +11,13 @@ import { describe, expect, it } from 'vitest';
 import type { CablePair, ControlValues, EngineParams } from '@/lib/app/synths/contract';
 import t2000 from '@/lib/app/synths/defs/transcendent-2000';
 import { engineOf } from '@/lib/app/synths/lib/predict';
-import { allFinite, render, rms, type Timed } from '@/tests/unit/lib/app/synths/audio/render';
+import {
+  allFinite,
+  render,
+  rms,
+  sameSamples,
+  type Timed,
+} from '@/tests/unit/lib/app/synths/audio/render';
 
 const SR = 48000;
 const on = (n: number, at = 0): Timed => [at, { type: 'noteOn', n, v: 0.8 }];
@@ -290,7 +296,7 @@ describe('Transcendent 2000 envelopes', () => {
 describe('Transcendent 2000 sockets', () => {
   it('takes one volt per octave at EXT VC IN and a quarter of an octave at the pedal', () => {
     expect(t2000.jacks.find((j) => j.id === 'j.ext_vc')).toMatchObject({
-      dest: 'pitchAll',
+      dest: 'pitch1',
       amt: 12,
       add: true,
     });
@@ -299,6 +305,13 @@ describe('Transcendent 2000 sockets', () => {
       amt: 0.25,
       add: true,
     });
+  });
+
+  it.each(['kb', 'osc'])('moves the pitch from EXT VC IN with CONTROL on %s', (control) => {
+    const set = { ...TONE, 'ksh.control': control, 'lfo.speed': 10 };
+    const dry = play(set);
+    const cabled = play(set, [on(60)], SR, [['j.high_out', 'j.ext_vc']]);
+    expect(sameSamples(cabled, dry)).toBe(false);
   });
 
   it('hears VCF AUDIO IN only with a cable in it', () => {
