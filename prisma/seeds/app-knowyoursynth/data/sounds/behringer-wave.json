@@ -72,10 +72,9 @@
         {
           "title": "Round off the top",
           "module": "filter",
-          "why": "A little less cutoff takes the hardness off the brightest waves.\n- Group A VCF Cutoff 8 · 5.0 kHz\n- MASTER VOLUME 9: the table’s waves are quieter than the plain saw\n- Listen for: the same sweep, less brittle.",
+          "why": "A little less cutoff takes the hardness off the brightest waves.\n- Group A VCF Cutoff 8 · 5.0 kHz\n- Listen for: the same sweep, less brittle.",
           "set": {
-            "a.cutoff": 8,
-            "out.volume": 9
+            "a.cutoff": 8
           }
         }
       ],
@@ -352,12 +351,11 @@
         {
           "title": "Soften the edges",
           "module": "env",
-          "why": "Fade in and out, and take off the top.\n- Group A Env 2 Attack 6.8 · 520 ms\n- Group A Env 2 Release 7.2 · 2.0 s\n- Group A VCF Cutoff 7.2 · 2.9 kHz\n- Group A Env 2 to Loudness 7.4: four doubled voices are loud, so ease them back\n- Listen for: chords that swell and overlap.",
+          "why": "Fade in and out, and take off the top.\n- Group A Env 2 Attack 6.8 · 520 ms\n- Group A Env 2 Release 7.2 · 2.0 s\n- Group A VCF Cutoff 7.2 · 2.9 kHz\n- Listen for: chords that swell and overlap.",
           "set": {
             "a.e2a": 6.8,
             "a.e2r": 7.2,
-            "a.cutoff": 7.2,
-            "a.level": 7.4
+            "a.cutoff": 7.2
           }
         }
       ],
@@ -852,7 +850,7 @@
         {
           "title": "Choose the string table",
           "module": "osc",
-          "why": "Past the middle, where it is full.\n- Display page Program\n- Group A Wavetable (WAVE) 28 PhaseString Ensemble\n- Group A Waves Osc 34\n- Listen for: a thin, reedy section.",
+          "why": "Past the middle, where it is full.\n- Display page Program\n- Group A Wavetable (WAVE) 28 PhaseString Ensemble\n- Group A Waves Osc 34\n- Listen for: a hollow, chorused tone.",
           "set": {
             "ui.page": "program",
             "a.table": 28,
@@ -883,11 +881,12 @@
         {
           "title": "Bow it",
           "module": "env",
-          "why": "A slow start and a long release.\n- Group A Env 2 Attack 6.2 · 300 ms\n- Group A Env 2 Release 6.8 · 1.4 s\n- Group A VCF Cutoff 7 · 2.5 kHz\n- Listen for: a section playing long bows.",
+          "why": "A slow start and a long release.\n- Group A Env 2 Attack 6.2 · 300 ms\n- Group A Env 2 Release 6.8 · 1.4 s\n- Group A VCF Cutoff 7 · 2.5 kHz\n- Group A Env 2 to Loudness 7.8: four doubled voices are loud, so ease them back\n- Listen for: a section playing long bows.",
           "set": {
             "a.e2a": 6.2,
             "a.e2r": 6.8,
-            "a.cutoff": 7
+            "a.cutoff": 7,
+            "a.level": 7.8
           }
         }
       ],
@@ -992,14 +991,15 @@
         {
           "title": "Shape the swell",
           "module": "env",
-          "why": "Just slow enough to hear it open.\n- Group A Env 1 Attack 3.6 · 28 ms\n- Group A Env 1 Decay 6.4 · 1.0 s\n- Group A Env 1 Sustain 5\n- Group A Env 1 Release 4.4 · 190 ms\n- Group A Env 2 Attack 2 · 6 ms\n- Group A Env 2 Release 4.4 · 190 ms\n- Listen for: stabs with a breath at the front.",
+          "why": "Just slow enough to hear it open. Ease the level back, as the chords are loud once the filter opens.\n- Group A Env 1 Attack 3.6 · 28 ms\n- Group A Env 1 Decay 6.4 · 1.0 s\n- Group A Env 1 Sustain 5\n- Group A Env 1 Release 4.4 · 190 ms\n- Group A Env 2 Attack 2 · 6 ms\n- Group A Env 2 Release 4.4 · 190 ms\n- Group A Env 2 to Loudness 7\n- Listen for: stabs with a breath at the front.",
           "set": {
             "a.e1a": 3.6,
             "a.e1d": 6.4,
             "a.e1s": 5,
             "a.e1r": 4.4,
             "a.e2a": 2,
-            "a.e2r": 4.4
+            "a.e2r": 4.4,
+            "a.level": 7
           }
         }
       ],

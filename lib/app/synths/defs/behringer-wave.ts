@@ -15,12 +15,10 @@
  * that its menus can be read and set. The DISPLAY-SELECT buttons turn its pages, as they do on the hardware; REST/TIE
  * (SETTINGS with SHIFT) opens the sequencer's. The view opens with the digital half under the analogue one (`compact`).
  *
- * Engine notes. Each oscillator is the macro oscillator's wave bank (`mix.macro`, model `bank`). Its first 30 tables,
- * the Protein's, line up slot for slot with the WAVE's 30 factory tables by name (ElectricP, Robotic and StrongHrm are
- * 19, 20 and 21 in both), so table n here is table n there. They are reasoned from their names: neither maker publishes
- * the data. Waves 0–59 are the position in the table and 60–63 the plain saw, pulse, square and triangle that end every
- * PPG table. EG 1 is the engine's `env1`, EG 2 `env2` and EG 3 `env3`. The low-pass is the ladder, for a clone of the
- * SSM2044, four poles.
+ * Engine notes. Each oscillator is the macro oscillator's wave bank (`mix.macro`, model `bank`). The factory tables'
+ * data is not published, so each of the 30 plays the bank table whose idea is nearest its name (`TABLES`). Waves 0–59
+ * are the position in the table and 60–63 the plain saw, pulse, square and triangle that end every PPG table. EG 1 is
+ * the engine's `env1`, EG 2 `env2` and EG 3 `env3`. The low-pass is the ladder, for a clone of the SSM2044, four poles.
  *
  * The spec gives no envelope times, cutoff range, detune in cents, sweep depths or what most of the numbered menu
  * settings do step by step (`not_in_source`), so those are this app's choices, set where they are used.
@@ -89,8 +87,11 @@ const DETU = [0, 0.03, 0.06, 0.11, 0.18, 5, 12, 24, -12, -24];
 const KW_STEPS = [0, 4, 12, 24, 36, 48, 60, 72];
 /** KF 0–7: key tracking of the cutoff, about 100 % at 3 and 200 % at 7 (the spec). */
 const KF_TRACK = [0, 0.33, 0.67, 1, 1.25, 1.5, 1.75, 2];
-/** KL 0–7: louder up the keyboard at 0–3, equal at 4, louder down it at 5–7 (the spec): a share per octave. */
-const klSlope = (n: number): number => (4 - n) * 0.08;
+/**
+ * KL 0–7: louder up the keyboard at 0–3, equal at 4, louder down it at 5–7 (the spec): a share per octave, small enough
+ * that the lowest keys with ML's dip on top still come to about nothing, not below it.
+ */
+const klSlope = (n: number): number => (4 - n) * 0.045;
 /** The LFO on the waves with the wheel all the way up (MW 1), steps either way. */
 const MW_WHEEL_LFO = 24;
 /** MW 3–9: the LFO on the waves, steps either way, rising with the setting. */
@@ -103,7 +104,7 @@ const mfLfo = (n: number): number => (n < 4 ? 0 : (n - 3) * 0.5);
 /** MO and MS: vibrato with the wheel all the way up, in semitones either way. */
 const VIBRATO = 1;
 /** ML on: the tremolo's depth, as a share of the loudness. */
-const TREMOLO = 0.5;
+const TREMOLO = 0.45;
 /** VF low, medium and high: octaves of cutoff at full velocity. VL: the share of the loudness velocity sets. */
 const VF_OCT: Record<string, number> = { off: 0, low: 1, medium: 2, high: 3.5 };
 const VL_SHARE: Record<string, number> = { off: 0, low: 0.35, medium: 0.65, high: 1 };
@@ -845,38 +846,38 @@ const menu = (
 const opts = (names: string[]): ControlOption[] =>
   names.map((label, v) => ({ v, label: `${v} ${label}` }));
 
-/** The 30 factory wavetables, by the spec's names. */
+/** The 30 factory wavetables, by the spec's names, each with the wave bank's table (`WAVEBANK`) nearest its idea. */
 const TABLES = [
-  'Harmonic Bliss',
-  'Harmonic Bliss2',
-  'Bells',
-  'WindSweep ResoFlute',
-  'Churchy',
-  'Harmonic MixBlend',
-  'WoodwindSweep ResoVibe',
-  'SylvanSweep ResoWind',
-  'PercuStrings',
-  'VoxEnsemble',
-  'Reso',
-  'Chiaroscuro',
-  'SweepingHigh',
-  'HarmonicStrike',
-  'OrganicRegisters',
-  'HarmonicSaw Accordionizer',
-  'SweepFrenzy',
-  'Spectrum Shift',
-  'Harmonic Sweep Oscillation',
-  'ElectricP',
-  'Robotic',
-  'StrongHrm',
-  'EchoScape Spectrum',
-  'HighHarmonic Emphasis',
-  'Organic Ascend Sweep',
-  'EchoColor Spectrum Shift',
-  'BrassForm SawVariants',
-  'VoxForm',
-  'PhaseString Ensemble',
-  'PulseShift Modulation',
+  { name: 'Harmonic Bliss', bank: 0 }, // a resonance over a saw
+  { name: 'Harmonic Bliss2', bank: 1 }, // the same, narrower, over a square
+  { name: 'Bells', bank: 4 }, // a bell’s sparse partials
+  { name: 'WindSweep ResoFlute', bank: 11 }, // a breathy band moving up
+  { name: 'Churchy', bank: 61 }, // a church organ’s full drawbars
+  { name: 'Harmonic MixBlend', bank: 17 }, // a crossfade between two spectra
+  { name: 'WoodwindSweep ResoVibe', bank: 3 }, // odd harmonics, as a clarinet’s, opening
+  { name: 'SylvanSweep ResoWind', bank: 10 }, // a high-passed resonance
+  { name: 'PercuStrings', bank: 47 }, // a plucked string
+  { name: 'VoxEnsemble', bank: 56 }, // a voice through a, o and u
+  { name: 'Reso', bank: 58 }, // a wide resonance
+  { name: 'Chiaroscuro', bank: 6 }, // dark to bright
+  { name: 'SweepingHigh', bank: 12 }, // a cluster of high harmonics climbing
+  { name: 'HarmonicStrike', bank: 2 }, // a struck bar
+  { name: 'OrganicRegisters', bank: 14 }, // drawbars, flute to full
+  { name: 'HarmonicSaw Accordionizer', bank: 15 }, // a square turning into a saw
+  { name: 'SweepFrenzy', bank: 34 }, // a sync sweep
+  { name: 'Spectrum Shift', bank: 52 }, // a journey through spectra
+  { name: 'Harmonic Sweep Oscillation', bank: 9 }, // harmonics added one at a time
+  { name: 'ElectricP', bank: 19 }, // a fundamental and its tine
+  { name: 'Robotic', bank: 20 }, // a chopped sine
+  { name: 'StrongHrm', bank: 21 }, // every third harmonic, rising
+  { name: 'EchoScape Spectrum', bank: 25 }, // a click and its echo
+  { name: 'HighHarmonic Emphasis', bank: 31 }, // a square losing its lows
+  { name: 'Organic Ascend Sweep', bank: 50 }, // one harmonic climbing
+  { name: 'EchoColor Spectrum Shift', bank: 53 }, // a second journey through spectra
+  { name: 'BrassForm SawVariants', bank: 7 }, // a soft saw growing brighter
+  { name: 'VoxForm', bank: 27 }, // the five vowels
+  { name: 'PhaseString Ensemble', bank: 63 }, // two saws drifting in phase
+  { name: 'PulseShift Modulation', bank: 5 }, // a pulse narrowing
 ];
 /** Where the keyboard splits until it is moved: middle C. */
 const SPLIT_AT = 60;
@@ -936,11 +937,11 @@ for (const g of GROUPS) {
   const at = { show: shown(g) };
   menu('program', `${g}.table`, 'WAVE', 0, 0, 2, {
     kind: 'enum',
-    options: TABLES.map((t, i) => ({ v: i, label: `${String(i).padStart(2, '0')} ${t}` })),
+    options: TABLES.map((t, i) => ({ v: i, label: `${String(i).padStart(2, '0')} ${t.name}` })),
     def: 0,
     module: 'osc',
     name: `${G} Wavetable (WAVE)`,
-    help: 'The wavetable both oscillators read: a row of 64 single-cycle waves that WAVES-OSC and WAVES-SUB pick from. These are the 30 factory tables. Their waves are reasoned from the tables’ names, so they share each one’s idea, not its exact sound. The hardware also takes user wavetables and short samples (transients), which are not modelled.',
+    help: 'The wavetable both oscillators read: a row of 64 single-cycle waves that WAVES-OSC and WAVES-SUB pick from. These are the 30 factory tables. Behringer does not publish their waves, so each plays waves chosen to fit its name: the same idea, not the exact sound. The hardware also takes user wavetables and short samples (transients), which are not modelled.',
     ...at,
   });
   // Digital
@@ -1419,7 +1420,10 @@ function waveAt(
       moves: false,
     };
   return {
-    macro: { ...plain(clamp(Math.round(table), 0, 29)), timbre: clamp(pos(n + shift), 0, 1) },
+    macro: {
+      ...plain((TABLES[Math.round(table)] ?? TABLES[0]).bank),
+      timbre: clamp(pos(n + shift), 0, 1),
+    },
     moves: true,
   };
 }
@@ -1502,14 +1506,17 @@ function groupVoice(
   if (mf === 2) route('wheel', 'cutoff', MF_WHEEL_OCT);
   if (mf === 3) route('wheel', 'res', 0.9);
   route('lfo', 'cutoff', mfLfo(mf));
+  // the bend is a route, so that it adds to KF and the envelope before the cutoff meets its top
+  if (to.filter) route('one', 'cutoff', bend / 12);
   route('vel', 'cutoff', VF_OCT[String(v[`${g}.vf`])] ?? 0);
 
-  // ── loudness: each a share of what envelope 2 gives, so none opens a note it has shut ──
-  if (on('ml')) route('lfo', 'amp', TREMOLO, 'env2');
+  // ── loudness: ML and KL multiply the signal into the VCA, so they neither open a shut note nor silence a soft one;
+  // velocity takes a share of envelope 2 ──
+  if (on('ml')) route('od', 'vcaIn', TREMOLO, 'lfo');
   const vl = VL_SHARE[String(v[`${g}.vl`])] ?? 0;
   route('env2', 'amp', -vl);
   route('env2', 'amp', vl, 'vel');
-  route('kbd', 'amp', klSlope(n('kl')), 'env2');
+  route('od', 'vcaIn', klSlope(n('kl')), 'kbd');
 
   return {
     osc: oscs,
@@ -1519,7 +1526,7 @@ function groupVoice(
     filter: {
       type: 'ladder',
       mode: 'lp',
-      cutoff: clamp(cutoffHz(n('cutoff')) * Math.pow(2, to.filter ? bend / 12 : 0), 20, 20000),
+      cutoff: cutoffHz(n('cutoff')),
       res: 1.05 * (clamp(n('res'), 0, 10) / 10),
       envAmt: ENV1_VCF_OCT * (clamp(n('env1Vcf'), 0, 10) / 10),
       envSrc: 'env1',
@@ -1537,7 +1544,7 @@ function groupVoice(
       s: clamp(n('e2s'), 0, 10) / 10,
       r: fallTime(n('e2r')),
     },
-    // attack and decay only: letting go changes nothing about how it falls
+    // attack and decay only: the release falls as the decay does, so letting go changes only an attack still rising
     env3: { a: attackTime(n('e3a')), d: fallTime(n('e3d')), s: 0, r: fallTime(n('e3d')) },
     vca: { envSrc: 'env2', bias: 0, gain: level10(n('level'), 1) * gain },
     lfo: {
@@ -1567,7 +1574,8 @@ const KEYB: { poly: PolyParams; plays: 'one' | 'both' | 'split' | 'a'; low?: num
   { plays: 'split', poly: { voices: 5, stack: 1, mono: false }, low: 4 },
   { plays: 'split', poly: { voices: 8, stack: 1, mono: false }, low: 7 },
   { plays: 'split', poly: { voices: 8, stack: 1, mono: false }, low: 1 },
-  { plays: 'split', poly: { voices: 2, stack: 1, mono: false }, low: 1 },
+  // both sides mono: each keeps its own held keys, and goes back to one when a later key is let go
+  { plays: 'split', poly: { voices: 1, stack: 1, mono: true } },
   { plays: 'a', poly: { voices: 8, stack: 1, mono: false } },
 ];
 
@@ -1648,7 +1656,7 @@ const behringerWave: SynthDef & { version: number } = {
       {
         title: 'The main oscillator on its plain saw',
         module: 'osc',
-        why: 'On the Digital page set SW to 3, which switches the sub oscillator off, and leave MW, KW and everything else there at 0 (KL at 4). On the Tuning page every value is 0. Any wavetable will do, since wave 60 is a plain sawtooth in all of them: the buzzy wave with every harmonic. ENV 1 → WAVES fully down keeps it still.',
+        why: 'On the Digital page set SW to 3, which switches the sub oscillator off, leave BD at 1, UW at 2 and KL at 4, and set everything else there to 0, with BI at two semitones. On the Tuning page every value is 0. Any wavetable will do, since wave 60 is a plain sawtooth in all of them: the buzzy wave with every harmonic. ENV 1 → WAVES fully down keeps it still.',
         controls: ['a.wave', 'a.subWave', 'a.env1Wave'],
       },
       {

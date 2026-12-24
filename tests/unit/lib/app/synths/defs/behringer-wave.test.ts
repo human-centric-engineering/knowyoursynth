@@ -11,6 +11,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ControlValues, EngineContext, EngineRoute } from '@/lib/app/synths/contract';
 import wave from '@/lib/app/synths/defs/behringer-wave';
+import type { SynthMessage } from '@/lib/app/synths/audio/dsp-core';
 import { render, rms } from '@/tests/unit/lib/app/synths/audio/render';
 
 const run = (set: ControlValues = {}, ctx: Partial<EngineContext> = {}) =>
@@ -164,15 +165,15 @@ describe('WAVE modulation menus', () => {
   });
 
   it('KL favours high notes below 4 and low ones above it', () => {
-    const at = (kl: number) => amounts(run({ 'a.kl': kl }).routes, 'kbd', 'amp', 'env2');
-    expect(at(0)[0]).toBeCloseTo(0.32, 12);
+    const at = (kl: number) => amounts(run({ 'a.kl': kl }).routes, 'od', 'vcaIn', 'kbd');
+    expect(at(0)[0]).toBeCloseTo(0.18, 12);
     expect(at(4)).toEqual([]);
-    expect(at(7)[0]).toBeCloseTo(-0.24, 12);
+    expect(at(7)[0]).toBeCloseTo(-0.135, 12);
   });
 
-  it('ML is tremolo, scaled by envelope 2', () => {
+  it('ML is tremolo, multiplying the signal', () => {
     expect(run({ 'a.ml': 'on' }).routes).toEqual([
-      { src: 'lfo', dst: 'amp', amt: 0.5, by: 'env2' },
+      { src: 'od', dst: 'vcaIn', amt: 0.45, by: 'lfo' },
     ]);
   });
 
@@ -212,10 +213,12 @@ describe('WAVE modulation menus', () => {
     expect(semis(1)).toEqual([-12, -12]);
     expect(semis(4)).toEqual([0, -12]);
     expect(semis(2)).toEqual([0, 0]);
-    expect(at(2).filter.cutoff).toBeCloseTo(10000, 6);
+    // a route, so the cutoff at its top still opens a filter that key tracking pulls down
+    expect(at(2).filter.cutoff).toBeCloseTo(20000, 6);
+    expect(amounts(at(2).routes, 'one', 'cutoff')).toEqual([-1]);
     expect(at(3).osc.map((o) => o.macro?.timbre)).toEqual([8 / 59, 18 / 59]);
     expect(semis(5)).toEqual([-12, -12]);
-    expect(at(5).filter.cutoff).toBeCloseTo(10000, 6);
+    expect(amounts(at(5).routes, 'one', 'cutoff')).toEqual([-1]);
   });
 
   it('BI stepped bends an octave a semitone at a time', () => {
@@ -272,12 +275,27 @@ describe('WAVE groups and KEYB', () => {
     [5, 5, 4],
     [6, 8, 7],
     [7, 8, 1],
-    [8, 2, 1],
   ])('KEYB %i splits %i voices, %i of them to B below SPLT', (keyb, voices, low) => {
     const p = run({ ...B, 'kbd.keyb': keyb, 'kbd.splt': 55 });
     expect(p.poly?.voices).toBe(voices);
     expect(p.layer).toMatchObject({ split: 55, voices: low });
     expect(p.layer?.osc[0].macro?.table).toBe(65);
+  });
+
+  it('KEYB 8 gives each side one voice, which goes back to a key still held', () => {
+    const p = run({ ...B, 'kbd.keyb': 8 });
+    expect(p.poly).toEqual({ voices: 1, stack: 1, mono: true });
+    expect(p.layer?.split).toBe(60);
+    const on = (n: number): SynthMessage => ({ type: 'noteOn', n, v: 0.9 });
+    const { out } = render(p, {
+      len: 48000,
+      events: [
+        [0, on(72)],
+        [9600, on(74)],
+        [19200, { type: 'noteOff', n: 74 }],
+      ],
+    });
+    expect(rms(out, 38400)).toBeGreaterThan(0.02);
   });
 
   it('KEYB 9 plays A alone, B waiting on a CV', () => {
@@ -305,6 +323,12 @@ describe('WAVE arpeggiators', () => {
 });
 
 describe('WAVE sound', () => {
+  it('keeps a soft low note sounding with KL, VL and ML at their most', () => {
+    const p = run({ 'a.kl': 0, 'a.vl': 'high', 'a.ml': 'on' });
+    const { out } = render(p, { len: 24000, events: [[0, { type: 'noteOn', n: 36, v: 0.5 }]] });
+    expect(rms(out)).toBeGreaterThan(0.005);
+  });
+
   it('sounds at init, and is silent with ENV 2 → LOUDNESS down', () => {
     expect(rms(render(run()).out)).toBeGreaterThan(0.02);
     expect(rms(render(run({ 'a.level': 0 })).out)).toBeLessThan(1e-4);

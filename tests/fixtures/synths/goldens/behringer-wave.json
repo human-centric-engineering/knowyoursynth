@@ -1395,10 +1395,9 @@
         "split": 60,
         "trig": { "drone": false, "repeat": false, "retrig": true },
         "tune": 0,
-        "vca": { "bias": 0, "envSrc": "env2", "gain": 1 },
-        "voices": 1
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 1 }
       },
-      "poly": { "mono": false, "stack": 1, "voices": 2 }
+      "poly": { "mono": true, "stack": 1, "voices": 1 }
     },
     "kbd.keyb=9": {},
     "kbd.splt=24": {},
@@ -1609,13 +1608,13 @@
         "type": "ladder"
       }
     },
-    "a.kl=0": { "routes": [{ "amt": 0.32, "by": "env2", "dst": "amp", "src": "kbd" }] },
-    "a.kl=1": { "routes": [{ "amt": 0.24, "by": "env2", "dst": "amp", "src": "kbd" }] },
-    "a.kl=2": { "routes": [{ "amt": 0.16, "by": "env2", "dst": "amp", "src": "kbd" }] },
-    "a.kl=3": { "routes": [{ "amt": 0.08, "by": "env2", "dst": "amp", "src": "kbd" }] },
-    "a.kl=5": { "routes": [{ "amt": -0.08, "by": "env2", "dst": "amp", "src": "kbd" }] },
-    "a.kl=6": { "routes": [{ "amt": -0.16, "by": "env2", "dst": "amp", "src": "kbd" }] },
-    "a.kl=7": { "routes": [{ "amt": -0.24, "by": "env2", "dst": "amp", "src": "kbd" }] },
+    "a.kl=0": { "routes": [{ "amt": 0.18, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "a.kl=1": { "routes": [{ "amt": 0.135, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "a.kl=2": { "routes": [{ "amt": 0.09, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "a.kl=3": { "routes": [{ "amt": 0.045, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "a.kl=5": { "routes": [{ "amt": -0.045, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "a.kl=6": { "routes": [{ "amt": -0.09, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "a.kl=7": { "routes": [{ "amt": -0.135, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
     "a.mw=1": {},
     "a.mw=2": {},
     "a.mw=3": {},
@@ -1634,7 +1633,7 @@
     "a.mf=7": { "routes": [{ "amt": 2, "dst": "cutoff", "src": "lfo" }] },
     "a.mf=8": { "routes": [{ "amt": 2.5, "dst": "cutoff", "src": "lfo" }] },
     "a.mf=9": { "routes": [{ "amt": 3, "dst": "cutoff", "src": "lfo" }] },
-    "a.ml=\"on\"": { "routes": [{ "amt": 0.5, "by": "env2", "dst": "amp", "src": "lfo" }] },
+    "a.ml=\"on\"": { "routes": [{ "amt": 0.45, "by": "lfo", "dst": "vcaIn", "src": "od" }] },
     "a.uw=0": {},
     "a.uw=1": {},
     "a.bd=0": {},
@@ -3038,10 +3037,9 @@
         "split": 60,
         "trig": { "drone": false, "repeat": false, "retrig": true },
         "tune": 0,
-        "vca": { "bias": 0, "envSrc": "env2", "gain": 1 },
-        "voices": 1
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 1 }
       },
-      "poly": { "mono": false, "stack": 1, "voices": 2 }
+      "poly": { "mono": true, "stack": 1, "voices": 1 }
     },
     "patched:* kbd.keyb=9": {},
     "patched:* kbd.splt=24": {},
@@ -3252,13 +3250,13 @@
         "type": "ladder"
       }
     },
-    "patched:* a.kl=0": { "routes": [{ "amt": 0.32, "by": "env2", "dst": "amp", "src": "kbd" }] },
-    "patched:* a.kl=1": { "routes": [{ "amt": 0.24, "by": "env2", "dst": "amp", "src": "kbd" }] },
-    "patched:* a.kl=2": { "routes": [{ "amt": 0.16, "by": "env2", "dst": "amp", "src": "kbd" }] },
-    "patched:* a.kl=3": { "routes": [{ "amt": 0.08, "by": "env2", "dst": "amp", "src": "kbd" }] },
-    "patched:* a.kl=5": { "routes": [{ "amt": -0.08, "by": "env2", "dst": "amp", "src": "kbd" }] },
-    "patched:* a.kl=6": { "routes": [{ "amt": -0.16, "by": "env2", "dst": "amp", "src": "kbd" }] },
-    "patched:* a.kl=7": { "routes": [{ "amt": -0.24, "by": "env2", "dst": "amp", "src": "kbd" }] },
+    "patched:* a.kl=0": { "routes": [{ "amt": 0.18, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "patched:* a.kl=1": { "routes": [{ "amt": 0.135, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "patched:* a.kl=2": { "routes": [{ "amt": 0.09, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "patched:* a.kl=3": { "routes": [{ "amt": 0.045, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "patched:* a.kl=5": { "routes": [{ "amt": -0.045, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "patched:* a.kl=6": { "routes": [{ "amt": -0.09, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
+    "patched:* a.kl=7": { "routes": [{ "amt": -0.135, "by": "kbd", "dst": "vcaIn", "src": "od" }] },
     "patched:* a.mw=1": {},
     "patched:* a.mw=2": {},
     "patched:* a.mw=3": {},
@@ -3278,7 +3276,7 @@
     "patched:* a.mf=8": { "routes": [{ "amt": 2.5, "dst": "cutoff", "src": "lfo" }] },
     "patched:* a.mf=9": { "routes": [{ "amt": 3, "dst": "cutoff", "src": "lfo" }] },
     "patched:* a.ml=\"on\"": {
-      "routes": [{ "amt": 0.5, "by": "env2", "dst": "amp", "src": "lfo" }]
+      "routes": [{ "amt": 0.45, "by": "lfo", "dst": "vcaIn", "src": "od" }]
     },
     "patched:* a.uw=0": {},
     "patched:* a.uw=1": {},
