@@ -875,7 +875,7 @@ function shapeText(def: SynthDef, p: StoryParams): string {
   const parts = src.map((s) => `${s.name} is ${list(s.words)}`);
   const mixedIn = src.every((s) => !s.direct);
   const bits: string[] = [];
-  const multiplied = p.matriarch ? mtRings(def, p, src) : null;
+  const multiplied = p.matriarch ? mtRings(p, src) : null;
   if (multiplied) bits.push(multiplied);
   else if (src.length === 1)
     bits.push(
@@ -1422,7 +1422,7 @@ const mtPatchedIn = (p: StoryParams, on: Set<string>): string[] => {
   ];
 };
 /** Two of its oscillators multiplied in an attenuator, when no other is heard beside them. */
-function mtRings(def: SynthDef, p: StoryParams, src: Source[]): string | null {
+function mtRings(p: StoryParams, src: Source[]): string | null {
   const [a, b] = src;
   if (src.length !== 2) return null;
   for (const n of [1, 2, 3]) {
