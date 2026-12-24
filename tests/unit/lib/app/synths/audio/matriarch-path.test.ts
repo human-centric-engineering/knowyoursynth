@@ -530,7 +530,7 @@ describe('in the voice', () => {
   });
 
   it('loops an envelope patched from its ENV END to its TRIGGER IN, without a key', () => {
-    const loop = [{ src: 'mtEnd2', dst: 'gate2', amt: 1 }];
+    const loop = [{ src: 'mtEnd2', dst: 'gate2', amt: 1, add: false }];
     const env2 = { a: 0.05, d: 0.05, s: 1, r: 0.05 };
     const p = synth({}, { env2 }, loop);
     const { out } = render(p, { events: [], len: SR * 2 });
@@ -569,9 +569,9 @@ describe('in the voice', () => {
         { vca: 'drone', mix: { osc: [0, 0, 0, 0], noise: 0, ext: 0 } },
         { lfo, lfo2: { rate: 5, mix: { tri: 1 } } },
         [
-          { src: 'one', dst: 'mtMix1', amt: 1 },
-          { src, dst: 'mtVcf1In', amt: 0.3 },
-          { src, dst: 'mtVcf2In', amt: 0.3 },
+          { src: 'one', dst: 'mtMix1', amt: 1, add: false },
+          { src, dst: 'mtVcf1In', amt: 0.3, add: false },
+          { src, dst: 'mtVcf2In', amt: 0.3, add: false },
         ]
       );
       const { out } = render(p, { events: [], len: 24000 });
