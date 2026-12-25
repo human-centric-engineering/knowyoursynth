@@ -1097,16 +1097,16 @@ function Synth({
     );
   };
   useEffect(() => {
-    // From `lg` up, with a pointer or a touch screen: the lesson card is over the panel either way, and a press
-    // elsewhere puts it away.
+    // From `lg` up: a press elsewhere puts the strip away.
     if (!designOpen || small) return undefined;
     // It goes as the press ends: the panel takes the strip's room, and would leave what is being pressed behind.
     let pressing: (() => void) | null = null;
     const onDown = (e: PointerEvent) => {
       const t = e.target;
       if (!(t instanceof Element)) return;
-      // The strip handles its own presses (its tab, its head, its chapters), and the lesson card is the lesson's.
-      if (t.closest('.kys-design, .kys-card')) return;
+      // The strip handles its own presses (its tab, its head, its chapters), the lesson card is the lesson's, and what
+      // stands in the strip's head (Unplug all cables, a view's legend) is pressed there.
+      if (t.closest('.kys-design, .kys-card, .kys-strip-tools')) return;
       // Once a chapter is chosen the lesson is being followed, and putting the drawer away takes its card with it
       // (t-205): then only its tab or its head does, whatever is pressed meanwhile (the keys, Play, a dialog over the
       // page). Before, a press anywhere else is other work, and puts it away.
@@ -4282,6 +4282,7 @@ function Synth({
                                     engine.send({ type: 'press', name });
                                   }}
                                   design={detail.synth.design}
+                                  boxRings={!small}
                                 />
                                 {guide && !small && (
                                   <div

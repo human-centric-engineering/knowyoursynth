@@ -81,6 +81,8 @@ const tweakBadges = (p: Preset): string[] => [...new Set(p.tweaks.map((t) => t.i
 const EDGE = 8;
 /** How much of a dragged card stays on screen at the bottom: the header and a little of the body, in px. */
 const KEEP = 120;
+/** How far the pointer goes before a docked card is lifted off, in px: a press on its header that slips leaves it. */
+const LIFT = 4;
 /** The smallest the card can be sized to, in px: room for the header's title and a few lines of the lesson. */
 const MIN_W = 280;
 const MIN_H = 180;
@@ -197,7 +199,13 @@ export function LessonCard({
   const ref = useRef<HTMLElement | null>(null);
   // Where the card has been dragged to, or `null` while it is docked at its side.
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
-  const drag = useRef<{ id: number; dx: number; dy: number; w: number } | null>(null);
+  const drag = useRef<{
+    id: number;
+    dx: number;
+    dy: number;
+    w: number;
+    from: { x: number; y: number } | null;
+  } | null>(null);
   // The size the card has been given by its grip, or `null` for the stylesheet's.
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   const sizing = useRef<{
@@ -221,6 +229,39 @@ export function LessonCard({
     () => (step != null && step >= 0 ? presetState(def, preset, step).values : undefined),
     [def, preset, step]
   );
+
+  // What the text says of each move goes under it in the list, rather than being said twice.
+  const said = useMemo(
+    () => (current ? stepNotes(def, current, stepValues ?? {}) : null),
+    [def, current, stepValues]
+  );
+
+  // The text is often longer than the card: its foot fades while there is more under it, and it can then be reached and
+  // scrolled from the keyboard. A new step starts from its top.
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+  const textRef = useRef<HTMLDivElement | null>(null);
+  const [scrolls, setScrolls] = useState(false);
+  const [more, setMore] = useState(false);
+  const measure = useCallback(() => {
+    const el = bodyRef.current;
+    if (!el) return;
+    const hidden = el.scrollHeight - el.clientHeight;
+    setScrolls(hidden > 1);
+    setMore(hidden - el.scrollTop > 1);
+  }, []);
+  useLayoutEffect(() => {
+    measure();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(measure);
+    if (bodyRef.current) ro.observe(bodyRef.current);
+    if (textRef.current) ro.observe(textRef.current);
+    return () => ro.disconnect();
+  }, [measure]);
+  const presetId = preset?.id;
+  useLayoutEffect(() => {
+    if (bodyRef.current) bodyRef.current.scrollTop = 0;
+    measure();
+  }, [measure, section, presetId, step]);
 
   // The panel's numbers follow the card: the step's moves, or, with the finished sound on, the tweaks' controls. Step 0
   // sets the whole patch, so it has no moves to number.
@@ -324,13 +365,21 @@ export function LessonCard({
     const el = ref.current;
     if (!el || e.button !== 0 || (e.target as Element).closest('button')) return;
     const r = el.getBoundingClientRect();
-    drag.current = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width };
+    drag.current = {
+      id: e.pointerId,
+      dx: e.clientX - r.left,
+      dy: e.clientY - r.top,
+      w: r.width,
+      from: pos ? null : { x: e.clientX, y: e.clientY },
+    };
     e.currentTarget.setPointerCapture?.(e.pointerId);
     e.preventDefault();
   };
   const onDragMove = (e: ReactPointerEvent<HTMLElement>) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
+    if (d.from && Math.hypot(e.clientX - d.from.x, e.clientY - d.from.y) < LIFT) return;
+    d.from = null;
     setPos(clampPos(e.clientX - d.dx, e.clientY - d.dy, d.w));
   };
   const onDragEnd = (e: ReactPointerEvent<HTMLElement>) => {
@@ -449,14 +498,12 @@ export function LessonCard({
         </button>
       </>
     );
-  } else if (current && step != null) {
+  } else if (current && said && step != null) {
     const m = moduleOf(current.module);
     const cm = controlMap(def);
     const jm = jackMap(def);
     const moves = stepBadges(current);
     const values = stepValues;
-    // What the text says of each move goes under it in the list, rather than being said twice.
-    const said = stepNotes(def, current, values ?? {});
     const cable = ([a, b]: readonly [string, string], verb: 'Unplug' | 'Cable') => {
       const from = jm[a];
       const to = jm[b];
@@ -748,10 +795,14 @@ export function LessonCard({
       {/* The lesson is announced as it moves on; the inspector changes on every hover and drag, and
       is not. */}
       <div
+        ref={bodyRef}
         className="kys-card-body kys-scroll"
+        data-more={more || undefined}
         aria-live={section === 'build' ? 'polite' : undefined}
+        {...(scrolls && { tabIndex: 0, role: 'group', 'aria-labelledby': 'kys-card-h' })}
+        onScroll={measure}
       >
-        {body}
+        <div ref={textRef}>{body}</div>
       </div>
       {foot && <footer className="kys-card-foot">{foot}</footer>}
       <button

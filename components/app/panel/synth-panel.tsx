@@ -140,6 +140,8 @@ export interface SynthPanelProps {
   onPress?: (press: SynthPress) => void;
   /** D11. Default `neutral`: faithful needs a recorded approval. */
   design?: PanelDesign;
+  /** A lit rocker, slide switch or button is ringed in a box: the player's frame. Elsewhere it is a circle. */
+  boxRings?: boolean;
 }
 
 type PressEvent = MouseEvent<SVGElement> | KeyboardEvent<SVGElement> | PointerEvent<SVGElement>;
@@ -211,6 +213,7 @@ export function SynthPanel({
   onNote,
   onPress,
   design = 'neutral',
+  boxRings = false,
 }: SynthPanelProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const dragRef = useRef<PlugDrag | null>(null); // the plug being dragged: { i, end, x0, y0, moved, snap }
@@ -242,8 +245,9 @@ export function SynthPanel({
       panelFill: outline ? PAPER : theme.panel,
       // `Object.hasOwn`: a printed string is never taken for an inherited member of the table
       tr: table ? (s) => (Object.hasOwn(table, s) ? table[s] : s) : undefined,
+      boxRings,
     }),
-    [outline, theme, table]
+    [outline, theme, table, boxRings]
   );
   const jackById = useMemo(() => Object.fromEntries(def.jacks.map((j) => [j.id, j])), [def]);
   // A control the lanes hold is turned from the value it draws: the change goes to the panel's own value instead.

@@ -3,7 +3,7 @@
 // Layers drawn over the faceplate: the Areas view, the search spotlight and the magnifier.
 //
 // Transliterated from the prototype file `prototype/src/panel/layers.jsx` (decision D3): same layers, same order, same drawing.
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent, FocusEvent, MouseEvent, RefObject } from 'react';
 import {
   badgeStore,
@@ -38,6 +38,7 @@ import {
   markBox,
   panelPrint,
   placeBadges,
+  printBoxes,
   veilDepth,
 } from '@/components/app/panel/lesson-focus';
 import { INK, MarkCircle, PAPER, knobRim, polar, valueAngle } from '@/components/app/panel/parts';
@@ -267,9 +268,15 @@ const OUTLINE_DEPTH = veilDepth([[INK, PAPER]], PAPER_VEIL);
 /**
  * The open lesson step's sections left bright and outlined, and the rest of the panel dimmed (t-458): over the controls,
  * under the cables. A marked part that reaches past its section's edge is left bright too. The veil is as deep as the
- * print on this panel can take and still be read.
+ * print on this panel can take and still be read. Kept while a knob is turned: nothing in it follows the values.
  */
-export function LessonDim({ def, outline }: { def: SynthDef; outline: boolean }) {
+export const LessonDim = memo(function LessonDim({
+  def,
+  outline,
+}: {
+  def: SynthDef;
+  outline: boolean;
+}) {
   const areas = useLessonAreas(def);
   const marked = useStore(badgeStore);
   const { view } = def;
@@ -328,7 +335,7 @@ export function LessonDim({ def, outline }: { def: SynthDef; outline: boolean })
       ))}
     </g>
   );
-}
+});
 
 /**
  * Spotlight: dims the panel except for the thing the search — or the orientation tour — is pointing at, and
@@ -687,25 +694,29 @@ function Badges({ def, values, ids }: { def: SynthDef; values: ControlValues; id
   // The move being made (`f-step-moves`): its badge is ringed while it is lit and turned.
   const moving = useStore(moveStore, (m) => m?.id ?? null);
   const ref = useRef<SVGGElement>(null);
-  const face = faceView(def) ?? { x: 0, w: def.view.w, h: def.view.h };
+  const face = useMemo(() => faceView(def), [def]);
   const units = useUnitsPerPx(ref, face.w) ?? 1.2;
   const { r, text } = ids.length > MANY ? SMALL_BADGE : BADGE;
-  const cm = controlMap(def);
-  const jm = jackMap(def);
-  const shown = ids.flatMap((id, i) => {
-    const c = cm[id];
-    const at = c ?? jm[id];
-    return at && (!c || isShown(c, values)) ? [{ id, n: i + 1, box: markBox(at) }] : [];
-  });
-  const others = def.controls.flatMap((c) =>
-    ids.includes(c.id) || !isShown(c, values) ? [] : [markBox(c)]
-  );
-  const spots = placeBadges(
-    shown.map((s) => s.box),
-    r * units,
-    face,
-    others
-  );
+  // Placed again only when what is on the panel changes, not for each value a turning knob passes.
+  const hidden = def.controls
+    .filter((c) => !isShown(c, values))
+    .map((c) => c.id)
+    .join('|');
+  const print = useMemo(() => printBoxes(def), [def]);
+  const { shown, spots } = useMemo(() => {
+    const away = new Set(hidden.split('|'));
+    const cm = controlMap(def);
+    const jm = jackMap(def);
+    const marked = ids.flatMap((id, i) => {
+      const at = cm[id] ?? jm[id];
+      return at && !away.has(id) ? [{ id, n: i + 1, box: markBox(at) }] : [];
+    });
+    const others = def.controls.flatMap((c) =>
+      ids.includes(c.id) || away.has(c.id) ? [] : [markBox(c)]
+    );
+    const boxes = marked.map((m) => m.box);
+    return { shown: marked, spots: placeBadges(boxes, r * units, face, others, print) };
+  }, [def, ids, hidden, face, r, units, print]);
   return (
     <g ref={ref} pointerEvents="none" className="kys-fade" data-testid="lesson-badges">
       {shown.map(({ id, n }, i) => {

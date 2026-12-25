@@ -206,7 +206,7 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   `data-near` on the dock, set without a render), but not while the panel is being worked (a drag, or a press or wheel
   on it in the last `PANEL_QUIET_MS`). A press on the tab opens the strip as the top of the deck (`data-open`, the
   page's `designOpen`), the panel giving it the room, and it stays up until its tab or its head is pressed. Before a
-  chapter has been chosen since it opened (`chapterChosen`), a press anywhere outside the strip and the lesson card puts
+  chapter has been chosen since it opened (`chapterChosen`), a press anywhere outside the strip, what stands in its head and the lesson card puts
   it away too; once one has, the lesson is being followed, and only its tab or head does. Below `lg` there is no tab and
   the strip is always in the dock's flow. Up, in the frame, the tab is the cross in the strip's head and the stage's foot
   closes up (`data-lesson` on the stage), so the strip lies between the panel and the keys and the panel gives it only
@@ -552,10 +552,14 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
 - **The card's list says each move once.** A step's `why` repeats its moves as lines of its own (`lesson-writer.ts`).
   `stepNotes` puts what such a line says of a control under that control's name and value in the list, and takes out
   "Listen for". A line that does not name one of the step's own controls and its value stays in the text as written.
+  Text longer than the card fades out at its foot until the end is reached, takes focus so the arrow keys scroll it, and
+  starts from its top at each step.
 - **A step marks its part of the panel and dims the rest** (t-458; `components/app/panel/lesson-focus.ts` works it out,
   `layers.tsx` draws it). Each control and jack the step moves is ringed (`MarkCircle`, `MarkRect`, `data-mark` with its
   id) and carries the number of its line in the card (`LessonBadges`, over the cables, the same size on the screen on
-  every panel). `placeBadges` stands a number on its ring's edge, clear of the other numbers and parts. The cable the
+  every panel). `placeBadges` stands a number on its ring's edge, clear of the other numbers and parts, and of the print where there is
+  a side without any (`printBoxes`). A rocker, slide switch or button is ringed in a box here (`boxRings`); on the phone
+  player, and wherever else the panel is drawn, in a circle. The cable the
   step plugs is outlined (`lessonCablesStore`) and the others fade; a pin has its hole ringed. `LessonDim` veils the
   panel outside the step's sections (`lessonAreaStore`), cut round any marked part that reaches past them. The veil is
   half dark at most, and less where some of the panel's print would fall under 3:1 (`veilDepth`: the CRAVE's is 0.38).

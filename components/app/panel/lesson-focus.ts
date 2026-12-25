@@ -108,10 +108,53 @@ export function markBox(p: Control | Jack): MarkBox {
   }
   const { w, h } = size(p);
   if (p.type === 'toggle') {
-    const r = Math.max(w, h) * 0.78;
+    // As far as its bat reaches past its nut.
+    const reach = (p.w / 2) * ((p.lean || 0.42) + 0.42);
+    const r = Math.max(Math.max(w, h) * 0.78, reach + 6);
     return { ...at, hw: r, hh: r, round: true };
   }
   return { ...at, hw: (w || 24) / 2 + 9, hh: (h || w || 24) / 2 + 9, round: false };
+}
+
+/** A capital's width in the panel's lettering, in its size. */
+const CAPITAL = 0.55;
+const LINE = 1.08;
+
+const textBox = (
+  text: string,
+  size: number,
+  x: number,
+  y: number,
+  anchor: 'middle' | 'start' | 'end' = 'middle'
+): MarkBox => {
+  const lines = text.split('\n');
+  const hw = (Math.max(...lines.map((l) => l.length)) * size * CAPITAL) / 2;
+  const hh = (lines.length * size * LINE) / 2;
+  const from = anchor === 'start' ? hw : anchor === 'end' ? -hw : 0;
+  // A line stands on its foot, and the others hang under it.
+  return { x: x + from, y: y - size * 0.8 + hh, hw, hh, round: false };
+};
+
+/** The boxes the panel's print takes, near enough: its legends, and the names beside its controls. */
+export function printBoxes(def: SynthDef): MarkBox[] {
+  const legends = def.decor.flatMap((d) =>
+    d.t === 'text' && !d.rotate ? [textBox(d.text, d.size ?? 17, d.x, d.y, d.anchor)] : []
+  );
+  const names = def.controls.flatMap((c) => {
+    if (!c.label || !c.labelPos || c.labelPos === 'none') return [];
+    const size = c.labelSize || (c.type === 'knob' ? 17 : 12);
+    const lines = c.label.split('\n').length;
+    const { x, y, hw, hh } = markBox(c);
+    const gap = c.labelGap || 0;
+    if (c.labelPos === 'top')
+      return [textBox(c.label, size, x, y - hh - gap - (lines - 1) * size * LINE)];
+    if (c.labelPos === 'bottom') return [textBox(c.label, size, x, y + hh + gap + size)];
+    const side = y + size * 0.35 - ((lines - 1) * size * LINE) / 2;
+    return c.labelPos === 'left'
+      ? [textBox(c.label, size, x - hw - gap, side, 'end')]
+      : [textBox(c.label, size, x + hw + gap, side, 'start')];
+  });
+  return [...legends, ...names];
 }
 
 export interface Spot {
@@ -140,13 +183,15 @@ const into = (s: Spot, r: number, b: MarkBox): number => {
 
 /**
  * Where each marked part's number stands: on the edge of its ring, on the side where it covers least of the other marked
- * parts, of the numbers before it and of the controls about it. `r` is a number's radius, and `view` the panel's face.
+ * parts, of the numbers before it, of the controls about it and of the print. `r` is a number's radius, and `view` the
+ * panel's face.
  */
 export function placeBadges(
   marked: readonly MarkBox[],
   r: number,
   view: { x: number; w: number; h: number },
-  others: readonly MarkBox[] = []
+  others: readonly MarkBox[] = [],
+  print: readonly MarkBox[] = []
 ): Spot[] {
   const placed: Spot[] = [];
   marked.forEach((b, i) => {
@@ -167,7 +212,8 @@ export function placeBadges(
       );
       const onMarked = marked.reduce((sum, m, j) => sum + (j === i ? 0 : into(s, r, m)), 0);
       const onOthers = others.reduce((sum, o) => sum + into(s, r, o), 0);
-      const cost = rank * r * 0.04 + onNumbers * 8 + onMarked * 2 + onOthers * 0.6;
+      const onPrint = print.reduce((sum, t) => sum + into(s, r, t), 0);
+      const cost = rank * r * 0.04 + onNumbers * 8 + onMarked * 2 + onOthers * 0.6 + onPrint * 1.2;
       if (cost < least) {
         least = cost;
         best = s;

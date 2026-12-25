@@ -116,6 +116,12 @@ describe('LessonCard dragging', () => {
     expect(card).not.toHaveAttribute('data-detached');
   });
 
+  it('stays docked for a press on its header that slips a little', () => {
+    const { card, head } = setup();
+    drag(head, [1000, 320], [1002, 322]);
+    expect(card).not.toHaveAttribute('data-detached');
+  });
+
   it('changes side from ⇆ while it is docked', () => {
     const { card, onSide } = setup();
     fireEvent.click(screen.getByRole('button', { name: 'Move the card to the left' }));
@@ -210,6 +216,61 @@ describe('LessonCard sizing (t-203)', () => {
     expect(room.style.getPropertyValue('--kys-card-set')).toBe('350px');
     cleanup();
     expect(room.style.getPropertyValue('--kys-card-set')).toBe('');
+  });
+});
+
+describe('LessonCard text longer than the card', () => {
+  const preset = defaultPatchSound(def);
+  const card = (step: number) => (
+    <LessonCard
+      def={def}
+      preset={preset}
+      step={step}
+      onStep={vi.fn()}
+      section="build"
+      onClose={vi.fn()}
+      side="right"
+      onSide={vi.fn()}
+      inspector={null}
+    />
+  );
+  const body = () => {
+    const el = document.querySelector<HTMLElement>('.kys-card-body');
+    if (!el) throw new Error('no body');
+    return el;
+  };
+  /** happy-dom lays nothing out: the text is `text` px tall in a body of 200. */
+  const tall = (text: number) => {
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(text);
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(200);
+  };
+  afterEach(() => vi.restoreAllMocks());
+
+  it('shows there is more until its end is reached, and takes focus to be scrolled by the keyboard', () => {
+    tall(500);
+    render(card(0));
+    expect(body()).toHaveAttribute('data-more');
+    expect(body()).toHaveAttribute('tabindex', '0');
+    body().scrollTop = 300;
+    fireEvent.scroll(body());
+    expect(body()).not.toHaveAttribute('data-more');
+    expect(body()).toHaveAttribute('tabindex', '0');
+  });
+
+  it('is no stop for the keyboard where it all fits', () => {
+    tall(200);
+    render(card(0));
+    expect(body()).not.toHaveAttribute('data-more');
+    expect(body()).not.toHaveAttribute('tabindex');
+  });
+
+  it('starts each step from its top', () => {
+    tall(500);
+    const { rerender } = render(card(0));
+    body().scrollTop = 300;
+    rerender(card(1));
+    expect(body().scrollTop).toBe(0);
+    expect(body()).toHaveAttribute('data-more');
   });
 });
 

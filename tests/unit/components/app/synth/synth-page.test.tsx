@@ -2410,6 +2410,22 @@ describe('SynthPage player', () => {
     expect(tab()).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('leaves the strip up for a press on what stands in its head (review of f-lesson-beside)', () => {
+    storeSession({
+      presetId: 'wobble',
+      step: null,
+      values: {},
+      cables: [['j.lfoTri', 'j.cutCv']],
+    });
+    page();
+    const tab = () => button('Learn sound design');
+    fireEvent.click(tab());
+    press(button('Unplug all cables'));
+    expect(tab()).toHaveAttribute('aria-expanded', 'true');
+    press(document.body);
+    expect(tab()).toHaveAttribute('aria-expanded', 'false');
+  });
+
   it('stands the lesson card in the panel’s room, and the strip at the top of the deck (t-457)', () => {
     twoSteps();
     const stage = () => player().querySelector('.kys-player-stage');

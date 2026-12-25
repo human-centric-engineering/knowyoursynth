@@ -19,6 +19,7 @@ import {
   markBox,
   panelPrint,
   placeBadges,
+  printBoxes,
   veilDepth,
   veiled,
   type MarkBox,
@@ -71,7 +72,11 @@ const card = (def: SynthDef, preset: Preset, step: number | null) => (
     inspector={null}
   />
 );
-const panel = (def: SynthDef, cables: PatchCable[] = [], over: { dimOn?: boolean } = {}) => (
+const panel = (
+  def: SynthDef,
+  cables: PatchCable[] = [],
+  over: { dimOn?: boolean; boxRings?: boolean } = {}
+) => (
   <SynthPanel
     def={def}
     values={def.init}
@@ -212,6 +217,21 @@ describe('the rest of the panel', () => {
   });
 });
 
+describe('a ring round a rocker', () => {
+  it("is a box in the player's frame, and the circle it was everywhere else, the phone's panel included", () => {
+    const def = defOf('model-d');
+    const rocker = def.controls.find((c) => c.type === 'rocker');
+    if (!rocker) throw new Error('the Model D has no rocker');
+    const ring = () => document.querySelector(`[data-mark="${rocker.id}"]`);
+    const plate = render(panel(def));
+    act(() => highlightStore.set([rocker.id]));
+    expect(ring()?.querySelector('circle')).not.toBeNull();
+    plate.rerender(panel(def, [], { boxRings: true }));
+    expect(ring()?.querySelector('circle')).toBeNull();
+    expect(ring()?.querySelector('rect')).not.toBeNull();
+  });
+});
+
 describe('the veil', () => {
   it.each(THREE)('keeps the print of the %s at 3:1 or better', (id) => {
     const prints = panelPrint(defOf(id));
@@ -255,6 +275,23 @@ describe('placeBadges', () => {
         expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(24);
     expect(spots[2].x).toBeLessThanOrEqual(988);
     expect(spots[2].y).toBeLessThanOrEqual(488);
+  });
+
+  it('keeps off the print beside a small switch where there is a clear side', () => {
+    // SUSTAIN over it, ON and OFF at its sides: only under it is free.
+    const def = defOf('crave');
+    const c = def.controls.find((x) => x.id === 'eg.sustain');
+    if (!c) throw new Error('the CRAVE has no SUSTAIN switch');
+    const r = 26;
+    const print = printBoxes(def);
+    const [s] = placeBadges([markBox(c)], r, { x: 0, ...def.view }, [], print);
+    expect(s.x).toBe(c.x);
+    expect(s.y).toBeGreaterThan(c.y);
+    for (const p of print) {
+      const dx = Math.max(0, Math.abs(s.x - p.x) - p.hw);
+      const dy = Math.max(0, Math.abs(s.y - p.y) - p.hh);
+      expect(Math.hypot(dx, dy)).toBeGreaterThan(r * 0.75);
+    }
   });
 
   it('has a box for every kind of part on every panel here', () => {

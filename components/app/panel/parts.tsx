@@ -68,6 +68,8 @@ export interface PanelCtx {
   panelFill: string;
   /** The panel switched to English: every printed string goes through it (`SynthDef.translation`). */
   tr?: (printed: string) => string;
+  /** A lit rocker, slide switch or button is ringed close, in a box, as the player's frame has it; else in a circle. */
+  boxRings?: boolean;
   /**
    * Drawn alone in the phone player's tray (`f-phone-player`), which scrolls with the page: a swipe over a control
    * must scroll, not turn it. A knob then turns by a sideways drag only, and a fader from its cap only.
@@ -3440,7 +3442,7 @@ export const Switch = memo(function Switch({
         extentTop={h / 2 + 9}
         extentBottom={c.labelPos === 'bottom' ? h / 2 + 4 : w / 2 + 8}
       />
-      {c.type === 'toggle' ? (
+      {c.type === 'toggle' || !ctx.boxRings ? (
         <Highlight c={c} r={Math.max(Math.max(w, h) * 0.78, reach + 6)} />
       ) : (
         <BoxHighlight
