@@ -1,8 +1,8 @@
+// @vitest-environment jsdom
+
 /**
  * The app's shared parts (`f-look-foundations` t-452): the states each can be in, and working each by keyboard. How
  * they look is `components/app/ui/ui.css`, checked at the end for its scope and its smallest target.
- *
- * @vitest-environment jsdom
  */
 
 import { readFileSync } from 'node:fs';

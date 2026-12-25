@@ -4,6 +4,9 @@
  * The player's header (`f-player-frame` t-453): what is in it for a guest and for someone signed in, and that the
  * theme, the account and the rest of the site are at most two presses away.
  *
+ * FORK NOTE: this reads the real `lib/app/public-nav.ts`, so the menu is checked against whatever that seam lists. A
+ * fork that changes the list needs no edit here; one that sets it back to `null` should pin a list of its own.
+ *
  * @see components/app/synth/player-header.tsx
  */
 
