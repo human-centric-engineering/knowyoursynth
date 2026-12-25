@@ -106,7 +106,7 @@ function StopBody({
 }: {
   def: SynthDef;
   stop: TourStop;
-  /** The synth has a routing, so Live signal and Signal diagram are on its rail. */
+  /** The synth has a routing, so Live signal and Signal are on its strip. */
   routed: boolean;
 }) {
   if (stop.kind === 'intro') {
@@ -154,11 +154,11 @@ function StopBody({
         <p className="text-[14.5px] leading-relaxed">{stop.lead}</p>
         <ul className="mt-3 flex list-disc flex-col gap-1.5 pl-5 text-[14.5px] leading-relaxed text-(--kys-muted)">
           <li>
-            <span className="text-(--kys-text)">Explain sections</span> puts this same tour on the
-            panel itself: point at any coloured region to read what it does.
+            <span className="text-(--kys-text)">Sections</span> puts this same tour on the panel
+            itself: point at any coloured region to read what it does.
           </li>
           <li>
-            <span className="text-(--kys-text)">Dim unused</span> darkens everything that is doing
+            <span className="text-(--kys-text)">In use</span> darkens everything that is doing
             nothing in the patch you have loaded, which is the fastest way to see a patch as a
             picture.
             {routed && (
@@ -166,14 +166,14 @@ function StopBody({
                 {' '}
                 <span className="text-(--kys-text)">Live signal</span> lights the parts it uses as
                 you play, with a line from each to the next, and{' '}
-                <span className="text-(--kys-text)">Signal diagram</span> turns the panel over to
-                show how its parts are wired.
+                <span className="text-(--kys-text)">Signal</span> turns the panel over to show how
+                its parts are wired.
               </>
             )}
           </li>
           <li>
-            <span className="text-(--kys-text)">Show sensitive controls</span> glows behind the
-            knobs that change this patch most, so you know which one to reach for first.
+            <span className="text-(--kys-text)">Sensitive</span> glows behind the knobs that change
+            this patch most, so you know which one to reach for first.
           </li>
           <li>
             The search box finds a control by what it does, so{' '}
@@ -181,8 +181,9 @@ function StopBody({
             it.
           </li>
           <li>
-            Pick a patch on the left and open <span className="text-(--kys-text)">Build it</span> to
-            put the panel together one module at a time.
+            Choose a patch beside Play, then open{' '}
+            <span className="text-(--kys-text)">Learn sound design</span> to put the panel together
+            one module at a time.
           </li>
         </ul>
       </>
@@ -225,7 +226,7 @@ export interface TourProps {
   def: SynthDef;
   /** The catalogue's "Unusual on…" notes: id → text. */
   notes: UnusualNotes;
-  /** The synth has a routing: its last stop names Live signal and Signal diagram, which only such a synth has. */
+  /** The synth has a routing: its last stop names Live signal and Signal, which only such a synth has. */
   routed: boolean;
   /** A stop has been gone to, the one showing included. */
   onStop?: () => void;
@@ -300,7 +301,7 @@ export function Tour({ def, notes, routed, onStop, onClose }: TourProps) {
     'rounded-md bg-(--kys-guide) px-3 py-1.5 text-sm font-semibold text-(--kys-guide-ink)';
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-3"
+      className="kys-tour pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-3"
       style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom, 0px))' }}
     >
       <section
@@ -327,7 +328,7 @@ export function Tour({ def, notes, routed, onStop, onClose }: TourProps) {
         <div
           ref={bodyRef}
           aria-live="polite"
-          className="kys-scroll max-h-[38vh] overflow-y-auto px-4 py-3"
+          className="kys-scroll kys-tour-body max-h-[38vh] overflow-y-auto px-4 py-3"
         >
           {stop.kind === 'intro' && <p className="mb-1.5 text-(--kys-muted)">{stop.lead}</p>}
           <StopBody def={def} stop={stop} routed={routed} />

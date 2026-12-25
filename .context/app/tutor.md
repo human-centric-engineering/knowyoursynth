@@ -1035,7 +1035,7 @@ are the walkthrough's light while there is one and those two stores otherwise. S
   `highlightStore` and restoring it, as `use-panel-history.ts` does. An Undo running as the walkthrough closed would
   have saved the walkthrough's light and put it back for good.
 - **The latest thing the learner asks for has the panel.** A lesson step, a lesson step's moves, a find, the tour or a
-  stop of it, or Explain sections coming on closes the walkthrough. The page counts the asking in `pointed`, not a
+  stop of it, or Sections coming on closes the walkthrough. The page counts the asking in `pointed`, not a
   change in what is shown, so asking for the step or the find already there closes it too. The tour's own sections in
   `findStore` are not counted: it puts them back by itself when the panel is pressed.
 - Putting the tutor away puts the light out, and opening it again lights the same stop.
@@ -1044,8 +1044,8 @@ Code that lights the panel writes to `highlightStore` or `findStore`; code that 
 `spotStore`. Don't read the first two to draw, or it will not follow the walkthrough.
 
 **Keeping it in view.** The page scrolls each stop into the part of the panel the tutor leaves clear. From `lg` up that
-is left of the drawer and above the dock; a fitted panel has nothing to scroll, so it is lent room on its right as wide
-as the drawer covers, taken back on closing. Below `lg` the tutor's sheet is docked at half height while a walkthrough
+the stage beside the drawer: the panel refits to it (t-456), and one at its smallest is scrolled to the stop. Where
+something still covers it, it is lent that much room on its right, taken back on closing. Below `lg` the tutor's sheet is docked at half height while a walkthrough
 is open, showing the stop alone; pulled taller it shows the conversation and composer too. On a phone the full panel
 stands in for the phone player until it closes, without touching the learner's own choice of view.
 
@@ -1062,16 +1062,16 @@ t-438. `use_page` does what the learner's own buttons do. The page sends what it
 metronome and count-in, and the effects. The page also sends `reading`, how the patch sounds, when its pattern pickers have
 already worked that out; it is for `find_patterns` to rank by, and `get_panel` leaves it out. The name of a patch of the learner's own, or of someone else's, is never sent.
 
-| Action                           | What it does                                                                                                                                                         | When                                    |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `open`, `close`                  | a view: `routing`, `scope`, `sound_map` (Sensitive), `unused_parts` (Dim unused), `live_signal`, `sections`, `tour`, `history`, `limits` (not modelled), `sequencer` | at once                                 |
-| `play`, `stop`                   | the page's Play and Stop                                                                                                                                             | at once; a button when the sound is off |
-| `play_notes`                     | a note or chord, let go after `seconds` (at most 4)                                                                                                                  | at once; a button when the sound is off |
-| `set_hold`, `set_octave`         | the piano's Hold and octave                                                                                                                                          | at once                                 |
-| `set_tempo`                      | the pattern's tempo; the sequencer's Undo takes it back                                                                                                              | at once                                 |
-| `set_effects`                    | the rack, its four units and their levels                                                                                                                            | at once                                 |
-| `go_to_step`, `finish_lesson`    | a lesson step, its moves shown one at a time as Next shows them                                                                                                      | a button, with one Undo                 |
-| `default_patch`, `restore_patch` | the Default patch, or the open patch as it came                                                                                                                      | a button, with one Undo                 |
+| Action                           | What it does                                                                                                                                                     | When                                    |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| `open`, `close`                  | a view: `routing`, `scope`, `sound_map` (Sensitive), `unused_parts` (In use), `live_signal`, `sections`, `tour`, `history`, `limits` (not modelled), `sequencer` | at once                                 |
+| `play`, `stop`                   | the page's Play and Stop                                                                                                                                         | at once; a button when the sound is off |
+| `play_notes`                     | a note or chord, let go after `seconds` (at most 4)                                                                                                              | at once; a button when the sound is off |
+| `set_hold`, `set_octave`         | the piano's Hold and octave                                                                                                                                      | at once                                 |
+| `set_tempo`                      | the pattern's tempo; the sequencer's Undo takes it back                                                                                                          | at once                                 |
+| `set_effects`                    | the rack, its four units and their levels                                                                                                                        | at once                                 |
+| `go_to_step`, `finish_lesson`    | a lesson step, its moves shown one at a time as Next shows them                                                                                                  | a button, with one Undo                 |
+| `default_patch`, `restore_patch` | the Default patch, or the open patch as it came                                                                                                                  | a button, with one Undo                 |
 
 **Left to the learner**, each with its reason in `PAGE_CONTROLS`: saving, sharing, publishing, renaming, deleting and
 reporting; signing in; the sound's switch and MIDI, which a browser gives only to a person's press; choosing a library
@@ -1098,11 +1098,12 @@ screen, the piano, the harmonics, the magnifier, help).
   away and a hidden tab do not. Only an action arriving or a press turns the sound on, never the next note in the line. While a patch loads or a step's moves are made, they wait for the panel to
   be set. They go straight to the synth, not through the page's keys, which can write a note onto a sequencer step.
 - **With a walkthrough in the same answer**, the walkthrough has the panel, whichever came first. A view that would cover
-  it (the signal diagram, Explain sections, the tour, the dialogs, and the sequencer below `lg`) becomes a button. In a
+  it (the signal diagram, Sections, the tour, the dialogs, and the sequencer below `lg`) becomes a button. In a
   later answer the view opens, and those that take the panel close the walkthrough.
 - **Nothing opens behind the tutor.** Below `lg` a view on the panel puts the tutor's sheet away, and the sequencer's sheet
   takes its place. When the same answer left
-  something to press or read, the view is a button instead. From `lg` up the signal diagram is drawn clear of the drawer. The phone player has no panel to show a
+  something to press or read, the view is a button instead. From `lg` up the panel and its views are drawn beside the drawer. The panel shows one view at a time, so
+  opening one closes the last; `live_signal` is apart from them. The phone player has no panel to show a
   view on, so the learner is told to press Full panel. Rejected: switching the view for them, which is a choice the page
   remembers.
 

@@ -6,7 +6,7 @@
  * to make it yours. It does not block the panel, because the card tells you to turn knobs, and the knobs are
  * under it. What a step moves is listed as ①②③, and the panel carries the same numbers (`badgeStore`, drawn by
  * `LessonBadges`), so the card and the panel can be read together. The inspector opens in the same place from the
- * player bar, and so do the effects, so there is one card at a time.
+ * head strip, so there is one card at a time.
  *
  * The card can be dragged by its header to anywhere on the screen, so it can be put over whatever part of the panel is
  * not in use; moved, it floats over the dock too (t-202). The ⇆ button docks it again, on the other side. Its grip at
@@ -18,7 +18,7 @@
  *
  * The lesson hangs from a strip of the faceplate (`face`, t-201): its header is the panel's colour and silkscreen
  * ink, as the rails along the panel's head and foot are, so the card reads as part of the instrument; its body is the
- * stage's, so the text stands off any faceplate the card is over. The inspector and the effects are the stage's
+ * stage's, so the text stands off any faceplate the card is over. The inspector is the stage's
  * throughout.
  *
  * Below `lg` the lesson stays in its bottom sheet (`lesson.tsx`), and this is not drawn.
@@ -59,8 +59,8 @@ import { LinksToggle } from '@/components/app/links/links-toggle';
 import type { SuggestTarget } from '@/components/app/links/suggest-link';
 import type { LinkSummary } from '@/lib/app/links/read';
 
-/** What the card is showing: a lesson section, the inspector or the effects. */
-export type CardId = 'build' | 'inspector' | 'fx';
+/** What the card is showing: a lesson section or the inspector. */
+export type CardId = 'build' | 'inspector';
 
 /** The controls a sound's tweaks are about, once each, in their order. */
 const tweakBadges = (p: Preset): string[] => [...new Set(p.tweaks.map((t) => t.id))];
@@ -163,8 +163,6 @@ export interface LessonCardProps {
   onSide: () => void;
   /** The inspector, kept by the page so it keeps its state while the card shows the lesson. */
   inspector: ReactNode;
-  /** The effects rack. */
-  effects: ReactNode;
   /** The panel is not what the lesson builds: a patch the tutor designed, changed since (`f-tutor-guide` t-442). */
   moved?: boolean;
   mark?: LessonMark | null;
@@ -191,7 +189,6 @@ export function LessonCard({
   rightTaken = false,
   onSide,
   inspector,
-  effects,
   moved = false,
   mark = null,
   links,
@@ -322,7 +319,7 @@ export function LessonCard({
     // The panel changes size without the window when it is zoomed or its layout changes; the scroller around it, when
     // a drawer or column beside it does, which can move the panel without resizing it. The card grows with a longer
     // step, which changes the rows it is level with; and it stands on the dock and the Sound Design drawer, so it
-    // rises and falls, unresized, as the page writes their heights (`--kys-dock-h`, `--kys-strip-h`) on its root.
+    // rises and falls, unresized, as the page writes their heights (`--kys-dock-h`) on its root.
     const seen = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(later) : null;
     if (ref.current) seen?.observe(ref.current);
     const lifted = typeof MutationObserver !== 'undefined' ? new MutationObserver(later) : null;
@@ -530,11 +527,7 @@ export function LessonCard({
   let body: ReactNode;
   let foot: ReactNode = null;
 
-  if (section === 'fx') {
-    eyebrow = <span className="text-(--kys-guide-text)">Effects</span>;
-    title = 'Pedals after the synth';
-    body = effects;
-  } else if (section === 'inspector') {
+  if (section === 'inspector') {
     eyebrow = <span className="text-(--kys-guide-text)">Inspector</span>;
     title = 'What is under the pointer';
     body = inspector;
@@ -889,8 +882,8 @@ export function LessonCard({
           </button>
         </div>
       </header>
-      {/* The lesson is announced as it moves on; the inspector and the effects change on every hover and drag, and
-      are not. */}
+      {/* The lesson is announced as it moves on; the inspector changes on every hover and drag, and
+      is not. */}
       <div
         className="kys-card-body kys-scroll"
         aria-live={section === 'build' ? 'polite' : undefined}

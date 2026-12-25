@@ -162,7 +162,11 @@ describe('contrast', () => {
 });
 
 describe('one job each', () => {
-  const sheets = ['components/app/synth/synth.css', 'components/app/learn/learn.css']
+  const sheets = [
+    'components/app/synth/synth.css',
+    'components/app/synth/panel-strips.css',
+    'components/app/learn/learn.css',
+  ]
     .map((f) => readFileSync(join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''))
     .join('\n');
   /** What the rules for a selector, listed alone or among others, declare. */
@@ -202,8 +206,8 @@ describe('one job each', () => {
 
   it('lights a lamp in amber, and Play in green', () => {
     expect(rule('.kys-led.is-lit')).toContain('background: var(--kys-lamp)');
-    expect(rule('.kys-rail .kys-layer.is-on::before')).toContain('--rail-led');
-    expect(rule('.kys-rail')).toContain('--rail-led: var(--kys-lamp)');
+    expect(rule('.kys-strip-key.is-on > .kys-strip-lamp')).toContain('--rail-lamp');
+    expect(rule('.kys-rail')).toContain('--rail-lamp: var(--kys-lamp)');
     expect(rule('.kys-play')).toContain('var(--kys-play)');
   });
 });

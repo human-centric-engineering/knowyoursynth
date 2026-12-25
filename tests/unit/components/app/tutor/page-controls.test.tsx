@@ -32,7 +32,9 @@ import * as PAGE from '@/lib/app/tutor/page-actions';
 import { OCTAVE_MAX, OCTAVE_MIN } from '@/components/app/synth/keyboard';
 import { TUTOR_TOOLS } from '@/lib/app/tutor/tools';
 import { storeSound } from '@/tests/helpers/synth-session';
-import { tallScreen } from '@/tests/helpers/synth-side';
+import { ThemeProvider } from '@/hooks/use-theme';
+import { ConsentProvider } from '@/lib/consent/consent-provider';
+import { openMenu, tallScreen } from '@/tests/helpers/synth-side';
 
 const { engine, auth, api } = vi.hoisted(() => ({
   auth: { signedIn: false },
@@ -212,8 +214,21 @@ const press = (name: string | RegExp) => {
   fireEvent.click(screen.getAllByRole('button', { name })[0]);
   look();
 };
+/** Opens a menu, looks at it, and picks one of its items. */
+const fromMenu = (menu: string, item: string) => {
+  openMenu(menu);
+  look();
+  fireEvent.click(screen.getByRole('menuitem', { name: item }));
+  look();
+};
 const open = async (over: Partial<SynthPageProps> = {}) => {
-  render(<SynthPage detail={detail} synths={[SYNTH]} viewParam={null} {...over} />);
+  render(
+    <ConsentProvider>
+      <ThemeProvider>
+        <SynthPage detail={detail} synths={[SYNTH]} viewParam={null} {...over} />
+      </ThemeProvider>
+    </ConsentProvider>
+  );
   await settle();
   look();
 };
@@ -226,7 +241,10 @@ async function openEverything() {
     );
     if (!opener) return;
     tried.add(computeAccessibleName(opener));
-    fireEvent.click(opener);
+    // Radix opens a menu on a press or a key, not on the click alone.
+    if (opener.getAttribute('aria-haspopup') === 'menu')
+      fireEvent.keyDown(opener, { key: 'Enter' });
+    else fireEvent.click(opener);
     await settle();
     look();
     // A modal hides the other openers until it is closed.
@@ -252,24 +270,26 @@ async function walkThePage() {
 
   // Signed out, a library patch with a lesson, and each thing that opens from it.
   storeSound(def!, SOUND);
-  await open();
+  await open({ detail: { ...detail, links: { count: 1, kinds: ['demo'] } } });
   press('Sequencer');
   await settle();
   look();
   press('Inspector');
   press('Effects');
-  press('Show harmonics');
-  press('Explain sections');
+  press('Scope');
+  press('Sections');
   press('Orientation tour');
-  press('Signal diagram');
-  press('Signal diagram');
+  press('Signal');
+  press('Signal');
   press('A-440');
   press('Play');
   await settle();
   look();
   press('Big view ›');
-  press('What is not modelled ›');
-  press('History ›');
+  press('Keys');
+  fromMenu('About', 'Videos and links');
+  fromMenu('About', 'What is not modelled');
+  fromMenu('About', 'History');
 
   // Signed in, on a patch of their own, then on someone else's.
   await next();
@@ -279,6 +299,7 @@ async function walkThePage() {
   press(/^Night bass/);
   await settle();
   look();
+  press('Share this patch');
   press('Publish…');
   await next();
   await open({ shared: SHARED });
@@ -286,9 +307,13 @@ async function walkThePage() {
 
   // On a small screen, then a phone.
   await next();
+  matching(SMALL_QUERY);
+  await open();
+  press('Show harmonics');
+  await next();
   matching(SMALL_QUERY, '(max-width: 639px)');
   await open();
-  press('View layers over the panel');
+  press('Look at the panel');
   press('Display settings');
   await next();
   matching(SMALL_QUERY, PHONE_PLAYER_QUERY, '(max-width: 639px)');

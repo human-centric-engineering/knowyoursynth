@@ -96,16 +96,20 @@ describe('SoundPicker', () => {
     expect(pick).toHaveAttribute('title', 'Night bass');
   });
 
-  it('closes the library on a press outside it', () => {
+  it('closes the library once a press outside it ends, so what is pressed does not move under it', () => {
     const { onClose, elsewhere } = picker();
     fireEvent.pointerDown(elsewhere);
+    expect(onClose).not.toHaveBeenCalled();
+    fireEvent.pointerUp(elsewhere);
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
   it('stays open on a press inside the library or on the picker, which toggles it itself', () => {
     const { onClose, pick, search } = picker();
-    fireEvent.pointerDown(search);
-    fireEvent.pointerDown(pick);
+    for (const el of [search, pick]) {
+      fireEvent.pointerDown(el);
+      fireEvent.pointerUp(el);
+    }
     expect(onClose).not.toHaveBeenCalled();
   });
 
@@ -149,6 +153,7 @@ describe('SoundPicker', () => {
   it('listens for none of this while the library is closed', () => {
     const { onClose, elsewhere, search } = picker(false);
     fireEvent.pointerDown(elsewhere);
+    fireEvent.pointerUp(elsewhere);
     fireEvent.focusOut(search, { relatedTarget: elsewhere });
     expect(onClose).not.toHaveBeenCalled();
   });

@@ -19,6 +19,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { MutableRefObject, ReactNode } from 'react';
+import { Maximize2 } from 'lucide-react';
 import { moduleOf } from '@/lib/app/synths/lib/modules';
 import { PALETTE } from '@/lib/app/synths/lib/palette';
 import { PREDICT_NOTE } from '@/lib/app/synths/lib/predict';
@@ -598,16 +599,63 @@ export interface ScopeProps {
   onExpand: () => void;
   measureStore?: Store<Measure> | null;
   changeKey: unknown;
+  /** In the player's tray (`f-player-frame` t-455): a box with its name and the note it hears over the trace. */
+  deck?: boolean;
 }
 
 const STRIP_OPTS: TraceOpts = { cycles: 2, gain: 1, spectrum: true, trail: false, freeze: false };
+
+/** The note the scope hears, and its pitch: a few times a second, as the big view reads it. Nothing while it is quiet. */
+function NoteHeard({ measureStore, running }: { measureStore: Store<Measure>; running: boolean }) {
+  const { freq } = useStore(measureStore);
+  const note = running ? noteAt(freq) : null;
+  if (!note) return null;
+  return (
+    <span className="kys-deck-value">
+      {note.name} {freq < 100 ? freq.toFixed(1) : Math.round(freq)} Hz
+    </span>
+  );
+}
 
 /**
  * The scope on the page: a button that opens the big view. It also feeds `measureStore`, which is what lets the
  * harmonics strip under the panel number the harmonics without running a second measuring loop of its own.
  */
-export function Scope({ source, running, onExpand, measureStore = null, changeKey }: ScopeProps) {
+export function Scope({
+  source,
+  running,
+  onExpand,
+  measureStore = null,
+  changeKey,
+  deck = false,
+}: ScopeProps) {
   const optsRef = useRef<TraceOpts>(STRIP_OPTS);
+  if (deck)
+    return (
+      <button
+        type="button"
+        onClick={onExpand}
+        title="Open the big oscilloscope: what the wave is, and which controls shape it"
+        aria-label="Oscilloscope and harmonics of the sound. Opens the big view, with more controls and an explanation."
+        className="kys-deck-box kys-deck-scope"
+      >
+        <span className="flex items-baseline justify-between gap-2">
+          <span className="kys-deck-name">Scope</span>
+          {measureStore && <NoteHeard measureStore={measureStore} running={running} />}
+        </span>
+        <span className="kys-deck-screen">
+          <TraceCanvas
+            source={source}
+            running={running}
+            optsRef={optsRef}
+            measureStore={measureStore}
+            changeKey={changeKey}
+            className="absolute inset-0 h-full w-full"
+          />
+          <Maximize2 size={14} aria-hidden="true" className="kys-deck-grow" />
+        </span>
+      </button>
+    );
   return (
     <button
       type="button"
@@ -773,6 +821,8 @@ export interface HarmonicsStripProps {
   playing: boolean;
   measureStore: Store<Measure>;
   onExpand: () => void;
+  /** In the player's tray (`f-player-frame` t-455): no box of its own, its graphs as tall as the tray, the words left to the big view. */
+  deck?: boolean;
 }
 
 /**
@@ -789,6 +839,7 @@ export function HarmonicsStrip({
   playing,
   measureStore,
   onExpand,
+  deck = false,
 }: HarmonicsStripProps) {
   // Live whenever sound is actually coming out: a key down, or the riff playing — the riff is sent to the engine as
   // a phrase and never touches notesStore, so without `playing` the whole riff drew as the model's guess.
@@ -808,7 +859,11 @@ export function HarmonicsStrip({
   return (
     <section
       aria-label="Harmonics of the sound"
-      className="mt-3 rounded-xl border border-(--kys-line) bg-(--kys-surface) p-3"
+      className={
+        deck
+          ? 'kys-deck-box kys-deck-harmonics'
+          : 'mt-3 rounded-xl border border-(--kys-line) bg-(--kys-surface) p-3'
+      }
     >
       <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -849,7 +904,7 @@ export function HarmonicsStrip({
             pred={pred}
             live={sounding}
             source={source}
-            className="h-[clamp(96px,14vh,150px)] w-full rounded-md border border-(--kys-line) bg-(--kys-desk)"
+            className="kys-strip-graph h-[clamp(96px,14vh,150px)] w-full rounded-md border border-(--kys-line) bg-(--kys-desk)"
           />
         </div>
         <div>
@@ -861,11 +916,11 @@ export function HarmonicsStrip({
             live={sounding}
             source={source}
             measureStore={measureStore}
-            className="h-[clamp(96px,14vh,150px)] w-full rounded-md border border-(--kys-line) bg-(--kys-desk)"
+            className="kys-strip-graph h-[clamp(96px,14vh,150px)] w-full rounded-md border border-(--kys-line) bg-(--kys-desk)"
           />
         </div>
       </div>
-      <p className="mt-1.5 text-xs text-(--kys-muted)">
+      <p className={deck ? 'sr-only' : 'mt-1.5 text-xs text-(--kys-muted)'}>
         Orange is the sound itself while you play. Grey is the synth model’s answer for the panel as
         it stands, from a {PREDICT_NOTE} played through it. Turn a knob and both graphs redraw, with
         the shape from before your move behind them.

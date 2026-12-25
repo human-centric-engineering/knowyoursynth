@@ -34,7 +34,7 @@ export function openSide(tab: SideTab): void {
     if (b) fireEvent.click(b);
     return;
   }
-  const b = screen.getByRole('button', { name: tab === 'Inspect' ? 'Inspector' : 'Ask AI tutor' });
+  const b = screen.getByRole('button', { name: tab === 'Inspect' ? 'Inspector' : 'Ask the tutor' });
   if (!pressed(b, 'aria-pressed')) fireEvent.click(b);
 }
 
@@ -81,4 +81,16 @@ export function reducedMotion(): void {
         removeEventListener: () => undefined,
       }) as unknown as MediaQueryList
   );
+}
+
+/** Opens a menu by its button's name, as the keyboard does: Radix opens one on a press, which happy-dom does not make. */
+export function openMenu(name: string): void {
+  const button = screen.getByRole('button', { name });
+  fireEvent.keyDown(button, { key: 'Enter' });
+}
+
+/** Picks an item from one of the header's menus (About, or the site's). */
+export function pickFromMenu(menu: string, item: string): void {
+  openMenu(menu);
+  fireEvent.click(screen.getByRole('menuitem', { name: item }));
 }

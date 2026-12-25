@@ -1,19 +1,14 @@
 // @vitest-environment happy-dom
 
 /**
- * The small controls over and under the faceplate: help dialog, panel switches, segmented switch, MIDI status.
+ * The small controls over and under the faceplate: help dialog, segmented switch, MIDI status.
  *
  * @see components/app/synth/bar-controls.tsx
  */
 
 import { describe, it, expect, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import {
-  HelpButton,
-  MidiStatus,
-  PanelSwitch,
-  Segmented,
-} from '@/components/app/synth/bar-controls';
+import { HelpButton, MidiStatus, Segmented } from '@/components/app/synth/bar-controls';
 import type { Midi, MidiStatus as Status } from '@/components/app/synth/use-midi';
 
 describe('HelpButton', () => {
@@ -61,59 +56,6 @@ describe('HelpButton', () => {
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
 
     expect(screen.queryByRole('dialog')).toBeNull();
-  });
-});
-
-describe('PanelSwitch', () => {
-  const base = { label: 'Explain sections', short: 'Sections', title: 'Colour in every part.' };
-
-  it('reports its state with aria-pressed and is named by the full label', () => {
-    const { rerender } = render(<PanelSwitch {...base} on={false} onClick={vi.fn()} />);
-    const button = screen.getByRole('button', { name: 'Explain sections' });
-    expect(button.getAttribute('aria-pressed')).toBe('false');
-    expect(button.getAttribute('title')).toBe('Colour in every part.');
-
-    rerender(<PanelSwitch {...base} on onClick={vi.fn()} />);
-    expect(
-      screen.getByRole('button', { name: 'Explain sections' }).getAttribute('aria-pressed')
-    ).toBe('true');
-  });
-
-  it('carries both the short and the full label, with the short one hidden from wide screens', () => {
-    render(<PanelSwitch {...base} on={false} onClick={vi.fn()} />);
-    const button = screen.getByRole('button');
-    expect(within(button).getByText('Sections').className).toContain('xl:hidden');
-    expect(within(button).getByText('Explain sections').className).toContain('xl:inline');
-  });
-
-  it('calls onClick when pressed', () => {
-    const onClick = vi.fn();
-    render(<PanelSwitch {...base} on={false} onClick={onClick} />);
-    fireEvent.click(screen.getByRole('button'));
-    expect(onClick).toHaveBeenCalledTimes(1);
-  });
-
-  it.each([
-    ['start', true, 'bg-(--kys-guide) text-(--kys-guide-ink)'],
-    ['start', false, 'bg-(--kys-surface) text-(--kys-guide-text)'],
-    ['view', true, 'bg-(--kys-accent) text-(--kys-accent-ink)'],
-    ['view', false, 'text-(--kys-muted)'],
-    ['quiet', true, 'text-(--kys-text)'],
-    ['quiet', false, 'text-(--kys-muted)'],
-  ] as const)('the %s tone, on=%s, is drawn with %s', (tone, on, cls) => {
-    render(<PanelSwitch {...base} tone={tone} on={on} onClick={vi.fn()} />);
-    expect(screen.getByRole('button').className).toContain(cls);
-  });
-
-  it('defaults to the view tone', () => {
-    render(<PanelSwitch {...base} on={false} onClick={vi.fn()} />);
-    // Off "view": muted text, line border. Off "start" would be outlined in the accent.
-    expect(screen.getByRole('button').className).toContain('border-(--kys-line)');
-  });
-
-  it('outlines the start tone in the blue-green even when it is off', () => {
-    render(<PanelSwitch {...base} tone="start" on={false} onClick={vi.fn()} />);
-    expect(screen.getByRole('button').className).toContain('border-(--kys-guide-rim)');
   });
 });
 

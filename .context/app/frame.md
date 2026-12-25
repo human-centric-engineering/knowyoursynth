@@ -26,6 +26,12 @@ The frame is `components/app/shell/`:
 | `panel-footer.tsx`    | One slim line: legal links, **Cookie Preferences**, the attribution line  |
 | `type.ts`, `type.css` | The whole app's faces and type classes (see The faces)                    |
 
+From `lg` up the synth player draws neither: it is a frame as tall as the window, and its own header's
+**Account, theme and site** menu holds the account, the theme, the site's pages, the legal links, Cookie
+Preferences and the attribution line ([`synth-page.md`](./synth-page.md#the-player)). It reads the
+same lists (`lib/app/public-nav.ts`, `lib/app/footer.ts`). Anything else added to the header or footer has to be put
+in that menu too.
+
 The footer must keep Cookie Preferences. A fork that supplies its own footer frame has to render
 a real one (`lib/app/footer.ts`).
 

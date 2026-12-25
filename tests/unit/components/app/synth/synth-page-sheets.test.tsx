@@ -260,17 +260,17 @@ describe('at lg and up', () => {
     // Nothing is open on a first visit: the library waits behind the sound picker, and there is no card.
     expect(screen.queryByRole('heading', { name: 'Patch library' })).toBeNull();
     expect(screen.queryByTestId('lesson-card')).toBeNull();
-    expect(screen.getByRole('button', { name: 'About ›' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'About' })).toBeTruthy();
 
     openSide('Sounds');
     expect(screen.getByRole('heading', { name: 'Patch library' })).toBeTruthy();
 
-    // One card at a time over the panel: the inspector, then the effects in its place.
+    // The inspector is the card over the panel, and the effects are in the tray under it.
     openSide('Inspect');
     expect(screen.getByRole('heading', { name: 'Control inspector' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Effects' }));
-    expect(screen.queryByRole('heading', { name: 'Control inspector' })).toBeNull();
-    expect(screen.getByRole('heading', { name: /Effects rack/ })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Control inspector' })).toBeTruthy();
+    expect(screen.getByRole('region', { name: /Effects/ })).toBeTruthy();
   });
 
   it('closes the card from its close button or from Escape inside it', () => {
@@ -313,7 +313,7 @@ describe('below lg', () => {
   it('turns the panel face up from Signal diagram when the Inspector sheet opens', () => {
     phone();
     page();
-    fireEvent.click(screen.getByRole('button', { name: 'Signal diagram' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Signal' }));
     expect(screen.getByRole('group', { name: 'Model D signal routing' })).toBeTruthy();
     fireEvent.click(within(bar()).getByRole('button', { name: 'Inspector' }));
     expect(
@@ -331,7 +331,7 @@ describe('below lg', () => {
     ).toEqual(['Library', 'Lesson', 'Inspector', 'Tutor']);
     expect(screen.queryByRole('region', { name: 'Patch library' })).toBeNull();
     expect(screen.queryByRole('article', { name: /Fat bass/ })).toBeNull();
-    expect(screen.getByRole('button', { name: 'About ›' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'About' })).toBeTruthy();
 
     fireEvent.click(within(bar()).getByRole('button', { name: 'Library' }));
     expect(within(sheet('Library')).getByRole('region', { name: 'Patch library' })).toBeTruthy();

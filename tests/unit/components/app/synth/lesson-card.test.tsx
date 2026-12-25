@@ -51,18 +51,17 @@ function setup() {
       preset={null}
       step={null}
       onStep={vi.fn()}
-      section="fx"
+      section="inspector"
       onClose={vi.fn()}
       side="right"
       onSide={onSide}
       inspector={null}
-      effects={<p>rack</p>}
     />
   );
   const card = screen.getByTestId('lesson-card');
   // happy-dom lays nothing out: the docked card is 400 wide at (960, 300).
   card.getBoundingClientRect = () => new DOMRect(960, 300, 400, 500);
-  const head = screen.getByRole('heading', { name: 'Pedals after the synth' }).closest('header');
+  const head = screen.getByRole('heading', { name: 'What is under the pointer' }).closest('header');
   if (!head) throw new Error('no header');
   return { card, head, onSide };
 }
@@ -258,7 +257,6 @@ describe('LessonCard unplug', () => {
         side="right"
         onSide={vi.fn()}
         inspector={null}
-        effects={null}
       />
     );
 
@@ -277,7 +275,7 @@ describe('LessonCard unplug', () => {
 });
 
 describe('LessonCard live region', () => {
-  const card = (section: 'build' | 'inspector' | 'fx') =>
+  const card = (section: 'build' | 'inspector') =>
     render(
       <LessonCard
         def={def}
@@ -289,14 +287,13 @@ describe('LessonCard live region', () => {
         side="right"
         onSide={vi.fn()}
         inspector={<p>inspector</p>}
-        effects={<p>rack</p>}
       />
     );
 
-  it("hangs the lesson from a strip of the face, its body the stage's, and not the inspector or the effects (t-201)", () => {
+  it("hangs the lesson from a strip of the face, its body the stage's, and not the inspector (t-201)", () => {
     const face = faceRoles(PAPER, PAPER, INK);
     const head = () => screen.getByTestId('lesson-card').querySelector('header');
-    const view = (section: 'build' | 'inspector' | 'fx') =>
+    const view = (section: 'build' | 'inspector') =>
       render(
         <LessonCard
           def={def}
@@ -308,7 +305,6 @@ describe('LessonCard live region', () => {
           side="right"
           onSide={vi.fn()}
           inspector={<p>inspector</p>}
-          effects={<p>rack</p>}
           face={face}
         />
       );
@@ -319,25 +315,19 @@ describe('LessonCard live region', () => {
     // Set in a bezel, so the header lifts off a panel of its own colour.
     expect(screen.getByTestId('lesson-card')).toHaveClass('is-faced');
     unmount();
-    for (const section of ['inspector', 'fx'] as const) {
-      const v = view(section);
-      expect(head()).not.toHaveClass('kys-face');
-      expect(head()?.style.getPropertyValue('--kys-text')).toBe('');
-      expect(screen.getByTestId('lesson-card')).not.toHaveClass('is-faced');
-      v.unmount();
-    }
+    view('inspector');
+    expect(head()).not.toHaveClass('kys-face');
+    expect(head()?.style.getPropertyValue('--kys-text')).toBe('');
+    expect(screen.getByTestId('lesson-card')).not.toHaveClass('is-faced');
   });
 
-  it('announces the lesson as it moves on, and not the inspector or the effects', () => {
+  it('announces the lesson as it moves on, and not the inspector', () => {
     const body = () => screen.getByTestId('lesson-card').querySelector('.kys-card-body');
     const { unmount } = card('build');
     expect(body()).toHaveAttribute('aria-live', 'polite');
     unmount();
-    for (const section of ['inspector', 'fx'] as const) {
-      const view = card(section);
-      expect(body()).not.toHaveAttribute('aria-live');
-      view.unmount();
-    }
+    card('inspector');
+    expect(body()).not.toHaveAttribute('aria-live');
   });
 });
 
@@ -370,7 +360,6 @@ describe('LessonCard step 0', () => {
         side="right"
         onSide={vi.fn()}
         inspector={null}
-        effects={null}
       />
     );
     return { onStep, el: screen.getByTestId('lesson-card') };
@@ -450,7 +439,6 @@ describe('LessonCard videos and links', () => {
         side="right"
         onSide={vi.fn()}
         inspector={null}
-        effects={null}
         links={links}
         suggestLink={
           librarySound
@@ -580,7 +568,7 @@ describe("LessonCard beside the step's sections (t-297)", () => {
   });
 
   function open(
-    props: { d?: SynthDef; set?: Record<string, number>; section?: 'build' | 'fx' } = {}
+    props: { d?: SynthDef; set?: Record<string, number>; section?: 'build' | 'inspector' } = {}
   ) {
     const d = props.d ?? def;
     const onSide = vi.fn();
@@ -595,7 +583,6 @@ describe("LessonCard beside the step's sections (t-297)", () => {
         side="right"
         onSide={onSide}
         inspector={null}
-        effects={null}
       />
     );
     const card = screen.getByTestId('lesson-card');
@@ -735,8 +722,8 @@ describe("LessonCard beside the step's sections (t-297)", () => {
     expect(lessonAreaStore.get()).toEqual(areasOf(def, ids));
   });
 
-  it('lights nothing for the effects', () => {
-    open({ section: 'fx' });
+  it('lights nothing for the inspector', () => {
+    open({ section: 'inspector' });
     expect(lessonAreaStore.get()).toEqual([]);
   });
 
@@ -787,7 +774,6 @@ describe("LessonCard beside the step's sections (t-297)", () => {
         side="right"
         onSide={vi.fn()}
         inspector={null}
-        effects={null}
       />
     );
     const card = screen.getByTestId('lesson-card');
@@ -843,7 +829,6 @@ describe("LessonCard beside the step's sections (t-297)", () => {
         side="right"
         onSide={vi.fn()}
         inspector={null}
-        effects={null}
       />,
       { container: page }
     );
@@ -924,9 +909,9 @@ describe('LessonCard as the Inspector keeps off what it explains (t-369)', () =>
     vi.useRealTimers();
   });
 
-  function open(section: 'inspector' | 'fx' = 'inspector') {
+  function open(section: 'inspector' | 'build' = 'inspector') {
     const onSide = vi.fn();
-    const ui = (section: 'inspector' | 'fx', rightTaken = false) => (
+    const ui = (section: 'inspector' | 'build', rightTaken = false) => (
       <LessonCard
         def={def}
         preset={null}
@@ -938,11 +923,10 @@ describe('LessonCard as the Inspector keeps off what it explains (t-369)', () =>
         rightTaken={rightTaken}
         onSide={onSide}
         inspector={<p>inspector</p>}
-        effects={<p>rack</p>}
       />
     );
     const { rerender } = render(ui(section));
-    const show = (next: 'inspector' | 'fx') => rerender(ui(next));
+    const show = (next: 'inspector' | 'build') => rerender(ui(next));
     const take = (taken: boolean) => rerender(ui(section, taken));
     const card = screen.getByTestId('lesson-card');
     // Docked 400 wide, on whichever side it is shown on.
@@ -1044,7 +1028,7 @@ describe('LessonCard as the Inspector keeps off what it explains (t-369)', () =>
     wait();
     expect(card).toHaveAttribute('data-side', 'left');
 
-    show('fx');
+    show('build');
     expect(card).toHaveAttribute('data-side', 'right');
 
     target.getBoundingClientRect = () => new DOMRect(500, 400, 200, 200);
@@ -1129,8 +1113,8 @@ describe('LessonCard as the Inspector keeps off what it explains (t-369)', () =>
     expect(card).toHaveAttribute('data-side', 'right');
   });
 
-  it('leaves the effects where they are docked', () => {
-    const { card } = open('fx');
+  it('leaves the lesson where it is docked', () => {
+    const { card } = open('build');
     inspected(1000, 1200);
     look();
     wait();

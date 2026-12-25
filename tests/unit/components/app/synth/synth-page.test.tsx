@@ -27,7 +27,7 @@ import { START_STEP, defaultPatchSound, defaultPatchState } from '@/lib/app/synt
 import { presetState } from '@/lib/app/synths/lib/patch';
 import { loadSynthDef } from '@/lib/app/synths/defs/load';
 import type { CatalogueSound, CatalogueSynth, SynthDetail } from '@/lib/app/catalogue/read';
-import { openSide, stepShown, tallScreen } from '@/tests/helpers/synth-side';
+import { openSide, pickFromMenu, stepShown, tallScreen } from '@/tests/helpers/synth-side';
 import { comeBackTo, storeSound } from '@/tests/helpers/synth-session';
 import { glideMotion } from '@/components/app/synth/motion';
 import { ARRIVE_MS } from '@/components/app/synth/use-panel-history';
@@ -322,14 +322,14 @@ describe('SynthPage layout', () => {
     expect(useWarnings).toEqual([]);
   });
 
-  it('shows the synth heading, the loaded sound, and About › for the summary', () => {
+  it('shows the synth heading, the loaded sound, and About for the summary', () => {
     page();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
       'Behringer Model D · Modelled on the 1970 Minimoog Model D'
     );
     expect(loadedName()).toBe('Default Saw');
     expect(screen.getByText('Patch:')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'About ›' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'About' })).toBeTruthy();
     expect(screen.getByText(MODEL_D_SYNTH.summary)).toBeTruthy();
   });
 
@@ -360,10 +360,9 @@ describe('SynthPage layout', () => {
     expect(screen.queryByText(/controls? moved/)).toBeNull();
     // Chosen from the patches drawer, where it is first: the bar has no button of its own for it (t-208).
     expect(screen.queryByRole('button', { name: 'Default Saw' })).toBeNull();
-    // The patch is chosen in the Play deck's bar, before Play (t-279); under the panel it is only named.
+    // The patch is chosen in the Play deck's bar, before Play (t-279).
     const pick = button(/^Choose a patch/);
-    expect(pick.closest('.kys-player-bar')).not.toBeNull();
-    expect(pick.closest('section[aria-label="The patch on the panel"]')).toBeNull();
+    expect(pick.closest('.kys-deck-bar')).not.toBeNull();
     expect(screen.queryByRole('button', { name: 'Restore patch' })).toBeNull();
     // Model D's Default patch opens the filter all the way, where init leaves it at 1.
     expect(screen.getAllByRole('slider', { name: /CUTOFF/ })[0].getAttribute('aria-valuenow')).toBe(
@@ -374,20 +373,16 @@ describe('SynthPage layout', () => {
   it('fits the panel to the page, and zooms it in its scroller with the controls still live', () => {
     page();
     const frame = screen.getByTestId('panel-frame');
-    // The width the screen gives it, capped at 1560px and by the screen's height, with a floor on a phone or tablet (see `panelFrameStyle`), times the scale.
-    expect(frame.style.width).toMatch(
-      /^calc\(1 \* max\(min\(100%, min\(var\(--kys-fit-max, 1560px\), /
-    );
+    // The width the frame's room gives it (`panel-fit.ts`), times the scale.
+    expect(frame.style.width).toMatch(/^calc\(1 \* var\(--kys-panel-w, /);
     expect(frame.className).not.toContain('min-w-');
     // On the panel's foot rail, with how it is drawn, not in the bar (t-209).
     expect(button('Zoom in').closest('.kys-rail')).toHaveClass('is-foot');
-    expect(button('Zoom in').closest('.kys-player-bar')).toBeNull();
+    expect(button('Zoom in').closest('.kys-dock')).toBeNull();
 
     fireEvent.click(button('Zoom in'));
     fireEvent.click(button('Zoom in'));
-    expect(frame.style.width).toMatch(
-      /^calc\(1\.2 \* max\(min\(100%, min\(var\(--kys-fit-max, 1560px\), /
-    );
+    expect(frame.style.width).toMatch(/^calc\(1\.2 \* var\(--kys-panel-w, /);
 
     // Laid out bigger, not magnified: a knob still turns from the keyboard.
     const cutoff = screen.getAllByRole('slider', { name: /CUTOFF/ })[0];
@@ -397,36 +392,36 @@ describe('SynthPage layout', () => {
     expect(cutoff.getAttribute('aria-valuenow')).not.toBe(before);
 
     fireEvent.click(button('Fit the panel to the page'));
-    expect(frame.style.width).toMatch(
-      /^calc\(1 \* max\(min\(100%, min\(var\(--kys-fit-max, 1560px\), /
-    );
+    expect(frame.style.width).toMatch(/^calc\(1 \* var\(--kys-panel-w, /);
   });
 
-  it('orders the top rail: routing and the layers at the left, the inspector and Explain sections beside the tour', () => {
+  /** What is on a strip, in order: each key's name. */
+  const keysOn = (strip: Element) =>
+    [...strip.querySelectorAll('button')].map((b) => b.getAttribute('aria-label') ?? b.textContent);
+  const headStrip = () => {
+    const strip = document.querySelector('.kys-rail.is-top');
+    if (!strip) throw new Error('no head strip');
+    return strip;
+  };
+
+  it('orders the head strip: the views, Live signal, the history, then the inspector and the tour', () => {
     page();
-    const rail = button('Signal diagram').closest('.kys-rail');
-    if (!rail) throw new Error('the routing toggle is on the rail');
-    const names = Array.from(rail.querySelectorAll('button[aria-label]'), (b) =>
-      b.getAttribute('aria-label')
-    );
-    const order = [
-      'Signal diagram',
-      'Show sensitive controls',
+    expect(keysOn(headStrip())).toEqual([
+      'Panel',
+      'In use',
+      'Signal',
+      'Sensitive',
+      'Sections',
+      'Live signal',
       'Undo',
       'Redo',
       'Inspector',
-      'Explain sections',
       'Orientation tour',
-    ];
-    const at = order.map((n) => names.indexOf(n));
-    expect(at).not.toContain(-1);
-    expect([...at].sort((a, b) => a - b)).toEqual(at);
-    // Explain sections sits directly left of the tour.
-    expect(names.indexOf('Orientation tour') - names.indexOf('Explain sections')).toBe(1);
-    expect(names.indexOf('Explain sections') - names.indexOf('Inspector')).toBe(1);
+      'How to use the panel',
+    ]);
   });
 
-  it('keeps Explain sections beside the tour on a small screen, where the inspector is not on the rail', () => {
+  it('has the same strip on a small screen, less the inspector, which has a sheet there', () => {
     vi.spyOn(window, 'matchMedia').mockImplementation(
       (query: string) =>
         ({
@@ -437,17 +432,20 @@ describe('SynthPage layout', () => {
         }) as unknown as MediaQueryList
     );
     page();
-    const rail = button('Signal diagram').closest('.kys-rail');
-    if (!rail) throw new Error('the routing toggle is on the rail');
-    const names = Array.from(rail.querySelectorAll('button[aria-label]'), (b) =>
-      b.getAttribute('aria-label')
-    );
-    expect(names).not.toContain('Inspector');
-    expect(names.indexOf('Explain sections') - names.indexOf('Redo')).toBe(1);
-    expect(names.indexOf('Orientation tour') - names.indexOf('Explain sections')).toBe(1);
+    const keys = keysOn(headStrip());
+    expect(keys).not.toContain('Inspector');
+    expect(keys.slice(0, 6)).toEqual([
+      'Panel',
+      'In use',
+      'Signal',
+      'Sensitive',
+      'Sections',
+      'Live signal',
+    ]);
+    expect(keys).toContain('Orientation tour');
   });
 
-  it('puts the layers and the settings in a dropdown each on a phone, and keeps history, the tour and help on the rail (t-286)', () => {
+  it('puts the views and the settings in a dropdown each on a phone, and keeps history, the tour and help on the rail (t-286)', () => {
     vi.spyOn(window, 'matchMedia').mockImplementation(
       (query: string) =>
         ({
@@ -458,14 +456,8 @@ describe('SynthPage layout', () => {
         }) as unknown as MediaQueryList
     );
     page();
-    const head = button('View layers over the panel').closest('.kys-rail');
-    if (!head) throw new Error('the layers menu is on the head rail');
-    expect(head).toHaveClass('is-top');
-    const names = Array.from(head.querySelectorAll('button[aria-label]'), (b) =>
-      b.getAttribute('aria-label')
-    );
-    expect(names).toEqual([
-      'View layers over the panel',
+    expect(keysOn(headStrip())).toEqual([
+      'Look at the panel',
       'Undo',
       'Redo',
       'Orientation tour',
@@ -483,8 +475,10 @@ describe('SynthPage layout', () => {
     def.theme = { ...theme, caseInk: '#dcdcd6' };
     try {
       page();
-      const head = screen.getByRole('group', { name: 'Layers over the panel' }).parentElement;
-      const foot = screen.getByRole('group', { name: 'Panel settings' }).parentElement;
+      const head = headStrip() as HTMLElement;
+      const foot = screen
+        .getByRole('group', { name: 'Panel settings' })
+        .closest<HTMLElement>('.kys-rail');
       for (const rail of [head, foot])
         expect(rail?.style.getPropertyValue('--rail-print')).toBe('#dcdcd6');
       // the outline drawing keeps its own ink
@@ -499,8 +493,10 @@ describe('SynthPage layout', () => {
   it("draws the panel's rails in its faceplate's colour and ink, and in the outline's paper and ink", () => {
     if (!def) throw new Error('model-d is not registered');
     page();
-    const head = screen.getByRole('group', { name: 'Layers over the panel' }).parentElement;
-    const foot = screen.getByRole('group', { name: 'Panel settings' }).parentElement;
+    const head = headStrip() as HTMLElement;
+    const foot = screen
+      .getByRole('group', { name: 'Panel settings' })
+      .closest<HTMLElement>('.kys-rail');
     for (const rail of [head, foot]) {
       if (!rail) throw new Error('the rail holds the group');
       expect(rail.style.getPropertyValue('--rail-face')).toBe(def.theme.panel);
@@ -985,14 +981,14 @@ describe('SynthPage patch', () => {
     expect(screen.getByRole('button', { name: 'Unplug FILT CONT → LOUD CV' })).toBeTruthy();
   });
 
-  it('turns the Explain sections switch into a note that locks the knobs, and clears area focus', () => {
+  it('locks the knobs in Sections, with a note that says so, and clears area focus', () => {
     page();
     act(() => focusStore.set({ kind: 'area', id: 'filter', x: 0, y: 0, tip: true }));
 
-    fireEvent.click(button('Explain sections'));
+    fireEvent.click(button('Sections'));
 
-    expect(screen.getByText(/Explain sections is on/)).toBeTruthy();
-    expect(button('Explain sections').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByText(/^Sections is on/)).toBeTruthy();
+    expect(button('Sections').getAttribute('aria-pressed')).toBe('true');
     expect(focusStore.get()).toBeNull();
   });
 
@@ -1012,7 +1008,7 @@ describe('SynthPage patch', () => {
     page();
     const cards = () => within(screen.getByRole('group', { name: 'Hover help' }));
     fireEvent.click(cards().getByRole('button', { name: 'Off' }));
-    fireEvent.click(button('Explain sections'));
+    fireEvent.click(button('Sections'));
 
     act(() => focusStore.set({ kind: 'area', id: 'filter', x: 5, y: 5, tip: true }));
     expect(screen.getByRole('tooltip')).toBeTruthy();
@@ -1021,7 +1017,7 @@ describe('SynthPage patch', () => {
     act(() => focusStore.set({ kind: 'control', id: 'filter.cutoff', x: 5, y: 5, tip: true }));
     expect(screen.queryByRole('tooltip')).toBeNull();
 
-    fireEvent.click(button('Explain sections'));
+    fireEvent.click(button('Sections'));
     act(() => focusStore.set({ kind: 'control', id: 'filter.cutoff', x: 5, y: 5, tip: true }));
     expect(screen.queryByRole('tooltip')).toBeNull();
   });
@@ -1673,10 +1669,12 @@ describe('SynthPage computer keyboard', () => {
     expect(notes().at(-1)).toEqual({ type: 'noteOn', n: 48 + 24, v: 0.85 });
   });
 
-  it('shows the octave on the keyboard strip', () => {
+  it('shows the octave on the keys, by the note its first key plays', () => {
     page();
+    const octave = () => document.querySelector('.kys-deck-octave .kys-deck-value')?.textContent;
+    expect(octave()).toBe('C2');
     fireEvent.keyDown(window, { key: 'x' });
-    expect(screen.getByText('+1')).toBeTruthy();
+    expect(octave()).toBe('C3');
   });
 
   it('ignores keys typed into the search box', () => {
@@ -1723,7 +1721,7 @@ describe('SynthPage computer keyboard', () => {
 
   it('holds notes with Hold: release does not stop them, the next note replaces them', () => {
     page();
-    fireEvent.click(button('Hold'));
+    fireEvent.click(button('Hold notes'));
 
     fireEvent.keyDown(window, { key: 'a' });
     fireEvent.keyUp(window, { key: 'a' });
@@ -1737,13 +1735,13 @@ describe('SynthPage computer keyboard', () => {
     ]);
     fireEvent.keyUp(window, { key: 's' });
 
-    fireEvent.click(button('Hold')); // switching hold off lets the held note go
+    fireEvent.click(button('Hold notes')); // switching hold off lets the held note go
     expect(notes().at(-1)).toEqual({ type: 'noteOff', n: 50 });
   });
 
   it('holds a chord with Hold: keys pressed together all stay, the next fresh press replaces them all', () => {
     page();
-    fireEvent.click(button('Hold'));
+    fireEvent.click(button('Hold notes'));
 
     fireEvent.keyDown(window, { key: 'a' });
     fireEvent.keyDown(window, { key: 'd' });
@@ -1764,7 +1762,7 @@ describe('SynthPage computer keyboard', () => {
 
   it('holds a chord played with two fingers on the on-screen keys', () => {
     page();
-    fireEvent.click(button('Hold'));
+    fireEvent.click(button('Hold notes'));
     fireEvent.pointerDown(screen.getByRole('button', { name: 'Note 60' }), { pointerId: 1 });
     fireEvent.pointerDown(screen.getByRole('button', { name: 'Note 64' }), { pointerId: 2 });
     fireEvent.pointerUp(window, { pointerId: 1 });
@@ -1777,12 +1775,12 @@ describe('SynthPage computer keyboard', () => {
 
   it('keeps a note whose key is still down when Hold goes off, and stops it on release', () => {
     page();
-    fireEvent.click(button('Hold'));
+    fireEvent.click(button('Hold notes'));
     fireEvent.keyDown(window, { key: 'a' }); // still down
     fireEvent.keyDown(window, { key: 's' });
     fireEvent.keyUp(window, { key: 's' }); // held by Hold alone
 
-    fireEvent.click(button('Hold'));
+    fireEvent.click(button('Hold notes'));
     expect(notes().slice(2)).toEqual([{ type: 'noteOff', n: 50 }]);
     fireEvent.keyUp(window, { key: 'a' });
     expect(notes().at(-1)).toEqual({ type: 'noteOff', n: 48 });
@@ -1790,11 +1788,11 @@ describe('SynthPage computer keyboard', () => {
 
   it('starts Hold clean after a release that never arrived: the next press replaces, not joins', () => {
     page();
-    fireEvent.click(button('Hold'));
+    fireEvent.click(button('Hold notes'));
     fireEvent.pointerDown(screen.getByRole('button', { name: 'Note 60' }), { pointerId: 1 });
     // Released outside the window: no pointer up, and turning Hold off and on forgets it.
-    fireEvent.click(button('Hold'));
-    fireEvent.click(button('Hold'));
+    fireEvent.click(button('Hold notes'));
+    fireEvent.click(button('Hold notes'));
     fireEvent.keyDown(window, { key: 'a' });
     fireEvent.keyUp(window, { key: 'a' });
     fireEvent.keyDown(window, { key: 's' });
@@ -1806,7 +1804,7 @@ describe('SynthPage computer keyboard', () => {
 
   it('under Hold, a note two inputs press stays down until both let go', () => {
     page();
-    fireEvent.click(button('Hold'));
+    fireEvent.click(button('Hold notes'));
     fireEvent.keyDown(window, { key: 'k' }); // 60 from the computer keys
     fireEvent.pointerDown(screen.getByRole('button', { name: 'Note 60' }), { pointerId: 1 });
     fireEvent.keyUp(window, { key: 'k' }); // the finger still holds 60
@@ -1862,7 +1860,7 @@ describe('SynthPage computer keyboard', () => {
   it('releases a note that was already sounding when Hold went on', () => {
     page();
     fireEvent.keyDown(window, { key: 'a' });
-    fireEvent.click(button('Hold'));
+    fireEvent.click(button('Hold notes'));
     fireEvent.keyUp(window, { key: 'a' });
     expect(notes().at(-1)).toEqual({ type: 'noteOff', n: 48 });
   });
@@ -1932,23 +1930,32 @@ describe('SynthPage session', () => {
     window.localStorage.setItem('kys.heat', 'true');
     window.localStorage.setItem('kys.synth', JSON.stringify('ob-x'));
     page();
-    expect(
-      screen.getByRole('button', { name: 'Show sensitive controls' }).getAttribute('aria-pressed')
-    ).toBe('false');
+    expect(screen.getByRole('button', { name: 'Sensitive' }).getAttribute('aria-pressed')).toBe(
+      'false'
+    );
     expect(readStored('kys.dim')).toBe(false);
     expect(readStored('kys.heat')).toBe(false);
   });
 
-  it('keeps the panel, the Signal layer and the sensitive controls on a refresh', () => {
+  it('keeps the panel and its view on a refresh', () => {
+    storeSound(def, FAT_BASS);
+    window.localStorage.setItem('kys.heat', 'true');
+    page();
+    expect(loadedName()).toBe('Fat bass');
+    expect(button('Sensitive').getAttribute('aria-pressed')).toBe('true');
+    expect(readStored('kys.heat')).toBe(true);
+  });
+
+  it('opens on one view in a browser left with two layers on, and choosing another puts both off', () => {
     storeSound(def, FAT_BASS);
     window.localStorage.setItem('kys.dim', 'true');
     window.localStorage.setItem('kys.heat', 'true');
     page();
-    expect(loadedName()).toBe('Fat bass');
-    expect(
-      screen.getByRole('button', { name: 'Show sensitive controls' }).getAttribute('aria-pressed')
-    ).toBe('true');
-    expect(readStored('kys.dim')).toBe(true);
+    expect(button('In use').getAttribute('aria-pressed')).toBe('true');
+    expect(button('Sensitive').getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(button('Panel'));
+    expect(button('Panel').getAttribute('aria-pressed')).toBe('true');
+    expect([readStored('kys.dim'), readStored('kys.heat')]).toEqual([false, false]);
   });
 
   it('writes the panel to kys.session.model-d once it has been still for the write delay', () => {
@@ -2070,20 +2077,93 @@ describe('SynthPage session', () => {
 
 // ── the effects rack on the page ────────────────────────────────────────────
 
-describe('SynthPage piano', () => {
-  it('has the piano out on a tall screen and put away on a short one, until the Piano button says otherwise', () => {
-    const { unmount } = page();
-    expect(screen.getByRole('slider', { name: 'Mod wheel' })).toBeTruthy();
-    unmount();
+describe('SynthPage Play deck', () => {
+  const notes = () => sentNow().filter((m) => m.type === 'noteOn' || m.type === 'noteOff');
+  const trays = ['Keys', 'Sequencer', 'Effects', 'Scope'];
+  const lit = () => trays.filter((t) => button(t).getAttribute('aria-pressed') === 'true');
 
-    tallScreen(800);
+  it('opens on the keys, one tray at a time, with Play in the bar under every one', () => {
     page();
+    expect(lit()).toEqual(['Keys']);
+    for (const t of ['Sequencer', 'Effects', 'Scope', 'Keys']) {
+      fireEvent.click(button(t));
+      expect(lit()).toEqual([t]);
+      expect(button('Play').closest('.kys-deck-bar')).not.toBeNull();
+      expect(button('Play').closest('.kys-deck-tray')).toBeNull();
+    }
+    // Put away, the keys leave the bar alone and the panel their room.
+    fireEvent.click(button('Keys'));
+    expect(lit()).toEqual([]);
     expect(screen.queryByRole('slider', { name: 'Mod wheel' })).toBeNull();
-    expect(button('Piano').getAttribute('aria-pressed')).toBe('false');
-    fireEvent.click(button('Piano'));
-    expect(screen.getByRole('slider', { name: 'Mod wheel' })).toBeTruthy();
-    // The choice is kept, and wins over the screen's height from then on.
-    expect(readStored('kys.deck')).toBe(true);
+  });
+
+  it('comes back with the tray it was left with', () => {
+    const { unmount } = page();
+    fireEvent.click(button('Effects'));
+    unmount();
+    page();
+    expect(lit()).toEqual(['Effects']);
+  });
+
+  it.each(trays)('plays the computer’s keys with %s in the tray', (t) => {
+    window.localStorage.setItem('kys.tray', JSON.stringify(t.toLowerCase()));
+    page();
+    expect(lit()).toEqual([t]);
+    fireEvent.keyDown(window, { key: 'a' });
+    fireEvent.keyUp(window, { key: 'a' });
+    expect(notes()).toEqual([
+      { type: 'noteOn', n: 48, v: 0.85 },
+      { type: 'noteOff', n: 48 },
+    ]);
+  });
+
+  it('plays a MIDI keyboard whatever is in the tray', async () => {
+    const input: {
+      name: string;
+      state: string;
+      onmidimessage: ((e: { data: number[] }) => void) | null;
+    } = { name: 'Keystation', state: 'connected', onmidimessage: null };
+    Object.defineProperty(navigator, 'requestMIDIAccess', {
+      value: vi.fn().mockResolvedValue({
+        inputs: { forEach: (f: (i: typeof input) => void) => f(input) },
+        outputs: { forEach: () => undefined, get: () => undefined },
+        onstatechange: null,
+      }),
+      configurable: true,
+      writable: true,
+    });
+    try {
+      window.localStorage.setItem('kys.midi', 'true');
+      page();
+      await waitFor(() => expect(input.onmidimessage).not.toBeNull());
+      for (const [i, t] of ['Sequencer', 'Effects', 'Scope', 'Keys'].entries()) {
+        fireEvent.click(button(t));
+        expect(lit()).toEqual([t]);
+        engine.send.mockClear();
+        act(() => input.onmidimessage?.({ data: [0x90, 60 + i, 100] }));
+        act(() => input.onmidimessage?.({ data: [0x80, 60 + i, 0] }));
+        expect(notes().map((m) => [m.type, m.n])).toEqual([
+          ['noteOn', 60 + i],
+          ['noteOff', 60 + i],
+        ]);
+      }
+    } finally {
+      Reflect.deleteProperty(navigator, 'requestMIDIAccess');
+    }
+  });
+
+  it('sets the pattern’s tempo from the bar, the same one the sequencer shows', () => {
+    page();
+    const tempo = () => screen.getByRole('textbox', { name: 'Tempo' });
+    fireEvent.change(tempo(), { target: { value: '97' } });
+    fireEvent.keyDown(tempo(), { key: 'Enter' });
+    expect(tempo()).toHaveValue('97');
+    fireEvent.click(button('Sequencer'));
+    const rack = screen.getByRole('region', { name: 'Sequencer' });
+    expect(within(rack).getByRole('slider', { name: /tempo|bpm/i })).toHaveAttribute(
+      'aria-valuenow',
+      '97'
+    );
   });
 });
 
@@ -2174,15 +2254,17 @@ describe('SynthPage effects', () => {
 
 // The regions the page lays out.
 describe('SynthPage regions', () => {
-  it('has the keyboard in the player, and the rack and the inspector in its card, one at a time', () => {
+  it('has the keys and the effects in the deck’s tray, and the inspector in the card over the panel', () => {
     page();
     const stage = screen.getByRole('region', { name: 'Model D panel' });
     expect(within(stage).getByRole('slider', { name: 'Mod wheel' })).toBeTruthy();
-    fireEvent.click(button('Effects'));
-    expect(within(stage).getByRole('heading', { name: /Effects rack/ })).toBeTruthy();
     openSide('Inspect');
     expect(within(stage).getByRole('heading', { name: 'Control inspector' })).toBeTruthy();
-    expect(within(stage).queryByRole('heading', { name: /Effects rack/ })).toBeNull();
+    fireEvent.click(button('Effects'));
+    expect(within(stage).getByRole('region', { name: /Effects/ })).toBeTruthy();
+    expect(within(stage).queryByRole('slider', { name: 'Mod wheel' })).toBeNull();
+    // The two do not take each other's place.
+    expect(within(stage).getByRole('heading', { name: 'Control inspector' })).toBeTruthy();
   });
 });
 
@@ -2215,6 +2297,12 @@ describe('SynthPage player', () => {
     expect(within(player()).getByRole('button', { name: /Synth\s*Model D/ })).toBeTruthy();
   });
 
+  /** A whole press on `el`: what is put away by one goes as it ends. */
+  const press = (el: Element) => {
+    fireEvent.pointerDown(el);
+    fireEvent.pointerUp(el);
+  };
+
   it('puts the Learn sound design drawer away from its head, a press elsewhere, or a press on the panel before a chapter', () => {
     twoSteps();
     const tab = () => button('Learn sound design');
@@ -2227,20 +2315,23 @@ describe('SynthPage player', () => {
     fireEvent.click(head());
     expect(tab()).toHaveAttribute('aria-expanded', 'false');
 
-    // A press anywhere else on the page closes it.
+    // A press anywhere else on the page closes it, once it ends: closed as it begins, the panel would grow, and move
+    // what is being pressed out from under the pointer.
     fireEvent.click(tab());
     fireEvent.pointerDown(document.body);
+    expect(tab()).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.pointerUp(document.body);
     expect(tab()).toHaveAttribute('aria-expanded', 'false');
 
     // A press on the panel before any chapter is chosen is other work: it closes it.
     fireEvent.click(tab());
-    fireEvent.pointerDown(panel());
+    press(panel());
     expect(tab()).toHaveAttribute('aria-expanded', 'false');
 
     // With a chapter chosen, the panel is where the lesson is followed: it stays.
     fireEvent.click(tab());
     fireEvent.click(button('Lesson step 1: Open the mixer'));
-    fireEvent.pointerDown(panel());
+    press(panel());
     expect(tab()).toHaveAttribute('aria-expanded', 'true');
   });
 
@@ -2274,11 +2365,11 @@ describe('SynthPage player', () => {
     expect(highlightStore.get()).toEqual(lit);
 
     // Opened again on that step, a press on the panel is turning a lit control: the drawer and the light stay.
-    fireEvent.pointerDown(screen.getByTestId('panel-frame'));
+    press(screen.getByTestId('panel-frame'));
     expect(tab()).toHaveAttribute('aria-expanded', 'true');
     expect(highlightStore.get()).toEqual(lit);
     // A press anywhere else is other work, as on any opening: it puts the drawer away, and the light with it.
-    fireEvent.pointerDown(document.body);
+    press(document.body);
     expect(tab()).toHaveAttribute('aria-expanded', 'false');
     expect(highlightStore.get()).toEqual([]);
 
@@ -2293,14 +2384,13 @@ describe('SynthPage player', () => {
     );
     expect(highlightStore.get()).toEqual([]);
     expect(tab()).toHaveAttribute('aria-expanded', 'true');
-    fireEvent.pointerDown(screen.getByTestId('panel-frame'));
+    press(screen.getByTestId('panel-frame'));
     expect(tab()).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('keeps the step’s light where the strip is no drawer: a wide touch screen, with the lesson card closed (t-228)', () => {
-    // no hover, and not small: the strip sits in the dock's flow, always on show
-    pointerScreen();
+  it('keeps the step’s light while the strip is open, with the lesson card closed (t-228)', () => {
     twoSteps();
+    fireEvent.click(button('Learn sound design'));
     fireEvent.click(button('Lesson step 2: Close the filter'));
     const lit = highlightStore.get();
     expect(lit).toContain('filter.cutoff');
@@ -2316,7 +2406,7 @@ describe('SynthPage player', () => {
     const tab = () => button('Learn sound design');
     fireEvent.click(tab());
     expect(tab()).toHaveAttribute('aria-expanded', 'true');
-    fireEvent.pointerDown(document.body);
+    press(document.body);
     expect(tab()).toHaveAttribute('aria-expanded', 'false');
   });
 
@@ -2361,82 +2451,16 @@ describe('SynthPage player', () => {
     fireEvent.click(button('Sequencer'));
     expect(tab()).toHaveAttribute('aria-expanded', 'false');
 
-    // The lamp is the lesson's only while it is on show: put away, it is the sound's again, though the step is kept.
-    const lamp = () => player().querySelector('.kys-player-mark .kys-led');
-    expect(lamp()).not.toHaveClass('is-lesson');
-    fireEvent.click(tab());
-    expect(lamp()).toHaveClass('is-lesson');
-    fireEvent.click(tab());
-    expect(lamp()).not.toHaveClass('is-lesson');
-
-    // The inspector, from the panel's rail, is not the drawer's: it stays.
+    // The inspector, from the panel's strip, is not the drawer's: it stays.
     fireEvent.click(tab());
     fireEvent.click(button('Inspector'));
     fireEvent.click(tab());
     expect(card()?.textContent).toMatch(/What is under the pointer/);
 
     // Turned over to the routing view, the panel's card goes, whatever it shows.
-    fireEvent.click(button('Signal diagram'));
-    expect(button('Signal diagram')).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(button('Signal'));
+    expect(button('Signal')).toHaveAttribute('aria-pressed', 'true');
     expect(card()).toBeNull();
-  });
-
-  it('lifts the lesson card by the open drawer’s height while the strip floats on the dock, and not where it is in the dock (t-174)', () => {
-    // jsdom has no layout: the drawer body's height, whether the strip floats and the observer are all stood in for.
-    const observers: Array<() => void> = [];
-    vi.stubGlobal(
-      'ResizeObserver',
-      class {
-        constructor(private cb: () => void) {
-          observers.push(() => this.cb());
-        }
-        observe() {}
-        disconnect() {}
-      }
-    );
-    let bodyH = 0;
-    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (
-      this: HTMLElement
-    ) {
-      return this.classList.contains('kys-design-body') ? bodyH : 0;
-    });
-    let floats = true;
-    const realStyle = window.getComputedStyle.bind(window);
-    vi.spyOn(window, 'getComputedStyle').mockImplementation((el, pseudo) => {
-      const s = realStyle(el, pseudo);
-      return el instanceof HTMLElement && el.classList.contains('kys-design') && floats
-        ? { ...s, position: 'absolute' }
-        : s;
-    });
-    try {
-      const { container, unmount } = twoSteps();
-      const strip = () =>
-        (container.querySelector('.kys-synth') as HTMLElement).style.getPropertyValue(
-          '--kys-strip-h'
-        );
-      // Closed, the drawer has no height, so the card stands on the dock.
-      expect(strip()).toBe('0px');
-      // Opening it, the observer follows the drawer up, and the card with it.
-      bodyH = 96;
-      act(() => observers.forEach((o) => o()));
-      expect(strip()).toBe('96px');
-      bodyH = 0;
-      act(() => observers.forEach((o) => o()));
-      expect(strip()).toBe('0px');
-      unmount();
-
-      // In the dock's flow (no hover), the dock's own height counts the strip, so nothing is added.
-      floats = false;
-      bodyH = 96;
-      const second = twoSteps();
-      expect(
-        (second.container.querySelector('.kys-synth') as HTMLElement).style.getPropertyValue(
-          '--kys-strip-h'
-        )
-      ).toBe('0px');
-    } finally {
-      vi.unstubAllGlobals();
-    }
   });
 
   it('draws one chapter per lesson step, step 0 before them and the finished sound after, and goes to the one clicked', () => {
@@ -2604,9 +2628,10 @@ describe('SynthPage player', () => {
     expect(button('Play')).toBeTruthy();
   });
 
-  it('describes the library sound on the panel under the player', () => {
+  it('describes the library patch on the panel behind About this patch', () => {
     twoSteps();
-    const about = screen.getByRole('region', { name: 'About the patch' });
+    pickFromMenu('About', 'About this patch');
+    const about = screen.getByRole('dialog', { name: 'Two steps' });
     expect(within(about).getByText('In the style of two people')).toBeTruthy();
     expect(within(about).getByText('A sound in two moves.')).toBeTruthy();
   });
@@ -2927,11 +2952,11 @@ describe('SynthPage patch edge cases', () => {
     const control = { kind: 'control', id: 'filter.cutoff', x: 0, y: 0, tip: false } as const;
     act(() => focusStore.set(control));
 
-    fireEvent.click(button('Explain sections'));
+    fireEvent.click(button('Sections'));
     expect(focusStore.get()).toEqual(control);
 
     act(() => focusStore.set({ kind: 'area', id: 'filter', x: 0, y: 0, tip: true }));
-    fireEvent.click(button('Explain sections'));
+    fireEvent.click(button('Sections'));
     expect(focusStore.get()).toBeNull();
   });
 
@@ -2945,7 +2970,7 @@ describe('SynthPage patch edge cases', () => {
 });
 
 describe('SynthPage signal routing', () => {
-  const toggle = () => button('Signal diagram');
+  const toggle = () => button('Signal');
   const diagram = () => screen.queryByRole('group', { name: 'Model D signal routing' });
   const scroller = () => screen.getByTestId('panel-frame').closest('.kys-panel-scroller');
   const lit = (sel: string) => document.querySelector(sel)?.getAttribute('data-live');
@@ -2971,18 +2996,26 @@ describe('SynthPage signal routing', () => {
     expect(scroller()).not.toHaveAttribute('inert');
   });
 
-  it('groups the diagram with Live signal, and Dim unused parts with Sensitive after the rule', () => {
-    page();
-    const names = (group: string) =>
-      Array.from(
-        screen.getByRole('group', { name: group }).querySelectorAll('button[aria-label]'),
-        (b) => b.getAttribute('aria-label')
-      );
-    expect(names('Signal')).toEqual(['Signal diagram', 'Live signal']);
-    expect(names('Layers over the panel')).toEqual(['Dim unused parts', 'Show sensitive controls']);
+  describe.each([['off'], ['on']] as const)('with Live signal %s', (live) => {
+    it.each(['Panel', 'In use', 'Signal', 'Sensitive', 'Sections'] as const)(
+      '%s turns the last view off, and leaves Live signal as it is',
+      (name) => {
+        page();
+        turnSignal('Live signal', live === 'on');
+        const looks = ['Panel', 'In use', 'Signal', 'Sensitive', 'Sections'];
+        const on = () => looks.filter((n) => button(n).getAttribute('aria-pressed') === 'true');
+        for (const from of looks.filter((n) => n !== name)) {
+          if (!on().includes(from)) fireEvent.click(button(from));
+          expect(on()).toEqual([from]);
+          fireEvent.click(button(name));
+          expect(on()).toEqual([name]);
+          expect(signalOn('Live signal')).toBe(live === 'on');
+        }
+      }
+    );
   });
 
-  it.each([['Dim unused parts'], ['Live signal']] as const)(
+  it.each([['In use'], ['Live signal']] as const)(
     'turns the panel face up when %s is turned on over the diagram',
     (name) => {
       page();
@@ -2995,11 +3028,11 @@ describe('SynthPage signal routing', () => {
     }
   );
 
-  it('leaves the diagram showing when a face switch is turned off over it', () => {
+  it('leaves the diagram showing when Live signal is turned off over it', () => {
     page();
-    turnSignal('Dim unused parts', true);
+    turnSignal('Live signal', true);
     fireEvent.click(toggle());
-    turnSignal('Dim unused parts', false);
+    turnSignal('Live signal', false);
     expect(diagram()).not.toBeNull();
   });
 
@@ -3026,7 +3059,7 @@ describe('SynthPage signal routing', () => {
     for (const start of [
       () => act(() => findStore.set({ kind: 'control', id: 'filter.cutoff' })),
       () => fireEvent.click(button('Orientation tour')),
-      () => fireEvent.click(button('Explain sections')),
+      () => fireEvent.click(button('Sections')),
       () => fireEvent.click(button('Inspector')),
     ]) {
       fireEvent.click(toggle());
@@ -3039,10 +3072,9 @@ describe('SynthPage signal routing', () => {
     fireEvent.click(toggle());
     act(() => findStore.set({ kind: 'control', id: 'filter.emphasis' }));
     expect(diagram()).toBeNull();
-    // Turning one off again leaves the view be.
-    act(() => findStore.set(null));
+    // Letting the find go leaves the view be.
     fireEvent.click(toggle());
-    fireEvent.click(button('Explain sections'));
+    act(() => findStore.set(null));
     expect(diagram()).not.toBeNull();
   });
 
@@ -3080,9 +3112,9 @@ describe('SynthPage signal routing', () => {
     vi.mocked(getSynthRouting).mockImplementation(() => undefined);
     try {
       page();
-      expect(screen.queryByRole('button', { name: 'Signal diagram' })).toBeNull();
+      expect(screen.queryByRole('button', { name: 'Signal' })).toBeNull();
       // The rest of the rail is there.
-      expect(button('Explain sections')).toBeTruthy();
+      expect(button('Sections')).toBeTruthy();
     } finally {
       vi.mocked(getSynthRouting).mockImplementation(real ?? (() => undefined));
     }

@@ -34,6 +34,7 @@ import { START_STEP } from '@/lib/app/synths/default-patch';
 import type { PresetStep } from '@/lib/app/synths/contract';
 import { stepIds } from '@/components/app/synth/lesson';
 import { highlightStore } from '@/components/app/synth/stores';
+import { afterPress } from '@/components/app/synth/after-press';
 import { PlayerTip } from '@/components/app/synth/player-tip';
 import { logger } from '@/lib/logging';
 import type { SeqPosition } from '@/components/app/sequencer/use-sequencer';
@@ -103,10 +104,9 @@ export function SoundPicker({
 }
 
 /**
- * The library's drawer down the left of the screen, opened by the patch picker. In the player, outside its stage, so it
- * stacks over the Play deck and still shows with the player full screen. It closes on a press outside it (not on the
- * picker, which toggles it), on Escape inside it, and when focus leaves it for anything but the picker, by Tab or moved
- * by script.
+ * The library's drawer down the left of the stage, opened by the patch picker. In the player, so it still shows with the
+ * player full screen. It closes once a press outside it ends (not on the picker, which toggles it), on Escape inside
+ * it, and when focus leaves it for anything but the picker, by Tab or moved by script.
  */
 export function SoundsDrawer({
   open,
@@ -124,11 +124,14 @@ export function SoundsDrawer({
   const pop = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     if (!open) return undefined;
+    // A press outside, under way: the drawer goes as it ends, since the panel moves into the room it leaves.
+    let pressing: (() => void) | null = null;
     const onDown = (e: PointerEvent) => {
       const t = e.target;
       if (!(t instanceof Node)) return;
       if (pop.current?.contains(t) || pickRef.current?.contains(t)) return;
-      onClose();
+      pressing?.();
+      pressing = afterPress(onClose);
     };
     // Focus goes back to the picker without scrolling to it: it is under the panel, which may be well off screen.
     const onKey = (e: KeyboardEvent) => {
@@ -139,7 +142,7 @@ export function SoundsDrawer({
     // Only for focus that lands somewhere else: a press on the drawer's own padding leaves focus nowhere.
     const onFocusOut = (e: FocusEvent) => {
       const t = e.relatedTarget;
-      if (!(t instanceof Node)) return;
+      if (!(t instanceof Node) || pressing) return;
       if (pop.current?.contains(t) || pickRef.current?.contains(t)) return;
       onClose();
     };
@@ -148,6 +151,7 @@ export function SoundsDrawer({
     el?.addEventListener('keydown', onKey);
     el?.addEventListener('focusout', onFocusOut);
     return () => {
+      pressing?.();
       document.removeEventListener('pointerdown', onDown);
       el?.removeEventListener('keydown', onKey);
       el?.removeEventListener('focusout', onFocusOut);
@@ -179,11 +183,9 @@ export function SoundsDrawer({
  * The Sound Design strip (t-74): the lesson as a video's chapters, over the player bar. Each step is in its module's
  * colour (filled up to the step the panel is at), then the finished sound. Choosing one moves the panel to it and
  * opens it in the lesson card. The finished sound's card is the overview: how the sound works and the ways to make it
- * yours. From `lg` up, with a pointer, it is a drawer over the foot of the panel: its tab always shows at the right
- * of the dock's top, lifting a little as the pointer comes near (`data-near` on the dock, set by the page), and a
- * press on it slides the strip up, the tab settling into the strip's head with an × that closes it again. The
- * wordmark is at the head's left. Below that, the tab is not drawn and the strip is in
- * the dock's flow. It is drawn in the faceplate's colours (`face`, t-201), as part of the instrument.
+ * yours. From `lg` up its tab stands on the deck's top edge at the right, lifting a little as the pointer comes near
+ * (`data-near` on the dock, set by the page), and a press on it opens the strip at the top of the deck, the panel
+ * giving it the room; another closes it. Below that, the tab is not drawn and the strip is always in the dock's flow. It is drawn in the faceplate's colours (`face`, t-201), as part of the instrument.
  */
 export function SoundDesign({
   steps,
@@ -209,7 +211,7 @@ export function SoundDesign({
   mark?: ReactNode;
   /** The controls the page has lit for the step the panel is at, put back when a hovered step is left. */
   lit?: readonly string[];
-  /** Whether the drawer is up (from `lg` up, with a pointer). */
+  /** Whether the drawer is up (from `lg` up). */
   open?: boolean;
   onToggle?: () => void;
   /** The player's colour roles in the faceplate's colours (`faceRoles`); the stage's without it. */

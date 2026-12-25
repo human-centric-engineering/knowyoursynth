@@ -17,7 +17,7 @@ browser, landscape chosen by height, and the proposed lists.
   panel and back changes nothing on the synth, and the URL stays `/synths/<id>`.
 - **Every synth, no account.** It works from the definition and the patch on screen, so the try-me synths and every
   other listed synth get it, signed in or not.
-- **Not in it:** the layers over the panel (Dim unused, Sensitive, Live signal, Diagram), the tour, Find a control,
+- **Not in it:** the layers over the panel (In use, Sensitive, Live signal, Signal), the tour, Find a control,
   the sequencer and its Pattern picker, the effects rack, the scope and harmonics, MIDI, and patching cables. Each is
   on the full panel. Play still plays: the patch's riff, or on a synth with its own sequencer (the Subharmonicon) that
   sequencer, as today (`sequencer-synths.md`).
@@ -257,7 +257,7 @@ view, the tray mode in `components/app/panel/parts.tsx` (`PanelCtx.tray`), and `
 - **A lesson starts from the bar's Lesson sheet**, as it does on the full panel below `lg`. Once a step is chosen the
   step card and its chapters stand in the panel picture's place.
 - **The hidden full panel on a phone's first paint** mounts and is dropped once. Its mount effects: the fit and scroll
-  observers (`useKeepCentre`, `useFootFit`, `useTopFit`, which now take the view as a key so they watch the panel
+  observers (`useKeepCentre`, `useStripFit`, `useFitPanel`, which take the view as a key so they watch the panel
   again when it comes back), the keyboard's window listeners, and the videos and links section's read of its links,
   one request the visitor does not see. None starts audio, a worklet or MIDI, asks a permission or writes storage.
 - **In landscape the panel picture is left out**; the full panel is the header's button.
