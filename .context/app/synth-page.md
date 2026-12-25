@@ -259,7 +259,7 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   MIDI out are left alone. 100% is the engine's own level, and the gain is the square of the level. Muting suspends the
   sound and leaves the volume where it was, and the slider is lit only while the sound is on. It is named App volume, as most panels have a Volume of their own. Under
   `lg` it is in the bar too, but not on a phone's screen (`PHONE_PLAYER_QUERY`), whose bar is as it was signed off. The
-  engine follows the level on every page that plays; where there is no slider, one left at nothing plays at full, so a
+  engine follows the level on every page that plays; where there is no slider, one left at nothing plays at full and one below 40 at 40 (`f-play-anywhere`), so a
   phone or a lesson is never silent with nothing to say why.
   **Play is its biggest control** (`PlayButton`, t-210), after the patch picker, drawn as a lit green transport key at the
   bar's 44px; it glows from inside while it runs. While a pattern plays (the patch's riff included, which plays through the sequencer, t-234), the glow is

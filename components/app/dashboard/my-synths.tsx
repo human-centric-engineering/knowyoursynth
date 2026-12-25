@@ -6,6 +6,7 @@ import '@/components/app/dashboard/my-synths.css';
 import { SynthCard } from '@/components/app/choose/synth-card';
 import { LastPlayed } from '@/components/app/dashboard/last-played';
 import { ShowMore } from '@/components/app/dashboard/show-more';
+import { PlayPatch, PlaySaid } from '@/components/app/play/play-patch';
 import { soundStateLabel } from '@/components/app/sharing/visibility';
 import { PanelPicture } from '@/components/app/shell/panel-picture';
 import { StarIcon } from '@/components/app/synth/favourites';
@@ -319,6 +320,11 @@ function Patches({ patches }: { patches: MyPatch[] }) {
               key={p.id}
               title={p.name}
               href={p.href ?? undefined}
+              lead={
+                p.href && (
+                  <PlayPatch patch={{ kind: 'mine', synthId: p.synthId, id: p.id }} name={p.name} />
+                )
+              }
               sub={
                 <>
                   {p.synth}
@@ -336,6 +342,12 @@ function Patches({ patches }: { patches: MyPatch[] }) {
                         {sharedName(p)}
                       </Link>
                     </>
+                  )}
+                  {p.href && (
+                    <PlaySaid
+                      patch={{ kind: 'mine', synthId: p.synthId, id: p.id }}
+                      name={p.name}
+                    />
                   )}
                 </>
               }

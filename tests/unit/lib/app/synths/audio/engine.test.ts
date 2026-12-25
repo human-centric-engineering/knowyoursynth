@@ -11,12 +11,12 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import type { SynthEvent } from '@/lib/app/synths/audio/dsp-core';
 import {
   Engine,
-  playbackSession,
   volumeGain,
   RESET_LOG_MS,
   WORKLET_TIMEOUT_MS,
   WORKLET_URL,
 } from '@/lib/app/synths/audio/engine';
+import { claimContext, playbackSession } from '@/lib/app/synths/audio/claim';
 import { logger } from '@/lib/logging';
 import { FakeContext, FakeGain, FakeNode } from '@/tests/unit/lib/app/synths/audio/fake-audio';
 import { monoParams } from '@/tests/unit/lib/app/synths/audio/render';
@@ -381,6 +381,16 @@ describe('Engine', () => {
     void slow.engine.resume();
     expect(ctx.resumes).toBe(2);
     expect(ctx.state).toBe('running');
+  });
+
+  it('starts on the context a press asked for before it was here, and makes none of its own (f-play-anywhere t-479)', async () => {
+    const { Ctx, engine } = setup('ok');
+    claimContext();
+    const asked = Ctx.last!;
+    await engine.start();
+    expect(Ctx.last).toBe(asked);
+    expect(engine.ctx).toBe(asked);
+    expect(engine.running).toBe(true);
   });
 
   it("sets Safari's audio session to playback before the context opens, so the silent switch does not mute it", async () => {

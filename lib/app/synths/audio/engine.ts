@@ -1,4 +1,5 @@
 import type { SynthEvent, SynthMessage } from '@/lib/app/synths/audio/dsp-core';
+import { newContext, playbackSession, takeClaimed } from '@/lib/app/synths/audio/claim';
 import { createGuardedSynth, type GuardedSynth } from '@/lib/app/synths/audio/guard';
 import type { EngineParams } from '@/lib/app/synths/contract';
 import { createRack, type Rack } from '@/lib/app/synths/audio/fx';
@@ -28,26 +29,6 @@ const VOLUME_GLIDE = 0.015;
  * loud, where a straight half (6 dB) hardly would. 1 is the engine's own level, neither raised nor lowered.
  */
 export const volumeGain = (volume: number): number => volume * volume;
-
-/** Some Safari versions only have the prefixed constructor. */
-interface WebkitWindow extends Window {
-  webkitAudioContext?: typeof AudioContext;
-}
-
-/** Safari's audio session (iOS 16.4+): not yet in TypeScript's DOM types. */
-interface AudioSessionNavigator extends Navigator {
-  audioSession?: { type: string };
-}
-
-/**
- * Tell the browser this page plays music, where it can be told: without it iOS treats Web Audio as ambient sound and
- * the ring/silent switch mutes the synth. Elsewhere there is nothing to set.
- */
-export function playbackSession(): void {
-  if (typeof navigator === 'undefined') return;
-  const session = (navigator as AudioSessionNavigator).audioSession;
-  if (session && session.type !== 'playback') session.type = 'playback';
-}
 
 /** How the voice is running: not yet, in an AudioWorklet, or on the main thread in a ScriptProcessor. */
 export type EngineMode = 'off' | 'worklet' | 'script';
@@ -134,10 +115,9 @@ export class Engine {
   }
 
   async boot(): Promise<EngineMode> {
-    const AC = window.AudioContext || (window as WebkitWindow).webkitAudioContext;
-    if (!AC) throw new Error('Web Audio is not available in this browser.');
-    playbackSession();
-    const ctx = new AC({ latencyHint: 'interactive' });
+    // The one a press asked for before this engine was here, or a new one.
+    const ctx = takeClaimed() ?? newContext();
+    if (!ctx) throw new Error('Web Audio is not available in this browser.');
     this.ctx = ctx;
     // Ask to run now, while the click that started us still counts as a user gesture: the worklet may take up to
     // WORKLET_TIMEOUT_MS to load, and a resume() first called after that can be refused. Awaited again at the end.

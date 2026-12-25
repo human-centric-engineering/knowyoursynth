@@ -90,7 +90,8 @@ What a guest in try-me gets, reader by reader:
 | `GET /api/v1/synths/sounds/search`                 | Only its ticked sounds           | Nothing, as for a synth that does not exist           |
 | `?sound=` naming an unticked sound                 | Opens on its first ticked sound  | The teaser                                            |
 | Families (`GET /api/v1/synths/families`, toggle)   | Served                           | Its members left out                                  |
-| Shared sounds (`/s/`, its API), Explore, profiles  | Served                           | Hidden with the synth; `/s/` shows the synth's teaser |
+| Shared sounds (`/s/`, its API), Explore, profiles  | Served, with Play on the card    | Hidden with the synth; `/s/` shows the synth's teaser |
+| `GET /api/v1/synths/:id/sounds/:slug`, to play one | Ticked patches only, else a 404  | 404                                                   |
 | Shared patterns on a synth (`/p/`)                 | Served                           | Sent to the pattern on a live synth                   |
 | Databank "Load a sound in this style", video links | Ticked sounds only               | None                                                  |
 | Sitemap                                            | Its page                         | Its page (the teaser)                                 |

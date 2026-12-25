@@ -34,6 +34,9 @@ what plays is green. The colour of a stage of the voice (`--c`) marks its chapte
 | The lesson on the other synths, tested   | `tests/unit/components/app/learn/other-synths.test.tsx`           |
 | Its styles, scoped to `.kys-learn`       | `components/app/learn/learn.css`                                  |
 
+What the lesson's sound shares with a patch played from its card is in `components/app/play/voice.ts`
+([`sharing.md`](./sharing.md#hearing-a-patch-from-its-card)).
+
 ## Two parts, one page around them
 
 Each part is its own page. `LessonPage` draws what both share: the head with the picker, the

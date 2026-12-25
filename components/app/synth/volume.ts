@@ -19,6 +19,8 @@ import {
 
 /** As loud as the engine plays, and where it starts. */
 export const FULL_VOLUME = 100;
+/** The least that is heard where no slider is on the page (`followVolume`). */
+export const LEAST_UNSEEN = 40;
 /** What the arrow keys move it by. */
 export const VOLUME_STEP = 5;
 
@@ -86,12 +88,19 @@ export const useAudible = (): boolean =>
     () => true
   );
 
+/** What is heard of the level: all of it with a slider on the page, and never too little to hear without one. */
+const heard = (): number => {
+  if (sliders > 0) return level;
+  return level === 0 ? FULL_VOLUME : Math.max(level, LEAST_UNSEEN);
+};
+
 /**
- * The level heard, 0 to 1, now and at each change. A volume left at nothing is full where no slider is on the page to turn
- * it up again (the phone player, a lesson): there it would be silence with nothing to say why.
+ * The level heard, 0 to 1, now and at each change. Where no slider is on the page to turn it up again (the phone player, a
+ * lesson, a patch played from its card or on Home) one left at nothing is full, and one left very low is
+ * {@link LEAST_UNSEEN}: there it would be silence, or near it, with nothing to say why. The level kept is not changed.
  */
 export function followVolume(hear: (level: number) => void): () => void {
-  const tell = () => hear((level === 0 && sliders === 0 ? FULL_VOLUME : level) / FULL_VOLUME);
+  const tell = () => hear(heard() / FULL_VOLUME);
   const stop = subscribe(tell);
   tell();
   return stop;

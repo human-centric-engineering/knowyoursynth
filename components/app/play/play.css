@@ -1,0 +1,40 @@
+/* Playing a patch from its card or row (`play-patch.tsx`). */
+
+/* Over the card's own link, which covers it. */
+.kys-hear {
+  z-index: 1;
+  flex: none;
+}
+/* Sounding: amber, as a key that sounds is. */
+[data-surface='consumer'] .ui-btn.kys-hear[data-play='playing'] {
+  color: var(--kys-accent-text);
+}
+[data-surface='consumer'] .ui-btn.kys-hear[data-play='failed'] {
+  color: var(--kys-warn);
+}
+.kys-hear-failed {
+  display: block;
+  margin-top: 4px;
+  color: var(--kys-warn);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* On a card: Play at the left of its words. */
+.kys-hear-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.kys-hear-card > div {
+  flex: 1 1 0;
+  min-width: 0;
+}
+@media (max-width: 699px) {
+  /* Two cards to a row leave the words no room beside it: it goes on the picture's corner (112px tall, `choose.css`). */
+  .kys-bench + .kys-hear-card .kys-hear {
+    position: absolute;
+    top: 60px;
+    right: 8px;
+  }
+}

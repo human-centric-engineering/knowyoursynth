@@ -66,8 +66,8 @@ export default async function ExploreRoute({ searchParams }: Props) {
         <div>
           <h1 className="kys-page-title">Published patches</h1>
           <p>
-            Patches people made on these synths. Open one to play it; signed in, you can save a copy
-            to change.
+            Patches people made on these synths. Press Play to hear one, or open it to play it
+            yourself. Signed in, you can save a copy to change.
           </p>
         </div>
         <ExploreTabs current="sounds" />
