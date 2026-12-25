@@ -116,7 +116,7 @@ function Chip({ children, href, tone }: { children: React.ReactNode; href: strin
   return (
     <Link
       href={href}
-      className={`rounded-md border px-2.5 py-1 text-left text-sm ${tone === 'app' ? 'border-(--kys-accent)/60 text-(--kys-accent) hover:bg-(--kys-accent) hover:text-(--kys-accent-ink)' : 'border-(--kys-line) text-(--kys-text) hover:border-(--kys-muted)'}`}
+      className={`rounded-md border px-2.5 py-1 text-left text-sm ${tone === 'app' ? 'border-(--kys-guide-rim) text-(--kys-guide-text) hover:bg-(--kys-guide) hover:text-(--kys-guide-ink)' : 'border-(--kys-line) text-(--kys-text) hover:border-(--kys-muted)'}`}
     >
       {children}
     </Link>
@@ -135,8 +135,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Head({ over, name, line }: { over?: string; name: string; line?: string }) {
   return (
     <>
-      {over && <p className="kys-label text-(--kys-accent)">{over}</p>}
-      <h2 className="kys-display mt-1 text-[22px] leading-tight text-balance">{name}</h2>
+      {over && <p className="kys-label text-(--kys-muted)">{over}</p>}
+      <h2 className="kys-section-title mt-1">{name}</h2>
       {line && <p className="mt-2 max-w-[70ch] text-[16px] leading-relaxed">{line}</p>}
     </>
   );
@@ -212,7 +212,7 @@ function Credits({ ids, names, strong }: { ids: string[]; names: BankNames; stro
           <Link
             href={bankHref('artists', id)}
             className={
-              strong ? 'font-semibold text-(--kys-accent) hover:underline' : 'hover:underline'
+              strong ? 'font-semibold text-(--kys-guide-text) hover:underline' : 'hover:underline'
             }
           >
             {name}
@@ -321,7 +321,7 @@ export function ArtistPage({
         {d.eras.map((e) => (
           <span
             key={e}
-            className="rounded bg-(--kys-accent)/12 px-1.5 py-0.5 font-mono text-xs text-(--kys-accent)"
+            className="rounded bg-(--kys-guide-wash) px-1.5 py-0.5 font-mono text-xs text-(--kys-guide-text)"
           >
             {e}
           </span>
@@ -492,7 +492,7 @@ export function InstrumentPage({
           A recreation of the{' '}
           <Link
             href={bankHref('instruments', d.recreationOf.id)}
-            className="font-semibold text-(--kys-accent) hover:underline"
+            className="font-semibold text-(--kys-guide-text) hover:underline"
           >
             {d.recreationOf.name}
           </Link>{' '}
@@ -544,7 +544,7 @@ export function InstrumentPage({
             href={i.source}
             target="_blank"
             rel="noopener noreferrer nofollow"
-            className="underline hover:text-(--kys-accent)"
+            className="underline hover:text-(--kys-guide-text)"
           >
             {new URL(i.source).hostname.replace(/^www\./, '')}
           </a>

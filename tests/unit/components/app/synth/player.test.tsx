@@ -19,6 +19,7 @@ import {
   Wordmark,
 } from '@/components/app/synth/player';
 import { stepIds } from '@/components/app/synth/lesson';
+import { PALETTE } from '@/lib/app/synths/lib/palette';
 import { faceRoles } from '@/components/app/synth/face-roles';
 import { highlightStore } from '@/components/app/synth/stores';
 import { getSynthDef } from '@/lib/app/synths/defs';
@@ -259,7 +260,7 @@ describe('SoundDesign: the faceplate (t-201)', () => {
     render(<SoundDesign steps={[]} step={null} onStep={vi.fn()} hasLesson={false} face={face} />);
     expect(strip()).toHaveClass('kys-face');
     expect(strip()?.style.getPropertyValue('--kys-surface')).toBe('#f2b21c');
-    expect(strip()?.style.getPropertyValue('--kys-accent')).toBe('#2b2213');
+    expect(strip()?.style.getPropertyValue('--kys-accent')).toBe(PALETTE.light['accent-text']);
   });
 
   it("keeps the stage's colours without them", () => {

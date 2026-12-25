@@ -531,15 +531,15 @@ export function LessonCard({
   let foot: ReactNode = null;
 
   if (section === 'fx') {
-    eyebrow = <span className="text-(--kys-accent)">Effects</span>;
+    eyebrow = <span className="text-(--kys-guide-text)">Effects</span>;
     title = 'Pedals after the synth';
     body = effects;
   } else if (section === 'inspector') {
-    eyebrow = <span className="text-(--kys-accent)">Inspector</span>;
+    eyebrow = <span className="text-(--kys-guide-text)">Inspector</span>;
     title = 'What is under the pointer';
     body = inspector;
   } else if (!preset) {
-    eyebrow = <span className="text-(--kys-accent)">Lesson</span>;
+    eyebrow = <span className="text-(--kys-guide-text)">Lesson</span>;
     title = 'No lesson for this patch';
     body = (
       <p className="text-(--kys-muted)">
@@ -549,7 +549,7 @@ export function LessonCard({
   } else if (starting) {
     // Step 0: the Default patch on the user's own synth, before step 1. The panel shows it, to copy a control at a time.
     const s = startStep(def);
-    eyebrow = <span className="text-(--kys-accent)">Step 0 of {n} · Start</span>;
+    eyebrow = <span className="text-(--kys-guide-text)">Step 0 of {n} · Start</span>;
     title = `Set your synth to the ${s.title}`;
     body = (
       <>
@@ -583,7 +583,7 @@ export function LessonCard({
     const moves = stepBadges(current);
     const values = stepValues;
     eyebrow = (
-      <span style={{ color: moduleInk(m.color) }}>
+      <span style={{ color: moduleInk(m.text) }}>
         Step {step + 1} of {n} · {m.label}
       </span>
     );
@@ -709,7 +709,7 @@ export function LessonCard({
     const cm = controlMap(def);
     const order = tweakBadges(preset);
     eyebrow = (
-      <span className="flex items-center gap-1.5 text-(--kys-accent)">
+      <span className="flex items-center gap-1.5 text-(--kys-guide-text)">
         <Check size={12} strokeWidth={3} aria-hidden="true" /> The finished patch
       </span>
     );
@@ -730,7 +730,7 @@ export function LessonCard({
               <button
                 type="button"
                 onClick={() => onStep(reachedStep(mark, n))}
-                className="ml-2 text-(--kys-accent) underline underline-offset-2"
+                className="ml-2 text-(--kys-guide-text) underline underline-offset-2"
               >
                 Continue from step {reachedStep(mark, n) + 1}
               </button>
@@ -748,7 +748,7 @@ export function LessonCard({
               {i > 0 && <span className="text-(--kys-faint)">→</span>}
               <span
                 className="rounded-full border px-2 py-0.5 text-xs font-semibold"
-                style={{ borderColor: moduleOf(m).color, color: moduleOf(m).color }}
+                style={{ borderColor: moduleOf(m).text, color: moduleOf(m).text }}
               >
                 {moduleOf(m).label}
               </span>
@@ -789,7 +789,7 @@ export function LessonCard({
                           focusStore.set({ kind: 'control', id: t.id, x: 0, y: 0, tip: false })
                         }
                         className="kys-label"
-                        style={{ color: moduleOf(c.module).color }}
+                        style={{ color: moduleOf(c.module).text }}
                       >
                         {displayName(def, c)}
                       </button>

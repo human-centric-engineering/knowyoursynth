@@ -28,8 +28,8 @@ export function ComingSoon({
   return (
     <article className="mx-auto w-full max-w-[720px] flex-1 px-4 py-12 text-(--kys-text) sm:px-6">
       <ComingSoonEvents synth={synth.id} />
-      <p className="kys-label text-(--kys-accent)">Coming soon</p>
-      <h1 className="kys-display mt-1 text-[26px] leading-tight sm:text-[30px]">
+      <p className="kys-label text-(--kys-muted)">Coming soon</p>
+      <h1 className="kys-page-title mt-1">
         {synth.maker} {synth.name}
       </h1>
       <p className="mt-1 text-[15px] text-(--kys-muted)">{synth.year}</p>
@@ -44,7 +44,7 @@ export function ComingSoon({
       <p className="mt-6 max-w-[40rem] text-[16px] leading-relaxed">{synth.summary}</p>
       {waitlist ? (
         <section aria-labelledby="coming-soon-waitlist" className="mt-8">
-          <h2 id="coming-soon-waitlist" className="kys-display text-[20px] leading-tight">
+          <h2 id="coming-soon-waitlist" className="kys-title">
             Want to play it before it goes live?
           </h2>
           <p className="mt-2 text-[15px] text-(--kys-muted)">

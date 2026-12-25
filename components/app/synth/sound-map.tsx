@@ -118,7 +118,7 @@ export function MapLegend({ def, values, dimOn, heatOn, outline }: MapLegendProp
               className="flex items-center gap-1.5 rounded-full border border-(--kys-line) bg-(--kys-ground) py-0.5 pr-2.5 pl-1 font-semibold text-(--kys-text) hover:border-(--kys-muted)"
             >
               <span
-                className="flex h-4 w-4 items-center justify-center rounded-full font-mono text-[10px] text-[#1b1204]"
+                className="flex h-4 w-4 items-center justify-center rounded-full font-mono text-[12px] text-(--kys-accent-ink)"
                 style={{ background: heatColor(map.heat?.[c.id] ?? 0, def, outline) }}
               >
                 {i + 1}
@@ -172,7 +172,7 @@ export function MapProgress({ heatOn }: { heatOn: boolean }) {
         >
           <div
             key={key}
-            className="h-full rounded-full bg-(--kys-accent) transition-[width] duration-200"
+            className="h-full rounded-full bg-(--kys-guide) transition-[width] duration-200"
             style={{ width: `${Math.max(pct, 3)}%` }}
           />
         </div>
@@ -282,7 +282,7 @@ function DoorStep({
       type="button"
       onClick={() => findStore.set({ kind: 'control', id: c.id })}
       title="Show this control on the panel"
-      className="font-semibold text-(--kys-accent) underline underline-offset-2"
+      className="font-semibold text-(--kys-guide-text) underline underline-offset-2"
     >
       {displayName(def, c)}
     </button>

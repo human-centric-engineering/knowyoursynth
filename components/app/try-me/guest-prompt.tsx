@@ -47,7 +47,7 @@ export const GUEST_PROMPTS = {
   },
 } as const satisfies Record<string, GuestPromptCopy>;
 
-const linkClass = 'text-(--kys-accent) underline underline-offset-2 hover:opacity-80';
+const linkClass = 'text-(--kys-guide-text) underline underline-offset-2 hover:opacity-80';
 
 /** The waitlist form in a modal dialog. Closing it (Escape, ×, the backdrop) puts focus on `returnTo`. */
 function WaitlistDialog({
@@ -95,7 +95,7 @@ function WaitlistDialog({
     >
       <div className="flex flex-col gap-2 p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
-          <h2 id={headingId} className="kys-display text-[19px] leading-tight">
+          <h2 id={headingId} className="kys-title">
             Join the waitlist
           </h2>
           <button
@@ -136,7 +136,7 @@ function PromptBody({
           ref={joinRef}
           type="button"
           onClick={onJoin}
-          className="font-semibold text-(--kys-accent) underline underline-offset-2 hover:opacity-80"
+          className="font-semibold text-(--kys-guide-text) underline underline-offset-2 hover:opacity-80"
         >
           Join the waitlist
         </button>

@@ -46,6 +46,9 @@
  */
 import type { Metadata } from 'next';
 
+// The app's faces and type classes. Fontsource, not `next/font` (`.context/app/frame.md`), so there is no class name.
+import '@/components/app/shell/type';
+
 /** Class names for `<html>`: your `next/font` variable classes. Empty by default. */
 export const brandFontClassName: string = '';
 

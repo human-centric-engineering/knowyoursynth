@@ -3545,7 +3545,7 @@ function Synth({
     if (small) openSheet('inspector');
     else setCard('inspector');
   };
-  const linkBtn = 'kys-label text-(--kys-accent) underline-offset-2 hover:underline';
+  const linkBtn = 'kys-label text-(--kys-guide-text) underline-offset-2 hover:underline';
   const smallBtn =
     'rounded-md border border-(--kys-line) bg-(--kys-surface) px-2.5 py-1.5 text-(--kys-muted) hover:text-(--kys-text)';
   // The buttons beside the sound's name: the height, type and weight of the panel settings' switches on the same row.
@@ -4340,7 +4340,7 @@ function Synth({
                               </span>
                             )}
                             {changed > 0 && (
-                              <span className="shrink-0 text-sm text-(--kys-accent)">
+                              <span className="shrink-0 text-sm text-(--kys-muted)">
                                 {changed} control{changed === 1 ? '' : 's'} moved
                               </span>
                             )}
@@ -4383,12 +4383,12 @@ function Synth({
                             aria-label="About the patch"
                             className="mt-1 max-w-[80ch] text-sm leading-relaxed text-(--kys-muted)"
                           >
-                            <p className="kys-label text-(--kys-faint)">{described.ref}</p>
+                            <p className="kys-label">{described.ref}</p>
                             <p className="mt-0.5">{described.blurb}</p>
                           </section>
                         )}
                         {(mineNotice || sharedNotice) && (
-                          <p role="status" className="mt-1 max-w-[80ch] text-sm text-(--kys-warn)">
+                          <p role="status" className="kys-stage-warn mt-1 max-w-[80ch] text-sm">
                             {mineNotice ?? sharedNotice}
                           </p>
                         )}
@@ -4413,14 +4413,14 @@ function Synth({
                       )}
                       {mapOn && <WhyAsker mapperRef={mapperRef} />}
                       {engineError && (
-                        <p role="alert" className="mt-2 text-sm text-(--kys-warn)">
+                        <p role="alert" className="kys-stage-warn mt-2 text-sm">
                           This panel setting could not be turned into sound: {engineError}
                         </p>
                       )}
                     </div>
                   )}
                   {areasOn && !blankMember && (
-                    <p className="px-4 pb-3 text-xs text-(--kys-accent) sm:px-6">
+                    <p className="px-4 pb-3 text-xs text-(--kys-guide-text) sm:px-6">
                       Explain sections is on: point at (or tap) a coloured section to read what it
                       does. Knobs and jacks are locked until you turn it off.
                     </p>

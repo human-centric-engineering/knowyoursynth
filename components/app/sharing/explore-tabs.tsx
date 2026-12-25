@@ -15,8 +15,8 @@ export function ExploreTabs({ current }: { current: 'sounds' | 'patterns' }) {
           aria-current={id === current ? 'page' : undefined}
           className={
             id === current
-              ? 'font-semibold text-(--kys-accent) underline underline-offset-4'
-              : 'text-(--kys-muted) hover:text-(--kys-accent)'
+              ? 'font-semibold text-(--kys-guide-text) underline underline-offset-4'
+              : 'text-(--kys-muted) hover:text-(--kys-guide-text)'
           }
         >
           {label}

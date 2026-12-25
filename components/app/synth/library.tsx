@@ -154,7 +154,7 @@ export function Library({
             type="button"
             onClick={() => setCat(c)}
             aria-pressed={cat === c}
-            className={`kys-label rounded-full border px-2.5 py-1 ${cat === c ? 'border-(--kys-accent) bg-(--kys-accent) text-(--kys-accent-ink)' : 'border-(--kys-line) text-(--kys-muted) hover:text-(--kys-text)'}`}
+            className={`kys-label rounded-full border px-2.5 py-1 ${cat === c ? 'border-transparent bg-(--kys-guide-wash) text-(--kys-guide-text)' : 'border-(--kys-line) text-(--kys-muted) hover:text-(--kys-text)'}`}
           >
             {c}
           </button>
@@ -167,7 +167,7 @@ export function Library({
               type="button"
               onClick={() => onSelect(start.id)}
               aria-current={start.id === currentId}
-              className={`min-w-0 flex-1 rounded-lg border px-3 py-2.5 text-left transition-colors ${start.id === currentId ? 'border-(--kys-accent) bg-(--kys-raised)' : 'border-dashed border-(--kys-line) bg-(--kys-surface) hover:border-(--kys-accent)'}`}
+              className={`min-w-0 flex-1 rounded-lg border px-3 py-2.5 text-left transition-colors ${start.id === currentId ? 'border-(--kys-guide-rim) bg-(--kys-guide-wash)' : 'border-dashed border-(--kys-line) bg-(--kys-surface) hover:border-(--kys-guide-rim)'}`}
             >
               <span className="leading-tight font-semibold">{start.name}</span>
               <span className="mt-0.5 block text-[13px] leading-snug text-(--kys-muted)">
@@ -186,7 +186,7 @@ export function Library({
                 type="button"
                 onClick={() => onSelect(p.id)}
                 aria-current={on}
-                className={`min-w-0 flex-1 rounded-lg border px-3 py-2.5 text-left transition-colors ${on ? 'border-(--kys-accent) bg-(--kys-raised)' : 'border-transparent bg-(--kys-surface) hover:border-(--kys-line)'}`}
+                className={`min-w-0 flex-1 rounded-lg border px-3 py-2.5 text-left transition-colors ${on ? 'border-(--kys-guide-rim) bg-(--kys-guide-wash)' : 'border-transparent bg-(--kys-surface) hover:border-(--kys-line)'}`}
               >
                 <span className="flex items-center justify-between gap-2">
                   <span className="leading-tight font-semibold">{p.name}</span>
@@ -199,7 +199,7 @@ export function Library({
                   {p.tags.slice(0, 3).map((t) => (
                     <span
                       key={t}
-                      className="rounded bg-(--kys-ground) px-1.5 py-0.5 font-mono text-[10px] tracking-wide text-(--kys-faint) uppercase"
+                      className="rounded bg-(--kys-ground) px-1.5 py-0.5 font-mono text-[12px] tracking-wide text-(--kys-faint) uppercase"
                     >
                       {t}
                     </span>
@@ -207,7 +207,7 @@ export function Library({
                 </span>
                 {mark && p.steps.length > 0 && (
                   <span
-                    className={`mt-1.5 block font-mono text-[11px] ${mark.completed ? 'text-(--kys-good)' : 'text-(--kys-muted)'}`}
+                    className={`mt-1.5 block font-mono text-[12px] ${mark.completed ? 'text-(--kys-good)' : 'text-(--kys-muted)'}`}
                   >
                     {mark.completed ? '✓ ' : ''}
                     {markText(mark, p.steps.length)}
@@ -239,7 +239,7 @@ export function Library({
                       type="button"
                       onClick={() => onSelectSibling?.(key)}
                       aria-current={on}
-                      className={`w-full min-w-0 rounded-lg border px-3 py-2.5 text-left transition-colors ${on ? 'border-(--kys-accent) bg-(--kys-raised)' : 'border-transparent bg-(--kys-surface) hover:border-(--kys-line)'}`}
+                      className={`w-full min-w-0 rounded-lg border px-3 py-2.5 text-left transition-colors ${on ? 'border-(--kys-guide-rim) bg-(--kys-guide-wash)' : 'border-transparent bg-(--kys-surface) hover:border-(--kys-line)'}`}
                     >
                       <span className="flex items-center justify-between gap-2">
                         <span className="leading-tight font-semibold">{p.name}</span>
@@ -248,7 +248,7 @@ export function Library({
                       <span className="mt-0.5 block text-[13px] leading-snug text-(--kys-muted)">
                         {p.ref}
                       </span>
-                      <span className="mt-1.5 block font-mono text-[11px] text-(--kys-faint)">
+                      <span className="mt-1.5 block font-mono text-[12px] text-(--kys-faint)">
                         Made on the {fromName}
                       </span>
                     </button>
@@ -267,7 +267,7 @@ export function Library({
                 <button
                   type="button"
                   onClick={() => onAskTutor(q.trim())}
-                  className="text-(--kys-accent) underline underline-offset-2"
+                  className="text-(--kys-guide-text) underline underline-offset-2"
                 >
                   ask the tutor to design one
                 </button>

@@ -72,12 +72,12 @@ export function HelpButton({
 
 /**
  * The three looks a panel switch can have. `start` is the one button that begins something rather than toggling
- * a view, so it is outlined in the accent colour even when it is off.
+ * a view, so it is in the blue-green of what to do next even when it is off. A switch that is on is lit, in amber.
  */
 const TONES = {
   start: [
-    'border-(--kys-accent) bg-(--kys-accent) text-(--kys-accent-ink)',
-    'border-(--kys-accent) bg-(--kys-surface) text-(--kys-accent) hover:bg-(--kys-accent) hover:text-(--kys-accent-ink)',
+    'border-(--kys-guide-rim) bg-(--kys-guide) text-(--kys-guide-ink)',
+    'border-(--kys-guide-rim) bg-(--kys-surface) text-(--kys-guide-text) hover:bg-(--kys-guide) hover:text-(--kys-guide-ink)',
   ],
   view: [
     'border-(--kys-accent) bg-(--kys-accent) text-(--kys-accent-ink)',

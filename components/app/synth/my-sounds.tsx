@@ -146,7 +146,7 @@ export function MySoundsList({
         <p className="text-sm text-(--kys-faint)">Loading your patches…</p>
       ) : !signedIn ? (
         <p className="text-sm text-(--kys-muted)">
-          <Link href={signInHref} className="text-(--kys-accent) underline underline-offset-2">
+          <Link href={signInHref} className="text-(--kys-guide-text) underline underline-offset-2">
             Sign in
           </Link>{' '}
           to keep your own patches and copies of these.
@@ -173,7 +173,7 @@ export function MySoundsList({
                   type="button"
                   onClick={() => onOpen(s.id)}
                   aria-current={on}
-                  className={`min-w-0 flex-1 rounded-lg border px-3 py-2 text-left transition-colors ${on ? 'border-(--kys-accent) bg-(--kys-raised)' : 'border-transparent bg-(--kys-surface) hover:border-(--kys-line)'}`}
+                  className={`min-w-0 flex-1 rounded-lg border px-3 py-2 text-left transition-colors ${on ? 'border-(--kys-guide-rim) bg-(--kys-guide-wash)' : 'border-transparent bg-(--kys-surface) hover:border-(--kys-line)'}`}
                 >
                   <span className="block leading-tight font-semibold">{s.name}</span>
                   {s.source && (
@@ -197,7 +197,7 @@ export function MySoundsList({
                     href={sharedSoundHref(s.synthId, s.slug)}
                     aria-label={`${s.name}: its shared page`}
                     title="Its shared page"
-                    className="mt-1 rounded-md px-1.5 py-1 text-(--kys-muted) hover:text-(--kys-accent)"
+                    className="mt-1 rounded-md px-1.5 py-1 text-(--kys-muted) hover:text-(--kys-guide-text)"
                   >
                     ↗
                   </Link>

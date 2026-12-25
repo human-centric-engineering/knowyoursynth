@@ -28,7 +28,7 @@ export function TutorSources({ sources }: { sources: TutorSource[] }) {
         {sources.map((s) =>
           s.type === 'databank' ? (
             <li key={s.href}>
-              <Link href={s.href} className="text-(--kys-accent) underline underline-offset-2">
+              <Link href={s.href} className="text-(--kys-guide-text) underline underline-offset-2">
                 {s.name}
               </Link>{' '}
               <span className="text-(--kys-faint)">
@@ -41,7 +41,7 @@ export function TutorSources({ sources }: { sources: TutorSource[] }) {
                 href={s.url}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="text-(--kys-accent) underline underline-offset-2"
+                className="text-(--kys-guide-text) underline underline-offset-2"
               >
                 {s.title}
               </a>{' '}

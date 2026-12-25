@@ -257,7 +257,7 @@ export function buildTour(def: SynthDef, notes?: UnusualNotes): TourStop[] {
       kind: 'module',
       module,
       title: m.label,
-      color: m.color,
+      color: m.text,
       areaIds: mine.map((a) => a.id),
       // An area shows its own note on its stop, so the passed notes reach it here.
       areas: notes ? mine.map((a) => ({ ...a, unusual: noteFor(notes, a) })) : mine,

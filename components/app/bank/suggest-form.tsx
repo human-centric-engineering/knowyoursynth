@@ -44,7 +44,7 @@ export function SuggestForm() {
         Is your synth missing?{' '}
         <Link
           href={`/login?callbackUrl=${encodeURIComponent(HERE)}`}
-          className="text-(--kys-accent) underline"
+          className="text-(--kys-guide-text) underline"
         >
           Sign in to suggest it
         </Link>
@@ -60,7 +60,7 @@ export function SuggestForm() {
         </p>
         <button
           type="button"
-          className="mt-2 text-(--kys-accent) underline"
+          className="mt-2 text-(--kys-guide-text) underline"
           onClick={() => {
             setSent(null);
             setDraft(EMPTY);
@@ -78,7 +78,7 @@ export function SuggestForm() {
         Is your synth missing?{' '}
         <button
           type="button"
-          className="text-(--kys-accent) underline"
+          className="text-(--kys-guide-text) underline"
           onClick={() => setOpen(true)}
         >
           Suggest a synth
@@ -198,7 +198,7 @@ export function SuggestForm() {
         <button
           type="submit"
           disabled={sending}
-          className="rounded-md border border-(--kys-accent)/60 px-3 py-1 text-sm text-(--kys-accent) hover:bg-(--kys-accent) hover:text-(--kys-accent-ink) disabled:opacity-50"
+          className="rounded-md border border-(--kys-guide-rim) px-3 py-1 text-sm text-(--kys-guide-text) hover:bg-(--kys-guide) hover:text-(--kys-guide-ink) disabled:opacity-50"
         >
           {sending ? 'Sending…' : 'Send suggestion'}
         </button>

@@ -1,32 +1,23 @@
 /*
  * The Sound Design Intro lesson's look (`f-learn` t-375), from the approved mock-up: the app's studio palette
- * (`--kys-*`), one colour per stage of the voice, Michroma headings (`kys-display`), Barlow labels (`kys-label`).
+ * (`--kys-*`), one colour per stage of the voice, headings and labels from `components/app/shell/type.css`.
  * Scoped to `.kys-learn`, so nothing here reaches another page.
  *
- * The stage colours are `lib/app/synths/lib/modules.ts`'s in dark; light mode darkens each so text in it stays
- * readable on paper.
+ * The stage colours are the palette's module colours, in both themes. A word written in one takes a quarter of the
+ * text's colour, as `MODULES[…].text` does, so it reads on every ground.
  */
 
 .kys-learn {
-  --osc: #b86a00;
-  --mix: #9a8400;
-  --filter: #0e8576;
-  --env: #c23d72;
-  --amp: #2f8a1d;
-  --lfo: #6a4fd6;
-  --glide: #2f74c4;
+  --osc: var(--kys-osc);
+  --mix: var(--kys-util);
+  --filter: var(--kys-filter);
+  --env: var(--kys-env);
+  --amp: var(--kys-amp);
+  --lfo: var(--kys-mod-text);
+  --glide: var(--kys-mod-text);
   color: var(--kys-text);
   font-size: 16px;
   line-height: 1.6;
-}
-.dark .kys-learn {
-  --osc: #f6a63a;
-  --mix: #e6cf52;
-  --filter: #35c4b0;
-  --env: #ef6f9f;
-  --amp: #7ed267;
-  --lfo: #a48bff;
-  --glide: #6fb6ff;
 }
 .kys-learn * {
   min-width: 0;
@@ -35,11 +26,11 @@
   cursor: pointer;
 }
 .kys-learn :focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: 2px;
 }
 .kys-learn .mono {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--kys-face-value);
   font-size: 13px;
 }
 .kys-learn .band {
@@ -72,7 +63,7 @@
   text-decoration: none;
 }
 .kys-learn .crumb a:hover {
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-learn .head {
   display: grid;
@@ -145,7 +136,7 @@
 }
 .kys-learn .mod b {
   display: block;
-  color: var(--c);
+  color: color-mix(in srgb, var(--c) 75%, var(--kys-text));
   font-weight: 600;
   font-size: 14px;
 }
@@ -186,7 +177,7 @@
 .kys-learn .st.last::after {
   display: none;
 }
-.kys-learn .st .kys-display {
+.kys-learn .st .kys-title {
   font-size: 16px;
 }
 .kys-learn .st svg {
@@ -199,13 +190,16 @@
   font-size: 14px;
   line-height: 1.4;
 }
+.kys-learn a.st > .kys-label {
+  color: color-mix(in srgb, var(--c) 75%, var(--kys-text));
+}
 .kys-learn .st .here {
   color: var(--kys-text);
   font-size: 13px;
 }
 .kys-learn .st .here i {
   font-style: normal;
-  color: var(--c);
+  color: color-mix(in srgb, var(--c) 75%, var(--kys-text));
 }
 
 /* chapters */
@@ -232,13 +226,13 @@
   display: grid;
   place-items: center;
   background: var(--c);
-  color: #111;
-  font-family: 'Michroma', sans-serif;
+  color: var(--kys-module-ink);
+  font-family: var(--kys-face-heading);
   font-size: 13px;
   flex: none;
 }
 .kys-learn .step .n.small {
-  font-size: 10px;
+  font-size: 12px;
 }
 .kys-learn .say {
   font-size: 17px;
@@ -280,7 +274,7 @@
 }
 .kys-learn .note .kys-label {
   display: block;
-  color: var(--c);
+  color: color-mix(in srgb, var(--c) 75%, var(--kys-text));
   margin-bottom: 2px;
 }
 .kys-learn .card {
@@ -338,7 +332,7 @@
   color: var(--kys-muted);
 }
 .kys-learn .row output {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--kys-face-value);
   font-size: 13px;
   text-align: right;
   white-space: nowrap;
@@ -442,8 +436,8 @@
 }
 .kys-learn .play {
   border: 0;
-  background: var(--kys-accent);
-  color: var(--kys-accent-ink);
+  background: var(--kys-play);
+  color: var(--kys-play-ink);
   border-radius: 8px;
   padding: 9px 16px;
   font-weight: 600;
@@ -568,11 +562,11 @@
   white-space: nowrap;
 }
 .kys-learn .gl td:nth-child(2) {
-  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-family: var(--kys-face-heading);
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
   white-space: nowrap;
 }
 
@@ -587,7 +581,7 @@
 .kys-learn .prog i {
   display: block;
   height: 100%;
-  background: var(--kys-accent);
+  background: var(--kys-guide-text);
   transition: width 0.3s;
 }
 .kys-learn .check {
@@ -611,7 +605,7 @@
 .kys-learn .check input {
   width: 22px;
   height: 22px;
-  accent-color: var(--kys-accent);
+  accent-color: var(--kys-guide-text);
   margin: 2px 0 0;
 }
 .kys-learn .check b {
@@ -625,7 +619,7 @@
 }
 .kys-learn .check li.done b {
   text-decoration: line-through;
-  text-decoration-color: var(--kys-accent);
+  text-decoration-color: var(--kys-guide-text);
   color: var(--kys-muted);
 }
 .kys-learn .check button {
@@ -683,7 +677,7 @@
   padding: 2px 0;
 }
 .kys-learn .rc li b {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--kys-face-value);
   font-weight: 400;
 }
 .kys-learn .rc .acts {
@@ -693,8 +687,8 @@
   padding-top: 6px;
 }
 .kys-learn .rc.on {
-  border-color: var(--kys-accent);
-  box-shadow: 0 0 0 1px var(--kys-accent);
+  border-color: var(--kys-guide-text);
+  box-shadow: 0 0 0 1px var(--kys-guide-text);
 }
 
 /* the area's index */
@@ -711,7 +705,7 @@
   flex-direction: column;
   background: var(--kys-surface);
   border: 1px solid var(--kys-line);
-  border-top: 4px solid var(--kys-accent);
+  border-top: 4px solid var(--kys-guide-text);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -724,7 +718,7 @@
   text-decoration: none;
 }
 .kys-learn .lessons .lesson:hover h2 {
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-learn .lessons h2 {
   font-size: 20px;
@@ -783,11 +777,11 @@
   text-decoration: none;
 }
 .kys-learn .parts a:hover {
-  border-color: var(--kys-accent);
+  border-color: var(--kys-guide-text);
 }
 .kys-learn .parts b {
-  font-family: Michroma, sans-serif;
-  font-weight: 400;
+  font-family: var(--kys-face-heading);
+  font-weight: 600;
   font-size: 15px;
 }
 .kys-learn .parts span:last-child {
@@ -799,11 +793,11 @@
   font-size: 12px;
 }
 .kys-learn .parts a[aria-current='page'] {
-  border-color: var(--kys-accent);
-  box-shadow: inset 0 -3px 0 var(--kys-accent);
+  border-color: var(--kys-guide-text);
+  box-shadow: inset 0 -3px 0 var(--kys-guide-text);
 }
 .kys-learn .parts a[aria-current='page'] .kys-label {
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-learn .nextpart {
   display: flex;
@@ -844,7 +838,7 @@
   height: 24px;
   border-radius: 50%;
   border: 1.5px solid var(--c);
-  color: var(--c);
+  color: color-mix(in srgb, var(--c) 75%, var(--kys-text));
   display: grid;
   place-items: center;
   font-size: 13px;
@@ -870,7 +864,7 @@
   text-decoration: none;
 }
 .kys-learn .more a:hover {
-  border-color: var(--kys-accent);
+  border-color: var(--kys-guide-text);
 }
 .kys-learn .more b {
   display: block;
@@ -881,7 +875,7 @@
   font-size: 14px;
 }
 .kys-learn .more .cur {
-  border-color: var(--kys-accent);
+  border-color: var(--kys-guide-text);
 }
 
 @media (max-width: 1100px) {

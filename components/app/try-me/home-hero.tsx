@@ -40,8 +40,8 @@ export interface HeroSynth {
 }
 
 const primary =
-  'inline-flex h-11 items-center rounded-md bg-(--kys-accent) px-5 text-[15px] font-semibold text-(--kys-accent-ink) hover:opacity-90';
-const textLink = 'text-(--kys-accent) underline-offset-4 hover:underline';
+  'inline-flex h-11 items-center rounded-md bg-(--kys-guide) px-5 text-[15px] font-semibold text-(--kys-guide-ink) hover:opacity-90';
+const textLink = 'text-(--kys-guide-text) underline-offset-4 hover:underline';
 
 function SynthOption({ synth }: { synth: HeroSynth }) {
   return (
@@ -50,7 +50,7 @@ function SynthOption({ synth }: { synth: HeroSynth }) {
         <span className="font-semibold">{synth.name}</span>
         <span className="font-mono text-[12px] text-(--kys-faint)">{synth.year}</span>
         {synth.comingSoon && (
-          <span className="kys-label ml-auto text-[10px] text-(--kys-muted)">Coming soon</span>
+          <span className="kys-label ml-auto text-(--kys-muted)">Coming soon</span>
         )}
       </span>
     </SelectItem>
@@ -96,7 +96,7 @@ export function TryMeHomeHero({
     <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
       <div>
         {intro}
-        <label htmlFor="home-synth" className="kys-label mt-7 block text-[11px] text-(--kys-muted)">
+        <label htmlFor="home-synth" className="kys-label mt-7 block text-(--kys-muted)">
           Synth
         </label>
         <Select value={synth.id} onValueChange={choose}>
@@ -106,7 +106,7 @@ export function TryMeHomeHero({
           <SelectContent>
             {live.length > 0 && (
               <SelectGroup>
-                <SelectLabel className="kys-label text-[10px]">Live now</SelectLabel>
+                <SelectLabel className="kys-label">Live now</SelectLabel>
                 {live.map((s) => (
                   <SynthOption key={s.id} synth={s} />
                 ))}
@@ -114,7 +114,7 @@ export function TryMeHomeHero({
             )}
             {coming.length > 0 && (
               <SelectGroup>
-                <SelectLabel className="kys-label text-[10px]">Coming soon</SelectLabel>
+                <SelectLabel className="kys-label">Coming soon</SelectLabel>
                 {coming.map((s) => (
                   <SynthOption key={s.id} synth={s} />
                 ))}
@@ -140,10 +140,7 @@ export function TryMeHomeHero({
           <>
             {synth.patches.length > 0 && (
               <>
-                <p
-                  id="home-patches"
-                  className="kys-label mt-6 block text-[11px] text-(--kys-muted)"
-                >
+                <p id="home-patches" className="kys-label mt-6 block text-(--kys-muted)">
                   Patches on the {synth.name}
                 </p>
                 <ul
@@ -159,14 +156,12 @@ export function TryMeHomeHero({
                           aria-pressed={chosen}
                           onClick={() => setPatchSlug(p.slug)}
                           className={`flex w-full items-baseline justify-between gap-3 border-l-2 py-2 pr-2 pl-3 text-left text-[15px] hover:bg-(--kys-raised) ${
-                            chosen ? 'border-(--kys-accent) font-semibold' : 'border-transparent'
+                            chosen ? 'border-(--kys-guide-rim) font-semibold' : 'border-transparent'
                           }`}
                         >
                           <span>{p.name}</span>
                           {p.category && (
-                            <span className="kys-label text-[10px] text-(--kys-muted)">
-                              {p.category}
-                            </span>
+                            <span className="kys-label text-(--kys-muted)">{p.category}</span>
                           )}
                         </button>
                       </li>
@@ -214,7 +209,7 @@ export function TryMeHomeHero({
               onError={() => setFailed((was) => new Set(was).add(picture))}
             />
           </div>
-          <figcaption className="kys-label mt-2 text-[11px] text-(--kys-muted)">
+          <figcaption className="kys-label mt-2 text-(--kys-muted)">
             The {synth.name} panel, as the app draws it
           </figcaption>
         </figure>

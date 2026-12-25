@@ -29,8 +29,8 @@ export default function AppsPage() {
   return (
     <article className="kys-frame mx-auto w-full max-w-[720px] px-4 py-12 text-(--kys-text) sm:px-6 md:py-16">
       <header className="border-b border-(--kys-line) pb-6">
-        <p className="kys-label text-(--kys-accent)">Apps</p>
-        <h1 className="kys-display mt-1 text-[28px] leading-tight sm:text-[32px]">Apps</h1>
+        <p className="kys-label text-(--kys-muted)">Apps</p>
+        <h1 className="kys-page-title mt-1">Apps</h1>
         <div className="mt-4 space-y-3 text-[16px] leading-relaxed text-(--kys-muted)">
           <p>
             {BRAND.name} apps for iOS and Android are on the way. There&apos;s nothing to download
@@ -46,9 +46,7 @@ export default function AppsPage() {
 
       {isWaitlistEnabled() && (
         <section className="mt-10">
-          <h2 className="kys-display text-[20px] leading-tight sm:text-[22px]">
-            Hear when they&apos;re out
-          </h2>
+          <h2 className="kys-section-title">Hear when they&apos;re out</h2>
           <p className="mt-3 text-[15px] leading-relaxed text-(--kys-muted)">
             Join the waitlist and we&apos;ll email you when the apps are ready.
           </p>

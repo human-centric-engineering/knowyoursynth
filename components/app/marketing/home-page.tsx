@@ -54,8 +54,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const primary =
-  'inline-flex h-11 items-center rounded-md bg-(--kys-accent) px-5 text-[15px] font-semibold text-(--kys-accent-ink) hover:opacity-90';
-const textLink = 'text-(--kys-accent) underline-offset-4 hover:underline';
+  'inline-flex h-11 items-center rounded-md bg-(--kys-guide) px-5 text-[15px] font-semibold text-(--kys-guide-ink) hover:opacity-90';
+const textLink = 'text-(--kys-guide-text) underline-offset-4 hover:underline';
 
 interface Feature {
   title: string;
@@ -239,7 +239,7 @@ const previewQuestions = (
 
 function SectionHeading({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="kys-display scroll-mt-20 text-[22px] leading-tight sm:text-[26px]">
+    <h2 id={id} className="kys-section-title scroll-mt-20">
       {children}
     </h2>
   );
@@ -248,7 +248,7 @@ function SectionHeading({ id, children }: { id?: string; children: React.ReactNo
 function FeaturesSection({ items }: { items: Feature[] }) {
   return (
     <section className="mx-auto w-full max-w-[960px] px-4 py-14 sm:px-6">
-      <p className="kys-label text-(--kys-accent)">What you can do</p>
+      <p className="kys-label text-(--kys-muted)">What you can do</p>
       <div className="mt-6 grid gap-x-10 gap-y-10 md:grid-cols-2">
         {items.map((f) => (
           <div key={f.title}>
@@ -384,9 +384,7 @@ async function TryMeHomePage({ chosen }: { chosen?: string }) {
           initialSynth={chosen}
           intro={
             <>
-              <h1 className="kys-display text-[30px] leading-tight sm:text-[38px]">
-                Get to know your synth.
-              </h1>
+              <h1 className="kys-page-title">Get to know your synth.</h1>
               <p className="mt-5 max-w-[34rem] text-[17px] leading-relaxed text-(--kys-muted)">
                 Pick a synth, load one of its patches and play it in your browser. Point at any
                 control to find out what it does.
@@ -451,9 +449,7 @@ export default async function HomePage({
     <div className="kys-frame text-(--kys-text)">
       <section className="mx-auto grid w-full max-w-[1120px] grid-cols-[minmax(0,1fr)] gap-10 px-4 pt-12 pb-14 sm:px-6 md:pt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
         <div>
-          <h1 className="kys-display text-[30px] leading-tight sm:text-[38px]">
-            Get to know your synth.
-          </h1>
+          <h1 className="kys-page-title">Get to know your synth.</h1>
           <p className="mt-5 max-w-[34rem] text-[17px] leading-relaxed text-(--kys-muted)">
             Play the panel in your browser. Point at any control to find out what it does. Then
             build the patches one step at a time, until you could make them on the hardware without
@@ -489,7 +485,7 @@ export default async function HomePage({
                   >
                     {/* One line on a phone, name then year; on a wider screen these join the row's grid. */}
                     <span className="flex items-baseline justify-between gap-3 sm:contents">
-                      <span className="font-semibold group-hover:text-(--kys-accent)">
+                      <span className="font-semibold group-hover:text-(--kys-guide-text)">
                         {s.name}
                       </span>
                       <span className="font-mono text-[13px] text-(--kys-faint) sm:order-last">

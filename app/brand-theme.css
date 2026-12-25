@@ -58,46 +58,149 @@
  */
 
 /* ==========================================================================
- * Know Your Synth — the consumer surface
+ * Know Your Synth: the palette
  * ==========================================================================
- * The prototype's palette (`prototype/src/styles.css`): studio-at-night in dark,
- * cool drafting paper in light, one amber accent. It dresses the whole consumer
- * surface: the synth frame, the marketing pages, the dashboard, the auth pages,
- * and every body-portaled overlay (dialogs, dropdowns, toasts, the cookie
- * banner). Those mount outside any route-group subtree and inherit from
- * `<html data-surface>`, which is why the palette lives here and not in a
- * layout.
+ * Every colour the app uses is written once, here: the site and the player both
+ * read these. Nothing else writes one of these values
+ * (`tests/unit/app/brand-theme.test.ts` fails if it does). Code that has to work
+ * a colour out, or draw with no stylesheet (the panel's SVG, a canvas), reads
+ * `lib/app/synths/lib/palette.ts`, which the same test holds to this file.
  *
- * `/admin` keeps the Sunrise defaults, untouched by this file, so upstream
+ * Three colours have one job each:
+ * - amber (`--kys-accent`): what lights up on the instrument. Lamps, readouts,
+ *   sounding keys, lit switches.
+ * - blue-green (`--kys-guide`): what the app points at. Links, main buttons,
+ *   focus, a ring round a control, lesson numbers, the tutor's offers.
+ * - green (`--kys-play`, `--kys-good`): Play, saved and connected.
+ *
+ * The `--kys-*` names are on `:root`, whatever the surface, because the sequencer
+ * is drawn in `/admin` too. Only the consumer surface maps them onto Sunrise's
+ * `--color-*` tokens (second block), so `/admin` keeps Sunrise's look and upstream
  * palette changes flow straight through to it.
  *
- * Unlayered on purpose (constraint 6). Dark mode is the COMPOUND form
- * (constraint 4), because `.dark` and `data-surface` sit on the same element,
- * `<html>`.
- *
- * Two sets of names:
- * - `--color-*` are Sunrise's (shadcn) tokens, mapped from the prototype's roles:
- *   ground → background, surface → card and popover, raised → the quiet fills,
- *   line → borders, accent → primary, warn → destructive.
- * - `--kys-*` are the prototype's own roles, kept whole for the synth page's
- *   components (m3), which were written against them. One palette, two vocabularies:
- *   change a colour in both blocks or neither.
+ * Unlayered on purpose (constraint 6). Dark is the COMPOUND form (constraint 4):
+ * `.dark` and `data-surface` sit on the same element, `<html>`.
  */
 
-[data-surface='consumer'] {
-  --kys-ground: #e8ebef;
-  --kys-desk: #cfd5dd;
-  --kys-surface: #f4f6f8;
-  --kys-raised: #ffffff;
-  --kys-line: #b3bcc8;
-  --kys-text: #161b25;
-  --kys-muted: #535d6f;
-  --kys-faint: #7f8999;
-  --kys-accent: #b85f06;
-  --kys-accent-ink: #ffffff;
-  --kys-good: #2f8a1d;
-  --kys-warn: #c2451f;
+:root {
+  /* Surfaces, from the back forward. */
+  --kys-desk: #d6d9dd; /* wells, readouts, fields */
+  --kys-ground: #e7eaed; /* the page, the play deck */
+  --kys-surface: #f1f4f6; /* modules, drawers */
+  --kys-raised: #ffffff; /* caps: anything you press */
+  --kys-stage: #f9fafb; /* behind every panel */
+  --kys-stage-hi: #ffffff; /* the stage where the light falls */
+  --kys-field: var(--kys-raised); /* what a text field sits on */
 
+  --kys-line: #ccd0d4; /* rules between things */
+  --kys-edge: #71777d; /* outlines of fields and caps, 3:1 */
+  --kys-text: #181c21;
+  --kys-muted: #51575e; /* second lines */
+  --kys-faint: #5f666d; /* placeholders, unlit marks */
+
+  /* Amber: the instrument lit. `-text` is the amber to write in. */
+  --kys-accent: #e38305;
+  --kys-accent-ink: #1b1204;
+  --kys-accent-text: #8a4a00;
+
+  /* Blue-green: the app pointing. `-text` is for links and values, `-wash` a
+     selected row, `-rim` the outline of a lit cap. */
+  --kys-guide: #46e5da;
+  --kys-guide-ink: #031a1b;
+  --kys-guide-text: #056569;
+  --kys-guide-wash: #cbf1ee;
+  --kys-guide-rim: #0a7f82;
+
+  --kys-warn: #c22826; /* recording, errors, delete */
+  --kys-warn-ink: #ffffff;
+  --kys-good: #21763c; /* saved, connected */
+
+  /* One colour per part of a synth. `-ink` goes on all of them but modulation and
+     effects, which take white in both themes; `mod-text` and `fx-text` are those two
+     to write in. */
+  --kys-osc: #9f7b03;
+  --kys-filter: #0073ca;
+  --kys-env: #ae3e9a;
+  --kys-amp: #016940;
+  --kys-mod: #54368b;
+  --kys-mod-text: var(--kys-mod);
+  --kys-fx: #b71d01;
+  --kys-fx-text: var(--kys-fx);
+  --kys-util: #5e646a;
+  --kys-module-ink: #ffffff;
+  --kys-module-ink-deep: #ffffff;
+
+  /* Depth: raised parts can be pressed, sunk ones hold something, printed ones are
+     flat. The light along a cap's top, the shade under it, a well's inner shade, the
+     halo of a lit cap and the shadow of what floats. */
+  --kys-hi: rgb(255 255 255 / 0.9);
+  --kys-lo: rgb(24 28 33 / 0.18);
+  --kys-sink: inset 0 1px 2px rgb(24 28 33 / 0.18);
+  --kys-glow: 0 0 0 3px color-mix(in srgb, var(--kys-guide) 28%, transparent);
+  --kys-float: 0 24px 48px -18px rgb(24 28 33 / 0.35), 0 3px 10px rgb(24 28 33 / 0.1);
+
+  /* The same day and night: they are drawn on the instrument, which does not change.
+     A mark on a faceplate is phosphor with a dark rim, and reads on every panel. */
+  --kys-mark: #5defe3;
+  --kys-mark-ink: var(--kys-guide-ink);
+  --kys-lamp: #ffb547; /* a bulb, and the figures behind a rail's glass */
+  --kys-lamp-off: #3a2a14;
+  --kys-play-hi: #33b552;
+  --kys-play: #1d8236;
+  --kys-play-lo: #136a2a;
+  --kys-play-rim: #0c4a1c;
+  --kys-play-ink: #effff2;
+}
+
+:root.dark {
+  --kys-desk: #0c0f11;
+  --kys-ground: #16191b;
+  --kys-surface: #1f2225;
+  --kys-raised: #2c2f34;
+  --kys-stage: #42464a;
+  --kys-stage-hi: #4b4f54;
+  --kys-field: var(--kys-desk);
+
+  --kys-line: #363a3e;
+  --kys-edge: #7e848a;
+  --kys-text: #eef0f3;
+  --kys-muted: #b1b6bd;
+  --kys-faint: #8e949b;
+
+  --kys-accent: #fca942;
+  --kys-accent-text: #ffb95e;
+
+  --kys-guide: var(--kys-mark);
+  --kys-guide-text: #6cede2;
+  --kys-guide-wash: #173939;
+  --kys-guide-rim: var(--kys-mark);
+
+  --kys-warn: #fa6863;
+  --kys-warn-ink: var(--kys-accent-ink);
+  --kys-good: #75d78d;
+
+  --kys-osc: #ffd06d;
+  --kys-filter: #72c8ff;
+  --kys-env: #e073b8;
+  --kys-amp: #78b76a;
+  --kys-mod: #7e6ade;
+  --kys-mod-text: #a99bf0;
+  --kys-fx: #d35700;
+  --kys-fx-text: #f08a4a;
+  --kys-util: #a5acb2;
+  --kys-module-ink: var(--kys-desk);
+
+  --kys-hi: rgb(255 255 255 / 0.11);
+  --kys-lo: rgb(0 0 0 / 0.5);
+  --kys-sink: inset 0 1px 2px rgb(0 0 0 / 0.55);
+  --kys-glow: 0 0 16px -3px color-mix(in srgb, var(--kys-guide) 55%, transparent);
+  --kys-float: 0 24px 48px -16px rgb(0 0 0 / 0.7), 0 4px 12px rgb(0 0 0 / 0.35);
+}
+
+/* Sunrise's (shadcn) tokens on the consumer surface: the site, the player, the auth
+   pages, and every body-portaled overlay, which sits outside any route group and
+   inherits from `<html data-surface>`. No values here, only roles. */
+[data-surface='consumer'] {
   --color-background: var(--kys-ground);
   --color-foreground: var(--kys-text);
   --color-card: var(--kys-surface);
@@ -105,11 +208,11 @@
   --color-popover: var(--kys-surface);
   --color-popover-foreground: var(--kys-text);
   --color-border: var(--kys-line);
-  --color-input: var(--kys-line);
+  --color-input: var(--kys-edge);
 
-  --color-primary: var(--kys-accent);
-  --color-primary-foreground: var(--kys-accent-ink);
-  --color-ring: var(--kys-accent);
+  --color-primary: var(--kys-guide);
+  --color-primary-foreground: var(--kys-guide-ink);
+  --color-ring: var(--kys-guide-text);
 
   --color-secondary: var(--kys-raised);
   --color-secondary-foreground: var(--kys-text);
@@ -119,20 +222,13 @@
   --color-accent-foreground: var(--kys-text);
 
   --color-destructive: var(--kys-warn);
-  --color-destructive-foreground: var(--kys-accent-ink);
+  --color-destructive-foreground: var(--kys-warn-ink);
 }
 
-[data-surface='consumer'].dark {
-  --kys-ground: #111318;
-  --kys-desk: #0a0b0e;
-  --kys-surface: #191c23;
-  --kys-raised: #222630;
-  --kys-line: #2f3542;
-  --kys-text: #ece9e2;
-  --kys-muted: #979eac;
-  --kys-faint: #667083;
-  --kys-accent: #f6a63a;
-  --kys-accent-ink: #1b1204;
-  --kys-good: #7ed267;
-  --kys-warn: #ff7d54;
+/* Primary is a fill here (a lit cap), too pale to write in by day. Sunrise's components
+   write in it too (`text-primary` on the auth pages' links and the link button), so
+   there it is the blue-green to write in. */
+[data-surface='consumer'] .text-primary,
+[data-surface='consumer'] .hover\:text-primary:hover {
+  color: var(--kys-guide-text);
 }

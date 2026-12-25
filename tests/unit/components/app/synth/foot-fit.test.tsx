@@ -65,6 +65,19 @@ describe('useFootFit', () => {
     expect(getByTestId('rail').dataset.fit).toBe('close short');
   });
 
+  it.each([
+    // The panel's width at 1280x720, and at 1440x900 with the sequencer open: the names whole need 1120.
+    [1100, false, 'close short'],
+    [890, false, 'close short narrow'],
+    // With a Layout or a Labels setting.
+    [1360, true, 'close short'],
+    [1050, true, 'close short narrow'],
+  ])('at %i px (four settings: %s) packs to stay on one line', (w, four, fit) => {
+    width = w;
+    const { getByTestId } = render(<Rail four={four} />);
+    expect(getByTestId('rail').dataset.fit).toBe(fit);
+  });
+
   it('writes a resize on the next frame, not in the observer’s callback', () => {
     const { getByTestId } = render(<Rail />);
     const rail = getByTestId('rail');
@@ -80,7 +93,7 @@ describe('useFootFit', () => {
     const { getByTestId } = render(<Rail />);
     width = 800;
     act(() => observed?.());
-    width = 1100;
+    width = 1140;
     act(() => observed?.());
     expect(frames.size).toBe(1);
     flush();

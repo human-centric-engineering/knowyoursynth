@@ -104,7 +104,7 @@ function WheelLamp({ says, value, id }: { says: WheelSays; value: number; id: st
           className="kys-wheel-readout w-56 p-3"
           onOpenAutoFocus={(e) => e.preventDefault()}
         >
-          <p className="kys-label flex items-center gap-1.5 text-[10px] text-(--kys-faint)">
+          <p className="kys-label flex items-center gap-1.5 text-(--kys-faint)">
             <span className="kys-wheel-lamp-dot" data-reach={reaches ? 'yes' : 'no'} />
             Mod wheel · {Math.round(value * 100)}%
           </p>
@@ -198,7 +198,7 @@ function ModWheel({
         }}
       >
         <div
-          className={`absolute inset-x-0 bottom-0 ${lane ? 'kys-wheel-lane-fill' : 'bg-(--kys-accent)/25'}`}
+          className={`absolute inset-x-0 bottom-0 ${lane ? 'kys-wheel-lane-fill' : 'bg-(--kys-accent)/40'}`}
           style={{ height: `${value * 100}%` }}
         />
         {/* A lane is playing the wheel: its colour down the wheel's edge (`f-performance-wheels`). */}
@@ -321,7 +321,7 @@ function PitchWheel({
         {/* The middle, where it rests. */}
         <div className="absolute inset-x-0 top-1/2 h-px bg-(--kys-line)" />
         <div
-          className={`absolute inset-x-0 ${lane ? 'kys-wheel-lane-fill' : 'bg-(--kys-accent)/25'}`}
+          className={`absolute inset-x-0 ${lane ? 'kys-wheel-lane-fill' : 'bg-(--kys-accent)/40'}`}
           style={
             v >= 0 ? { bottom: '50%', height: `${v * 50}%` } : { top: '50%', height: `${-v * 50}%` }
           }
@@ -517,7 +517,7 @@ export function Keyboard({
                     type="button"
                     aria-label={`Note ${n}`}
                     {...keyProps(n)}
-                    className={`flex h-full w-full items-end justify-center rounded-b-[5px] border border-black/25 pb-1 font-mono text-[10px] ${on ? 'bg-(--kys-accent) text-(--kys-accent-ink)' : 'bg-[#f1efe9] text-black/40'}`}
+                    className={`flex h-full w-full items-end justify-center rounded-b-[5px] border border-black/25 pb-1 font-mono text-[12px] ${on ? 'bg-(--kys-accent) text-(--kys-accent-ink)' : 'bg-[#f1efe9] text-black/40'}`}
                   >
                     {qLabel(n) || ''}
                   </button>
@@ -526,7 +526,7 @@ export function Keyboard({
                       type="button"
                       aria-label={`Note ${sharp}`}
                       {...keyProps(sharp)}
-                      className={`absolute top-0 right-0 z-10 flex h-[60%] w-[62%] translate-x-1/2 items-end justify-center rounded-b-[4px] border border-black pb-1 font-mono text-[9px] ${active.includes(sharp) ? 'bg-(--kys-accent) text-(--kys-accent-ink)' : 'bg-[#16171a] text-white/35'}`}
+                      className={`absolute top-0 right-0 z-10 flex h-[60%] w-[62%] translate-x-1/2 items-end justify-center rounded-b-[4px] border border-black pb-1 font-mono text-[12px] ${active.includes(sharp) ? 'bg-(--kys-accent) text-(--kys-accent-ink)' : 'bg-[#16171a] text-white/35'}`}
                     >
                       {qLabel(sharp) || ''}
                     </button>
@@ -540,7 +540,7 @@ export function Keyboard({
             {whites.map((n) => (
               <span
                 key={n}
-                className="flex-1 text-center font-mono text-[10px] leading-none text-(--kys-faint)"
+                className="flex-1 text-center font-mono text-[12px] leading-none text-(--kys-faint)"
               >
                 {(n - base) % 12 === 0 ? `C${Math.floor(n / 12) - 1}` : ''}
               </span>

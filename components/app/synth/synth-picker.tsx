@@ -338,11 +338,11 @@ export function SynthPicker({
             aria-expanded={advanced}
             aria-controls={advancedId}
             onClick={() => setAdvanced((a) => !a)}
-            className={`kys-label flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] ${advanced ? 'border-(--kys-text) bg-(--kys-text) text-(--kys-raised)' : 'border-(--kys-line) text-(--kys-muted) hover:border-(--kys-muted)'}`}
+            className={`kys-label flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 ${advanced ? 'border-(--kys-text) bg-(--kys-text) text-(--kys-raised)' : 'border-(--kys-line) text-(--kys-muted) hover:border-(--kys-muted)'}`}
           >
             Advanced
             {changed > 0 && (
-              <span className="rounded-full bg-(--kys-accent) px-1.5 text-(--kys-accent-ink)">
+              <span className="rounded-full bg-(--kys-guide) px-1.5 text-(--kys-guide-ink)">
                 {changed}
                 <span className="sr-only"> changed</span>
               </span>
@@ -377,7 +377,7 @@ export function SynthPicker({
             {g.label && (
               <div
                 aria-hidden="true"
-                className="kys-label sticky top-0 z-10 bg-(--kys-raised) px-2.5 pt-2.5 pb-1 text-(--kys-accent)"
+                className="kys-label sticky top-0 z-10 bg-(--kys-raised) px-2.5 pt-2.5 pb-1 text-(--kys-muted)"
               >
                 {g.label}
               </div>
@@ -427,10 +427,10 @@ export function SynthPicker({
         {variant === 'caption' ? (
           <span className="flex flex-col">
             {/* The maker is the page heading's; the button keeps the name it has as a plain button. */}
-            <span aria-hidden="true" className="kys-label text-(--kys-faint)">
+            <span aria-hidden="true" className="kys-label text-(--kys-muted)">
               {shown.maker}
             </span>
-            <span className="kys-display text-[clamp(20px,1.8vw,26px)] leading-[1.05] whitespace-nowrap text-(--kys-text) group-hover:text-(--kys-accent)">
+            <span className="kys-name text-[clamp(20px,1.8vw,26px)] leading-[1.05] whitespace-nowrap text-(--kys-text) group-hover:text-(--kys-guide-text)">
               <span className="sr-only">{caption ? 'Instrument ' : 'Synth '}</span>
               {shown.name}
             </span>
@@ -511,10 +511,10 @@ function PickerOption({
       onClick={onChoose}
       onKeyDown={onKeyDown}
       // An original listed only to show where its member sits (lineage) is muted: the box or a kind did not find it.
-      className={`flex w-full items-start gap-2.5 rounded-lg py-2 pr-2.5 text-left ${row.depth ? 'pl-8' : 'pl-2.5'} ${row.context ? 'opacity-60' : ''} ${on ? 'bg-(--kys-accent)/12' : 'hover:bg-(--kys-surface)'}`}
+      className={`flex w-full items-start gap-2.5 rounded-lg py-2 pr-2.5 text-left ${row.depth ? 'pl-8' : 'pl-2.5'} ${row.context ? 'opacity-60' : ''} ${on ? 'bg-(--kys-guide-wash)' : 'hover:bg-(--kys-surface)'}`}
     >
       <span
-        className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${on ? 'bg-(--kys-accent)' : 'bg-transparent'}`}
+        className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${on ? 'bg-(--kys-guide)' : 'bg-transparent'}`}
       />
       {!thumbs ? null : synthId !== null && !noPicture ? (
         // A picture of a page, from the app's own route: next/image would only re-encode it.
@@ -532,22 +532,20 @@ function PickerOption({
       ) : (
         <span
           aria-hidden="true"
-          className="kys-label mt-0.5 grid h-[38px] w-[92px] shrink-0 place-items-center rounded border border-dashed border-(--kys-line) text-[9px] text-(--kys-faint)"
+          className="kys-label mt-0.5 grid h-[38px] w-[92px] shrink-0 place-items-center rounded border border-dashed border-(--kys-line) text-(--kys-faint)"
         >
           No panel
         </span>
       )}
       <span className="flex min-w-0 flex-col gap-0.5">
         <span className="flex flex-wrap items-baseline gap-x-2">
-          {row.relation && (
-            <span className="kys-label text-[10px] text-(--kys-faint)">{row.relation}</span>
-          )}
+          {row.relation && <span className="kys-label text-(--kys-faint)">{row.relation}</span>}
           <span className={`text-sm font-semibold ${plays ? '' : 'text-(--kys-muted)'}`}>
             {row.name}
           </span>
           <span className="text-sm text-(--kys-muted)">{row.maker}</span>
           {starred && (
-            <span className="self-center text-(--kys-accent)" title="In your favourites">
+            <span className="self-center text-(--kys-guide-text)" title="In your favourites">
               <StarIcon filled />
               <span className="sr-only">(in your favourites)</span>
             </span>
@@ -557,10 +555,10 @@ function PickerOption({
           {made && <span className="kys-label text-(--kys-faint)">{made}</span>}
           {row.comingSoon ? (
             // No colour: it is a real instrument that is not live yet (site copy §16).
-            <span className="kys-label text-[11px] text-(--kys-muted)">Coming soon</span>
+            <span className="kys-label text-(--kys-muted)">Coming soon</span>
           ) : (
             <span
-              className={`kys-label rounded px-1.5 text-[11px] ${plays ? 'border border-(--kys-good)/55 text-(--kys-good)' : 'border border-dashed border-(--kys-line) text-(--kys-faint)'}`}
+              className={`kys-label rounded px-1.5 ${plays ? 'border border-(--kys-good)/55 text-(--kys-good)' : 'border border-dashed border-(--kys-line) text-(--kys-faint)'}`}
             >
               {plays ? 'Plays' : 'Not modelled'}
             </span>

@@ -3,15 +3,6 @@ import type { Metadata } from 'next';
 import '@fontsource/archivo-narrow/latin-500.css';
 import '@fontsource/archivo-narrow/latin-700.css';
 import '@fontsource/barlow-semi-condensed/latin-500.css';
-import '@fontsource/barlow-semi-condensed/latin-600.css';
-import '@fontsource/instrument-sans/latin-400.css';
-import '@fontsource/instrument-sans/latin-500.css';
-import '@fontsource/instrument-sans/latin-600.css';
-import '@fontsource/instrument-sans/latin-700.css';
-import '@fontsource/jetbrains-mono/latin-400.css';
-import '@fontsource/jetbrains-mono/latin-600.css';
-import '@fontsource/michroma/latin-400.css';
-import '@/components/app/shell/panel-frame.css';
 
 import { PanelFooter } from '@/components/app/shell/panel-footer';
 import { PanelHeader } from '@/components/app/shell/panel-header';
@@ -29,15 +20,8 @@ import { BRAND } from '@/lib/brand';
  * Public, like `(public)`: anyone can open a synth without an account (plan §4),
  * so nothing here is in `protected-routes.ts`. Maintenance mode still applies.
  *
- * The prototype's five faces come from Fontsource rather than `next/font`.
- * `next/font` renames each family to a hash (`'__Michroma_1a2b3c'`), and the
- * ported panel names its faces literally (`'Michroma'`, `'Barlow Semi
- * Condensed'`) in SVG attributes, as the prototype did. Fontsource declares
- * the real family names, self-hosted from the bundle, so those attributes
- * resolve, with no third-party request and no CSP change. Once this layout's
- * CSS is on the page the faces are document-wide, so body-portaled dialogs
- * get them too. Latin subset only: every label and name in the 25 synths is
- * Latin-1.
+ * The faces come from `components/app/shell/type.ts`, on every page. The two imported here are the ones only a faceplate
+ * prints. Latin subset only: every label and name on the panels is Latin-1.
  */
 
 export const metadata: Metadata = {

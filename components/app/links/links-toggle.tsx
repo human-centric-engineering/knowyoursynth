@@ -111,7 +111,7 @@ export function LinksToggle({
             <button
               type="button"
               onClick={() => void read()}
-              className="font-semibold underline hover:text-(--kys-accent)"
+              className="font-semibold underline hover:text-(--kys-guide-text)"
             >
               Try again
             </button>

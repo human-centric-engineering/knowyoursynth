@@ -94,8 +94,8 @@ describe('PanelSwitch', () => {
   });
 
   it.each([
-    ['start', true, 'bg-(--kys-accent) text-(--kys-accent-ink)'],
-    ['start', false, 'bg-(--kys-surface) text-(--kys-accent)'],
+    ['start', true, 'bg-(--kys-guide) text-(--kys-guide-ink)'],
+    ['start', false, 'bg-(--kys-surface) text-(--kys-guide-text)'],
     ['view', true, 'bg-(--kys-accent) text-(--kys-accent-ink)'],
     ['view', false, 'text-(--kys-muted)'],
     ['quiet', true, 'text-(--kys-text)'],
@@ -111,9 +111,9 @@ describe('PanelSwitch', () => {
     expect(screen.getByRole('button').className).toContain('border-(--kys-line)');
   });
 
-  it('outlines the start tone in the accent even when it is off', () => {
+  it('outlines the start tone in the blue-green even when it is off', () => {
     render(<PanelSwitch {...base} tone="start" on={false} onClick={vi.fn()} />);
-    expect(screen.getByRole('button').className).toContain('border-(--kys-accent)');
+    expect(screen.getByRole('button').className).toContain('border-(--kys-guide-rim)');
   });
 });
 

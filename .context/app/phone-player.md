@@ -75,8 +75,8 @@ From the top:
    panel**.
 2. **The panel picture.** The faceplate drawn whole at the page's width, at most 118 px tall (a tall panel such as
    the Jupiter-8's three rows is drawn narrower and centred). It is not live: a tap anywhere on it opens the full
-   panel. The main controls are ringed in amber on it, so the visitor sees where they are on the real instrument. It
-   is `SynthPanel` rendered on the client as a static SVG at the patch's values (no handlers), with an amber ring
+   panel. The main controls are ringed in blue-green on it, so the visitor sees where they are on the real instrument. It
+   is `SynthPanel` rendered on the client as a static SVG at the patch's values (no handlers), with a blue-green ring
    drawn over each main control's reach (`controlReach()`). It is not the picker's thumbnail (`panel-thumbnail.ts`):
    that is a cached 240 × 100 PNG at `init`, blurry at a phone's full width and with no rings.
 3. **Patch and Play (44 px).** `SoundPicker compact` and `PlayButton`, as the Play deck's bar has them.

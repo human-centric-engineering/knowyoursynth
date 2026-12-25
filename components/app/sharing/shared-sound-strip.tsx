@@ -118,7 +118,7 @@ export function SharedSoundStrip({
     >
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="min-w-0">
-          <p className="kys-label text-(--kys-accent)">
+          <p className="kys-label text-(--kys-muted)">
             {sound.visibility === 'published' ? 'Published patch' : 'Shared patch'}
           </p>
           <h2 className="text-[19px] font-semibold break-words">{sound.name}</h2>
@@ -135,7 +135,7 @@ export function SharedSoundStrip({
                 {' · from '}
                 <Link
                   href={sharedSoundHref(sound.basedOn.synthId, sound.basedOn.slug)}
-                  className="hover:text-(--kys-accent)"
+                  className="hover:text-(--kys-guide-text)"
                 >
                   {sound.basedOn.name}
                 </Link>{' '}

@@ -72,7 +72,7 @@ export function SharedPatternStrip({
     >
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="min-w-0">
-          <p className="kys-label text-(--kys-accent)">
+          <p className="kys-label text-(--kys-muted)">
             {pattern.visibility === 'published' ? 'Published pattern' : 'Shared pattern'}
           </p>
           <h2 className="text-[19px] font-semibold break-words">{pattern.name}</h2>
@@ -89,7 +89,7 @@ export function SharedPatternStrip({
                 {' · from '}
                 <Link
                   href={patternHref(pattern.basedOn.slug)}
-                  className="hover:text-(--kys-accent)"
+                  className="hover:text-(--kys-guide-text)"
                 >
                   {pattern.basedOn.name}
                 </Link>{' '}

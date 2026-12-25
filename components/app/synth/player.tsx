@@ -336,7 +336,7 @@ export function Chapters({
         const m = moduleOf(s.module);
         const state = !walking || i < step ? 'done' : i === step ? 'now' : 'todo';
         // The step's module colour, for the stylesheet's fill and glow.
-        const colour: CSSProperties & Record<'--chapter', string> = { '--chapter': m.color };
+        const colour: CSSProperties & Record<'--chapter', string> = { '--chapter': m.tone };
         return (
           <li key={i} className="kys-chapter" data-state={state}>
             <button

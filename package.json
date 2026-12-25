@@ -137,6 +137,7 @@
     "@aws-sdk/client-s3": "^3.1170.0",
     "@aws-sdk/s3-request-presigner": "^3.1170.0",
     "@better-auth/core": "1.7.27",
+    "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource/archivo-narrow": "^5.3.0",
     "@fontsource/barlow-semi-condensed": "^5.3.0",
     "@fontsource/instrument-sans": "^5.3.0",

@@ -228,7 +228,7 @@ export function InstrumentAbout({
             {instrument.maker} {instrument.name}
           </h2>
           <span className="text-sm text-(--kys-muted)">{instrument.year}</span>
-          <span className="kys-label rounded border border-(--kys-line) px-1.5 text-[11px] text-(--kys-faint)">
+          <span className="kys-label rounded border border-(--kys-line) px-1.5 text-(--kys-faint)">
             {instrument.kind}
           </span>
         </div>
@@ -279,7 +279,7 @@ export function InstrumentAbout({
           {nearest && (
             <Link
               href={relativeHref(nearest, playsAs)}
-              className="kys-label rounded-lg border border-(--kys-accent) bg-(--kys-accent) px-3 py-2 text-[12px] text-(--kys-accent-ink)"
+              className="kys-label rounded-lg border border-(--kys-guide-rim) bg-(--kys-guide) px-3 py-2 text-[12px] text-(--kys-guide-ink)"
             >
               Play the nearest: {nearest.name}
             </Link>
@@ -307,7 +307,7 @@ export function InstrumentAbout({
               </button>
             </>
           ) : (
-            <Link href={signInHref} className="text-sm text-(--kys-accent) hover:underline">
+            <Link href={signInHref} className="text-sm text-(--kys-guide-text) hover:underline">
               Sign in to say you own it, or to ask for it to be modelled
             </Link>
           )}

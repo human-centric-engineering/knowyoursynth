@@ -1,5 +1,3 @@
-import '@fontsource/barlow-semi-condensed/latin-600.css';
-import '@fontsource/michroma/latin-400.css';
 import '@/components/app/synth/synth.css';
 
 import type { Metadata } from 'next';
@@ -52,8 +50,8 @@ export default async function ExplorePatternsRoute({ searchParams }: Props) {
   return (
     <article className="mx-auto w-full max-w-[960px] px-4 py-8 text-(--kys-text) sm:px-6">
       <header className="border-b border-(--kys-line) pb-5">
-        <p className="kys-label text-(--kys-accent)">Explore</p>
-        <h1 className="kys-display mt-1 text-[24px] leading-tight">Published patterns</h1>
+        <p className="kys-label text-(--kys-muted)">Explore</p>
+        <h1 className="kys-page-title mt-1">Published patterns</h1>
         <p className="mt-2 text-[15px] text-(--kys-muted)">
           Riffs and sequences people made in the sequencer. Open one to play it on the synth it was
           made on, or any other; signed in, you can save a copy to change.
@@ -69,7 +67,7 @@ export default async function ExplorePatternsRoute({ searchParams }: Props) {
         className="mt-5 flex flex-wrap items-end gap-3"
       >
         <label className="flex flex-col gap-1">
-          <span className="kys-label text-[11px] text-(--kys-muted)">Sort</span>
+          <span className="kys-label text-(--kys-muted)">Sort</span>
           <select name="sort" defaultValue={query.sort} className={select}>
             {Object.entries(SORT_LABELS).map(([value, label]) => (
               <option key={value} value={value}>
@@ -80,7 +78,7 @@ export default async function ExplorePatternsRoute({ searchParams }: Props) {
         </label>
         <button
           type="submit"
-          className="h-9 rounded-md border border-(--kys-accent) px-3 text-sm font-semibold text-(--kys-accent) hover:bg-(--kys-accent) hover:text-(--kys-surface)"
+          className="h-9 rounded-md border border-(--kys-guide-rim) px-3 text-sm font-semibold text-(--kys-guide-text) hover:bg-(--kys-guide) hover:text-(--kys-guide-ink)"
         >
           Show
         </button>
@@ -94,7 +92,7 @@ export default async function ExplorePatternsRoute({ searchParams }: Props) {
                 There aren&apos;t that many pages.{' '}
                 <Link
                   href={patternsHref({ ...query, page: 1 })}
-                  className="underline hover:text-(--kys-accent)"
+                  className="underline hover:text-(--kys-guide-text)"
                 >
                   Back to the first page
                 </Link>
@@ -103,7 +101,7 @@ export default async function ExplorePatternsRoute({ searchParams }: Props) {
             ) : (
               <>
                 Nobody has published a pattern yet. Open a{' '}
-                <Link href="/synths" className="underline hover:text-(--kys-accent)">
+                <Link href="/synths" className="underline hover:text-(--kys-guide-text)">
                   synth
                 </Link>
                 , open its sequencer, save a pattern to My patterns, and publish it from there.
@@ -120,7 +118,7 @@ export default async function ExplorePatternsRoute({ searchParams }: Props) {
           {query.page > 1 ? (
             <Link
               href={patternsHref({ ...query, page: Math.min(query.page - 1, pages) })}
-              className="hover:text-(--kys-accent)"
+              className="hover:text-(--kys-guide-text)"
             >
               ← Previous
             </Link>
@@ -133,7 +131,7 @@ export default async function ExplorePatternsRoute({ searchParams }: Props) {
           {query.page < pages ? (
             <Link
               href={patternsHref({ ...query, page: query.page + 1 })}
-              className="hover:text-(--kys-accent)"
+              className="hover:text-(--kys-guide-text)"
             >
               Next →
             </Link>

@@ -84,7 +84,7 @@ function Unusual({ def, text, full }: { def: SynthDef; text?: string; full?: boo
     </div>
   ) : (
     <div className="mt-2 border-t border-(--kys-line) pt-2">
-      <p className="kys-label text-[11px] text-(--kys-muted)">Unusual on the {def.name}</p>
+      <p className="kys-label text-(--kys-muted)">Unusual on the {def.name}</p>
       <p className="mt-0.5 leading-snug text-(--kys-text)/90">{text}</p>
     </div>
   );
@@ -123,7 +123,7 @@ function StoryRow({
   return (
     <div className={full ? 'mt-3' : 'mt-2'}>
       <p className="kys-label flex items-baseline gap-1.5">
-        <span style={{ color: PATCH.color }}>{tag}</span>
+        <span style={{ color: PATCH.text }}>{tag}</span>
         {label && <span className="truncate text-(--kys-muted)">{label}</span>}
       </p>
       <div className={`mt-0.5 ${full ? 'text-[14.5px] leading-relaxed' : 'leading-snug'}`}>
@@ -234,10 +234,10 @@ export function Tooltip({
     const mod = moduleOf(mark.module);
     return (
       <div role="tooltip" className={`${cardClass} text-[13.5px]`} style={place(f, 320)}>
-        <p className="kys-label" style={{ color: mod.color }}>
+        <p className="kys-label" style={{ color: mod.text }}>
           {mod.label}
         </p>
-        <p className="kys-display mt-0.5 text-[15px] leading-tight">{mark.name}</p>
+        <p className="kys-title mt-0.5">{mark.name}</p>
         <p className="mt-1.5 leading-snug text-(--kys-text)/90">{mark.help}</p>
       </div>
     );
@@ -248,10 +248,10 @@ export function Tooltip({
     const here = membersLine(def, area);
     return (
       <div role="tooltip" className={`${cardClass} text-[13.5px]`} style={place(f, 340)}>
-        <p className="kys-label" style={{ color: mod.color }}>
+        <p className="kys-label" style={{ color: mod.text }}>
           Section · <span className="text-(--kys-muted)">{mod.label}</span>
         </p>
-        <p className="kys-display mt-0.5 text-[15px] leading-tight">{area.label}</p>
+        <p className="kys-title mt-0.5">{area.label}</p>
         <p className="mt-1.5 leading-snug text-(--kys-text)/90">{area.help}</p>
         <Unusual def={def} text={area.unusual} />
         {here && (
@@ -290,10 +290,10 @@ export function Tooltip({
           : 'If you plug it in here';
     return (
       <div role="tooltip" className={`${cardClass} text-[13px]`} style={place(f, 380)}>
-        <p className="kys-label" style={{ color: PATCH.color }}>
+        <p className="kys-label" style={{ color: PATCH.text }}>
           {heading} · <span className="text-(--kys-muted)">{x.kind}</span>
         </p>
-        <p className="kys-display mt-0.5 text-[15px] leading-tight">{x.title}</p>
+        <p className="kys-title mt-0.5">{x.title}</p>
         <Warnings list={x.warnings} className="mt-2" />
         <CableStory x={x} />
         {foot && (
@@ -315,7 +315,7 @@ export function Tooltip({
   return (
     <div role="tooltip" className={`${cardClass} text-[13.5px]`} style={place(f, 320)}>
       <div className="flex items-baseline justify-between gap-3">
-        <span className="kys-label" style={{ color: mod.color }}>
+        <span className="kys-label" style={{ color: mod.text }}>
           {c
             ? displayName(def, c)
             : j && `${jackName(j)} · ${j.dir === 'out' ? 'output' : 'input'}`}
@@ -338,12 +338,12 @@ export function Tooltip({
       )}
       {ctxLine && (
         <p className="mt-2 border-t border-(--kys-line) pt-2 leading-snug">
-          <span className="font-semibold text-(--kys-accent)">In this patch: </span>
+          <span className="font-semibold text-(--kys-text)">In this patch: </span>
           {ctxLine}
         </p>
       )}
       {c && target && target[c.id] !== values[c.id] && (
-        <p className="mt-2 font-mono text-xs text-(--kys-accent)">
+        <p className="mt-2 font-mono text-xs text-(--kys-accent-text)">
           Patch setting: {formatValue(c, target[c.id], target)}
         </p>
       )}
@@ -417,7 +417,7 @@ function CableList({
           return (
             <li
               key={id}
-              className={`flex items-start gap-1 rounded-lg border ${focusedId === id ? 'border-(--kys-accent) bg-(--kys-raised)' : 'border-(--kys-line) bg-(--kys-ground)'}`}
+              className={`flex items-start gap-1 rounded-lg border ${focusedId === id ? 'border-(--kys-guide-rim) bg-(--kys-raised)' : 'border-(--kys-line) bg-(--kys-ground)'}`}
             >
               <button
                 type="button"
@@ -443,7 +443,7 @@ function CableList({
                     {x.title}
                   </span>
                   {x.warnings.length > 0 && (
-                    <span className="rounded bg-(--kys-warn)/20 px-1 text-[11px] font-semibold text-(--kys-warn)">
+                    <span className="rounded bg-(--kys-warn)/20 px-1 text-[12px] font-semibold text-(--kys-warn)">
                       check
                     </span>
                   )}
@@ -511,15 +511,15 @@ export function Inspector({
       <>
         <section aria-live="polite" className={sectionClass}>
           <div className="flex items-center justify-between gap-2">
-            <h2 className="kys-label flex items-center gap-1.5" style={{ color: PATCH.color }}>
-              <span className="h-2 w-2 rounded-full" style={{ background: PATCH.color }} />
+            <h2 className="kys-label flex items-center gap-1.5" style={{ color: PATCH.text }}>
+              <span className="h-2 w-2 rounded-full" style={{ background: PATCH.tone }} />
               Patch cable · <span className="text-(--kys-muted)">{x.kind}</span>
             </h2>
             <span className="kys-label text-(--kys-faint)">
               {x.plugged ? 'plugged in' : 'not plugged in'}
             </span>
           </div>
-          <p className="kys-display mt-1 text-[15px] leading-tight">{x.title}</p>
+          <p className="kys-title mt-1">{x.title}</p>
           <Warnings list={x.warnings} className="mt-3 text-[14px]" />
           <CableStory x={x} full />
           <div className="mt-3 flex items-center justify-between gap-2 text-sm">
@@ -557,11 +557,11 @@ export function Inspector({
     return (
       <>
         <section aria-live="polite" className={sectionClass}>
-          <h2 className="kys-label flex items-center gap-1.5" style={{ color: mod.color }}>
-            <span className="h-2 w-2 rounded-full" style={{ background: mod.color }} />
+          <h2 className="kys-label flex items-center gap-1.5" style={{ color: mod.text }}>
+            <span className="h-2 w-2 rounded-full" style={{ background: mod.tone }} />
             {mod.label}
           </h2>
-          <p className="kys-display mt-1 text-[15px] leading-tight">{mark.name}</p>
+          <p className="kys-title mt-1">{mark.name}</p>
           <p className="mt-2 text-[14.5px] leading-relaxed">{mark.help}</p>
         </section>
         {list}
@@ -582,11 +582,11 @@ export function Inspector({
     return (
       <>
         <section aria-live="polite" className={sectionClass}>
-          <h2 className="kys-label flex items-center gap-1.5" style={{ color: mod.color }}>
-            <span className="h-2 w-2 rounded-full" style={{ background: mod.color }} />
+          <h2 className="kys-label flex items-center gap-1.5" style={{ color: mod.text }}>
+            <span className="h-2 w-2 rounded-full" style={{ background: mod.tone }} />
             Section · <span className="text-(--kys-muted)">{mod.label}</span>
           </h2>
-          <p className="kys-display mt-1 text-[15px] leading-tight">{area.label}</p>
+          <p className="kys-title mt-1">{area.label}</p>
           <p className="mt-2 text-[14.5px] leading-relaxed">{area.help}</p>
           <Unusual def={def} text={area.unusual} full />
           {controls.length + jacks.length > 0 && (
@@ -645,13 +645,13 @@ export function Inspector({
     <>
       <section aria-live="polite" className={sectionClass}>
         <div className="flex items-center justify-between gap-2">
-          <h2 className="kys-label flex items-center gap-1.5" style={{ color: mod.color }}>
-            <span className="h-2 w-2 rounded-full" style={{ background: mod.color }} />
+          <h2 className="kys-label flex items-center gap-1.5" style={{ color: mod.text }}>
+            <span className="h-2 w-2 rounded-full" style={{ background: mod.tone }} />
             {mod.label}
           </h2>
           {c && <span className="font-mono text-sm">{formatValue(c, values[c.id], values)}</span>}
         </div>
-        <p className="kys-display mt-1 text-[15px] leading-tight">
+        <p className="kys-title mt-1">
           {c ? displayName(def, c) : j && `${jackName(j)} ${j.dir === 'out' ? 'output' : 'input'}`}
         </p>
         <p className="mt-2 text-[14.5px] leading-relaxed">{item.help}</p>
@@ -659,7 +659,7 @@ export function Inspector({
         {c && <MapNote def={def} c={c} values={values} link className="mt-3 text-[14.5px]" />}
         {ctxLine && (
           <p className="mt-3 rounded-lg bg-(--kys-ground) p-3 text-[14.5px] leading-relaxed">
-            <span className="font-semibold text-(--kys-accent)">In this patch: </span>
+            <span className="font-semibold text-(--kys-text)">In this patch: </span>
             {ctxLine}
           </p>
         )}
@@ -667,7 +667,7 @@ export function Inspector({
           <div className="mt-3 flex items-center justify-between gap-2 text-sm">
             <span className="text-(--kys-muted)">
               The patch has this at{' '}
-              <span className="font-mono text-(--kys-accent)">
+              <span className="font-mono text-(--kys-accent-text)">
                 {formatValue(c, target[c.id], target)}
               </span>
             </span>

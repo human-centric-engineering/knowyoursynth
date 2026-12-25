@@ -20,6 +20,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { MutableRefObject, ReactNode } from 'react';
 import { moduleOf } from '@/lib/app/synths/lib/modules';
+import { PALETTE } from '@/lib/app/synths/lib/palette';
 import { PREDICT_NOTE } from '@/lib/app/synths/lib/predict';
 import type { Prediction } from '@/lib/app/synths/lib/predict';
 import { buffers, detectPeriod, grab, readLevels } from '@/lib/app/synths/lib/scope-read';
@@ -61,17 +62,9 @@ export interface Measure {
 export const createMeasureStore = (): Store<Measure> =>
   createStore<Measure>({ freq: 0, peak: 0, rms: 0, centroid: 0, ms: 0 });
 
-const CSSV = ['accent', 'line', 'muted', 'faint', 'text', 'good', 'warn'] as const;
+const CSSV = ['accent-text', 'line', 'muted', 'faint', 'text', 'good', 'warn'] as const;
 type Colors = Record<(typeof CSSV)[number], string>;
-const FALLBACK: Colors = {
-  accent: '#f6a63a',
-  line: '#333',
-  muted: '#979eac',
-  faint: '#667083',
-  text: '#ece9e2',
-  good: '#7ed267',
-  warn: '#ff7d54',
-};
+const FALLBACK: Colors = PALETTE.dark;
 
 /** The theme colours, re-read whenever the light/dark setting or the system theme changes. Canvas cannot use CSS vars. */
 function useColors(): MutableRefObject<Colors> {
@@ -228,7 +221,7 @@ function TraceCanvas({
       const an = source?.analyser;
       if (!an || !running) {
         trails.length = 0;
-        g.strokeStyle = c.accent;
+        g.strokeStyle = c['accent-text'];
         g.globalAlpha = 0.5;
         g.lineWidth = 2 * dpr;
         g.beginPath();
@@ -254,7 +247,7 @@ function TraceCanvas({
       }
 
       if (o.spectrum) {
-        g.fillStyle = c.accent;
+        g.fillStyle = c['accent-text'];
         g.globalAlpha = 0.18;
         const bins = 160;
         for (let i = 0; i < bins; i++) {
@@ -301,7 +294,7 @@ function TraceCanvas({
         }
       }
 
-      g.strokeStyle = c.accent;
+      g.strokeStyle = c['accent-text'];
       g.lineWidth = Math.max(1, 1.2 * dpr);
       trails.forEach((t, i) => {
         g.globalAlpha = 0.06 + (i / TRAILS) * 0.2;
@@ -320,14 +313,14 @@ function TraceCanvas({
           g.setLineDash([5 * dpr, 4 * dpr]);
           path(g, ghost.data, w, h, o.gain);
           g.setLineDash([]);
-          beforeNow(g, dpr, c.muted, c.accent);
+          beforeNow(g, dpr, c.muted, c['accent-text']);
           g.globalAlpha = 1;
-          g.strokeStyle = c.accent;
+          g.strokeStyle = c['accent-text'];
         }
       }
 
       g.lineWidth = 2 * dpr;
-      g.shadowColor = c.accent;
+      g.shadowColor = c['accent-text'];
       g.shadowBlur = 8 * dpr;
       path(g, cur, w, h, o.gain);
       g.shadowBlur = 0;
@@ -510,7 +503,7 @@ function HarmonicsCanvas({
             for (let b = b0; b <= b1; b++) if (ls[b] > v) v = ls[b];
             return v / 255;
           },
-          c.accent,
+          c['accent-text'],
           mix
         );
         const lf = measureStore ? measureStore.get().freq : 0;
@@ -712,7 +705,7 @@ function StripTraceCanvas({
         shape = cur;
       }
       if (!shape && !p?.wave) {
-        g.strokeStyle = c.accent;
+        g.strokeStyle = c['accent-text'];
         g.globalAlpha = 0.5;
         g.lineWidth = 2 * dpr;
         g.beginPath();
@@ -724,7 +717,7 @@ function StripTraceCanvas({
       }
 
       // Predicted "now" is grey, so its ghost has to be fainter still to stay apart from it.
-      const nowCol = isLive ? c.accent : c.muted;
+      const nowCol = isLive ? c['accent-text'] : c.muted;
       const wasCol = isLive ? c.muted : c.faint;
       if (ghost) {
         const age = (now - ghost.t) / TRACE_GHOST_MS;
@@ -749,8 +742,8 @@ function StripTraceCanvas({
       }
       if (mix > 0 && shape) {
         g.globalAlpha = mix;
-        g.strokeStyle = c.accent;
-        g.shadowColor = c.accent;
+        g.strokeStyle = c['accent-text'];
+        g.shadowColor = c['accent-text'];
         g.shadowBlur = 8 * dpr;
         path(g, shape, w, h);
         g.shadowBlur = 0;
@@ -821,7 +814,7 @@ export function HarmonicsStrip({
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <p className="kys-label text-(--kys-muted)">The sound this patch makes</p>
           <span
-            className={`flex items-center gap-1.5 rounded-full border px-2 py-0.5 ${live ? 'border-(--kys-accent)/60 text-(--kys-accent)' : 'border-(--kys-line) text-(--kys-faint)'}`}
+            className={`flex items-center gap-1.5 rounded-full border px-2 py-0.5 ${live ? 'border-(--kys-accent) text-(--kys-accent-text)' : 'border-(--kys-line) text-(--kys-faint)'}`}
           >
             <span
               aria-hidden="true"
@@ -843,7 +836,7 @@ export function HarmonicsStrip({
           <button
             type="button"
             onClick={onExpand}
-            className="kys-label text-(--kys-accent) underline-offset-2 hover:underline"
+            className="kys-label text-(--kys-guide-text) underline-offset-2 hover:underline"
           >
             Big view ›
           </button>
@@ -965,7 +958,7 @@ function Help({ label, open, onClick }: { label: string; open: boolean; onClick:
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] leading-none font-semibold ${open ? 'border-(--kys-accent) bg-(--kys-accent) text-(--kys-accent-ink)' : 'border-(--kys-line) bg-(--kys-surface) text-(--kys-faint) hover:text-(--kys-text)'}`}
+      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[12px] leading-none font-semibold ${open ? 'border-(--kys-guide-rim) bg-(--kys-guide) text-(--kys-guide-ink)' : 'border-(--kys-line) bg-(--kys-surface) text-(--kys-faint) hover:text-(--kys-text)'}`}
     >
       ?
     </button>
@@ -1043,10 +1036,10 @@ function Chip({ entry, onFind }: { entry: StoryEntry; onFind: (e: StoryEntry) =>
       <span
         aria-hidden="true"
         className="h-2 w-2 shrink-0 rounded-full"
-        style={{ background: moduleOf(entry.module).color }}
+        style={{ background: moduleOf(entry.module).tone }}
       />
       {entry.name}
-      <span className="font-mono text-[11px] text-(--kys-faint)">{entry.value}</span>
+      <span className="font-mono text-[12px] text-(--kys-faint)">{entry.value}</span>
     </button>
   );
 }
@@ -1165,11 +1158,11 @@ export function ScopeDialog({
           <header className="shrink-0 border-b border-(--kys-line) px-4 py-2.5 sm:px-6">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <p className="kys-label text-(--kys-accent)">
+                <p className="kys-label text-(--kys-muted)">
                   Oscilloscope · {def.maker} {def.name}
                 </p>
                 <div className="mt-0.5 flex items-center gap-2">
-                  <h2 id="scope-h" className="kys-display text-[17px] leading-tight">
+                  <h2 id="scope-h" className="kys-title">
                     The wave this patch is making
                   </h2>
                   <Help
@@ -1243,7 +1236,7 @@ export function ScopeDialog({
                   <button
                     type="button"
                     onClick={() => (playing ? onStop() : onPlay(phrase))}
-                    className={`rounded-md border px-2.5 py-1 text-xs font-semibold ${playing ? 'border-(--kys-accent) bg-(--kys-accent) text-(--kys-accent-ink)' : 'border-(--kys-line) bg-(--kys-surface) text-(--kys-text) hover:border-(--kys-muted)'}`}
+                    className={`rounded-md border px-2.5 py-1 text-xs font-semibold ${playing ? 'border-(--kys-play-rim) bg-(--kys-play) text-(--kys-play-ink)' : 'border-(--kys-line) bg-(--kys-surface) text-(--kys-text) hover:border-(--kys-muted)'}`}
                   >
                     {playing ? '■ Stop' : '▶ Play'}
                   </button>

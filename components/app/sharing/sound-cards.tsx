@@ -22,11 +22,11 @@ export function SoundCards({
       {sounds.map((s) => (
         <li
           key={s.slug}
-          className="flex h-full flex-col gap-1 rounded-md border border-(--kys-line) bg-(--kys-surface) px-3 py-2 hover:border-(--kys-accent)"
+          className="flex h-full flex-col gap-1 rounded-md border border-(--kys-line) bg-(--kys-surface) px-3 py-2 hover:border-(--kys-guide-rim)"
         >
           <Link
             href={sharedSoundHref(s.synthId, s.slug)}
-            className="font-semibold break-words hover:text-(--kys-accent)"
+            className="font-semibold break-words hover:text-(--kys-guide-text)"
           >
             {s.name}
           </Link>

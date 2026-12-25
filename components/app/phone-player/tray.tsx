@@ -225,7 +225,7 @@ export function Tray({
               {cell.n != null && (
                 <span
                   className="kys-tray-num"
-                  style={{ background: moduleOf(c.module).color }}
+                  style={{ background: moduleOf(c.module).tone }}
                   aria-hidden="true"
                 >
                   {cell.n}

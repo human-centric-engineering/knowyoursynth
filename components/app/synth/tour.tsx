@@ -49,7 +49,7 @@ function Notes({ notes }: { notes: TourNote[] }) {
             onPointerLeave={() => highlightStore.set([])}
             onClick={() => reveal(n.kind, n.id)}
             title={`Find ${n.names[0]} on the panel`}
-            className="kys-label text-left text-(--kys-accent) underline-offset-2 hover:underline"
+            className="kys-label text-left text-(--kys-guide-text) underline-offset-2 hover:underline"
           >
             <Names names={n.names} />
           </button>
@@ -128,7 +128,7 @@ function StopBody({
               {i > 0 && <span className="text-(--kys-faint)">→</span>}
               <span
                 className="rounded-full border px-2 py-0.5 text-xs font-semibold"
-                style={{ borderColor: moduleOf(m).color, color: moduleOf(m).color }}
+                style={{ borderColor: moduleOf(m).text, color: moduleOf(m).text }}
               >
                 {moduleOf(m).label}
               </span>
@@ -208,7 +208,7 @@ function StopBody({
           <p className="mt-0.5 text-[14.5px] leading-relaxed">{a.help}</p>
           {a.unusual && (
             <p className="mt-1.5 border-l-2 border-(--kys-line) pl-2.5 text-[14px] leading-relaxed text-(--kys-muted)">
-              <span className="kys-label text-(--kys-accent)">Unusual here · </span>
+              <span className="kys-label text-(--kys-guide-text)">Unusual here · </span>
               {a.unusual}
             </p>
           )}
@@ -297,7 +297,7 @@ export function Tour({ def, notes, routed, onStop, onClose }: TourProps) {
   }, [i, last, go, onClose]);
 
   const primary =
-    'rounded-md bg-(--kys-accent) px-3 py-1.5 text-sm font-semibold text-(--kys-accent-ink)';
+    'rounded-md bg-(--kys-guide) px-3 py-1.5 text-sm font-semibold text-(--kys-guide-ink)';
   return (
     <div
       className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-3"
@@ -309,7 +309,7 @@ export function Tour({ def, notes, routed, onStop, onClose }: TourProps) {
         className="kys-fade pointer-events-auto w-full max-w-[840px] rounded-2xl border border-(--kys-line) bg-(--kys-raised) shadow-2xl"
       >
         <header className="flex items-center gap-2 border-b border-(--kys-line) px-4 py-2.5">
-          <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: mod.color }} />
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: mod.tone }} />
           <h2 className="kys-label min-w-0 truncate">{stop.title}</h2>
           <span className="kys-label ml-auto shrink-0 text-(--kys-faint)">
             {i + 1} / {stops.length}
@@ -355,7 +355,7 @@ export function Tour({ def, notes, routed, onStop, onClose }: TourProps) {
                   title={s.title}
                   aria-label={`Stop ${k + 1}: ${s.title}`}
                   className={`h-2.5 rounded-full transition-all ${k === i ? 'w-6' : 'w-2.5 opacity-45 hover:opacity-90'}`}
-                  style={{ background: moduleOf(s.module).color }}
+                  style={{ background: moduleOf(s.module).tone }}
                 />
               </li>
             ))}

@@ -4,8 +4,7 @@
  *
  * Drawn in the surface's own colours, so it follows light and dark: the marks
  * and rings are the text colour, and the pointer and the mark it points at are
- * the consumer accent (`--kys-accent`, `app/brand-theme.css`). Off the consumer
- * surface those tokens are unset, so each falls back to Sunrise's.
+ * the blue-green of what the app points at (`--kys-guide-text`, `app/brand-theme.css`).
  *
  * Decorative: whatever renders it carries the brand name as text beside it.
  * `app/icon.svg` and `app/favicon.ico` are the same drawing on a dark tile, in
@@ -18,7 +17,7 @@
  */
 const TICK_ANGLES = [-135, -108, -81, -54, -27, 0, 27, 54, 81, 108];
 
-const ACCENT = 'var(--kys-accent, var(--color-primary))';
+const ACCENT = 'var(--kys-guide-text, var(--color-primary))';
 
 interface KnobMarkProps {
   className?: string;

@@ -69,7 +69,7 @@ describe('LessonAreaLayer (t-297)', () => {
     const lit = [...container.querySelectorAll('[data-lesson-area]')];
     expect(lit.length).toBeGreaterThan(0);
     expect(lit.every((r) => r.getAttribute('data-lesson-area') === 'right')).toBe(true);
-    expect(lit[0].getAttribute('fill-opacity')).toBe('0.2');
+    expect(lit[0].getAttribute('fill-opacity')).toBe('0.1');
     expect(container.querySelector('mask#kysLessonEdge-right')).not.toBeNull();
     expect(screen.getByTestId('lesson-areas').getAttribute('pointer-events')).toBe('none');
     expect(screen.queryAllByRole('button')).toHaveLength(0);
@@ -231,7 +231,7 @@ describe('Locator', () => {
   ] as const)('rings a %s (%s) at the size it needs', (kind, id, r) => {
     const { container } = inSvg(<Locator def={def} />);
     act(() => findStore.set({ kind, id }));
-    const ring = container.querySelector('circle.kys-pulse');
+    const ring = container.querySelector('.kys-pulse > circle');
     expect(Number(ring?.getAttribute('r'))).toBeCloseTo(r);
   });
 });
