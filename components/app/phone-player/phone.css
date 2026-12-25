@@ -207,6 +207,18 @@ shows one. Once the client has read both, the page mounts the chosen view alone 
   margin: 0 0 10px;
 }
 
+/* -- What the page says about the patch that has just gone, over the top of the player (t-476). -- */
+
+.kys-phone-said {
+  position: fixed;
+  z-index: 40;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  right: 10px;
+  left: 10px;
+  max-width: 520px;
+  margin-inline: auto;
+}
+
 /* -- The panel, still, on its stage: a press opens the full one. -- */
 
 .kys-phone-picture {

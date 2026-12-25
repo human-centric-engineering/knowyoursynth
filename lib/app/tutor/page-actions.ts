@@ -269,6 +269,18 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
 
   // What is the visitor's own
   {
+    // Asked before another patch, or another synth, takes the place of a panel they have changed (t-476). Its Save is
+    // the row below's.
+    what: '“Keep your changes?”',
+    names: ['Load it anyway', 'Go without saving', 'Go back'],
+    user: 'Whether to keep their own changes is theirs to say. A patch the tutor puts on carries its own Undo instead.',
+  },
+  {
+    what: 'Putting away what the page said',
+    names: ['Dismiss'],
+    user: 'A line about what just happened, theirs to put away once read. Nothing on the panel follows from it.',
+  },
+  {
     what: 'Save, publish, share, rename and delete',
     names: [
       'Save',

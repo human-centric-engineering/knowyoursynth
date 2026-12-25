@@ -107,6 +107,31 @@ through `eraseUser()`, and the export.
 - **My synths (`/dashboard`) lists every one of the user's sounds**, each linking to `/synths/<id>?mine=<sound>`
   ([below](#my-synths-the-first-page-after-signing-in)). A sound on a synth no longer listed has no link.
 
+### Keep your changes? (`f-look-new-things` t-476)
+
+Opening something else over a changed panel loses the changes: the panel's own Undo starts afresh with a new patch. So
+everything that puts another patch on the panel, or leaves it for another synth, goes through `choose` in
+`synth-page.tsx`: the library, My patches, a sibling's patch, History's _Load a patch in this style_, the shared strip's
+_Load it_ and _Open it_, and the synth picker. Tested in `synth-page-keep-changes.test.tsx`.
+
+- **What counts.** The panel against the patch as it was opened, last saved, or copied from (`patchAsOpened`), controls
+  and cables both, by `samePatch`: running the synth's own sequencer is no change. A patch only just opened never asks.
+- **Signed in, it asks** (`keep-changes.tsx`, a native `<dialog>`). _Save_ writes one of theirs back; _Save a copy_
+  keeps anything else in My patches with what a Save of it would keep (its credit, or a design's lesson), named after it,
+  or `Untitled patch` from the Default patch. Then the chosen patch opens. A failed save opens nothing and says so in
+  the dialog. _Load it anyway_ (_Go without saving_ to another synth) opens it; _Go back_, Escape and a press outside
+  leave everything, with the library still open.
+- **Signed out it never asks**, since there is nothing to save to: the patch opens, with a message offering Undo
+  (`offerUndo`, which is `undoable`, as the tutor's changes use). To another synth, the message is on the page they
+  arrive at, and its Undo goes back to the synth with its panel as it was (`left-panel.ts`).
+- **A lesson never asks.** Its steps set the panel as they always did. Begun over changes, or left for another patch with
+  a control moved at a step, it offers Undo, signed in or not.
+- **A link's patch** (`?sound=`, `?mine=`, a shared address) lands over the panel last left on that synth. If that panel
+  had changes, the message offers it back.
+- **Not asked about**: Restore, and the same patch chosen again, which the panel's Undo takes back; a family's version,
+  which carries the panel with it; what the tutor puts on, which has its own Undo; a plain link or the browser's Back to
+  another synth's page.
+
 ## Settings and the last panel, in the account (s3)
 
 What the page keeps in browser storage as `kys.tips`, `dim`, `heat`, `harm`, `fx` and

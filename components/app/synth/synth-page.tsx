@@ -51,7 +51,7 @@ import { faceRoles } from '@/components/app/synth/face-roles';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { useSynthEvents } from '@/components/app/analytics/use-synth-events';
-import { apiClient } from '@/lib/api/client';
+import { APIClientError, apiClient } from '@/lib/api/client';
 import { useSession } from '@/lib/auth/client';
 import type { PublicSound, UserSoundDetail } from '@/lib/app/sounds/data';
 import type { PublicPattern } from '@/lib/app/patterns/data';
@@ -232,7 +232,15 @@ import { KeptSlot, useKeptNode } from '@/components/app/ui/kept';
 import { Lineage } from '@/components/app/synth/lineage';
 import { LinksDialog } from '@/components/app/links/links-dialog';
 import { LinksSection } from '@/components/app/links/links-section';
-import { SoundActions, useMySounds } from '@/components/app/synth/my-sounds';
+import { KeepChanges } from '@/components/app/synth/keep-changes';
+import {
+  leavePanel,
+  returnToPanel,
+  takeLeftPanel,
+  takeReturn,
+  type LeftPanel,
+} from '@/components/app/synth/left-panel';
+import { SoundActions, failureOf, useMySounds } from '@/components/app/synth/my-sounds';
 import { useLessonProgress } from '@/components/app/synth/progress';
 import { bankHashRoute } from '@/components/app/bank/routes';
 import {
@@ -289,6 +297,7 @@ import {
 } from '@/components/app/synth/stores';
 import type { FindTarget, Focus } from '@/components/app/synth/stores';
 import { SynthPicker } from '@/components/app/synth/synth-picker';
+import { Message } from '@/components/app/ui/message';
 import {
   FamilyToggle,
   useOwnedInstruments,
@@ -450,6 +459,24 @@ const TUTOR_PATTERN_NAME = 'Tutor’s pattern';
 /** A find as one comparable value, so the page can tell a new one from the one it has seen. */
 const findKey = (f: FindTarget | null) =>
   f === null ? null : f.kind === 'areas' ? `areas:${f.ids.join(',')}` : `${f.kind}:${f.id}`;
+
+/** What can take the place of the patch on the panel (`choose`, t-476). */
+type Choice =
+  | { kind: 'preset'; id: string }
+  | { kind: 'sibling'; key: string }
+  | { kind: 'mine'; id: string }
+  | { kind: 'shared' }
+  | { kind: 'synth'; id: string }
+  | { kind: 'member'; over: string; slug: string };
+/** What would go with the patch on the panel: nothing, changes made to it, or perhaps some, where the page can't say. */
+type Loss = 'none' | 'changed' | 'perhaps';
+/** A line under the panel about what has just happened to a patch. */
+interface PatchSaid {
+  tone: 'good' | 'failed';
+  lead?: string;
+  text: string;
+  undo?: () => void;
+}
 
 function freshSession(def: SynthDef, preset: CatalogueSound | undefined): Session {
   return { presetId: preset?.id ?? null, step: null, soundId: null, ...presetState(def, preset) };
@@ -853,20 +880,48 @@ function Synth({
   // it has been looked for. It lands where the Default patch would, and the same way.
   const carried = useRef<FamilyCarry | null | undefined>(undefined);
   const [carryNote, setCarryNote] = useState<CarryNote | null>(null);
+  // What the page says a patch opening took the place of, with the way back, or that a save kept it (t-476).
+  const [said, setSaid] = useState<PatchSaid | null>(null);
+  // Taken once on arrival, as the carry is: a changed panel left on the synth this one was chosen over, and whether this
+  // is the way back to one, which opens on the panel as it was left.
+  const leftPanel = useRef<LeftPanel | null | undefined>(undefined);
+  const cameBack = useRef(false);
   useEffect(() => {
     // Only a plain arrival takes it: a shared sound's or pattern's page, or one naming its own sound, opens that.
     const own = shared || sharedPattern || soundParam || mineParam;
     if (carried.current === undefined) carried.current = own ? null : takeCarry(synthId);
     const carry = carried.current;
+    if (leftPanel.current === undefined) {
+      leftPanel.current = takeLeftPanel(synthId);
+      cameBack.current = takeReturn(synthId) && !own;
+    }
+    const left = leftPanel.current;
+    if (left)
+      setSaid({
+        tone: 'good',
+        text: `Your changes on the ${left.fromName} were left behind. Undo goes back to them.`,
+        undo: () => {
+          returnToPanel(left.from);
+          router.push(synthHref(left.from), { transitionTypes: ['synth-change'] });
+        },
+      });
     if (carry) {
       setSess(() => carriedSession(synthDef, defaultSound, carry));
       arrivedOnPatch.current = chosenSound(synthDef, defaultSound);
       setCarryNote({ fromName: carry.fromName, dropped: carry.dropped, changed: carry.changed });
-    } else if (switchedTo.current) {
+    } else if (switchedTo.current && !cameBack.current) {
       setSess(() => freshSession(synthDef, defaultSound));
       arrivedOnPatch.current = chosenSound(synthDef, defaultSound);
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once, on arrival
+  // The panel a link's patch is about to be put on over, for `offerLast`: none on a synth chosen over another, whose
+  // stored panel gives way to the Default patch as it is. Read from the browser, since on arrival the session is not
+  // restored yet.
+  const lastPanel = () =>
+    switchedTo.current ? null : parseSession(synthDef, readStored(sessionKey(synthId)));
+  // Offers it back, set below once what it puts back is.
+  const offerLast = useRef<(was: Session | null) => void>(() => undefined);
+  const offerLastPanel = (was: Session | null) => offerLast.current(was);
   // `?sound=` loads that sound over whatever was stored, as a fresh panel, then drops out of the URL: a reload should
   // not throw away what was done on the panel since. Declared after the stored session, so it lands after the restore.
   // A sound the library does not have opens the synth as it would have opened anyway. Only `sound` is taken off: the
@@ -879,6 +934,9 @@ function Synth({
     if (bankHashRoute(hash) || (away && away.id !== synthId)) return;
     const p = sounds.find((x) => x.id === soundParam);
     if (p) {
+      const was = lastPanel();
+      // Once the effects below have run, one of which sets it.
+      if (was?.soundId || was?.presetId !== p.id) void Promise.resolve(was).then(offerLastPanel);
       glide(() => freshSession(synthDef, p));
       arrivedOnPatch.current = chosenSound(synthDef, p);
       patchLoaded(p.id);
@@ -2568,6 +2626,18 @@ function Synth({
     if (playing) void playRiff();
   };
 
+  // On a shared sound's page with something else on the panel for good, the address becomes the synth's own, so a reload
+  // opens that rather than the shared sound (t-51).
+  const leaveSharedAddress = () => {
+    if (!shared) return;
+    setAtShared(false);
+    window.history.replaceState(
+      viewState(window.history.state),
+      '',
+      synthHref(synthId, viewRef.current)
+    );
+  };
+
   // What the session does not name but tells one patch from another, as last rendered.
   const unnamed = useRef({ designed, sibling, sharedPanel });
   useEffect(() => {
@@ -2580,7 +2650,8 @@ function Synth({
   // the rest of the same press, or puts on or takes off a pattern the tutor wrote for the patch, and counts what that
   // leaves in all three as the change's own.
   const undoable = (change: () => void) => {
-    const before = { sess: stored, designed, sibling, sharedPanel, carryNote };
+    setSaid(null);
+    const before = { sess: stored, designed, sibling, sharedPanel, carryNote, atShared };
     const set = { fx: fxNow.current, backing: backingNow.current };
     const kept = seq.keep();
     // One of theirs plays its own pattern, which is read as it opens unless something else is put back in its place.
@@ -2624,6 +2695,7 @@ function Synth({
         Object.assign(left, put.was);
       }
       openSeq.current++;
+      setSaid(null);
       const now = unnamed.current;
       setDesigned(before.designed);
       setSibling(before.sibling);
@@ -2631,6 +2703,12 @@ function Synth({
       if (before.sharedPanel && shared) {
         setSharedPanel(before.sharedPanel);
         writeStored(sharedFromKey(synthId), shared.slug);
+      } else if (now.sharedPanel) {
+        // The change was opening the shared sound: it goes again, and its address with it if it had been left.
+        setSharedPanel(null);
+        setSharedNotice(null);
+        writeStored(sharedFromKey(synthId), null);
+        if (!before.atShared) leaveSharedAddress();
       }
       // Afresh when it is another patch the session does not name: the history would otherwise run on and panel Undo
       // put a design back under a sibling's name (t-326). After a Restore it is the same patch, and keeps its history.
@@ -2650,6 +2728,84 @@ function Synth({
     };
     return { undo, settle };
   };
+  // ── what a new patch would take away (t-476) ──
+  // The patch on the panel as it was opened, last saved, or set by the lesson's step; null while it can't be said, with
+  // one of the user's open whose saved panel is not here.
+  const patchAsOpened = (): PanelState | null => {
+    if (ownSoundPending || (openSound && !savedOpen)) return null;
+    if (step != null && shown) return lessonState(synthDef, shown, step);
+    if (savedOpen) return savedOpen;
+    if (sharedPanel) return sharedPanel;
+    return presetState(
+      synthDef,
+      designed?.preset ?? (openSound ? null : sibling?.preset) ?? preset ?? null
+    );
+  };
+  // The panel against that, cables and all. Controls moved while at a lesson's step are never counted as changes to a
+  // patch, so they are not asked about: they go with an Undo.
+  const lossNow = (): Loss => {
+    const from = patchAsOpened();
+    if (!from) return 'perhaps';
+    if (samePatch(synthDef, stored, from)) return 'none';
+    return step == null ? 'changed' : 'perhaps';
+  };
+  // Puts something on the panel in place of what is there, and says so with an Undo.
+  const offerUndo = (change: () => void, lost: Loss, name: string) => {
+    const { undo } = undoable(change);
+    setSaid({
+      tone: 'good',
+      text:
+        lost === 'changed'
+          ? `Your changes to ${name} are off the panel. Undo puts them back.`
+          : `${name.charAt(0).toUpperCase()}${name.slice(1)} is off the panel. Undo puts it back as you had it.`,
+      undo,
+    });
+  };
+  // For a patch opened after a wait, which has to put back the panel as it is by then.
+  const offerUndoRef = useRef(offerUndo);
+  useEffect(() => {
+    offerUndoRef.current = offerUndo;
+  });
+  useEffect(() => {
+    // The panel a link's patch has been put on over, offered back where it had been changed: it says nothing where it
+    // was a patch as it opens, or as it was saved.
+    offerLast.current = (was) => {
+      if (!was) return;
+      const at = openSeq.current;
+      const changedFrom = async (): Promise<boolean> => {
+        if (!was.soundId) {
+          const from = sounds.find((p) => p.id === was.presetId);
+          return !from || !samePatch(synthDef, was, lessonState(synthDef, from, was.step));
+        }
+        try {
+          const d = await apiClient.get<UserSoundDetail>(
+            `/api/v1/sounds/${encodeURIComponent(was.soundId)}`
+          );
+          const from = d.panel ?? d.fitted;
+          return !from || !samePatch(synthDef, was, fitPanel(synthDef, from.values, from.cables));
+        } catch {
+          return true;
+        }
+      };
+      void changedFrom().then((lost) => {
+        // Something else has been opened since.
+        if (!lost || at !== openSeq.current) return;
+        setSaid({
+          tone: 'good',
+          text: 'The panel you left here had changes. Undo puts it back.',
+          undo: () => {
+            openSeq.current++;
+            setSaid(null);
+            leaveShared();
+            setDesigned(null);
+            setSibling(null);
+            glide(() => was, { fresh: true });
+            leaveSharedAddress();
+          },
+        });
+      });
+    };
+  });
   // A sound the tutor designed opens as choosing a library sound does, with its own lesson in the Lesson panel. The
   // tutor's Undo is handed what puts back everything that was on the panel before, its lesson and step included.
   const openDesign = (d: TutorDesign) =>
@@ -2756,7 +2912,8 @@ function Synth({
 
   // Open one of the user's sounds: it replaces the panel, as choosing a library sound does. One the synth has moved on
   // from opens with what still fits, and says what did not.
-  const openMine = async (id: string) => {
+  // `offer`: what it takes away, said with an Undo once it is on; or `link`, for one a link opened over the last panel.
+  const openMine = async (id: string, offer?: { lost: Loss; name: string } | 'link') => {
     const seq = ++openSeq.current;
     setMineNotice(null);
     let d: UserSoundDetail;
@@ -2782,12 +2939,20 @@ function Synth({
     // A copy keeps its library sound's lesson beside it while the library still has that sound. Any other leaves the
     // library sound that was on the panel behind, so it is not credited or read as this one's.
     const lib = d.source && sounds.some((x) => x.id === d.source?.slug) ? d.source.slug : null;
-    focusStore.set(null);
-    leaveShared();
-    setDesigned(null);
-    setSibling(null);
-    glide(() => ({ presetId: lib, step: null, soundId: d.id, ...panel }));
-    choosePatch();
+    const land = () => {
+      focusStore.set(null);
+      leaveShared();
+      setDesigned(null);
+      setSibling(null);
+      glide(() => ({ presetId: lib, step: null, soundId: d.id, ...panel }));
+      choosePatch();
+    };
+    if (offer === 'link') {
+      const was = storedRef.current;
+      if (!switchedTo.current && was.soundId !== d.id) offerLast.current(was);
+      land();
+    } else if (offer) offerUndoRef.current(land, offer.lost, offer.name);
+    else land();
     setSaved({ id: d.id, ...panel });
     mine.put(d);
     if (!d.panel)
@@ -2821,7 +2986,7 @@ function Synth({
     const hash = window.location.hash;
     const away = hashTarget(hash, (id) => synths.some((s) => s.id === id));
     if (bankHashRoute(hash) || (away && away.id !== synthId)) return;
-    if (signedIn) void openMine(mineParam);
+    if (signedIn) void openMine(mineParam, 'link');
     const url = new URL(window.location.href);
     url.searchParams.delete('mine');
     window.history.replaceState(
@@ -2883,7 +3048,9 @@ function Synth({
     const reload =
       readStored(sharedFromKey(synthId)) === shared.slug &&
       parseSession(synthDef, readStored(sessionKey(synthId))) !== null;
+    const was = reload ? null : lastPanel();
     loadShared(reload);
+    offerLast.current(was);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once, on arrival
 
   // The panel as the sounds API takes it, remembered so a save can count from exactly what was sent.
@@ -2911,14 +3078,7 @@ function Synth({
       patch((s) => ({ ...s, soundId: d.id }));
       // On a shared sound's page the new sound is what is open now, so the address becomes the synth's own and a reload
       // opens it rather than the shared sound (t-51).
-      if (shared) {
-        setAtShared(false);
-        window.history.replaceState(
-          viewState(window.history.state),
-          '',
-          synthHref(synthId, viewRef.current)
-        );
-      }
+      leaveSharedAddress();
     }
   };
 
@@ -2927,29 +3087,32 @@ function Synth({
   // the copy rather than the shared sound (t-51). If the original has stopped being shared since the page opened, there
   // is nothing to credit: the panel alone is saved as a new sound of theirs, under a name of no one's, and says so. Its
   // owner's name and notes stay out of it: they were withdrawn with the sound (t-52).
+  const sendSharedCopy = async (slug: string): Promise<{ d: UserSoundDetail; gone: boolean }> => {
+    const panel = panelInput();
+    try {
+      const d = await apiClient.post<UserSoundDetail>('/api/v1/sounds', {
+        body: { synthId, source: { shared: slug }, panel },
+      });
+      return { d, gone: false };
+    } catch (err) {
+      if (!sharedSourceGone(err)) throw err;
+      const d = await apiClient.post<UserSoundDetail>('/api/v1/sounds', {
+        body: { synthId, name: UNNAMED_COPY, panel },
+      });
+      sharedGone.current = true;
+      return { d, gone: true };
+    }
+  };
   const copyShared = async (): Promise<SharedCopyResult> => {
     if (!shared) return { ok: false, error: 'There is no shared patch to copy.' };
     const seq = openSeq.current;
-    const panel = panelInput();
-    let gone = false;
-    let d: UserSoundDetail;
+    let copy: { d: UserSoundDetail; gone: boolean };
     try {
-      d = await apiClient.post<UserSoundDetail>('/api/v1/sounds', {
-        body: { synthId, source: { shared: shared.slug }, panel },
-      });
-    } catch (err) {
-      if (!sharedSourceGone(err))
-        return { ok: false, error: 'The copy could not be saved. Try again.' };
-      try {
-        d = await apiClient.post<UserSoundDetail>('/api/v1/sounds', {
-          body: { synthId, name: UNNAMED_COPY, panel },
-        });
-      } catch {
-        return { ok: false, error: 'The copy could not be saved. Try again.' };
-      }
-      gone = true;
-      sharedGone.current = true;
+      copy = await sendSharedCopy(shared.slug);
+    } catch {
+      return { ok: false, error: 'The copy could not be saved. Try again.' };
     }
+    const { d, gone } = copy;
     // something else was opened while it saved: the copy is in My sounds, but not what is on the panel now
     if (seq !== openSeq.current) mine.put(d);
     else onSaved(d, 'created');
@@ -3440,6 +3603,166 @@ function Synth({
     if (pushedBlank(window.history.state)) window.history.back();
     else window.history.replaceState(viewState(window.history.state), '', synthHref(synthId, view));
   };
+  // ── "Keep your changes?" (t-476) ──
+  // Whatever would put another patch on the panel, or leave it for another synth, comes through `choose`. With changes
+  // that would go, someone signed in is asked first; anyone else is shown it with an Undo, as are controls moved during a
+  // lesson. The tutor's own changes do not come this way: they carry their own Undo. Nor does Restore, or the same patch
+  // chosen again, which the panel's Undo takes back; nor a family's version, which takes the panel with it.
+  const changedName = isDefaultPatch(preset?.id) && libraryPreset ? `the ${panelName}` : panelName;
+  // Once answered, what was pressed has gone with the library: the focus goes to the patch picker, which now names what
+  // opened, unless it has found a place of its own.
+  const focusPicker = () => {
+    setTimeout(() => {
+      const at = document.activeElement;
+      if (!at || at === document.body) soundPickRef.current?.focus({ preventScroll: true });
+    }, 0);
+  };
+  const openChoice = (c: Choice, loss: Loss) => {
+    if (c.kind === 'synth' || c.kind === 'member') {
+      if (loss !== 'none')
+        leavePanel({
+          from: synthId,
+          fromName: synthDef.name,
+          to: c.kind === 'synth' ? c.id : c.over,
+        });
+      if (c.kind === 'synth') switchSynth(c.id);
+      else router.push(memberHref(c.over, c.slug, view), { transitionTypes: ['synth-change'] });
+      return;
+    }
+    if (!small) setSoundsOpen(false);
+    if (c.kind === 'mine') {
+      void openMine(c.id, loss === 'none' ? undefined : { lost: loss, name: changedName });
+      return;
+    }
+    const open = () => {
+      if (c.kind === 'preset') selectPreset(c.id);
+      else if (c.kind === 'sibling') openSibling(c.key);
+      else loadShared();
+    };
+    if (loss === 'none') open();
+    else offerUndo(open, loss, changedName);
+  };
+  const openChoiceRef = useRef(openChoice);
+  useEffect(() => {
+    openChoiceRef.current = openChoice;
+  });
+  const [asking, setAsking] = useState<Choice | null>(null);
+  const [askSaving, setAskSaving] = useState(false);
+  const [askFailure, setAskFailure] = useState<string | null>(null);
+  // What is being asked, as it is now: a save that ends after the visitor went back, or left, opens nothing.
+  const asked = useRef<Choice | null>(null);
+  useEffect(
+    () => () => {
+      asked.current = null;
+    },
+    []
+  );
+  // The library's sheet closes for the question, which it would otherwise hold the focus from, and going back opens it.
+  const askedFromSheet = useRef(false);
+  const endAsking = () => {
+    asked.current = null;
+    setAsking(null);
+    setAskFailure(null);
+  };
+  const choose = (c: Choice) => {
+    const again =
+      step == null &&
+      (c.kind === 'preset'
+        ? !!libraryPreset && libraryPreset.id === c.id
+        : c.kind === 'sibling'
+          ? !!siblingOn && sibling?.key === c.key
+          : c.kind === 'mine' && openSound?.id === c.id);
+    const loss = again ? 'none' : lossNow();
+    setSaid(null);
+    if (loss !== 'changed' || !signedIn) {
+      openChoice(c, loss);
+      return;
+    }
+    asked.current = c;
+    askedFromSheet.current = small && sheet === 'library';
+    setAskFailure(null);
+    setAsking(c);
+  };
+  const stayWithChanges = () => {
+    // The dialog closing once it has been answered is not going back.
+    if (!asked.current) return;
+    endAsking();
+    if (askedFromSheet.current) openSheet('library');
+  };
+  // Keeps the changed panel: one of theirs as it is, anything else as a copy, with what a Save of it would keep. The copy
+  // is not opened, since what was chosen is about to be.
+  const keepPanel = async (): Promise<string> => {
+    if (openSound) {
+      const panel = panelInput();
+      const sent = sentRef.current;
+      const d = await apiClient.patch<UserSoundDetail>(
+        `/api/v1/sounds/${encodeURIComponent(openSound.id)}`,
+        { body: { panel } }
+      );
+      mine.put(d);
+      if (sent) setSaved({ id: d.id, ...sent });
+      return `Saved ${d.name}.`;
+    }
+    if (shared && sharedPanel) {
+      const { d, gone } = await sendSharedCopy(shared.slug);
+      mine.put(d);
+      return gone
+        ? `That patch is not shared any more, so your panel was saved to My patches as “${d.name}”.`
+        : `Saved a copy of ${d.name} to My patches.`;
+    }
+    const d = await apiClient.post<UserSoundDetail>('/api/v1/sounds', {
+      body: {
+        synthId,
+        name: designed?.name ?? sibling?.preset.name ?? credit?.name ?? UNNAMED_COPY,
+        panel: panelInput(),
+        ...(credit ? { source: { slug: credit.slug } } : {}),
+        ...(designed ? { lesson: designed.lesson, fromTutor: true } : {}),
+      },
+    });
+    mine.put(d);
+    return credit || designed || sibling
+      ? `Saved a copy of ${d.name} to My patches.`
+      : `Saved to My patches as “${d.name}”. You can rename it there.`;
+  };
+  const saveChanges = async () => {
+    const c = asked.current;
+    if (!c) return;
+    setAskSaving(true);
+    setAskFailure(null);
+    try {
+      const text = await keepPanel();
+      if (asked.current === c) {
+        endAsking();
+        openChoiceRef.current(c, 'none');
+        focusPicker();
+      }
+      setSaid({ tone: 'good', text });
+    } catch (err) {
+      const why =
+        err instanceof APIClientError
+          ? failureOf(err, 'save', !!openSound)
+          : 'Check your connection.';
+      if (asked.current === c) setAskFailure(why);
+      else
+        setSaid({
+          tone: 'failed',
+          lead: 'That didn’t save.',
+          text: `Your changes are still on the panel. ${why}`,
+        });
+    } finally {
+      setAskSaving(false);
+    }
+  };
+  // A step chosen in the lesson. Moving through a lesson never asks; begun from a patch that has been changed, it says
+  // what went, with an Undo.
+  const goToStep = (k: number | null, how?: StepHow) => {
+    if (step == null && lossNow() === 'changed')
+      offerUndo(() => setStep(k, how), 'changed', changedName);
+    else {
+      setSaid(null);
+      setStep(k, how);
+    }
+  };
   // A synth chosen in the picker (`f-synth-picker` t-328). This one again leaves a blank panel for its own; another
   // member of its family is reached as the version toggle reaches it, with the panel carried across.
   const pickSynth = (id: string) => {
@@ -3448,7 +3771,7 @@ function Synth({
       return;
     }
     if (detail.family?.members.some((m) => m.synthId === id)) void switchMember(id);
-    else switchSynth(id);
+    else choose({ kind: 'synth', id });
   };
   // An unmodelled family member chosen in the picker: its blank panel over this page when it is in this synth's family,
   // else over the page of the family's synth the picker chose.
@@ -3456,7 +3779,7 @@ function Synth({
     // A switch to a sibling still loading its definition is overtaken, as `switchSynth` overtakes one.
     switchSeq.current += 1;
     if (over === synthId) showBlank(slug);
-    else router.push(memberHref(over, slug, view), { transitionTypes: ['synth-change'] });
+    else choose({ kind: 'member', over, slug });
   };
   // The browser's Back and Forward between this page and a member's blank panel. The address is written by hand above,
   // not through the router, which would render the page again from the server for what is only this page's own state.
@@ -3526,8 +3849,7 @@ function Synth({
           currentId: openSound?.id ?? null,
           onOpen: (id) => {
             if (small) openSheet(null);
-            else setSoundsOpen(false);
-            void openMine(id);
+            choose({ kind: 'mine', id });
           },
           isStarred: (id) => favourites.isOn({ kind: 'mine', soundId: id }),
           onStar: (id) => favourites.toggle({ kind: 'mine', soundId: id }),
@@ -3536,15 +3858,13 @@ function Synth({
         currentSibling={sibling && !openSound ? sibling.key : null}
         onSelectSibling={(key) => {
           if (small) openSheet(null);
-          else setSoundsOpen(false);
-          openSibling(key);
+          choose({ kind: 'sibling', key });
         }}
         start={defaultSound}
         currentId={openSound || ownLesson ? null : (preset?.id ?? null)}
         onSelect={(id) => {
           if (small) openSheet(null);
-          else setSoundsOpen(false);
-          selectPreset(id);
+          choose({ kind: 'preset', id });
         }}
         marks={progress.marks}
         isStarred={(slug) => favourites.isOn({ kind: 'sound', synthId, slug })}
@@ -3574,7 +3894,7 @@ function Synth({
       def={def}
       preset={shown}
       step={step}
-      onStep={setStep}
+      onStep={goToStep}
       moved={lessonMoved}
       mark={ownLesson ? null : (progress.marks?.get(shown.id) ?? null)}
       links={shownLinks}
@@ -3976,18 +4296,41 @@ function Synth({
         <SharedSoundStrip
           sound={shared}
           loaded={sharedPanel !== null}
-          onLoad={() => loadShared()}
+          onLoad={() => choose({ kind: 'shared' })}
           viewer={sharedViewer}
           signInHref={signInHref}
           onCopy={copyShared}
-          onOpen={() => ownShared && void openMine(ownShared.id)}
+          onOpen={() => ownShared && choose({ kind: 'mine', id: ownShared.id })}
         />
       )}
     </>
   );
   // What the page has to say about what is on the panel, under it.
-  const notices = (mineNotice || sharedNotice || carryNote || engineError) && (
+  const patchSaid = said && (
+    <Message
+      tone={said.tone}
+      lead={said.lead}
+      action={
+        said.undo && {
+          label: 'Undo',
+          onPress: () => {
+            said.undo?.();
+            soundPickRef.current?.focus({ preventScroll: true });
+          },
+        }
+      }
+      floating={phoneView.shown === 'phone'}
+      onDismiss={() => {
+        setSaid(null);
+        soundPickRef.current?.focus({ preventScroll: true });
+      }}
+    >
+      {said.text}
+    </Message>
+  );
+  const notices = (patchSaid || mineNotice || sharedNotice || carryNote || engineError) && (
     <>
+      {patchSaid}
       {(mineNotice || sharedNotice) && (
         <p role="status" className="kys-stage-warn max-w-[80ch] text-sm">
           {mineNotice ?? sharedNotice}
@@ -4496,7 +4839,7 @@ function Synth({
                         def={def}
                         preset={shown ?? null}
                         step={step}
-                        onStep={setStep}
+                        onStep={goToStep}
                         section={card}
                         onClose={closeCard}
                         side={cardSide}
@@ -4610,7 +4953,7 @@ function Synth({
                     step={step}
                     onStep={(k) => {
                       chapterChosen.current = true;
-                      setStep(k);
+                      goToStep(k);
                       openSection('build');
                     }}
                     hasLesson={!!shown}
@@ -4835,6 +5178,10 @@ function Synth({
       {phoneView.shown === 'phone' && blankMember && (
         <UnmodelledMember member={blankMember} backName={synthDef.name} onBack={hideBlank} />
       )}
+      {/* On a phone it stands over the top of the player, which may be scrolled, until it is put away. */}
+      {phoneView.shown === 'phone' && !blankMember && patchSaid && (
+        <div className="kys-phone-said">{patchSaid}</div>
+      )}
       {phoneView.shown === 'phone' && !blankMember && (
         <PhonePlayer
           def={def}
@@ -4858,7 +5205,7 @@ function Synth({
           undo={undo}
           canUndo={canUndo}
           onInspect={inspectControl}
-          lesson={shown ? { steps, start, step, onStep: setStep } : null}
+          lesson={shown ? { steps, start, step, onStep: goToStep } : null}
           tweaks={phoneTweaks}
           face={face}
         />
@@ -4964,11 +5311,32 @@ function Synth({
           open={lineageOpen}
           onClose={() => setLineageOpen(false)}
           onSelect={(id) => {
-            selectPreset(id);
+            choose({ kind: 'preset', id });
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         />
       )}
+      <KeepChanges
+        asking={
+          asking && {
+            patchName: changedName,
+            moved: def.controls.some((c) => stored.values[c.id] !== target[c.id]),
+            own: !!openSound,
+            opens: asking.kind === 'synth' || asking.kind === 'member' ? 'synth' : 'patch',
+          }
+        }
+        saving={askSaving}
+        failure={askFailure}
+        onSave={() => void saveChanges()}
+        onLeave={() => {
+          const c = asked.current;
+          endAsking();
+          if (!c) return;
+          openChoice(c, 'none');
+          focusPicker();
+        }}
+        onStay={stayWithChanges}
+      />
       <LinksDialog
         synth={detail.synth}
         summary={detail.links}
