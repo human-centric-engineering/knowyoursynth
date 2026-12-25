@@ -263,6 +263,7 @@ import {
   focusStore,
   guideStore,
   highlightStore,
+  laneStore,
   litStore,
   spotStore,
   mapStore,
@@ -2181,12 +2182,10 @@ function Synth({
   // Opened by the bar's Sequencer button or a panel button (t-85).
   const openSequencer = () => {
     if (small) openSheet('sequencer');
-    else {
-      openTray('sequencer');
-      // The docked sequencer takes the strip's place: the drawer is put away, the lesson with it, rather than left
-      // open behind it to come back up when the sequencer closes.
-      closeDesign();
-    }
+    // It takes the strip's place, which is put away rather than left open behind it to come back up when the sequencer
+    // closes. The lesson's card stays beside the panel, with its own Back and Next, so a step can be followed while a
+    // pattern plays or is written.
+    else showSequencer();
     // Opened while the riff plays, it plays on as the pattern: it is the riff, until it is edited.
     riffToPattern();
     retryPlayed?.();
@@ -3059,6 +3058,18 @@ function Synth({
     });
   }, [onLesson, showOnPanel]);
 
+  // The sequencer's open mod lane rings the control it moves: that is brought into view the same way, as a lane is
+  // opened. A lesson being followed keeps the panel where its step is.
+  const laneOf = useStore(laneStore, (l) => l?.id ?? null);
+  useEffect(() => {
+    if (small || onLesson || !laneOf) return undefined;
+    // Two frames on, once the panel has been fitted to the room the lane leaves it.
+    let t = requestAnimationFrame(() => {
+      t = requestAnimationFrame(() => showOnPanel([laneOf]));
+    });
+    return () => cancelAnimationFrame(t);
+  }, [small, onLesson, laneOf, showOnPanel]);
+
   // Each stop of the tutor's walkthrough is brought into the part of the panel the tutor leaves clear: above its docked
   // sheet below `lg`; from `lg` up, left of its drawer and above the dock. A panel that fits the page has nothing to
   // scroll, so it is lent as much room on its right (`guideRoomRef`) as the drawer covers.
@@ -3829,9 +3840,11 @@ function Synth({
       }}
     />
   );
-  const keyboardAs = (deck: boolean) => (
+  const keyboardAs = (deck: boolean | 'strip') => (
     <Keyboard
       deck={deck}
+      // The arp's own Hold is beside the strip, and is this one.
+      holds={deck !== 'strip' || seq.keys !== 'arp'}
       octave={octave}
       onOctave={setOctave}
       wheel={wheelShown}
@@ -4515,7 +4528,7 @@ function Synth({
                         }
                         sequencer={
                           <SequencerRack running={transportPlaying} onPower={powerOff}>
-                            <Sequencer {...seqProps} rack />
+                            <Sequencer {...seqProps} rack keyboard={keyboardAs('strip')} />
                           </SequencerRack>
                         }
                         effects={<FxRack fx={fx} onChange={changeRack} deck />}

@@ -186,6 +186,16 @@ export interface SoundMap {
   key?: string;
 }
 
+/** The mod lane open in the rack, and the step being read or drawn on it: what the panel rings. */
+export interface LaneFocus {
+  /** The control the lane moves. */
+  id: string;
+  /** Which step, from 0. */
+  step: number;
+  /** What the lane sets the control to there, or nothing where the step leaves it alone. */
+  value?: ControlValue;
+}
+
 export const meterStore = createStore<Meters>({ gate: false, lfo: 0, overload: 0, power: false });
 export const notesStore = createStore<number[]>([]); // midi notes currently sounding
 export const focusStore = createStore<Focus | null>(null); // { kind: 'control' | 'jack', id, x, y, tip } or { kind: 'cable', id: 'from>to', from, to, at?, x, y, tip }
@@ -194,6 +204,7 @@ export const badgeStore = createStore<string[]>([]); // control / jack ids the o
 export const lessonAreaStore = createStore<string[]>([]); // area ids the open lesson card's step is about, lit on the panel, the rest dimmed
 export const lessonCablesStore = createStore<string[]>([]); // the cables the open lesson card's step plugs, as `from>to`: picked out of the others
 export const moveStore = createStore<{ id: string; ids: string[] } | null>(null); // the lesson step's move being made (`f-step-moves`): its number's id, and what it lights
+export const laneStore = createStore<LaneFocus | null>(null); // the sequencer's open mod lane (`f-sequencer-tray`): the control it moves is ringed on the panel
 export const pendingStore = createStore<string | null>(null); // jack id of a cable the player has started but not yet plugged in
 export const lensStore = createStore<PanelPoint | null>(null); // { x, y } in panel units while the magnifier is over the faceplate
 export const findStore = createStore<FindTarget | null>(null); // { kind: 'control' | 'jack' | 'area', id } the search is pointing at

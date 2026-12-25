@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -211,6 +211,27 @@ describe('ListRow', () => {
     await user.tab();
     await user.keyboard('{Enter}');
     expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('says which one is open now and which is on its way, and leaves a link under the title its own', () => {
+    const onPress = vi.fn();
+    render(
+      <List label="Patterns" dense>
+        <ListRow title="Da Funk" sub={<a href="#bank">Inspired by</a>} current onPress={onPress} />
+        <ListRow title="Spiral" busy tip="Same scale" onPress={onPress} />
+      </List>
+    );
+    expect(screen.getByRole('list', { name: 'Patterns' })).toHaveAttribute('data-dense');
+    const now = screen.getByRole('button', { name: 'Da Funk' });
+    expect(now).toHaveAttribute('aria-current', 'true');
+    expect(now).not.toHaveAttribute('aria-busy');
+    const waiting = screen.getByRole('button', { name: 'Spiral' });
+    expect(waiting).toHaveAttribute('aria-busy', 'true');
+    expect(waiting).toHaveAttribute('title', 'Same scale');
+    expect(now).toHaveAccessibleDescription('Inspired by');
+    expect(waiting).not.toHaveAttribute('aria-current');
+    fireEvent.click(screen.getByRole('link', { name: 'Inspired by' }));
+    expect(onPress).not.toHaveBeenCalled();
   });
 
   it('is plain words when there is nowhere to go, with a gap for a panel nobody has modelled', () => {

@@ -179,7 +179,13 @@ export class ProposePatternCapability extends BaseCapability<PatternEdit, Patter
               },
               accent: { type: 'boolean' },
               slide: { type: 'boolean', description: 'Glides into the next step.' },
-              ratchet: { type: 'integer', minimum: 1, maximum: MAX_RATCHET },
+              ratchet: {
+                type: 'integer',
+                minimum: 1,
+                maximum: MAX_RATCHET,
+                description:
+                  'Repeats, as the learner sees it: plays the step this many times inside itself.',
+              },
               probability: level,
               condition: {
                 type: 'string',

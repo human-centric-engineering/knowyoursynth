@@ -18,6 +18,7 @@ import { useWheelWanted } from '@/components/app/synth/sound-map';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { notesStore, useStore } from '@/components/app/synth/stores';
 import { noteName } from '@/components/app/sequencer/labels';
+import { PlayerTip } from '@/components/app/synth/player-tip';
 import type { WheelSays } from '@/lib/app/synths/lib/performance';
 import type { FollowSign } from '@/lib/app/sequencer/play-along';
 
@@ -150,12 +151,20 @@ function FollowLine({ follow }: { follow: FollowSign | null }) {
   );
 }
 
+/** How far along a wheel the pointer is, 0 to 1: up it, or to the right along one on its side. */
+const along01 = (e: { clientX: number; clientY: number }, r: DOMRect, flat: boolean) =>
+  Math.max(
+    0,
+    Math.min(1, flat ? (e.clientX - r.left) / r.width : 1 - (e.clientY - r.top) / r.height)
+  );
+
 function ModWheel({
   value,
   onChange,
   says,
   lane,
   ghost = null,
+  flat = false,
 }: {
   value: number;
   onChange: Dispatch<SetStateAction<number>>;
@@ -163,21 +172,23 @@ function ModWheel({
   lane: boolean;
   /** Where the lane has the wheel, for the hand to follow (play-along, t-311); null: none on this step. */
   ghost?: number | null;
+  /** On its side, up to the right: in the sequencer's rack, which is too low for one standing. */
+  flat?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const saysId = useId();
   const wanted = useWheelWanted(); // the sound map says: pushing this up would bring in the dark control being pointed at
   const set = (e: PointerEvent<HTMLDivElement>) => {
     if (!ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    onChange(Math.max(0, Math.min(1, 1 - (e.clientY - r.top) / r.height)));
+    onChange(along01(e, ref.current.getBoundingClientRect(), flat));
   };
   return (
-    <div className="flex flex-col items-center gap-1">
+    <div className="kys-wheel flex flex-col items-center gap-1" data-flat={flat || undefined}>
       <div
         ref={ref}
         role="slider"
         tabIndex={0}
+        aria-orientation={flat ? 'horizontal' : 'vertical'}
         aria-label="Mod wheel"
         aria-valuemin={0}
         aria-valuemax={100}
@@ -194,8 +205,8 @@ function ModWheel({
         }}
         onKeyDown={(e) => {
           // From where the hand has it: `value` may be a lane's, while one plays the wheel (`performance.ts`).
-          if (e.key === 'ArrowUp') onChange((w) => Math.min(1, w + 0.05));
-          if (e.key === 'ArrowDown') onChange((w) => Math.max(0, w - 0.05));
+          const dir = turnOf(e.key, flat);
+          if (dir) onChange((w) => Math.max(0, Math.min(1, w + dir * 0.05)));
         }}
       >
         <div
@@ -251,6 +262,14 @@ export interface WheelsAlong {
   follow: FollowSign | null;
 }
 
+/** Which way an arrow key turns a wheel: up and down, and along one on its side. */
+const turnOf = (key: string, flat: boolean): 1 | -1 | null =>
+  key === 'ArrowUp' || (flat && key === 'ArrowRight')
+    ? 1
+    : key === 'ArrowDown' || (flat && key === 'ArrowLeft')
+      ? -1
+      : null;
+
 /** How far an arrow key moves the pitch wheel. Let go of the key and it springs back. */
 const BEND_STEP = 0.25;
 
@@ -267,23 +286,24 @@ function PitchWheel({
   range,
   lane,
   ghost = null,
-}: PitchWheelProps & { ghost?: number | null }) {
+  flat = false,
+}: PitchWheelProps & { ghost?: number | null; flat?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const set = (e: PointerEvent<HTMLDivElement>) => {
     if (!ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    onChange(Math.max(-1, Math.min(1, 1 - (2 * (e.clientY - r.top)) / r.height)));
+    onChange(along01(e, ref.current.getBoundingClientRect(), flat) * 2 - 1);
   };
   const letGo = () => onChange(0); // the spring: back to the middle
   const arrows = useRef(new Set<string>()); // the arrow keys held down: let go of the last, and it springs back
   const v = Math.max(-1, Math.min(1, value));
   const low = -range; // all the way down, in semitones
   return (
-    <div className="flex flex-col items-center gap-1">
+    <div className="kys-wheel flex flex-col items-center gap-1" data-flat={flat || undefined}>
       <div
         ref={ref}
         role="slider"
         tabIndex={0}
+        aria-orientation={flat ? 'horizontal' : 'vertical'}
         aria-label="Pitch wheel"
         aria-valuemin={low}
         aria-valuemax={range}
@@ -306,15 +326,15 @@ function PitchWheel({
           letGo();
         }}
         onKeyDown={(e) => {
-          if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+          const dir = turnOf(e.key, flat);
+          if (!dir) return;
           e.preventDefault(); // bending, not scrolling the page
           arrows.current.add(e.key);
           // From where the hand has it: `value` may be a lane's, while one plays the pitch wheel.
-          if (e.key === 'ArrowUp') onChange((b) => Math.min(1, b + BEND_STEP));
-          else onChange((b) => Math.max(-1, b - BEND_STEP));
+          onChange((b) => Math.max(-1, Math.min(1, b + dir * BEND_STEP)));
         }}
         onKeyUp={(e) => {
-          if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+          if (!turnOf(e.key, flat)) return;
           arrows.current.delete(e.key);
           if (arrows.current.size === 0) letGo();
         }}
@@ -370,8 +390,13 @@ export interface KeyboardProps {
   split?: number | null;
   noteOn: (n: number) => void;
   noteOff: (n: number) => void;
-  /** In the player's tray (`f-player-frame` t-455): the octave and Hold first, in a box, then the wheels, then taller keys. */
-  deck?: boolean;
+  /**
+   * In the player's tray (`f-player-frame` t-455): the octave and Hold first, in a box, then the wheels, then taller keys.
+   * `strip` is the same in one low line, for the sequencer's rack (`f-sequencer-tray` t-459), where the tray is the rack's.
+   */
+  deck?: boolean | 'strip';
+  /** Whether it has a Hold of its own. Not in the strip beside the arp's, which is the same one. */
+  holds?: boolean;
 }
 
 export function Keyboard({
@@ -389,6 +414,7 @@ export function Keyboard({
   noteOn,
   noteOff,
   deck = false,
+  holds = true,
 }: KeyboardProps) {
   const active = useStore(notesStore);
   // The keys' scroller, and the drag on the strip that scrolls it: by the page, not the browser, so a mouse drags it
@@ -482,15 +508,24 @@ export function Keyboard({
   const qLabel = (n: number) => QWERTY_LABEL[n - (base + 12)];
 
   const wheels = (
-    <div className={deck ? 'kys-deck-box kys-deck-wheels' : 'flex flex-col items-center gap-1'}>
+    <div
+      className={
+        deck === 'strip'
+          ? 'kys-deck-wheels'
+          : deck
+            ? 'kys-deck-box kys-deck-wheels'
+            : 'flex flex-col items-center gap-1'
+      }
+    >
       <div className="flex items-stretch gap-3">
-        {bend && <PitchWheel {...bend} ghost={along?.bend ?? null} />}
+        {bend && <PitchWheel {...bend} ghost={along?.bend ?? null} flat={deck === 'strip'} />}
         <ModWheel
           value={wheel}
           onChange={onWheel}
           says={wheelSays}
           lane={wheelLane}
           ghost={along?.wheel ?? null}
+          flat={deck === 'strip'}
         />
       </div>
       {along && <FollowLine follow={along.follow} />}
@@ -498,7 +533,11 @@ export function Keyboard({
   );
   const keys = (
     <div ref={scroller} className="kys-scroll min-w-0 flex-1 overflow-x-auto rounded-md">
-      <div className={deck ? 'min-w-[420px]' : 'min-w-[980px] lg:min-w-[620px]'}>
+      <div
+        className={
+          deck === 'strip' ? '' : deck ? 'min-w-[420px]' : 'min-w-[980px] lg:min-w-[620px]'
+        }
+      >
         {/* What a finger drags to scroll the keys, since a drag on the keys plays them. */}
         <div
           aria-hidden="true"
@@ -533,7 +572,10 @@ export function Keyboard({
                   }
                 >
                   {qLabel(n) || ''}
-                  {deck && (n - base) % 12 === 0 && <span>{noteName(n)}</span>}
+                  {/* On the strip's narrow keys, only where no letter is. */}
+                  {deck && (n - base) % 12 === 0 && !(deck === 'strip' && qLabel(n)) && (
+                    <span>{noteName(n)}</span>
+                  )}
                 </button>
                 {sharp != null && (
                   <button
@@ -567,6 +609,52 @@ export function Keyboard({
       </div>
     </div>
   );
+  if (deck === 'strip')
+    return (
+      <div className="kys-deck-strip" role="group" aria-label="The keys on screen">
+        <div className="kys-deck-strip-octave">
+          <PlayerTip name="Keys an octave lower" help="Moves the keys here down an octave.">
+            <button
+              type="button"
+              className="kys-seq-tool"
+              aria-label="Keys an octave lower"
+              disabled={octave <= OCTAVE_MIN}
+              onClick={() => onOctave(Math.max(OCTAVE_MIN, octave - 1))}
+            >
+              <ChevronLeft size={16} aria-hidden="true" />
+            </button>
+          </PlayerTip>
+          <span className="kys-deck-value">{noteName(base)}</span>
+          <PlayerTip name="Keys an octave higher" help="Moves the keys here up an octave.">
+            <button
+              type="button"
+              className="kys-seq-tool"
+              aria-label="Keys an octave higher"
+              disabled={octave >= OCTAVE_MAX}
+              onClick={() => onOctave(Math.min(OCTAVE_MAX, octave + 1))}
+            >
+              <ChevronRight size={16} aria-hidden="true" />
+            </button>
+          </PlayerTip>
+        </div>
+        {holds && (
+          <PlayerTip name="Hold notes" help="Keys let go keep sounding, until Hold is off.">
+            <button
+              type="button"
+              aria-pressed={hold}
+              aria-label="Hold notes"
+              onClick={() => onHold(!hold)}
+              className={`kys-seq-toggle ${hold ? 'is-on' : ''}`}
+            >
+              <span className={`kys-led ${hold ? 'is-lit' : ''}`} aria-hidden="true" />
+              Hold
+            </button>
+          </PlayerTip>
+        )}
+        {wheels}
+        {keys}
+      </div>
+    );
   if (deck)
     return (
       <div className="kys-deck-row">

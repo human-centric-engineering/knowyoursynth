@@ -30,7 +30,10 @@ import type { LoadedPattern } from '@/components/app/sequencer/use-sequencer';
 import type { SoundPatterns } from '@/components/app/sequencer/use-sound-patterns';
 import { PatternCredit, patternLength } from '@/components/app/sequencer/sound-pattern-picker';
 import type { RankedPatterns } from '@/components/app/synth/use-ranked-patterns';
+import { List, ListRow } from '@/components/app/ui/list';
+import { Tag } from '@/components/app/ui/tag';
 import { BottomSheet } from '@/components/app/ui/bottom-sheet';
+import { usePop } from '@/components/app/sequencer/use-pop';
 import {
   FindingRows,
   FresherBar,
@@ -120,6 +123,8 @@ export function PatternPicker(props: PatternPickerProps) {
     });
   }, [open, sheet]);
 
+  const stands = usePop(open && !sheet, button, place?.down);
+
   const close = () => {
     onOpenChange(false);
     button.current?.focus({ preventScroll: true });
@@ -186,7 +191,7 @@ export function PatternPicker(props: PatternPickerProps) {
             ref={pop}
             id={popId}
             className={`kys-patpick-pop ${place?.down ? 'is-down' : ''}`}
-            style={place ? { maxHeight: place.max } : undefined}
+            style={place ? { maxHeight: place.max, ...stands } : undefined}
             role="dialog"
             aria-label="Patterns"
           >
@@ -477,29 +482,31 @@ function PatternRows({
   onPick: (r: Row) => void;
 }) {
   return (
-    <ul className="kys-patpick-list" aria-label={label}>
+    <List label={label} dense>
       {rows.map((r) => (
-        <li key={r.id} className="kys-patpick-item">
-          <button
-            type="button"
-            className="kys-patpick-row"
-            aria-current={r.id === current ? 'true' : undefined}
-            aria-busy={reading === r.id || undefined}
-            title={r.why ?? undefined}
-            onClick={() => onPick(r)}
-          >
-            <span className="kys-patpick-row-name">
-              {r.name}
-              {r.isDefault && <span className="kys-patpick-default">Default</span>}
-            </span>
-            <span className="kys-patpick-row-meta">
-              {r.meta}
-              {r.tooManyVoices && ' · needs more voices'}
-            </span>
-          </button>
-          <PatternCredit by={r.inspiredBy} fidelity={r.fidelity} synthId={synthId} />
-        </li>
+        <ListRow
+          key={r.id}
+          title={r.name}
+          sub={
+            r.inspiredBy.label.trim() ? (
+              <PatternCredit by={r.inspiredBy} fidelity={r.fidelity} synthId={synthId} />
+            ) : undefined
+          }
+          trail={
+            <>
+              {r.isDefault && <Tag>Default</Tag>}
+              <span>
+                {r.meta}
+                {r.tooManyVoices && ' · needs more voices'}
+              </span>
+            </>
+          }
+          current={r.id === current}
+          busy={reading === r.id}
+          tip={r.why ?? undefined}
+          onPress={() => onPick(r)}
+        />
       ))}
-    </ul>
+    </List>
   );
 }

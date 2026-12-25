@@ -583,6 +583,52 @@ describe('Keyboard wheels played along with (`f-performance-wheels` t-311)', () 
   });
 });
 
+describe('Keyboard on the sequencer’s rack (`f-sequencer-tray` t-459)', () => {
+  const strip = (over: Partial<KeyboardProps> = {}) => setup({ deck: 'strip', ...over });
+
+  it('plays its keys, moves them an octave and holds them, by names the sequencer’s own tools do not have', () => {
+    const { props } = strip();
+    fireEvent.pointerDown(key(48), { pointerId: 1 });
+    expect(props.noteOn).toHaveBeenCalledExactlyOnceWith(48);
+    fireEvent.pointerUp(window, { pointerId: 1 });
+    expect(props.noteOff).toHaveBeenCalledExactlyOnceWith(48);
+    fireEvent.click(screen.getByRole('button', { name: 'Keys an octave higher' }));
+    expect(props.onOctave).toHaveBeenLastCalledWith(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Keys an octave lower' }));
+    expect(props.onOctave).toHaveBeenLastCalledWith(-1);
+    fireEvent.click(screen.getByRole('button', { name: 'Hold notes' }));
+    expect(props.onHold).toHaveBeenLastCalledWith(true);
+    expect(screen.queryByRole('button', { name: /^Octave/ })).toBeNull();
+  });
+
+  it('leaves Hold to the arp, whose own is beside it', () => {
+    strip({ holds: false });
+    expect(screen.queryByRole('button', { name: 'Hold notes' })).toBeNull();
+  });
+
+  it('has its wheels on their sides: up is to the right, by hand and by the arrows', () => {
+    const bend = { value: 0, range: 2, lane: false, onChange: vi.fn() };
+    const { props } = strip({ bend });
+    const mod = screen.getByRole('slider', { name: 'Mod wheel' });
+    expect(mod.getAttribute('aria-orientation')).toBe('horizontal');
+    mod.getBoundingClientRect = () => new DOMRect(100, 0, 80, 26);
+    fireEvent.pointerDown(mod, { clientX: 160, clientY: 13 });
+    expect(props.onWheel).toHaveBeenLastCalledWith(0.75);
+    fireEvent.pointerMove(mod, { clientX: 500, clientY: 13, buttons: 1 }); // past its end: clamped
+    expect(props.onWheel).toHaveBeenLastCalledWith(1);
+    fireEvent.keyDown(mod, { key: 'ArrowRight' });
+    const step = vi.mocked(props.onWheel).mock.lastCall?.[0];
+    expect(typeof step === 'function' && step(0.5)).toBeCloseTo(0.55);
+
+    const pitch = screen.getByRole('slider', { name: 'Pitch wheel' });
+    pitch.getBoundingClientRect = () => new DOMRect(0, 0, 80, 26);
+    fireEvent.pointerDown(pitch, { clientX: 20, clientY: 13 });
+    expect(bend.onChange).toHaveBeenLastCalledWith(-0.5);
+    fireEvent.pointerUp(pitch);
+    expect(bend.onChange).toHaveBeenLastCalledWith(0);
+  });
+});
+
 describe('Keyboard split readout (t-372)', () => {
   it('says where a split keyboard divides, by note name', () => {
     setup({ split: 53 });

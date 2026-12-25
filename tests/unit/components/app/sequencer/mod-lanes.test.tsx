@@ -16,6 +16,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { useMemo } from 'react';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { Sequencer } from '@/components/app/sequencer/sequencer';
+import { laneStore } from '@/components/app/synth/stores';
+import { moduleOf } from '@/lib/app/synths/lib/modules';
 import { controlNames, nudged } from '@/components/app/sequencer/mod-lanes';
 import type { MidiOut } from '@/components/app/sequencer/use-midi-out';
 import { SYNTH_DEFS, getSynthDef } from '@/lib/app/synths/defs';
@@ -25,7 +27,7 @@ import {
   type Sequencer as SeqState,
 } from '@/components/app/sequencer/use-sequencer';
 import { importPhrase } from '@/lib/app/sequencer/import';
-import { newPattern, type Pattern } from '@/lib/app/sequencer/pattern';
+import { emptyStep, newPattern, type Pattern } from '@/lib/app/sequencer/pattern';
 import type { SynthMessage } from '@/lib/app/synths/audio/dsp-core';
 import type { LoopEvent } from '@/lib/app/synths/audio/pattern-player';
 import type {
@@ -97,10 +99,12 @@ function Harness({
   panel = PANEL,
   def = DEF,
   midiOut,
+  rack,
 }: {
   panel?: ControlValues;
   def?: SynthDef;
   midiOut?: MidiOut;
+  rack?: boolean;
 }) {
   // Made afresh only when the panel or the synth changes, as the page does.
   const lanes = useMemo<LaneTarget>(
@@ -124,6 +128,7 @@ function Harness({
       def={def}
       panel={panel}
       midiOut={midiOut}
+      rack={rack}
       transport
     />
   );
@@ -249,6 +254,47 @@ const RES: Control = { ...CUTOFF, id: 'res', min: 0, max: 10, def: 2, step: 1 };
 const DEF_RES = { ...DEF, controls: [CUTOFF, RES], init: { cutoff: 40, res: 2 } } as SynthDef;
 const PANEL_RES: ControlValues = { cutoff: 40, res: 2 };
 
+describe('the open lane on the panel, from the rack (`f-sequencer-tray`)', () => {
+  const open = () => {
+    const p = laned();
+    p.parts[0].steps = Array.from({ length: 32 }, (_, i) => p.parts[0].steps[i] ?? emptyStep());
+    act(() => void state.load(p, { id: null, name: 'test' }));
+  };
+
+  it('points at what the step chosen sets, or the one under the pointer, with no gap between two', () => {
+    const { unmount } = render(<Harness rack />);
+    open();
+    expect(laneStore.get()).toEqual({ id: 'cutoff', step: 0, value: 80 });
+    const seen: unknown[] = [];
+    const stop = laneStore.subscribe(() => seen.push(laneStore.get()));
+    fireEvent.pointerEnter(cells()[2]);
+    expect(laneStore.get()).toEqual({ id: 'cutoff', step: 2, value: 10 });
+    fireEvent.pointerLeave(screen.getByRole('group', { name: 'cutoff lane' }));
+    expect(laneStore.get()).toEqual({ id: 'cutoff', step: 0, value: 80 });
+    // A gap would have the page render, as it reads whose lane it is.
+    expect(seen).not.toContain(null);
+    stop();
+    unmount();
+    expect(laneStore.get()).toBeNull();
+  });
+
+  it('lets go of a step under the pointer once the page has turned from under it', () => {
+    render(<Harness rack />);
+    open();
+    fireEvent.pointerEnter(cells()[2]);
+    expect(laneStore.get()?.step).toBe(2);
+    fireEvent.click(screen.getByRole('button', { name: /^Page 2,/ }));
+    expect(laneStore.get()?.step).toBe(16);
+  });
+
+  it('points at nothing from the sheet, which covers the panel', () => {
+    render(<Harness />);
+    open();
+    fireEvent.pointerEnter(cells()[2]);
+    expect(laneStore.get()).toBeNull();
+  });
+});
+
 describe('the lane tabs', () => {
   const twoLanes = () => {
     const p = laned();
@@ -267,6 +313,30 @@ describe('the lane tabs', () => {
     expect(screen.getByRole('tab', { name: 'gone' })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('group', { name: 'gone lane' })).toBeTruthy();
     expect(screen.queryByRole('group', { name: 'cutoff lane' })).toBeNull();
+  });
+
+  it('draws each lane in the colour of the module it moves, on its tab and on its values (t-460)', () => {
+    const AMP: Control = { ...CUTOFF, id: 'level', module: 'amp' };
+    const def = { ...DEF, controls: [CUTOFF, AMP], init: { cutoff: 40, level: 40 } } as SynthDef;
+    render(<Harness def={def} panel={{ cutoff: 40, level: 40 }} />);
+    const p = laned();
+    p.lanes = ['cutoff', 'level', 'gone'];
+    act(() => void state.load(p, { id: null, name: 'test' }));
+    const tone = (el: Element | null) =>
+      el instanceof HTMLElement ? el.style.getPropertyValue('--lane-tone') : null;
+    const lane = () => document.querySelector('.kys-seq-lane');
+    const tab = (name: string) => screen.getByRole('tab', { name });
+    expect(tone(tab('cutoff'))).toBe(moduleOf('filter').tone);
+    expect(tone(tab('level'))).toBe(moduleOf('amp').tone);
+    expect(moduleOf('filter').tone).not.toBe(moduleOf('amp').tone);
+    expect(tone(lane())).toBe(moduleOf('filter').tone);
+    expect(lane()?.getAttribute('data-module')).toBe('filter');
+    fireEvent.click(tab('level'));
+    expect(tone(lane())).toBe(moduleOf('amp').tone);
+    expect(lane()?.getAttribute('data-module')).toBe('amp');
+    // One for a control this synth has not got belongs to no module.
+    fireEvent.click(tab('gone'));
+    expect(lane()?.getAttribute('data-module')).toBeNull();
   });
 
   it('opens the tab of a lane just added', () => {

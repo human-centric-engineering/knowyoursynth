@@ -139,8 +139,8 @@ turn costs. `npm run tutor:cost` prints these tables. It calls no model and writ
 
 | Sent on every step | Before t-443: characters | Tokens | Now: characters | Tokens | Limit |
 | ------------------ | ------------------------ | ------ | --------------- | ------ | ----- |
-| Instructions       | 11,608                   | 2,657  | 9,011           | 2,063  | 2,150 |
-| Tool definitions   | 24,779                   | 6,101  | 24,485          | 6,038  | 6,100 |
+| Instructions       | 11,608                   | 2,657  | 9,010           | 2,062  | 2,150 |
+| Tool definitions   | 24,779                   | 6,101  | 24,580          | 6,058  | 6,100 |
 
 The largest definitions are `propose_pattern` (1,479 tokens), `design_sound` (896) and `use_page` (837).
 **`size.test.ts` fails when either passes its limit** (`TUTOR_TOKEN_LIMITS`), and when this table is out of date. There
@@ -594,7 +594,7 @@ an edit to it, which the learner applies or not, as a panel change.
   `entityContext.pattern`. A pattern names no synth, so there is nothing else to check it against. A turn with no
   pattern sends none, and `get_pattern` says so.
 - **`get_pattern` is a summary, not the JSON.** Its settings and effects, then one line per step that holds notes: MIDI
-  note, `g` gate in steps, `v` velocity, `n` nudge, `+` between a chord's notes, then `acc`, `slide`, `r` ratchet, `p`
+  note, `g` gate in steps, `v` velocity, `n` nudge, `+` between a chord's notes, then `acc`, `slide`, `r` repeats, `p`
   chance, the condition, and `off` for a muted step. A rest is left out, and a part B that plays what A does is
   `same as A`. Each mod lane is one line, its values by step with equal neighbours as a run: `filter.cutoff A 1:-3 2-4:0`.
   One this synth has no control for is marked silent.
@@ -604,7 +604,7 @@ an edit to it, which the learner applies or not, as a panel change.
 - **`propose_pattern` is an edit.** It starts from the open pattern (`start: 'open'`) or 16 steps of rests (`'blank'`).
   It can write every field of a pattern but `version`, which is the app's own: `LEFT_OUT` in `pattern-edit.ts` holds
   that list, and `pattern-fields.test.ts` fails when `PatternSchema` gains a field that is in neither.
-- **A step listed with notes is replaced**: on, notes, accent, slide, ratchet and chance. Its condition and lane values
+- **A step listed with notes is replaced**: on, notes, accent, slide, repeats and chance. Its condition and lane values
   stay unless the edit writes them. Listed without notes, only what is named changes.
 - **Shortcuts are the module's own tools** (`tools.ts`), over a run of steps or a whole part: `euclid`, `rotate`,
   `reverse`, `octave`, `degree` (along the pattern's scale) and `copy`. A note shifted past the end of MIDI folds back
@@ -633,7 +633,7 @@ an edit to it, which the learner applies or not, as a panel change.
   pattern does not move. `get_pattern` adds `rack` (`off`, or what is on) where the two differ, and an edit that asks only
   for effects the pattern already has is refused with a pointer to `use_page`'s `set_effects`. Rejected: an Apply that
   sets the rack and changes no pattern, a second way to do what `set_effects` does.
-- **A mark on a rest is refused**, naming the step: an accent, slide, ratchet, chance, condition or mute there is never
+- **A mark on a rest is refused**, naming the step: an accent, slide, repeats, chance, condition or mute there is never
   heard. One on a rest that a shortcut in the same edit fills is kept.
 - **Without a panel.** Only a lane needs the synth, so `start: 'blank'` works on a turn with no `entityContext`, as an
   eval run is, and a lane there is refused.

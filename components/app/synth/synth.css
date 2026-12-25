@@ -825,59 +825,6 @@ svg .kys-hit:focus-visible {
   font-size: 12.5px;
   color: var(--kys-muted);
 }
-.kys-patpick-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.kys-patpick-item {
-  display: flex;
-  flex-direction: column;
-}
-.kys-patpick-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  padding: 7px 10px;
-  border-radius: 7px;
-  text-align: left;
-}
-.kys-patpick-row:hover,
-.kys-patpick-row:focus-visible {
-  background: rgb(var(--kys-wash) / 0.07);
-}
-.kys-patpick-row[aria-current='true'] {
-  background: var(--kys-guide-wash);
-}
-.kys-patpick-row[aria-busy='true'] {
-  opacity: 0.6;
-}
-.kys-patpick-row-name {
-  min-width: 0;
-  font-size: 13.5px;
-  font-weight: 600;
-}
-.kys-patpick-default {
-  margin-left: 6px;
-  padding: 1px 5px;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--kys-guide-text);
-  background: rgb(var(--kys-wash) / 0.07);
-}
-.kys-patpick-row-meta {
-  flex: none;
-  font-size: 12px;
-  color: var(--kys-faint);
-}
 .kys-patpick-more {
   align-self: flex-start;
   padding: 4px 10px;
@@ -1674,7 +1621,7 @@ svg .kys-hit:focus-visible {
   --rack-groove-dark: rgb(0 0 0 / 0.6);
   --rack-groove-light: rgb(255 255 255 / 0.06);
   --rack-ink: #b9bdc6;
-  --rack-engrave: #5d6472;
+  --rack-engrave: #7d8594;
   --rack-screw-hi: #e4e6ea;
   --rack-screw-mid: #8b909a;
   --rack-screw-lo: #33363d;
@@ -1706,7 +1653,7 @@ svg .kys-hit:focus-visible {
   --rack-groove-dark: rgb(20 28 40 / 0.22);
   --rack-groove-light: rgb(255 255 255 / 0.9);
   --rack-ink: #2a313d;
-  --rack-engrave: #6f7888;
+  --rack-engrave: #596171;
   --rack-screw-hi: #ffffff;
   --rack-screw-mid: #a7adb6;
   --rack-screw-lo: #6c727c;
@@ -1994,7 +1941,7 @@ svg .kys-hit:focus-visible {
   --lcd: #0b0b0d;
   --lcd-ink: var(--kys-lamp);
   --lcd-dim: #9a7440;
-  --lcd-label: #7c6849;
+  --lcd-label: #968059;
   --lcd-glow: color-mix(in srgb, var(--kys-lamp) 45%, transparent);
   --lcd-halo: color-mix(in srgb, var(--kys-lamp) 55%, transparent);
   --lcd-scan: rgb(255 255 255 / 0.018);
@@ -2011,27 +1958,23 @@ svg .kys-hit:focus-visible {
   --key-beat-bot: #22262e;
   --key-ink: var(--kys-muted);
   --key-ink-on: var(--kys-text);
-  --key-num: var(--kys-faint);
+  --key-num: #b0b5bd;
   --key-hi: rgb(255 255 255 / 0.07);
   --key-edge: #08090b;
   --key-drop: rgb(0 0 0 / 0.45);
-  --key-here-top: #5d636f;
-  --key-here-bot: #3c414c;
-  --key-here-ring: rgb(255 255 255 / 0.5);
-  --key-here-glow: rgb(255 255 255 / 0.25);
+  --key-off: #131519;
+  --key-off-edge: rgb(255 255 255 / 0.05);
+  --key-here: var(--kys-lamp);
+  --key-here-ink: #14120e;
+  --key-here-glow: color-mix(in srgb, var(--kys-lamp) 55%, transparent);
   --key-mark: var(--kys-accent);
-  --led-off: var(--kys-lamp-off);
   --led-on: var(--kys-lamp);
   --led-glow: color-mix(in srgb, var(--kys-lamp) 70%, transparent);
-  --led-muted: #8a6020;
+  --led-ring: #7d8594;
   /* A lane's cells and bars. */
   --lane-cell: #16181d;
   --lane-cell-beat: #1b1e24;
   --lane-here: rgb(255 255 255 / 0.45);
-  --lane-bar-top: var(--kys-lamp);
-  --lane-bar-bot: #b9741e;
-  --lane-bar-glow: color-mix(in srgb, var(--kys-lamp) 35%, transparent);
-  --lane-rest: color-mix(in srgb, var(--kys-lamp) 45%, transparent);
   /* The keycaps: Fill, Loop, On, Accent, Slide, View all. */
   --cap: linear-gradient(
     rgb(var(--kys-wash, 255 255 255) / 0.06),
@@ -2062,26 +2005,21 @@ svg .kys-hit:focus-visible {
   --key-beat-bot: #e6e9ee;
   --key-ink: var(--kys-muted);
   --key-ink-on: var(--kys-text);
-  --key-num: var(--kys-faint);
+  --key-num: #525b69;
   --key-hi: #ffffff;
   --key-edge: #bcc4ce;
   --key-drop: rgb(20 28 40 / 0.12);
-  --key-here-top: #fff4e3;
-  --key-here-bot: #fde3bf;
-  --key-here-ring: color-mix(in srgb, var(--kys-accent-text) 65%, transparent);
-  --key-here-glow: color-mix(in srgb, var(--kys-accent) 25%, transparent);
+  --key-off: #d3d8df;
+  --key-off-edge: rgb(20 28 40 / 0.08);
+  --key-here: var(--kys-accent);
+  --key-here-glow: color-mix(in srgb, var(--kys-accent) 45%, transparent);
   --key-mark: var(--kys-accent-text);
-  --led-off: #e4dacd;
   --led-on: var(--kys-accent);
   --led-glow: color-mix(in srgb, var(--kys-accent) 55%, transparent);
-  --led-muted: #c08a45;
+  --led-ring: #5f6878;
   --lane-cell: #f4f6f8;
   --lane-cell-beat: #ebeef2;
   --lane-here: color-mix(in srgb, var(--kys-accent-text) 60%, transparent);
-  --lane-bar-top: #f5a640;
-  --lane-bar-bot: #d07514;
-  --lane-bar-glow: transparent;
-  --lane-rest: color-mix(in srgb, var(--kys-accent-text) 50%, transparent);
   --cap: linear-gradient(#ffffff, #f1f3f6);
   --cap-ring: rgb(20 28 40 / 0.16);
   --cap-drop: rgb(20 28 40 / 0.1);
@@ -2187,9 +2125,11 @@ svg .kys-hit:focus-visible {
     0 1px 0 rgb(var(--kys-wash, 255 255 255) / 0.05);
 }
 .kys-cell-hit:focus-visible,
-.kys-cell-select:focus-visible,
+.kys-cell-select:focus-visible {
+  outline: 2px solid var(--kys-guide-text);
+  outline-offset: 1px;
+}
 .kys-cell-select[aria-expanded='true'] {
-  outline: none;
   box-shadow:
     inset 0 1px 3px var(--lcd-inset),
     inset 0 0 0 1px var(--lcd-ink),
@@ -2534,28 +2474,58 @@ svg .kys-hit:focus-visible {
     inset 0 1px 0 var(--key-hi),
     0 1px 0 var(--key-edge);
 }
+/* A step's states, each a mark as well as a colour (the `SeqParts` board). Off is sunk, its lamp a ring; on stands up,
+   its lamp lit; the one playing is lit whole, with a pointer over it. */
+.kys-seq-key:not([data-plays], [data-here]) {
+  background: var(--key-off);
+  box-shadow:
+    inset 0 1px 3px var(--well-inset),
+    inset 0 0 0 1px var(--key-off-edge);
+}
+.kys-seq-key-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 4px;
+}
 .kys-seq-key-led {
-  width: 55%;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--led-off);
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--led-ring);
 }
 .kys-seq-key[data-plays] .kys-seq-key-led {
   background: var(--led-on);
   box-shadow: 0 0 6px 1px var(--led-glow);
 }
-.kys-seq-key[data-muted] .kys-seq-key-led {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--led-muted);
-}
 .kys-seq-key[data-plays] {
   color: var(--key-ink-on);
 }
 .kys-seq-key[data-here] {
-  background: linear-gradient(var(--key-here-top), var(--key-here-bot));
-  box-shadow:
-    0 0 0 1px var(--key-here-ring),
-    0 0 14px var(--key-here-glow);
+  --key-num: var(--key-here-ink);
+  --key-mark: var(--key-here-ink);
+  color: var(--key-here-ink);
+  background: var(--key-here);
+  transition: none;
+  box-shadow: 0 0 14px var(--key-here-glow);
+}
+.kys-seq-key[data-here] .kys-seq-key-led {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--key-here-ink);
+}
+.kys-seq-key[data-here][data-plays] .kys-seq-key-led {
+  background: var(--key-here-ink);
+}
+.kys-seq-key-now {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  translate: -50% 0;
+  border: 5px solid transparent;
+  border-top-color: var(--led-on);
+  border-bottom-width: 0;
 }
 .kys-seq-key[aria-current] {
   outline: 2px solid var(--kys-guide-text);
@@ -2568,7 +2538,7 @@ svg .kys-hit:focus-visible {
 }
 .kys-seq-key-note {
   font-family: var(--kys-face-value);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -2576,17 +2546,45 @@ svg .kys-hit:focus-visible {
 .kys-seq-key-note sup {
   margin-left: 1px;
   font-size: 12px;
-  color: var(--kys-accent-text);
+  color: var(--key-mark);
 }
+.kys-seq-key-note [data-mark='slide'] {
+  margin-left: 1px;
+  color: var(--key-mark);
+}
+/* Each mark is whole or not there: one with no room on a very narrow key wraps out of the line. */
 .kys-seq-key-marks {
   display: flex;
-  gap: 2px;
-  min-height: 9px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  max-width: 100%;
+  height: 12px;
+  font-family: var(--kys-face-value);
   font-size: 12px;
   line-height: 1;
+  letter-spacing: -0.05em;
   color: var(--key-mark);
   white-space: nowrap;
   overflow: hidden;
+}
+/* On the narrowest keys the first stands for the rest, with a + after it. */
+@media (min-width: 701px) and (max-width: 860px), (min-width: 1024px) and (max-width: 1180px) {
+  .kys-seq-key-marks[data-tight] > :not(:first-child) {
+    display: none;
+  }
+  .kys-seq-key-marks[data-tight]::after {
+    content: '+';
+  }
+}
+.kys-seq-key-accent {
+  position: absolute;
+  right: 6px;
+  bottom: 1.5px;
+  left: 6px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--key-mark);
 }
 
 /* Mod lanes (t-82): a row of cells under the keys, on the same grid, each a bar to the value it sets. */
@@ -2718,18 +2716,27 @@ svg .kys-hit:focus-visible {
   outline: 2px solid var(--kys-guide-text);
   outline-offset: 1px;
 }
+/* A value is a line in the module's colour at its height, over a faint fill down to the foot. */
 .kys-seq-lane-bar {
   width: 100%;
+  border-top: 3px solid var(--lane-tone);
   border-radius: 2px 2px 0 0;
-  background: linear-gradient(var(--lane-bar-top), var(--lane-bar-bot));
-  box-shadow: 0 0 6px var(--lane-bar-glow);
+  background: color-mix(in srgb, var(--lane-tone) 24%, transparent);
+}
+/* The module's colour on the lane's tab. */
+.kys-seq-lane-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lane-tone);
 }
 .kys-seq-lane-rest {
   position: absolute;
   left: 2px;
   right: 2px;
   height: 0;
-  border-top: 1px dashed var(--lane-rest);
+  border-top: 1px dashed color-mix(in srgb, var(--lane-tone) 65%, transparent);
   pointer-events: none;
 }
 @media (pointer: coarse) {
@@ -2980,42 +2987,15 @@ svg .kys-hit:focus-visible {
   gap: 8px;
   max-width: 420px;
 }
+/* The shared rows (`ui/list.tsx`), as many across as there is room for. */
 .kys-seq-lib-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 4px;
-  max-height: 220px;
-  margin: 0;
-  padding: 0;
+  max-height: 260px;
   overflow-y: auto;
-  list-style: none;
 }
-.kys-seq-lib-item {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
-  width: 100%;
-  padding: 6px 10px;
-  border-radius: 6px;
-  text-align: left;
-  background: rgb(var(--kys-wash, 255 255 255) / 0.04);
-}
-.kys-seq-lib-item:hover,
-.kys-seq-lib-item:focus-visible {
-  background: rgb(var(--kys-wash, 255 255 255) / 0.09);
-}
-.kys-seq-lib-item[aria-current='true'] {
-  box-shadow: inset 0 0 0 1px var(--lcd-ink);
-}
-.kys-seq-lib-item-name {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--kys-text);
-}
-.kys-seq-lib-item-meta {
-  font-size: 12px;
-  color: var(--kys-faint);
+.kys-seq-lib-list .kys-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  column-gap: 14px;
 }
 
 /* The pattern picker (f-pattern-library t-123): a sound's patterns, each with its credit under it. */
@@ -3036,34 +3016,14 @@ svg .kys-hit:focus-visible {
   font-size: 12px;
   color: var(--kys-muted);
 }
-.kys-seq-lib-list.is-patterns {
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 6px;
-  max-height: 260px;
-}
-.kys-seq-pat {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.kys-seq-pat-default {
-  margin-left: 6px;
-  padding: 1px 5px;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--lcd-ink);
-  background: var(--lcd);
+.kys-seq-lib-list.is-patterns .kys-list {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 }
 .kys-seq-pat-credit {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px 6px;
-  margin: 0;
-  padding: 0 10px 4px;
   font-size: 12px;
   color: var(--kys-muted);
 }
@@ -3255,6 +3215,520 @@ svg .kys-hit:focus-visible {
   .kys-cell-select,
   .kys-seq-menu-caret {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+ * The module in its rack, in the Play deck's tray (`f-sequencer-tray` t-459)
+ * ==========================================================================
+ * Low and wide, so the panel shows over it: the patterns' tools and what plays
+ * along on the faceplate, one line of readouts, then the steps, the lanes and
+ * the tools beside the inspector, and the keys on the last line. Every row here
+ * is a row off the panel: 260 px in all, 295 with a lane open.
+ */
+@media (min-width: 1024px) {
+  .kys-deck-tray .kys-rack {
+    margin: 4px 10px;
+  }
+  .kys-rack .kys-seq[data-rack] {
+    gap: 4px;
+    padding: 0 0 5px;
+  }
+  .kys-seq[data-rack] > :not(.kys-rack-plate) {
+    margin-inline: 10px;
+  }
+
+  /* -- The faceplate ------------------------------------------------------- */
+  .kys-seq[data-rack] .kys-rack-plate {
+    gap: 8px;
+    height: 30px;
+    padding: 0 8px 0 12px;
+    margin-bottom: 1px;
+  }
+  .kys-seq[data-rack] .kys-rack-name {
+    letter-spacing: 0.14em;
+  }
+  .kys-seq[data-rack] .kys-rack-groove {
+    min-width: 8px;
+  }
+  .kys-seq[data-rack] .kys-rack-run {
+    letter-spacing: 0.1em;
+  }
+  .kys-seq[data-rack] .kys-rack-plate > :not(.kys-rack-vents, .kys-rack-groove) {
+    flex: none;
+  }
+  .kys-seq[data-rack] .kys-rack-vents {
+    flex: 0 1 46px;
+    min-width: 0;
+  }
+  /* Ride the wheel takes the unit's name and vents their room. */
+  .kys-seq[data-rack]
+    .kys-rack-plate:has(.kys-seq-transport > :nth-child(3))
+    :is(.kys-rack-name, .kys-rack-vents) {
+    display: none;
+  }
+  .kys-seq[data-rack] .kys-seq-transport,
+  .kys-seq[data-rack] .kys-seq-lib-row,
+  .kys-seq[data-rack] .kys-seq-backing {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 4px;
+  }
+  .kys-seq[data-rack] .kys-seq-backing {
+    margin-left: 4px;
+    padding-left: 8px;
+  }
+  .kys-seq[data-rack] .kys-seq-backing-label {
+    display: none;
+  }
+  .kys-seq[data-rack] .kys-rack-plate :is(.kys-seq-toggle, .kys-seq-tool) {
+    flex-direction: row;
+    gap: 6px;
+    height: 24px;
+    min-width: 26px;
+    padding: 0 8px;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+  }
+  .kys-seq[data-rack] .kys-rack-plate .kys-seq-tool {
+    padding: 0 5px;
+  }
+  /* The patterns' tools are their icons here, named by their tips, but for those that open a list. */
+  .kys-seq[data-rack] .kys-rack-plate .kys-seq-tool:not([aria-expanded]) .kys-seq-tool-text {
+    display: none;
+  }
+  /* A readout on one line, its name beside its value, as low as the plate. */
+  .kys-seq[data-rack] .kys-rack-plate .kys-cell-select {
+    flex-direction: row;
+    align-items: center;
+    gap: 7px;
+    height: 24px;
+    min-width: 0;
+    padding: 0 20px 0 8px;
+  }
+  .kys-seq[data-rack] .kys-rack-plate .kys-cell-select::after {
+    right: 7px;
+    bottom: 6px;
+  }
+  .kys-seq[data-rack] .kys-rack-plate .kys-cell-value {
+    max-width: 130px;
+    overflow: hidden;
+    font-size: 13px;
+    text-overflow: ellipsis;
+  }
+
+  /* -- The readouts -------------------------------------------------------- */
+  .kys-seq[data-rack] .kys-seq-head {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .kys-seq[data-rack] .kys-seq-head > :is(.kys-patpick, .kys-seq-lib-name) {
+    display: flex;
+    flex: 1 1 170px;
+    max-width: 340px;
+  }
+  .kys-seq[data-rack] :is(.kys-patpick-btn, .kys-seq-lib-name) {
+    width: 100%;
+    align-items: center;
+    box-shadow:
+      inset 0 1px 3px var(--lcd-inset),
+      inset 0 0 0 1px color-mix(in srgb, var(--lcd-ink) 7%, transparent);
+  }
+  .kys-seq[data-rack] .kys-patpick-btn {
+    position: relative;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    align-content: center;
+    height: 38px;
+    padding: 1px 28px 1px 10px;
+  }
+  .kys-seq[data-rack] .kys-patpick-btn .kys-seq-lib-label {
+    flex: 0 0 100%;
+    font-family: var(--kys-face-print);
+    line-height: 1;
+    letter-spacing: 0.12em;
+  }
+  .kys-seq[data-rack] .kys-patpick-btn .kys-patpick-caret {
+    position: absolute;
+    right: 9px;
+    bottom: 5px;
+  }
+  .kys-seq[data-rack] :is(.kys-cell-hit, .kys-cell-select, .kys-cell-part) {
+    height: 38px;
+    padding-top: 1px;
+  }
+  .kys-seq[data-rack] .kys-seq-head .kys-cell-select {
+    min-width: 0;
+  }
+  .kys-seq[data-rack] .kys-cell-part {
+    gap: 1px;
+    padding-bottom: 3px;
+  }
+  .kys-seq[data-rack] .kys-seq-pages {
+    align-self: auto;
+  }
+
+  /* -- The steps, the lanes and the tools, beside the step chosen ----------- */
+  .kys-seq[data-rack] .kys-seq-body {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 420px);
+    gap: 8px;
+  }
+  .kys-seq[data-rack] .kys-seq-main {
+    gap: 4px;
+    /* Not a size container: its lists stand `fixed`, and one would be what they are fixed to. */
+    container: none;
+  }
+  .kys-seq[data-rack] .kys-seq-keys {
+    gap: 5px;
+    padding: 5px 6px 7px;
+    border-radius: 8px;
+  }
+  .kys-seq[data-rack] .kys-seq-key {
+    height: 48px;
+    padding: 4px 2px 6px;
+  }
+  .kys-seq[data-rack] .kys-seq-lanes {
+    gap: 4px;
+  }
+  .kys-seq[data-rack] .kys-seq-lane-head {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .kys-seq[data-rack] .kys-seq-lane-cells {
+    margin-top: 3px;
+    padding: 3px 6px;
+  }
+  .kys-seq[data-rack] .kys-seq-lane-cell {
+    height: 28px;
+  }
+  /* The chosen step's column: what the panel's ring reads. */
+  .kys-seq[data-rack] .kys-seq-lane-cell[data-chosen] {
+    box-shadow: inset 0 0 0 1.5px var(--kys-guide-text);
+  }
+  /* The open lane wears the ring its control does on the panel. */
+  .kys-seq[data-rack] .kys-seq-lane-tab.is-on:not([data-missing]) .kys-seq-lane-dot {
+    margin-inline: 2px 3px;
+    outline: 2px solid var(--kys-guide-text);
+    outline-offset: 1px;
+  }
+  .kys-seq[data-rack] .kys-seq-lane-tab {
+    max-width: 24ch;
+  }
+  /* The lanes' row and the tools: readouts and caps on one line, their names beside them. */
+  .kys-seq[data-rack]
+    .kys-seq-main
+    :is(.kys-cell-select, .kys-cell-part, .kys-seq-lane-all, .kys-seq-tool, .kys-cell-hit) {
+    flex-direction: row;
+    align-items: center;
+    height: 28px;
+    min-width: 0;
+    padding-block: 0;
+  }
+  .kys-seq[data-rack] .kys-seq-main .kys-cell-select {
+    gap: 8px;
+  }
+  .kys-seq[data-rack] .kys-seq-main .kys-cell-select::after {
+    bottom: 8px;
+  }
+  .kys-seq[data-rack] .kys-seq-main .kys-seq-tool {
+    min-width: 28px;
+  }
+  .kys-seq[data-rack] .kys-seq-main .kys-cell-part {
+    gap: 8px;
+  }
+  .kys-seq[data-rack] .kys-seq-main .kys-seq-part {
+    height: 20px;
+  }
+  .kys-seq[data-rack] .kys-seq-main .kys-seq-lane-all {
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  .kys-seq[data-rack] .kys-seq-inspect {
+    display: grid;
+    align-self: stretch;
+    align-content: space-between;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 5px 8px;
+    padding: 6px 8px;
+    border-radius: 8px;
+  }
+  .kys-seq[data-rack] .kys-seq-inspect-head {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .kys-seq[data-rack] .kys-seq-inspect-head h3 {
+    white-space: nowrap;
+  }
+  .kys-seq[data-rack] .kys-seq-notes {
+    display: contents;
+  }
+  /* A chord's notes past the room scroll sideways. */
+  .kys-seq[data-rack] .kys-seq-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .kys-seq[data-rack] .kys-seq-chip {
+    flex: none;
+    padding: 0 7px;
+  }
+  .kys-seq[data-rack] :is(.kys-seq-note, .kys-seq-rest, .kys-seq-inspect-row) {
+    grid-column: 1 / -1;
+    gap: 5px;
+    min-height: 38px;
+  }
+
+  /* -- The keys, and MIDI --------------------------------------------------- */
+  .kys-seq[data-rack] .kys-seq-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 10px;
+    padding-top: 5px;
+  }
+  .kys-seq[data-rack] .kys-seq-foot .kys-seq-keys-row {
+    flex-wrap: nowrap;
+    align-content: center;
+    gap: 5px;
+  }
+  .kys-seq[data-rack] .kys-seq-midi {
+    display: flex;
+    gap: 5px;
+    margin-left: auto;
+  }
+  .kys-seq[data-rack] .kys-seq-foot :is(.kys-seq-toggle, .kys-seq-tool) {
+    height: 30px;
+    white-space: nowrap;
+  }
+  .kys-seq[data-rack] .kys-seq-keys-hint {
+    display: -webkit-box;
+    flex: 1 1 0;
+    max-width: 420px;
+    overflow: hidden;
+    line-height: 1.2;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .kys-seq[data-rack] .kys-seq-foot .kys-seq-keys-hint {
+    flex: none;
+    max-width: 200px;
+  }
+  .kys-deck-strip {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: 8px;
+    min-width: 620px;
+  }
+  .kys-deck-strip-octave {
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+  .kys-deck-strip-octave .kys-deck-value {
+    min-width: 24px;
+    text-align: center;
+  }
+  .kys-deck-strip .kys-deck-keys {
+    height: 38px;
+  }
+  .kys-deck-strip .kys-deck-white {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    padding-bottom: 3px;
+    line-height: 1;
+  }
+  .kys-deck-strip .kys-deck-black {
+    height: 56%;
+    padding-bottom: 4px;
+    line-height: 1;
+  }
+  /* A wheel on its side, turned with everything on it: its name, then the wheel, up to the right. */
+  .kys-deck-strip .kys-deck-wheels {
+    flex: none;
+    flex-direction: row;
+    gap: 8px;
+    padding: 0;
+  }
+  .kys-deck-strip .kys-deck-wheels > div {
+    gap: 10px;
+  }
+  .kys-deck-strip .kys-wheel {
+    position: relative;
+    flex-direction: row-reverse;
+    gap: 6px;
+    height: 28px;
+  }
+  .kys-deck-strip .kys-wheel::before {
+    content: '';
+    width: 76px;
+  }
+  .kys-deck-strip .kys-wheel [role='slider'] {
+    position: absolute;
+    top: -24px;
+    right: 25px;
+    width: 26px;
+    height: 76px;
+    border-radius: 6px;
+    rotate: 90deg;
+  }
+  .kys-deck-strip .kys-wheel .kys-wheel-handle {
+    height: 16px;
+  }
+
+  /* -- What opens from it stands over the panel and the rack ----------------- */
+  .kys-seq[data-rack] :is(.kys-seq-list, .kys-seq-menu, .kys-patpick-pop, .kys-seq-lib-pop) {
+    position: fixed;
+    top: var(--pop-top, auto);
+    right: var(--pop-right, auto);
+    bottom: var(--pop-bottom, auto);
+    left: var(--pop-left, auto);
+  }
+  .kys-seq[data-rack] .kys-seq-list {
+    min-width: var(--pop-w, 0);
+    max-height: min(280px, var(--pop-max, 280px));
+  }
+  .kys-seq[data-rack] .kys-seq-lib-pop .kys-seq-lib-browser {
+    max-width: none;
+  }
+  .kys-seq[data-rack] .kys-seq-lib-pop[data-shown] {
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(620px, calc(100vw - 32px));
+    max-height: min(420px, var(--pop-max, 420px));
+    padding: 12px;
+    overflow-y: auto;
+    border: 1px solid var(--kys-line);
+    border-radius: 12px;
+    background: var(--kys-surface);
+    box-shadow: var(--kys-float);
+  }
+}
+/* Where there is a pointer to show a tip and the steps' column is narrow, the tools are their icons. */
+@media (min-width: 1024px) and (max-width: 1439px) and (hover: hover) {
+  .kys-seq[data-rack] .kys-seq-main .kys-seq-tool-text,
+  .kys-seq[data-rack] .kys-rack-plate .kys-seq-tool .kys-seq-tool-text {
+    display: none;
+  }
+  .kys-seq[data-rack] :is(.kys-rack-name, .kys-rack-vents) {
+    display: none;
+  }
+  .kys-seq[data-rack] :is(.kys-cell-hit, .kys-cell-select, .kys-cell-part) {
+    padding-inline: 8px;
+  }
+  .kys-seq[data-rack] :is(.kys-cell-select) {
+    padding-right: 18px;
+  }
+  .kys-seq[data-rack] .kys-cell-meter {
+    inset-inline: 8px;
+  }
+  .kys-seq[data-rack] .kys-cell-label {
+    letter-spacing: 0.06em;
+  }
+  .kys-seq[data-rack] .kys-seq-body {
+    grid-template-columns: minmax(0, 1fr) 356px;
+  }
+  .kys-seq[data-rack] .kys-seq-inspect-part {
+    display: none;
+  }
+  /* Two octaves and the C over them, wide enough to press: the arrows beside them reach the rest. */
+  .kys-deck-strip {
+    min-width: 560px;
+  }
+  .kys-deck-strip .kys-deck-keys > :nth-child(n + 16),
+  .kys-deck-strip .kys-deck-keys > :nth-child(15) .kys-deck-black {
+    display: none;
+  }
+  .kys-deck-strip .kys-wheel::before {
+    width: 60px;
+  }
+  .kys-deck-strip .kys-wheel [role='slider'] {
+    top: -16px;
+    right: 17px;
+    height: 60px;
+  }
+  .kys-seq[data-rack] .kys-seq-inspect-toggles .kys-seq-toggle {
+    gap: 5px;
+    padding: 0 6px;
+  }
+}
+/* The narrowest frame: the plate's print gives its controls the room. */
+@media (min-width: 1024px) and (max-width: 1180px) and (hover: hover) {
+  .kys-seq[data-rack]
+    .kys-rack-plate:has(.kys-seq-transport > :nth-child(3))
+    :is(.kys-rack-model, .kys-rack-groove),
+  .kys-seq[data-rack] .kys-rack-run-word {
+    display: none;
+  }
+  .kys-seq[data-rack] .kys-rack-plate :is(.kys-seq-toggle, .kys-seq-tool) {
+    gap: 5px;
+    padding-inline: 5px;
+  }
+  .kys-seq[data-rack] .kys-rack-plate .kys-cell-value {
+    max-width: 84px;
+  }
+  .kys-seq[data-rack] .kys-rack-help {
+    margin-left: auto;
+  }
+}
+/* A finger keeps the words and the size of what it presses: the plate and the rows wrap. */
+@media (min-width: 1024px) and (pointer: coarse) {
+  .kys-seq[data-rack] .kys-rack-plate {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 44px;
+  }
+  .kys-seq[data-rack] .kys-rack-plate :is(.kys-seq-toggle, .kys-seq-tool, .kys-cell-select),
+  .kys-seq[data-rack]
+    .kys-seq-main
+    :is(.kys-cell-select, .kys-cell-part, .kys-seq-lane-all, .kys-seq-tool, .kys-cell-hit),
+  .kys-seq[data-rack] .kys-seq-foot :is(.kys-seq-toggle, .kys-seq-tool) {
+    height: 44px;
+    min-width: 44px;
+  }
+  .kys-seq[data-rack] .kys-seq-key {
+    height: 60px;
+  }
+  .kys-seq[data-rack] .kys-seq-lane-cell {
+    height: 44px;
+  }
+  .kys-seq[data-rack] .kys-seq-main .kys-seq-part {
+    height: 36px;
+  }
+  /* The plate's print gives its controls the room, and what shuts the module stays on its first line. */
+  .kys-seq[data-rack] :is(.kys-rack-name, .kys-rack-vents, .kys-rack-run-word) {
+    display: none;
+  }
+  .kys-seq[data-rack] .kys-rack-plate > :is(.kys-seq-transport, .kys-seq-lib-strip) {
+    order: 1;
+  }
+  .kys-seq[data-rack] .kys-rack-power {
+    min-width: 44px;
+    height: 44px;
+  }
+  .kys-seq[data-rack] .kys-seq-head :is(.kys-cell-hit, .kys-cell-select, .kys-patpick-btn) {
+    height: 44px;
+  }
+  .kys-seq[data-rack] .kys-seq-head .kys-cell-part {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding-block: 0;
+  }
+  .kys-seq[data-rack] .kys-seq-inspect {
+    align-content: start;
+  }
+  .kys-deck-strip .kys-deck-keys {
+    height: 64px;
   }
 }
 

@@ -231,10 +231,22 @@ describe('opening on the default', () => {
     render(<Page />);
     const list = await openPicker();
     expect(list.map((li) => within(li).getByRole('button').textContent)).toEqual([
-      'Fat bassDefaultBass line · 2 beats',
-      'The Model, verseArp / sequence · 2 beats',
-      'PlainDrone · 2 beats',
+      'Fat bass',
+      'The Model, verse',
+      'Plain',
     ]);
+    // What is under and after the name describes it.
+    ['Bass line · 2 beats', 'Arp / sequence · 2 beats', 'Drone · 2 beats'].forEach((role, i) =>
+      expect(list[i].textContent).toContain(role)
+    );
+    expect(list.map((li) => within(li).queryByText('Default') !== null)).toEqual([
+      true,
+      false,
+      false,
+    ]);
+    expect(
+      within(list[2]).getByRole('button', { name: 'Plain', description: 'Drone · 2 beats' })
+    ).toBeTruthy();
   });
 
   it('reads nothing while the sequencer is closed', () => {

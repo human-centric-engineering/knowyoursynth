@@ -36,8 +36,8 @@ const WINDOWS = [
   { w: 1440, h: 900, deck: 241 },
   { w: 1920, h: 1080, deck: 241 },
 ] as const;
-/** The deck with the sequencer in its tray, the tallest thing it holds. */
-const TALL_DECK = 532;
+/** The deck with the sequencer in its tray, a lane open and MIDI out on a line of its own: the tallest it is. */
+const TALL_DECK = 404;
 
 describe('panelFit', () => {
   it.each(WINDOWS)(
@@ -214,6 +214,69 @@ describe('useFitPanel', () => {
     render(<Room />);
     expect(width()).toBe('700px');
     expect(screen.getByTestId('room')).toHaveAttribute('data-overflows');
+  });
+
+  describe('the foot of the stage', () => {
+    /** The stage, with the lesson's tab hanging in its foot from `tab` px along. */
+    const inStage = (tab: number, foot: number = FRAME.under) => (
+      <div className="kys-framed">
+        <button
+          type="button"
+          className="kys-design-tab"
+          ref={(el) => {
+            if (el) el.getBoundingClientRect = () => new DOMRect(tab, 364, 272, 38);
+          }}
+        />
+        <div style={{ paddingBottom: `${foot}px` }}>
+          <Room />
+        </div>
+      </div>
+    );
+    const room = () => screen.getByTestId('room');
+    beforeEach(() => {
+      vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
+        () => new DOMRect(16, 70, size.w, size.h)
+      );
+    });
+
+    it('goes to a panel that has to scroll and stands clear of the tab, and is not taken back for it', () => {
+      size = { w: 1248, h: 300 };
+      const { rerender } = render(inStage(998));
+      expect(room()).toHaveAttribute('data-spare');
+      expect(room()).toHaveAttribute('data-overflows');
+      // Given it, the panel is as wide as it was: 30 px more of it show.
+      size = { w: 1248, h: 330 };
+      rerender(inStage(998, FRAME.underSpare));
+      act(() => resized?.());
+      expect(room()).toHaveAttribute('data-spare');
+      expect(width()).toBe('700px');
+      // And whole, once 30 px were all it wanted.
+      size = { w: 1248, h: 440 };
+      act(() => resized?.());
+      expect(room()).toHaveAttribute('data-spare');
+      expect(room()).not.toHaveAttribute('data-overflows');
+      expect(width()).toBe('700px');
+    });
+
+    it('stays the tab’s beside one it would hang over, and under one that is whole', () => {
+      size = { w: 1248, h: 300 };
+      const { unmount } = render(inStage(982));
+      expect(room()).not.toHaveAttribute('data-spare');
+      unmount();
+      size = { w: 1248, h: 584 };
+      render(inStage(1200));
+      expect(room()).not.toHaveAttribute('data-spare');
+    });
+
+    it('is as much as the stylesheet gives', () => {
+      const css = readFileSync(
+        join(process.cwd(), 'components/app/synth/player-frame.css'),
+        'utf8'
+      );
+      expect(css).toMatch(
+        new RegExp(`\\[data-spare\\][^{]*\\{\\s*padding-bottom: ${FRAME.underSpare}px;`)
+      );
+    });
   });
 
   it('leaves the stylesheet to it under 1024 px, and takes back what it wrote', () => {

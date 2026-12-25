@@ -1169,6 +1169,11 @@ describe('a sound that plays a pattern by default (f-step-sequencer t-81)', () =
     });
   }
   const strip = () => within(screen.getByRole('toolbar', { name: 'Patterns' }));
+  /** What the sequencer holds, by name: a readout of the rack's (`f-sequencer-tray`), not of the patterns' tools. */
+  const held = () =>
+    within(screen.getByRole('region', { name: 'Sequencer' })).getByText(/./, {
+      selector: '.kys-seq-lib-value',
+    }).textContent;
   const askedFor = (path: string) => api.get.mock.calls.some(([p]) => p === path);
 
   it('opens the sequencer on that pattern, read from the API, when the sound opens', async () => {
@@ -1178,7 +1183,7 @@ describe('a sound that plays a pattern by default (f-step-sequencer t-81)', () =
     await waitFor(() => expect(askedFor('/api/v1/patterns/cmpat1')).toBe(true));
 
     fireEvent.click(button('Sequencer'));
-    await waitFor(() => expect(strip().getByText('Rolling bass')).toBeTruthy());
+    await waitFor(() => expect(held()).toBe('Rolling bass'));
     expect(screen.getByRole('slider', { name: 'Tempo' }).getAttribute('aria-valuenow')).toBe('140');
     expect(
       strip().getByRole('button', { name: 'Play with Night bass' }).getAttribute('aria-pressed')
@@ -1193,8 +1198,7 @@ describe('a sound that plays a pattern by default (f-step-sequencer t-81)', () =
     fireEvent.click(button('Sequencer'));
     // With no lesson of its own it plays the library patch's riff under it, named for the sound on the panel, not
     // for that stand-in (t-224).
-    expect(strip().getByText('Night bass', { selector: '.kys-seq-lib-value' })).toBeTruthy();
-    expect(strip().queryByText('Default patch')).toBeNull();
+    expect(held()).toBe('Night bass');
     expect(askedFor('/api/v1/sounds')).toBe(true);
     expect(api.get.mock.calls.some(([p]) => String(p).startsWith('/api/v1/patterns'))).toBe(false);
   });
@@ -1232,11 +1236,11 @@ describe('a sound that plays a pattern by default (f-step-sequencer t-81)', () =
     page();
     fireEvent.click(await within(mySounds()).findByRole('button', { name: /Night bass/ }));
     fireEvent.click(button('Sequencer'));
-    await waitFor(() => expect(strip().getByText('Rolling bass')).toBeTruthy());
+    await waitFor(() => expect(held()).toBe('Rolling bass'));
 
     fireEvent.click(within(mySounds()).getByRole('button', { name: /Tutor bass/ }));
     await waitFor(() => expect(patternReads()).toHaveLength(2));
-    await waitFor(() => expect(strip().getByText('Rolling bass')).toBeTruthy());
+    await waitFor(() => expect(held()).toBe('Rolling bass'));
   });
 
   it('clears it through the sounds API, and the sound plays its riff from then on', async () => {
@@ -1245,7 +1249,7 @@ describe('a sound that plays a pattern by default (f-step-sequencer t-81)', () =
     page();
     fireEvent.click(await within(mySounds()).findByRole('button', { name: /Night bass/ }));
     fireEvent.click(button('Sequencer'));
-    await waitFor(() => expect(strip().getByText('Rolling bass')).toBeTruthy());
+    await waitFor(() => expect(held()).toBe('Rolling bass'));
 
     await act(async () => {
       fireEvent.click(strip().getByRole('button', { name: 'Play with Night bass' }));

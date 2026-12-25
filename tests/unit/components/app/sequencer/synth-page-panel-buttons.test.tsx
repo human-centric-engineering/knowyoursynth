@@ -459,7 +459,7 @@ describe('donner-b1: the step keys and the function buttons', () => {
     await pressPanel('RATCHET');
     const ratchet = () =>
       within(sequencer())
-        .getByRole('slider', { name: /Ratchet/ })
+        .getByRole('slider', { name: /Repeats/ })
         .getAttribute('aria-valuenow');
     expect(ratchet()).toBe('2');
     await pressPanel('RATCHET');

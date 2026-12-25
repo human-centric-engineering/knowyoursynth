@@ -178,7 +178,9 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   what the frame leaves between the header and the deck; the panel, its two strips included, takes the largest size
   that fits whole in it, never narrower than `MIN_PANEL` (700 px). Where that does not fit, it stays at 700 and
   scrolls in its own space, its strips, the header and the deck staying put. A tall panel with few controls
-  (`smallestPanel`: under 30 of them, and nearly square, such as the Dark Energy) reads well smaller and may go down to 440. `useFitPanel` watches the room and writes
+  (`smallestPanel`: under 30 of them, and nearly square, such as the Dark Energy) reads well smaller and may go down to 440.
+  A panel that scrolls and ends short of the lesson's tab, which hangs in the stage's foot, has 30 px of that foot too
+  (`data-spare`), unless a drawer, a lesson's card, the unplug key, a view's legend or a note is there. It is drawn no bigger for it. `useFitPanel` watches the room and writes
   `--kys-panel-w` on it, without a render; `panelFrameStyle` and `panelRailStyle` multiply that by the zoom, so Zoom
   works from the fitted size. **Anything that wants room takes it by its own place in the frame and does nothing
   else**: a tray by its height in the deck, a drawer by the padding it puts on the stage (`data-left`,
@@ -211,7 +213,9 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   the strip is always in the dock's flow. Up, in the frame, the tab is the cross in the strip's head and the stage's foot
   closes up (`data-lesson` on the stage), so the strip lies between the panel and the keys and the panel gives it only
   what it needs (`f-lesson-beside` t-457). Its height never changes with the step, so the panel's does not. Putting it away closes the lesson card it opened; the inspector stays
-  (`closeDesign`, t-205). Opening it puts the sequencer's tray back to the keys: the two are too tall together.
+  (`closeDesign`, t-205). Opening it puts the sequencer's tray back to the keys: the two are too tall together. Opening
+  the sequencer puts the strip away but leaves the lesson's card beside the panel, with its Back and Next, so a step can
+  be followed over the steps (`showSequencer`, `f-sequencer-tray` t-459).
 - **The strip is drawn in the faceplate's colours** (t-201), as the rails are: `faceRoles(face, face2, ink)`
   (`face-roles.ts`) redeclares the player's `--kys-*` roles from the rails' three colours (or the outline drawing's
   paper and ink), keeping text, accent and module colours at least 3:1 off the face (4.5:1 for muted text) where the

@@ -49,6 +49,7 @@ import {
   HeatLayer,
   HeatRanks,
   Lens,
+  LaneLayer,
   LessonBadges,
   LessonDim,
   Locator,
@@ -766,6 +767,7 @@ export function SynthPanel({
           )}
         </g>
         {/* Over the cables, so a number is never under one. */}
+        {!areasOn && <LaneLayer def={shown} values={values} />}
         {!areasOn && <LessonBadges def={shown} values={values} />}
       </g>
       {dimOn && !areasOn && <DoorRings def={def} values={values} />}

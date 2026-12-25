@@ -14,6 +14,8 @@
 import type { PatternFidelity } from '@prisma/client';
 import type { LibraryPatternView } from '@/lib/app/patterns/library';
 import { FIDELITY_LABELS, ROLE_LABELS } from '@/lib/app/patterns/library-labels';
+import { List, ListRow } from '@/components/app/ui/list';
+import { Tag } from '@/components/app/ui/tag';
 import { bankHref } from '@/components/app/bank/routes';
 import { synthHref } from '@/components/app/synth/routes';
 
@@ -61,30 +63,26 @@ export function SoundPatternPicker({ groups, current, synthId, onPick }: SoundPa
         <section key={g.key} className="kys-seq-pat-group">
           <h3 className="kys-seq-lib-label">{g.title}</h3>
           {g.note && <p className="kys-seq-pat-note">{g.note}</p>}
-          <ul className="kys-seq-lib-list is-patterns" aria-label={g.title}>
-            {g.patterns.map((p, i) => (
-              <li key={p.id} className="kys-seq-pat">
-                <button
-                  type="button"
-                  className="kys-seq-lib-item"
-                  aria-current={p.id === current ? 'true' : undefined}
-                  title={g.reasons?.get(p.id)}
-                  onClick={() => onPick(p)}
-                >
-                  <span className="kys-seq-lib-item-name">
-                    {p.name}
-                    {g.leadIsDefault && i === 0 && (
-                      <span className="kys-seq-pat-default">Default</span>
-                    )}
-                  </span>
-                  <span className="kys-seq-lib-item-meta">
-                    {ROLE_LABELS[p.role]} · {patternLength(p.facts.bars)}
-                  </span>
-                </button>
-                <PatternCredit by={p.inspiredBy} fidelity={p.fidelity} synthId={synthId} />
-              </li>
-            ))}
-          </ul>
+          <div className="kys-seq-lib-list is-patterns">
+            <List label={g.title} dense>
+              {g.patterns.map((p, i) => (
+                <ListRow
+                  key={p.id}
+                  title={p.name}
+                  sub={
+                    <>
+                      {ROLE_LABELS[p.role]} · {patternLength(p.facts.bars)}
+                      <PatternCredit by={p.inspiredBy} fidelity={p.fidelity} synthId={synthId} />
+                    </>
+                  }
+                  trail={g.leadIsDefault && i === 0 ? <Tag>Default</Tag> : undefined}
+                  current={p.id === current}
+                  tip={g.reasons?.get(p.id)}
+                  onPress={() => onPick(p)}
+                />
+              ))}
+            </List>
+          </div>
         </section>
       ))}
     </div>
@@ -109,7 +107,7 @@ export function PatternCredit({
   const href = inspiredHref(by, synthId);
   const f = FIDELITY_LABELS[fidelity];
   return (
-    <p className="kys-seq-pat-credit">
+    <span className="kys-seq-pat-credit">
       Inspired by{' '}
       {href ? (
         <a href={href} className="kys-seq-pat-link">
@@ -123,6 +121,6 @@ export function PatternCredit({
           {f.label}
         </span>
       )}
-    </p>
+    </span>
   );
 }

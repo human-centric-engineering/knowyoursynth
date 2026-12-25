@@ -196,15 +196,45 @@ From `lg` up it is one of the Play deck's trays (`f-player-frame` t-455;
 [`synth-page.md`](./synth-page.md#the-player)): it takes the place of the keys over the bar, and closing it brings them
 back. The keys stay on the page behind it, and the computer's keys and MIDI still play. It is a rack module there: a
 19-inch unit (`SequencerRack`, `sequencer-rack.tsx`) with screwed ears, a brushed faceplate, the unit's name and a Run
-lamp along its top, and a power switch that puts it away, as the bar's button does. The keys and wheels on
-screen are not in reach while it is open there, so step edit, live record and the arp are played from the computer's keys
-or MIDI. The panel refits to the room left
-over it, and on a short window the module scrolls in the tray. While it is open the Learn sound design strip is put
-away. Below `lg` it is a docked bottom sheet at half height, with the panel live above it; there an open toggle on the
-bar shows a ×.
+lamp along its top, and a power switch that puts it away, as the bar's button does. Below `lg` it is a docked bottom
+sheet at half height, with the panel live above it; there an open toggle on the bar shows a ×.
 
-The pattern picker's line carries what plays along at its right: Count-in, Metronome and Drums (t-281; they were in
-the readout before).
+**In the rack it shares the screen with the panel** (`f-sequencer-tray` t-459). The point is to see the step and the knob
+it moves together, so every row is as low as it can be worked at: 262 px in all, 299 with a lane open. At 1440 by 900
+the Model D, the CRAVE and the Easel are whole over it; at 1280 by 720 a panel is at its 700 px least and scrolls in its
+own space, 79% of the Model D and 56% of the CRAVE showing, and 30 px more where it has the foot of the stage
+([`synth-page.md`](./synth-page.md#the-player)). A row made taller comes off the panel, and `rack-on-screen.test.ts`
+adds them up. From the top:
+
+1. **The faceplate** (`RackPlate`): Fill, Loop and Ride the wheel, the patterns' tools, what plays along, the help, the
+   Run lamp and the power switch.
+2. **The readouts**, the Pattern first, the pages last.
+3. **The steps, the lanes' row and the tools**, beside **the step inspector**, which is three lines there (`compact`).
+4. **The keys** (`Keyboard` with `deck="strip"`): Keys and its mode's controls, the octave, Hold, the wheels and three
+   octaves of keys (two and a C in a window under 1440 px), so a pattern can be step-edited, recorded live and
+   arpeggiated with a mouse alone. The wheels lie on their sides, up to the right. With the arp on, its Hold is the only
+   one. MIDI is at the line's end, on a line of its own once an output is chosen.
+
+- **Lists, menus and the pattern library stand over the rack**, not in it: the tray scrolls in a short window, and would
+  clip them. `usePop` gives them their place, as CSS properties only `.kys-seq[data-rack]` reads, where they are
+  `position: fixed`. So nothing round them there may be a containing block for fixed parts: no `transform` on the rack,
+  and no size container (the steps' column is one in the sheet and the admin form, not here).
+- **What a pattern tool opens** (the libraries, a name to type, Delete's question, what was done) is one box over the
+  faceplate. Escape or a press elsewhere closes a list; a name or a question has its own ways out.
+- **The open lane's control is ringed on the panel** (`laneStore`, `LaneLayer`), in the blue-green the app points with,
+  tagged with the step being read, and on a knob with a tick at what that step sets. It is brought into view as the lane
+  opens, unless a lesson is being followed, whose step keeps the panel where it is. The chosen step's column is marked
+  in the lane. The step being read is the chosen one, or the cell under the pointer or with focus while it is. Pointing
+  at a cell, or drawing on it, does not choose its step: that is where notes played go, so a lane drawn between two
+  recorded notes would move them.
+- **With a lesson.** Opening the sequencer puts the Learn sound design strip away and leaves the lesson's card beside
+  the panel, so the lesson goes on by its Back and Next. Opening the strip again brings the keys back in the
+  sequencer's place.
+- Under 1440 px, with a mouse, the tools are their icons and the unit's name and vents go. A finger keeps the words and
+  44 px targets, and the rows wrap.
+- Every control of the module is held to a list, `rack-controls.test.tsx`.
+
+What plays along is Count-in, Metronome and Drums, after the patterns' tools (t-281).
 
 The page owns the pattern through `useSequencer` (`use-sequencer.ts`), so closing the module keeps every edit. The
 hook is handed the riff of the sound on the panel and imports it whenever that riff's content changes. Choosing another sound replaces the pattern. If the pattern had been edited, one Undo brings it back. A sound read again with the same riff (a rename, a save)
@@ -250,8 +280,13 @@ order. The keys redraw only when the step changes.
   (and Play/Stop in the sheet). Then tempo, swing, length and transpose (sliders), and step size, direction, root and
   scale (selects). Then the parts: **+ B** adds B as a copy of A and chains it `A B`, and once there is a B a select
   picks the chain.
-- **Step keys**, sixteen to a page, with a page button for each sixteen past the first, over the keys (t-282). A key's LED is lit when the
-  step plays and outlined when it is muted with notes. The key the playhead is on is lit.
+- **Step keys**, sixteen to a page, with a page button for each sixteen past the first, over the keys (t-282). Each state of a step is
+  a mark as well as a colour (`data-mark`, the `SeqParts` board, `f-sequencer-tray` t-460), and is in the key's name:
+  **off** is a sunk key with its lamp a ring, a rest or a step that keeps its notes; **on** a raised key with its lamp lit;
+  **playing now** the whole key in amber with a pointer over it; **accent** a bar at the foot; **slide** ›
+  after the note; **repeats** ×3; a **chance** 60%; and a condition its short form (1:2, Fill). The last three share the
+  key's last line, each whole or not there: `lineOfMarks` puts a + for what has no room, and the narrowest keys show the
+  first and a +. The key's name and the step inspector have them all. (Repeats is `Step.ratchet` in the pattern.)
 - **Following the playhead (t-87).** While the part on show plays, the keys and the mod lanes show the page the
   playhead is on. Only the page on show turns: the chosen step stays where it is, so notes played in (piano, computer
   keyboard, MIDI) and the step tools still land on the step the player picked, even while it is off the page. With it
@@ -271,7 +306,7 @@ order. The keys redraw only when the step changes.
   900px wide (a container query, not the screen's width) the tools' words give way to their icons. Copy step, Copy page, Paste and
   Clear are behind **Edit**, a menu that opens upward and closes on a choice, Escape or a press outside it. Each tool
   works on the part being edited.
-- **The step inspector.** On, accent and slide, then ratchet, chance and condition, then a chip per note of the
+- **The step inspector.** On, accent and slide, then repeats, chance and condition, then a chip per note of the
   chord and the chosen note's pitch, gate, velocity and nudge. It is the same height for every step, and beside the
   steps no taller than what it holds; its cells share out each line's width. A velocity the note does not set shows the default, dimmed.
   **Add note** / **Add to chord** adds up to six notes.
@@ -289,10 +324,9 @@ order. The keys redraw only when the step changes.
 - **Help.** Every control has the player's tooltip (name and what it does) on hover and focus. The **?** lists them all,
   in two columns, and the list scrolls inside the dialog on a short screen. In the rack the ? is on the faceplate by
   the Run lamp (the `rack` prop leaves it out of the tool row); in the sheet it ends the tool row (t-282).
-- **Layout.** From `lg` the head runs across the module, then two columns: the page tabs, keys and tools on the left,
-  the step inspector on the right. Under both, a footer on the same two columns holds the Keys row (under the steps)
-  and MIDI out (under the inspector) (t-282). The head's controls wrap one by one. Below `lg` (the bottom sheet),
-  everything stacks. The keys go eight to a row when the module is narrower
+- **Layout.** The rack's is above. In the admin pattern form, the head runs across the module, then two columns: the
+  page tabs, keys and tools on the left, the step inspector on the right, and a footer on the same two columns for the
+  Keys row and MIDI out (t-282). The head's controls wrap one by one. In the bottom sheet everything stacks. The keys go eight to a row when the module is narrower
   than 620px. Coarse pointers get 44px targets.
 
 ## Playing into it
@@ -491,7 +525,9 @@ Nothing else reads them: which controls show, and what a turn starts from, are t
 control drawn at a lane's value changes the panel's by as much as it moved, a switch pressed flips the panel's, and a
 choice picked is picked (`rebase`). The panel is drawn from its own values again at Stop.
 
-**In the module** (`mod-lanes.tsx`). The lanes are always under the step keys, on the same grid, for the page of keys
+**In the module** (`mod-lanes.tsx`). A lane is in the colour of the module its control belongs to (`moduleOf`, as
+`--lane-tone`): the dot on its tab, and a line at each value's height over a faint fill (t-460). A lane for a control this
+synth lacks is grey. The lanes are always under the step keys, on the same grid, for the page of keys
 on show: with none yet, the row is **Add lane** alone, which is the way in (t-299; there is no button to show or
 hide them). One lane shows at a time: a **Lanes** cell of
 tabs (as the Part cell's keys) picks it, in one row with **Add lane**, **View all**, the lane's readout and **Clear

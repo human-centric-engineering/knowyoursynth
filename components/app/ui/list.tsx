@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import Link from 'next/link';
 
 /**
@@ -6,12 +6,20 @@ import Link from 'next/link';
  * (`lead`), a title with a line under it, and what trails it (a tag, a lamp and a word, a button).
  *
  * With `href` or `onPress` the title is the link or the button, and the whole row can be pressed; a button in `trail`
- * still works on its own.
+ * and a link in `sub` still work on their own. `dense` is for a list in a popover.
  */
 
-export function List({ label, children }: { label?: string; children: ReactNode }) {
+export function List({
+  label,
+  dense = false,
+  children,
+}: {
+  label?: string;
+  dense?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <ul className="kys-list" aria-label={label}>
+    <ul className="kys-list" data-dense={dense || undefined} aria-label={label}>
       {children}
     </ul>
   );
@@ -25,9 +33,28 @@ export interface ListRowProps {
   trail?: ReactNode;
   href?: string;
   onPress?: () => void;
+  /** The one that is open or loaded now: marked, and said so. */
+  current?: boolean;
+  /** What was pressed is on its way. */
+  busy?: boolean;
+  /** More about the row, as the title's tooltip. */
+  tip?: string;
 }
 
-export function ListRow({ title, sub, lead, trail, href, onPress }: ListRowProps) {
+export function ListRow({
+  title,
+  sub,
+  lead,
+  trail,
+  href,
+  onPress,
+  current = false,
+  busy = false,
+  tip,
+}: ListRowProps) {
+  // The button is named by its title alone, and described by what stands under and after it.
+  const id = useId();
+  const more = [sub != null && `${id}-sub`, trail != null && `${id}-trail`].filter(Boolean);
   return (
     <li className="kys-row">
       {lead != null && <span className="kys-row-lead">{lead}</span>}
@@ -37,15 +64,31 @@ export function ListRow({ title, sub, lead, trail, href, onPress }: ListRowProps
             {title}
           </Link>
         ) : onPress ? (
-          <button type="button" onClick={onPress} className="kys-row-title kys-row-press">
+          <button
+            type="button"
+            onClick={onPress}
+            className="kys-row-title kys-row-press"
+            aria-current={current || undefined}
+            aria-busy={busy || undefined}
+            aria-describedby={more.length > 0 ? more.join(' ') : undefined}
+            title={tip}
+          >
             {title}
           </button>
         ) : (
           <span className="kys-row-title">{title}</span>
         )}
-        {sub != null && <span className="kys-row-sub">{sub}</span>}
+        {sub != null && (
+          <span id={`${id}-sub`} className="kys-row-sub">
+            {sub}
+          </span>
+        )}
       </span>
-      {trail != null && <span className="kys-row-trail">{trail}</span>}
+      {trail != null && (
+        <span id={`${id}-trail`} className="kys-row-trail">
+          {trail}
+        </span>
+      )}
     </li>
   );
 }

@@ -13,6 +13,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { PlayerTip } from '@/components/app/synth/player-tip';
+import { usePop } from '@/components/app/sequencer/use-pop';
 
 /** Room the list wants above the cell before it opens upward, in px. */
 const LIST_ROOM = 260;
@@ -38,6 +39,7 @@ export function SeqSelect({
   const wrap = useRef<HTMLDivElement | null>(null);
   const cell = useRef<HTMLButtonElement | null>(null);
   const list = useRef<HTMLUListElement | null>(null);
+  const place = usePop(open, cell, down);
   const at = Math.max(
     0,
     options.findIndex(([v]) => v === value)
@@ -134,6 +136,7 @@ export function SeqSelect({
           role="listbox"
           aria-label={label}
           className="kys-seq-list"
+          style={place}
           data-down={down || undefined}
         >
           {options.map(([v, l], i) => (
@@ -196,6 +199,7 @@ export function SeqPicker({
   const [down] = useState(
     () => (anchor.current?.getBoundingClientRect().top ?? LIST_ROOM) < LIST_ROOM
   );
+  const place = usePop(true, anchor, down);
   const close = (refocus: boolean) => {
     onClose();
     if (refocus) anchor.current?.focus();
@@ -258,6 +262,7 @@ export function SeqPicker({
       aria-label={label}
       aria-activedescendant={`${id}-${active}`}
       className="kys-seq-list"
+      style={place}
       data-down={down || undefined}
       onKeyDown={onKeyDown}
     >
