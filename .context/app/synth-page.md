@@ -28,7 +28,7 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
 | `components/app/synth/player-tools.tsx`   | The panel settings on the foot strip, the strips' menus, and the small screen's bar toggles                   |
 | `components/app/synth/pattern-picker.tsx` | The sequencer's pattern picker (its Pattern readout), and `use-ranked-patterns.ts`, the library ranked for it |
 | `components/app/synth/drawers.tsx`        | The tutor's drawer, sliding over the panel from `lg` up                                                       |
-| `components/app/synth/lesson-card.tsx`    | The card over the panel from `lg` up: lesson or inspector                                                     |
+| `components/app/synth/lesson-card.tsx`    | The card beside the panel from `lg` up: lesson or inspector                                                   |
 | `components/app/synth/routing-view.tsx`   | The back of the panel: how the synth's parts are wired, the live path lit                                     |
 | `components/app/synth/engine.ts`          | One audio engine for the visit                                                                                |
 | `components/app/synth/storage.ts`         | What a signed-out visitor's browser keeps                                                                     |
@@ -47,7 +47,9 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
 | `components/app/synth/sound-map.tsx`      | The sound map's legend, its "why is it dark?" line and its card note                                          |
 | `components/app/synth/panel-zoom.tsx`     | The panel's size: 90% to 200%, zoomed in its scroller                                                         |
 | `components/app/synth/rotate-prompt.tsx`  | The note on a small screen that the panel wants a bigger one                                                  |
-| `components/app/synth/reveal.ts`          | Scrolls a lesson step's controls into view above the Lesson sheet                                             |
+| `components/app/synth/reveal.ts`          | Scrolls a lesson step's controls into view: above the Lesson sheet, or in the panel's own scroller            |
+| `components/app/synth/module-mark.tsx`    | The sign of each part of a synth (a wave, a slope), beside its name                                           |
+| `lib/app/synths/lib/step-notes.ts`        | A lesson step's text taken apart for the card: the text, a note per control, what to listen for               |
 | `components/app/ui/bottom-sheet.tsx`      | The bottom sheet the regions beside the panel open in under `lg`                                              |
 | `components/app/ui/kept.tsx`              | Keeps a region mounted while its sheet is closed                                                              |
 | `components/app/synth/*.tsx` (the rest)   | Picker, search, inspector and info cards, keyboard, effects rack, bar                                         |
@@ -180,10 +182,11 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   `--kys-panel-w` on it, without a render; `panelFrameStyle` and `panelRailStyle` multiply that by the zoom, so Zoom
   works from the fitted size. **Anything that wants room takes it by its own place in the frame and does nothing
   else**: a tray by its height in the deck, a drawer by the padding it puts on the stage (`data-left`,
-  `data-right`), the tour by its padding under it (`data-tour`), a message by its line under the panel. The panel refits
+  `data-right`), the lesson card by a margin on the room (below), the tour by its padding under it (`data-tour`), a message by its line under the panel. The panel refits
   by itself. **Choosing a view takes none**: Signal is drawn at the panel's own size, and what a view marks the panel with
   (`.kys-stage-legend`) stands in the stage's foot beside the lesson's tab, two lines of it until it is pointed at or has
-  focus in it, and not while the tour is there. So the strips stay under the pointer. Until the page has measured, the stylesheet does the same sum, so the first paint is the right size.
+  focus in it, and not while the tour is there. While the lesson's strip is up the stage has no such foot, and it goes to
+  the strip's head with the unplug key (`.kys-strip-tools`), whose height it does not change. So the strips stay under the pointer. Until the page has measured, the stylesheet does the same sum, so the first paint is the right size.
 - **The header is one row** (t-453, `player-header.tsx`): the mark (home); the synth's name, which opens the picker;
   its versions, where it has a family; **About** (About this synth, About this patch, History, What is not modelled,
   Videos and links); then Save, Share, Ask the tutor, and a round button for **Account, theme and site**: the account's
@@ -205,13 +208,15 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   page's `designOpen`), the panel giving it the room, and it stays up until its tab or its head is pressed. Before a
   chapter has been chosen since it opened (`chapterChosen`), a press anywhere outside the strip and the lesson card puts
   it away too; once one has, the lesson is being followed, and only its tab or head does. Below `lg` there is no tab and
-  the strip is always in the dock's flow. Putting it away closes the lesson card it opened; the inspector stays
+  the strip is always in the dock's flow. Up, in the frame, the tab is the cross in the strip's head and the stage's foot
+  closes up (`data-lesson` on the stage), so the strip lies between the panel and the keys and the panel gives it only
+  what it needs (`f-lesson-beside` t-457). Its height never changes with the step, so the panel's does not. Putting it away closes the lesson card it opened; the inspector stays
   (`closeDesign`, t-205). Opening it puts the sequencer's tray back to the keys: the two are too tall together.
 - **The strip is drawn in the faceplate's colours** (t-201), as the rails are: `faceRoles(face, face2, ink)`
   (`face-roles.ts`) redeclares the player's `--kys-*` roles from the rails' three colours (or the outline drawing's
   paper and ink), keeping text, accent and module colours at least 3:1 off the face (4.5:1 for muted text) where the
-  print allows; the accent falls from amber to the day amber to the ink. The tab carries the
-  lesson card's desk-tone bezel round its top and sides.
+  print allows; the accent falls from amber to the day amber to the ink. The tab and the open strip carry a
+  desk-tone edge along the top.
 - **The patch is chosen at the start of the Play deck's bar, before Play** (`SoundPicker` with `compact`, t-279; from
   its name under the panel from t-207 until then, where it is now only named, "Patch: …"), boxed as a select at Play's
   height (the caret in its own segment; on a phone it takes the row's room beside Play): it opens the library as a drawer down the left of the screen (`SoundsDrawer`,
@@ -253,7 +258,8 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   same rule. Another patch puts its riff back in the sequencer (`useSequencer`, keyed on the riff), and Play with it.
 - **The lesson's steps are the chapters**, one per step in its module's colour, each labelled with
   its number and the part of the synth it works on (`moduleOf(step.module).label`), and its title
-  from `lg` up; under `sm`, the number alone. The first, narrower, is step 0 ("0 · Start", the Default
+  from `lg` up; under `sm`, the number alone. In the frame they are drawn in the panel's own print, not the modules'
+  colours: a bar filled as far as the panel has got and outlined past it, a tick for each step that is done. The first, narrower, is step 0 ("0 · Start", the Default
   patch); the last is the finished sound, labelled "How it works".
   There are no separate How it works or Make it yours buttons: the finished sound's card is the
   overview, with how the sound works, the parts it uses in order, and its ways to make it yours
@@ -275,7 +281,7 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   bar's ›, from step 0 too): Previous, a chapter, a dot on the step bar, a swipe and a restored step
   set the step at once. Another press, a change on the panel, Undo, or a session landing from
   elsewhere finishes the moves at once; with reduced motion the step is set at once.
-  **Replay changes** (beside "On the panel" on the card, under the chips on the Lesson's current
+  **Replay changes** (between Back and Next step in the card's foot, under the chips on the Lesson's current
   step) puts the panel back to the step before and makes the step's moves again. With nothing
   playing, it plays the sound's riff while they are made and stops it once they are, unless Play
   or Stop was pressed meanwhile (`replayRiff`). The riff plays through the sequencer (t-234), so
@@ -287,8 +293,8 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   unlit.
 - **The step card** is the step the panel is at, in a column no wider than 68ch in the middle of
   the strip, between Previous and Next. With the finished sound on, it is the overview above and
-  its button is "Build it step by step"; from the last step Next finishes. Their names ("Previous
-  lesson step", "Next lesson step", "Finish the lesson", "Lesson step 1: …") differ from the Lesson
+  its button is "Build it step by step"; from the last step Next finishes. Their names ("Back to
+  the previous lesson step", "Next lesson step", "Finish the lesson", "Lesson step 1: …") differ from the Lesson
   region's own arrows so both can be on the page.
 - **The panel's two strips** (`.kys-rail`; `f-player-frame` t-454, `panel-strips.tsx`, `panel-strips.css`) are strips of
   the faceplate along its head and foot, the width of the panel, as a hardware panel's lip carries its smaller switches.
@@ -528,27 +534,27 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   chapters and the card show it. The description is of the sound on
   the panel. It does not show a library sound's words under one of the user's own sounds, or a
   shared sound, that has no lesson of its own.
-- **The lesson card floats over the panel** (`lesson-card.tsx`), opened from a chapter: one
-  section of the lesson, its moves numbered ①②③ on the card and on the panel (`badgeStore`). It
-  does not block the panel, since it tells you to turn the knobs under it. It can be dragged by its
-  header anywhere on the screen, and once moved it floats over the dock and the tutor's drawer (t-202); its grip at the
-  bottom right sizes it, by pointer or the arrow keys, down to 280×180, the size kept when ⇆ docks it again (t-203).
-  ⇆ docks it on the other side (`kys.cardSide`). While the tutor's drawer is open it docks on the left, with
-  the kept side unchanged, since the drawer covers a card on the right. On a step that moves something, the panel sections its controls and
-  jacks are in are lit (`lessonAreaStore`, drawn by `LessonAreaLayer`) and the card stands beside them, on the side
-  with more room, at its docked height, or at the far edge when it fits on neither side; only the pieces in the card's
-  own height count, since a modular or compact layout splits a section across rows (t-297 on the Model D, every synth
-  since t-298). Dragged or docked with ⇆, it stays where it is put until closed. Turning the panel over to the Diagram
-  closes it, whatever it shows (t-205). Showing the lesson, its header is a strip of the faceplate (the face roles
-  above) and the card sits in a desk-tone bezel, opaque, so it lifts off a panel of its own colour (t-201). Docked, it
-  stands above the deck (`--kys-dock-h`, which the page writes), the open strip and tray included. The inspector
-  (Inspect) opens in the same card, so there is one card at a time. As the Inspector the card keeps off what it explains
-  (t-369): the section of the control, jack or cable's jacks being inspected (or a box round one outside every section,
-  or the section or mark itself) is drawn unseen by `InspectTargetLayer` (`data-inspect-target`), and when the docked
-  card is over it, the card crosses to the other side if it would be over less of it there (`crossesOver`). It does not
-  follow the pointer: it stays put until the subject comes under it, measures only once the subject has stayed the
-  same for `INSPECT_DWELL_MS` (so a pointer crossing the panel does not send it about), and never moves while the
-  pointer is on it. Dragged or docked with ⇆, it stays where it is put, as for a lesson.
+- **The lesson card stands beside the panel** (`lesson-card.tsx`, `f-lesson-beside` t-457), opened from a chapter: one
+  section of the lesson, its moves numbered 1, 2, 3 on the card and on the panel (`badgeStore`). Docked, it covers no
+  part of the panel. It is a child of the panel's room (`.kys-room`), which gives it a margin on its side, so
+  `useFitPanel` fits the panel to what is left. It stands `CARD.gap` off the panel's edge, wherever that is
+  (`panelInset`, written on the room as `--kys-panel-inset`), so a tall panel, which leaves room at its sides, hardly
+  gives up any size, and the two stand together in the middle. It is as tall as the room and `--kys-card-w` wide.
+  `lessonPlaces` in `panel-fit.ts` is the same sum as a pure function, tested on a wide, a tall and a modular panel.
+- **The card can be lifted off.** It is dragged by its header anywhere on the screen, and then floats over the dock and
+  the tutor's drawer (t-202) while the panel takes the room back. Its grip at the bottom right sizes it, by pointer or
+  the arrow keys, down to 280×180, lifting it off (t-203). "Put the card back beside the panel" docks it on the side it
+  was (`kys.cardSide`), with the width it was given kept (`--kys-card-set`) as far as the panel keeps its 700 px. Docked,
+  ⇆ sends it to the other side. With the tutor's drawer open it stands between the panel and the drawer.
+- **What a step asks for is always in view.** Where the panel is at its smallest, or zoomed, and scrolls in its own
+  space, `revealInScroller` brings the step's controls into it as the lesson opens, on each step, as each move is made
+  (`moveStore`), and when their line in the card is pointed at or focused.
+- **The card's list says each move once.** A step's `why` repeats its moves as lines of its own (`lesson-writer.ts`).
+  `stepNotes` puts what such a line says of a control under that control's name and value in the list, and takes out
+  "Listen for". A line that does not name one of the step's own controls and its value stays in the text as written.
+- Turning the panel over to the Diagram closes the card, whatever it shows (t-205). Showing the lesson, its header is a
+  strip of the faceplate (the face roles above, t-201). The inspector (Inspect) opens in the same card, so there is one
+  card at a time.
 - **The library's drawer and the tutor's stand at the sides of the stage** (`SoundsDrawer`, `TutorDrawer`), between the
   header and the deck, and the panel refits beside them (`data-left`, `data-right` on the stage, t-456). The tutor's is
   rendered all the time, `hidden` while closed, so an answer streams on and a closed one is out of the accessibility
@@ -661,6 +667,6 @@ when the page comes back to the synth in `kys.synth`; one chosen over another op
 | `kys.rotateSeen`       | The small-screen note above the panel has been put away                                                                                                                                                                                                            |
 | `kys.deck`             | The Piano button's choice until t-455. Read for a browser with no `kys.tray`                                                                                                                                                                                       |
 | `kys.tray`             | What the Play deck's tray holds from `lg` up: `keys`, `sequencer`, `effects`, `scope` or `none`. In this browser only                                                                                                                                              |
-| `kys.cardSide`         | Which side of the panel the lesson card docks on from `lg` up (`left` or `right`)                                                                                                                                                                                  |
+| `kys.cardSide`         | Which side of the panel the lesson card stands at from `lg` up (`left` or `right`)                                                                                                                                                                                 |
 | `kys.settingsBy`       | Who was signed in when the settings were last changed (`null` for no one), so another user's are not filled into an account                                                                                                                                        |
 | `kys.settingsAt`       | When the settings were last changed (ms), weighed against the account's copy                                                                                                                                                                                       |

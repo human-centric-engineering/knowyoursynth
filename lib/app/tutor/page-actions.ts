@@ -416,6 +416,7 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
       /^Close relatives/,
       /^Stop \d+: /,
       /^Move the card to the /,
+      'Put the card back beside the panel',
       'Close the card',
       'Resize the card',
       /^Close (Library|Lesson|Inspector|Tutor)$/,

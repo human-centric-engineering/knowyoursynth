@@ -230,7 +230,7 @@ describe('the lesson on the page', () => {
       expect(moveStore.get()).toBeNull();
       expect(lastParams(engine.send)).toEqual(expectedParams(def, p, 1));
 
-      fireEvent.click(button('Previous lesson step'));
+      fireEvent.click(button('Back to the previous lesson step'));
       expect(lastParams(engine.send)).toEqual(expectedParams(def, p, 0));
       expect(moveStore.get()).toBeNull();
       fireEvent.click(button(`Lesson step 3: ${p.steps[2].title}`));
