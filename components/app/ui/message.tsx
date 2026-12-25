@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Check, CircleAlert, KeyboardMusic, Link2 } from 'lucide-react';
+import { Check, CircleAlert, KeyboardMusic, Link2, X } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 
@@ -21,11 +21,20 @@ export interface MessageProps {
   lead?: string;
   children: ReactNode;
   action?: { label: string; onPress: () => void };
+  /** For one that stays until it is put away. */
+  onDismiss?: () => void;
   /** Lifted off the page, for one that stands over it. */
   floating?: boolean;
 }
 
-export function Message({ tone, lead, children, action, floating = false }: MessageProps) {
+export function Message({
+  tone,
+  lead,
+  children,
+  action,
+  onDismiss,
+  floating = false,
+}: MessageProps) {
   const Icon = ICONS[tone];
   return (
     <div
@@ -46,6 +55,11 @@ export function Message({ tone, lead, children, action, floating = false }: Mess
           onClick={action.onPress}
         >
           {action.label}
+        </Button>
+      )}
+      {onDismiss && (
+        <Button size="icon" variant="ghost" aria-label="Dismiss" onClick={onDismiss}>
+          <X size={16} aria-hidden="true" />
         </Button>
       )}
     </div>

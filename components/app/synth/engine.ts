@@ -14,6 +14,7 @@
 import { Engine } from '@/lib/app/synths/audio/engine';
 import type { SynthEvent } from '@/lib/app/synths/audio/dsp-core';
 import { meterStore, notesStore } from '@/components/app/synth/stores';
+import { followVolume } from '@/components/app/synth/volume';
 
 /** Meters and held notes into the stores, so fast-changing things never re-render the page. */
 export function toStores(e: SynthEvent): void {
@@ -70,6 +71,8 @@ export function getEngine(): Engine {
       listener?.(e);
     });
     engine = made;
+    // As loud as this browser was left, on every page that plays.
+    followVolume((level) => made.setVolume(level));
     // On any gesture, in the capture phase: before the handlers on the page's elements, and the window's own key handler
     // (which bubbles). A context iOS interrupted (a call, a backgrounded tab) runs again.
     GESTURES.forEach((type) =>

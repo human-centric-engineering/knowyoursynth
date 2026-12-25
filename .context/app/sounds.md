@@ -107,6 +107,31 @@ through `eraseUser()`, and the export.
 - **My synths (`/dashboard`) lists every one of the user's sounds**, each linking to `/synths/<id>?mine=<sound>`
   ([below](#my-synths-the-first-page-after-signing-in)). A sound on a synth no longer listed has no link.
 
+### Keep your changes? (`f-look-new-things` t-476)
+
+Opening something else over a changed panel loses the changes: the panel's own Undo starts afresh with a new patch. So
+everything that puts another patch on the panel, or leaves it for another synth, goes through `choose` in
+`synth-page.tsx`: the library, My patches, a sibling's patch, History's _Load a patch in this style_, the shared strip's
+_Load it_ and _Open it_, the synth picker, and a link on the page to another synth (`followLink`: a pattern's
+_Inspired by_, the tutor's card for a patch made on another), unless it is opened in a tab of its own. Tested in `synth-page-keep-changes.test.tsx`.
+
+- **What counts.** The panel against the patch as it was opened, last saved, or copied from (`patchAsOpened`), controls
+  and cables both, by `samePatch`: running the synth's own sequencer is no change. A patch only just opened never asks.
+- **Signed in, it asks** (`keep-changes.tsx`, a native `<dialog>`). _Save_ writes one of theirs back; _Save a copy_
+  keeps anything else in My patches with what a Save of it would keep (its credit, or a design's lesson), named after it,
+  or `Untitled patch` from the Default patch. Then the chosen patch opens. A failed save opens nothing and says so in
+  the dialog. _Load it anyway_ (_Go without saving_ to another synth) opens it; _Go back_, Escape and a press outside
+  leave everything, with the library still open.
+- **Signed out it never asks**, since there is nothing to save to: the patch opens, with a message offering Undo
+  (`offerUndo`, which is `undoable`, as the tutor's changes use). To another synth, the message is on the page they
+  arrive at, and its Undo goes back to the synth with its panel as it was (`left-panel.ts`).
+- **A lesson never asks.** Its steps set the panel as they always did. Begun over changes, or left for another patch with
+  a control moved at a step, it offers Undo, signed in or not.
+- **A link's patch** (`?sound=`, `?mine=`, a shared address) lands over the panel last left on that synth. If that panel
+  had changes, the message offers it back, the link's own patch included: the panel's Undo never saw them.
+- **Not asked about**: Restore, and the same patch chosen again, which the panel's Undo takes back; a family's version,
+  which carries the panel with it; what the tutor puts on, which has its own Undo; the site's menu or the browser's Back.
+
 ## Settings and the last panel, in the account (s3)
 
 What the page keeps in browser storage as `kys.tips`, `dim`, `heat`, `harm`, `fx` and
@@ -132,6 +157,12 @@ so the plan's "scope" has no row.
     with `validateSound` and refused when anything is wrong, as a saved sound is; only a listed
     synth takes one. A `soundId` that is not the caller's own is kept as `null`. `GET` fits the stored panel to the synth as it is now (values clamped, what it
     no longer has dropped), as the page fits its own copy: it is only where the user left off.
+  - `PATCH /api/v1/me/panels/:synthId`, `{ played: true, left }`, says the synth has just been played
+    (`SynthPreference.lastPlayedAt`, t-477). The page sends it (`usePlayed`) when a note is really heard: the sound is
+    on, the volume is up, and the keys, MIDI in or the sequencer is playing. What the tutor plays does not count, and
+    nothing is sent for a guest. It is sent, and written, at most every five minutes (`PLAYED_EVERY_MS`). It leaves the
+    kept panel and its `updatedAt` alone, since that is what the page weighs the panel by; `left`, the panel on the
+    page, is kept only when the account has none there.
 - **On the page** (`components/app/synth/account-storage.ts` and `settings.ts`, wired through
   `useStoredSession` and `useSettings`; tested in `synth-page-account.test.tsx`):
   - Browser storage is still written on every change, as before.
@@ -247,8 +278,10 @@ sections.
   strip of its panel and Play. A family's member says which app synth an instrument is, so a Behringer Crave opens the
   CRAVE, and `/synths` marks the same ones as owned (`playedBy`, `lib/app/profile/instruments.ts`). One that is only here as a copy, or as the original, opens that, and the page says so ("Played here on the
   K-2"). The rest are links to what is known about them.
-- **Nothing says when a synth was last played.** What is stored is when its panel was last saved
-  (`SynthPreference.updatedAt`), which is not the same thing.
+- **Each says when it was last played** (`f-look-new-things` t-477), "Last played today", and the last played stands
+  first. The day is the reader's own (`last-played.tsx`). One with no date says nothing and keeps the order of their
+  list: nobody's playing was recorded before December 2026, and when a panel was saved (`updatedAt`) is not the same
+  thing.
 - **Lessons**, under way first, each group most recently moved first, with Continue; **My patches** with who can open
   each and a link to its page if others can; **Favourites**. A list opens on its first eight rows, and the stage on
   six synths, with a button for the rest (`show-more.tsx`), which then moves the keyboard to the first row it added.

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * The small controls over and under the faceplate: the help buttons and the MIDI status.
+ * The small controls over and under the faceplate: the help buttons, the MIDI status and the volume.
  *
  * Transliterated from the prototype file `prototype/src/App.jsx` (decision D3), where they were defined inline.
  */
@@ -13,10 +13,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import * as SliderPrimitive from '@radix-ui/react-slider';
 import type { ReactNode } from 'react';
 import { MIDI_NOTE, MIDI_STEPS, MIDI_UNBLOCK } from '@/components/app/synth/midi-words';
 import type { Midi } from '@/components/app/synth/use-midi';
 import { PlayerTip } from '@/components/app/synth/player-tip';
+import { FULL_VOLUME, setVolume, useVolume, VOLUME_STEP } from '@/components/app/synth/volume';
 
 /** "?" button that opens instructions in a dialog, instead of a paragraph taking up space on the page. */
 export function HelpButton({
@@ -204,5 +206,37 @@ export function MidiStatus({ midi, onConnect }: { midi: Midi; onConnect: () => v
         </div>
       </DialogContent>
     </Dialog>
+  );
+}
+
+/**
+ * How loud everything is (`f-look-new-things` t-475), beside the sound's switch. The shared slider's track and thumb, with
+ * the level read out as a percentage. Not the browser's own slider: that is an input, and the page plays no keys while one
+ * has the focus, so a drag here would leave the computer's keys dead. It is the app's volume by name, as most panels have
+ * a Volume of their own. Not lit until the sound is on (`heard`): full and bright beside a crossed speaker, it would say
+ * that something can be heard.
+ */
+export function VolumeSlider({ heard }: { heard: boolean }) {
+  const level = useVolume();
+  return (
+    <PlayerTip name={`Volume, ${level}%`} help="How loud everything is. The patch stays as it is.">
+      <SliderPrimitive.Root
+        className={heard ? 'kys-volume kys-lit' : 'kys-volume is-quiet'}
+        min={0}
+        max={FULL_VOLUME}
+        step={VOLUME_STEP}
+        value={[level]}
+        onValueChange={([next]) => setVolume(next)}
+      >
+        <SliderPrimitive.Track className="ui-slider-track">
+          <SliderPrimitive.Range className="ui-slider-range" />
+        </SliderPrimitive.Track>
+        <SliderPrimitive.Thumb
+          className="ui-slider-thumb"
+          aria-label="App volume"
+          aria-valuetext={`${level}%`}
+        />
+      </SliderPrimitive.Root>
+    </PlayerTip>
   );
 }

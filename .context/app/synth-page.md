@@ -179,7 +179,7 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
 │ (the lesson's chapters, while the tab is open)                                                │
 │ [Octave · Hold notes] [Pitch Mod] [ the keys                               ] [ Scope        ] │ tray
 ├───────────────────────────────────────────────────────────────────────────────────────────────┤
-│ [Patch ▾] [▶ PLAY] [126 BPM]  ●Keys ○Sequencer ○Effects ○Scope       MIDI  Mute  ?  ⛶         │ bar
+│ [Patch ▾] [▶ PLAY] [126 BPM]  ●Keys ○Sequencer ○Effects ○Scope     MIDI  Mute ──●──  ?  ⛶       │ bar
 └───────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -252,8 +252,15 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   and MIDI in never go through them, so both play whatever is open.
   **The bar never moves**: the patch (its name, and under it what is said of it: mine, from the tutor, made on another
   version, how many controls have moved), Play, the tempo (typed, or the arrow keys; it reads only while a MIDI clock or
-  the panel's own tempo knob has it), the four switches with a lamp each, then Restore patch, MIDI, Mute, help and full
-  screen. Under `lg` the bar is over the keyboard, as it was, with Show harmonics as a switch of its own.
+  the panel's own tempo knob has it), the four switches with a lamp each, then Restore patch, MIDI, the speaker (Mute) with
+  the volume beside it, help and full screen. Under `lg` the bar is over the keyboard, as it was, with Show harmonics as a switch of its own.
+  **The volume** (`VolumeSlider`, `volume.ts`, t-475) is one gain after everything in the engine (`Engine.out`), so the
+  synth, its effects, the drums, the count-in and the metronome go down together; the panel's own volume, the scope and
+  MIDI out are left alone. 100% is the engine's own level, and the gain is the square of the level. Muting suspends the
+  sound and leaves the volume where it was, and the slider is lit only while the sound is on. It is named App volume, as most panels have a Volume of their own. Under
+  `lg` it is in the bar too, but not on a phone's screen (`PHONE_PLAYER_QUERY`), whose bar is as it was signed off. The
+  engine follows the level on every page that plays; where there is no slider, one left at nothing plays at full, so a
+  phone or a lesson is never silent with nothing to say why.
   **Play is its biggest control** (`PlayButton`, t-210), after the patch picker, drawn as a lit green transport key at the
   bar's 44px; it glows from inside while it runs. While a pattern plays (the patch's riff included, which plays through the sequencer, t-234), the glow is
   held steady and brightens every fourth step, from the playhead (`useStepTick`, t-225); under reduced motion it stays
@@ -698,7 +705,8 @@ touch:
 ## Browser storage
 
 Keys are the prototype's. Every value is checked when read; a bad one falls back to its default.
-Signed in, `kys.session.<id>`, `kys.tips`, `kys.fx`, `kys.dim`, `kys.heat`, `kys.harm` and `kys.picker` are kept
+Signed in, `kys.session.<id>`, `kys.tips`, `kys.fx`, `kys.dim`, `kys.heat`, `kys.harm`, `kys.picker`,
+`kys.lessMovement` and `kys.computerKeys` are kept
 in the account as well. The newer copy wins ([`sounds.md`](./sounds.md)). A synth's stored panel is restored only
 when the page comes back to the synth in `kys.synth`; one chosen over another opens on its Default patch, with
 `kys.dim` and `kys.heat` off.
@@ -712,11 +720,14 @@ when the page comes back to the synth in `kys.synth`; one chosen over another op
 | `kys.tips`             | Info cards on                                                                                                                                                                                                                                                          |
 | `kys.fx`, `kys.fxOpen` | The effects rack and whether it is unfolded. Set by each patch chosen: its own effects, or off (t-302, `sequencer.md`)                                                                                                                                                 |
 | `kys.zoom`             | The magnifier: 0, 2 or 3. In this browser only (`f-account-look` t-472)                                                                                                                                                                                                |
+| `kys.volume`           | How loud everything is, 0 to 100. About this device, so in this browser only (`f-look-new-things` t-475)                                                                                                                                                               |
 | `kys.midi`             | Reconnect MIDI on the next visit                                                                                                                                                                                                                                       |
 | `kys.dim`, `kys.heat`  | The views In use and Sensitive, each on or off (`lookOf()` reads them as one)                                                                                                                                                                                          |
 | `kys.live`             | Live signal is on (`true`; a `"flow"` kept before t-279 reads as on too) (`f-live-panel`). In this browser only, never kept in the account                                                                                                                             |
 | `kys.harm`             | The harmonics strip under the panel, under `lg`                                                                                                                                                                                                                        |
 | `kys.picker`           | How the synth picker lists synths: only the choices changed from the site's (`PickerPrefs`, [`synth-picker.md`](./synth-picker.md))                                                                                                                                    |
+| `kys.lessMovement`     | Things change at once rather than move, whatever the device asks: "reduced motion" on this page is either one (`f-look-new-things` t-478, [`profiles.md`](./profiles.md))                                                                                              |
+| `kys.computerKeys`     | The letters on the computer's keyboard play notes, on unless switched off in Settings (t-478). Off, no letter plays or moves the octave and the drawn keys lose their letters. Signed out they always play, as Settings needs an account                               |
 | `kys.english`          | A panel printed in another language (the Polivoks) is shown in English: the foot rail's Labels. In this browser only, never kept in the account                                                                                                                        |
 | `kys.rotateSeen`       | The small-screen note above the panel has been put away                                                                                                                                                                                                                |
 | `kys.deck`             | The Piano button's choice until t-455. Read for a browser with no `kys.tray`                                                                                                                                                                                           |

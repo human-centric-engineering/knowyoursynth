@@ -928,7 +928,7 @@ The sequencer can follow a drum machine or DAW that is already running, rather t
 **Choosing the source.** **Clock** in the readout, beside Tempo, once MIDI is connected: Internal (the sequencer's own
 tempo and Play, as before) or one MIDI input. A screen setting under `kys.midiClock`, kept in this browser only, as
 `kys.midiOut` is. An input chosen and unplugged stays listed as not connected, and the sequencer is its own clock until
-it is back. The inputs come from the page's one MIDI grant: `useMidi` now lists `inputs` beside `outputs`, and hands
+it is back. Settings has the same choice, with Send clock, as **Clock** (t-478, [`profiles.md`](./profiles.md)). The inputs come from the page's one MIDI grant: `useMidi` now lists `inputs` beside `outputs`, and hands
 clock, Start, Continue, Stop and Song Position (0xF8, 0xFA, 0xFB, 0xFC, 0xF2), with each one's `timeStamp` and the
 input it came on, to whoever `listen`s. Only the chosen input's are read. Notes and the mod wheel go on working from
 every input, the chosen one too.

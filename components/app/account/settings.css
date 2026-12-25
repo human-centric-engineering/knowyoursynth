@@ -161,6 +161,14 @@
 .kys-set-midi {
   flex: none;
 }
+/* The device to follow under the choice, so the two fit beside the words on a phone. */
+.kys-set-clock {
+  flex-direction: column;
+  align-items: flex-end;
+}
+.kys-set-clock select {
+  max-width: 180px;
+}
 
 @media (min-width: 960px) {
   .kys-set {

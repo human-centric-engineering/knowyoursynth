@@ -921,6 +921,21 @@
 
 /* -- Movement: a cap travels in 60 ms, a lamp comes up in 120. -- */
 
+/* Less movement, chosen in Settings whatever the device says (`less-movement.ts`): what would move is at its end at once.
+   Not `animation: none`, as some are left at their last frame (the sequencer's lit step). */
+:root[data-less-movement],
+:root[data-less-movement] *,
+:root[data-less-movement] *::before,
+:root[data-less-movement] *::after,
+:root[data-less-movement]::view-transition-group(*),
+:root[data-less-movement]::view-transition-old(*),
+:root[data-less-movement]::view-transition-new(*) {
+  animation-duration: 1ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
 @media (prefers-reduced-motion: no-preference) {
   [data-surface='consumer'] .ui-btn,
   .kys-choice,

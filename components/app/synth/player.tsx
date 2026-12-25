@@ -107,7 +107,8 @@ export function SoundPicker({
 /**
  * The library's drawer down the left of the stage, opened by the patch picker. In the player, so it still shows with the
  * player full screen. It closes once a press outside it ends (not on the picker, which toggles it), on Escape inside
- * it, and when focus leaves it for anything but the picker, by Tab or moved by script.
+ * it, and when focus leaves it for anything but the picker, by Tab or moved by script. A modal question about what was
+ * chosen in it ("Keep your changes?", t-476) leaves it open behind, to go back to.
  */
 export function SoundsDrawer({
   open,
@@ -128,12 +129,13 @@ export function SoundsDrawer({
   const pop = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     if (!open) return undefined;
+    const inDialog = (t: Node) => t instanceof Element && !!t.closest('dialog');
     // A press outside, under way: the drawer goes as it ends, since the panel moves into the room it leaves.
     let pressing: (() => void) | null = null;
     const onDown = (e: PointerEvent) => {
       const t = e.target;
       if (!(t instanceof Node)) return;
-      if (pop.current?.contains(t) || pickRef.current?.contains(t)) return;
+      if (pop.current?.contains(t) || pickRef.current?.contains(t) || inDialog(t)) return;
       pressing?.();
       pressing = afterPress(onClose);
     };
@@ -147,7 +149,7 @@ export function SoundsDrawer({
     const onFocusOut = (e: FocusEvent) => {
       const t = e.relatedTarget;
       if (!(t instanceof Node) || pressing) return;
-      if (pop.current?.contains(t) || pickRef.current?.contains(t)) return;
+      if (pop.current?.contains(t) || pickRef.current?.contains(t) || inDialog(t)) return;
       onClose();
     };
     const el = pop.current;

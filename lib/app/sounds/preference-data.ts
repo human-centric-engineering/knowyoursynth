@@ -3,8 +3,8 @@
  * `/api/v1/me/panels/:synthId` take and return. Shapes only, with no database client, so the synth page checks with the
  * same schemas the routes do.
  *
- * They are the browser's `kys.tips`, `dim`, `heat`, `harm`, `fx`, `picker` and `kys.session.<id>`
- * (`components/app/synth/storage.ts`), kept under the account. Screen-only keys stay in the browser (D4).
+ * They are the browser's `kys.tips`, `dim`, `heat`, `harm`, `fx`, `picker`, `lessMovement`, `computerKeys` and `kys.session.<id>`
+ * (`components/app/synth/storage.ts`), kept under the account, and when each synth was last played. Screen-only keys stay in the browser (D4).
  */
 import { z } from 'zod';
 import { PanelInputSchema, SoundSlugSchema, UserSoundIdSchema } from '@/lib/app/sounds/data';
@@ -40,6 +40,9 @@ export const SettingsPatchSchema = z
     fx: RackFxSchema.optional(),
     /** How the synth picker lists synths: only the choices changed from the site's. `{}` follows the site. */
     picker: PickerPrefsSchema.optional(),
+    lessMovement: z.boolean().optional(),
+    /** The letters on the computer's keyboard play notes. */
+    computerKeys: z.boolean().optional(),
   })
   .strict()
   .refine((v) => Object.values(v).some((x) => x !== undefined), { message: 'Nothing to change' });
@@ -53,6 +56,8 @@ export interface AccountSettings {
   harm: boolean | null;
   fx: RackFx | null;
   picker: PickerPrefs | null;
+  lessMovement: boolean | null;
+  computerKeys: boolean | null;
   /** When they were last changed, or `null` when the account has none yet. */
   updatedAt: string | null;
   /** The server's time as it answered, so the page can weigh `updatedAt` against its own clock. */
@@ -67,12 +72,23 @@ export const AccountSettingsSchema = z.object({
   harm: z.boolean().nullable(),
   fx: RackFxSchema.nullable(),
   picker: PickerPrefsSchema.nullable(),
+  lessMovement: z.boolean().nullable(),
+  computerKeys: z.boolean().nullable(),
   updatedAt: z.iso.datetime().nullable(),
   now: z.iso.datetime(),
 });
 
 /** The settings the account keeps, in the order the page reads them. */
-export const SETTING_KEYS = ['tips', 'dim', 'heat', 'harm', 'fx', 'picker'] as const;
+export const SETTING_KEYS = [
+  'tips',
+  'dim',
+  'heat',
+  'harm',
+  'fx',
+  'picker',
+  'lessMovement',
+  'computerKeys',
+] as const;
 export type SettingKey = (typeof SETTING_KEYS)[number];
 
 /** More lesson steps than any sound has. */
@@ -90,6 +106,21 @@ export const PanelPrefInputSchema = z.object({
   panel: PanelInputSchema,
 });
 export type PanelPrefInput = z.infer<typeof PanelPrefInputSchema>;
+
+/**
+ * How often playing a synth is written down at most: the page asks no sooner than this after it last did, and the account
+ * writes nothing for one that does (`f-look-new-things` t-477).
+ */
+export const PLAYED_EVERY_MS = 5 * 60_000;
+
+/**
+ * `PATCH /api/v1/me/panels/:synthId`: the synth has just been played. `left` is the panel as it is, kept only when the
+ * account has none for this synth yet, since the time is kept beside it.
+ */
+export const PanelPlayedSchema = z
+  .object({ played: z.literal(true), left: PanelPrefInputSchema })
+  .strict();
+export type PanelPlayedInput = z.infer<typeof PanelPlayedSchema>;
 
 /** A last panel as the account returns it, fitted to the synth's definition as it is now. */
 export interface PanelPref {

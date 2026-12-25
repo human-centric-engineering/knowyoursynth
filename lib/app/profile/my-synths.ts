@@ -24,6 +24,7 @@ import { listOwnedSynths, type OwnedSynth } from '@/lib/app/profile/instruments'
 import { getProfile } from '@/lib/app/profile/profile';
 import type { Favourite, FavouriteKind } from '@/lib/app/sounds/favourite-data';
 import { listFavourites } from '@/lib/app/sounds/favourites';
+import { lastPlayed } from '@/lib/app/sounds/preferences';
 import { listProgress } from '@/lib/app/sounds/progress';
 import type { LessonProgressEntry } from '@/lib/app/sounds/progress-data';
 import { listUserSoundLines, type UserSoundLine } from '@/lib/app/sounds/store';
@@ -41,6 +42,8 @@ export interface MyPanel {
   href: string;
   /** The size its picture is drawn at, so its place is kept; null for none. */
   picture: Size | null;
+  /** When they last made a sound on it here (ISO); null when nothing says. */
+  lastPlayedAt: string | null;
 }
 
 /** One of their synths nobody has modelled: its page says what is known about it. */
@@ -85,6 +88,7 @@ export interface MyFavourite {
 }
 
 export interface MySynthsPage {
+  /** Most recently played first, then the rest in the order of their own list. */
   panels: MyPanel[];
   others: MyOther[];
   /** The ones under way, then the finished ones, each most recently moved first. */
@@ -103,8 +107,9 @@ export interface MySynthsPage {
 const BEGIN = 4;
 
 export async function readMySynths(userId: string): Promise<MySynthsPage> {
-  const [owned, lessons, patches, favourites, profile, synths] = await Promise.all([
+  const [owned, played, lessons, patches, favourites, profile, synths] = await Promise.all([
     listOwnedSynths(userId),
+    lastPlayed(userId),
     listProgress(userId),
     listUserSoundLines(userId),
     listFavourites(userId),
@@ -114,7 +119,7 @@ export async function readMySynths(userId: string): Promise<MySynthsPage> {
   const byId = new Map(synths.map((s) => [s.id, s]));
   const nothing = [owned, lessons, patches, favourites].every((list) => list.length === 0);
   return {
-    ...toOwned(owned, byId),
+    ...toOwned(owned, byId, played),
     lessons: [
       ...lessons.filter((l) => l.completedAt === null),
       ...lessons.filter((l) => l.completedAt !== null),
@@ -133,7 +138,8 @@ const nameOf = (synthId: string, synths: Synths): string => synths.get(synthId)?
 
 function toOwned(
   owned: readonly OwnedSynth[],
-  synths: Synths
+  synths: Synths,
+  played: ReadonlyMap<string, Date>
 ): Pick<MySynthsPage, 'panels' | 'others'> {
   const panels: MyPanel[] = [];
   const others: MyOther[] = [];
@@ -148,9 +154,13 @@ function toOwned(
         playedOn: own ? null : nameOf(synthId, synths),
         href: synthHref(synthId),
         picture: panelSize(synthId),
+        lastPlayedAt: played.get(synthId)?.toISOString() ?? null,
       });
     else others.push({ instrumentId, name, href: synthAboutHref(instrumentId) });
   }
+  // Stable, so those with no date keep the order of their own list.
+  const time = (p: MyPanel) => (p.lastPlayedAt ? Date.parse(p.lastPlayedAt) : 0);
+  panels.sort((a, b) => time(b) - time(a));
   return { panels, others };
 }
 

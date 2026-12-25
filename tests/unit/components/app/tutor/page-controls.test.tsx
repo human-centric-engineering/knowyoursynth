@@ -130,7 +130,13 @@ const OPENERS = '[aria-haspopup], [aria-expanded="false"]';
 const NOT_THE_PAGE =
   '[data-testid="panel-frame"], [title="Show this control on the panel"], .kys-hit, .kys-tray-name, .kys-route-block, #tutor, [aria-label="Tutor"]';
 /** What the fixture puts in the page's lists: its patches, the author of the shared one, and the synth. */
-const DATA = [/^Model D Plays Behringer/, /^Open bass$/, /^Night bass$/, /^@patchwork$/];
+const DATA = [
+  /^Model D Plays Behringer/,
+  /^Open bass$/,
+  /^Shut bass/,
+  /^Night bass$/,
+  /^@patchwork$/,
+];
 
 /** Every control on the page now, as `[where, name]`. */
 const controls = (): [string, string][] =>
@@ -303,6 +309,24 @@ async function walkThePage() {
   look();
   press('Share this patch');
   press('Publish…');
+
+  // A patch changed, then another opened: asked about signed in, and offered back signed out.
+  const two = { ...detail, sounds: [SOUND, { ...SOUND, id: 'shut-bass', name: 'Shut bass' }] };
+  const changeThenOpen = async () => {
+    await next();
+    storeSound(def!, SOUND);
+    await open({ detail: two });
+    fireEvent.click(screen.getByRole('button', { name: 'A-440' }));
+    press(/^Choose a patch/);
+    press(/^Shut bass/);
+    await settle();
+    look();
+  };
+  await changeThenOpen();
+  press('Load it anyway');
+  auth.signedIn = false;
+  await changeThenOpen();
+  auth.signedIn = true;
   await next();
   await open({ shared: SHARED });
   press(/^Report/);

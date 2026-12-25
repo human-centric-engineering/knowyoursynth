@@ -32,6 +32,7 @@ import {
   isDefaultPatch,
   startStep,
 } from '@/lib/app/synths/default-patch';
+import { lessMovement } from '@/components/app/ui/less-movement';
 import { focusStore, highlightStore, moveStore, useStore } from '@/components/app/synth/stores';
 import { LevelDots, markText, reachedStep } from '@/components/app/synth/library';
 import type { LessonMark } from '@/components/app/synth/progress';
@@ -310,11 +311,6 @@ function Tabs({
   );
 }
 
-const reduced = () =>
-  typeof window !== 'undefined' &&
-  typeof window.matchMedia === 'function' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 /**
  * One step at a time in a sideways scroll-snap track, with a step bar (arrows and numbered dots) to move between
  * them. While walking through, the step in view is the step the panel is at; otherwise browsing only changes what you
@@ -364,7 +360,10 @@ function StepCarousel({
     const t = track.current;
     // `scrollTo` is missing where there is no layout (tests); the step still changes.
     if (t && typeof t.scrollTo === 'function')
-      t.scrollTo({ left: i * t.clientWidth, behavior: smooth && !reduced() ? 'smooth' : 'auto' });
+      t.scrollTo({
+        left: i * t.clientWidth,
+        behavior: smooth && !lessMovement() ? 'smooth' : 'auto',
+      });
   };
   const go = (i: number, how?: StepHow) => {
     const k = Math.max(0, Math.min(n - 1, i));

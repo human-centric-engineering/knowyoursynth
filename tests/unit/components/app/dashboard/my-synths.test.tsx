@@ -13,6 +13,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+import { playedWhen } from '@/components/app/dashboard/last-played';
 import { MySynths } from '@/components/app/dashboard/my-synths';
 import { listSynths, type CatalogueSynth } from '@/lib/app/catalogue/read';
 import { prisma } from '@/lib/db/client';
@@ -24,6 +25,7 @@ vi.mock('@/lib/db/client', () => ({
     userSound: { findMany: vi.fn() },
     favourite: { findMany: vi.fn() },
     synthProfile: { findUnique: vi.fn() },
+    synthPreference: { findMany: vi.fn() },
   },
 }));
 vi.mock('@/lib/app/catalogue/read', () => ({ listSynths: vi.fn() }));
@@ -109,16 +111,28 @@ interface Saved {
   patches?: ReturnType<typeof patch>[];
   stars?: ReturnType<typeof star>[];
   profile?: { username: string; public: boolean };
+  /** When each synth was last played, by synth. */
+  played?: Record<string, Date>;
 }
 
 /** Every database call the page can make, each answering with what was saved. */
-function saved({ owned = [], lessons = [], patches = [], stars = [], profile }: Saved) {
+function saved({
+  owned = [],
+  lessons = [],
+  patches = [],
+  stars = [],
+  profile,
+  played = {},
+}: Saved) {
   const row = profile && { usernameChangedAt: null, showOwned: false, ...profile };
   vi.mocked(prisma.ownedInstrument.findMany).mockResolvedValue(owned as never);
   vi.mocked(prisma.lessonProgress.findMany).mockResolvedValue(lessons as never);
   vi.mocked(prisma.userSound.findMany).mockResolvedValue(patches as never);
   vi.mocked(prisma.favourite.findMany).mockResolvedValue(stars as never);
   vi.mocked(prisma.synthProfile.findUnique).mockResolvedValue((row ?? null) as never);
+  vi.mocked(prisma.synthPreference.findMany).mockResolvedValue(
+    Object.entries(played).map(([synthId, lastPlayedAt]) => ({ synthId, lastPlayedAt })) as never
+  );
 }
 const reads = () => [
   prisma.ownedInstrument.findMany,
@@ -126,6 +140,7 @@ const reads = () => [
   prisma.userSound.findMany,
   prisma.favourite.findMany,
   prisma.synthProfile.findUnique,
+  prisma.synthPreference.findMany,
   listSynths,
 ];
 
@@ -185,6 +200,45 @@ describe('the synths they own', () => {
     // the Mother-32 itself, not the copy the databank files with it
     expect(link('Play the Moog Mother-32')).toBe('/synths/mother-32');
     expect(screen.queryByText(/Played here on/)).toBeNull();
+  });
+
+  it('stand with the last played first, and say when; one with no date says nothing', async () => {
+    const three = [
+      owned('behringer-crave', 'Behringer Crave', { itself: ['crave'] }),
+      owned('moog-mother-32', 'Moog Mother-32', { itself: ['mother-32'] }),
+      owned('roland-tb-303', 'Roland TB-303', { itself: ['tb-303'] }),
+      owned('octave-cat', 'Octave CAT', { near: ['cat'] }),
+    ];
+    const now = Date.now();
+    saved({
+      owned: three,
+      played: { 'tb-303': new Date(now - 400 * 86_400_000), cat: new Date(now) },
+    });
+    await show();
+    const names = rows('Synths you own').map((r) => within(r).getByRole('heading').textContent);
+    expect(names).toEqual(['Octave CAT', 'Roland TB-303', 'Behringer Crave', 'Moog Mother-32']);
+    const [cat, tb, crave] = rows('Synths you own');
+    expect(cat).toHaveTextContent('You own it. Played here on the CAT. Last played today.');
+    expect(tb).toHaveTextContent(/You own it\. Last played on \d+ \w+ \d{4}\./);
+    expect(crave).not.toHaveTextContent('Last played');
+    expect(vi.mocked(prisma.synthPreference.findMany).mock.calls[0]?.[0]?.where).toMatchObject({
+      userId: 'user-1',
+    });
+  });
+
+  it('say when in words, by the reader’s own days', () => {
+    // Friday 25 December 2026, nine in the evening.
+    const now = new Date(2026, 11, 25, 21);
+    const when = (...at: [number, number, number, number]) => playedWhen(new Date(...at), now);
+    expect(when(2026, 11, 25, 0)).toBe('today');
+    // under a day ago, and yesterday all the same
+    expect(when(2026, 11, 24, 23)).toBe('yesterday');
+    expect(when(2026, 11, 20, 12)).toBe('on Sunday');
+    // a week ago is not "on Friday", which would read as today
+    expect(when(2026, 11, 18, 12)).toBe('on 18 December');
+    expect(when(2025, 11, 26, 12)).toBe('on 26 December 2025');
+    // a clock behind the server's
+    expect(when(2026, 11, 26, 1)).toBe('today');
   });
 
   it('say which synth stands in for one that is not here itself', async () => {

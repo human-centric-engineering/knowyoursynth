@@ -115,9 +115,10 @@ export default function PrivacyPolicyPage() {
           and as wanted.
         </p>
         <p>
-          <strong>How you use the synths.</strong> The panel you last left on each synth, your synth
-          page settings (hover help, the sound map, the harmonics strip and the effects rack), how
-          far you got through each lesson, and what you starred.
+          <strong>How you use the synths.</strong> The panel you last left on each synth and when
+          you last played it, your synth page settings (hover help, the sound map, the harmonics
+          strip, the picker&apos;s list, the effects rack, less movement and playing from the
+          computer keyboard), how far you got through each lesson, and what you starred.
         </p>
         <p>
           <strong>The tutor.</strong> Your conversations with it, and what each turn cost to answer.
@@ -249,19 +250,19 @@ export default function PrivacyPolicyPage() {
           each synth&apos;s panel as you left it, and the shared patch it was opened from; whether
           panels are drawn as the hardware or an outline, and in which layout; your display choices
           (hover help, the magnifier, the sound map, live signal, the harmonics strip, how the synth
-          picker lists synths, the effects rack and whether it is open, what is shown under the
-          panel, where the lesson card stands, English labels, the phone view, and notes you have
-          put away); the sequencer&apos;s metronome and backing; your MIDI choices (whether to
-          reconnect, the devices you send to and take the clock from, and what is sent to each
-          synth); and when and under which account those settings and panels last changed. If you
-          choose dark or light, that is kept there too, and so is what you tick on the checklist in
-          Learn.
+          picker lists synths, the effects rack and whether it is open, less movement, what is shown
+          under the panel, where the lesson card stands, English labels, the phone view, and notes
+          you have put away); the volume; whether your computer keyboard plays notes; the
+          sequencer&apos;s metronome and backing; your MIDI choices (whether to reconnect, the
+          devices you send to and take the clock from, and what is sent to each synth); and when and
+          under which account those settings and panels last changed. If you choose dark or light,
+          that is kept there too, and so is what you tick on the checklist in Learn.
         </p>
         <p>
           Signed in, hover help, the sound map, the harmonics strip, the picker&apos;s list, the
-          effects rack and each synth&apos;s panel are also saved to your account so they follow you
-          to other devices. The rest stays in the browser. Your MIDI devices are used only by the
-          page in your browser.
+          effects rack, less movement, the computer keyboard and each synth&apos;s panel are also
+          saved to your account so they follow you to other devices. The rest stays in the browser.
+          Your MIDI devices are used only by the page in your browser.
         </p>
         <p>
           <strong>Optional: Google Analytics.</strong> If you accept optional cookies, we use Google

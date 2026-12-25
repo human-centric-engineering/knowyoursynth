@@ -58,6 +58,16 @@ describe('Keyboard keys', () => {
     expect(props.noteOn).toHaveBeenCalledExactlyOnceWith(52);
   });
 
+  it('has the letters that play it, and none where the computer’s keys do not', () => {
+    const { unmount } = setup({ deck: true });
+    expect(key(48)).toHaveTextContent('A');
+    expect(screen.getByText('Type, click or plug in a MIDI keyboard.')).toBeInTheDocument();
+    unmount();
+    setup({ deck: true, typed: false });
+    expect(key(48)).not.toHaveTextContent('A');
+    expect(screen.getByText('Click or plug in a MIDI keyboard.')).toBeInTheDocument();
+  });
+
   it('shifts the keys down for a negative octave', () => {
     const { props } = setup({ octave: -1 });
     fireEvent.pointerDown(key(24));

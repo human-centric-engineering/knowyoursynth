@@ -4,6 +4,7 @@ import Link from 'next/link';
 import '@/components/app/dashboard/my-synths.css';
 
 import { SynthCard } from '@/components/app/choose/synth-card';
+import { LastPlayed } from '@/components/app/dashboard/last-played';
 import { ShowMore } from '@/components/app/dashboard/show-more';
 import { soundStateLabel } from '@/components/app/sharing/visibility';
 import { PanelPicture } from '@/components/app/shell/panel-picture';
@@ -181,7 +182,11 @@ function Owned({ page: { panels, others } }: { page: MySynthsPage }) {
   );
 }
 
-function OwnedPanel({ panel: { name, synthId, playedOn, href, picture } }: { panel: MyPanel }) {
+function OwnedPanel({
+  panel: { name, synthId, playedOn, href, picture, lastPlayedAt },
+}: {
+  panel: MyPanel;
+}) {
   return (
     <li className="kys-mine-panel">
       {picture && (
@@ -189,7 +194,15 @@ function OwnedPanel({ panel: { name, synthId, playedOn, href, picture } }: { pan
       )}
       <div className="kys-mine-panel-words">
         <h2 className="kys-title">{name}</h2>
-        <p>You own it.{playedOn && ` Played here on the ${playedOn}.`}</p>
+        <p>
+          You own it.{playedOn && ` Played here on the ${playedOn}.`}
+          {lastPlayedAt && (
+            <>
+              {' '}
+              <LastPlayed at={lastPlayedAt} />
+            </>
+          )}
+        </p>
         <Button asChild variant="secondary" size="sm">
           <Link href={href} prefetch={false} aria-label={`Play the ${name}`}>
             Play

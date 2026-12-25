@@ -21,6 +21,7 @@ import { AUTH_LANDING_ROUTE } from '@/lib/auth-landing/route';
 import { useSession } from '@/lib/auth/client';
 import { DEFAULT_PUBLIC_NAV, type PublicNavItem } from '@/lib/public-nav/types';
 
+import { LessMovementMark } from '@/components/app/ui/less-movement-mark';
 import '@/components/app/shell/site.css';
 
 /**
@@ -49,6 +50,7 @@ export function SiteHeader() {
 
   return (
     <header className="kys-site-header">
+      <LessMovementMark />
       <Link href="/" className="kys-site-home">
         <BrandMark />
       </Link>

@@ -52,7 +52,7 @@ function summaryOf(d: UserSoundDetail): UserSoundSummary {
 }
 
 /** What went wrong, in words the person can act on. */
-function failureOf(err: unknown, doing: string, existing: boolean): string {
+export function failureOf(err: unknown, doing: string, existing: boolean): string {
   if (err instanceof APIClientError) {
     if (err.status === 429) return `Too many changes at once. Wait a minute, then ${doing} again.`;
     if (err.status === 401) return `Your session has ended. Sign in again to ${doing}.`;

@@ -118,18 +118,30 @@ setting added later: a `SettingsPart` for a part, a `SettingRow` for a setting, 
   keep in step. Another tab's change shows at once, on either page. MIDI is the exception: a tab opens it only when asked to
   there, or when it was opened with the choice on, so one keyboard does not play two players.
 
-| Setting                      | Store                                  | Kept in     |
-| ---------------------------- | -------------------------------------- | ----------- |
-| Dark, light, Match my device | `hooks/use-theme.tsx` (`theme`)        | The browser |
-| Hover help                   | `useSettings().tips` (`kys.tips`)      | The account |
-| Draw panels as an outline    | `useStoredPref` on `kys.view`          | The browser |
-| Magnifier                    | `useStoredPref` on `kys.zoom`          | The browser |
-| MIDI keyboard                | `useMidi` with `midiPref` (`kys.midi`) | The browser |
+| Setting                         | Store                                           | Kept in     |
+| ------------------------------- | ----------------------------------------------- | ----------- |
+| Dark, light, Match my device    | `hooks/use-theme.tsx` (`theme`)                 | The browser |
+| Hover help                      | `useSettings().tips` (`kys.tips`)               | The account |
+| Draw panels as an outline       | `useStoredPref` on `kys.view`                   | The browser |
+| Magnifier                       | `useStoredPref` on `kys.zoom`                   | The browser |
+| Less movement                   | `useSettings().lessMovement`                    | The account |
+| Play from the computer keyboard | `useSettings().computerKeys`                    | The account |
+| MIDI keyboard                   | `useMidi` with `midiPref` (`kys.midi`)          | The browser |
+| Clock                           | `useClockMode` (`kys.midiClock`, `kys.midiOut`) | The browser |
+
+- **`PlayerParts`** draws Panel and Playing and reads `useSettings` once for both.
+- **Less movement** (`f-look-new-things` t-478) does what `prefers-reduced-motion` does, whatever the device says
+  (`components/app/ui/less-movement.ts`). Anything new that moves asks `lessMovement()`, or `useLessMovement()` where it
+  goes on moving, never `matchMedia` itself. The stylesheets read `data-less-movement` on `<html>`, and one rule in
+  `ui.css` takes every animation to its last frame, so a new one needs nothing more unless that frame is wrong.
+- **Clock** is the sequencer's two choices as one of three (`components/app/sequencer/midi-choices.ts`): Off, Follow an
+  input, or Send to the output chosen in the sequencer. Choosing one ends the others. Follow needs a device plugged
+  in, and Send an output chosen in the sequencer; what is missing is said beside it.
 
 - **Match my device is no choice at all**: `clearTheme()` removes the stored one. The header's sun and moon always
   pick dark or light, so pressing it ends the matching, and Settings shows that.
-- **What a browser keeps, the page says it keeps** ("This browser only."). On a second machine only hover help
-  is the same, once that page is next opened.
+- **What a browser keeps, the page says it keeps** ("This browser only."). On a second machine hover help, less
+  movement and the computer keyboard are the same, once that page is next opened.
 - **Account** is Sunrise's own tabs (profile, password, emails, language, deletion), unchanged.
   **Privacy and data** links to Sunrise's export and to the Account tab, where deletion is confirmed.
 
