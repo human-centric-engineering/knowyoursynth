@@ -2297,6 +2297,12 @@ describe('SynthPage player', () => {
     expect(within(player()).getByRole('button', { name: /Synth\s*Model D/ })).toBeTruthy();
   });
 
+  /** A whole press on `el`: what is put away by one goes as it ends. */
+  const press = (el: Element) => {
+    fireEvent.pointerDown(el);
+    fireEvent.pointerUp(el);
+  };
+
   it('puts the Learn sound design drawer away from its head, a press elsewhere, or a press on the panel before a chapter', () => {
     twoSteps();
     const tab = () => button('Learn sound design');
@@ -2309,20 +2315,23 @@ describe('SynthPage player', () => {
     fireEvent.click(head());
     expect(tab()).toHaveAttribute('aria-expanded', 'false');
 
-    // A press anywhere else on the page closes it.
+    // A press anywhere else on the page closes it, once it ends: closed as it begins, the panel would grow, and move
+    // what is being pressed out from under the pointer.
     fireEvent.click(tab());
     fireEvent.pointerDown(document.body);
+    expect(tab()).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.pointerUp(document.body);
     expect(tab()).toHaveAttribute('aria-expanded', 'false');
 
     // A press on the panel before any chapter is chosen is other work: it closes it.
     fireEvent.click(tab());
-    fireEvent.pointerDown(panel());
+    press(panel());
     expect(tab()).toHaveAttribute('aria-expanded', 'false');
 
     // With a chapter chosen, the panel is where the lesson is followed: it stays.
     fireEvent.click(tab());
     fireEvent.click(button('Lesson step 1: Open the mixer'));
-    fireEvent.pointerDown(panel());
+    press(panel());
     expect(tab()).toHaveAttribute('aria-expanded', 'true');
   });
 
@@ -2356,11 +2365,11 @@ describe('SynthPage player', () => {
     expect(highlightStore.get()).toEqual(lit);
 
     // Opened again on that step, a press on the panel is turning a lit control: the drawer and the light stay.
-    fireEvent.pointerDown(screen.getByTestId('panel-frame'));
+    press(screen.getByTestId('panel-frame'));
     expect(tab()).toHaveAttribute('aria-expanded', 'true');
     expect(highlightStore.get()).toEqual(lit);
     // A press anywhere else is other work, as on any opening: it puts the drawer away, and the light with it.
-    fireEvent.pointerDown(document.body);
+    press(document.body);
     expect(tab()).toHaveAttribute('aria-expanded', 'false');
     expect(highlightStore.get()).toEqual([]);
 
@@ -2375,7 +2384,7 @@ describe('SynthPage player', () => {
     );
     expect(highlightStore.get()).toEqual([]);
     expect(tab()).toHaveAttribute('aria-expanded', 'true');
-    fireEvent.pointerDown(screen.getByTestId('panel-frame'));
+    press(screen.getByTestId('panel-frame'));
     expect(tab()).toHaveAttribute('aria-expanded', 'false');
   });
 
@@ -2397,7 +2406,7 @@ describe('SynthPage player', () => {
     const tab = () => button('Learn sound design');
     fireEvent.click(tab());
     expect(tab()).toHaveAttribute('aria-expanded', 'true');
-    fireEvent.pointerDown(document.body);
+    press(document.body);
     expect(tab()).toHaveAttribute('aria-expanded', 'false');
   });
 

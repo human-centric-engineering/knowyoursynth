@@ -321,6 +321,16 @@ describe('an unmodelled member (t-321)', () => {
     ).toEqual(['false', 'false', 'true']);
   });
 
+  it('closes what the About menu had open over the panel, which is not on the page any more', () => {
+    page(0);
+    pickFromMenu('About', 'About this patch');
+    const patch = () => document.querySelector('dialog[open]');
+    expect(patch()).not.toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Unmodelled' }));
+    expect(blankFace()).not.toBeNull();
+    expect(patch()).toBeNull();
+  });
+
   it('comes back to the panel that was open, from the toggle or the way back on the blank panel', async () => {
     leaveTd3();
     window.history.replaceState(null, '', '/synths/td-3');

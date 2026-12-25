@@ -143,6 +143,20 @@ describe('the About menu', () => {
   });
 });
 
+describe('focus after the About menu', () => {
+  it('goes back to the menu’s button when the dialog it opened closes', () => {
+    header();
+    const dialog = document.body.appendChild(document.createElement('dialog'));
+    pickFromMenu('About', 'About this synth');
+    expect(document.activeElement).not.toBe(screen.getByRole('button', { name: 'About' }));
+    act(() => {
+      dialog.dispatchEvent(new Event('close'));
+    });
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'About' }));
+    dialog.remove();
+  });
+});
+
 describe('the site’s menu', () => {
   it('has a guest’s way in, the pages and the legal links', () => {
     header();

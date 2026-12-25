@@ -632,10 +632,14 @@ describe('a pattern', () => {
     expect(within(tutor()).getByText(`Writes step ${last}`)).toBeTruthy();
     expect(screen.queryByRole('region', { name: 'Sequencer' })).toBeNull();
 
+    const strip = screen.getByRole('button', { name: 'Learn sound design' });
+    fireEvent.click(strip);
+    expect(strip).toHaveAttribute('aria-expanded', 'true');
     fireEvent.click(apply);
     expect(within(tutor()).getByText('In the sequencer')).toBeTruthy();
-    // From `lg` up the module opens to show it.
+    // From `lg` up the module opens to show it, in place of the lesson strip: the panel has no room for both.
     expect(screen.getByRole('region', { name: 'Sequencer' })).toBeTruthy();
+    expect(strip).toHaveAttribute('aria-expanded', 'false');
     await ask('And now?');
     await waitFor(() => expect(sentBodies()).toHaveLength(2));
     const after = sentPattern(1);

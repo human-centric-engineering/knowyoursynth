@@ -28,7 +28,7 @@
  *   was tapped, and a lesson step scrolls its controls into the band above the sheet (`reveal.ts`). Each stays mounted
  *   while its sheet is closed (`kept.tsx`), so the tutor's answer keeps streaming and the step stays lit.
  *
- * The theme switch is Sunrise's, in the header.
+ * The theme is in the header's round menu from `lg` up (`SiteMenu`), and in the site's own header below it.
  */
 
 import { z } from 'zod';
@@ -106,6 +106,7 @@ import type {
   SynthDetail,
 } from '@/lib/app/catalogue/read';
 import { HelpButton, MidiStatus } from '@/components/app/synth/bar-controls';
+import { afterPress } from '@/components/app/synth/after-press';
 import { usePanelHistory } from '@/components/app/synth/use-panel-history';
 import { stepFrom, stepMoves } from '@/lib/app/synths/lib/history';
 import {
@@ -700,6 +701,7 @@ function Synth({
   const signedIn = !!auth;
   const userId = auth?.user.id ?? null;
   const userName = auth?.user.name ?? null;
+  const userImage = auth?.user.image ?? null;
   const [stored, setSess] = useStoredSession(
     synthDef,
     () => freshSession(synthDef, sounds[0]),
@@ -1098,6 +1100,8 @@ function Synth({
     // From `lg` up, with a pointer or a touch screen: the lesson card is over the panel either way, and a press
     // elsewhere puts it away.
     if (!designOpen || small) return undefined;
+    // It goes as the press ends: the panel takes the strip's room, and would leave what is being pressed behind.
+    let pressing: (() => void) | null = null;
     const onDown = (e: PointerEvent) => {
       const t = e.target;
       if (!(t instanceof Element)) return;
@@ -1108,10 +1112,14 @@ function Synth({
       // page). Before, a press anywhere else is other work, and puts it away.
       if (chapterChosen.current) return;
       if (panelLit.current && frameRef.current?.contains(t)) return;
-      closeDesign();
+      pressing?.();
+      pressing = afterPress(closeDesign);
     };
     document.addEventListener('pointerdown', onDown, true);
-    return () => document.removeEventListener('pointerdown', onDown, true);
+    return () => {
+      pressing?.();
+      document.removeEventListener('pointerdown', onDown, true);
+    };
   }, [designOpen, small, closeDesign]);
   const [tutorOpen, setTutorOpen] = useState(false);
   // What the Play deck's tray holds from `lg` up (`f-player-frame` t-455): the keys, the sequencer, the effects or the
@@ -1119,6 +1127,12 @@ function Synth({
   const { tray, open: openTray, press: pressTray } = useTray();
   // The wave and its harmonics as the panel's settings predict them, worked out only while they are on show.
   const harmShown = small ? harmOn : tray === 'scope';
+  // The sequencer brought into view for what has gone into it. It takes the lesson strip's place, the two being too tall
+  // to have open together, but a lesson's card is left as it is.
+  const showSequencer = () => {
+    openTray('sequencer');
+    setDesignOpen(false);
+  };
   const tutorBtnRef = useRef<HTMLButtonElement | null>(null);
   const closeTutor = useCallback(() => {
     setTutorOpen(false);
@@ -1850,7 +1864,7 @@ function Synth({
     loadPattern(sharedPattern.pattern, sharedFrom);
     // Brought into view: the pattern opened is what the link was for.
     if (small) openSheet('sequencer');
-    else openTray('sequencer');
+    else showSequencer();
   };
   useEffect(() => {
     loadSharedPattern();
@@ -2636,10 +2650,8 @@ function Synth({
     if (o.fx !== undefined) changeRack(rackForPatch(rack, o.fx));
     const set = JSON.stringify(fxNow.current);
     const drumsBack = o.drums ? changeBacking({ drums: o.drums }) : null;
-    if (!small) {
-      // Brought into view, to show the tutor's pattern.
-      openTray('sequencer');
-    }
+    // Brought into view, to show the tutor's pattern.
+    if (!small) showSequencer();
     return {
       held,
       undo: () => {
@@ -3084,9 +3096,9 @@ function Synth({
   const focusBefore = useRef<ReturnType<typeof focusStore.get>>(null);
   // The rails along the panel's head and foot are of its faceplate: its colour and its case ink (`caseInk`, else the
   // silkscreen `ink`; the strip and lesson card take their roles from the same), or the outline
-  // drawing's paper and ink. The width of the panel, zoomed with it, up to the screen's. With the routing view showing,
-  // the whole width: the view is not the panel's shape, so a tall, narrow panel's width would squeeze it (t-223), and
-  // the rails stay the same width as the view between them.
+  // drawing's paper and ink. The width of the panel, zoomed with it, up to the screen's. With the routing view showing
+  // they are as wide as the view between them: under 1024 px the whole width, as a tall, narrow panel's would squeeze it
+  // (t-223); in the frame the panel's own, so choosing a view never moves the strips from under the pointer.
   // A light faceplate takes a softer shadow on the light stage: the dark one a black panel casts reads as a smudge.
   const lightFace = !view.outline && isLightFace(def.theme.panel);
   const plate = view.outline ? PAPER : def.theme.panel;
@@ -3099,7 +3111,7 @@ function Synth({
       '--rail-face' | '--rail-face2' | '--rail-print' | '--rail-wash' | '--rail-lift',
       string
     > = {
-    ...(routingOn && routing ? { width: '100%' } : panelRailStyle(faceView(def), scale)),
+    ...(small && routingOn && routing ? { width: '100%' } : panelRailStyle(faceView(def), scale)),
     '--rail-face': plate,
     '--rail-face2': plate2,
     '--rail-print': inks.print,
@@ -3110,9 +3122,11 @@ function Synth({
   const faceShape = faceView(def);
   const faceMin = smallestPanel(faceShape, def.controls.length);
   const roomRef = useFitPanel(faceShape, faceMin, !small, phoneView.shown);
-  const roomStyle: CSSProperties & Record<'--kys-panel-shape' | '--kys-panel-min', string> = {
+  const roomStyle: CSSProperties &
+    Record<'--kys-panel-shape' | '--kys-panel-min' | '--kys-panel-scale', string> = {
     '--kys-panel-shape': (faceShape ? faceShape.w / faceShape.h : 3).toFixed(4),
     '--kys-panel-min': `${faceMin}px`,
+    '--kys-panel-scale': String(scale),
   };
   // On a phone the head's layers and the foot's settings each go into one dropdown (t-286): the rails are too narrow
   // for them in a line, and an icon alone tells a finger nothing, with no hover to name it.
@@ -3273,6 +3287,8 @@ function Synth({
       setAboutOpen(false);
       setLineageOpen(false);
       setLimitsOpen(false);
+      setLinksOpen(false);
+      setPatchOpen(false);
       setScopeOpen(false);
     }
     setBlank(slug);
@@ -3666,9 +3682,7 @@ function Synth({
       if (!held) return null;
       riffToPattern();
       // As a pattern the tutor wrote does: below `lg` the sequencer's sheet would cover the answer.
-      if (!small) {
-        openTray('sequencer');
-      }
+      if (!small) showSequencer();
       return { undo: seqUndo };
     },
   };
@@ -3851,6 +3865,28 @@ function Synth({
       )}
     </>
   );
+  // What the view of the panel that is on marks it with. Under it, and in the frame in the stage's foot, where it takes
+  // no room from the panel: a view chosen, or a control pointed at, does not change the panel's size.
+  const lookNotes = (
+    <>
+      {!areasOn && (
+        <MapLegend
+          def={def}
+          values={sess.values}
+          dimOn={look === 'use'}
+          heatOn={look === 'sensitive'}
+          outline={view.outline}
+        />
+      )}
+      {mapOn && <WhyAsker mapperRef={mapperRef} />}
+      {areasOn && (
+        <p className="text-xs text-(--kys-guide-text)">
+          Sections is on: point at (or tap) a coloured section to read what it does. Knobs and jacks
+          are locked until you go back to Panel.
+        </p>
+      )}
+    </>
+  );
   // A tap on a control's name in the phone player: the Inspector on it, as a tap on the panel opens it.
   const inspectControl = (id: string) => {
     focusStore.set({ kind: 'control', id, x: 0, y: 0, tip: false });
@@ -3999,7 +4035,7 @@ function Synth({
                     }
                     tutorOpen={tutorOpen}
                     tutorRef={tutorBtnRef}
-                    site={<SiteMenu name={userName} signInHref={signInHref} />}
+                    site={<SiteMenu name={userName} image={userImage} signInHref={signInHref} />}
                   />
                 )}
                 {!small && sharedStrips && (
@@ -4052,11 +4088,7 @@ function Synth({
                           onBack={hideBlank}
                         />
                       )}
-                      <div
-                        className="kys-instrument"
-                        style={away}
-                        data-back={(routingOn && !!routing) || undefined}
-                      >
+                      <div className="kys-instrument" style={away}>
                         {/* The strip along the panel's head: how it is shown at the left, and what has been done to it, the inspector and
               the tour at the right (t-276). */}
                         <div className="px-2 pt-2">
@@ -4261,7 +4293,7 @@ function Synth({
                               onEnglish={setEnglish}
                             />
                             {/* How big the panel is drawn is the panel's, with how it is drawn (t-209). Not while the
-                      routing view shows: it takes the whole width, at no zoom. */}
+                      routing view shows: the diagram has no zoom. */}
                             {!(routingOn && routing) && (
                               <PanelZoom scale={scale} onScale={setScale} />
                             )}
@@ -4289,6 +4321,9 @@ function Synth({
                         </div>
                       </div>
                     </ViewTransition>
+                    {!small && !blankMember && (
+                      <div className="kys-stage-legend empty:hidden">{lookNotes}</div>
+                    )}
                   </div>
                   {/* Under 1024 px: the sound's name and what you can do with it, and what the sound is under both. In the
               frame the patch is named in the deck's bar, and Save and Share are the header's. */}
@@ -4351,22 +4386,7 @@ function Synth({
                   {!blankMember && (
                     <div className="kys-stage-notes px-4 pb-3 empty:hidden sm:px-6">
                       {notices}
-                      {!areasOn && (
-                        <MapLegend
-                          def={def}
-                          values={sess.values}
-                          dimOn={look === 'use'}
-                          heatOn={look === 'sensitive'}
-                          outline={view.outline}
-                        />
-                      )}
-                      {mapOn && <WhyAsker mapperRef={mapperRef} />}
-                      {areasOn && (
-                        <p className="text-xs text-(--kys-guide-text)">
-                          Sections is on: point at (or tap) a coloured section to read what it does.
-                          Knobs and jacks are locked until you go back to Panel.
-                        </p>
-                      )}
+                      {small && lookNotes}
                     </div>
                   )}
                   {/* The library's drawer and the tutor's stand at the stage's sides, and the panel takes what is left. */}

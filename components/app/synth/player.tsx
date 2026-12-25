@@ -34,6 +34,7 @@ import { START_STEP } from '@/lib/app/synths/default-patch';
 import type { PresetStep } from '@/lib/app/synths/contract';
 import { stepIds } from '@/components/app/synth/lesson';
 import { highlightStore } from '@/components/app/synth/stores';
+import { afterPress } from '@/components/app/synth/after-press';
 import { PlayerTip } from '@/components/app/synth/player-tip';
 import { logger } from '@/lib/logging';
 import type { SeqPosition } from '@/components/app/sequencer/use-sequencer';
@@ -103,10 +104,9 @@ export function SoundPicker({
 }
 
 /**
- * The library's drawer down the left of the screen, opened by the patch picker. In the player, outside its stage, so it
- * stacks over the Play deck and still shows with the player full screen. It closes on a press outside it (not on the
- * picker, which toggles it), on Escape inside it, and when focus leaves it for anything but the picker, by Tab or moved
- * by script.
+ * The library's drawer down the left of the stage, opened by the patch picker. In the player, so it still shows with the
+ * player full screen. It closes once a press outside it ends (not on the picker, which toggles it), on Escape inside
+ * it, and when focus leaves it for anything but the picker, by Tab or moved by script.
  */
 export function SoundsDrawer({
   open,
@@ -124,11 +124,14 @@ export function SoundsDrawer({
   const pop = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     if (!open) return undefined;
+    // A press outside, under way: the drawer goes as it ends, since the panel moves into the room it leaves.
+    let pressing: (() => void) | null = null;
     const onDown = (e: PointerEvent) => {
       const t = e.target;
       if (!(t instanceof Node)) return;
       if (pop.current?.contains(t) || pickRef.current?.contains(t)) return;
-      onClose();
+      pressing?.();
+      pressing = afterPress(onClose);
     };
     // Focus goes back to the picker without scrolling to it: it is under the panel, which may be well off screen.
     const onKey = (e: KeyboardEvent) => {
@@ -139,7 +142,7 @@ export function SoundsDrawer({
     // Only for focus that lands somewhere else: a press on the drawer's own padding leaves focus nowhere.
     const onFocusOut = (e: FocusEvent) => {
       const t = e.relatedTarget;
-      if (!(t instanceof Node)) return;
+      if (!(t instanceof Node) || pressing) return;
       if (pop.current?.contains(t) || pickRef.current?.contains(t)) return;
       onClose();
     };
@@ -148,6 +151,7 @@ export function SoundsDrawer({
     el?.addEventListener('keydown', onKey);
     el?.addEventListener('focusout', onFocusOut);
     return () => {
+      pressing?.();
       document.removeEventListener('pointerdown', onDown);
       el?.removeEventListener('keydown', onKey);
       el?.removeEventListener('focusout', onFocusOut);

@@ -61,7 +61,7 @@ export function MapLegend({ def, values, dimOn, heatOn, outline }: MapLegendProp
     .map((id) => cm[id])
     .filter((c) => !!c);
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-(--kys-line) bg-(--kys-surface) px-3 py-2 text-xs text-(--kys-muted)">
+    <div className="kys-map-legend mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-(--kys-line) bg-(--kys-surface) px-3 py-2 text-xs text-(--kys-muted)">
       {map.status === 'failed' && (
         <span role="status">
           Could not work out what is in this patch. Changing the patch tries again.

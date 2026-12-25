@@ -180,8 +180,10 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   `--kys-panel-w` on it, without a render; `panelFrameStyle` and `panelRailStyle` multiply that by the zoom, so Zoom
   works from the fitted size. **Anything that wants room takes it by its own place in the frame and does nothing
   else**: a tray by its height in the deck, a drawer by the padding it puts on the stage (`data-left`,
-  `data-right`), the tour by its padding under it (`data-tour`), a note by its line under the panel. The panel refits
-  by itself. Until the page has measured, the stylesheet does the same sum, so the first paint is the right size.
+  `data-right`), the tour by its padding under it (`data-tour`), a message by its line under the panel. The panel refits
+  by itself. **Choosing a view takes none**: Signal is drawn at the panel's own size, and what a view marks the panel with
+  (`.kys-stage-legend`) stands in the stage's foot beside the lesson's tab, two lines of it until it is pointed at or has
+  focus in it, and not while the tour is there. So the strips stay under the pointer. Until the page has measured, the stylesheet does the same sum, so the first paint is the right size.
 - **The header is one row** (t-453, `player-header.tsx`): the mark (home); the synth's name, which opens the picker;
   its versions, where it has a family; **About** (About this synth, About this patch, History, What is not modelled,
   Videos and links); then Save, Share, Ask the tutor, and a round button for **Account, theme and site**: the account's
@@ -213,7 +215,7 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
 - **The patch is chosen at the start of the Play deck's bar, before Play** (`SoundPicker` with `compact`, t-279; from
   its name under the panel from t-207 until then, where it is now only named, "Patch: …"), boxed as a select at Play's
   height (the caret in its own segment; on a phone it takes the row's room beside Play): it opens the library as a drawer down the left of the screen (`SoundsDrawer`,
-  rendered in the player outside its stage, so it stacks over the dock), or the Library sheet below `lg`, and puts
+  rendered in the stage, at its left), or the Library sheet below `lg`, and puts
   focus in its search. Its ref is its tooltip. The Default patch is first in the library; the bar has
   no button of its own for it (t-208).
 - **The foot of the player is the Play deck** (`f-player-frame` t-455, `play-deck.tsx`): a tray, and the bar under it.
@@ -419,9 +421,10 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   bottom. Hand-rolled rather than a layout library: a routing is a dozen or two blocks in a known shape, and a
   pure layout is the same every time and testable. **Drawn as a manual's flow diagram** (t-146): on the
   faceplate in its silkscreen ink, between the rails and at their width (the page wraps it in `railStyle`, so
-  `--rail-face` / `--rail-print` are the panel's colours in Hardware and paper and ink in Outline). While it shows,
-  that width is the whole width, not the panel's, for the view and the rails alike (t-223): the diagram is not the
-  panel's shape, so a tall, narrow panel's fitted width would squeeze it. Each block is
+  `--rail-face` / `--rail-print` are the panel's colours in Hardware and paper and ink in Outline). From
+  `lg` up it is the panel's own width and height, scrolling in itself where it needs more, so turning the panel over moves
+  nothing. Under `lg` it is the whole width, for the view and the rails alike (t-223): the diagram is not the panel's
+  shape, so a tall, narrow panel's fitted width would squeeze it. Each block is
   a square box with its schematic symbol and designator (VCO, VCF, EG) in a cell at the left, picked by module or
   by the block's own `symbol`; the module's colour is kept to the lamp in its corner. The synth's routes are ink
   lines with arrowheads, audio heavier, CV light, gate dotted; the player's cables are drawn over them cased, in
@@ -550,10 +553,11 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   header and the deck, and the panel refits beside them (`data-left`, `data-right` on the stage, t-456). The tutor's is
   rendered all the time, `hidden` while closed, so an answer streams on and a closed one is out of the accessibility
   tree. Ask the tutor, the drawer's ✕ and Escape inside it close it; the last two hand focus back to the button. Asking
-  the tutor from the library opens it. Below `lg` none of this is drawn and the bottom sheets (below) are used instead.
+  the tutor from the library opens it. The library's closes on a press outside it, and the lesson's strip on a press
+  elsewhere, **as the press ends** (`afterPress`): the panel takes the room at once, so closed as it began, what was being
+  pressed would move from under the pointer and the click would miss. Below `lg` none of this is drawn and the bottom sheets (below) are used instead.
 - **The tour stands over the deck** from `lg` up, its words scrolling in it, and the panel gives it the rest of its
-  height, so what a stop lights is never under it. On a window over 820 px tall it stands above the bar, so Play is in
-  reach to hear a stop by.
+  height, so what a stop lights is never under it. It stands above the bar, so Play is in reach to hear a stop by.
 
 ## On phones and tablets
 

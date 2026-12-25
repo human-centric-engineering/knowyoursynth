@@ -27,6 +27,7 @@ import type { SharedCopyResult } from '@/components/app/sharing/shared-sound-str
 import { SoundActions, type SoundActionsProps } from '@/components/app/synth/my-sounds';
 import { synthHref } from '@/components/app/synth/routes';
 import { PlayerTip } from '@/components/app/synth/player-tip';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,
   DropdownMenuItem,
@@ -92,19 +93,35 @@ export function AboutMenu({
 }: AboutMenuProps) {
   // Held here, so the menu renders again as it opens and finds the full-screen player, if one is showing.
   const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  // Each opens a dialog. Closed, a dialog gives focus back to what had it, a menu item that has gone by then: so it is
+  // given to the menu's button. The event does not bubble, hence the capture.
+  const opens = (dialog: () => void) => {
+    document.addEventListener('close', () => button.current?.focus(), {
+      capture: true,
+      once: true,
+    });
+    dialog();
+  };
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
-      <DropdownMenuTrigger className={className}>
+      <DropdownMenuTrigger ref={button} className={className}>
         About
         <ChevronDown size={17} aria-hidden="true" />
       </DropdownMenuTrigger>
       <HeaderMenu align="start">
         <DropdownMenuLabel className="max-w-[300px] leading-snug">{heritage}</DropdownMenuLabel>
-        <DropdownMenuItem onSelect={onAbout}>About this synth</DropdownMenuItem>
-        {onPatch && <DropdownMenuItem onSelect={onPatch}>About this patch</DropdownMenuItem>}
-        {onHistory && <DropdownMenuItem onSelect={onHistory}>History</DropdownMenuItem>}
-        <DropdownMenuItem onSelect={onLimits}>What is not modelled</DropdownMenuItem>
-        {onLinks && <DropdownMenuItem onSelect={onLinks}>Videos and links</DropdownMenuItem>}
+        <DropdownMenuItem onSelect={() => opens(onAbout)}>About this synth</DropdownMenuItem>
+        {onPatch && (
+          <DropdownMenuItem onSelect={() => opens(onPatch)}>About this patch</DropdownMenuItem>
+        )}
+        {onHistory && (
+          <DropdownMenuItem onSelect={() => opens(onHistory)}>History</DropdownMenuItem>
+        )}
+        <DropdownMenuItem onSelect={() => opens(onLimits)}>What is not modelled</DropdownMenuItem>
+        {onLinks && (
+          <DropdownMenuItem onSelect={() => opens(onLinks)}>Videos and links</DropdownMenuItem>
+        )}
       </HeaderMenu>
     </DropdownMenu>
   );
@@ -198,7 +215,15 @@ function SiteMenuItems({ signInHref }: { signInHref: string }) {
             <Link href={item.href}>{item.label}</Link>
           </DropdownMenuItem>
         ))}
-        <DropdownMenuItem onSelect={openPreferences}>Cookie Preferences</DropdownMenuItem>
+        <DropdownMenuItem
+          onSelect={() => {
+            // Its dialog is on the page's body, which a full-screen player hides.
+            if (document.fullscreenElement) void document.exitFullscreen();
+            openPreferences();
+          }}
+        >
+          Cookie Preferences
+        </DropdownMenuItem>
       </div>
       {copyright && <FooterAttribution line={copyright} />}
     </>
@@ -206,13 +231,25 @@ function SiteMenuItems({ signInHref }: { signInHref: string }) {
 }
 
 /** The rest of the site from the player: the account, the theme, the other pages, and what a footer owes a page. */
-export function SiteMenu({ name, signInHref }: { name: string | null; signInHref: string }) {
+export function SiteMenu({
+  name,
+  image = null,
+  signInHref,
+}: {
+  name: string | null;
+  /** The visitor's picture; their initials without one. */
+  image?: string | null;
+  signInHref: string;
+}) {
   const [open, setOpen] = useState(false);
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger className="kys-head-you" aria-label="Account, theme and site">
         {name ? (
-          <span aria-hidden="true">{getInitials(name)}</span>
+          <Avatar aria-hidden="true" className="h-full w-full">
+            <AvatarImage src={image || undefined} alt="" />
+            <AvatarFallback className="bg-transparent">{getInitials(name)}</AvatarFallback>
+          </Avatar>
         ) : (
           <UserRound size={18} aria-hidden="true" />
         )}

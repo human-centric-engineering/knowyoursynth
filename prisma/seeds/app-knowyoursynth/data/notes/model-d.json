@@ -163,7 +163,7 @@
       },
       {
         "title": "MIDI IN and MIDI THRU",
-        "text": "The sockets are printed on the panel. Playing comes from the on-screen keyboard or a MIDI keyboard connected through the button in the header."
+        "text": "The sockets are printed on the panel. Playing comes from the on-screen keyboard or a MIDI keyboard connected through MIDI in the player’s bar."
       }
     ]
   }
