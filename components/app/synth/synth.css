@@ -1056,6 +1056,8 @@ svg .kys-hit:focus-visible {
     0 12px 32px -10px var(--kys-shadow);
   animation: kys-fade 0.12s ease-out;
   pointer-events: none;
+  /* It hangs inside the bar, whose own words stay on one line. */
+  white-space: normal;
 }
 .kys-tip-name {
   font-size: 12.5px;
