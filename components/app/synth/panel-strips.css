@@ -1,0 +1,363 @@
+/* ==========================================================================
+ * The panel's two strips (`f-player-frame` t-454)
+ * ==========================================================================
+ * Strips of the faceplate along its head and foot, as a hardware panel's lip
+ * carries its smaller switches. The head carries how the panel is shown, what
+ * has been done to it, the inspector and the tour; the foot how it is drawn,
+ * its zoom and the search.
+ *
+ * They are the faceplate's own colour, printed in its legend ink at full
+ * strength (`--rail-face`, `--rail-face2`, `--rail-print`, set by the page from
+ * the synth's theme, or the outline drawing's paper and ink; `strip-ink.ts`
+ * says what reads). A switch says it is on by its lamp and by the wash behind
+ * it, never by a colour alone. Each strip is one line at every width: what it
+ * has room to say is its `data-step` (`useStripFit`). Only on a phone does the
+ * search take a line of its own.
+ *
+ * Their tooltips are inside them and positioned `fixed`, so nothing here may
+ * carry a `transform`, a `filter` or a container query.
+ */
+
+.kys-rail {
+  --rail-rule: color-mix(in srgb, var(--rail-print, #ece9e2) 30%, transparent);
+  --rail-lamp: var(--kys-lamp);
+  /* The recess the zoom's reading and the search are set in, dark on every panel. */
+  --rail-well: #14100b;
+  --rail-well-ink: var(--kys-lamp);
+  --rail-well-quiet: #d9a663;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 42px;
+  padding: 0 8px;
+  white-space: nowrap;
+  color: var(--rail-print, #ece9e2);
+}
+.kys-rail > *,
+.kys-rail .kys-strip-group > * {
+  flex: none;
+}
+
+/* Their shadows are the panel's, as box-shadows: a filter would make them the containing block of their tooltips. */
+.kys-rail.is-foot {
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(
+    180deg,
+    var(--rail-face2, #16181e),
+    color-mix(in srgb, var(--rail-face2, #16181e) 97%, #000)
+  );
+  box-shadow:
+    inset 0 2px 2px -1px rgb(0 0 0 / 0.35),
+    inset 0 -1px 0 rgb(0 0 0 / 0.35),
+    0 22px 30px -12px rgb(0 0 0 / 0.55),
+    0 4px 6px rgb(0 0 0 / 0.35);
+}
+.kys-rail.is-top {
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #fff var(--rail-lift, 9%), var(--rail-face, #16181e)),
+    var(--rail-face, #16181e)
+  );
+  box-shadow:
+    inset 0 -2px 2px -1px rgb(0 0 0 / 0.3),
+    0 -2px 10px rgb(0 0 0 / 0.25);
+}
+.kys-rail.is-foot.is-outline {
+  box-shadow:
+    inset 0 2px 2px -1px rgb(0 0 0 / 0.12),
+    0 16px 24px -10px rgb(0 0 0 / 0.2),
+    0 3px 5px rgb(0 0 0 / 0.14);
+}
+.kys-rail.is-top.is-outline {
+  background: var(--rail-face);
+  box-shadow:
+    inset 0 -2px 2px -1px rgb(0 0 0 / 0.1),
+    0 -2px 8px rgb(0 0 0 / 0.08);
+}
+/* On a light faceplate, by day: the same softer lift as the panel between them. */
+:root:not(.dark) .kys-rail.is-foot.is-light {
+  box-shadow:
+    inset 0 2px 2px -1px rgb(0 0 0 / 0.14),
+    inset 0 -1px 0 rgb(0 0 0 / 0.12),
+    0 18px 26px -12px rgb(20 28 40 / 0.24),
+    0 3px 5px rgb(20 28 40 / 0.16);
+}
+:root:not(.dark) .kys-rail.is-top.is-light {
+  box-shadow:
+    inset 0 -2px 2px -1px rgb(0 0 0 / 0.12),
+    0 -2px 8px rgb(20 28 40 / 0.1);
+}
+
+/* -- One switch ------------------------------------------------------------ */
+
+.kys-strip-group,
+.kys-settings,
+.kys-strip-end {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.kys-strip-end {
+  margin-left: auto;
+  padding-left: 8px;
+}
+.kys-strip-key {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 9px;
+  border-radius: 5px;
+  font-family: var(--kys-face-print);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  color: inherit;
+}
+.kys-strip-key.is-square {
+  min-width: 32px;
+  padding: 0 7px;
+}
+.kys-strip-key:hover:enabled {
+  background: color-mix(in srgb, var(--rail-wash, #ece9e2) 10%, transparent);
+}
+/* The same wash as `ON_WASH` in `strip-ink.ts`, which the print is checked on. */
+.kys-strip-key.is-on,
+.kys-strip-key.is-on:hover,
+.kys-strip-key[data-state='open'] {
+  background: color-mix(in srgb, var(--rail-wash, #ece9e2) 15%, transparent);
+}
+.kys-strip-key:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+/* Undo or Redo while what it did is shown on the panel, bright even with nothing further to take back. */
+.kys-strip-key.is-lit {
+  opacity: 1;
+  box-shadow: inset 0 -2px 0 var(--rail-lamp);
+}
+.kys-rail button:focus-visible {
+  outline: 2px solid var(--rail-print, var(--kys-mark));
+  outline-offset: 0;
+}
+/* A lamp: dark in its socket, lit in amber. On the strips' switches and the tray's alike. */
+.kys-strip-lamp {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1a1510;
+  box-shadow:
+    inset 0 1px 1px rgb(0 0 0 / 0.7),
+    0 0 0 1px rgb(0 0 0 / 0.55);
+}
+[aria-pressed='true'] > .kys-strip-lamp,
+.kys-strip-key.is-on > .kys-strip-lamp {
+  background: radial-gradient(circle at 40% 35%, #fff0cf, var(--rail-lamp, var(--kys-lamp)) 60%);
+  box-shadow:
+    0 0 0 1px rgb(120 60 0 / 0.55),
+    0 0 8px color-mix(in srgb, var(--kys-lamp) 85%, transparent);
+}
+.kys-strip-name {
+  padding: 0 7px 0 3px;
+  font-family: var(--kys-face-mark);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.kys-setting .kys-strip-name {
+  cursor: help;
+}
+.kys-strip-rule {
+  align-self: center;
+  width: 1px;
+  height: 22px;
+  margin: 0 6px;
+  background: var(--rail-rule);
+}
+.kys-setting {
+  display: flex;
+  align-items: center;
+}
+.kys-setting + :is(.kys-setting, .kys-strip-key) {
+  margin-left: 7px;
+}
+/* A hairline between settings, as the panel rules its sections. */
+.kys-setting + .kys-setting {
+  position: relative;
+  padding-left: 9px;
+}
+.kys-setting + .kys-setting::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 11px);
+  left: 0;
+  width: 1px;
+  height: 22px;
+  background: var(--rail-rule);
+}
+/* The help: a round ? at the end, printed as the rest is. */
+.kys-rail .kys-strip-end > button:last-child:not(.kys-strip-key) {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: 0 2px 0 6px;
+  border: 1.5px solid var(--rail-print, #ece9e2);
+  font-family: var(--kys-face-print);
+  font-size: 14px;
+  color: inherit;
+  background: none;
+}
+.kys-rail .kys-strip-end > button:last-child:not(.kys-strip-key):hover {
+  background: color-mix(in srgb, var(--rail-wash, #ece9e2) 12%, transparent);
+}
+
+/* -- Less room (`useStripFit`): a name goes, then the spacing, then the switches into a menu -- */
+
+.kys-rail.is-top:is([data-step='1'], [data-step='2']) :is(.kys-strip-name, .kys-strip-more) {
+  display: none;
+}
+.kys-rail.is-top[data-step='2'] .kys-strip-key {
+  gap: 6px;
+  padding-inline: 5px;
+  letter-spacing: 0.03em;
+}
+.kys-rail.is-top[data-step='2'] .kys-strip-end {
+  padding-left: 0;
+}
+.kys-rail.is-top[data-step='2'] .kys-strip-rule {
+  margin: 0 2px;
+}
+.kys-rail.is-foot:is([data-step='1'], [data-step='2']) .kys-rail-zoom .kys-strip-name {
+  display: none;
+}
+
+/* -- The zoom and the search ----------------------------------------------- */
+
+.kys-rail-zoom {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  padding-left: 12px;
+}
+.kys-zoom-step {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+}
+.kys-zoom-step:hover:enabled {
+  background: color-mix(in srgb, var(--rail-wash, #ece9e2) 10%, transparent);
+}
+.kys-zoom-step:disabled {
+  opacity: 0.4;
+}
+.kys-zoom-read,
+.kys-rail-find input {
+  height: 28px;
+  border: 0;
+  border-radius: 5px;
+  font-family: var(--kys-face-value);
+  font-size: 13px;
+  color: var(--rail-well-ink);
+  background: var(--rail-well);
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 0.8),
+    inset 0 0 0 1px color-mix(in srgb, var(--kys-lamp) 10%, transparent);
+}
+.kys-zoom-read {
+  min-width: 50px;
+  padding: 0 8px;
+  text-align: center;
+}
+:is(.kys-zoom-read, .kys-rail-find input):hover {
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 0.8),
+    inset 0 0 0 1px color-mix(in srgb, var(--kys-lamp) 28%, transparent);
+}
+.kys-rail .kys-rail-find {
+  flex: 0 1 210px;
+  min-width: 182px;
+  margin-left: 8px;
+}
+/* With no zoom (over the signal diagram) it is still at the strip's end. */
+.kys-rail .kys-settings + .kys-rail-find {
+  margin-left: auto;
+}
+.kys-rail-find input {
+  caret-color: var(--rail-well-ink);
+}
+.kys-rail-find input::placeholder {
+  color: var(--rail-well-quiet);
+}
+.kys-rail-find input:placeholder-shown {
+  text-overflow: ellipsis;
+}
+.kys-rail-find input:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 0.8),
+    inset 0 0 0 1.5px var(--rail-well-ink),
+    0 0 12px -2px color-mix(in srgb, var(--kys-lamp) 55%, transparent);
+}
+.kys-rail-find > svg {
+  color: var(--rail-well-quiet);
+}
+.kys-find-key {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  font-family: var(--kys-face-value);
+  font-size: 12px;
+  color: var(--rail-well-quiet);
+  background: #231c13;
+  pointer-events: none;
+}
+.kys-rail-find:focus-within .kys-find-key {
+  display: none;
+}
+
+/* A finger needs a bigger target than a pointer. */
+@media (pointer: coarse) {
+  .kys-rail {
+    min-height: 48px;
+  }
+  .kys-rail :is(.kys-strip-key, .kys-zoom-step, .kys-zoom-read, .kys-rail-find input),
+  .kys-rail .kys-strip-end > button:last-child:not(.kys-strip-key) {
+    min-height: 44px;
+  }
+  .kys-rail :is(.kys-strip-key.is-square, .kys-zoom-step) {
+    min-width: 40px;
+  }
+  .kys-rail .kys-strip-end > button:last-child:not(.kys-strip-key) {
+    width: 44px;
+  }
+}
+/* On a phone the search takes a line of its own under the menu and the zoom. */
+@media (max-width: 639px) {
+  .kys-rail.is-foot {
+    flex-wrap: wrap;
+    gap: 4px 2px;
+    padding-block: 4px 8px;
+  }
+  .kys-rail .kys-rail-find {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * The small controls over and under the faceplate: the help buttons, the panel switches and the MIDI status.
+ * The small controls over and under the faceplate: the help buttons and the MIDI status.
  *
  * Transliterated from the prototype file `prototype/src/App.jsx` (decision D3), where they were defined inline.
  */
@@ -67,64 +67,6 @@ export function HelpButton({
         </dl>
       </DialogContent>
     </Dialog>
-  );
-}
-
-/**
- * The three looks a panel switch can have. `start` is the one button that begins something rather than toggling
- * a view, so it is in the blue-green of what to do next even when it is off. A switch that is on is lit, in amber.
- */
-const TONES = {
-  start: [
-    'border-(--kys-guide-rim) bg-(--kys-guide) text-(--kys-guide-ink)',
-    'border-(--kys-guide-rim) bg-(--kys-surface) text-(--kys-guide-text) hover:bg-(--kys-guide) hover:text-(--kys-guide-ink)',
-  ],
-  view: [
-    'border-(--kys-accent) bg-(--kys-accent) text-(--kys-accent-ink)',
-    'border-(--kys-line) bg-(--kys-surface) text-(--kys-muted) hover:text-(--kys-text)',
-  ],
-  quiet: [
-    'border-(--kys-line) bg-(--kys-surface) text-(--kys-text) hover:border-(--kys-muted)',
-    'border-(--kys-line) bg-(--kys-surface) text-(--kys-muted) hover:text-(--kys-text)',
-  ],
-} as const;
-
-/**
- * One of the switches over the faceplate. The full row of them needs about 1070px, so under `xl` each falls back
- * to a shorter label; the full wording stays in the tooltip and in the accessible name at every width, and each
- * short label is a substring of the long one so speaking the visible text still works.
- */
-export function PanelSwitch({
-  label,
-  short,
-  title,
-  on,
-  tone = 'view',
-  fitted = false,
-  onClick,
-}: {
-  label: string;
-  short: string;
-  /** Its short name is chosen by the rail it sits on (`data-fit`, see `useTopFit`), not by the screen's width. */
-  fitted?: boolean;
-  title: string;
-  on: boolean;
-  tone?: keyof typeof TONES;
-  onClick: () => void;
-}) {
-  const [onCls, offCls] = TONES[tone];
-  return (
-    <button
-      type="button"
-      aria-pressed={on}
-      aria-label={label}
-      title={title}
-      onClick={onClick}
-      className={`rounded-md border px-2 py-1.5 font-semibold sm:px-2.5 ${on ? onCls : offCls}`}
-    >
-      <span className={fitted ? 'kys-name-short' : 'xl:hidden'}>{short}</span>
-      <span className={fitted ? 'kys-name-long' : 'hidden xl:inline'}>{label}</span>
-    </button>
   );
 }
 
