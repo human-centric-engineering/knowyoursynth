@@ -10,6 +10,9 @@ This page is the design (t-407), built in t-408. Where the build differs from it
 **Sign-off:** the owner signed it off as written on 2026-12-10: four to six main controls, the full panel remembered per
 browser, landscape chosen by height, and the proposed lists.
 
+**Redrawn** in `f-phone-look` (§69): the same things on it, in the new look. **In the new look** below is how it is
+drawn now, and holds where a size or a colour in the design differs from it. The pictures here are the design's mocks.
+
 ## What it is, and what it is not
 
 - **A view of the synth page, not a page of its own.** `SynthPage` holds the same state either way: the patch, its
@@ -92,7 +95,7 @@ From the top:
 
 ![The Jupiter-8: faders drawn on their own, and a patch's Make it yours](./phone-player/portrait-faders.png)
 
-**Landscape, 844 × 390.** One header row carries the name, the patch picker, Play and Full panel (with the panel
+**Landscape, 844 × 390** (as designed; **In the new look** has it as drawn now). One header row carries the name, the patch picker, Play and Full panel (with the panel
 picture shrunk into the button). Under it the tray lays the six controls in one row, with Make it yours (or the
 lesson's step card) beside it. The keys take the rest of the height and show about two and a half octaves. The bar's
 four buttons are icons at the header's left (not drawn in the mock). The tray is one row in landscape whatever the
@@ -260,7 +263,79 @@ view, the tray mode in `components/app/panel/parts.tsx` (`PanelCtx.tray`), and `
   observers (`useKeepCentre`, `useStripFit`, `useFitPanel`, which take the view as a key so they watch the panel
   again when it comes back), the keyboard's window listeners, and the videos and links section's read of its links,
   one request the visitor does not see. None starts audio, a worklet or MIDI, asks a permission or writes storage.
-- **In landscape the panel picture is left out**; the full panel is the header's button.
+- **In landscape the panel picture was left out** until `f-phone-look`, which has it beside the tray.
+
+## In the new look (`f-phone-look`)
+
+The owner's ruling, 2026-12-10, holds: the bar is Library, Lesson, Inspector and Tutor, and there is no sequencer, no
+panel view and no Find a control here, though the new boards draw them. One thing opens the sequencer on a phone, as it
+did: a shared pattern's page, in a sheet.
+
+All of it is in `components/app/phone-player/phone.css`: the player, the bar, the sheets' sizes and the first paint's
+query. `phone-css.test.ts` adds up its rows, and `synth-page-phone-player.test.tsx` checks what is pressed.
+
+**Rules**
+
+- **44 px at least** for what is pressed, by whichever is larger of its box and its `::after` (the mod wheel's lamp and a
+  field's help are drawn small). Not the piano's keys, nor the sequencer's steps in height alone.
+- **Nothing is wider than the window**, from 320 px. A row gives way inside itself: the synth's name takes two lines, a
+  long lesson's steps scroll in their strip.
+- **By the window's size**, never the kind of pointer.
+- **Clear of the notch and the home bar.** The `(panel)` layout sets `viewport-fit: cover`, `site.css` (which all of its
+  pages load) keeps the phone's insets as `--kys-safe-t`, `-r`, `-b` and `-l`, and that layout's frame,
+  `.kys-panel-frame`, pads by them under 1024 px. The cookie banner, outside the frame, does too. Read those, not
+  `env()`: a check can set them on `:root`.
+
+**Upright, from the top**
+
+1. **One header, 56 px:** the mark (home), the synth's name as its picker, its star when signed in, About, **Full
+   panel** and the site's round menu. The site's own header is hidden here, as it is over the full player, and its
+   pages, the account and the theme are in that menu (`SiteMenu` with `home`). Under 360 px Full panel is its sign
+   alone, as it is under 375 px with a star. The mark gives way to the name under 375 px, or under 430 px with a star.
+   A name with a word of ten letters or more (Subharmonicon) is set smaller, so the word is not broken.
+2. **The panel's picture**, at most 140 px tall, on a band of the stage's colour. A main control is ringed as a lesson
+   rings one (`MarkCircle`), or round its slot where it is a fader (`MarkRect`).
+3. **The patch and Play.** A shared patch's or pattern's strip comes under them, so what the link was sent for can be
+   played without scrolling.
+4. **The tray**, on the faceplate. A cell has its name on top, a button for the Inspector, with its module's sign or, in
+   a lesson, its number (`kys-card-num`); the control; and its value in the readout's face. The panel's printed
+   name is left out of the drawing (`ControlLabel` draws none in the tray): the cell's name says it. A switch of more
+   than two positions is two across. A readout is never cut: it takes more lines, and has the room of the longest the
+   control can show (`longestValue`), so nothing moves as it is turned.
+5. **Make it yours**, with its chips.
+6. **The keys** (`Keyboard` with `deck="phone"`): octave and Hold as the Play deck draws them, the wheels, and the strip
+   that scrolls the keys. The strip is 44 px to the finger and drawn thinner.
+7. **The bar**, which the full panel under 1024 px has too.
+
+In a window under 700 px tall the keys are shorter. Under 480 px (a page zoomed to 200%) they scroll with the page, so
+they do not cover it.
+
+**On its side** (640 to 1023 px wide, under 480 px tall), all of it on screen at 740 × 360:
+
+- **One row, 50 px:** the synth's name, the patch and Play, then About, Full panel (its sign alone under 780 px) and the
+  site's menu.
+- **The panel beside the tray.** The picture has a quarter of the width, on its stage. The tray is one row that scrolls
+  sideways, its title and Undo standing at its left. Names are in narrower letters, without the module's sign. A cell is
+  as wide as its longest readout, over two lines by a knob. A chip's control says "This patch's" with no line of its own.
+- **The keys** under both, with the octave and Hold at their right. They take the height that is left, 142 px at least.
+- **The bar** is a rail down the left, 62 px and the notch.
+- **A lesson's step** takes the picture's place and the height of the keys too, so its words have room. They scroll
+  inside it, over Back, Replay changes and Next step.
+- **A shared strip and Make it yours** are under the keys, a scroll away. The strip is after the tray in the page's order
+  too, for the Tab key; upright it is before it.
+
+Turning the phone changes the stylesheet's layout and nothing else: `PhonePlayer` is not mounted again, so the patch, Hold,
+the lesson's step, the tray and an open sheet stay as they were.
+
+**A lesson's step** has its strip of steps, its place in the lesson and its title in the faceplate's colours, then the
+words, then Back, Replay changes and Next step. A digit in the strip is in the face's quiet ink, which reads 4.5:1 on
+every face; its ring keeps the module's colour, which is held to 3:1.
+
+**The gradients** (`PanelDefs`) are drawn once, in the first element of the player. A gradient's id is found by the first
+element that has it, and one inside a hidden picture paints nothing: a tray's knobs lost their silver that way.
+
+**Sheets** open, close and give focus back as they did. Their handle is a finger high, over the title's row. The
+sequencer's puts its readouts in columns and four steps to a row on a narrow phone, eight on a wider one.
 
 ## What t-408 builds, in brief
 

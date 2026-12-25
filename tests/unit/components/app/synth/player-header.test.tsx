@@ -172,6 +172,12 @@ describe('the site’s menu', () => {
     expect(items()).toContain('Cookie Preferences');
   });
 
+  it('leads home too on the phone player, whose row has no mark on the smallest phones', () => {
+    header({ site: <SiteMenu name={null} signInHref="/login" home /> });
+    openMenu(SITE);
+    expect(screen.getByRole('menuitem', { name: 'Home' }).getAttribute('href')).toBe('/');
+  });
+
   it('has the account of someone signed in, by their initials', () => {
     auth.user = ADA;
     header();

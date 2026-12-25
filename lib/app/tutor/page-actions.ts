@@ -356,6 +356,7 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
     names: [
       'Account, theme and site',
       /, home$/,
+      'Home',
       'Synths',
       'Learn',
       'Databank',

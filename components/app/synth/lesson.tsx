@@ -411,17 +411,17 @@ function StepCarousel({
   return (
     <div>
       <nav aria-label="Steps" className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-        <div className="flex max-w-full items-center rounded-md border border-(--kys-line) p-0.5">
+        <div className="flex max-w-full items-center rounded-md border border-(--kys-line)">
           <button
             type="button"
             onClick={() => go(view - 1)}
             disabled={view === 0}
             aria-label="Previous step"
-            className="h-7 w-7 shrink-0 rounded text-(--kys-muted) enabled:hover:text-(--kys-text) disabled:opacity-40"
+            className="h-11 w-11 shrink-0 rounded text-lg text-(--kys-muted) enabled:hover:text-(--kys-text) disabled:opacity-40"
           >
             ‹
           </button>
-          <ol className="flex min-w-0 items-center gap-0.5 overflow-x-auto">
+          <ol className="flex min-w-0 items-center overflow-x-auto">
             {steps.map((st, i) => {
               const m = moduleOf(st.module);
               const on = i === view && !starting;
@@ -434,17 +434,14 @@ function StepCarousel({
                     aria-current={on ? 'step' : undefined}
                     aria-label={`Step ${i + 1}: ${st.title}`}
                     title={st.title}
-                    className={`relative flex h-7 w-7 items-center justify-center rounded font-mono text-xs font-semibold ${on ? '' : todo ? 'text-(--kys-faint) hover:text-(--kys-muted)' : 'text-(--kys-muted) hover:text-(--kys-text)'}`}
-                    style={on ? { background: m.tone, color: m.ink } : undefined}
+                    className={`relative flex h-11 w-11 items-center justify-center rounded font-mono text-[13px] font-semibold ${on ? 'bg-(--kys-guide-wash) text-(--kys-guide-text)' : todo ? 'text-(--kys-faint) hover:text-(--kys-muted)' : 'text-(--kys-muted) hover:text-(--kys-text)'}`}
                   >
                     {i + 1}
-                    {!on && (
-                      <span
-                        aria-hidden="true"
-                        className={`absolute inset-x-2 bottom-0.5 h-0.5 rounded-full ${todo ? 'opacity-40' : ''}`}
-                        style={{ background: m.tone }}
-                      />
-                    )}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-2.5 bottom-1.5 h-0.5 rounded-full ${todo ? 'opacity-40' : ''}`}
+                      style={{ background: m.tone }}
+                    />
                   </button>
                 </li>
               );
@@ -456,7 +453,7 @@ function StepCarousel({
             onClick={() => go(starting ? view : view + 1, 'next')}
             disabled={view === n - 1 && !starting}
             aria-label="Next step"
-            className="h-7 w-7 shrink-0 rounded text-(--kys-muted) enabled:hover:text-(--kys-text) disabled:opacity-40"
+            className="h-11 w-11 shrink-0 rounded text-lg text-(--kys-muted) enabled:hover:text-(--kys-text) disabled:opacity-40"
           >
             ›
           </button>
@@ -497,12 +494,7 @@ function StepCarousel({
                   title={walking ? undefined : 'Set the panel to this step'}
                   className="flex w-full items-start gap-3 text-left"
                 >
-                  <span
-                    className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold"
-                    style={{ background: m.tone, color: m.ink }}
-                  >
-                    {i + 1}
-                  </span>
+                  <span className="kys-card-num mt-0.5">{i + 1}</span>
                   <span className="min-w-0">
                     <span className="block leading-snug font-semibold">{s.title}</span>
                     <span className="kys-label" style={{ color: m.text }}>
@@ -676,7 +668,7 @@ export function Lesson({
     'rounded-md border border-(--kys-line) px-3 py-1.5 text-sm text-(--kys-muted) enabled:hover:text-(--kys-text) disabled:opacity-40';
 
   return (
-    <article aria-labelledby="lesson-h" className="flex flex-col gap-5">
+    <article aria-labelledby="lesson-h" className="kys-lesson-sheet flex flex-col gap-5">
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="kys-label text-(--kys-guide-text)">{preset.tags[0]}</span>

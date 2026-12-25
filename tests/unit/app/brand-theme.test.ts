@@ -165,6 +165,8 @@ describe('one job each', () => {
   const sheets = [
     'components/app/synth/synth.css',
     'components/app/synth/panel-strips.css',
+    'components/app/phone-player/phone.css',
+    'components/app/ui/ui.css',
     'components/app/learn/learn.css',
   ]
     .map((f) => readFileSync(join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''))
@@ -188,14 +190,14 @@ describe('one job each', () => {
   });
 
   it('draws a lesson number and the main button in the guide colour', () => {
-    for (const selector of [
-      '.kys-card-num',
-      '.kys-step-btn.is-primary',
-      '.kys-phone-btn.is-main',
-    ]) {
+    for (const selector of ['.kys-card-num', '.kys-step-btn.is-primary']) {
       expect(rule(selector), selector).toContain('background: var(--kys-guide)');
       expect(rule(selector), selector).toContain('color: var(--kys-guide-ink)');
     }
+    // The shared button, which the phone player's Next step is too.
+    const button = rule("[data-surface='consumer'] .ui-btn.ui-btn-default");
+    expect(button).toContain('background: var(--ui-on, var(--kys-guide))');
+    expect(button).toContain('color: var(--ui-on-ink, var(--kys-guide-ink))');
     expect(css).toContain('--color-primary: var(--kys-guide)');
     expect(css).toContain('--color-ring: var(--kys-guide-text)');
   });

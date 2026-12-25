@@ -107,7 +107,8 @@ export function BottomSheet({
     onPointerMove: onMove,
     onPointerUp: onUp,
     onPointerCancel: onCancel,
-    className: 'flex h-6 w-full touch-none items-center justify-center',
+    // A finger's height: it runs on behind the title, which lets a press through to it.
+    className: '-mb-7 flex h-14 w-full shrink-0 touch-none justify-center rounded-t-2xl pt-2.5',
   };
 
   return (
@@ -119,7 +120,7 @@ export function BottomSheet({
           aria-describedby={undefined}
           data-kys-sheet={docked ? 'docked' : 'modal'}
           data-snap={docked ? snap : 'full'}
-          className={`kys-synth fixed inset-x-0 bottom-0 z-50 flex flex-col rounded-t-2xl border-t border-(--kys-line) bg-(--kys-ground) pb-[env(safe-area-inset-bottom)] text-(--kys-text) shadow-2xl transition-[height] outline-none`}
+          className={`kys-synth fixed inset-x-0 bottom-0 z-50 flex flex-col rounded-t-2xl border-t border-(--kys-line) bg-(--kys-ground) pb-(--kys-safe-b) text-(--kys-text) shadow-2xl transition-[height] outline-none`}
           style={{ height, transform: pull ? `translateY(${pull}px)` : undefined }}
           // Docked: a press on the page is the panel being used, and Escape there (dropping a cable) is the panel's.
           // Radix goes by React's tree, where what a `KeptSlot` holds is the page's and not the sheet's. React only makes
@@ -179,11 +180,11 @@ export function BottomSheet({
           ) : (
             <div {...handleProps}>{handle}</div>
           )}
-          <div className="flex items-center justify-between gap-3 px-4 pb-2">
-            <Dialog.Title className="kys-label text-(--kys-muted)">{title}</Dialog.Title>
+          <div className="pointer-events-none relative flex items-center justify-between gap-3 px-4 pb-2">
+            <Dialog.Title className="kys-title">{title}</Dialog.Title>
             <Dialog.Close
               aria-label={`Close ${title}`}
-              className="kys-label flex h-11 min-w-11 items-center justify-center rounded-md border border-(--kys-line) px-3 text-(--kys-muted) hover:text-(--kys-text)"
+              className="pointer-events-auto flex h-11 min-w-11 items-center justify-center rounded-md bg-(--kys-raised) px-3.5 text-sm font-semibold inset-ring inset-ring-(--kys-line) hover:inset-ring-(--kys-edge)"
             >
               Close
             </Dialog.Close>

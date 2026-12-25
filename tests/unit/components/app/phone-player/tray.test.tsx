@@ -12,11 +12,18 @@
 
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { Tray, trayKind, segmentOptions, MAX_SEGMENTS } from '@/components/app/phone-player/tray';
+import {
+  Tray,
+  trayKind,
+  segmentOptions,
+  longestValue,
+  MAX_SEGMENTS,
+} from '@/components/app/phone-player/tray';
 import { Knob, type PanelCtx } from '@/components/app/panel/parts';
 import { trayCells } from '@/components/app/phone-player/phone-player';
 import { getSynthDef, SYNTH_DEFS } from '@/lib/app/synths/defs';
 import type { Control, KnobControl, SynthDef } from '@/lib/app/synths/contract';
+import { formatValue } from '@/lib/app/synths/lib/patch';
 
 const IDENTITY = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
 beforeAll(() => {
@@ -123,6 +130,40 @@ describe('a fader in the tray', () => {
     const hit = screen.getByRole('slider', { name: /FILTER FREQUENCY/ });
     // The cap's box: about the cap's size, not the 200-unit slot.
     expect(Number(hit.getAttribute('height'))).toBeLessThan(80);
+  });
+});
+
+describe('a readout in the tray', () => {
+  const easel = getSynthDef('buchla-easel')!;
+
+  it('is whole, over the room of the longest the control can show', () => {
+    tray(easel, [easel.mainControls![0]]);
+    const c = easel.controls.find((x) => x.id === easel.mainControls![0])!;
+    const value = document.querySelector('.kys-tray-value')!;
+    expect(value.textContent).toBe(formatValue(c, easel.init[c.id], easel.init));
+    const room = value.getAttribute('data-longest')!;
+    expect(room.length).toBeGreaterThanOrEqual(value.textContent.length);
+    const cell = value.closest('li')!;
+    expect(Number(cell.style.getPropertyValue('--chars'))).toBe(room.length);
+  });
+
+  it('knows a switch’s longest position, and a knob’s longest reading at a value it can have', () => {
+    const wave = getSynthDef('tb-303')!;
+    const c = wave.controls.find((x) => x.id === 'osc.wave')!;
+    const labels = c.kind === 'enum' ? c.options.map((o) => formatValue(c, o.v)) : [];
+    expect(longestValue(wave, c).length).toBe(Math.max(...labels.map((l) => l.length)));
+    const cutoff = modelD.controls.find((x) => x.id === 'filter.cutoff')!;
+    expect(longestValue(modelD, cutoff)).toMatch(/ Hz$/);
+  });
+
+  it('is clear of a fader’s slot: one that runs far past its travel is drawn no longer than its cell', () => {
+    tray(easel, [easel.mainControls![0]]);
+    const svg = document.querySelector('.kys-tray-svg')!;
+    const [, top, , height] = svg.getAttribute('viewBox')!.split(' ').map(Number);
+    const slot = svg.querySelector('rect[rx="7"]')!;
+    const from = Number(slot.getAttribute('y'));
+    expect(from).toBeGreaterThan(top);
+    expect(from + Number(slot.getAttribute('height'))).toBeLessThan(top + height);
   });
 });
 

@@ -577,12 +577,13 @@
     line-height: 1.3;
     color: var(--kys-text);
   }
-  .kys-deck-value {
-    font-family: var(--kys-face-value);
-    font-size: 13px;
-    color: var(--kys-accent-text);
-  }
-
+}
+.kys-deck-value {
+  font-family: var(--kys-face-value);
+  font-size: 13px;
+  color: var(--kys-accent-text);
+}
+@media (min-width: 1024px) {
   .kys-deck-octave {
     display: flex;
     flex: none;
@@ -596,50 +597,55 @@
     min-width: 28px;
     text-align: center;
   }
-  .kys-deck-cap,
-  .kys-tray-switch {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 40px;
-    padding: 0 14px;
-    border-radius: 7px;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1;
-    white-space: nowrap;
-    color: var(--kys-text);
-    background: var(--kys-raised);
-    box-shadow:
-      inset 0 1px 0 var(--kys-hi),
-      inset 0 0 0 1px var(--kys-line),
-      0 1px 0 var(--kys-lo);
-  }
-  .kys-deck-cap {
-    min-height: 34px;
-  }
-  .kys-deck-cap.is-square {
-    width: 32px;
-    min-height: 32px;
-    padding: 0;
-  }
-  :is(.kys-deck-cap, .kys-tray-switch):hover:enabled {
-    box-shadow:
-      inset 0 1px 0 var(--kys-hi),
-      inset 0 0 0 1px var(--kys-edge),
-      0 1px 0 var(--kys-lo);
-  }
-  :is(.kys-deck-cap, .kys-tray-switch)[aria-pressed='true'] {
-    background: var(--kys-desk);
-    box-shadow:
-      var(--kys-sink),
-      inset 0 0 0 1px var(--kys-edge);
-  }
-  .kys-deck-cap:disabled {
-    color: var(--kys-faint);
-  }
+}
+
+/* The deck's caps, their lamp and the keys are the phone player's too (`f-phone-look`), so they are at every width. */
+.kys-deck-cap,
+.kys-tray-switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--kys-text);
+  background: var(--kys-raised);
+  box-shadow:
+    inset 0 1px 0 var(--kys-hi),
+    inset 0 0 0 1px var(--kys-line),
+    0 1px 0 var(--kys-lo);
+}
+.kys-deck-cap {
+  min-height: 34px;
+}
+.kys-deck-cap.is-square {
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+}
+:is(.kys-deck-cap, .kys-tray-switch):hover:enabled {
+  box-shadow:
+    inset 0 1px 0 var(--kys-hi),
+    inset 0 0 0 1px var(--kys-edge),
+    0 1px 0 var(--kys-lo);
+}
+:is(.kys-deck-cap, .kys-tray-switch)[aria-pressed='true'] {
+  background: var(--kys-desk);
+  box-shadow:
+    var(--kys-sink),
+    inset 0 0 0 1px var(--kys-edge);
+}
+.kys-deck-cap:disabled {
+  color: var(--kys-faint);
+}
+
+@media (min-width: 1024px) {
   .kys-dock :is(a, button, input, [role='slider']):focus-visible {
     outline: 2px solid var(--kys-guide-text);
     outline-offset: 1px;
@@ -648,22 +654,26 @@
   .kys-dock .kys-patpick-search input:focus-visible {
     outline: none;
   }
-  .kys-deck-led {
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #1a1510;
-    box-shadow:
-      inset 0 1px 1px rgb(0 0 0 / 0.7),
-      0 0 0 1px rgb(0 0 0 / 0.35);
-  }
-  [aria-pressed='true'] > .kys-deck-led {
-    background: radial-gradient(circle at 40% 35%, #fff0cf, var(--kys-lamp) 60%);
-    box-shadow:
-      0 0 0 1px rgb(120 60 0 / 0.55),
-      0 0 8px color-mix(in srgb, var(--kys-lamp) 85%, transparent);
-  }
+}
+
+.kys-deck-led {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1a1510;
+  box-shadow:
+    inset 0 1px 1px rgb(0 0 0 / 0.7),
+    0 0 0 1px rgb(0 0 0 / 0.35);
+}
+[aria-pressed='true'] > .kys-deck-led {
+  background: radial-gradient(circle at 40% 35%, #fff0cf, var(--kys-lamp) 60%);
+  box-shadow:
+    0 0 0 1px rgb(120 60 0 / 0.55),
+    0 0 8px color-mix(in srgb, var(--kys-lamp) 85%, transparent);
+}
+
+@media (min-width: 1024px) {
   .kys-deck-hint {
     font-size: 12.5px;
     line-height: 1.35;
@@ -702,55 +712,58 @@
     text-transform: none;
     color: var(--kys-text);
   }
+}
 
-  .kys-deck-keys {
-    position: relative;
-    display: flex;
-    height: var(--kys-keys-h, 156px);
-    overflow: hidden;
-    border-radius: 3px 3px 6px 6px;
-    touch-action: none;
-    user-select: none;
-  }
-  .kys-deck-white,
-  .kys-deck-black {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    font-family: var(--kys-face-value);
-    font-size: 12px;
-  }
-  .kys-deck-white {
-    gap: 2px;
-    width: 100%;
-    height: 100%;
-    padding-bottom: 8px;
-    border-right: 1px solid #8b9197;
-    border-radius: 0 0 4px 4px;
-    color: #4a5057;
-    background: #dfe3e6;
-  }
-  :root:not(.dark) .kys-deck-white {
-    border-color: #b6bbc0;
-    background: #fff;
-  }
-  .kys-deck-black {
-    position: absolute;
-    z-index: 10;
-    top: 0;
-    right: 0;
-    width: 62%;
-    height: 62%;
-    padding-bottom: 6px;
-    border-radius: 0 0 4px 4px;
-    color: #b9bec4;
-    background: #1a1d20;
-    box-shadow:
-      inset 0 -4px 0 #2b2f33,
-      0 2px 3px rgb(0 0 0 / 0.4);
-    translate: 50% 0;
-  }
+.kys-deck-keys {
+  position: relative;
+  display: flex;
+  height: var(--kys-keys-h, 156px);
+  overflow: hidden;
+  border-radius: 3px 3px 6px 6px;
+  touch-action: none;
+  user-select: none;
+}
+.kys-deck-white,
+.kys-deck-black {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  font-family: var(--kys-face-value);
+  font-size: 12px;
+}
+.kys-deck-white {
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding-bottom: 8px;
+  border-right: 1px solid #8b9197;
+  border-radius: 0 0 4px 4px;
+  color: #4a5057;
+  background: #dfe3e6;
+}
+:root:not(.dark) .kys-deck-white {
+  border-color: #b6bbc0;
+  background: #fff;
+}
+.kys-deck-black {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  right: 0;
+  width: 62%;
+  height: 62%;
+  padding-bottom: 6px;
+  border-radius: 0 0 4px 4px;
+  color: #b9bec4;
+  background: #1a1d20;
+  box-shadow:
+    inset 0 -4px 0 #2b2f33,
+    0 2px 3px rgb(0 0 0 / 0.4);
+  translate: 50% 0;
+}
+
+@media (min-width: 1024px) {
   .kys-framed .kys-dock :is(.kys-deck-white, .kys-deck-black).is-down {
     color: var(--kys-accent-ink);
     background: var(--kys-accent);
@@ -1139,7 +1152,8 @@
     height: 24px;
     font-size: 13px;
     font-weight: 700;
-    color: inherit;
+    /* Quiet ink, 4.5:1 on every face: a module's colour, and the faint ink, are held to 3:1. */
+    color: var(--kys-muted);
     background: none;
     box-shadow: inset 0 0 0 1.5px var(--kys-text);
   }

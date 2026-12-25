@@ -393,8 +393,10 @@ export interface KeyboardProps {
   /**
    * In the player's tray (`f-player-frame` t-455): the octave and Hold first, in a box, then the wheels, then taller keys.
    * `strip` is the same in one low line, for the sequencer's rack (`f-sequencer-tray` t-459), where the tray is the rack's.
+   * `phone` is the phone player's (`f-phone-look`): the deck's keys, 44 px wide, with the strip that scrolls them, and the
+   * octave and Hold in a line of their own.
    */
-  deck?: boolean | 'strip';
+  deck?: boolean | 'strip' | 'phone';
   /** Whether it has a Hold of its own. Not in the strip beside the arp's, which is the same one. */
   holds?: boolean;
 }
@@ -512,9 +514,11 @@ export function Keyboard({
       className={
         deck === 'strip'
           ? 'kys-deck-wheels'
-          : deck
-            ? 'kys-deck-box kys-deck-wheels'
-            : 'flex flex-col items-center gap-1'
+          : deck === 'phone'
+            ? 'kys-phone-wheels'
+            : deck
+              ? 'kys-deck-box kys-deck-wheels'
+              : 'flex flex-col items-center gap-1'
       }
     >
       <div className="flex items-stretch gap-3">
@@ -532,10 +536,13 @@ export function Keyboard({
     </div>
   );
   const keys = (
-    <div ref={scroller} className="kys-scroll min-w-0 flex-1 overflow-x-auto rounded-md">
+    <div
+      ref={scroller}
+      className={`kys-scroll min-w-0 flex-1 overflow-x-auto rounded-md ${deck === 'phone' ? 'kys-phone-scroller' : ''}`}
+    >
       <div
         className={
-          deck === 'strip' ? '' : deck ? 'min-w-[420px]' : 'min-w-[980px] lg:min-w-[620px]'
+          deck === 'strip' ? '' : deck === true ? 'min-w-[420px]' : 'min-w-[980px] lg:min-w-[620px]'
         }
       >
         {/* What a finger drags to scroll the keys, since a drag on the keys plays them. */}
@@ -543,7 +550,11 @@ export function Keyboard({
           aria-hidden="true"
           data-testid="key-scroll-strip"
           {...stripProps}
-          className="mb-1 flex h-7 cursor-grab touch-none items-center rounded-md border border-(--kys-line) bg-[repeating-linear-gradient(90deg,var(--kys-line)_0_1px,transparent_1px_10px)] select-none active:cursor-grabbing lg:hidden"
+          className={
+            deck === 'phone'
+              ? 'kys-phone-strip'
+              : 'mb-1 flex h-7 cursor-grab touch-none items-center rounded-md border border-(--kys-line) bg-[repeating-linear-gradient(90deg,var(--kys-line)_0_1px,transparent_1px_10px)] select-none active:cursor-grabbing lg:hidden'
+          }
         >
           <span className="kys-label sticky left-2 rounded bg-(--kys-surface) px-1.5 text-(--kys-faint)">
             Drag here to scroll the keys
@@ -571,7 +582,7 @@ export function Keyboard({
                       : `flex h-full w-full items-end justify-center rounded-b-[5px] border border-black/25 pb-1 font-mono text-[12px] ${on ? 'bg-(--kys-accent) text-(--kys-accent-ink)' : 'bg-[#f1efe9] text-black/60'}`
                   }
                 >
-                  {qLabel(n) || ''}
+                  {deck !== 'phone' && (qLabel(n) || '')}
                   {/* On the strip's narrow keys, only where no letter is. */}
                   {deck && (n - base) % 12 === 0 && !(deck === 'strip' && qLabel(n)) && (
                     <span>{noteName(n)}</span>
@@ -588,7 +599,7 @@ export function Keyboard({
                         : `absolute top-0 right-0 z-10 flex h-[60%] w-[62%] translate-x-1/2 items-end justify-center rounded-b-[4px] border border-black pb-1 font-mono text-[12px] ${active.includes(sharp) ? 'bg-(--kys-accent) text-(--kys-accent-ink)' : 'bg-[#16171a] text-white/60'}`
                     }
                   >
-                    {qLabel(sharp) || ''}
+                    {deck !== 'phone' && (qLabel(sharp) || '')}
                   </button>
                 )}
               </div>
@@ -651,6 +662,50 @@ export function Keyboard({
             </button>
           </PlayerTip>
         )}
+        {wheels}
+        {keys}
+      </div>
+    );
+  if (deck === 'phone')
+    return (
+      <div className="kys-phone-keyboard">
+        <div className="kys-phone-octave">
+          <button
+            type="button"
+            className="kys-deck-cap"
+            aria-label="Octave down"
+            disabled={octave <= OCTAVE_MIN}
+            onClick={() => onOctave(Math.max(OCTAVE_MIN, octave - 1))}
+          >
+            <ChevronLeft size={18} aria-hidden="true" />
+          </button>
+          <span className="kys-deck-value">{noteName(base)}</span>
+          <button
+            type="button"
+            className="kys-deck-cap"
+            aria-label="Octave up"
+            disabled={octave >= OCTAVE_MAX}
+            onClick={() => onOctave(Math.min(OCTAVE_MAX, octave + 1))}
+          >
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
+        </div>
+        <div className="kys-phone-hold">
+          {split != null && (
+            <span title="Hold a SPLIT button on the panel and press a key to move the split">
+              Split at {noteName(split)}
+            </span>
+          )}
+          <button
+            type="button"
+            aria-pressed={hold}
+            onClick={() => onHold(!hold)}
+            className="kys-deck-cap"
+          >
+            Hold notes
+            <span className="kys-deck-led" aria-hidden="true" />
+          </button>
+        </div>
         {wheels}
         {keys}
       </div>

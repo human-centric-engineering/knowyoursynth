@@ -28,7 +28,8 @@
  *   was tapped, and a lesson step scrolls its controls into the band above the sheet (`reveal.ts`). Each stays mounted
  *   while its sheet is closed (`kept.tsx`), so the tutor's answer keeps streaming and the step stays lit.
  *
- * The theme is in the header's round menu from `lg` up (`SiteMenu`), and in the site's own header below it.
+ * The theme is in the header's round menu (`SiteMenu`) from `lg` up and on the phone player, and in the site's own
+ * header between the two.
  */
 
 import { z } from 'zod';
@@ -112,10 +113,13 @@ import { stepFrom, stepMoves } from '@/lib/app/synths/lib/history';
 import {
   AudioWaveform,
   Columns4,
+  Library as LibraryIcon,
+  MessageCircle,
   Piano,
   Play,
   Redo2,
   RotateCcw,
+  ScanSearch,
   Undo2,
   Volume2,
   VolumeX,
@@ -377,11 +381,27 @@ type AudioState = 'off' | 'starting' | 'on' | 'error';
 
 /** The side regions, each a bottom sheet below `lg`. */
 type SheetId = 'library' | 'lesson' | 'inspector' | 'tutor' | 'sequencer';
-const SHEETS: [SheetId, string][] = [
-  ['library', 'Library'],
-  ['lesson', 'Lesson'],
-  ['inspector', 'Inspector'],
-  ['tutor', 'Tutor'],
+/** A lesson, a step at a time. */
+const StairsIcon = () => (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M3 20h4.5v-4.5H12V11h4.500V6.500H21" />
+  </svg>
+);
+const SHEETS: [SheetId, string, ReactNode][] = [
+  ['library', 'Library', <LibraryIcon key="library" size={20} aria-hidden="true" />],
+  ['lesson', 'Lesson', <StairsIcon key="lesson" />],
+  ['inspector', 'Inspector', <ScanSearch key="inspector" size={20} aria-hidden="true" />],
+  ['tutor', 'Tutor', <MessageCircle key="tutor" size={20} aria-hidden="true" />],
 ];
 /** The side of the panel the lesson card floats on, as stored. */
 const CardSideSchema = z.enum(['left', 'right']);
@@ -3914,7 +3934,7 @@ function Synth({
       }}
     />
   );
-  const keyboardAs = (deck: boolean | 'strip') => (
+  const keyboardAs = (deck: boolean | 'strip' | 'phone') => (
     <Keyboard
       deck={deck}
       // The arp's own Hold is beside the strip, and is this one.
@@ -4111,7 +4131,7 @@ function Synth({
       data-tour={(!small && tourOn && !blankMember) || undefined}
       className="kys-synth kys-framed mx-auto flex w-full max-w-[1720px] flex-col gap-5 px-4 pt-4 pb-10 sm:px-6"
     >
-      {small && sharedStrips}
+      {small && !(phoneView.shown === 'phone' && !blankMember) && sharedStrips}
 
       {/* The full panel: in the page from the first paint, and the one view left once the window and the stored
       choice are read, unless the phone player was chosen. Until then the CSS query hides it on a phone
@@ -4788,7 +4808,10 @@ function Synth({
           target={step == null ? target : null}
           cables={sess.cables}
           onChange={shownPick ? onPickedChange : panelChange}
-          picker={synthPickerAs('caption')}
+          heading={heading}
+          picker={synthPickerAs('title')}
+          site={<SiteMenu name={userName} image={userImage} signInHref={signInHref} home />}
+          strips={sharedStrips}
           onAbout={() => setAboutOpen(true)}
           onFullPanel={phoneView.toPanel}
           transport={
@@ -4797,7 +4820,7 @@ function Synth({
               {playButton}
             </>
           }
-          keyboard={keyboardAs(false)}
+          keyboard={keyboardAs('phone')}
           undo={undo}
           canUndo={canUndo}
           onInspect={inspectControl}
@@ -4812,9 +4835,10 @@ function Synth({
           <nav
             style={away}
             aria-label="Beside the panel"
-            className="sticky bottom-0 z-40 -mx-4 grid grid-cols-4 gap-1 border-t border-(--kys-line) bg-(--kys-ground) px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] sm:-mx-6"
+            className="kys-sheet-bar"
+            data-phone={(phoneView.shown === 'phone' && !blankMember) || undefined}
           >
-            {SHEETS.map(([id, label]) => (
+            {SHEETS.map(([id, label, icon]) => (
               <button
                 key={id}
                 type="button"
@@ -4823,8 +4847,8 @@ function Synth({
                 }}
                 aria-expanded={sheet === id}
                 onClick={() => openSheet(sheet === id ? null : id)}
-                className={`kys-label h-11 rounded-md ${sheet === id ? 'bg-(--kys-text) text-(--kys-ground)' : 'text-(--kys-muted) hover:text-(--kys-text)'}`}
               >
+                {icon}
                 {label}
               </button>
             ))}
