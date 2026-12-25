@@ -1052,7 +1052,7 @@ describe('the settings page and the player', () => {
     storeLocal('kys.view', { outline: true, long: false });
     window.history.replaceState(null, '', '/synths/model-d?sound=fat-bass');
     const player = render(
-      <SynthPage detail={detail} synths={[MODEL_D_SYNTH]} soundParam="fat-bass" />
+      <SynthPage detail={detail} synths={[MODEL_D_SYNTH]} viewParam={null} soundParam="fat-bass" />
     );
     await settle();
     expect(window.location.search).toBe('?view=outline');

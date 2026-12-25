@@ -29,11 +29,11 @@ import { contrast } from '@/components/app/synth/face-roles';
 import { LessonCard } from '@/components/app/synth/lesson-card';
 import { stepIds } from '@/components/app/synth/lesson';
 import { findStore, guideStore, highlightStore } from '@/components/app/synth/stores';
-import { SoundsFileSchema } from '@/lib/app/catalogue/data';
 import { START_STEP, defaultPatchSound } from '@/lib/app/synths/default-patch';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { layoutDef } from '@/lib/app/synths/lib/layout';
 import type { PatchCable, Preset, SynthDef } from '@/lib/app/synths/contract';
+import { seededPatches } from '@/tests/helpers/synth-detail';
 
 vi.mock('@/lib/auth/client', () => ({
   useSession: () => ({ data: null, isPending: false }),
@@ -48,14 +48,7 @@ const defOf = (id: string): SynthDef => {
 };
 /** Every lesson of a synth: its library's, and the Default patch's own. */
 const lessonsOf = (id: string, def: SynthDef): Preset[] => [
-  ...SoundsFileSchema.parse(
-    JSON.parse(
-      readFileSync(
-        join(process.cwd(), `prisma/seeds/app-knowyoursynth/data/sounds/${id}.json`),
-        'utf8'
-      )
-    )
-  ).sounds,
+  ...seededPatches(id),
   defaultPatchSound(def),
 ];
 

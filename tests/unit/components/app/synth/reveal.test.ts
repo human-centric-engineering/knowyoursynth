@@ -148,7 +148,7 @@ describe('revealInScroller (t-457)', () => {
     return { el, scrollBy };
   };
   const svg = svgWith({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });
-  const cutoff = cm['filter.cutoff'];
+  const cutoff = cm['filter.cutoff']!;
 
   it('scrolls the panel both ways to a control outside its room, with space for its ring', () => {
     const { el, scrollBy } = scrollerAt(0, 0, 400, cutoff.y - 20);

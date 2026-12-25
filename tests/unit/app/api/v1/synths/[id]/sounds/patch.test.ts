@@ -6,6 +6,7 @@
  * filtering is not run, so a row it answers with by mistake has to be refused by the rules on the row.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { z } from 'zod';
 import { GET } from '@/app/api/v1/synths/[id]/sounds/[slug]/route';
 import { FULL_CATALOGUE, getCatalogueScope, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
 import { PatternSchema } from '@/lib/app/sequencer/pattern';
@@ -56,8 +57,9 @@ const ask = (id = 'model-d', slug = row.slug, headers: Record<string, string> = 
   GET(createMockRequest({ url: `http://x/api/v1/synths/${id}/sounds/${slug}`, headers }), {
     params: Promise.resolve({ id, slug }),
   });
+const AnswerSchema = z.object({ data: z.record(z.string(), z.unknown()) });
 const patch = async () => {
-  const body = await parseJsonResponse<{ data: Record<string, unknown> }>(await ask());
+  const body = AnswerSchema.parse(await parseJsonResponse(await ask()));
   return body.data;
 };
 

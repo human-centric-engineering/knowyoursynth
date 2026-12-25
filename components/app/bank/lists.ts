@@ -115,7 +115,7 @@ export function browseLists(bank: Bank, appSynths: ReadonlySet<string>): BrowseL
       return {
         id: s.id,
         title: s.title,
-        when: s.year,
+        when: s.year ?? '',
         text: s.parts[0]?.text ?? '',
         sub: credit,
         tag: SONG_KIND[s.kind],

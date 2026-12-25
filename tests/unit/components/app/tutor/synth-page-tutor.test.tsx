@@ -690,8 +690,10 @@ describe('an offer, before it is taken (f-player-drawers t-463)', () => {
 
   it('lists the first six changes, and the rest when asked', async () => {
     // Eight knobs, each to its other end.
-    const knobs = def.controls.filter(
-      (c) => c.type === 'knob' && c.kind === 'cont' && c.min !== undefined && c.max !== undefined
+    const knobs = def.controls.flatMap((c) =>
+      c.type === 'knob' && c.kind === 'cont' && c.min !== undefined && c.max !== undefined
+        ? [{ id: c.id, min: c.min, max: c.max }]
+        : []
     );
     const set = Object.fromEntries(
       knobs.slice(0, 8).map((c) => [c.id, def.init[c.id] === c.max ? c.min : c.max])

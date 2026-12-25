@@ -213,7 +213,7 @@ function toFavourite(f: Favourite, synths: Synths): MyFavourite {
 const toCard = (s: CatalogueSynth): CardSynth => ({
   name: s.name,
   maker: s.maker,
-  year: s.year,
+  year: String(s.year),
   kind: s.kind,
   text: s.heritage,
   state: 'plays',

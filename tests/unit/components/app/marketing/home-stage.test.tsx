@@ -10,6 +10,7 @@ import { expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 import { HomeStage } from '@/components/app/marketing/home-stage';
+import type { LoadedPatch } from '@/components/app/play/patch-player';
 import { focusStore } from '@/components/app/synth/stores';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { presetState } from '@/lib/app/synths/lib/patch';
@@ -17,7 +18,13 @@ import { panelSize } from '@/lib/app/synths/panel-size';
 
 const def = getSynthDef('model-d')!;
 const start = presetState(def, null);
-const on = { def, panel: start, tune: { phrase: null as never, pattern: null }, fx: null };
+const on: LoadedPatch = {
+  ref: { kind: 'library', synthId: 'model-d', id: 'fat-bass' },
+  def,
+  panel: start,
+  tune: { phrase: null as never, pattern: null },
+  fx: null,
+};
 
 const show = (over: Partial<Parameters<typeof HomeStage>[0]> = {}) => {
   const turn = vi.fn();

@@ -25,8 +25,11 @@ const step = (why: string, more: Partial<PresetStep> = {}): PresetStep => ({
   ...more,
 });
 /** A control's name and value as the panel prints them. */
-const said = (id: string, v: number | string | boolean) =>
-  `${displayName(def, cm[id])} ${formatValue(cm[id], v)}`;
+const said = (id: string, v: number | string | boolean) => {
+  const c = cm[id];
+  if (!c) throw new Error(`${id} is not a control`);
+  return `${displayName(def, c)} ${formatValue(c, v)}`;
+};
 
 describe('stepNotes', () => {
   it('puts what a line says of a control under that control, and the rest in the text', () => {

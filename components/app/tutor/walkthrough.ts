@@ -125,7 +125,9 @@ export function guideLight(
 export function offerWalkthrough(
   def: SynthDef,
   { changes, cables }: ReturnType<typeof offered>
-): Walkthrough {
+): Walkthrough | undefined {
+  // Every definition in the app has a version; without one, nothing could be matched to the page (`isFor`).
+  if (def.version === undefined) return undefined;
   const none = { controls: [], jacks: [], sections: [], cables: [] };
   return {
     synthId: def.id,

@@ -73,7 +73,7 @@ describe('playTune', () => {
     const crave = getSynthDef('crave')!;
     const at = presetState(crave, null);
     playTune(crave, at, { phrase: { ...phrase, bpm: 1 }, pattern: null }, engine);
-    expect(last('phrase')?.phrase.bpm).toBeGreaterThan(1);
+    expect(last('phrase')?.phrase?.bpm).toBeGreaterThan(1);
   });
 
   it('stops nothing where the panel can’t be worked out', () => {
