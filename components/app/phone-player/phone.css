@@ -5,20 +5,6 @@
  * nothing here is wider than the window. What can be pressed is 44 px at least.
  */
 
-/* What a phone keeps for its notch and its home bar. Nothing on a screen without them. */
-:root {
-  --kys-safe-t: env(safe-area-inset-top, 0px);
-  --kys-safe-r: env(safe-area-inset-right, 0px);
-  --kys-safe-b: env(safe-area-inset-bottom, 0px);
-  --kys-safe-l: env(safe-area-inset-left, 0px);
-}
-
-@media (max-width: 1023px) {
-  .kys-frame {
-    padding: var(--kys-safe-t) var(--kys-safe-r) var(--kys-safe-b) var(--kys-safe-l);
-  }
-}
-
 /* The first paint, before the page has read the window and the stored choice: the full panel and the phone player's
 skeleton are both in the HTML, and this query (`PHONE_PLAYER_QUERY` in `rotate-prompt.tsx`: keep the two the same)
 shows one. Once the client has read both, the page mounts the chosen view alone and these classes are gone. */
@@ -413,10 +399,16 @@ shows one. Once the client has read both, the page mounts the chosen view alone 
   min-width: 0;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   overflow-wrap: break-word;
 }
-.kys-tray-num {
+/* In the line with the first word, so it stays by a name of two lines. */
+.kys-tray-name .kys-phone-sign {
+  display: inline-block;
+  margin-right: 5px;
+  vertical-align: -2px;
+}
+.kys-card-num.kys-tray-num {
   width: 22px;
   height: 22px;
 }
@@ -435,16 +427,26 @@ shows one. Once the client has read both, the page mounts the chosen view alone 
   height: 46px;
   margin-block: 19px;
 }
+/* The whole readout, over more lines where one is not enough. It has the room of the longest it can say from the start
+(`data-longest`, laid under it and not seen), so nothing moves as the control is turned. */
 .kys-tray-value {
+  display: grid;
   max-width: 100%;
-  overflow: hidden;
   font-family: var(--kys-face-value);
   font-size: 12.5px;
   letter-spacing: -0.02em;
-  line-height: 1.5;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
   color: var(--kys-accent-text);
+}
+.kys-tray-value > span,
+.kys-tray-value::after {
+  grid-area: 1 / 1;
+}
+.kys-tray-value::after {
+  visibility: hidden;
+  content: attr(data-longest);
 }
 .kys-tray-own {
   font-size: 12px;
@@ -846,30 +848,60 @@ sideways; the keys under them; and the bar down the left. All of it is on screen
     padding-right: 8px;
     scrollbar-width: none;
   }
+  /* As wide as the longest readout it can show (`--chars` figures of 6.6 px), or two lines of it by a knob, which is
+  shorter than a fader and leaves the room. */
   .kys-tray-cell {
-    flex: 1 0 74px;
-    max-width: 132px;
+    --cell: 74px;
+    --says: min(calc(var(--chars, 0) * 6.6px + 8px), 146px);
+    flex: 1 0 max(var(--cell), var(--says));
+    max-width: max(132px, var(--says));
     padding-bottom: 2px;
   }
   .kys-tray-cell:has(.kys-tray-num) {
-    flex-basis: 98px;
+    --cell: 98px;
   }
   .kys-tray-cell[data-kind='segments'] {
-    flex-basis: 116px;
+    --cell: 116px;
   }
   .kys-tray-cell[data-kind='dropdown'] {
-    flex-basis: 120px;
+    --cell: 120px;
+  }
+  .kys-tray-cell[data-kind='fader'] {
+    --says: calc(var(--chars, 0) * 6.6px + 8px);
+  }
+  /* A chip's control says whose it is without a line more, which would push the keys off the screen: beside a fader,
+  and in the place of a switch's readout, which its lit position says too. */
+  .kys-tray-cell[data-own][data-kind='fader'] {
+    --cell: 140px;
+    max-width: max(140px, var(--says));
+  }
+  .kys-tray-cell[data-own][data-kind='fader'] > .kys-tray-own {
+    position: absolute;
+    top: 74px;
+    left: calc(50% + 27px);
+    width: 40px;
+  }
+  .kys-tray-cell[data-own][data-kind='segments'] > .kys-tray-value {
+    display: none;
   }
   /* Narrower letters, and no sign: a name has the cell to itself. */
   .kys-tray-name {
     font-stretch: 86%;
   }
-  .kys-tray-name > .kys-phone-sign {
+  .kys-tray-name > :last-child {
+    -webkit-line-clamp: 3;
+  }
+  .kys-tray-name .kys-phone-sign {
     display: none;
   }
   .kys-tray-value {
     font-size: 12px;
     letter-spacing: -0.05em;
+    line-height: 1.3;
+  }
+  .kys-tray-cell[data-kind='fader'] > .kys-tray-value {
+    line-height: 1.5;
+    white-space: nowrap;
   }
   .kys-tray-svg {
     width: 68px;

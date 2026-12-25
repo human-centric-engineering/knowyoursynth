@@ -32,13 +32,13 @@ export const metadata: Metadata = {
   description: BRAND.description,
 };
 
-/** To the edges of a phone's screen. The frame keeps clear of the notch and the home bar itself (`phone.css`). */
+/** To the edges of a phone's screen. The frame keeps clear of the notch and the home bar itself (`site.css`). */
 export const viewport: Viewport = { viewportFit: 'cover' };
 
 export default function PanelLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <MaintenanceWrapper>
-      <div className="kys-frame bg-background text-foreground flex min-h-screen flex-col">
+      <div className="kys-frame kys-panel-frame bg-background text-foreground flex min-h-screen flex-col">
         <SiteHeader />
         <main className="flex flex-1 flex-col">{children}</main>
         <SiteFooter />

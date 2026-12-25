@@ -5,7 +5,8 @@
  * drawn large, three to a row in portrait and one row in landscape. Each has its name over it, the whole of it over
  * two lines, and its value under it. A knob or fader is the panel's own part (`Knob`, `Fader`) drawn alone in an SVG of
  * its own, so it looks as it does on the panel and turns with the panel's code, in its tray mode (`PanelCtx.tray`): the
- * tray scrolls with the page, so a swipe over it scrolls rather than turns, and its printed name is left out. Switches, rockers, buttons and selects are a row of labelled segments, or a dropdown past four positions.
+ * tray scrolls with the page, so a swipe over it scrolls rather than turns, and its printed name is left out. Switches,
+ * rockers, buttons and selects are a row of labelled segments, or a dropdown past four positions.
  */
 
 import type { CSSProperties, ReactNode } from 'react';
@@ -64,6 +65,32 @@ export function segmentOptions(
 const TRAY_FADER_LEN = 120;
 /** How far each side of its slot a fader is drawn, in view units: its cap's reach and its ticks. */
 const TRAY_FADER_SIDE = 40;
+/** How far its slot runs on past its travel at most, in view units: further, it would run into the readout and the name. */
+const TRAY_FADER_PAD = 12;
+
+const longest = new WeakMap<Control, string>();
+/**
+ * The longest readout a control can show, from readings across its range at the synth's first values. The tray keeps room
+ * for it, so a readout is whole and nothing moves as the control is turned.
+ */
+export function longestValue(def: SynthDef, c: Control): string {
+  let most = longest.get(c);
+  if (most === undefined) {
+    let shown: ControlValue[] = [];
+    if (c.kind === 'enum') shown = c.options.map((o) => o.v);
+    else if (c.kind === 'bool') shown = [false, true];
+    else {
+      const { min, max, step = 0.01 } = c;
+      for (let i = 0; i <= 48; i++)
+        shown.push(min + Math.round(((max - min) * i) / 48 / step) * step);
+    }
+    most = shown
+      .map((v) => formatValue(c, v, def.init))
+      .reduce((a, b) => (b.length > a.length ? b : a), '');
+    longest.set(c, most);
+  }
+  return most;
+}
 
 function trayCtx(def: SynthDef): PanelCtx {
   return {
@@ -92,7 +119,10 @@ function ControlDrawing({
   const ctx = trayCtx(def);
   if (c.type === 'knob' || c.type === 'fader') {
     // The fader's copy at the tray's length: its view box and its drag's `moved / len` both follow it.
-    const drawn = c.type === 'fader' ? { ...c, len: TRAY_FADER_LEN } : c;
+    const drawn =
+      c.type === 'fader'
+        ? { ...c, len: TRAY_FADER_LEN, pad: Math.min(c.pad ?? TRAY_FADER_PAD, TRAY_FADER_PAD) }
+        : c;
     const r = controlReach(drawn);
     const upright = drawn.type === 'fader' && drawn.orient !== 'h';
     const lying = drawn.type === 'fader' && drawn.orient === 'h';
@@ -219,10 +249,16 @@ export function Tray({
           if (!c) return null;
           const value = values[c.id] ?? c.def;
           const lighted = lit === c.id || !!moving?.ids.includes(c.id);
+          const says = formatValue(c, value, values);
+          const most = longestValue(def, c);
+          const room: CSSProperties & Record<'--chars', number> = {
+            '--chars': Math.max(says.length, most.length),
+          };
           return (
             <li
               key={cell.id}
               className="kys-tray-cell"
+              style={room}
               data-kind={trayKind(c)}
               data-lit={lighted || undefined}
               data-own={cell.own || undefined}
@@ -233,17 +269,20 @@ export function Tray({
                 style={toneOf(c.module)}
                 onClick={() => onInspect(c.id)}
               >
-                {cell.n != null ? (
-                  // The number the lesson's card and the full panel give it.
+                {/* The number the lesson's card and the full panel give it. */}
+                {cell.n != null && (
                   <span className="kys-card-num kys-tray-num" aria-hidden="true">
                     {cell.n}
                   </span>
-                ) : (
-                  <span className="kys-phone-sign">
-                    <ModuleMark module={c.module} size={14} />
-                  </span>
                 )}
-                <span>{displayName(def, c)}</span>
+                <span>
+                  {cell.n == null && (
+                    <span className="kys-phone-sign">
+                      <ModuleMark module={c.module} size={14} />
+                    </span>
+                  )}
+                  {displayName(def, c)}
+                </span>
               </button>
               <ControlDrawing
                 def={def}
@@ -252,7 +291,9 @@ export function Tray({
                 target={target?.[c.id]}
                 onChange={onChange}
               />
-              <span className="kys-tray-value">{formatValue(c, value, values)}</span>
+              <span className="kys-tray-value" data-longest={most}>
+                <span>{says}</span>
+              </span>
               {cell.own && <span className="kys-tray-own">This patch’s</span>}
             </li>
           );

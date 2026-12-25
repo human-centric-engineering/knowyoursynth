@@ -17,6 +17,7 @@ import { cssRules } from '@/tests/helpers/css-rules';
 import { storeSound } from '@/tests/helpers/synth-session';
 import { SynthPage } from '@/components/app/synth/synth-page';
 import type { SynthPageProps } from '@/components/app/synth/synth-page';
+import { PhonePlayer } from '@/components/app/phone-player/phone-player';
 import { focusStore, findStore, notesStore, pendingStore } from '@/components/app/synth/stores';
 import { PHONE_PLAYER_QUERY } from '@/components/app/synth/rotate-prompt';
 import { STORAGE_KEYS } from '@/components/app/synth/storage';
@@ -415,6 +416,45 @@ describe('turning the phone', () => {
       expect(screen.getByRole('dialog', { name: 'Lesson' })).toBeTruthy();
       expect(screen.getByRole('button', { name: 'Choose a patch (now: Fat bass)' })).toBeTruthy();
     }
+  });
+
+  it('has a shared strip before the tray upright and after it on its side, for Tab as for the eye', () => {
+    const turn = turnable();
+    const nothing = () => undefined;
+    render(
+      <PhonePlayer
+        def={def}
+        values={def.init}
+        target={null}
+        cables={[]}
+        onChange={nothing}
+        heading="Model D"
+        picker={null}
+        site={null}
+        strips={<input aria-label="In the strip" />}
+        onAbout={nothing}
+        onFullPanel={nothing}
+        transport={null}
+        keyboard={null}
+        undo={nothing}
+        canUndo={false}
+        onInspect={nothing}
+        lesson={null}
+        tweaks={[]}
+      />
+    );
+    const strip = screen.getByLabelText('In the strip');
+    const stripFirst = () =>
+      (strip.compareDocumentPosition(tray()) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+    const cutoff = trayCutoff();
+    expect(stripFirst()).toBe(true);
+    turn();
+    expect(stripFirst()).toBe(false);
+    turn();
+    expect(stripFirst()).toBe(true);
+    // Moved, not put up again.
+    expect(screen.getByLabelText('In the strip')).toBe(strip);
+    expect(trayCutoff()).toBe(cutoff);
   });
 });
 

@@ -1,6 +1,24 @@
 /* The site's frame: the header and the footer of every page but the framed player and /admin. Colours are the
  * palette's, type the site's (`type.css`). */
 
+/* What a phone keeps for its notch and its home bar. Nothing on a screen without them, or on a page that does not run to
+the screen's edges: only the `(panel)` pages do (their layout's `viewport`). Read these, not `env()`. */
+:root {
+  --kys-safe-t: env(safe-area-inset-top, 0px);
+  --kys-safe-r: env(safe-area-inset-right, 0px);
+  --kys-safe-b: env(safe-area-inset-bottom, 0px);
+  --kys-safe-l: env(safe-area-inset-left, 0px);
+}
+@media (max-width: 1023px) {
+  .kys-panel-frame {
+    padding: var(--kys-safe-t) var(--kys-safe-r) var(--kys-safe-b) var(--kys-safe-l);
+  }
+}
+/* The cookie banner is fixed to the window's foot, outside that frame. */
+[aria-describedby='cookie-banner-description'] {
+  padding: 0 var(--kys-safe-r) var(--kys-safe-b) var(--kys-safe-l);
+}
+
 /* -- The header: one row, the mark, the menu, and what is yours. -- */
 
 .kys-site-header {

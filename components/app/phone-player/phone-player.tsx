@@ -17,6 +17,7 @@ import { MarkCircle, MarkRect, PanelDefs, type ControlChange } from '@/component
 import { Chapters } from '@/components/app/synth/player';
 import { StepText, stepIds, type StepHow } from '@/components/app/synth/lesson';
 import { ModuleMark } from '@/components/app/synth/module-mark';
+import { PHONE_QUERY, useMediaQuery } from '@/components/app/synth/rotate-prompt';
 import { toneOf } from '@/components/app/phone-player/tone';
 import { Tray, type TrayCell } from '@/components/app/phone-player/tray';
 import { Button } from '@/components/ui/button';
@@ -309,6 +310,29 @@ export function PhonePlayer({
     </>
   );
 
+  // Upright, what a link was sent for comes straight after Play; on its side it is under the tray and the keys. In the
+  // page's order too, for the Tab key: keyed, so turning the phone moves the two and mounts neither again.
+  const upright = useMediaQuery(PHONE_QUERY);
+  const sent = strips ? (
+    <div key="strips" className="kys-phone-strips">
+      {strips}
+    </div>
+  ) : null;
+  const tray = (
+    <Tray
+      key="tray"
+      def={def}
+      values={values}
+      target={target}
+      cells={cells}
+      lit={chosenId}
+      onChange={onChange}
+      onInspect={onInspect}
+      head={head}
+      face={face}
+    />
+  );
+
   return (
     <div className="kys-phone" data-testid="phone-player" data-step={stepCard || undefined}>
       {/* The gradients and filters the panel's parts draw with. First in the player, and never hidden: a name is looked
@@ -422,20 +446,7 @@ export function PhonePlayer({
       )}
 
       <div className="kys-phone-transport">{transport}</div>
-      {/* After Play, so what a link was sent for can be heard without scrolling. */}
-      {strips && <div className="kys-phone-strips">{strips}</div>}
-
-      <Tray
-        def={def}
-        values={values}
-        target={target}
-        cells={cells}
-        lit={chosenId}
-        onChange={onChange}
-        onInspect={onInspect}
-        head={head}
-        face={face}
-      />
+      {upright ? [sent, tray] : [tray, sent]}
 
       {!step && (
         <MakeItYours

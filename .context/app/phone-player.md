@@ -281,8 +281,9 @@ query. `phone-css.test.ts` adds up its rows, and `synth-page-phone-player.test.t
 - **Nothing is wider than the window**, from 320 px. A row gives way inside itself: the synth's name takes two lines, a
   long lesson's steps scroll in their strip.
 - **By the window's size**, never the kind of pointer.
-- **Clear of the notch and the home bar.** The `(panel)` layout sets `viewport-fit: cover`, `phone.css` keeps the
-  phone's insets as `--kys-safe-t`, `-r`, `-b` and `-l`, and `.kys-frame` pads by them under 1024 px. Read those, not
+- **Clear of the notch and the home bar.** The `(panel)` layout sets `viewport-fit: cover`, `site.css` (which all of its
+  pages load) keeps the phone's insets as `--kys-safe-t`, `-r`, `-b` and `-l`, and that layout's frame,
+  `.kys-panel-frame`, pads by them under 1024 px. The cookie banner, outside the frame, does too. Read those, not
   `env()`: a check can set them on `:root`.
 
 **Upright, from the top**
@@ -299,7 +300,8 @@ query. `phone-css.test.ts` adds up its rows, and `synth-page-phone-player.test.t
 4. **The tray**, on the faceplate. A cell has its name on top, a button for the Inspector, with its module's sign or, in
    a lesson, its number (`kys-card-num`); the control; and its value in the readout's face. The panel's printed
    name is left out of the drawing (`ControlLabel` draws none in the tray): the cell's name says it. A switch of more
-   than two positions is two across.
+   than two positions is two across. A readout is never cut: it takes more lines, and has the room of the longest the
+   control can show (`longestValue`), so nothing moves as it is turned.
 5. **Make it yours**, with its chips.
 6. **The keys** (`Keyboard` with `deck="phone"`): octave and Hold as the Play deck draws them, the wheels, and the strip
    that scrolls the keys. The strip is 44 px to the finger and drawn thinner.
@@ -313,12 +315,14 @@ they do not cover it.
 - **One row, 50 px:** the synth's name, the patch and Play, then About, Full panel (its sign alone under 780 px) and the
   site's menu.
 - **The panel beside the tray.** The picture has a quarter of the width, on its stage. The tray is one row that scrolls
-  sideways, its title and Undo standing at its left. Names are in narrower letters, without the module's sign.
+  sideways, its title and Undo standing at its left. Names are in narrower letters, without the module's sign. A cell is
+  as wide as its longest readout, over two lines by a knob. A chip's control says "This patch's" with no line of its own.
 - **The keys** under both, with the octave and Hold at their right. They take the height that is left, 142 px at least.
 - **The bar** is a rail down the left, 62 px and the notch.
 - **A lesson's step** takes the picture's place and the height of the keys too, so its words have room. They scroll
   inside it, over Back, Replay changes and Next step.
-- **A shared strip and Make it yours** are under the keys, a scroll away.
+- **A shared strip and Make it yours** are under the keys, a scroll away. The strip is after the tray in the page's order
+  too, for the Tab key; upright it is before it.
 
 Turning the phone changes the stylesheet's layout and nothing else: `PhonePlayer` is not mounted again, so the patch, Hold,
 the lesson's step, the tray and an open sheet stay as they were.

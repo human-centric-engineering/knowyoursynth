@@ -141,6 +141,21 @@ describe('on its side, 740 by 360', () => {
   });
 });
 
+describe('the notch and the home bar', () => {
+  it('are kept clear of by the panel pages’ own frame alone, in the sheet every one of them loads', () => {
+    const site = cssRules('components/app/shell/site.css');
+    expect(declared(site.get('') ?? [], ':root', '--kys-safe-b')).toContain(
+      'safe-area-inset-bottom'
+    );
+    expect(declared(site.get('(max-width: 1023px)') ?? [], '.kys-panel-frame', 'padding')).toBe(
+      'var(--kys-safe-t) var(--kys-safe-r) var(--kys-safe-b) var(--kys-safe-l)'
+    );
+    // Other pages have a `.kys-frame` too, and keep this sheet once a synth has been open.
+    for (const rules of sheet.values())
+      expect(rules.flatMap((r) => r.selectors)).not.toContain('.kys-frame');
+  });
+});
+
 describe('the sequencer’s sheet', () => {
   it('stacks what plays along two across, and its steps four, on a phone held upright', () => {
     const rules = at('(max-width: 479px)');
