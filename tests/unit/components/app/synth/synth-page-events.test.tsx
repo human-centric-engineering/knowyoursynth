@@ -99,7 +99,7 @@ const choose = async (name: string) => {
   const library = screen.getByRole('heading', { name: 'Patch library' }).closest('section')!;
   const row = within(library)
     .getAllByRole('button')
-    .find((b) => b.querySelector('.font-semibold')?.textContent?.includes(name));
+    .find((b) => b.textContent.includes(name));
   fireEvent.click(row!);
   await settle();
 };

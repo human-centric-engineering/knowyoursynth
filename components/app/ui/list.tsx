@@ -1,6 +1,8 @@
 import { useId, type ReactNode } from 'react';
 import Link from 'next/link';
 
+import { Lamp } from '@/components/app/ui/lamp';
+
 /**
  * Rows with a rule between them: synths, patches, patterns, records, videos. A row is a picture or a sign of its kind
  * (`lead`), a title with a line under it, and what trails it (a tag, a lamp and a word, a button).
@@ -35,6 +37,8 @@ export interface ListRowProps {
   onPress?: () => void;
   /** The one that is open or loaded now: marked, and said so. */
   current?: boolean;
+  /** Where the current one is, beside its title with a lamp: "On the panel". */
+  mark?: string;
   /** What was pressed is on its way. */
   busy?: boolean;
   /** More about the row, as the title's tooltip. */
@@ -49,12 +53,17 @@ export function ListRow({
   href,
   onPress,
   current = false,
+  mark,
   busy = false,
   tip,
 }: ListRowProps) {
   // The button is named by its title alone, and described by what stands under and after it.
   const id = useId();
-  const more = [sub != null && `${id}-sub`, trail != null && `${id}-trail`].filter(Boolean);
+  const more = [
+    mark && `${id}-mark`,
+    sub != null && `${id}-sub`,
+    trail != null && `${id}-trail`,
+  ].filter(Boolean);
   return (
     <li className="kys-row">
       {lead != null && <span className="kys-row-lead">{lead}</span>}
@@ -77,6 +86,12 @@ export function ListRow({
           </button>
         ) : (
           <span className="kys-row-title">{title}</span>
+        )}
+        {mark && (
+          <span id={`${id}-mark`} className="kys-row-mark">
+            <Lamp state="guide" />
+            {mark}
+          </span>
         )}
         {sub != null && (
           <span id={`${id}-sub`} className="kys-row-sub">

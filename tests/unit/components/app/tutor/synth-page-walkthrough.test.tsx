@@ -590,7 +590,7 @@ describe('where the tutor covers the panel', () => {
     fireEvent.click(within(bar).getByRole('button', { name: 'Library' }));
     const library = await screen.findByRole('dialog', { name: 'Library' });
     fireEvent.change(within(library).getByRole('searchbox'), { target: { value: 'zzzz' } });
-    fireEvent.click(within(library).getByRole('button', { name: 'ask the tutor to design one' }));
+    fireEvent.click(within(library).getByRole('button', { name: 'Ask the tutor to design one' }));
 
     const input = within(tutor()).getByRole('textbox', { name: /Ask the tutor/ });
     expect(input).toHaveValue('Design a patch: zzzz');

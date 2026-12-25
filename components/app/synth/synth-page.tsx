@@ -157,6 +157,7 @@ import { Inspector, Tooltip } from '@/components/app/synth/inspector';
 import { Keyboard, OCTAVE_MAX, OCTAVE_MIN, QWERTY } from '@/components/app/synth/keyboard';
 import { Lesson, stepIds, type StepHow } from '@/components/app/synth/lesson';
 import { Library, type SiblingEntry } from '@/components/app/synth/library';
+import { buttonVariants } from '@/components/ui/button';
 import { Limits } from '@/components/app/synth/limits';
 import { About, AboutPatch } from '@/components/app/synth/about';
 import {
@@ -220,7 +221,7 @@ import { KeptSlot, useKeptNode } from '@/components/app/ui/kept';
 import { Lineage } from '@/components/app/synth/lineage';
 import { LinksDialog } from '@/components/app/links/links-dialog';
 import { LinksSection } from '@/components/app/links/links-section';
-import { MySoundsList, SoundActions, useMySounds } from '@/components/app/synth/my-sounds';
+import { SoundActions, useMySounds } from '@/components/app/synth/my-sounds';
 import { useLessonProgress } from '@/components/app/synth/progress';
 import { bankHashRoute } from '@/components/app/bank/routes';
 import {
@@ -3428,24 +3429,24 @@ function Synth({
 
   // The regions beside the panel: in the grid at `lg` and up, each in a bottom sheet below it.
   const library = (
-    <div ref={libraryRef} className="flex min-h-0 flex-col gap-5">
-      <MySoundsList
-        signedIn={authPending ? null : signedIn}
-        synthName={def.name}
-        signInHref={signInHref}
-        sounds={mine.sounds}
-        failed={mine.failed}
-        currentId={openSound?.id ?? null}
-        onOpen={(id) => {
-          if (small) openSheet(null);
-          else setSoundsOpen(false);
-          void openMine(id);
-        }}
-        isStarred={(id) => favourites.isOn({ kind: 'mine', soundId: id })}
-        onStar={(id) => favourites.toggle({ kind: 'mine', soundId: id })}
-      />
+    <div ref={libraryRef} className="kys-patches-box">
       <Library
         presets={detail.sounds}
+        mine={{
+          signedIn: authPending ? null : signedIn,
+          synthName: def.name,
+          signInHref,
+          sounds: mine.sounds,
+          failed: mine.failed,
+          currentId: openSound?.id ?? null,
+          onOpen: (id) => {
+            if (small) openSheet(null);
+            else setSoundsOpen(false);
+            void openMine(id);
+          },
+          isStarred: (id) => favourites.isOn({ kind: 'mine', soundId: id }),
+          onStar: (id) => favourites.toggle({ kind: 'mine', soundId: id }),
+        }}
         siblings={siblings}
         currentSibling={sibling && !openSound ? sibling.key : null}
         onSelectSibling={(key) => {
@@ -3523,9 +3524,8 @@ function Synth({
   };
   const smallBtn =
     'rounded-md border border-(--kys-line) bg-(--kys-surface) px-2.5 py-1.5 text-(--kys-muted) hover:text-(--kys-text)';
-  // The buttons beside the sound's name: the height, type and weight of the panel settings' switches on the same row.
-  const rowBtn =
-    'inline-flex h-9 items-center rounded-md border border-(--kys-line) bg-(--kys-surface) px-3.5 text-xs font-semibold whitespace-nowrap text-(--kys-muted) hover:text-(--kys-text)';
+  // What keeps, shares and removes a patch, under Save and Share: the app's small button.
+  const rowBtn = buttonVariants({ variant: 'secondary', size: 'sm' });
 
   // What the description says about the sound: the one on the panel, so not a library sound's words under one of the
   // user's own, or under a shared sound, that has no lesson of its own.
@@ -4460,7 +4460,12 @@ function Synth({
                   )}
                   {/* The library's drawer and the tutor's stand at the stage's sides, and the panel takes what is left. */}
                   {!small && (
-                    <SoundsDrawer open={soundsOpen} onClose={closeSounds} pickRef={soundPickRef}>
+                    <SoundsDrawer
+                      open={soundsOpen}
+                      title={`Patches on the ${def.name}`}
+                      onClose={closeSounds}
+                      pickRef={soundPickRef}
+                    >
                       {library}
                     </SoundsDrawer>
                   )}

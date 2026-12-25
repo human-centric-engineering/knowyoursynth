@@ -196,13 +196,21 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
   { what: 'Restore', names: ['Restore patch'], action: 'restore_patch' },
   {
     what: 'The Default patch, first in the library',
-    names: [/^Default (Saw|patch) /],
+    names: [/^Default (Saw|patch)$/],
     action: 'default_patch',
   },
   { what: 'Unplug everything', names: ['Unplug all cables', 'Remove all pins'], tool: CHANGE },
   {
     what: 'The library',
-    names: [/^Choose a patch /, 'Close the patches', 'Library', 'Search the patch library', 'all'],
+    names: [
+      /^Choose a patch /,
+      'Close the patches',
+      'Library',
+      'Mine',
+      'Search the patch library',
+      'Kind',
+      'Level',
+    ],
     user: LIBRARY,
   },
   {

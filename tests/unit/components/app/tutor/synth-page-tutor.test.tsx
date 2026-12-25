@@ -41,7 +41,13 @@ import type { CatalogueSound, CatalogueSynth, SynthDetail } from '@/lib/app/cata
 import type { UserSoundDetail } from '@/lib/app/sounds/data';
 import type { CablePair, ControlValues } from '@/lib/app/synths/contract';
 import { darkBassDesign, panelContext, testPattern } from '@/tests/helpers/tutor';
-import { openSide, pickFromMenu, stepShown, tallScreen } from '@/tests/helpers/synth-side';
+import {
+  openSide,
+  pickFromMenu,
+  showPatches,
+  stepShown,
+  tallScreen,
+} from '@/tests/helpers/synth-side';
 
 const { router, engine, auth, api } = vi.hoisted(() => ({
   router: { push: vi.fn(), replace: vi.fn() },
@@ -903,6 +909,7 @@ describe('a pattern', () => {
     );
     page();
     openSide('Sounds');
+    showPatches('Mine');
     const list = screen.getByRole('region', { name: 'My patches' });
     fireEvent.click(await within(list).findByRole('button', { name: /Night bass/ }));
     await waitFor(() => expect(reads()).toBe(1));
@@ -1602,7 +1609,7 @@ describe("the library's empty search", () => {
       target: { value: 'glassy bell' },
     });
 
-    fireEvent.click(within(library()).getByRole('button', { name: 'ask the tutor to design one' }));
+    fireEvent.click(within(library()).getByRole('button', { name: 'Ask the tutor to design one' }));
 
     expect(tutorInput).toHaveValue('Design a patch: glassy bell');
     expect(fetchMock).not.toHaveBeenCalled();
@@ -1936,17 +1943,19 @@ describe('a turn still answering', () => {
 });
 
 describe('asking the tutor from the library', () => {
-  it('offers another category only when another category has what the search names', async () => {
+  it('offers another kind only when another kind has what the search names', async () => {
     page();
-    fireEvent.click(within(library()).getByRole('button', { name: 'bass' }));
+    fireEvent.change(within(library()).getByRole('combobox', { name: 'Kind' }), {
+      target: { value: 'bass' },
+    });
     const search = within(library()).getByRole('searchbox');
 
     fireEvent.change(search, { target: { value: 'wobble' } });
-    expect(within(library()).getByText(/pick another category/)).toBeTruthy();
+    expect(within(library()).getByText(/of another kind or level/)).toBeTruthy();
     fireEvent.change(search, { target: { value: 'glassy bell' } });
-    expect(within(library()).queryByText(/pick another category/)).toBeNull();
+    expect(within(library()).queryByText(/of another kind or level/)).toBeNull();
     expect(
-      within(library()).getByRole('button', { name: 'ask the tutor to design one' })
+      within(library()).getByRole('button', { name: 'Ask the tutor to design one' })
     ).toBeTruthy();
   });
 
@@ -1959,7 +1968,7 @@ describe('asking the tutor from the library', () => {
     const query = `${'x'.repeat(MAX_TUTOR_MESSAGE_CHARS - prefix.length - 1)}🎹${'y'.repeat(50)}`;
     fireEvent.change(within(library()).getByRole('searchbox'), { target: { value: query } });
 
-    fireEvent.click(within(library()).getByRole('button', { name: 'ask the tutor to design one' }));
+    fireEvent.click(within(library()).getByRole('button', { name: 'Ask the tutor to design one' }));
 
     const draft = (tutorInput as HTMLTextAreaElement).value;
     expect(draft.startsWith(`${prefix}xxx`)).toBe(true);
@@ -2383,7 +2392,7 @@ describe('in a bottom sheet, below lg', () => {
     fireEvent.change(within(library()).getByRole('searchbox'), {
       target: { value: 'glassy bell' },
     });
-    fireEvent.click(within(library()).getByRole('button', { name: 'ask the tutor to design one' }));
+    fireEvent.click(within(library()).getByRole('button', { name: 'Ask the tutor to design one' }));
 
     expect(screen.queryByRole('dialog', { name: 'Library' })).toBeNull();
     expect(within(tutorSheet()).getByRole('textbox', { name: /Ask the tutor/ })).toHaveValue(

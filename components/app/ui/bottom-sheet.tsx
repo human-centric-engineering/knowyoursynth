@@ -122,7 +122,12 @@ export function BottomSheet({
           className={`kys-synth fixed inset-x-0 bottom-0 z-50 flex flex-col rounded-t-2xl border-t border-(--kys-line) bg-(--kys-ground) pb-[env(safe-area-inset-bottom)] text-(--kys-text) shadow-2xl transition-[height] outline-none`}
           style={{ height, transform: pull ? `translateY(${pull}px)` : undefined }}
           // Docked: a press on the page is the panel being used, and Escape there (dropping a cable) is the panel's.
-          onInteractOutside={docked ? (e) => e.preventDefault() : undefined}
+          // Radix goes by React's tree, where what a `KeptSlot` holds is the page's and not the sheet's. React only makes
+          // up for that while the page is not mounted on the body, so the sheet looks for itself.
+          onInteractOutside={(e) => {
+            const at = e.detail.originalEvent.target;
+            if (docked || (at instanceof Node && content.current?.contains(at))) e.preventDefault();
+          }}
           onEscapeKeyDown={
             docked
               ? (e) => {

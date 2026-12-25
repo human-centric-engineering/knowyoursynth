@@ -30,7 +30,7 @@ import { getSynthDef } from '@/lib/app/synths/defs';
 import { loadSynthDef } from '@/lib/app/synths/defs/load';
 import type { CatalogueSound, CatalogueSynth, SynthDetail } from '@/lib/app/catalogue/read';
 import type { UserSoundSummary } from '@/lib/app/sounds/data';
-import { openSide, tallScreen } from '@/tests/helpers/synth-side';
+import { openSide, tallScreen, showPatches } from '@/tests/helpers/synth-side';
 
 const { router, engine, auth, api } = vi.hoisted(() => ({
   router: { push: vi.fn(), replace: vi.fn() },
@@ -264,7 +264,7 @@ describe('lesson progress', () => {
     page();
     await waitFor(() => expect(within(library()).getByText('Reached step 2 of 3')).toBeTruthy());
     expect(api.get).toHaveBeenCalledWith('/api/v1/me/progress', { params: { synthId: 'model-d' } });
-    expect(within(library()).getByText('✓ Finished')).toBeTruthy();
+    expect(within(library()).getByText('Finished')).toBeTruthy();
     expect(within(lesson()).getByText('You reached step 2 of 3')).toBeTruthy();
 
     fireEvent.click(within(lesson()).getByRole('button', { name: 'Continue from step 2' }));
@@ -402,10 +402,12 @@ describe('favourites', () => {
         await within(library()).findByRole('button', { name: 'Remove Wobble lead from favourites' })
       ).getAttribute('aria-pressed')
     ).toBe('true');
+    showPatches('Mine');
     expect(
       await screen.findByRole('button', { name: 'Remove Night bass from favourites' })
     ).toBeTruthy();
 
+    showPatches('Library');
     fireEvent.click(within(library()).getByRole('button', { name: 'Add Fat bass to favourites' }));
     expect(api.post).toHaveBeenCalledWith('/api/v1/me/favourites', {
       body: { kind: 'sound', synthId: 'model-d', slug: 'fat-bass' },

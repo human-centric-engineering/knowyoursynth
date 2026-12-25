@@ -129,9 +129,7 @@ describe('the library on the page', () => {
     const lib = library();
     const picker = button(/^Choose a patch/);
     for (const p of order) {
-      const row = [...lib.querySelectorAll('button')].find(
-        (b) => b.querySelector('.font-semibold')?.textContent === p.name
-      );
+      const row = [...lib.querySelectorAll('button')].find((b) => b.textContent === p.name);
       if (!row) throw new Error(`${p.name} is not in the library`);
       fireEvent.click(row);
       expect(loadedName()).toBe(p.name);
@@ -154,7 +152,7 @@ describe('the lesson on the page', () => {
   const open = (p: CatalogueSound) => {
     const row = within(library())
       .getAllByRole('button')
-      .find((b) => b.querySelector('.font-semibold')?.textContent === p.name);
+      .find((b) => b.textContent === p.name);
     if (!row) throw new Error(`${p.name} is not in the library`);
     fireEvent.click(row);
   };

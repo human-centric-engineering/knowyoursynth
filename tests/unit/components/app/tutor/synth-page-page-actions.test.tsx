@@ -674,7 +674,7 @@ describe('what waits, and what cancels it', () => {
       'another patch',
       () => {
         openSide('Sounds');
-        fireEvent.click(screen.getByRole('button', { name: /^Default Saw / }));
+        fireEvent.click(screen.getByRole('button', { name: /^Default Saw$/ }));
       },
     ],
   ])('%s takes their place', async (_what, act_) => {

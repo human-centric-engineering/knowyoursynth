@@ -35,7 +35,7 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
 | `components/app/synth/routes.ts`          | `?view=`, `?sound=` and the prototype's hash links                                                            |
 | `components/app/synth/my-sounds.tsx`      | My patches, and Save / Save as / Rename / Delete / Save a copy                                                |
 | `components/app/synth/with-notes.ts`      | Puts the API's "Unusual on…" notes back on the definition                                                     |
-| `components/app/synth/library.tsx`        | The sound library: search, categories, the loaded sound                                                       |
+| `components/app/synth/library.tsx`        | The patch library, and Mine: search, kind, level, lesson dials, stars, the loaded patch                       |
 | `components/app/tutor/tutor-panel.tsx`    | The tutor, in its drawer ([`tutor.md`](./tutor.md#the-panel))                                                 |
 | `components/app/synth/lesson.tsx`         | The lesson: how it works, build it step by step, make it yours                                                |
 | `components/app/synth/tour.tsx`           | The orientation tour, docked under the panel                                                                  |
@@ -146,6 +146,12 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
   ([`tutor.md`](./tutor.md#the-panel)).
 - **A search the library has nothing for** offers the tutor, which puts the request in its
   composer.
+- **The library is one list with two sides, Library and Mine** (`f-player-drawers` t-461, the `Patches` board). It opens
+  on the side that has the patch on the panel; a pick of the other lasts until one of the user's own patches opens or
+  closes. A row is the app's `ListRow`: a dial for how far through the lesson the user is, full only once it is finished;
+  the name; the patch's reference; its kind and its level as dots; a star. The one loaded says "On the panel". Kind and
+  level narrow it (`PickOne`), and each empty state says what to do next: clear the search, show every kind and level,
+  ask the tutor, sign in, save, or reload.
 
 ## The player
 

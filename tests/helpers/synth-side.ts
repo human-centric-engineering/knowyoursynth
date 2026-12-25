@@ -7,7 +7,7 @@
  */
 
 import { vi } from 'vitest';
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 
 export type SideTab = 'Sounds' | 'Lesson' | 'Inspect' | 'Tutor';
 
@@ -36,6 +36,15 @@ export function openSide(tab: SideTab): void {
   }
   const b = screen.getByRole('button', { name: tab === 'Inspect' ? 'Inspector' : 'Ask the tutor' });
   if (!pressed(b, 'aria-pressed')) fireEvent.click(b);
+}
+
+/**
+ * Turns the open library to one of its two sides: the synth's patches, or the user's own (`f-player-drawers` t-461).
+ * It opens on the side that has the patch on the panel.
+ */
+export function showPatches(side: 'Library' | 'Mine'): void {
+  const whose = screen.getByRole('group', { name: 'Whose patches' });
+  fireEvent.click(within(whose).getByRole('button', { name: side }));
 }
 
 /**

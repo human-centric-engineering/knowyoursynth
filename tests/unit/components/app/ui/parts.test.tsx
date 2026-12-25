@@ -20,6 +20,7 @@ import { Field, SearchField } from '@/components/app/ui/field';
 import { Lamp } from '@/components/app/ui/lamp';
 import { List, ListRow, Thumb, Year } from '@/components/app/ui/list';
 import { Message } from '@/components/app/ui/message';
+import { PickOne } from '@/components/app/ui/pick-one';
 import { Readout } from '@/components/app/ui/readout';
 import { Key, Tag } from '@/components/app/ui/tag';
 import { Waiting } from '@/components/app/ui/waiting';
@@ -79,6 +80,27 @@ describe('Choices', () => {
       'page'
     );
     expect(within(nav).getByRole('link', { name: 'Patterns' })).not.toHaveAttribute('aria-current');
+  });
+});
+
+describe('PickOne', () => {
+  it('is a named list with the choice on show, and hands back the value picked', async () => {
+    const onChange = vi.fn();
+    render(
+      <PickOne
+        label="Kind"
+        options={[
+          { value: 'all', label: 'All kinds' },
+          { value: 'bass', label: 'Bass' },
+        ]}
+        value="all"
+        onChange={onChange}
+      />
+    );
+    const pick = screen.getByRole('combobox', { name: 'Kind' });
+    expect(pick).toHaveDisplayValue('All kinds');
+    await userEvent.selectOptions(pick, 'Bass');
+    expect(onChange).toHaveBeenCalledExactlyOnceWith('bass');
   });
 });
 
@@ -232,6 +254,20 @@ describe('ListRow', () => {
     expect(waiting).not.toHaveAttribute('aria-current');
     fireEvent.click(screen.getByRole('link', { name: 'Inspired by' }));
     expect(onPress).not.toHaveBeenCalled();
+  });
+
+  it('says where the open one is, with a lamp the eye sees and words that describe the button', () => {
+    const { container } = render(
+      <List>
+        <ListRow title="Open bass" onPress={() => undefined} current mark="On the panel" />
+        <ListRow title="Wobble" onPress={() => undefined} />
+      </List>
+    );
+    expect(screen.getByRole('button', { name: 'Open bass' })).toHaveAccessibleDescription(
+      'On the panel'
+    );
+    expect(container.querySelectorAll('[data-lit="guide"]')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Wobble' })).not.toHaveAccessibleDescription();
   });
 
   it('is plain words when there is nowhere to go, with a gap for a panel nobody has modelled', () => {

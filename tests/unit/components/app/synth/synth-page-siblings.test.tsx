@@ -230,9 +230,10 @@ describe("a family sibling's sound", () => {
     openSide('Sounds');
     const library = screen.getByRole('region', { name: 'Patch library' });
     const list = within(library).getByRole('list', { name: 'From other versions' });
-    expect(within(list).getByRole('button', { name: /Gritty Acid/ }).textContent).toContain(
-      'Made on the TD-3'
-    );
+    const row = within(list)
+      .getByRole('button', { name: /Gritty Acid/ })
+      .closest('li');
+    expect(row?.textContent).toContain('Made on the TD-3');
   });
 
   it('loads onto the TB-303 as it came across, and says what did not', async () => {

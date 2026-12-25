@@ -111,11 +111,14 @@ export function SoundPicker({
  */
 export function SoundsDrawer({
   open,
+  title = 'Patches',
   onClose,
   pickRef,
   children,
 }: {
   open: boolean;
+  /** Across the top: "Patches on the Model D". */
+  title?: string;
   onClose: () => void;
   /** The patch picker that opens it. */
   pickRef: RefObject<HTMLButtonElement | null>;
@@ -161,7 +164,7 @@ export function SoundsDrawer({
   return (
     <div ref={pop} className="kys-sounds-pop" role="dialog" aria-label="Patches" hidden={!open}>
       <div className="kys-drawer-head">
-        <p className="kys-drawer-title">Patches</p>
+        <p className="kys-drawer-title">{title}</p>
         {/* The drawer covers the picker, so it carries its own way out. */}
         <button
           type="button"
@@ -175,7 +178,7 @@ export function SoundsDrawer({
           <X size={17} aria-hidden="true" />
         </button>
       </div>
-      <div className="kys-sounds-pop-body kys-scroll">{children}</div>
+      <div className="kys-sounds-pop-body">{children}</div>
     </div>
   );
 }
