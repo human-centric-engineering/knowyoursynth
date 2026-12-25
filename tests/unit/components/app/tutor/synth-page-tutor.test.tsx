@@ -15,12 +15,14 @@
  * @see components/app/synth/synth-page.tsx
  */
 
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { storeSound } from '@/tests/helpers/synth-session';
 import { SynthPage } from '@/components/app/synth/synth-page';
 import type { SynthPageProps } from '@/components/app/synth/synth-page';
-import { focusStore } from '@/components/app/synth/stores';
+import { focusStore, litStore, offerStore } from '@/components/app/synth/stores';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { loadSynthDef } from '@/lib/app/synths/defs/load';
 import { DesignSoundCapability } from '@/lib/app/tutor/design-sound';
@@ -424,7 +426,7 @@ describe('a turn', () => {
     await waitFor(() =>
       expect(api.get.mock.calls.filter(([p]) => p === '/api/v1/tutor/allowance')).toHaveLength(2)
     );
-    expect(within(tutor()).getByText('26 of 30 questions left today')).toBeTruthy();
+    expect(screen.getByText('26 questions left today')).toBeTruthy();
   });
 
   it("carries on the synth's latest conversation, showing what was said", async () => {
@@ -499,8 +501,10 @@ describe('a proposal', () => {
     expect(cutoff()).toBe('1');
     await ask();
 
-    const apply = await within(tutor()).findByRole('button', { name: 'Apply 1 change' });
-    expect(within(tutor()).getByText('CUTOFF FREQUENCY: 1 · 1.3 kHz → −3 · 80 Hz')).toBeTruthy();
+    const apply = await within(tutor()).findByRole('button', { name: 'Apply to the panel' });
+    const offer = within(tutor()).getByRole('group', { name: '1 change' });
+    const [row] = within(offer).getAllByRole('listitem');
+    expect(row.textContent).toBe('CUTOFF FREQUENCYnow 1 · 1.3 kHz›, after −3 · 80 Hz');
     // nothing moves until the learner applies it
     expect(cutoff()).toBe('1');
     fireEvent.click(apply);
@@ -512,14 +516,14 @@ describe('a proposal', () => {
     expect(cutoff()).toBe('1');
     expect(screen.queryByText(/controls? moved/)).toBeNull();
     // the panel is the one it was made for again, so it can go back on
-    expect(within(tutor()).getByRole('button', { name: 'Apply 1 change' })).toBeEnabled();
+    expect(within(tutor()).getByRole('button', { name: 'Apply to the panel' })).toBeEnabled();
   });
 
   it('holds Undo back once the panel has moved on', async () => {
     darker();
     page();
     await ask();
-    fireEvent.click(await within(tutor()).findByRole('button', { name: 'Apply 1 change' }));
+    fireEvent.click(await within(tutor()).findByRole('button', { name: 'Apply to the panel' }));
     const undo = within(tutor()).getByRole('button', { name: 'Undo' });
     expect(undo).toBeEnabled();
 
@@ -585,7 +589,7 @@ describe('a proposal', () => {
     page();
     await ask();
 
-    fireEvent.click(await within(tutor()).findByRole('button', { name: 'Apply 2 changes' }));
+    fireEvent.click(await within(tutor()).findByRole('button', { name: 'Apply to the panel' }));
     expect(cutoff()).toBe('-1');
     expect(
       screen.getAllByRole('slider', { name: /EMPHASIS/ })[0].getAttribute('aria-valuenow')
@@ -594,6 +598,136 @@ describe('a proposal', () => {
 });
 
 // ── a pattern (t-84) ─────────────────────────────────────────────────────────
+
+describe('an offer, before it is taken (f-player-drawers t-463)', () => {
+  const darker = () =>
+    answer(async (body) => [
+      start,
+      { type: 'content', delta: 'Close the filter ' },
+      { type: 'content', delta: 'a little.' },
+      {
+        type: 'capability_result',
+        capabilitySlug: 'propose_panel_change',
+        result: await proposalFor(body, { set: { 'filter.cutoff': -3, 'filter.emphasis': 6 } }),
+      },
+      done,
+    ]);
+  const ringed = () => offerStore.get().map((m) => m.id);
+  const offered = async () => {
+    await ask();
+    const apply = await within(tutor()).findByRole('button', { name: 'Apply to the panel' });
+    await waitFor(() => expect(apply).toBeEnabled());
+    return apply;
+  };
+
+  it('is ringed on the panel, at the values it would set, until it is applied', async () => {
+    darker();
+    page();
+    const apply = await offered();
+    expect(offerStore.get()).toEqual([
+      { id: 'filter.cutoff', value: -3 },
+      { id: 'filter.emphasis', value: 6 },
+    ]);
+    const marks = screen.getByTestId('offer-marks');
+    expect(marks.querySelectorAll('[data-offer]')).toHaveLength(2);
+    expect(marks.querySelector('[data-mark-value="-3"]')).not.toBeNull();
+    // Nothing has moved.
+    expect(cutoff()).toBe('1');
+
+    fireEvent.click(apply);
+    expect(ringed()).toEqual([]);
+    expect(within(tutor()).getByText('On the panel')).toBeTruthy();
+    // Undone, it is on offer again.
+    fireEvent.click(within(tutor()).getByRole('button', { name: 'Undo' }));
+    expect(ringed()).toEqual(['filter.cutoff', 'filter.emphasis']);
+  });
+
+  it('loses its rings as the tutor is put away, and as the panel moves on', async () => {
+    darker();
+    page();
+    await offered();
+    fireEvent.click(button('Close the Tutor drawer'));
+    expect(ringed()).toEqual([]);
+    openSide('Tutor');
+    expect(ringed()).toHaveLength(2);
+    fireEvent.click(button('A-440'));
+    expect(ringed()).toEqual([]);
+    expect(within(tutor()).getByText(/The panel has changed since/)).toBeTruthy();
+  });
+
+  it('is shown first, a control at a time, changing nothing', async () => {
+    darker();
+    page();
+    await offered();
+    fireEvent.click(within(tutor()).getByRole('button', { name: 'Show me first' }));
+    const walk = () => within(screen.getByRole('region', { name: 'Walkthrough' }));
+    expect(walk().getByText('1 of 2')).toBeTruthy();
+    expect(walk().getByRole('heading', { name: 'CUTOFF FREQUENCY' })).toBeTruthy();
+    expect(walk().getByText('Now 1 · 1.3 kHz. Applied, it would be −3 · 80 Hz.')).toBeTruthy();
+    expect(litStore.get()).toEqual(['filter.cutoff']);
+    fireEvent.click(walk().getByRole('button', { name: 'Next' }));
+    expect(litStore.get()).toEqual(['filter.emphasis']);
+    expect(cutoff()).toBe('1');
+
+    // Applied from under it, there is nothing left to look at first.
+    fireEvent.click(within(tutor()).getByRole('button', { name: 'Apply to the panel' }));
+    expect(screen.queryByRole('region', { name: 'Walkthrough' })).toBeNull();
+    expect(litStore.get()).toEqual([]);
+    expect(cutoff()).toBe('-3');
+  });
+
+  it('lists the first six changes, and the rest when asked', async () => {
+    // Eight knobs, each to its other end.
+    const knobs = def.controls.filter(
+      (c) => c.type === 'knob' && c.kind === 'cont' && c.min !== undefined && c.max !== undefined
+    );
+    const set = Object.fromEntries(
+      knobs.slice(0, 8).map((c) => [c.id, def.init[c.id] === c.max ? c.min : c.max])
+    );
+    answer(async (body) => [
+      start,
+      {
+        type: 'capability_result',
+        capabilitySlug: 'propose_panel_change',
+        result: await proposalFor(body, { set }),
+      },
+      done,
+    ]);
+    page();
+    await offered();
+    const rows = () =>
+      within(within(tutor()).getByRole('list', { name: 'What it would change' })).getAllByRole(
+        'listitem'
+      );
+    expect(rows()).toHaveLength(6);
+    fireEvent.click(within(tutor()).getByRole('button', { name: 'Show all 8 changes' }));
+    expect(rows()).toHaveLength(8);
+  });
+
+  it('reads the answer out once, whole, and not as it arrives', async () => {
+    const s = liveStream();
+    fetchMock.mockResolvedValue(okResponse(s.body));
+    page();
+    await ask();
+    const said = screen.getByTestId('tutor-said');
+    expect(said).toHaveAttribute('aria-live', 'polite');
+    expect(within(tutor()).getByRole('log')).toHaveAttribute('aria-live', 'off');
+    const heard: string[] = [];
+    const watch = new MutationObserver(() => heard.push(said.textContent ?? ''));
+    watch.observe(said, { childList: true, characterData: true, subtree: true });
+
+    await act(async () => s.send(start, { type: 'content', delta: 'Turn CUTOFF ' }));
+    await waitFor(() => expect(within(tutor()).getByText('Turn CUTOFF')).toBeTruthy());
+    expect(said.textContent).toBe('');
+    await act(async () => {
+      s.send({ type: 'content', delta: 'down.' }, done);
+      s.close();
+    });
+    await waitFor(() => expect(said.textContent).toBe('Turn CUTOFF down.'));
+    watch.disconnect();
+    expect(heard.filter(Boolean)).toEqual(['Turn CUTOFF down.']);
+  });
+});
 
 describe('a pattern', () => {
   /** "Make the end busier": the last step of the pattern the turn sent gets a note. The turns after it just answer. */
@@ -1166,7 +1300,7 @@ describe('a designed sound that makes no sound (t-442)', () => {
   it('cannot ask once the day’s questions are spent', async () => {
     designsOnce(silentDesign());
     page();
-    await waitFor(() => expect(within(tutor()).getByText(/26 of 30/)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^26 questions left/)).toBeTruthy());
     served.allowance = SPENT;
     await ask('Design a bass');
     await waitFor(() => expect(note()).toBeTruthy());
@@ -1286,7 +1420,9 @@ describe('what the tutor sets for a designed sound goes with its Undo (t-442)', 
       drums: 'electro',
     });
   const undoDesign = () => {
-    const chip = within(tutor()).getByText(/Opened on the panel/).parentElement;
+    const chip = within(tutor())
+      .getByText(/Opened on the panel/)
+      .closest<HTMLElement>('[role="group"]');
     fireEvent.click(within(chip!).getByRole('button', { name: 'Undo' }));
   };
   it('takes back a pattern applied after it, to the one the learner had', async () => {
@@ -1509,7 +1645,7 @@ describe('the allowance', () => {
     serve({ allowance: SPENT });
     page();
 
-    expect(await within(tutor()).findByText('0 of 30 questions left today')).toBeTruthy();
+    expect(await screen.findByText('None left today')).toBeTruthy();
     expect(within(tutor()).getByText(/That's all of today's questions/)).toBeTruthy();
     expect(within(tutor()).getByRole('textbox', { name: /Ask the tutor/ })).toBeDisabled();
     expect(within(tutor()).getByRole('button', { name: 'Ask' })).toBeDisabled();
@@ -1524,7 +1660,7 @@ describe('the allowance', () => {
       return refusal(429, { code: 'TUTOR_ALLOWANCE_SPENT', message, details: SPENT });
     });
     page();
-    expect(await within(tutor()).findByText('26 of 30 questions left today')).toBeTruthy();
+    expect(await screen.findByText('26 questions left today')).toBeTruthy();
     await ask();
 
     expect(await within(tutor()).findByText(message)).toBeTruthy();
@@ -1877,7 +2013,7 @@ describe('a turn still answering', () => {
         result: first,
       })
     );
-    const held = await within(tutor()).findByRole('button', { name: 'Apply 1 change' });
+    const held = await within(tutor()).findByRole('button', { name: 'Apply to the panel' });
     expect(held).toBeDisabled();
     // not called stale while it waits
     expect(within(tutor()).queryByText(/The panel has changed since/)).toBeNull();
@@ -1893,9 +2029,9 @@ describe('a turn still answering', () => {
       s.close();
     });
     await waitFor(() =>
-      expect(within(tutor()).getByRole('button', { name: 'Apply 1 change' })).toBeEnabled()
+      expect(within(tutor()).getByRole('button', { name: 'Apply to the panel' })).toBeEnabled()
     );
-    fireEvent.click(within(tutor()).getByRole('button', { name: 'Apply 1 change' }));
+    fireEvent.click(within(tutor()).getByRole('button', { name: 'Apply to the panel' }));
     expect(cutoff()).toBe('-1');
     fireEvent.click(within(tutor()).getByRole('button', { name: 'Undo' }));
     expect(cutoff()).toBe('1');
@@ -1924,7 +2060,7 @@ describe('a turn still answering', () => {
     expect(loadedName()).toBe('Open bass');
     expect(cutoff()).toBe('1');
     // back on the panel it was made for, so the proposal can go on now
-    fireEvent.click(within(tutor()).getByRole('button', { name: 'Apply 1 change' }));
+    fireEvent.click(within(tutor()).getByRole('button', { name: 'Apply to the panel' }));
     expect(cutoff()).toBe('-3');
   });
 
@@ -2035,7 +2171,7 @@ describe('designs over more than one turn', () => {
       s.send({ type: 'capability_result', capabilitySlug: 'design_sound', result: two }, done);
       s.close();
     });
-    expect(await within(tutor()).findByText(/the last of 2/)).toBeTruthy();
+    expect(await within(tutor()).findByText(/The last of 2/)).toBeTruthy();
     await waitFor(() => expect(undoButtons()[0]).toBeEnabled());
     fireEvent.click(undoButtons()[0]);
     expect(loadedName()).toBe('Open bass');
@@ -2200,7 +2336,7 @@ describe("an answer's sources", () => {
     expect(cs80.getAttribute('href')).toBe('https://www.example.com/cs80');
     expect(cs80.getAttribute('rel')).toBe('noopener noreferrer nofollow');
     expect(cs80.getAttribute('target')).toBe('_blank');
-    expect(within(list).getByText('· example.com')).toBeTruthy();
+    expect(within(list).getByText('example.com')).toBeTruthy();
 
     expect(within(list).getAllByRole('link')).toHaveLength(2);
     expect(within(tutor()).queryByText('Click me')).toBeNull();
@@ -2447,9 +2583,10 @@ describe('in a bottom sheet, below lg', () => {
     expect(log.className).toContain('flex-1');
     expect(log.className).not.toContain('max-h-[380px]');
     // a finger cannot use the corner grip, so the composer does not offer one
-    expect(within(tutor()).getByRole('textbox').className).toContain('pointer-coarse:resize-none');
+    const css = readFileSync(join(process.cwd(), 'components/app/synth/synth.css'), 'utf8');
+    expect(css).toMatch(/\.kys-tutor-ask > textarea \{[^}]*resize: none;/);
 
-    fireEvent.click(within(tutor()).getByRole('button', { name: 'Apply 1 change' }));
+    fireEvent.click(within(tutor()).getByRole('button', { name: 'Apply to the panel' }));
     expect(cutoffBehind()).toBe('-3');
     fireEvent.click(within(tutor()).getByRole('button', { name: 'Undo' }));
     expect(cutoffBehind()).toBe('1');

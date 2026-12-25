@@ -1134,6 +1134,7 @@ function Synth({
   // for both, they share it (`f-player-drawers` t-462): the one asked for last is in front, and neither is put away.
   const [besideFront, setBesideFront] = useState<Beside>('card');
   const [cardLifted, setCardLifted] = useState(false);
+  const [tutorHead, setTutorHead] = useState<HTMLDivElement | null>(null);
   const openTutor = () => {
     setTutorOpen(true);
     setBesideFront('tutor');
@@ -3769,6 +3770,7 @@ function Synth({
       pointed={pointed}
       compact={small && !!guide && dockSnap === 'half'}
       onInspect={inspectFromTutor}
+      head={small ? null : tutorHead}
     />
   );
 
@@ -4487,6 +4489,7 @@ function Synth({
                       open={tutorShown}
                       onClose={closeTutor}
                       lead={shares && <BesideSwitch at="tutor" {...beside} />}
+                      headRef={setTutorHead}
                     >
                       {tutor}
                     </TutorDrawer>

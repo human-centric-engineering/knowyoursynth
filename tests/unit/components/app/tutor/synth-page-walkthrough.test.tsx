@@ -234,17 +234,17 @@ describe('a walkthrough', () => {
     const atFirst = within(card()).getByRole('button', { name: 'Back' });
     expect(atFirst).toHaveAttribute('aria-disabled', 'true');
     fireEvent.click(atFirst);
-    expect(within(card()).getByText('1 / 3')).toBeTruthy();
+    expect(within(card()).getByText('1 of 3')).toBeTruthy();
 
     press('Next');
-    expect(within(card()).getByText('2 / 3')).toBeTruthy();
+    expect(within(card()).getByText('2 of 3')).toBeTruthy();
     expect(litStore.get()).toEqual(['filter.cutoff']);
     expect(spotStore.get()).toBeNull();
 
     press('Next');
     expect(litStore.get()).toEqual(['filter.emphasis']);
     press('Next');
-    expect(within(card()).getByText('3 / 3')).toBeTruthy();
+    expect(within(card()).getByText('3 of 3')).toBeTruthy();
 
     press('Back');
     expect(litStore.get()).toEqual(['filter.cutoff']);
@@ -285,7 +285,7 @@ describe('a walkthrough', () => {
     expect(within(card()).queryByRole('button', { name: 'Next' })).toBeNull();
 
     press('Show on the panel', tutor());
-    expect(within(card()).getByText('1 / 3')).toBeTruthy();
+    expect(within(card()).getByText('1 of 3')).toBeTruthy();
     expect(spotStore.get()).toEqual({ kind: 'areas', ids: ['oscbank'] });
   });
 
@@ -302,7 +302,7 @@ describe('a walkthrough', () => {
     const beside = screen.getByRole('group', { name: 'Beside the panel' });
     expect(within(beside).getByRole('button', { name: 'Inspector', pressed: true })).toBeTruthy();
     fireEvent.click(within(beside).getByRole('button', { name: 'Tutor' }));
-    expect(within(card()).getByText('2 / 3')).toBeTruthy();
+    expect(within(card()).getByText('2 of 3')).toBeTruthy();
   });
 
   it('opens the Inspector beside the panel, on the side the visitor keeps it on, with the tutor open (t-457)', async () => {
@@ -340,7 +340,7 @@ describe('a walkthrough', () => {
     expect(litStore.get()).toEqual([]);
 
     openSide('Tutor');
-    expect(within(card()).getByText('2 / 3')).toBeTruthy();
+    expect(within(card()).getByText('2 of 3')).toBeTruthy();
     expect(litStore.get()).toEqual(['filter.cutoff']);
   });
 

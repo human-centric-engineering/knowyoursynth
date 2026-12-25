@@ -926,7 +926,15 @@ as it arrives, and a designed sound opens as it arrives, as the prototype's did.
   cable is suggested only where one can go from an output jack to an input the app models; elsewhere the question is why
   the patch sounds as it does. A pad and chords only on a synth that plays three notes or more as it first opens, a
   bass and a bassline on the rest, and drums on the drum synths (`DRUM_SYNTHS`: add a new one to it).
-- **The meter** reads the allowance when the panel opens and after every turn. At zero, or on a 429
+- **How it is drawn** (`f-player-drawers` t-463, the boards `Tutor` and `TutorParts`): the learner's words in a bubble at
+  the right, the answer as plain text, and what came with it as cards under it (`.kys-offer`). The question goes in one
+  box (`.kys-tutor-ask`) which grows to five lines, with Ask, or Stop, in it. What the tutor points at or offers is
+  blue-green; a part of the synth has its own colour (`moduleOf`); amber stays with lamps and readouts.
+- **A screen reader hears an answer once, whole** (`Announcer`, `wholeAnswer`). The text arrives a few letters at a time,
+  so the log itself is `aria-live="off"` and the finished answer is put in a live region beside it, with what it offers.
+  A conversation carried on is not read out. An error is an alert of its own.
+- **The meter** reads the allowance when the panel opens and after every turn: a dial and "26 questions left today", in
+  the drawer's head (`head`, a portal) or, in a sheet, a line of its own. At zero, or on a 429
   `TUTOR_ALLOWANCE_SPENT` (whose `details` it takes), the composer closes.
 - **The library's empty search** offers "ask the tutor to design one", which scrolls to the panel and
   puts "Design a patch: _the search_" in the composer, cut to the 4,000 characters the route takes.
@@ -970,11 +978,16 @@ above the number of synths.
   first, and the instructions ask for one, so a second is a correction. Rejected: combining every
   proposal of the turn, which would keep a control a correction meant to drop; and offering each as
   its own chip, where applying one makes the others stale.
-- **The chip** lists the change one line per control and cable, as the panel reads them
-  ("CUTOFF FREQUENCY: 1 · 1.3 kHz → −3 · 80 Hz"), and offers "Apply 3 changes + 1 cable". Apply
-  waits for the turn to end, since a later step may still replace the proposal, and is then offered
-  only while the panel is still the one the turn sent. Otherwise the proposal is dropped and the chip
+- **The offer** is a card headed with how much it changes ("3 changes + 1 cable") and the part of the synth, where it is
+  one. It lists each control with what it reads now and what it would (`offered()`: "CUTOFF FREQUENCY 1 · 1.3 kHz ›
+  −3 · 80 Hz"), then each cable; past six, a button shows the rest. **Apply to the panel** makes the change. It waits for the turn to end, since a later step may still replace the proposal, and is then offered
+  only while the panel is still the one the turn sent. Otherwise the proposal is dropped and the card
   says the panel changed since, and to ask again.
+- **The last offer is ringed on the panel while it can be taken** (`offerStore`, drawn by `OfferLayer`): each control
+  and jack, with a tick on a knob at the value it would be set to. The rings go when it is applied, the panel moves on,
+  or the tutor is put away, and give way to a walkthrough of something else. Undo brings them back with the offer.
+- **Show me first** goes through the offer as a walkthrough (`offerWalkthrough`): a stop for each control and cable, with
+  what it reads now and what it would. It changes nothing, and closes if the offer is applied or no longer fits.
 - **Apply** snapshots the panel, then sets the controls, takes the cables out and plugs the new ones
   in, as turning the controls would: the sound and the lesson step stay. **Undo** puts the snapshot
   back, and is enabled only while the panel still shows the change: BeatBuddy's chip rule. After
@@ -1022,8 +1035,9 @@ an earlier visit does not bring its walkthroughs back.
   Memory cover, in its compact one) is not lit, and the card says so. A matrix point's amount (the MicroFreak's) is ringed
   with its point shown as picked, one point at a time. A control on a menu page that is not showing (most of the DeepMind's) lights its section instead. A cable
   taken out since still has its two jacks ringed.
-- **Names can be pressed**, and open in the Inspector. From `lg` up the card docks on the
-  left while the tutor is open, whatever side it is kept on. Below `lg` the Inspector's sheet takes the tutor's place, and
+- **Names can be pressed**, and open in the Inspector. From `lg` up the card
+  stands beside the panel on the side it is kept, or in front of the tutor where the two share a place, the walkthrough
+  keeping its light behind it. Below `lg` the Inspector's sheet takes the tutor's place, and
   the walkthrough is at the same stop when the tutor is opened again.
 
 **Who owns the light.** The lesson, tour, search and panel Undo write `highlightStore` and `findStore`. The walkthrough

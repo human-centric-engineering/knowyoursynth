@@ -5,15 +5,12 @@
  */
 import Link from 'next/link';
 
+import { Button } from '@/components/ui/button';
 import type { CardState, LibraryCards } from '@/components/app/tutor/use-library-cards';
 import { foundKey, type Found } from '@/lib/app/tutor/library-results';
 
 /** Said where a conversation carried on had results: they are not brought back. */
 export const RESULTS_GONE = 'The library results are not kept here. Ask again to see them.';
-
-const btn = 'shrink-0 rounded-md border px-2.5 py-1 text-[13px] disabled:opacity-40';
-const loadBtn = `${btn} border-(--kys-guide-rim) font-semibold text-(--kys-guide-text) enabled:hover:bg-(--kys-guide) enabled:hover:text-(--kys-guide-ink)`;
-const undoBtn = `${btn} border-(--kys-line) text-(--kys-muted) enabled:hover:text-(--kys-text)`;
 
 const GROUPS = [
   { kind: 'sound', title: 'Patches from the library' },
@@ -36,14 +33,19 @@ export function ResultCards({
     const rows = found.filter((f) => f.kind === kind);
     if (!rows.length) return null;
     return (
-      <div key={kind} className="mt-2 border-t border-(--kys-line) pt-2">
-        <p className="kys-label text-(--kys-faint)">{title}</p>
+      <div key={kind} className="kys-offer">
+        <div className="kys-offer-head">
+          <h3 className="kys-offer-title">{title}</h3>
+        </div>
         {waiting && (
           <p className="text-[12.5px] text-(--kys-faint)">Ready when the tutor has finished</p>
         )}
-        <ul aria-label={title} className="mt-1 flex flex-col divide-y divide-(--kys-line)">
+        <ul aria-label={title} className="flex flex-col divide-y divide-(--kys-line)">
           {rows.map((f) => (
-            <li key={foundKey(f)} className="flex items-start justify-between gap-3 py-2">
+            <li
+              key={foundKey(f)}
+              className="flex items-start justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
+            >
               <div className="min-w-0 text-[13px] leading-snug break-words">
                 <p className="font-semibold text-(--kys-text)">
                   {f.name}
@@ -105,36 +107,36 @@ function CardAction({
 }) {
   if (state.is === 'link' && f.kind === 'sound')
     return (
-      <Link
-        href={state.href}
-        aria-label={`Open ${f.name} on the ${f.synthName}`}
-        className={`${undoBtn} hover:text-(--kys-text)`}
-      >
-        Open
-      </Link>
+      <Button asChild variant="outline" size="sm" className="shrink-0">
+        <Link href={state.href} aria-label={`Open ${f.name} on the ${f.synthName}`}>
+          Open
+        </Link>
+      </Button>
     );
   if (state.is === 'on')
     return state.undo ? (
-      <button
-        type="button"
+      <Button
+        variant="secondary"
+        size="sm"
         onClick={onUndo}
         disabled={waiting}
         aria-label={`Undo loading ${f.name}`}
-        className={undoBtn}
+        className="shrink-0"
       >
         Undo
-      </button>
+      </Button>
     ) : null;
   if (state.is !== 'ready') return null;
   return (
-    <button
-      type="button"
+    <Button
+      variant="outline"
+      size="sm"
       onClick={onLoad}
       disabled={waiting || !!state.blocked || state.loading}
       aria-label={`Load ${f.name}`}
-      className={loadBtn}
+      className="shrink-0"
     >
       {state.loading ? 'Loading…' : 'Load'}
-    </button>
+    </Button>
   );
 }

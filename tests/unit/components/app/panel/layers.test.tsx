@@ -19,6 +19,7 @@ import {
   Lens,
   LessonAreaLayer,
   LessonBadges,
+  OfferLayer,
   Locator,
   WheelLayer,
   heatColor,
@@ -34,6 +35,7 @@ import {
   lessonAreaStore,
   mapStore,
   moveStore,
+  offerStore,
 } from '@/components/app/synth/stores';
 import type { SoundMap } from '@/components/app/synth/stores';
 import { WHEEL } from '@/lib/app/synths/lib/soundmap';
@@ -337,6 +339,23 @@ describe('LessonBadges', () => {
     expect(queryByTestId('lesson-badges')).toBeNull();
     act(() => guideStore.set(null));
     expect(queryByTestId('lesson-badges')).not.toBeNull();
+  });
+});
+
+describe('OfferLayer (f-player-drawers t-463)', () => {
+  it('rings each control and jack of the offer, with a tick on a knob at the value it would be set to', () => {
+    const knob = modelD.controls.find((c) => c.type === 'knob' && c.kind === 'cont');
+    const jack = modelD.jacks[0];
+    if (!knob) throw new Error('no knob');
+    const { container, queryByTestId } = inSvg(<OfferLayer def={modelD} values={modelD.init} />);
+    expect(queryByTestId('offer-marks')).toBeNull();
+    act(() => offerStore.set([{ id: knob.id, value: 2 }, { id: jack.id }, { id: 'nothing' }]));
+    const marks = [...container.querySelectorAll('[data-offer]')];
+    expect(marks.map((m) => m.getAttribute('data-offer'))).toEqual([knob.id, jack.id]);
+    expect(marks[0].querySelector('[data-mark-value="2"]')).not.toBeNull();
+    expect(marks[1].querySelector('[data-mark-value]')).toBeNull();
+    act(() => offerStore.set([]));
+    expect(queryByTestId('offer-marks')).toBeNull();
   });
 });
 

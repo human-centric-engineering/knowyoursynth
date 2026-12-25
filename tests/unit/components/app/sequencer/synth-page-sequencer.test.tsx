@@ -458,10 +458,10 @@ describe('the sequencer on the synth page', () => {
     expect(mark().getAttribute('data-lane')).toBe('filter.cutoff');
     expect(mark().textContent).toBe('STEP 1');
     // Nothing set there yet, so nothing is marked on the knob.
-    expect(mark().querySelector('[data-lane-value]')).toBeNull();
+    expect(mark().querySelector('[data-mark-value]')).toBeNull();
     const cell = within(sequencer()).getByRole('slider', { name: 'CUTOFF FREQUENCY, step 1' });
     fireEvent.keyDown(cell, { key: 'PageUp' });
-    expect(mark().querySelector('[data-lane-value]')).not.toBeNull();
+    expect(mark().querySelector('[data-mark-value]')).not.toBeNull();
     // Another step chosen: the mark, the readout and the lane's column go with it.
     fireEvent.click(within(sequencer()).getByRole('button', { name: /^Step 5:/ }));
     expect(mark().textContent).toBe('STEP 5');

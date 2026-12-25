@@ -1696,6 +1696,283 @@ svg .kys-hit:focus-visible {
   line-height: 1.28;
   color: var(--kys-text);
 }
+/* -- The tutor, in its drawer or a sheet (`f-player-drawers`, boards Tutor and TutorParts). -- */
+.kys-tutor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.kys-tutor[data-fill] {
+  height: 100%;
+  min-height: 0;
+}
+.kys-drawer-body:has(> .kys-tutor) {
+  padding: 12px 14px 14px;
+}
+.kys-tutor-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--kys-muted);
+  font-size: 13px;
+}
+.kys-tutor-log {
+  gap: 14px;
+  /* Room for the focus rings of the cards at its edges. */
+  margin: 0 -4px;
+  padding: 0 4px 2px;
+  overflow-y: auto;
+}
+.kys-tutor-log > * {
+  flex: none;
+}
+.kys-tutor-h {
+  margin: 0;
+  color: var(--kys-text);
+  font-family: var(--kys-face-heading);
+  font-size: 15px;
+  font-weight: 600;
+}
+.kys-tutor-mine {
+  align-self: flex-end;
+  max-width: 86%;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 9px 9px 2px 9px;
+  background: var(--kys-raised);
+  color: var(--kys-text);
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.kys-tutor-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--kys-text);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.kys-tutor-busy {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: var(--kys-muted);
+  font-size: 13.5px;
+}
+.kys-tutor-busy .kys-dial-tick[data-lit] {
+  animation: kys-dial-fill 1.6s linear infinite;
+  animation-delay: calc(var(--i) * 0.09s);
+}
+
+/* What an answer came with: an offer, a pattern, a patch it opened, what it found. */
+.kys-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 0 11px 11px;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px var(--kys-edge);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.kys-offer > :first-child:not(.kys-offer-head) {
+  margin-top: 11px;
+}
+.kys-offer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 38px;
+  margin: 0 -11px;
+  padding: 7px 11px;
+  border-bottom: 1px solid var(--kys-line);
+}
+.kys-offer-title {
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.kys-offer-done {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  color: var(--kys-good);
+  font-size: 13px;
+}
+.kys-offer-rows,
+.kys-offer-lines {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kys-offer-lines {
+  gap: 4px;
+  color: var(--kys-muted);
+}
+.kys-offer-rows > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 6px 0;
+}
+.kys-offer-rows > li:first-child {
+  padding-top: 0;
+}
+.kys-offer-rows > li + li {
+  border-top: 1px solid var(--kys-line);
+}
+.kys-offer-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+.kys-offer-values {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 2px 8px;
+  margin-left: auto;
+  color: var(--kys-muted);
+  font-family: var(--kys-face-value);
+  font-size: 13px;
+  text-align: right;
+}
+.kys-offer-values > strong {
+  color: var(--kys-guide-text);
+  font-weight: 600;
+}
+.kys-offer-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Where an answer came from. */
+.kys-sources {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--kys-muted);
+  font-size: 12.5px;
+}
+.kys-sources > p {
+  flex: none;
+  margin: 0;
+}
+.kys-sources > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kys-sources li {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px var(--kys-line);
+}
+.kys-sources a {
+  color: var(--kys-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--kys-edge);
+  text-underline-offset: 3px;
+}
+.kys-sources a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The question: one box, which grows with what is typed, the button in it. */
+.kys-tutor-ask {
+  flex: none;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 5px 6px 5px 12px;
+  border-radius: 8px;
+  background: var(--kys-field);
+  box-shadow:
+    var(--kys-sink),
+    inset 0 0 0 1px var(--kys-edge);
+}
+.kys-tutor-ask:focus-within:has(textarea:focus-visible) {
+  outline: 2px solid var(--kys-guide-text);
+  outline-offset: 2px;
+}
+.kys-tutor-ask > textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--kys-text);
+  font-size: 14px;
+  line-height: 1.45;
+  resize: none;
+}
+.kys-tutor-ask > textarea::placeholder {
+  color: var(--kys-faint);
+  opacity: 1;
+}
+.kys-tutor-ask-end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+}
+@media (pointer: coarse) {
+  /* Under 16 px a phone zooms the page in as the box is tapped. */
+  .kys-tutor-ask > textarea {
+    font-size: 16px;
+  }
+}
+
+/* Being shown round: one stop at a time. */
+.kys-walk {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 10px 12px 12px;
+  border-radius: 10px;
+  background: var(--kys-raised);
+  box-shadow: inset 0 0 0 1px var(--kys-guide-rim);
+}
+.kys-walk-head {
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+}
+.kys-walk-title {
+  margin: 0 0 2px;
+  font-family: var(--kys-face-heading);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
 /* The switch between the lesson and the tutor, at the head of each, where they share a place. */
 .kys-beside {
   flex: none;

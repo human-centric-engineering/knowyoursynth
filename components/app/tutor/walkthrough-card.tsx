@@ -19,11 +19,12 @@ import {
   notDrawn,
   stopItems,
 } from '@/components/app/tutor/walkthrough';
+import { X } from 'lucide-react';
+
+import { Dial } from '@/components/app/ui/dial';
+import { Button } from '@/components/ui/button';
 import { areaMap } from '@/lib/app/synths/lib/areas';
 import type { ControlValues, SynthDef } from '@/lib/app/synths/contract';
-
-const quietBtn =
-  'rounded-md border border-(--kys-line) px-3 py-1.5 text-[13px] text-(--kys-muted) hover:text-(--kys-text)';
 
 export function WalkthroughCard({
   def,
@@ -73,34 +74,43 @@ export function WalkthroughCard({
     return () => guideStore.set(null);
   }, [lit]);
 
+  // With one stop there is nothing to count, so its name has the head to itself.
+  const title = <h3 className="kys-walk-title">{stop.title}</h3>;
   return (
     <section
       aria-label="Walkthrough"
-      className={`flex min-h-0 flex-col gap-2 rounded-lg border border-(--kys-guide-rim) bg-(--kys-ground) p-3 ${fill ? 'flex-1' : 'max-h-[45%] shrink-0'}`}
+      className={`kys-walk ${fill ? 'flex-1' : 'max-h-[70%] shrink-0'}`}
     >
-      <div className="flex items-center gap-2">
-        <h3 className="min-w-0 flex-1 truncate text-[14px] font-semibold">{stop.title}</h3>
-        {stops.length > 1 && (
-          <span className="font-mono text-xs text-(--kys-faint)">
-            {at + 1} / {stops.length}
+      <div className="kys-walk-head">
+        {stops.length > 1 ? (
+          <span className="flex items-center gap-2 text-[13px] text-(--kys-muted)">
+            <Dial value={(at + 1) / stops.length} size={24} />
+            {at + 1} of {stops.length}
           </span>
+        ) : (
+          title
         )}
+        <button type="button" className="kys-pbtn ml-auto" aria-label="Close" onClick={onClose}>
+          <X size={17} aria-hidden="true" />
+        </button>
       </div>
       <div className="kys-scroll min-h-0 flex-1 overflow-y-auto">
-        <p aria-live="polite" className="text-[14px] leading-relaxed">
-          {stop.text}
-        </p>
-        <ul aria-label="Parts named here" className="mt-2 flex flex-wrap gap-1.5">
+        <div aria-live="polite" aria-atomic="true">
+          {stops.length > 1 && title}
+          <p className="text-[14px] leading-normal">{stop.text}</p>
+        </div>
+        <ul aria-label="Parts named here" className="mt-2.5 flex flex-wrap gap-1.5">
           {stopItems(def, stop).map((x) => (
             <li key={x.key}>
-              <button
-                type="button"
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-auto min-h-8 py-1 text-left whitespace-normal"
                 onClick={() => onInspect(x.focus)}
                 title={`Explain ${x.name} in the Inspector`}
-                className="rounded-md border border-(--kys-line) px-2 py-1 text-left text-[12.5px] text-(--kys-muted) hover:border-(--kys-muted) hover:text-(--kys-text)"
               >
                 {x.name}
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
@@ -111,32 +121,28 @@ export function WalkthroughCard({
           </p>
         )}
       </div>
-      <div className="flex items-center gap-2">
-        {stops.length > 1 && (
-          <>
-            {/* Neither is ever `disabled`: that would drop the keyboard's focus on reaching the first or last stop. */}
-            <button
-              type="button"
-              onClick={() => onGo(at - 1)}
-              aria-disabled={first}
-              className={`${quietBtn} ${first ? 'opacity-40' : ''}`}
-            >
-              Back
-            </button>
-            <button
-              type="button"
-              onClick={() => onGo(at + 1)}
-              aria-disabled={last}
-              className={`rounded-md bg-(--kys-guide) px-3 py-1.5 text-[13px] font-semibold text-(--kys-guide-ink) ${last ? 'opacity-40' : ''}`}
-            >
-              Next
-            </button>
-          </>
-        )}
-        <button type="button" onClick={onClose} className={`${quietBtn} ml-auto`}>
-          Close
-        </button>
-      </div>
+      {stops.length > 1 && (
+        <div className="flex items-center gap-2">
+          {/* Neither is ever `disabled`: that would drop the keyboard's focus on reaching the first or last stop. */}
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => onGo(at - 1)}
+            aria-disabled={first}
+            className={first ? 'opacity-50' : ''}
+          >
+            Back
+          </Button>
+          <Button
+            size="sm"
+            onClick={() => onGo(at + 1)}
+            aria-disabled={last}
+            className={last ? 'opacity-50' : ''}
+          >
+            Next
+          </Button>
+        </div>
+      )}
     </section>
   );
 }

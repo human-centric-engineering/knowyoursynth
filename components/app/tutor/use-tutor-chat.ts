@@ -38,7 +38,7 @@
  *   page waits on a turn.
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { z } from 'zod';
 
 import { parseChatStreamEvent } from '@/components/admin/orchestration/chat/chat-events';
@@ -46,6 +46,7 @@ import {
   applyProposal,
   checkProposal,
   combine,
+  offered,
   panelInput,
   readDesign,
   readDrums,
@@ -61,7 +62,12 @@ import {
 import { moveStore } from '@/components/app/synth/stores';
 import { readPageActions } from '@/components/app/tutor/page-actions';
 import type { PatchUndo, TutorPage } from '@/components/app/tutor/use-tutor-page';
-import { isFor, readWalkthrough, type Walkthrough } from '@/components/app/tutor/walkthrough';
+import {
+  isFor,
+  offerWalkthrough,
+  readWalkthrough,
+  type Walkthrough,
+} from '@/components/app/tutor/walkthrough';
 import { apiClient } from '@/lib/api/client';
 import type { DrumChoice } from '@/lib/app/sequencer/drums';
 import { MAX_BPM, MIN_BPM, type Pattern, type PatternFx } from '@/lib/app/sequencer/pattern';
@@ -142,6 +148,8 @@ export interface OpenWalkthrough {
   at: number;
   /** Which opening this is: opened again, even at the stop it is on, it lights and scrolls afresh. */
   opened: number;
+  /** It shows what the answer's offer would change, before it is applied, in place of what the tutor lit. */
+  offer: boolean;
   walkthrough: Walkthrough;
 }
 
@@ -420,6 +428,8 @@ export interface TutorChat {
   walkthrough: OpenWalkthrough | null;
   /** Open an answer's walkthrough at its first stop. */
   openWalkthrough: (m: TutorMessage) => void;
+  /** Show what an answer's offer would change, control by control, before it is applied. */
+  showOffer: (m: TutorMessage) => void;
   /** Go to a stop of the open one; past either end does nothing. */
   goToStop: (at: number) => void;
   closeWalkthrough: () => void;
@@ -441,9 +451,9 @@ export function useTutorChat(host: TutorHost): TutorChat {
   const [allowance, setAllowance] = useState<TutorAllowanceView | null>(null);
   const [walk, setWalk] = useState<Omit<OpenWalkthrough, 'walkthrough'> | null>(null);
   const openings = useRef(0);
-  const openAt = useCallback((messageId: string) => {
+  const openAt = useCallback((messageId: string, offer = false) => {
     openings.current += 1;
-    setWalk({ messageId, at: 0, opened: openings.current });
+    setWalk({ messageId, at: 0, opened: openings.current, offer });
   }, []);
   const conversationId = useRef<string | undefined>(undefined);
   const abort = useRef<AbortController | null>(null);
@@ -1139,13 +1149,30 @@ export function useTutorChat(host: TutorHost): TutorChat {
   );
 
   // Read against the synth on the page each time, so one from another synth or definition version is never open.
-  const walked = walk && messages.find((m) => m.id === walk.messageId)?.walkthrough;
+  const walkedIn = walk && messages.find((m) => m.id === walk.messageId);
+  const offer = walk?.offer ? walkedIn?.proposal : undefined;
+  // An offer applied, or for a panel that has since moved, is no longer one to look at first.
+  const offerOpen = !!offer && !offer.applied && samePanel(offer.basis, host.panel);
+  const offerWalk = useMemo(
+    () =>
+      offer && offerOpen
+        ? offerWalkthrough(host.def, offered(host.def, offer.basis, offer.change))
+        : undefined,
+    [offer, offerOpen, host.def]
+  );
+  const walked = walk?.offer ? offerWalk : walkedIn?.walkthrough;
   const open: OpenWalkthrough | null =
     walk && walked && isFor(host.def, walked) ? { ...walk, walkthrough: walked } : null;
   const stops = open?.walkthrough.stops.length ?? 0;
   const openWalkthrough = useCallback(
     (m: TutorMessage) => {
       if (m.walkthrough) openAt(m.id);
+    },
+    [openAt]
+  );
+  const showOffer = useCallback(
+    (m: TutorMessage) => {
+      if (m.proposal && !m.proposal.applied) openAt(m.id, true);
     },
     [openAt]
   );
@@ -1182,6 +1209,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
     undoAsk,
     walkthrough: open,
     openWalkthrough,
+    showOffer,
     goToStop,
     closeWalkthrough,
   };

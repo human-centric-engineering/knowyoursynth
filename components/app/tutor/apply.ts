@@ -33,7 +33,15 @@ import {
   type PanelState,
 } from '@/lib/app/synths/lib/patch';
 import { CablePairSchema, checkCables, checkSettings } from '@/lib/app/synths/validate';
-import type { CablePair, ControlValues, Preset, SynthDef } from '@/lib/app/synths/contract';
+import { areaOf } from '@/lib/app/synths/lib/areas';
+import type {
+  CablePair,
+  ControlValue,
+  ControlValues,
+  Preset,
+  SynthDef,
+  SynthModule,
+} from '@/lib/app/synths/contract';
 import {
   drumBeat,
   DRUM_CHOICES,
@@ -228,33 +236,65 @@ export function applyProposal(panel: PanelState, p: Proposal): PanelState {
 
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 
-/** What the chip's button says: "Apply 3 changes + 1 cable". */
+/** What the offer's card is headed: "3 changes + 1 cable". */
 export function proposalLabel(p: Proposal): string {
   const controls = Object.keys(p.set).length;
   const cables = p.addCables.length + p.removeCables.length;
-  if (!controls) return `Apply ${plural(cables, 'cable change')}`;
-  return `Apply ${plural(controls, 'change')}${cables ? ` + ${plural(cables, 'cable')}` : ''}`;
+  if (!controls) return plural(cables, 'cable change');
+  return `${plural(controls, 'change')}${cables ? ` + ${plural(cables, 'cable')}` : ''}`;
 }
 
-/** The proposal one line per change, against the panel it was made for, as the panel reads its controls and jacks. */
-export function proposalRows(def: SynthDef, basis: PanelState, p: Proposal): string[] {
+/** One control an offer would move: its name on the panel, and what it reads now and once applied. */
+export interface OfferedChange {
+  id: string;
+  name: string;
+  /** The part of the synth it sits in, which gives it its colour. */
+  module: SynthModule | null;
+  now: string;
+  after: string;
+  /** The value it would be set to, for a mark on the panel. */
+  value: ControlValue;
+}
+
+/** One cable an offer would plug in, or take out. */
+export interface OfferedCable {
+  pair: CablePair;
+  plug: boolean;
+  from: string;
+  to: string;
+}
+
+/** What an offer would do, against the panel it was made for, as the panel reads its controls and jacks. */
+export function offered(
+  def: SynthDef,
+  basis: PanelState,
+  p: Proposal
+): { changes: OfferedChange[]; cables: OfferedCable[] } {
   const cm = controlMap(def);
   const jm = jackMap(def);
+  const after = { ...basis.values, ...p.set };
   const jack = (id: string) => {
     const j = jm[id];
     return j ? cleanLabel(j) : id;
   };
-  const rows: string[] = [];
-  for (const [id, to] of Object.entries(p.set)) {
-    const c = cm[id];
-    if (c)
-      rows.push(
-        `${displayName(def, c)}: ${formatValue(c, basis.values[id], basis.values)} → ${formatValue(c, to, { ...basis.values, ...p.set })}`
-      );
-  }
-  for (const [from, to] of p.removeCables) rows.push(`Unplug ${jack(from)} → ${jack(to)}`);
-  for (const [from, to] of p.addCables) rows.push(`Plug ${jack(from)} → ${jack(to)}`);
-  return rows;
+  const cable =
+    (plug: boolean) =>
+    (pair: CablePair): OfferedCable => ({ pair, plug, from: jack(pair[0]), to: jack(pair[1]) });
+  return {
+    changes: Object.entries(p.set).flatMap(([id, value]) => {
+      const c = cm[id];
+      if (!c) return [];
+      return {
+        id,
+        value,
+        name: displayName(def, c),
+        module: areaOf(def, c)?.module ?? null,
+        now: formatValue(c, basis.values[id], basis.values),
+        after: formatValue(c, value, after),
+      };
+    }),
+    cables: [...p.removeCables.map(cable(false)), ...p.addCables.map(cable(true))],
+  };
 }
 
 /** A pattern the tutor proposed: the edit, and the pattern it makes from the one the turn sent. */

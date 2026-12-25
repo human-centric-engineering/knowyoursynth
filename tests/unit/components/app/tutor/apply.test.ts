@@ -9,10 +9,10 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   applyProposal,
   combine,
+  offered,
   patternLabel,
   patternRows,
   proposalLabel,
-  proposalRows,
   readDesign,
   readDrums,
   readPatternProposal,
@@ -263,25 +263,26 @@ describe('the chip', () => {
         addCables: [cableB],
         removeCables: [],
       })
-    ).toBe('Apply 3 changes + 1 cable');
-    expect(proposalLabel({ set: { a: 1 }, addCables: [], removeCables: [] })).toBe(
-      'Apply 1 change'
-    );
+    ).toBe('3 changes + 1 cable');
+    expect(proposalLabel({ set: { a: 1 }, addCables: [], removeCables: [] })).toBe('1 change');
     expect(proposalLabel({ set: {}, addCables: [cableB], removeCables: [cableA] })).toBe(
-      'Apply 2 cable changes'
+      '2 cable changes'
     );
   });
 
   it('lists each change as the panel reads it, from the panel the change was made for', () => {
-    const rows = proposalRows(modelD, basis, {
+    const { changes, cables } = offered(modelD, basis, {
       set: { 'filter.cutoff': 3 },
       addCables: [],
       removeCables: [cableA],
     });
 
-    expect(rows).toHaveLength(2);
-    expect(rows[0]).toMatch(/^CUTOFF.*: .+ → .+$/i);
-    expect(rows[1]).toMatch(/^Unplug .+ → .+$/);
+    expect(changes).toHaveLength(1);
+    expect(changes[0]).toMatchObject({ id: 'filter.cutoff', module: 'filter', value: 3 });
+    expect(changes[0].name).toMatch(/^CUTOFF/i);
+    expect(changes[0].now).not.toBe(changes[0].after);
+    expect(cables).toHaveLength(1);
+    expect(cables[0]).toMatchObject({ pair: cableA, plug: false });
   });
 });
 

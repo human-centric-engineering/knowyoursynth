@@ -196,6 +196,12 @@ export interface LaneFocus {
   value?: ControlValue;
 }
 
+/** A control or jack in the tutor's offer, and the value it would set, where it is a control. */
+export interface OfferMark {
+  id: string;
+  value?: ControlValue;
+}
+
 export const meterStore = createStore<Meters>({ gate: false, lfo: 0, overload: 0, power: false });
 export const notesStore = createStore<number[]>([]); // midi notes currently sounding
 export const focusStore = createStore<Focus | null>(null); // { kind: 'control' | 'jack', id, x, y, tip } or { kind: 'cable', id: 'from>to', from, to, at?, x, y, tip }
@@ -205,6 +211,8 @@ export const lessonAreaStore = createStore<string[]>([]); // area ids the open l
 export const lessonCablesStore = createStore<string[]>([]); // the cables the open lesson card's step plugs, as `from>to`: picked out of the others
 export const moveStore = createStore<{ id: string; ids: string[] } | null>(null); // the lesson step's move being made (`f-step-moves`): its number's id, and what it lights
 export const laneStore = createStore<LaneFocus | null>(null); // the sequencer's open mod lane (`f-sequencer-tray`): the control it moves is ringed on the panel
+/** What the tutor's open offer would change (`f-player-drawers`), ringed on the panel until it is applied or put away. */
+export const offerStore = createStore<OfferMark[]>([]);
 export const pendingStore = createStore<string | null>(null); // jack id of a cable the player has started but not yet plugged in
 export const lensStore = createStore<PanelPoint | null>(null); // { x, y } in panel units while the magnifier is over the faceplate
 export const findStore = createStore<FindTarget | null>(null); // { kind: 'control' | 'jack' | 'area', id } the search is pointing at

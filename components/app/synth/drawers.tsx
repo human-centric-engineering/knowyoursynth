@@ -11,7 +11,7 @@
  * of this is drawn.
  */
 
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 
 import { useEffect, useRef } from 'react';
 
@@ -26,6 +26,7 @@ export function TutorDrawer({
   open,
   onClose,
   lead,
+  headRef,
   children,
 }: {
   open: boolean;
@@ -33,12 +34,16 @@ export function TutorDrawer({
   onClose: () => void;
   /** The switch to the lesson's card, while the two share a place. */
   lead?: ReactNode;
+  /** The end of the head, where the tutor says how many questions are left today. */
+  headRef?: Ref<HTMLDivElement>;
   children: ReactNode;
 }) {
   return (
     <Drawer
       id={TUTOR_DRAWER_ID}
-      title="Tutor"
+      title="AI tutor"
+      name="Tutor"
+      headRef={headRef}
       open={open}
       onClose={onClose}
       scrolls={false}
