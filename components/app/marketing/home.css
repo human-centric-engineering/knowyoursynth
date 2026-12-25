@@ -25,10 +25,11 @@
   font-size: 18px;
   line-height: 1.5;
 }
-/* One shape for every synth, so choosing another moves nothing under it. A deeper panel stands narrower in it. */
+/* One shape for every synth, so choosing another moves nothing under it: the Model D's, which the page opens on, so its
+ * edges are the page's. A deeper panel stands narrower in it. */
 .kys-home-bench {
   position: relative;
-  aspect-ratio: 2.72 / 1;
+  aspect-ratio: 2.68 / 1;
 }
 .kys-home-bench img {
   position: absolute;
@@ -56,13 +57,17 @@
   min-width: 210px;
   flex: none;
 }
+/* The row is pushed along when it does not fit, and fades out at its end to say so. The last patch, and one reached with
+ * the keyboard, stops clear of the fade. */
 .kys-home-patches {
   display: flex;
   min-width: 0;
   flex: 1;
   gap: 4px;
   overflow-x: auto;
-  padding: 4px;
+  padding: 4px 48px 4px 4px;
+  scroll-padding-inline: 4px 48px;
+  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
   scrollbar-width: thin;
   scrollbar-color: var(--kys-edge) transparent;
 }

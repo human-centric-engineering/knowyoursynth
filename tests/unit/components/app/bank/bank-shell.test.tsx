@@ -138,6 +138,28 @@ describe('BankShell', () => {
     expect(within(listNav()).getAllByRole('link')).toHaveLength(bank.makers.length);
   });
 
+  it('says which of the two found nothing: the search, or the decade picked with it', () => {
+    setup();
+    fireEvent.change(find(), { target: { value: 'zzqqxx' } });
+    expect(screen.getByText(/^Nothing on this tab matches “zzqqxx”/)).toBeInTheDocument();
+
+    const decade = within(screen.getByRole('combobox', { name: 'Decade' }));
+    const without = decade
+      .getAllByRole('option')
+      .map((o) => o.textContent ?? '')
+      .find(
+        (d) =>
+          /^\d/.test(d) &&
+          !lists.artists.some((r) => rowMatches(r, 'kraftwerk') && rowInDecade(r, d))
+      )!;
+    fireEvent.change(find(), { target: { value: 'kraftwerk' } });
+    fireEvent.change(screen.getByRole('combobox', { name: 'Decade' }), {
+      target: { value: without },
+    });
+    expect(within(listNav()).queryAllByRole('link')).toEqual([]);
+    expect(screen.getByText('Pick another decade, or any of them.')).toBeInTheDocument();
+  });
+
   it('gives an open row the whole page, and lists what a search there finds in its place', () => {
     const { goTo } = setup('/bank/artists/kraftwerk');
     expect(screen.queryByRole('navigation', { name: / list$/ })).toBeNull();

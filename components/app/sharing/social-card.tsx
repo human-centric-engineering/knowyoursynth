@@ -115,7 +115,17 @@ export function SocialCard({ name, synthName, maker, author, brand, panel }: Soc
       <div style={{ ...card, justifyContent: 'space-between', padding: 72 }}>
         <Brand brand={brand} />
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', fontSize: 88, fontWeight: 700, lineHeight: 1.05 }}>
+          {/* As many lines as there is room for; a name with no spaces breaks where it must. */}
+          <div
+            style={{
+              display: 'block',
+              fontSize: 88,
+              fontWeight: 700,
+              lineHeight: 1.05,
+              lineClamp: 4,
+              wordBreak: 'break-word',
+            }}
+          >
             {name}
           </div>
           <div style={{ display: 'flex', marginTop: 20 }}>

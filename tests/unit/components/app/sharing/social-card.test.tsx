@@ -75,4 +75,10 @@ describe('SocialCard without a panel', () => {
       expect(out).toContain('@patchwork');
     }
   });
+
+  it('breaks a name with no spaces, and stops at the lines there is room for', () => {
+    const out = card({ panel: null, name: 'W'.repeat(80) });
+    expect(out).toContain('word-break:break-word');
+    expect(out).toMatch(/line-clamp:4/);
+  });
 });

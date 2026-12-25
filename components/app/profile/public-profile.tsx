@@ -48,7 +48,7 @@ export function PublicProfileView({ profile }: { profile: PublicProfile }) {
             </ul>
           )}
         </div>
-        <div className="kys-shared-actions">
+        <div className="kys-profile-actions">
           <CopyLink href={`/u/${encodeURIComponent(username)}`} />
         </div>
       </header>

@@ -473,7 +473,7 @@ export function SongPage({
         </p>
       </Head>
       <Body aside={[]}>
-        <div className="max-w-[70ch]">
+        <div className="max-w-[50ch]">
           {s.parts.map((p, k) => (
             <Part key={k} p={p} names={names} />
           ))}

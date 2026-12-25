@@ -176,4 +176,25 @@ describe('soundCard', () => {
       vi.doMock('@/components/app/sharing/panel-image', panelImageModule);
     }
   });
+
+  it('is a card in the renderer’s own face when its lettering cannot be loaded', async () => {
+    const missing = new Error('no font files');
+    vi.doMock('@/components/app/sharing/card-fonts', () => {
+      throw missing;
+    });
+    try {
+      vi.resetModules();
+      const { soundCard: card } = await import('@/components/app/sharing/sound-card-image');
+      await card(def, SOUND, 'neutral');
+      const { props, options } = cardProps();
+      expect(props.name).toBe('Glass pluck');
+      expect(options).toEqual({ width: 1200, height: 630 });
+      expect(loggerError).toHaveBeenCalledWith(
+        'Sound card: its lettering could not be read',
+        expect.objectContaining({ cause: missing })
+      );
+    } finally {
+      vi.doUnmock('@/components/app/sharing/card-fonts');
+    }
+  });
 });

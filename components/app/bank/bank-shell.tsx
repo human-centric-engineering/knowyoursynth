@@ -181,7 +181,7 @@ export function BankShell({ lists, children }: BankShellProps) {
       </p>
       {!list.length && (
         <Empty title="Nothing here matches that">
-          {fq
+          {fq && !matches[tab].length
             ? `Nothing on this tab matches “${q.trim()}”. The counts on the other tabs show where it does turn up.`
             : 'Pick another decade, or any of them.'}
         </Empty>

@@ -35,6 +35,13 @@
   color: var(--kys-muted);
   font-size: 14.5px;
 }
+.kys-profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
 .kys-profile-lists {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
