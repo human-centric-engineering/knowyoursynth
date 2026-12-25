@@ -4,7 +4,7 @@
  * same schemas the routes do.
  *
  * They are the browser's `kys.tips`, `dim`, `heat`, `harm`, `fx`, `picker` and `kys.session.<id>`
- * (`components/app/synth/storage.ts`), kept under the account. Screen-only keys stay in the browser (D4).
+ * (`components/app/synth/storage.ts`), kept under the account, and when each synth was last played. Screen-only keys stay in the browser (D4).
  */
 import { z } from 'zod';
 import { PanelInputSchema, SoundSlugSchema, UserSoundIdSchema } from '@/lib/app/sounds/data';
@@ -90,6 +90,21 @@ export const PanelPrefInputSchema = z.object({
   panel: PanelInputSchema,
 });
 export type PanelPrefInput = z.infer<typeof PanelPrefInputSchema>;
+
+/**
+ * How often playing a synth is written down at most: the page asks no sooner than this after it last did, and the account
+ * writes nothing for one that does (`f-look-new-things` t-477).
+ */
+export const PLAYED_EVERY_MS = 5 * 60_000;
+
+/**
+ * `PATCH /api/v1/me/panels/:synthId`: the synth has just been played. `left` is the panel as it is, kept only when the
+ * account has none for this synth yet, since the time is kept beside it.
+ */
+export const PanelPlayedSchema = z
+  .object({ played: z.literal(true), left: PanelPrefInputSchema })
+  .strict();
+export type PanelPlayedInput = z.infer<typeof PanelPlayedSchema>;
 
 /** A last panel as the account returns it, fitted to the synth's definition as it is now. */
 export interface PanelPref {

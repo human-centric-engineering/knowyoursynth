@@ -157,6 +157,12 @@ so the plan's "scope" has no row.
     with `validateSound` and refused when anything is wrong, as a saved sound is; only a listed
     synth takes one. A `soundId` that is not the caller's own is kept as `null`. `GET` fits the stored panel to the synth as it is now (values clamped, what it
     no longer has dropped), as the page fits its own copy: it is only where the user left off.
+  - `PATCH /api/v1/me/panels/:synthId`, `{ played: true, left }`, says the synth has just been played
+    (`SynthPreference.lastPlayedAt`, t-477). The page sends it (`usePlayed`) when a note is really heard: the sound is
+    on, the volume is up, and the keys, MIDI in or the sequencer is playing. What the tutor plays does not count, and
+    nothing is sent for a guest. It is sent, and written, at most every five minutes (`PLAYED_EVERY_MS`). It leaves the
+    kept panel and its `updatedAt` alone, since that is what the page weighs the panel by; `left`, the panel on the
+    page, is kept only when the account has none there.
 - **On the page** (`components/app/synth/account-storage.ts` and `settings.ts`, wired through
   `useStoredSession` and `useSettings`; tested in `synth-page-account.test.tsx`):
   - Browser storage is still written on every change, as before.
@@ -272,8 +278,10 @@ sections.
   strip of its panel and Play. A family's member says which app synth an instrument is, so a Behringer Crave opens the
   CRAVE, and `/synths` marks the same ones as owned (`playedBy`, `lib/app/profile/instruments.ts`). One that is only here as a copy, or as the original, opens that, and the page says so ("Played here on the
   K-2"). The rest are links to what is known about them.
-- **Nothing says when a synth was last played.** What is stored is when its panel was last saved
-  (`SynthPreference.updatedAt`), which is not the same thing.
+- **Each says when it was last played** (`f-look-new-things` t-477), "Last played today", and the last played stands
+  first. The day is the reader's own (`last-played.tsx`). One with no date says nothing and keeps the order of their
+  list: nobody's playing was recorded before December 2026, and when a panel was saved (`updatedAt`) is not the same
+  thing.
 - **Lessons**, under way first, each group most recently moved first, with Continue; **My patches** with who can open
   each and a link to its page if others can; **Favourites**. A list opens on its first eight rows, and the stage on
   six synths, with a button for the rest (`show-more.tsx`), which then moves the keyboard to the first row it added.

@@ -1036,7 +1036,10 @@ model SynthPreference {
   values            Json
   /// `CablePair[]`: `[outputJackId, inputJackId]`.
   cables            Json
-  updatedAt         DateTime @updatedAt
+  /// When they last made a sound on it, to within a few minutes; null for one not played since this was recorded
+  /// (`f-look-new-things` t-477). Written on its own, leaving `updatedAt`, which says when the panel was kept.
+  lastPlayedAt      DateTime?
+  updatedAt         DateTime  @updatedAt
 
   synth Synth @relation(fields: [synthId], references: [id], onDelete: Cascade)
 

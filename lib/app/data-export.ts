@@ -155,7 +155,7 @@ export function initAppSubjectSources(): void {
         section: PANELS_SECTION,
         disposition: 'export',
         description:
-          'The panel you last left on each synth: the library patch and lesson step, your patch if one was open, and the settings and cables.',
+          'The panel you last left on each synth: the library patch and lesson step, your patch if one was open, the settings and cables, and when you last played it.',
       },
       {
         model: 'UserPreference',
@@ -530,6 +530,7 @@ function collectPanels(userId: string) {
       soundId: true,
       values: true,
       cables: true,
+      lastPlayedAt: true,
       updatedAt: true,
     },
   });

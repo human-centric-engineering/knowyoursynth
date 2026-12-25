@@ -29,13 +29,18 @@ import { SynthPage } from '@/components/app/synth/synth-page';
 import {
   ACCOUNT_WRITE_DELAY_MS,
   ACCOUNT_WRITE_MAX_WAIT_MS,
+  forgetPlayed,
 } from '@/components/app/synth/account-storage';
 import { readStored } from '@/components/app/synth/storage';
 import { normalizeFx } from '@/lib/app/synths/audio/fx';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { loadSynthDef } from '@/lib/app/synths/defs/load';
 import type { CatalogueSound, CatalogueSynth, SynthDetail } from '@/lib/app/catalogue/read';
-import type { AccountSettings, PanelPref } from '@/lib/app/sounds/preference-data';
+import {
+  PLAYED_EVERY_MS,
+  type AccountSettings,
+  type PanelPref,
+} from '@/lib/app/sounds/preference-data';
 import { pickFromMenu, tallScreen } from '@/tests/helpers/synth-side';
 import { signalOn, turnSignal } from '@/tests/helpers/signal-switches';
 
@@ -195,6 +200,9 @@ const settingsPatches = () => api.patch.mock.calls.filter((c) => c[0] === SETTIN
 
 beforeEach(() => {
   window.localStorage.clear();
+  forgetPlayed();
+  engine.running = false;
+  engine.resume.mockReset();
   // Coming back to Model D, as a refresh does: a synth chosen over another opens on its Default patch instead.
   comeBackTo('model-d');
   tallScreen();
@@ -964,5 +972,77 @@ describe('the settings page and the player', () => {
     render(<SynthPage detail={detail} synths={[MODEL_D_SYNTH]} viewParam="outline" />);
     await settle();
     expect(inPlayer('Panel view')).toBe('Hardware');
+  });
+});
+
+// ── when it was last played ─────────────────────────────────────────────────
+
+describe('when a synth was last played (f-look-new-things t-477)', () => {
+  const plays = () => api.patch.mock.calls.filter((c) => c[0] === PANEL_PATH);
+  const wait = (ms = 0) => act(async () => vi.advanceTimersByTimeAsync(ms));
+  /** A note on the computer's keys, held for `ms`. */
+  const note = async (ms = 50) => {
+    fireEvent.keyDown(document.body, { key: 'a', code: 'KeyA' });
+    await wait(ms);
+    fireEvent.keyUp(document.body, { key: 'a', code: 'KeyA' });
+    await wait();
+  };
+  beforeEach(() => {
+    auth.signedIn = true;
+    engine.resume.mockImplementation(async () => void (engine.running = true));
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'],
+    });
+  });
+
+  it('is said with the first note, not on opening the page or turning a control', async () => {
+    page();
+    await wait(1000);
+    fireEvent.keyDown(cutoffSlider(), { key: 'ArrowUp' });
+    await wait(1000);
+    expect(plays()).toEqual([]);
+
+    await note();
+    expect(plays()).toHaveLength(1);
+    expect(plays()[0][1]).toEqual({
+      body: {
+        played: true,
+        left: expect.objectContaining({
+          presetId: 'default-patch',
+          panel: expect.objectContaining({
+            values: expect.objectContaining({ 'filter.cutoff': Number(cutoff()) }) as unknown,
+          }) as unknown,
+        }) as unknown,
+      },
+    });
+  });
+
+  it('is not said again for each note, but is after a few minutes, and while a note is held', async () => {
+    page();
+    await wait(1000);
+    for (let i = 0; i < 20; i++) await note();
+    expect(plays()).toHaveLength(1);
+    await wait(PLAYED_EVERY_MS);
+    expect(plays()).toHaveLength(1);
+    await note();
+    expect(plays()).toHaveLength(2);
+    await note(PLAYED_EVERY_MS * 2 + 1000);
+    expect(plays()).toHaveLength(4);
+  });
+
+  it('is never said when the sound would not start', async () => {
+    engine.resume.mockRejectedValue(new Error('no sound'));
+    page();
+    await wait(1000);
+    await note();
+    expect(plays()).toEqual([]);
+  });
+
+  it('is never said for a guest', async () => {
+    auth.signedIn = false;
+    page();
+    await wait(1000);
+    await note(1000);
+    expect(api.patch).not.toHaveBeenCalled();
   });
 });

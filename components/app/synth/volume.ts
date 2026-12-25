@@ -78,6 +78,14 @@ export function useVolume(): number {
   );
 }
 
+/** Whether what plays can be heard: not at a volume of nothing, with a slider on the page (`followVolume`). */
+export const useAudible = (): boolean =>
+  useSyncExternalStore(
+    subscribe,
+    () => level > 0 || sliders === 0,
+    () => true
+  );
+
 /**
  * The level heard, 0 to 1, now and at each change. A volume left at nothing is full where no slider is on the page to turn
  * it up again (the phone player, a lesson): there it would be silence with nothing to say why.

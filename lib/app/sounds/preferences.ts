@@ -25,6 +25,7 @@ import type {
   PanelPrefRead,
   SettingsPatch,
 } from '@/lib/app/sounds/preference-data';
+import { PLAYED_EVERY_MS } from '@/lib/app/sounds/preference-data';
 
 function toSettings(row: UserPreference | null): AccountSettings {
   return {
@@ -93,6 +94,28 @@ export async function getPanelPref(userId: string, synthId: string): Promise<Pan
   return { panel: row ? toPanelPref(row) : null, now: new Date().toISOString() };
 }
 
+/** A panel as it is stored: checked against the synth, with a sound named only when it is the caller's. */
+async function toStored(userId: string, synthId: string, input: PanelPrefInput) {
+  const [def, own] = await Promise.all([
+    playableSynth(synthId),
+    input.soundId === null
+      ? null
+      : prisma.userSound.findFirst({ where: { id: input.soundId, userId }, select: { id: true } }),
+  ]);
+  const panel = checkPanel(def, input.panel);
+  return {
+    synthId: def.id,
+    data: {
+      definitionVersion: def.version,
+      presetId: input.presetId,
+      step: input.step,
+      soundId: own?.id ?? null,
+      values: toJson(panel.values),
+      cables: toJson(panel.cables),
+    },
+  };
+}
+
 /**
  * Keep the caller's panel on one synth, replacing the last one. Only a listed synth the app can play has one. A sound
  * that is not the caller's is not kept with it: a browser shared with another user can hold theirs.
@@ -102,28 +125,61 @@ export async function putPanelPref(
   synthId: string,
   input: PanelPrefInput
 ): Promise<PanelPref> {
-  const [def, own] = await Promise.all([
-    playableSynth(synthId),
-    input.soundId === null
-      ? null
-      : prisma.userSound.findFirst({ where: { id: input.soundId, userId }, select: { id: true } }),
-  ]);
-  const panel = checkPanel(def, input.panel);
-  const data = {
-    definitionVersion: def.version,
-    presetId: input.presetId,
-    step: input.step,
-    soundId: own?.id ?? null,
-    values: toJson(panel.values),
-    cables: toJson(panel.cables),
-  };
+  const kept = await toStored(userId, synthId, input);
   const row = await prisma.synthPreference.upsert({
-    where: { userId_synthId: { userId, synthId: def.id } },
-    create: { userId, synthId: def.id, ...data },
-    update: data,
+    where: { userId_synthId: { userId, synthId: kept.synthId } },
+    create: { userId, synthId: kept.synthId, ...kept.data },
+    update: kept.data,
   });
   // A synth `playableSynth` accepted is one the app plays, so this is never null.
   const pref = toPanelPref(row);
   if (!pref) throw new Error(`No definition for ${row.synthId}`);
   return pref;
+}
+
+/** Half a minute early is on time: the page counts from when it asked, and the account from when it wrote. */
+const PLAYED_SLACK_MS = 30_000;
+
+/**
+ * The caller has just made a sound on a synth (`f-look-new-things` t-477). Written at most every
+ * {@link PLAYED_EVERY_MS}, however often it is asked. It leaves the kept panel and its `updatedAt` alone, since that is
+ * what the page weighs the panel by; with no panel kept there yet, the one on the page is kept with it.
+ */
+export async function markPlayed(
+  userId: string,
+  synthId: string,
+  left: PanelPrefInput
+): Promise<{ lastPlayedAt: string }> {
+  const now = new Date();
+  const row = await prisma.synthPreference.findUnique({
+    where: { userId_synthId: { userId, synthId } },
+    select: { lastPlayedAt: true, updatedAt: true },
+  });
+  if (row) {
+    const { lastPlayedAt, updatedAt } = row;
+    if (lastPlayedAt && now.getTime() - lastPlayedAt.getTime() < PLAYED_EVERY_MS - PLAYED_SLACK_MS)
+      return { lastPlayedAt: lastPlayedAt.toISOString() };
+    const written = await prisma.synthPreference.updateMany({
+      where: { userId, synthId, updatedAt },
+      data: { lastPlayedAt: now, updatedAt },
+    });
+    if (written.count > 0) return { lastPlayedAt: now.toISOString() };
+  }
+  // No panel kept yet, or one kept between the read and the write, whose `updatedAt` is as good as now.
+  const kept = await toStored(userId, synthId, left);
+  await prisma.synthPreference.upsert({
+    where: { userId_synthId: { userId, synthId: kept.synthId } },
+    create: { userId, synthId: kept.synthId, ...kept.data, lastPlayedAt: now },
+    update: { lastPlayedAt: now },
+  });
+  return { lastPlayedAt: now.toISOString() };
+}
+
+/** When the caller last played each synth, by synth id; none for one not played since this was recorded. */
+export async function lastPlayed(userId: string): Promise<Map<string, Date>> {
+  const rows = await prisma.synthPreference.findMany({
+    where: { userId, lastPlayedAt: { not: null } },
+    select: { synthId: true, lastPlayedAt: true },
+  });
+  return new Map(rows.flatMap((r) => (r.lastPlayedAt ? [[r.synthId, r.lastPlayedAt]] : [])));
 }

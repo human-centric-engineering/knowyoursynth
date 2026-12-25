@@ -273,11 +273,14 @@ import {
   parseSession,
   readStored,
   sessionKey,
+  panelPrefOf,
   sharedFromKey,
   useStoredSession,
   writeStored,
 } from '@/components/app/synth/storage';
 import type { Session, Zoom } from '@/components/app/synth/storage';
+import { usePlayed } from '@/components/app/synth/account-storage';
+import { useAudible } from '@/components/app/synth/volume';
 import { useSettings } from '@/components/app/synth/settings';
 import {
   MAP_OFF,
@@ -1945,6 +1948,12 @@ function Synth({
   // The riff plays through the sequencer (t-234), so the sequencer playing is the page playing; so is a start waiting
   // on a load, which every transport shows as Stop (cancelling it), and Replay does not start over.
   const transportPlaying = seq.playing || waiting;
+  const audible = useAudible();
+  // Heard, not only pressed: the sound is on, and the keys, MIDI in or the sequencer is playing through it. What the
+  // tutor plays is not the visitor playing.
+  usePlayed(synthId, userId, audio === 'on' && audible && (sounding || seq.playing), () =>
+    panelPrefOf(stored)
+  );
   const { noteIn: seqNoteIn, noteOut: seqNoteOutFn } = seq;
   useEffect(() => {
     noteToSeq.current = seqShown ? seqNoteIn : () => false;

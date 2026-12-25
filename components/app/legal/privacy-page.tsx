@@ -115,9 +115,9 @@ export default function PrivacyPolicyPage() {
           and as wanted.
         </p>
         <p>
-          <strong>How you use the synths.</strong> The panel you last left on each synth, your synth
-          page settings (hover help, the sound map, the harmonics strip and the effects rack), how
-          far you got through each lesson, and what you starred.
+          <strong>How you use the synths.</strong> The panel you last left on each synth and when
+          you last played it, your synth page settings (hover help, the sound map, the harmonics
+          strip and the effects rack), how far you got through each lesson, and what you starred.
         </p>
         <p>
           <strong>The tutor.</strong> Your conversations with it, and what each turn cost to answer.
