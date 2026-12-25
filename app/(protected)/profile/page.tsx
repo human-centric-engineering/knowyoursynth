@@ -71,101 +71,104 @@ export default async function ProfilePage() {
   const timezoneDisplay = user.timezone?.replace('_', ' ').replace('/', ' / ') || 'UTC';
 
   return (
-    <div className="space-y-6">
-      {/* Profile Header */}
-      <Card>
-        <CardContent className="pt-6">
-          <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
-            {/* Avatar */}
-            <Avatar className="h-24 w-24">
-              <AvatarImage src={user.image || undefined} alt={user.name} />
-              <AvatarFallback className="text-2xl">{initials}</AvatarFallback>
-            </Avatar>
+    // FORK: the site's column in place of the layout's, and its page title (`f-account-look` t-472).
+    <div className="kys-full">
+      <div className="kys-wide kys-page">
+        {/* Profile Header */}
+        <Card>
+          <CardContent className="pt-6">
+            <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
+              {/* Avatar */}
+              <Avatar className="h-24 w-24">
+                <AvatarImage src={user.image || undefined} alt={user.name} />
+                <AvatarFallback className="text-2xl">{initials}</AvatarFallback>
+              </Avatar>
 
-            {/* Name and Role */}
-            <div className="flex-1 text-center sm:text-left">
-              <h1 className="text-2xl font-bold">{user.name}</h1>
-              <p className="text-muted-foreground">{user.email}</p>
-              <div className="mt-2 flex flex-wrap justify-center gap-2 sm:justify-start">
-                <Badge variant="secondary">{user.role || DEFAULT_USER_ROLE}</Badge>
-                {user.emailVerified && (
-                  <Badge variant="outline" className="text-green-600 dark:text-green-400">
-                    {t('verified')}
-                  </Badge>
-                )}
+              {/* Name and Role */}
+              <div className="flex-1 text-center sm:text-left">
+                <h1 className="kys-page-title">{user.name}</h1>
+                <p className="text-muted-foreground">{user.email}</p>
+                <div className="mt-2 flex flex-wrap justify-center gap-2 sm:justify-start">
+                  <Badge variant="secondary">{user.role || DEFAULT_USER_ROLE}</Badge>
+                  {user.emailVerified && (
+                    <Badge variant="outline" className="text-green-600 dark:text-green-400">
+                      {t('verified')}
+                    </Badge>
+                  )}
+                </div>
               </div>
+
+              {/* Edit Button */}
+              <Button asChild variant="outline">
+                <Link href="/settings">
+                  <Pencil className="mr-2 h-4 w-4" />
+                  {t('editProfile')}
+                </Link>
+              </Button>
             </div>
 
-            {/* Edit Button */}
-            <Button asChild variant="outline">
-              <Link href="/settings">
-                <Pencil className="mr-2 h-4 w-4" />
-                {t('editProfile')}
-              </Link>
-            </Button>
-          </div>
+            {/* Bio */}
+            {user.bio && (
+              <>
+                <Separator className="my-6" />
+                <div>
+                  <h2 className="mb-2 font-medium">{t('about')}</h2>
+                  <p className="text-muted-foreground whitespace-pre-wrap">{user.bio}</p>
+                </div>
+              </>
+            )}
+          </CardContent>
+        </Card>
 
-          {/* Bio */}
-          {user.bio && (
-            <>
-              <Separator className="my-6" />
-              <div>
-                <h2 className="mb-2 font-medium">{t('about')}</h2>
-                <p className="text-muted-foreground whitespace-pre-wrap">{user.bio}</p>
+        {/* Profile Details */}
+        <Card>
+          <CardHeader>
+            <CardTitle>{t('details')}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-6 sm:grid-cols-2">
+              {/* Email */}
+              <div className="flex items-start gap-3">
+                <Mail className="text-muted-foreground mt-0.5 h-5 w-5" />
+                <div>
+                  <p className="text-muted-foreground text-sm">{t('email')}</p>
+                  <p className="font-medium">{user.email}</p>
+                </div>
               </div>
-            </>
-          )}
-        </CardContent>
-      </Card>
 
-      {/* Profile Details */}
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('details')}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid gap-6 sm:grid-cols-2">
-            {/* Email */}
-            <div className="flex items-start gap-3">
-              <Mail className="text-muted-foreground mt-0.5 h-5 w-5" />
-              <div>
-                <p className="text-muted-foreground text-sm">{t('email')}</p>
-                <p className="font-medium">{user.email}</p>
+              {/* Location */}
+              <div className="flex items-start gap-3">
+                <MapPin className="text-muted-foreground mt-0.5 h-5 w-5" />
+                <div>
+                  <p className="text-muted-foreground text-sm">{t('location')}</p>
+                  <p className="font-medium">{user.location || t('notSet')}</p>
+                </div>
               </div>
-            </div>
 
-            {/* Location */}
-            <div className="flex items-start gap-3">
-              <MapPin className="text-muted-foreground mt-0.5 h-5 w-5" />
-              <div>
-                <p className="text-muted-foreground text-sm">{t('location')}</p>
-                <p className="font-medium">{user.location || t('notSet')}</p>
+              {/* Timezone */}
+              <div className="flex items-start gap-3">
+                <Clock className="text-muted-foreground mt-0.5 h-5 w-5" />
+                <div>
+                  <p className="text-muted-foreground text-sm">{t('timezone')}</p>
+                  <p className="font-medium">{timezoneDisplay}</p>
+                </div>
               </div>
-            </div>
 
-            {/* Timezone */}
-            <div className="flex items-start gap-3">
-              <Clock className="text-muted-foreground mt-0.5 h-5 w-5" />
-              <div>
-                <p className="text-muted-foreground text-sm">{t('timezone')}</p>
-                <p className="font-medium">{timezoneDisplay}</p>
-              </div>
-            </div>
-
-            {/* Member Since */}
-            <div className="flex items-start gap-3">
-              <Calendar className="text-muted-foreground mt-0.5 h-5 w-5" />
-              <div>
-                <p className="text-muted-foreground text-sm">{t('memberSince')}</p>
-                <p className="font-medium">{format.dateTime(user.createdAt, 'long')}</p>
+              {/* Member Since */}
+              <div className="flex items-start gap-3">
+                <Calendar className="text-muted-foreground mt-0.5 h-5 w-5" />
+                <div>
+                  <p className="text-muted-foreground text-sm">{t('memberSince')}</p>
+                  <p className="font-medium">{format.dateTime(user.createdAt, 'long')}</p>
+                </div>
               </div>
             </div>
-          </div>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
 
-      {/* Fork-registered sections (#595). Renders nothing in vanilla Sunrise. */}
-      <AccountSections surface="profile" userId={user.id} />
+        {/* Fork-registered sections (#595). Renders nothing in vanilla Sunrise. */}
+        <AccountSections surface="profile" userId={user.id} />
+      </div>
     </div>
   );
 }

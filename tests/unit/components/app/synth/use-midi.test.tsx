@@ -49,6 +49,7 @@ const handlers = (over: Partial<MidiHandlers> = {}): Spies =>
     onBend: vi.fn<NonNullable<MidiHandlers['onBend']>>(),
     remember: vi.fn<MidiHandlers['remember']>(),
     load: vi.fn<MidiHandlers['load']>(() => false),
+    follow: vi.fn<NonNullable<MidiHandlers['follow']>>(() => () => undefined),
     ...over,
   }) as Spies;
 
@@ -605,5 +606,55 @@ describe('useMidi', () => {
       drums.onmidimessage?.({ data: [0xf8], timeStamp: 20 });
       expect(heard).toHaveLength(5);
     });
+  });
+});
+
+describe('turned on or off in another tab', () => {
+  /** A `follow` whose other tab is the test. */
+  function another() {
+    let tell: (on: boolean) => void = () => undefined;
+    const undo = vi.fn();
+    const follow = vi.fn((onChange: (on: boolean) => void) => {
+      tell = onChange;
+      return undo;
+    });
+    return { follow, undo, says: (on: boolean) => act(async () => tell(on)) };
+  }
+
+  it('connects and stops with it, and lets go of the notes held', async () => {
+    const other = another();
+    const h = handlers({ follow: other.follow });
+    const { result, unmount } = renderHook(() => useMidi(h));
+
+    await other.says(true);
+    expect(result.current.status).toBe('on');
+    expect(result.current.devices).toEqual(['Keystation']);
+
+    act(() => send(input, 0x90, 60, 100));
+    await other.says(false);
+    expect(result.current.status).toBe('off');
+    expect(h.noteOff).toHaveBeenCalledWith(60);
+    expect(input.onmidimessage).toBeNull();
+
+    unmount();
+    expect(other.undo).toHaveBeenCalled();
+  });
+
+  it('asks once, not again when it is on already, and goes on saying it was refused', async () => {
+    const other = another();
+    const h = handlers({ follow: other.follow });
+    const request = vi.fn().mockResolvedValue(access);
+    setNav(request);
+    const { result } = renderHook(() => useMidi(h));
+    await other.says(true);
+    await other.says(true);
+    expect(request).toHaveBeenCalledTimes(1);
+
+    request.mockRejectedValue(new Error('no'));
+    await other.says(false);
+    await other.says(true);
+    expect(result.current.status).toBe('blocked');
+    await other.says(false);
+    expect(result.current.status).toBe('blocked');
   });
 });

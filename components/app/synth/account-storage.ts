@@ -68,7 +68,12 @@ export function useAccountWriter<T>(
   owner: string | null,
   ready: boolean,
   send: (value: T, keepalive: boolean) => void
-): { queue: (update: (waiting: T | null) => T) => void; flush: (keepalive: boolean) => void } {
+): {
+  queue: (update: (waiting: T | null) => T) => void;
+  /** Change what is waiting, if anything is; `null` leaves nothing to send. Sends nothing sooner, or by itself. */
+  amend: (update: (waiting: T) => T | null) => void;
+  flush: (keepalive: boolean) => void;
+} {
   const waiting = useRef<T | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const firstAt = useRef(0);
@@ -106,6 +111,10 @@ export function useAccountWriter<T>(
     [schedule]
   );
 
+  const amend = useCallback((update: (waiting: T) => T | null) => {
+    if (waiting.current !== null) waiting.current = update(waiting.current);
+  }, []);
+
   // Signed out, or someone else signed in: what waited is the last user's, so it goes nowhere.
   const ownerRef = useRef(owner);
   useEffect(() => {
@@ -130,7 +139,7 @@ export function useAccountWriter<T>(
     };
   }, [flush]);
 
-  return useMemo(() => ({ queue, flush }), [queue, flush]);
+  return useMemo(() => ({ queue, amend, flush }), [queue, amend, flush]);
 }
 
 // ── the last panel ──────────────────────────────────────────────────────────

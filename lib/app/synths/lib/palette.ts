@@ -1,7 +1,8 @@
 /**
  * The palette's values for code that cannot read a stylesheet: what is worked out from two colours' contrast
  * (`face-roles.ts`), what is drawn with no page round it (the panel's SVG, for the social card and the thumbnails) and
- * a canvas before its first read of the page's styles.
+ * a canvas before its first read of the page's styles. Settings shows both themes' stages on one page, so it takes them
+ * from here too.
  *
  * The palette is `app/brand-theme.css`. These are copies of its `--kys-*` values, held in step by
  * `tests/unit/app/brand-theme.test.ts`: change a colour there, and the test names the copy to change here. Anything
@@ -37,6 +38,7 @@ export const PALETTE = {
     util: '#a5acb2',
   },
   light: {
+    stage: '#f9fafb',
     'accent-text': '#8a4a00',
     'guide-text': '#056569',
     good: '#21763c',

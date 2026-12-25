@@ -63,6 +63,15 @@ vi.mock('@/lib/db/client', () => ({
   },
 }));
 
+/** Our own parts of the page, which have their own tests (`settings-sections.test.tsx`). */
+vi.mock('@/components/app/account/settings-sections', () => ({
+  PlayerSettingsParts: ({ userId }: { userId: string }) => (
+    <div data-testid="player-settings" data-user-id={userId} />
+  ),
+  AccountPart: ({ children }: { children: React.ReactNode }) => <section>{children}</section>,
+  PrivacyPart: () => <div data-testid="privacy-part" />,
+}));
+
 /** The account-section fork seam ships empty; one test below fills it. */
 vi.mock('@/lib/app/account-sections', () => ({ initAppAccountSections: vi.fn() }));
 
@@ -602,6 +611,16 @@ describe('SettingsPage', () => {
   // -------------------------------------------------------------------------
   // Fork-registered account sections (#595)
   // -------------------------------------------------------------------------
+
+  it('hands our own settings the signed-in user, and ends with privacy', async () => {
+    vi.mocked(getServerSession).mockResolvedValue(MOCK_SESSION);
+    vi.mocked(prisma.user.findUnique).mockResolvedValue(makeFullUser() as never);
+
+    render(await SettingsPage());
+
+    expect(screen.getByTestId('player-settings')).toHaveAttribute('data-user-id', 'user_abc');
+    expect(screen.getByTestId('privacy-part')).toBeInTheDocument();
+  });
 
   describe('account sections', () => {
     beforeEach(() => {

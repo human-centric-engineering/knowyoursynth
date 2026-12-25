@@ -111,7 +111,7 @@ through `eraseUser()`, and the export.
 
 What the page keeps in browser storage as `kys.tips`, `dim`, `heat`, `harm`, `fx` and
 `kys.session.<id>` is kept under a signed-in user's account too. The screen-only keys
-(`kys.synth`, `view`, `fxOpen`, `midi`) stay in the browser (D4). There is no stored scope setting,
+(`kys.synth`, `view`, `zoom`, `fxOpen`, `midi`) stay in the browser (D4). There is no stored scope setting,
 so the plan's "scope" has no row.
 
 - **Two tables**, user-owned beside `UserSound` with no `orgId`, each with a hand-written
@@ -145,6 +145,10 @@ so the plan's "scope" has no row.
     (`f-default-patch`, [`synth-page.md`](./synth-page.md)), set as a change the visitor made, so it is newer than
     the account's panel and is sent to it. The account's panel is restored over the browser's only when the page
     comes back to the synth it was on (a refresh).
+  - **Another tab's change shows at once** (`f-account-look` t-472), on the settings page or a player: `useSettings`
+    takes it over the account's copy it holds, and drops a change of its own to the same setting still waiting to
+    be sent, since that is the older. The tab it was made in sends it. Not the effects rack, which each patch sets.
+    A change made while someone else is signed in there is left alone.
   - Settings work the same way, as one set: `kys.settingsAt` is when they were last changed and
     `kys.settingsBy` who was signed in then. The browser's fill what the account has no value for,
     and replace what it has when they are newer; the account's are written back to the browser.

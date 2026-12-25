@@ -24,6 +24,7 @@
 import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { comeBackTo } from '@/tests/helpers/synth-session';
+import { PanelChoices } from '@/components/app/account/panel-choices';
 import { SynthPage } from '@/components/app/synth/synth-page';
 import {
   ACCOUNT_WRITE_DELAY_MS,
@@ -810,5 +811,142 @@ describe('signed in, suggesting a link under the panel', () => {
         kind: 'demo',
       },
     });
+  });
+});
+
+// ── the settings page (`f-account-look` t-472) ──────────────────────────────
+
+/** Another tab writes a key: the browser has it, and this tab hears of it. */
+function fromAnotherTab(key: string, value: unknown) {
+  const newValue = JSON.stringify(value);
+  window.localStorage.setItem(key, newValue);
+  window.dispatchEvent(
+    new StorageEvent('storage', { key, newValue, storageArea: window.localStorage })
+  );
+}
+
+const settle = () => act(async () => vi.advanceTimersByTimeAsync(0));
+const panelSettings = () => screen.getByRole('group', { name: 'Panel settings' });
+/** What the player has chosen for one of its panel settings. */
+const inPlayer = (setting: string) =>
+  within(within(panelSettings()).getByRole('group', { name: setting }))
+    .getAllByRole('button')
+    .find((b) => b.getAttribute('aria-pressed') === 'true')?.textContent;
+const chooseInPlayer = (setting: string, choice: string) =>
+  fireEvent.click(
+    within(within(panelSettings()).getByRole('group', { name: setting })).getByRole('button', {
+      name: choice,
+    })
+  );
+const inSettings = () => ({
+  tips: screen.getByRole('switch', { name: 'Hover help' }).getAttribute('aria-checked'),
+  outline: screen
+    .getByRole('switch', { name: 'Draw panels as an outline' })
+    .getAttribute('aria-checked'),
+  magnifier: within(screen.getByRole('group', { name: 'Magnifier' }))
+    .getAllByRole('button')
+    .find((b) => b.getAttribute('aria-pressed') === 'true')?.textContent,
+});
+
+describe('the settings page and the player', () => {
+  beforeEach(() => {
+    auth.signedIn = true;
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+  });
+
+  it('shows in the player what was chosen in Settings, and sends hover help to the account', async () => {
+    const settings = render(<PanelChoices userId="user-1" />);
+    await settle();
+    expect(inSettings()).toEqual({ tips: 'true', outline: 'false', magnifier: 'Off' });
+    fireEvent.click(screen.getByRole('switch', { name: 'Hover help' }));
+    fireEvent.click(screen.getByRole('switch', { name: 'Draw panels as an outline' }));
+    fireEvent.click(screen.getByRole('button', { name: '3×' }));
+    expect(inSettings()).toEqual({ tips: 'false', outline: 'true', magnifier: '3×' });
+    settings.unmount();
+    expect(settingsPatches().map((c) => (c[1] as { body: unknown }).body)).toEqual([
+      { tips: false },
+    ]);
+
+    page();
+    await settle();
+    expect(inPlayer('Hover help')).toBe('Off');
+    expect(inPlayer('Panel view')).toBe('Outline');
+    expect(inPlayer('Magnifier')).toBe('3×');
+  });
+
+  it('shows in Settings what was chosen in the player', async () => {
+    const player = page();
+    await settle();
+    chooseInPlayer('Hover help', 'Off');
+    chooseInPlayer('Panel view', 'Outline');
+    chooseInPlayer('Magnifier', '2×');
+    player.unmount();
+
+    render(<PanelChoices userId="user-1" />);
+    await settle();
+    expect(inSettings()).toEqual({ tips: 'false', outline: 'true', magnifier: '2×' });
+  });
+
+  it('takes a change made in another tab while it is open, on either page', async () => {
+    account.settings = { ...NO_SETTINGS, tips: true, updatedAt: KEPT_AT };
+    const change = () =>
+      act(async () => {
+        fromAnotherTab('kys.tips', false);
+        fromAnotherTab('kys.view', { outline: true, long: false });
+        fromAnotherTab('kys.zoom', 2);
+      });
+    const player = page();
+    await settle();
+    expect(inPlayer('Hover help')).toBe('On');
+    await change();
+    expect(inPlayer('Hover help')).toBe('Off');
+    expect(inPlayer('Panel view')).toBe('Outline');
+    expect(inPlayer('Magnifier')).toBe('2×');
+    expect(new URL(window.location.href).searchParams.get('view')).toBe('outline');
+    player.unmount();
+    // The tab it was changed in tells the account.
+    expect(settingsPatches()).toEqual([]);
+
+    window.localStorage.clear();
+    render(<PanelChoices userId="user-1" />);
+    await settle();
+    expect(inSettings()).toEqual({ tips: 'true', outline: 'false', magnifier: 'Off' });
+    await change();
+    expect(inSettings()).toEqual({ tips: 'false', outline: 'true', magnifier: '2×' });
+  });
+
+  it("drops its own older change still waiting to go, and keeps another person's out", async () => {
+    render(<PanelChoices userId="user-1" />);
+    await settle();
+    const tips = screen.getByRole('switch', { name: 'Hover help' });
+    fireEvent.click(tips);
+    await act(async () => fromAnotherTab('kys.tips', true));
+    expect(inSettings().tips).toBe('true');
+    await act(async () => vi.advanceTimersByTimeAsync(ACCOUNT_WRITE_MAX_WAIT_MS));
+    expect(settingsPatches()).toEqual([]);
+
+    await act(async () => {
+      fromAnotherTab('kys.settingsBy', 'user-2');
+      fromAnotherTab('kys.tips', false);
+    });
+    expect(inSettings().tips).toBe('true');
+  });
+
+  it('comes back to a synth with the drawing chosen since, but keeps one a link asked for', async () => {
+    const player = page();
+    await settle();
+    chooseInPlayer('Panel view', 'Outline');
+    player.unmount();
+    // The history entry, `?view=outline`, is still this one; Hardware was then chosen in Settings.
+    storeLocal('kys.view', { outline: false, long: false });
+    const back = render(<SynthPage detail={detail} synths={[MODEL_D_SYNTH]} viewParam="outline" />);
+    await settle();
+    expect(inPlayer('Panel view')).toBe('Hardware');
+    back.unmount();
+
+    window.history.replaceState(null, '', '/synths/model-d?view=outline');
+    render(<SynthPage detail={detail} synths={[MODEL_D_SYNTH]} viewParam="outline" />);
+    await settle();
+    expect(inPlayer('Panel view')).toBe('Outline');
   });
 });

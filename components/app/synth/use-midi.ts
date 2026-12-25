@@ -50,6 +50,8 @@ export interface MidiHandlers {
   remember: (on: boolean) => void;
   /** Read what `remember` stored. */
   load: () => boolean;
+  /** Hear another tab `remember` something else, until the undo it returns is called. */
+  follow?: (onChange: (on: boolean) => void) => () => void;
 }
 
 /** A MIDI port: the browser's id for it (stable while it stays plugged in, and across visits) and its name. */
@@ -82,7 +84,15 @@ export interface Midi {
 const samePorts = (was: MidiPortInfo[], now: MidiPortInfo[]) =>
   was.length === now.length && was.every((w, i) => w.id === now[i].id && w.name === now[i].name);
 
-export function useMidi({ noteOn, noteOff, onWheel, onBend, remember, load }: MidiHandlers): Midi {
+export function useMidi({
+  noteOn,
+  noteOff,
+  onWheel,
+  onBend,
+  remember,
+  load,
+  follow,
+}: MidiHandlers): Midi {
   // `off` on the server and the first client render alike; the frame check runs after mount.
   const [status, setStatus] = useState<MidiStatus>('off');
   const [devices, setDevices] = useState<string[]>([]);
@@ -235,6 +245,22 @@ export function useMidi({ noteOn, noteOff, onWheel, onBend, remember, load }: Mi
     if (frameBlocksMidi()) setStatus('frame');
     else if (load()) void connect();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once, on mount, as the prototype
+  // Turned on or off in another tab, on the settings page or a player: this one follows. The browser gives its leave to
+  // the whole site, so connecting here asks nothing again. One the browser has refused, or that has no MIDI, goes on
+  // saying so.
+  const statusRef = useRef(status);
+  useEffect(() => {
+    statusRef.current = status;
+  });
+  useEffect(
+    () =>
+      follow?.((on) => {
+        const live = statusRef.current === 'on' || statusRef.current === 'asking';
+        if (on && !live && statusRef.current !== 'frame') void connect();
+        else if (!on && live) disconnect();
+      }),
+    [follow, connect, disconnect]
+  );
   // On unmount, including the device-change listener: left attached, it would re-bind this page's handlers to
   // every input the next time a keyboard is plugged in.
   useEffect(() => {

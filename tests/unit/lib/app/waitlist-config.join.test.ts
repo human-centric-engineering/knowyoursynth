@@ -82,7 +82,7 @@ describe('POST /api/v1/waitlist with our config', () => {
     const [{ data }] = mockPrisma.waitlistEntry.create.mock.calls[0] as [
       { data: { consentVersion: string } },
     ];
-    expect(data.consentVersion).toBe('22 December 2026');
+    expect(data.consentVersion).toBe('25 December 2026');
   });
 
   it('refuses a synth the app does not define, and writes nothing', async () => {

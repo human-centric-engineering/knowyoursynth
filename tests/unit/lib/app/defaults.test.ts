@@ -511,7 +511,7 @@ const SEAM_DEFAULTS: SeamDefault[] = [
       // Know Your Synth fills this seam: the preview's waitlist, with the next-synth and owned-synths questions
       // (`f-try-me` t-404). Its own tests are tests/unit/lib/app/waitlist-config*.test.ts.
       expect(seam.waitlistConfig).toMatchObject({
-        consentVersion: '22 December 2026',
+        consentVersion: '25 December 2026',
         fields: [
           { key: 'nextSynth', kind: 'select' },
           { key: 'ownedSynths', kind: 'text' },
