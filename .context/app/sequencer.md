@@ -196,7 +196,9 @@ From `lg` up it is one of the Play deck's trays (`f-player-frame` t-455;
 [`synth-page.md`](./synth-page.md#the-player)): it takes the place of the keys over the bar, and closing it brings them
 back. The keys stay on the page behind it, and the computer's keys and MIDI still play. It is a rack module there: a
 19-inch unit (`SequencerRack`, `sequencer-rack.tsx`) with screwed ears, a brushed faceplate, the unit's name and a Run
-lamp along its top, and a power switch that puts it away, as the bar's button does. The panel refits to the room left
+lamp along its top, and a power switch that puts it away, as the bar's button does. The keys and wheels on
+screen are not in reach while it is open there, so step edit, live record and the arp are played from the computer's keys
+or MIDI. The panel refits to the room left
 over it, and on a short window the module scrolls in the tray. While it is open the Learn sound design strip is put
 away. Below `lg` it is a docked bottom sheet at half height, with the panel live above it; there an open toggle on the
 bar shows a ×.
