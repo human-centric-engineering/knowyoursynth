@@ -39,6 +39,14 @@ import { trackError, ErrorSeverity } from '@/lib/errors/sentry';
 const SENTRY_CAPTURED_MARKER = '__sentry_captured__';
 
 /**
+ * FORK: the browser's notice that a ResizeObserver callback changed a size it watches, so the rest of the
+ * notifications wait for the next frame. Nothing threw and nothing is lost. The second wording is older Chrome's
+ * and Safari's.
+ */
+const RESIZE_OBSERVER_NOTICE =
+  /^ResizeObserver loop (completed with undelivered notifications|limit exceeded)\.?$/;
+
+/**
  * Fields that contain sensitive data
  * These will be scrubbed before sending to error tracking
  */
@@ -324,6 +332,9 @@ export function initGlobalErrorHandler(): (() => void) | undefined {
 
   // Handle uncaught runtime errors
   const onError = (event: ErrorEvent): void => {
+    // FORK: only the browser's own notice, which carries no error object; a thrown error is always reported.
+    if (!event.error && RESIZE_OBSERVER_NOTICE.test(event.message)) return;
+
     handleClientError(event.error || event.message, {
       errorType: 'uncaughtError',
       filename: event.filename,

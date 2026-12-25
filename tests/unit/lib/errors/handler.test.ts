@@ -1297,5 +1297,39 @@ describe('initGlobalErrorHandler', () => {
         })
       );
     });
+
+    // FORK: see RESIZE_OBSERVER_NOTICE in the handler.
+    describe('ResizeObserver notices', () => {
+      const send = (event: Partial<ErrorEvent>) => {
+        const mockWindow = {
+          addEventListener: vi.fn(),
+          removeEventListener: vi.fn(),
+          location: { href: 'https://example.com', pathname: '/' },
+        };
+        vi.stubGlobal('window', mockWindow);
+        initGlobalErrorHandler();
+        const errorHandler = mockWindow.addEventListener.mock.calls.find(
+          (call) => call[0] === 'error'
+        )?.[1] as (event: ErrorEvent) => void;
+        vi.clearAllMocks();
+        errorHandler(event as ErrorEvent);
+      };
+
+      it.each([
+        'ResizeObserver loop completed with undelivered notifications.',
+        'ResizeObserver loop limit exceeded',
+      ])('does not report the browser notice "%s"', (message) => {
+        send({ error: null, message });
+        expect(logger.error).not.toHaveBeenCalled();
+        expect(trackError).not.toHaveBeenCalled();
+      });
+
+      it('still reports a thrown error with the same words', () => {
+        const message = 'ResizeObserver loop limit exceeded';
+        send({ error: new Error(message), message });
+        expect(logger.error).toHaveBeenCalledTimes(1);
+        expect(trackError).toHaveBeenCalledTimes(1);
+      });
+    });
   });
 });
