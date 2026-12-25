@@ -172,7 +172,11 @@ export function RoutingCard({
           role="img"
           aria-label={`Where the ${block.name} sits on the panel, its controls and jacks lit`}
           className="kys-routing-card-panel"
-          style={{ maxWidth: `${(CROP_PX_H * cropsW) / cropsH}px` }}
+          // Its rings are on the faceplate, which is the same by day and by night.
+          style={{
+            maxWidth: `${(CROP_PX_H * cropsW) / cropsH}px`,
+            color: moduleOf(block.module).color,
+          }}
         >
           {crops.map((k) => (
             <Crop key={`${k.x},${k.y}`} crop={k} />

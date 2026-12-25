@@ -568,7 +568,7 @@ export function Keyboard({
                   className={
                     deck
                       ? `kys-deck-white ${on ? 'is-down' : ''}`
-                      : `flex h-full w-full items-end justify-center rounded-b-[5px] border border-black/25 pb-1 font-mono text-[12px] ${on ? 'bg-(--kys-accent) text-(--kys-accent-ink)' : 'bg-[#f1efe9] text-black/40'}`
+                      : `flex h-full w-full items-end justify-center rounded-b-[5px] border border-black/25 pb-1 font-mono text-[12px] ${on ? 'bg-(--kys-accent) text-(--kys-accent-ink)' : 'bg-[#f1efe9] text-black/60'}`
                   }
                 >
                   {qLabel(n) || ''}
@@ -585,7 +585,7 @@ export function Keyboard({
                     className={
                       deck
                         ? `kys-deck-black ${active.includes(sharp) ? 'is-down' : ''}`
-                        : `absolute top-0 right-0 z-10 flex h-[60%] w-[62%] translate-x-1/2 items-end justify-center rounded-b-[4px] border border-black pb-1 font-mono text-[12px] ${active.includes(sharp) ? 'bg-(--kys-accent) text-(--kys-accent-ink)' : 'bg-[#16171a] text-white/35'}`
+                        : `absolute top-0 right-0 z-10 flex h-[60%] w-[62%] translate-x-1/2 items-end justify-center rounded-b-[4px] border border-black pb-1 font-mono text-[12px] ${active.includes(sharp) ? 'bg-(--kys-accent) text-(--kys-accent-ink)' : 'bg-[#16171a] text-white/60'}`
                     }
                   >
                     {qLabel(sharp) || ''}

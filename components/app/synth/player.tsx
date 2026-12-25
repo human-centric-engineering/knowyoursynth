@@ -409,12 +409,15 @@ export function PlayButton({
   waiting = false,
   onClick,
   position,
+  help = 'The pattern named beside it, played through the panel: the patch’s riff, unless another is chosen there or in the sequencer.',
 }: {
   playing: boolean;
   /** A start waiting for a patch to load: a spinner in place of Stop's square, and pressing it cancels the start. */
   waiting?: boolean;
   onClick: () => void;
   position?: () => SeqPosition | null;
+  /** What it plays, where that is not the pattern beside it. */
+  help?: string;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
   const stepped = playing && !!position;
@@ -434,7 +437,7 @@ export function PlayButton({
           ? 'Waiting for the patch to load before it plays. Press to cancel.'
           : playing
             ? undefined
-            : 'The pattern named beside it, played through the panel: the patch’s riff, unless another is chosen there or in the sequencer.'
+            : help
       }
     >
       <button

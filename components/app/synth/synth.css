@@ -4182,6 +4182,117 @@ svg .kys-hit:focus-visible {
   gap: 8px;
 }
 
+/* A part of the synth by name, its sign in the part's colour (`ModuleName`). */
+.kys-module-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--kys-text);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.kys-module-sign {
+  display: inline-flex;
+  flex: none;
+}
+
+/* The big scope's: a ? by a heading, and a control that shapes the sound. */
+.kys-scope-help {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--kys-muted);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--kys-edge);
+}
+.kys-scope-help:hover {
+  color: var(--kys-text);
+}
+.kys-scope-help[aria-expanded='true'] {
+  background: var(--kys-raised);
+  color: var(--kys-text);
+}
+.kys-scope-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 3px 11px 3px 8px;
+  border-radius: 6px;
+  color: var(--kys-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  box-shadow: inset 0 0 0 1px var(--kys-line);
+}
+.kys-scope-chip:hover {
+  background: var(--kys-raised);
+  box-shadow: inset 0 0 0 1px var(--kys-edge);
+}
+
+/* The control card (`PlayerParts`): by the pointer over the panel, and the same head in the inspector. It takes no
+   pointer, so it is never in the way of what it is about. */
+.kys-ctl-card {
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  overflow: hidden;
+  padding: 15px 17px 16px;
+  border-radius: 10px;
+  background: var(--kys-surface);
+  color: var(--kys-text);
+  font-size: 14px;
+  line-height: 1.45;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 1px var(--kys-edge),
+    var(--kys-float);
+}
+.kys-ctl-head {
+  display: flex;
+  align-items: flex-start;
+  align-self: stretch;
+  gap: 13px;
+}
+.kys-ctl-said {
+  flex: 1;
+  min-width: 0;
+}
+.kys-ctl-name {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.kys-ctl-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  color: var(--kys-accent-text);
+  font-family: var(--kys-face-value);
+  font-size: 17px;
+  line-height: 1.3;
+}
+.kys-ctl-part {
+  flex: none;
+  max-width: 45%;
+  padding-top: 1px;
+}
+.kys-ctl-was {
+  color: var(--kys-accent-text);
+  font-family: var(--kys-face-value);
+  font-size: 13px;
+}
+
 /* The block's card, in the page's raised surface as the player's tips are, the block's colour on its lamp. */
 .kys-routing-card {
   z-index: 70;

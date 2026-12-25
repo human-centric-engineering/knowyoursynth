@@ -124,6 +124,15 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
   search that throws is filed as `'failed'`, not `[]` (which means no one or two controls bring
   it in), and is asked again once the control is pointed at after something else. The panel's dim,
   glow and ring layers read it from `mapStore`.
+- **The control card and the inspector say the same things in the same order** (`inspector.tsx`, t-462, the
+  `PlayerParts` board): what the control is (its dial, its name, its setting in amber, the part it is in), what it does
+  in this patch, then what to try: the patch's own tweak for that control (`preset.tweaks`), then the sound map's line.
+  The card takes no pointer and stands beside or under the one there is, so it does not cover what it is about.
+- **A part of the synth has one colour and one sign everywhere**: `moduleOf()` and `ModuleMark` / `ModuleName`
+  (`module-mark.tsx`), on the card, the diagram, the scope and the lesson. `scope.test.tsx` holds the four together.
+  On a faceplate use `moduleOf().color`, or `.tone` inside `faceRoles()`; on the page, `.tone`. Never write one by hand.
+- **The big scope's list has a tab for each part it has something on** (t-462). A tab scrolls its words up and takes
+  focus there; nothing is hidden behind the others.
 - **The scope reads the synth's own output**, before the effects rack. The harmonics strip shows
   the live sound while a key is down or the riff plays, and otherwise a note rendered offline
   through the model (`predict`). The big view's "What is making this shape" is `waveStory`, run

@@ -319,6 +319,32 @@ describe('Tooltip', () => {
     expect(within(card).getByText(NOTE)).toBeTruthy();
   });
 
+  it('says what the control is, then what it does in this patch, then what to try', () => {
+    tooltip({
+      preset: {
+        context: { 'filter.cutoff': 'Closed down for the dull thud.' },
+        tweaks: [{ id: 'filter.cutoff', try: 'Open it to 6.', hear: 'The thud turns to a bark.' }],
+      },
+    });
+    focus(control('filter.cutoff'));
+
+    const text = screen.getByRole('tooltip').textContent ?? '';
+    const at = [CUTOFF_HELP, 'Closed down for the dull thud.', 'Open it to 6.', 'turns to a bark'];
+    const places = at.map((t) => text.search(new RegExp(t)));
+    expect(places.every((n) => n >= 0)).toBe(true);
+    expect(places).toEqual([...places].sort((a, b) => a - b));
+  });
+
+  it('shows how far round a knob stands, and nothing of the kind for a selector', () => {
+    tooltip({ values: { ...def.init, 'filter.cutoff': 5 } });
+    focus(control('filter.cutoff'));
+    const lit = () => screen.getByRole('tooltip').querySelectorAll('.kys-dial-tick[data-lit]');
+    const half = lit().length;
+    expect(half).toBeGreaterThan(0);
+    focus(control('osc1.wave'));
+    expect(lit()).toHaveLength(0);
+  });
+
   it("adds the sound's own words and the sound's setting when the knob has been moved", () => {
     tooltip({
       values: { ...def.init, 'filter.cutoff': 3 },

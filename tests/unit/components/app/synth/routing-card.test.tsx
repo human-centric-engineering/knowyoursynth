@@ -71,10 +71,12 @@ describe('RoutingCard’s picture of the panel', () => {
     expect(svg.querySelector('use')?.getAttribute('href')).toBe(`#${PANEL_ALL_ID}`);
     const rings = [...svg.querySelectorAll('[data-spot]')].map((r) => r.getAttribute('data-spot'));
     expect(rings.sort()).toEqual(want.spots.map((s) => `${s.kind}:${s.id}`).sort());
-    // Lit in the card's colour, which is the block's module's.
+    // Lit in the module's colour as it is on a faceplate; the card's own lamp is in it as it is on the page.
     expect(svg.querySelector('[data-spot]')?.getAttribute('stroke')).toBe('currentColor');
+    const panel = svg.closest('.kys-routing-card-panel');
+    expect(panel?.getAttribute('style')).toContain(moduleOf(blockOf('filter').module).color);
     const body = svg.closest('.kys-routing-card-body');
-    expect(body?.getAttribute('style')).toContain(moduleOf(blockOf('filter').module).color);
+    expect(body?.getAttribute('style')).toContain(moduleOf(blockOf('filter').module).tone);
     // Dimmed outside its spots: the mask cuts one hole per spot.
     expect(svg.querySelectorAll('mask rect')).toHaveLength(want.spots.length + 1);
   });
