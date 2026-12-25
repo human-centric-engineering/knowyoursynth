@@ -118,34 +118,44 @@ function Slider({
 const OpenSchema = z.boolean();
 
 /**
- * The rack. `inCard` is the rack as the lesson card shows it from `lg` up (t-74): opening the card is what unfolds it,
- * so it has no fold of its own, and the cards are two to a row to fit the card.
+ * The rack. `deck` is the rack in the player's tray from `lg` up (`f-player-frame` t-455): opening the tray is what
+ * unfolds it, so it has no fold of its own, and its switch and its four units stand in one row.
  */
 export function FxRack({
   fx,
   onChange,
-  inCard = false,
+  deck = false,
 }: {
   fx: RackFx;
   onChange: (fx: RackFx) => void;
-  inCard?: boolean;
+  deck?: boolean;
 }) {
   const [stored, setOpen] = useStoredPref(STORAGE_KEYS.fxOpen, OpenSchema, false);
-  const open = inCard || stored;
+  const open = deck || stored;
   const setUnit = (id: Unit, patch: Record<string, number | boolean>) =>
     onChange({ ...fx, [id]: { ...fx[id], ...patch } });
   const active = UNITS.filter((u) => fx[u.id].on).map((u) => u.name);
   return (
     <section
       aria-labelledby="fx-h"
-      className={inCard ? '' : 'mt-4 rounded-xl border border-(--kys-line) bg-(--kys-surface) p-3'}
+      className={
+        deck
+          ? 'kys-deck-row kys-deck-fx'
+          : 'mt-4 rounded-xl border border-(--kys-line) bg-(--kys-surface) p-3'
+      }
     >
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <div
+        className={
+          deck
+            ? 'kys-deck-box kys-deck-fx-head'
+            : 'flex flex-wrap items-center justify-between gap-x-4 gap-y-2'
+        }
+      >
         <div className="min-w-0 flex-1">
-          {inCard ? (
-            <h3 id="fx-h" className="sr-only">
+          {deck ? (
+            <h2 id="fx-h" className="kys-deck-name mb-1">
               Effects rack
-            </h3>
+            </h2>
           ) : (
             <h2 id="fx-h" className="kys-label">
               <button
@@ -200,7 +210,7 @@ export function FxRack({
       {open && (
         <div
           id="fx-units"
-          className={`mt-3 grid gap-3 ${inCard ? 'grid-cols-2' : 'sm:grid-cols-2 xl:grid-cols-4'}`}
+          className={deck ? 'kys-deck-fx-units' : 'mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4'}
         >
           {UNITS.map((u) => {
             const s = fx[u.id];
@@ -208,7 +218,7 @@ export function FxRack({
             return (
               <div
                 key={u.id}
-                className={`rounded-lg border p-3 ${live ? 'border-(--kys-accent)/60 bg-(--kys-raised)' : 'border-(--kys-line) bg-(--kys-ground)'}`}
+                className={`rounded-lg border ${deck ? 'px-3 py-2' : 'p-3'} ${live ? 'border-(--kys-accent)/60 bg-(--kys-raised)' : 'border-(--kys-line) bg-(--kys-ground)'}`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="kys-name text-[13px]">{u.name}</span>

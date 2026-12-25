@@ -179,11 +179,9 @@ export function SoundsDrawer({
  * The Sound Design strip (t-74): the lesson as a video's chapters, over the player bar. Each step is in its module's
  * colour (filled up to the step the panel is at), then the finished sound. Choosing one moves the panel to it and
  * opens it in the lesson card. The finished sound's card is the overview: how the sound works and the ways to make it
- * yours. From `lg` up, with a pointer, it is a drawer over the foot of the panel: its tab always shows at the right
- * of the dock's top, lifting a little as the pointer comes near (`data-near` on the dock, set by the page), and a
- * press on it slides the strip up, the tab settling into the strip's head with an × that closes it again. The
- * wordmark is at the head's left. Below that, the tab is not drawn and the strip is in
- * the dock's flow. It is drawn in the faceplate's colours (`face`, t-201), as part of the instrument.
+ * yours. From `lg` up its tab stands on the deck's top edge at the right, lifting a little as the pointer comes near
+ * (`data-near` on the dock, set by the page), and a press on it opens the strip at the top of the deck, the panel
+ * giving it the room; another closes it. Below that, the tab is not drawn and the strip is always in the dock's flow. It is drawn in the faceplate's colours (`face`, t-201), as part of the instrument.
  */
 export function SoundDesign({
   steps,
@@ -209,7 +207,7 @@ export function SoundDesign({
   mark?: ReactNode;
   /** The controls the page has lit for the step the panel is at, put back when a hovered step is left. */
   lit?: readonly string[];
-  /** Whether the drawer is up (from `lg` up, with a pointer). */
+  /** Whether the drawer is up (from `lg` up). */
   open?: boolean;
   onToggle?: () => void;
   /** The player's colour roles in the faceplate's colours (`faceRoles`); the stage's without it. */

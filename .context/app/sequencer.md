@@ -191,12 +191,15 @@ from the first note after the load. Play pressed meanwhile starts the pattern on
 ## The module
 
 The sequencer module sits under the panel on every synth page. The **Sequencer** button on the player bar opens it,
-and closes it again: an open toggle on the bar shows a ×.
-From `lg` up it is a rack module in the page directly under the panel, not in the pinned dock (t-281): a 19-inch unit
-(`SequencerRack`, `sequencer-rack.tsx`) with screwed ears, a brushed faceplate, the unit's name and a Run lamp along its
-top, and a power switch that puts it away, as the bar's button does. Opened from the bar, it is scrolled into view
-above the dock. While it is open the Learn sound design strip is put away. Below `lg` it is a docked bottom sheet at
-half height, with the panel live above it.
+and closes it again.
+From `lg` up it is one of the Play deck's trays (`f-player-frame` t-455;
+[`synth-page.md`](./synth-page.md#the-player)): it takes the place of the keys over the bar, and closing it brings them
+back. The keys stay on the page behind it, and the computer's keys and MIDI still play. It is a rack module there: a
+19-inch unit (`SequencerRack`, `sequencer-rack.tsx`) with screwed ears, a brushed faceplate, the unit's name and a Run
+lamp along its top, and a power switch that puts it away, as the bar's button does. The panel refits to the room left
+over it, and on a short window the module scrolls in the tray. While it is open the Learn sound design strip is put
+away. Below `lg` it is a docked bottom sheet at half height, with the panel live above it; there an open toggle on the
+bar shows a ×.
 
 The pattern picker's line carries what plays along at its right: Count-in, Metronome and Drums (t-281; they were in
 the readout before).

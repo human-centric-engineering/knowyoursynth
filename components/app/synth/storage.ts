@@ -55,8 +55,13 @@ export const STORAGE_KEYS = {
    * above: it is kept in this browser only, never stamped or kept in the account.
    */
   rotateSeen: 'kys.rotateSeen',
-  /** Whether the piano and the scope are shown in the dock from `lg` up (t-74). Kept in this browser only. */
+  /**
+   * Whether the piano was shown in the dock from `lg` up (t-74). Read for a browser that has no `tray` yet, never
+   * written: the tray took its place (`f-player-frame` t-455).
+   */
   deck: 'kys.deck',
+  /** What the Play deck's tray holds from `lg` up: one of `TRAYS`, or `none`. Kept in this browser only. */
+  tray: 'kys.tray',
   /** Which side of the panel the lesson card floats on from `lg` up (t-74). Kept in this browser only. */
   cardSide: 'kys.cardSide',
   /**
