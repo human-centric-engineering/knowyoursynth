@@ -108,14 +108,19 @@ export function PianoKeys({
       if (!box || box.bottom < 0 || box.top > window.innerHeight) return;
       set(by(e), LETTERS_FROM + semi);
     };
-    const onUp = (e: globalThis.KeyboardEvent) => set(by(e), null);
+    const letGo = () =>
+      [...held.current.keys()].filter((k) => k.startsWith('letter')).forEach((k) => set(k, null));
+    const onUp = (e: globalThis.KeyboardEvent) => {
+      set(by(e), null);
+      // macOS sends no key-up for a letter let go while Command is down.
+      if (e.key === 'Meta') letGo();
+    };
     window.addEventListener('keydown', onDown);
     window.addEventListener('keyup', onUp);
-    const { current: holding } = held;
     return () => {
       window.removeEventListener('keydown', onDown);
       window.removeEventListener('keyup', onUp);
-      [...holding.keys()].filter((k) => k.startsWith('letter')).forEach((k) => set(k, null));
+      letGo();
     };
   }, [typed, within, set]);
 

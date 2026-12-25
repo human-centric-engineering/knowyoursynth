@@ -36,7 +36,33 @@ export function newContext(): AudioContext | null {
   return new AC({ latencyHint: 'interactive' });
 }
 
+/**
+ * The events a browser counts as a gesture that may start sound. On a touch screen that is the finger lifting, not
+ * landing: iOS refuses a resume() from a tap's pointerdown, so the key's own start can fail and the lift recovers it.
+ */
+export const GESTURES = ['pointerup', 'touchend', 'click', 'keydown'] as const;
+
+/** Closes a context for good: a browser allows a page only so many. */
+export function closeContext(ctx: AudioContext | null): void {
+  if (ctx && ctx.state !== 'closed') void Promise.resolve(ctx.close()).catch(() => undefined);
+}
+
 let claimed: AudioContext | null = null;
+
+/** Asks the one waiting to run, inside a gesture. */
+const run = () => {
+  if (claimed && claimed.state !== 'running')
+    // Promise.resolve: an old prefixed webkitAudioContext may return nothing from resume().
+    void Promise.resolve(claimed.resume()).catch(() => undefined);
+};
+
+/** While one waits, every gesture asks again: a key's press is a finger landing, and iOS starts sound as it lifts. */
+function hearGestures(on: boolean): void {
+  if (typeof document === 'undefined') return;
+  for (const type of GESTURES)
+    if (on) document.addEventListener(type, run, { capture: true, passive: true });
+    else document.removeEventListener(type, run, { capture: true });
+}
 
 /** Called in the handler of a press, before anything is waited for. Again while one is waiting asks it to run again. */
 export function claimContext(): void {
@@ -46,20 +72,20 @@ export function claimContext(): void {
     // No context to be had now: the engine makes its own, and says why if it can't.
     return;
   }
-  if (claimed && claimed.state !== 'running')
-    // Promise.resolve: an old prefixed webkitAudioContext may return nothing from resume().
-    void Promise.resolve(claimed.resume()).catch(() => undefined);
+  if (!claimed) return;
+  hearGestures(true);
+  run();
 }
 
 /** The context waiting, which is the caller's from now on; null for none. */
 export function takeClaimed(): AudioContext | null {
   const ctx = claimed;
   claimed = null;
+  hearGestures(false);
   return ctx;
 }
 
 /** Closes one nobody took. */
 export function dropClaimed(): void {
-  const ctx = takeClaimed();
-  if (ctx) void Promise.resolve(ctx.close()).catch(() => undefined);
+  closeContext(takeClaimed());
 }

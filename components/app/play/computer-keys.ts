@@ -46,7 +46,7 @@ export function keySemitone(e: {
 
 /** Somewhere letters mean something else: a field, an open list, a dialog. */
 const TAKES_LETTERS =
-  'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="listbox"], [role="menu"], [role="dialog"], dialog';
+  'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="listbox"], [role="menu"], [role="dialog"], [role="alertdialog"], dialog';
 
 /** Whether a press on `target` is someone typing or choosing, not playing. */
 export const takesLetters = (target: EventTarget | null): boolean =>

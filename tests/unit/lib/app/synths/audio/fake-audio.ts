@@ -71,6 +71,11 @@ export class FakeContext {
   currentTime = 0;
   sampleRate = 48000;
   destination = new FakeNode();
+  closed = 0;
+  close(): Promise<void> {
+    this.closed++;
+    return Promise.resolve();
+  }
   createGain(): FakeGain {
     return new FakeGain();
   }

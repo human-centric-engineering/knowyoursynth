@@ -21,8 +21,8 @@ than reading them as totals.
 | `waitlist_joined`    | The waitlist form accepts a join                                                 | `joined_from` (`home`, `pricing`, `apps`, `synth`, `other`), `synth` on a synth's page |
 
 - **Playing on Home counts** (`f-play-anywhere` t-480), as playing on the synth's page does: `synth_opened` once the synth
-  is there to be played, not for its picture; `patch_loaded` for each patch put on it, as Play used to open the synth on
-  it; and the first note by hand. Under the same consent, and with nothing new sent. Play on a patch's card sends nothing.
+  is there to be played, not for its picture, and not again for its next patch; `patch_loaded` for each patch put on it,
+  as Play used to open the synth on it; and the first note by hand. Under the same consent, and with nothing new sent. Play on a patch's card sends nothing.
 - **A teaser sends two.** `synth_opened` compares every synth by `state`; `coming_soon_viewed` is a plain event name, which
   Google Analytics can mark as a key event without a filter.
 - **`patch_loaded` is only for our library's patches.** Someone's own patch, a shared one, the tutor's and a family

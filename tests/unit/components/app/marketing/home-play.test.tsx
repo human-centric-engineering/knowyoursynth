@@ -201,6 +201,17 @@ describe('Play', () => {
     expect(voice.playTune).not.toHaveBeenCalled();
   });
 
+  it('has its place kept where the picture would not load, so nothing moves as it comes', async () => {
+    show();
+    const bench = () => document.querySelectorAll('.kys-home-bench');
+    fireEvent.error(picture()!);
+    expect(picture()).toBeNull();
+    expect(bench()).toHaveLength(1);
+    await userEvent.click(play());
+    await waitFor(() => expect(panel()).toBeInTheDocument());
+    expect(bench()).toHaveLength(1);
+  });
+
   it('keeps the picture, and plays, where the screen is narrow', async () => {
     wide = false;
     const before = loaded.stage;
@@ -279,6 +290,25 @@ describe('the keys', () => {
     );
   });
 
+  it('sound only the last of several played one after another before they could, and all of a chord', async () => {
+    const read = held();
+    api.get.mockReturnValueOnce(read.promise);
+    show();
+    for (const name of ['C 3', 'D 3']) {
+      fireEvent.pointerDown(key(name), { pointerId: 1 });
+      fireEvent.pointerUp(window, { pointerId: 1 });
+    }
+    fireEvent.pointerDown(key('E 3'), { pointerId: 1 });
+    fireEvent.pointerDown(key('G 3'), { pointerId: 2 });
+    await act(async () => read.answer(patchAt('/fat-bass')));
+    await waitFor(() =>
+      expect(pressed()).toEqual([
+        [52, true],
+        [55, true],
+      ])
+    );
+  });
+
   it('hold a chord under several fingers, and follow one that slides', async () => {
     await ready();
     fireEvent.pointerDown(key('C 3'), { pointerId: 1 });
@@ -309,6 +339,17 @@ describe('the keys', () => {
     expect(pressed()).toEqual([
       [48, true],
       [49, true],
+      [48, false],
+    ]);
+  });
+
+  it('let a letter go with Command, as macOS never says it came up', async () => {
+    await ready();
+    fireEvent.keyDown(document.body, { key: 'a', code: 'KeyA' });
+    fireEvent.keyDown(document.body, { key: 'Meta', code: 'MetaLeft', metaKey: true });
+    fireEvent.keyUp(document.body, { key: 'Meta', code: 'MetaLeft' });
+    expect(pressed()).toEqual([
+      [48, true],
       [48, false],
     ]);
   });
@@ -350,6 +391,8 @@ describe('the keys', () => {
     const picker = screen.getByRole('combobox');
     picker.focus();
     fireEvent.keyDown(picker, { key: 'p', code: 'KeyP' });
+    // Held down, it repeats.
+    fireEvent.keyDown(picker, { key: 'p', code: 'KeyP', repeat: true });
     expect(picker).toHaveTextContent('Model D');
     expect(pressed()).toEqual([[63, true]]);
   });
@@ -421,6 +464,16 @@ it('counts as playing the synth: opened and its patch loaded once it can be play
   fireEvent.pointerDown(key('C 3'), { pointerId: 1 });
   fireEvent.pointerDown(key('D 3'), { pointerId: 2 });
   expect(events.mock.calls.slice(2)).toEqual([['first_note_played', { synth: 'model-d' }]]);
+});
+
+it('counts a synth once however many of its patches are put on, and each patch once', async () => {
+  show();
+  await userEvent.click(play());
+  await waitFor(() => expect(events).toHaveBeenCalledTimes(2));
+  events.mockClear();
+  await userEvent.click(key('Patch lead-1'));
+  await waitFor(() => expect(panel()).toHaveTextContent('{"from":"lead-1"}'));
+  expect(events.mock.calls).toEqual([['patch_loaded', { synth: 'model-d', patch: 'lead-1' }]]);
 });
 
 describe('leaving the page', () => {

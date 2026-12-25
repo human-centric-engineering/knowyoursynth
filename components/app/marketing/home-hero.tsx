@@ -90,8 +90,11 @@ function PlayedHere({ synth, patch, notes }: { synth: string; patch: string; not
   useEffect(() => {
     patchLoaded(patch);
   }, [patchLoaded, patch]);
+  // Only for a new note: going to another synth is not one.
+  const told = useRef(0);
   useEffect(() => {
-    if (notes > 0) notePlayed();
+    if (notes > told.current) notePlayed();
+    told.current = notes;
   }, [notePlayed, notes]);
   return null;
 }
@@ -190,7 +193,15 @@ export function HomeHero({
               note={instrument.note}
             />
           </div>
-        ) : failed.has(picture) ? null : (
+        ) : failed.has(picture) ? (
+          // Where the panel can come, its place is kept for it, so the page does not move under the press that brings it.
+          wide &&
+          patch && (
+            <div className="kys-home-bench">
+              <p>The picture of this panel did not load. Press Play for the panel itself.</p>
+            </div>
+          )
+        ) : (
           <div className="kys-home-bench">
             {/* A picture the server draws per patch, revalidated by its ETag: not one next/image should resize. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -219,7 +230,10 @@ export function HomeHero({
               className="kys-home-synth"
               onKeyDown={(e) => {
                 // A letter that plays a note does not also pick a synth by its name. Opened, the list takes letters again.
-                if (typed && patch && keySemitone(e) !== undefined) e.preventDefault();
+                // Holding it does not either: its repeats play nothing, and are still its own.
+                const { key, metaKey, ctrlKey, altKey } = e;
+                const semi = keySemitone({ key, metaKey, ctrlKey, altKey, repeat: false });
+                if (typed && patch && semi !== undefined) e.preventDefault();
               }}
             >
               <SelectValue />
@@ -321,8 +335,9 @@ export function HomeHero({
                     {status === 'playing' && `Playing ${patch.name}`}
                     {status === 'failed' && instrument.problem}
                   </p>
-                  {on && (status === 'ready' || status === 'playing') && (
-                    <PlayedHere synth={synth.id} patch={patch.slug} notes={instrument.notes} />
+                  {/* By what is on, not by what is chosen, and kept while another loads: each is sent once. */}
+                  {on && (
+                    <PlayedHere synth={on.ref.synthId} patch={on.ref.id} notes={instrument.notes} />
                   )}
                 </>
               )}

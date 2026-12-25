@@ -12,6 +12,7 @@ import {
   playTune,
   setEffects,
   shortPhrase,
+  silence,
   turnPanel,
 } from '@/components/app/play/voice';
 import { importPhrase } from '@/lib/app/sequencer/import';
@@ -24,10 +25,15 @@ import { presetState } from '@/lib/app/synths/lib/patch';
 
 const sent: SynthMessage[] = [];
 const setFx = vi.fn();
-const engine = {
+const engine: Engine = {
   send: (m: SynthMessage) => sent.push(m),
   setFx,
   running: true,
+  resting: false,
+  rest: () => {
+    engine.resting = true;
+    sent.push({ type: 'panic' });
+  },
 } as unknown as Engine;
 const def = getSynthDef('model-d')!;
 const panel = presetState(def, null);
@@ -38,6 +44,7 @@ const last = <T extends SynthMessage['type']>(type: T) =>
 
 beforeEach(() => {
   sent.length = 0;
+  engine.resting = false;
   setFx.mockClear();
 });
 
@@ -84,6 +91,13 @@ describe('playTune', () => {
 it('turnPanel moves the voice under what is playing, without starting it again', () => {
   turnPanel(def, panel, { phrase, pattern: null }, engine);
   expect(kinds()).toEqual(['params']);
+});
+
+it('a panel put on after silence stays silent until it is played', () => {
+  silence(engine);
+  turnPanel(def, panel, null, engine);
+  expect(kinds()).toEqual(['panic', 'params', 'panic']);
+  expect(engine.resting).toBe(true);
 });
 
 it('shortPhrase is what the Default patch plays, and is something', () => {

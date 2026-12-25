@@ -1,3 +1,5 @@
+// @vitest-environment happy-dom
+
 /**
  * The audio context a press asks for before the engine is here (`f-play-anywhere` t-479): one at a time, taken by the
  * engine, closed when nobody comes for it.
@@ -38,6 +40,18 @@ describe('claimContext', () => {
     expect(Ctx.made).toHaveLength(1);
     // Running already: not asked again.
     expect(Ctx.made[0].resume).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks again on the gestures after, as iOS refuses a finger landing and takes it lifting, until it is taken', () => {
+    claimContext();
+    const [ctx] = Ctx.made;
+    ctx.state = 'suspended';
+    document.dispatchEvent(new Event('pointerup'));
+    expect(ctx.resume).toHaveBeenCalledTimes(2);
+    ctx.state = 'suspended';
+    takeClaimed();
+    document.dispatchEvent(new Event('pointerup'));
+    expect(ctx.resume).toHaveBeenCalledTimes(2);
   });
 
   it('is taken once, and then is the taker’s to close', () => {

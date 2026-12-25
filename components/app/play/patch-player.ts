@@ -94,11 +94,16 @@ export async function soundingVoice(wanted: () => boolean): Promise<typeof Voice
     dropClaimed();
     throw err;
   }
-  return wanted() ? started(voice) : null;
+  if (!wanted()) return null;
+  const sounding = started(voice);
+  // The engine has taken it by now, unless it was running already (from a synth's page, say) and had its own.
+  dropClaimed();
+  return sounding;
 }
 
 /** A patch with all it takes to play it. */
 export interface LoadedPatch {
+  ref: PatchRef;
   def: AppSynthDef;
   panel: Voice.Panel;
   tune: Voice.Tune;
@@ -165,6 +170,7 @@ export async function loadPatch(ref: PatchRef): Promise<(voice: typeof Voice) =>
     readPatch(ref),
   ]);
   return (from) => ({
+    ref,
     def,
     panel,
     tune: { phrase: phrase ?? from.shortPhrase(def), pattern },

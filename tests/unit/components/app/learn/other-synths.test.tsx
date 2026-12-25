@@ -19,7 +19,13 @@ import userEvent from '@testing-library/user-event';
 import type { ControlValues } from '@/lib/app/synths/contract';
 
 const { engine, loadSynthDef } = vi.hoisted(() => ({
-  engine: { running: true, resume: vi.fn(async () => {}), send: vi.fn(), setFx: vi.fn() },
+  engine: {
+    running: true,
+    resume: vi.fn(async () => {}),
+    send: vi.fn(),
+    setFx: vi.fn(),
+    rest: vi.fn(),
+  },
   loadSynthDef: vi.fn(),
 }));
 vi.mock('@/components/app/synth/engine', () => ({ getEngine: () => engine }));

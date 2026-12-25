@@ -48,6 +48,15 @@
   border-radius: 8px;
   box-shadow: var(--kys-float);
 }
+/* In place of a picture that would not load. */
+.kys-home-bench > p {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  color: var(--kys-muted);
+}
 /* The panel itself, once it is played: the picture's size and place, so nothing moves as it arrives. */
 .kys-home-panel {
   position: absolute;

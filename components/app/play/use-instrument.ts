@@ -215,6 +215,8 @@ export function useInstrument(patch: PatchRef | null): Instrument {
         return;
       }
       if (!chosen.current.patch) return;
+      // Several let go before any could sound were a tune, not a chord: the last of it is heard, not all of it at once.
+      if (![...early.current.values()].includes(true)) early.current.clear();
       early.current.set(n, true);
       if (now.current.status !== 'loading') void open(chosen.current.patch);
     },

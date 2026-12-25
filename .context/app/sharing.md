@@ -341,7 +341,11 @@ plays it where it is, round and round, until it is pressed again, another is pre
   fails on one that brings any of them back.
 - **Sound is asked for inside the press.** A browser refuses it later, so the press makes the audio context
   (`lib/app/synths/audio/claim.ts`) and the engine takes it when it arrives. A press called off first closes it. A
-  second press, a stop or an unmount overtakes what is still loading, which then plays nothing.
+  second press, a stop or an unmount overtakes what is still loading, which then plays nothing. While it waits, each
+  gesture asks it to run again, as iOS refuses a finger landing and allows it lifting.
+- **Stop is silence.** A panic lets go of every key, and some patches sound with none held (a VCS3's drone, a sequencer
+  that runs itself). So `silence` rests the engine (`Engine.rest`): its output is shut until the synth's settings or
+  something to play are next sent, which the synth's own page does as it opens.
 - **A patch is read where opening it reads it**: a shared one from `GET /api/v1/public/sounds/:slug`, a private one from
   its owner's `GET /api/v1/sounds/:id`, a library one through the viewer's catalogue scope. So playing has no rule of
   its own. A patch on a synth no longer listed has no Play.

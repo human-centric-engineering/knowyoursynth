@@ -205,6 +205,47 @@ describe('Engine', () => {
     expect((engine.out as unknown as FakeGain).gain.last).toBeCloseTo(0.36);
   });
 
+  // `f-play-anywhere`: a panic stops no patch that sounds with no key held
+  it('rests in silence whatever the voice does, through a resume and a change of volume, until it is played', async () => {
+    const { Ctx, engine } = setup('ok');
+    engine.send({ type: 'params', p: monoParams() });
+    await engine.start();
+    const { gain } = engine.out as unknown as FakeGain;
+    const { sent } = FakeWorkletNode.made[0].port;
+    engine.rest();
+    expect(sent.at(-1)).toEqual({ type: 'panic' });
+    expect(gain.last).toBe(0);
+    engine.setVolume(0.5);
+    engine.send({ type: 'noteOff', n: 60 });
+    engine.send({ type: 'stopPhrase' });
+    Ctx.last!.state = 'interrupted';
+    await engine.resume();
+    expect(gain.last).toBe(0);
+    engine.send({ type: 'noteOn', n: 60 });
+    expect(gain.last).toBe(0.25);
+    engine.rest();
+    // The synth's page sends its settings as it opens: a drone sounds there as it did.
+    engine.send({ type: 'params', p: monoParams() });
+    expect(gain.last).toBe(0.25);
+  });
+
+  it('told to rest while the voice loads, starts at rest', async () => {
+    const { engine } = setup('ok');
+    engine.send({ type: 'params', p: monoParams() });
+    const started = engine.start();
+    engine.rest();
+    await started;
+    expect((engine.out as unknown as FakeGain).gain.value).toBe(0);
+  });
+
+  it('closes the context of a start that failed, as a browser allows only so many', async () => {
+    const { Ctx, engine } = setup('ok');
+    vi.spyOn(Ctx.prototype, 'resume').mockRejectedValue(new Error('refused'));
+    await expect(engine.start()).rejects.toThrow('refused');
+    expect(Ctx.last!.closed).toBe(1);
+    expect(engine.ctx).toBeNull();
+  });
+
   it('plays at its own level at full, and about half as loud halfway', () => {
     expect([volumeGain(0), volumeGain(0.5), volumeGain(1)]).toEqual([0, 0.25, 1]);
   });

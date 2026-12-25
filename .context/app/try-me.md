@@ -235,7 +235,9 @@ use: [`sharing.md`](./sharing.md#hearing-a-patch-from-its-card)), so a guest can
   same bench at the same size, so nothing under it moves. Its controls turn, and pointing at one shows its card, unless
   hover help is off. Only at 1,024 px and over: under that the picture stays, and Play and the keys work the same.
 - **Someone who presses nothing** is sent none of it. `loads-nothing.test.ts` follows the hero's imports.
-- **A key pressed first** loads the patch without playing its riff, and sounds as soon as it can.
+- **A key pressed first** loads the patch without playing its riff, and sounds as soon as it can. Of several let go one
+  after another before then, the last sounds.
+- **A picture that would not load** leaves its space, with a line saying so, where the panel can come.
 - **The computer's letters** play the notes they do on the synth's page while the hero is on the screen, not in a field, a list
   or a dialog, and not with the setting off (`kys.computerKeys`; signed out they
   always play, as there). A letter that plays does not also pick a synth by name.

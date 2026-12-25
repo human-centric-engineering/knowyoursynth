@@ -1,5 +1,10 @@
 import type { SynthEvent, SynthMessage } from '@/lib/app/synths/audio/dsp-core';
-import { newContext, playbackSession, takeClaimed } from '@/lib/app/synths/audio/claim';
+import {
+  closeContext,
+  newContext,
+  playbackSession,
+  takeClaimed,
+} from '@/lib/app/synths/audio/claim';
 import { createGuardedSynth, type GuardedSynth } from '@/lib/app/synths/audio/guard';
 import type { EngineParams } from '@/lib/app/synths/contract';
 import { createRack, type Rack } from '@/lib/app/synths/audio/fx';
@@ -30,6 +35,15 @@ const VOLUME_GLIDE = 0.015;
  */
 export const volumeGain = (volume: number): number => volume * volume;
 
+/** What brings the sound back after {@link Engine.rest}: the synth's settings, or something to play. */
+const WAKES: ReadonlySet<SynthMessage['type']> = new Set([
+  'params',
+  'noteOn',
+  'phrase',
+  'pattern',
+  'press',
+]);
+
 /** How the voice is running: not yet, in an AudioWorklet, or on the main thread in a ScriptProcessor. */
 export type EngineMode = 'off' | 'worklet' | 'script';
 
@@ -58,6 +72,8 @@ export class Engine {
   starting: Promise<EngineMode> | null;
   /** Turned off with `suspend`: then a gesture is not to bring the sound back (see `unlock`). */
   muted: boolean;
+  /** Told to rest, and shut until it is next played (see `rest`). */
+  resting: boolean;
 
   constructor(onEvent: (e: SynthEvent) => void) {
     // The voice's guard made the synth again after a fault (t-391): worth knowing about, never a reason to stop. Logged
@@ -97,6 +113,7 @@ export class Engine {
     this.mode = 'off';
     this.starting = null;
     this.muted = false;
+    this.resting = false;
   }
 
   start(): Promise<EngineMode> {
@@ -107,6 +124,7 @@ export class Engine {
     this.starting = this.boot().catch((err: unknown) => {
       this.starting = null;
       this.pending = [];
+      closeContext(this.ctx);
       this.ctx = null;
       this.node = null;
       throw err;
@@ -218,7 +236,7 @@ export class Engine {
     // The volume comes after everything, so the synth, its effects and what plays along are turned down together, and the
     // scope still shows the patch at its own level (t-475).
     const out = ctx.createGain();
-    out.gain.value = volumeGain(this.volume);
+    out.gain.value = this.level;
     out.connect(ctx.destination);
     this.out = out;
     // The drums, count-in and metronome go straight there, past the scope and the rack (t-305).
@@ -231,12 +249,12 @@ export class Engine {
     }
     this.analyser.connect(this.rack.input);
     this.rack.output.connect(out);
-    if (this.lastParams) this.send({ type: 'params', p: this.lastParams });
-    if (this.lastTempo) this.send({ type: 'tempo', bpm: this.lastTempo });
+    if (this.lastParams) this.tell({ type: 'params', p: this.lastParams });
+    if (this.lastTempo) this.tell({ type: 'tempo', bpm: this.lastTempo });
     // What was played while the voice loaded (the first key press is what starts it): played now, in order.
     const pending = this.pending;
     this.pending = [];
-    pending.forEach((m) => this.send(m));
+    pending.forEach((m) => this.tell(m));
     // Not if the sound was turned off while the voice loaded: that stays off.
     if (ctx.state !== 'running' && !this.muted) await ctx.resume();
     return this.mode;
@@ -275,7 +293,7 @@ export class Engine {
       return this.start();
     }
     // `suspend` sent a panic, which puts an `awake` synth to rest until its next settings: a drone sounds again
-    if (this.lastParams) this.send({ type: 'params', p: this.lastParams });
+    if (this.lastParams) this.tell({ type: 'params', p: this.lastParams });
     await resumed;
     return this.mode;
   }
@@ -299,8 +317,28 @@ export class Engine {
   /** How loud everything is, 0 to 1. The voice and the panel's own volume know nothing of it. */
   setVolume(volume: number): void {
     this.volume = Math.min(1, Math.max(0, volume));
+    this.glide();
+  }
+
+  /** The gain everything goes out at now. */
+  private get level(): number {
+    return this.resting ? 0 : volumeGain(this.volume);
+  }
+
+  private glide(): void {
     if (!this.out || !this.ctx) return;
-    this.out.gain.setTargetAtTime(volumeGain(this.volume), this.ctx.currentTime, VOLUME_GLIDE);
+    this.out.gain.setTargetAtTime(this.level, this.ctx.currentTime, VOLUME_GLIDE);
+  }
+
+  /**
+   * Everything stops, and nothing is heard until the synth's settings or something to play are sent. A panic lets go of
+   * every key, which is not enough for a patch that sounds with none held (a VCS3's drone, a self-running sequencer):
+   * away from the synth's own page there would be nothing to stop it with (`f-play-anywhere`).
+   */
+  rest(): void {
+    this.send({ type: 'panic' });
+    this.resting = true;
+    this.glide();
   }
 
   /** The outboard rack's setting: anything stored or partial (see `normalizeFx`). */
@@ -312,6 +350,14 @@ export class Engine {
   send(msg: SynthMessage): void {
     if (msg.type === 'params') this.lastParams = msg.p;
     if (msg.type === 'tempo') this.lastTempo = msg.bpm;
+    if (this.resting && WAKES.has(msg.type)) {
+      this.resting = false;
+      this.glide();
+    }
+    this.tell(msg);
+  }
+
+  private tell(msg: SynthMessage): void {
     if (!this.node) {
       // While starting, keep what was played. Params and tempo are replayed from `last*` anyway; with no start under
       // way, a note has nothing to play on and is dropped, as before.

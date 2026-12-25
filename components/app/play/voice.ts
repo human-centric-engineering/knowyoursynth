@@ -61,9 +61,9 @@ export async function startSound(engine: Engine = getEngine()): Promise<void> {
   meterStore.set((m) => (m.power ? m : { ...m, power: true }));
 }
 
-/** Everything sounding stops, and what it lit goes out. */
+/** Everything sounding stops, a patch that drones by itself too, and what it lit goes out. */
 export function silence(engine: Engine = getEngine()): void {
-  engine.send({ type: 'panic' });
+  engine.rest();
   highlightStore.set([]);
   focusStore.set(null);
 }
@@ -139,14 +139,19 @@ export function playTune(
     });
 }
 
-/** The panel has moved while `playing` (null: only the keys play it): heard at once, mod lanes included. */
+/**
+ * The panel has moved while `playing` (null: only the keys play it): heard at once, mod lanes included. One put on after
+ * `silence` stays silent until it is played, a patch that drones by itself too.
+ */
 export function turnPanel(
   def: AppSynthDef,
   panel: Panel,
   playing: Tune | null,
   engine: Engine = getEngine()
 ): void {
+  const quiet = engine.resting;
   engine.send({ type: 'params', p: panelParams(def, panel) });
+  if (quiet) engine.rest();
   if (playing?.pattern?.lanes?.length)
     engine.send({ type: 'patternEdit', loop: wholeLoop(def, panel, playing.pattern) });
 }
