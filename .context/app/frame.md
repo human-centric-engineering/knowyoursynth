@@ -113,6 +113,48 @@ out what stands off that face. Inside them, use the same `--kys-*` names as anyw
 (sunrise#756). Lelañea's divergence ledger, row 2, is the worked fix, if the app wants it before
 upstream does.
 
+## The shared parts
+
+A button, a field or a card is drawn once. Use one of these before writing another, and never write a colour of your own.
+
+**Sunrise's own, in our look.** `components/ui/**` carries a hook class each (`ui-btn`, `ui-input`, `ui-menu` and so on),
+which `components/app/ui/ui.css` styles on the consumer surface only. `/admin` keeps Sunrise's look. Which button is which:
+
+| Variant       | When                                                      |
+| ------------- | --------------------------------------------------------- |
+| `default`     | Lit: the next thing to do. One to a view.                 |
+| `secondary`   | A cap: an ordinary press.                                 |
+| `outline`     | Beside a lit one.                                         |
+| `ghost`       | Quiet: one that repeats in a row, or an icon in a header. |
+| `destructive` | Deletes something: an outline with its words in red.      |
+
+Play is none of these: it is the green `PlayButton`.
+
+**Ours, in `components/app/ui/`.**
+
+| Part                                 | For                                                                                                  |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `Choices` (`choices.tsx`)            | One of a few, side by side: versions, ranges. With `href` on each it is navigation. `lamp` optional. |
+| `Tag`, `Key` (`tag.tsx`)             | A fact to read, ticked when it is about you. A key on the keyboard.                                  |
+| `Lamp` (`lamp.tsx`)                  | Off, `guide` (chosen), `on` (amber, the instrument), `recording`. Always beside words.               |
+| `Dial` (`dial.tsx`)                  | Zero to one as eleven ticks: a value, a lesson's steps, the tutor's allowance.                       |
+| `Field`, `SearchField` (`field.tsx`) | A label, a box, then a note or what is wrong. A search box.                                          |
+| `Readout` (`readout.tsx`)            | What is chosen, in a window that opens its list.                                                     |
+| `List`, `ListRow` (`list.tsx`)       | Rows. `Thumb` and `Year` go at the head of one. The title is the link and the whole row presses.     |
+| `Message` (`message.tsx`)            | One line about what happened. A failure is announced at once.                                        |
+| `Empty` (`empty.tsx`)                | A place with nothing in it, or that needs an account.                                                |
+| `Waiting` (`waiting.tsx`)            | Something on its way, where it will stand.                                                           |
+| `Drawer` (`drawer.tsx`)              | Slides over the player from either side, from `lg` up. Below that, `BottomSheet`.                    |
+
+A plain card is Sunrise's `Card`, or the class `kys-box`. `kys-card` is the card floating over the panel, not this.
+
+- What is on is blue-green. Inside an element with the class `kys-lit` it is amber, for a control that belongs to the
+  instrument.
+- Focus is one ring for the whole site, 2 px of `--kys-guide-text`, 3 px clear. A text box is ringed at its own edge.
+- Under 700 px wide, or with a finger, nothing to press is under 44 px. It goes by width as well as by pointer.
+- Caps move in 60 ms, lamps in 120, drawers in 180. With reduced motion none of them moves.
+- A knob, fader, jack or cable on a panel is the panel's own part (`components/app/panel/parts.tsx`).
+
 ## The nav seams
 
 - `lib/app/protected-nav.ts`: Sunrise's four links, with `/dashboard` called **My synths**.

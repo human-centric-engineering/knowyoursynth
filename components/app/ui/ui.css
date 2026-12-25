@@ -1,0 +1,826 @@
+/* The app's parts, drawn once: buttons, fields, choices, tabs, tags, menus, cards, messages, lists and lamps.
+ *
+ * Two kinds of rule:
+ * - `.ui-*` restyles Sunrise's own parts (`components/ui/**`), which carry these names as a hook and are otherwise as
+ *   Sunrise wrote them. Only on the consumer surface, so `/admin` keeps Sunrise's look. Use those components as they
+ *   are: `<Button variant="outline">`, `<Input>`, `<DropdownMenu>`.
+ * - `.kys-*` belongs to the components beside this file (`choices.tsx`, `list.tsx`, `message.tsx` and so on).
+ *
+ * Loaded for the whole site by `components/app/shell/type.ts`. Unlayered, so these beat the utilities Sunrise's parts
+ * are written in; they set no margin and no full width, which stay the caller's.
+ *
+ * What is on is blue-green. Inside `.kys-lit` it is amber, for controls that belong to the instrument.
+ */
+
+.kys-lit {
+  --ui-on: var(--kys-accent);
+  --ui-on-ink: var(--kys-accent-ink);
+  --ui-on-text: var(--kys-accent-text);
+  --ui-on-rim: var(--kys-accent-text);
+  --ui-on-glow: 0 0 9px 0 var(--kys-lamp);
+}
+
+/* -- Focus: one ring everywhere, clear of the part. A part on a rail or a faceplate sets its own (`synth.css`). -- */
+
+:where([data-surface='consumer']) :focus-visible {
+  outline: 2px solid var(--kys-guide-text);
+  outline-offset: 3px;
+}
+:where([data-surface='consumer']) [tabindex='-1']:focus-visible {
+  outline: none;
+}
+:where([data-surface='consumer'])
+  :is(input[type='range'], input[type='checkbox'], input[type='radio']) {
+  accent-color: var(--ui-on-text, var(--kys-guide-text));
+}
+
+/* -- Buttons ----------------------------------------------------------------- */
+
+[data-surface='consumer'] .ui-btn {
+  min-height: 40px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--kys-raised);
+  color: var(--kys-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow:
+    inset 0 1px 0 var(--kys-hi),
+    inset 0 0 0 1px var(--kys-line),
+    0 1px 0 var(--kys-lo);
+  cursor: pointer;
+}
+[data-surface='consumer'] .ui-btn:not(.p-0) {
+  padding: 8px 15px;
+}
+[data-surface='consumer'] .ui-btn.rounded-full {
+  border-radius: 999px;
+}
+[data-surface='consumer'] .ui-btn:hover {
+  box-shadow:
+    inset 0 1px 0 var(--kys-hi),
+    inset 0 0 0 1px var(--kys-edge),
+    0 1px 0 var(--kys-lo);
+}
+[data-surface='consumer'] .ui-btn:is(:active, [aria-pressed='true'], [data-state='open']) {
+  background: var(--kys-ground);
+  box-shadow:
+    var(--kys-sink),
+    inset 0 0 0 1px var(--kys-edge);
+}
+[data-surface='consumer'] .ui-btn:active {
+  translate: 0 1px;
+}
+[data-surface='consumer'] .ui-btn.ui-btn-sm {
+  min-height: 32px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+[data-surface='consumer'] .ui-btn.ui-btn-lg {
+  min-height: 48px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 15.5px;
+}
+[data-surface='consumer'] .ui-btn.ui-btn-icon {
+  width: 40px;
+  padding: 0;
+}
+/* Lit: the next thing to do. One to a view. */
+[data-surface='consumer'] .ui-btn.ui-btn-default,
+[data-surface='consumer'] .ui-btn.ui-btn-default:hover {
+  background: var(--ui-on, var(--kys-guide));
+  color: var(--ui-on-ink, var(--kys-guide-ink));
+  box-shadow:
+    inset 0 0 0 1px var(--ui-on-rim, var(--kys-guide-rim)),
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 1px 0 var(--kys-lo),
+    var(--ui-on-glow, var(--kys-glow));
+}
+[data-surface='consumer'] .ui-btn.ui-btn-default:hover {
+  filter: brightness(1.05);
+}
+[data-surface='consumer'] .ui-btn.ui-btn-default:active {
+  filter: brightness(0.9);
+}
+/* Outline: beside a lit one. Delete is an outline with its words in red. */
+[data-surface='consumer'] .ui-btn:is(.ui-btn-outline, .ui-btn-destructive) {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--kys-edge);
+}
+[data-surface='consumer'] .ui-btn:is(.ui-btn-outline, .ui-btn-destructive):hover {
+  background: var(--kys-raised);
+}
+[data-surface='consumer'] .ui-btn:is(.ui-btn-outline, .ui-btn-destructive):active {
+  background: var(--kys-ground);
+}
+[data-surface='consumer'] .ui-btn.ui-btn-destructive {
+  color: var(--kys-warn);
+}
+/* Quiet: one that repeats in a row. */
+[data-surface='consumer'] .ui-btn.ui-btn-ghost {
+  background: transparent;
+  color: var(--kys-muted);
+  box-shadow: none;
+}
+[data-surface='consumer'] .ui-btn.ui-btn-ghost:hover {
+  background: var(--kys-raised);
+  color: var(--kys-text);
+}
+[data-surface='consumer']
+  .ui-btn.ui-btn-ghost:is(:active, [aria-pressed='true'], [data-state='open']) {
+  background: var(--kys-desk);
+  color: var(--kys-text);
+  box-shadow:
+    var(--kys-sink),
+    inset 0 0 0 1px var(--kys-line);
+}
+[data-surface='consumer'] .ui-btn.ui-btn-link {
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--kys-guide-text);
+  box-shadow: none;
+}
+[data-surface='consumer'] .ui-btn:is(:disabled, [aria-disabled='true']) {
+  background: transparent;
+  color: var(--kys-faint);
+  box-shadow: inset 0 0 0 1px var(--kys-line);
+  opacity: 1;
+  filter: none;
+}
+[data-surface='consumer']
+  .ui-btn:is(.ui-btn-ghost, .ui-btn-link):is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+}
+
+/* -- Fields: sunk, because you put something in them. -- */
+
+[data-surface='consumer'] .ui-label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+[data-surface='consumer'] .ui-input {
+  min-height: 42px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--kys-field);
+  color: var(--kys-text);
+  font-size: 15px;
+  box-shadow:
+    var(--kys-sink),
+    inset 0 0 0 1px var(--kys-edge);
+}
+[data-surface='consumer'] .ui-input::placeholder {
+  color: var(--kys-faint);
+  opacity: 1;
+}
+[data-surface='consumer'] .ui-input:is(:focus, :focus-visible),
+[data-surface='consumer'] .kys-search:focus-within {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--kys-guide-text);
+}
+[data-surface='consumer'] .ui-input[aria-invalid='true'] {
+  box-shadow: inset 0 0 0 2px var(--kys-warn);
+}
+[data-surface='consumer'] .ui-input[aria-invalid='true']:focus-visible {
+  outline: 2px solid var(--kys-guide-text);
+}
+[data-surface='consumer'] .ui-input:disabled {
+  background: transparent;
+  color: var(--kys-faint);
+  box-shadow: inset 0 0 0 1px var(--kys-line);
+  opacity: 1;
+}
+[data-surface='consumer'] .ui-check {
+  width: 20px;
+  height: 20px;
+}
+.kys-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.kys-field-note {
+  margin: 0;
+  color: var(--kys-muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.kys-field-error {
+  margin: 0;
+  color: var(--kys-warn);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+/* A search: the glass, then the words. The box is the field, so its ring goes round both. */
+.kys-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 7px;
+  background: var(--kys-field);
+  color: var(--kys-text);
+  box-shadow:
+    var(--kys-sink),
+    inset 0 0 0 1px var(--kys-edge);
+}
+.kys-search > svg {
+  flex: none;
+  color: var(--kys-muted);
+}
+.kys-search input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 15px;
+  outline: none;
+}
+.kys-search input::placeholder {
+  color: var(--kys-faint);
+  opacity: 1;
+}
+
+/* A slider: what is set is filled. */
+[data-surface='consumer'] .ui-slider-track {
+  height: 8px;
+  background: var(--kys-desk);
+  box-shadow: inset 0 0 0 1px var(--kys-edge);
+}
+[data-surface='consumer'] .ui-slider-range {
+  background: var(--ui-on-text, var(--kys-guide-text));
+}
+[data-surface='consumer'] .ui-slider-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  background: var(--ui-on-text, var(--kys-guide-text));
+  box-shadow: 0 1px 2px var(--kys-lo);
+}
+
+/* A switch: a rocker with a lamp in its far end. On, the cap is rocked over and the lamp shows, lit in amber. */
+[data-surface='consumer'] .ui-switch {
+  position: relative;
+  width: 60px;
+  height: 34px;
+  padding: 3px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--kys-desk);
+  box-shadow: var(--kys-sink);
+}
+[data-surface='consumer'] .ui-switch-thumb {
+  position: relative;
+  width: 27px;
+  height: 28px;
+  border-radius: 5px;
+  background: var(--kys-raised);
+  box-shadow:
+    inset 0 1px 0 var(--kys-hi),
+    inset 0 0 0 1px var(--kys-line),
+    0 1px 2px var(--kys-lo);
+  transition: translate 0.12s ease-out;
+  translate: 0 0;
+}
+[data-surface='consumer'] .ui-switch-thumb[data-state='unchecked'] {
+  translate: 27px 0;
+}
+[data-surface='consumer'] .ui-switch::after,
+[data-surface='consumer'] .ui-switch-thumb[data-state='unchecked']::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+[data-surface='consumer'] .ui-switch[data-state='checked']::after {
+  right: 13px;
+  background: var(--kys-lamp);
+  box-shadow:
+    0 0 0 1px var(--kys-accent-text),
+    0 0 9px 0 var(--kys-lamp);
+}
+[data-surface='consumer'] .ui-switch-thumb[data-state='unchecked']::after {
+  inset: 10px;
+  box-shadow: inset 0 0 0 1.5px var(--kys-faint);
+}
+
+/* -- Choices and tabs: one well, with the chosen one raised out of it. -- */
+
+.kys-choices,
+[data-surface='consumer'] .ui-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--kys-desk);
+  box-shadow: var(--kys-sink);
+}
+.kys-choice,
+[data-surface='consumer'] .ui-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--kys-muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.kys-choice:hover:not(:disabled),
+[data-surface='consumer'] .ui-tab:hover {
+  color: var(--kys-text);
+}
+.kys-choice:is([aria-pressed='true'], [aria-current]),
+[data-surface='consumer'] .ui-tab[data-state='active'] {
+  background: var(--kys-raised);
+  color: var(--kys-text);
+  box-shadow:
+    inset 0 1px 0 var(--kys-hi),
+    0 1px 2px var(--kys-lo);
+}
+.kys-choice:disabled {
+  color: var(--kys-faint);
+  cursor: default;
+}
+
+/* -- Lamps ------------------------------------------------------------------- */
+
+.kys-dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--kys-faint);
+}
+.kys-dot[data-lit='guide'] {
+  background: var(--kys-guide);
+  box-shadow:
+    0 0 0 1px var(--kys-guide-rim),
+    0 0 9px 1px var(--kys-guide);
+}
+.kys-dot[data-lit='on'],
+.kys-lit .kys-dot[data-lit='guide'] {
+  background: var(--kys-lamp);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--kys-accent-text) 70%, transparent),
+    0 0 9px 0 var(--kys-lamp);
+}
+.kys-dot[data-lit='recording'] {
+  background: var(--kys-warn);
+  box-shadow: 0 0 9px 0 var(--kys-warn);
+}
+
+/* -- Tags and keys: flat, because you read them. -- */
+
+.kys-tag,
+[data-surface='consumer'] .ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 2px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--kys-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  box-shadow: inset 0 0 0 1px var(--kys-line);
+}
+.kys-tag[data-on],
+[data-surface='consumer'] .ui-badge.ui-badge-default {
+  background: var(--kys-guide-wash);
+  color: var(--kys-guide-text);
+  box-shadow: none;
+}
+[data-surface='consumer'] .ui-badge.ui-badge-destructive {
+  color: var(--kys-warn);
+  box-shadow: inset 0 0 0 1px var(--kys-warn);
+}
+.kys-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--kys-raised);
+  color: var(--kys-muted);
+  font-family: var(--kys-face-value);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow:
+    inset 0 0 0 1px var(--kys-line),
+    0 1px 0 var(--kys-lo);
+}
+
+/* -- A readout: a value in a recessed window, which opens a list when pressed. -- */
+
+.kys-readout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--kys-desk);
+  color: var(--ui-on-text, var(--kys-guide-text));
+  font-family: var(--kys-face-value);
+  font-size: 13px;
+  text-align: left;
+  box-shadow:
+    var(--kys-sink),
+    inset 0 0 0 1px var(--kys-line);
+  cursor: pointer;
+}
+.kys-readout:hover:not(:disabled) {
+  box-shadow:
+    var(--kys-sink),
+    inset 0 0 0 1px var(--kys-edge);
+}
+.kys-readout:disabled {
+  color: var(--kys-faint);
+  cursor: default;
+}
+.kys-readout-name {
+  flex: none;
+  color: var(--kys-muted);
+  font-size: 12px;
+}
+.kys-readout-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* -- Menus ------------------------------------------------------------------- */
+
+[data-surface='consumer'] .ui-menu {
+  padding: 6px;
+}
+[data-surface='consumer'] :is(.ui-menu, .ui-popover) {
+  border-color: var(--kys-line);
+  border-radius: 10px;
+  background: var(--kys-surface);
+  color: var(--kys-text);
+  box-shadow: var(--kys-float);
+}
+/* A select's own viewport carries the padding, so its scroll arrows reach the edge. */
+[data-surface='consumer'] .ui-menu.ui-select-menu {
+  padding: 2px;
+}
+[data-surface='consumer'] .ui-menu-label {
+  padding: 9px 12px 5px;
+  color: var(--kys-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+[data-surface='consumer'] .ui-menu-item {
+  min-height: 40px;
+  padding-block: 6px;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+[data-surface='consumer'] .ui-menu-item:not(.ui-menu-check) {
+  padding-left: 12px;
+}
+[data-surface='consumer'] .ui-menu-item:is(:focus, [data-highlighted], [data-state='open']) {
+  outline: none;
+  background: var(--kys-raised);
+  color: var(--kys-text);
+}
+[data-surface='consumer'] .ui-menu-item[data-state='checked'] {
+  background: var(--kys-guide-wash);
+  color: var(--kys-guide-text);
+  font-weight: 600;
+}
+/* The row the keys are on keeps its own mark when it is also the chosen one. */
+[data-surface='consumer'] .ui-menu-item[data-state='checked']:is(:focus, [data-highlighted]) {
+  box-shadow: inset 0 0 0 1.5px var(--kys-guide-text);
+}
+
+/* -- Cards, dialogs and drawers ---------------------------------------------- */
+
+.kys-box,
+[data-surface='consumer'] .ui-card {
+  border: 1px solid var(--kys-line);
+  border-radius: 10px;
+  background: var(--kys-surface);
+  color: var(--kys-text);
+  box-shadow: none;
+}
+.kys-box {
+  padding: 22px;
+}
+/* Words set across a rule in a card, as "or continue with email" is, break it in the card's own colour. */
+[data-surface='consumer'] .ui-card span.bg-background {
+  background: var(--kys-surface);
+}
+[data-surface='consumer'] :is(.ui-card-title, .ui-dialog-title) {
+  font-family: var(--kys-face-heading);
+  font-stretch: 108%;
+  font-weight: 600;
+  letter-spacing: -0.006em;
+  line-height: 1.28;
+}
+[data-surface='consumer'] .ui-dialog {
+  border: 1px solid var(--kys-line);
+  border-radius: 12px;
+  background: var(--kys-surface);
+  color: var(--kys-text);
+  box-shadow: var(--kys-float);
+}
+[data-surface='consumer'] .ui-dialog-overlay {
+  background: rgb(8 10 12 / 0.6);
+}
+
+/* -- Lists -------------------------------------------------------------------- */
+
+.kys-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kys-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--kys-line);
+}
+.kys-row:last-child {
+  border-bottom: 0;
+}
+.kys-row-lead {
+  display: flex;
+  flex: none;
+}
+.kys-row-words {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.kys-row-title {
+  display: block;
+  color: var(--kys-text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+/* The title is the link, and the whole row is where it can be pressed. What trails the row sits above it. */
+.kys-row-press::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.kys-row-press {
+  cursor: pointer;
+}
+.kys-row:has(.kys-row-press:hover) .kys-row-title {
+  color: var(--kys-guide-text);
+}
+.kys-row:has(.kys-row-press:focus-visible) {
+  border-radius: 6px;
+  outline: 2px solid var(--kys-guide-text);
+  outline-offset: 3px;
+}
+.kys-row .kys-row-press:focus-visible {
+  outline: none;
+}
+.kys-row-sub {
+  display: block;
+  color: var(--kys-muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.kys-row-trail {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  color: var(--kys-muted);
+  font-size: 13.5px;
+}
+/* Words that trail a row are not in the way of pressing it. */
+.kys-row-trail:not(:has(a, button)) {
+  pointer-events: none;
+}
+.kys-row-year {
+  display: block;
+  width: 40px;
+  color: var(--kys-guide-text);
+  font-family: var(--kys-face-value);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+/* A picture at the head of a row: a synth on the bench, a video, or a gap where a panel would be. */
+.kys-thumb {
+  display: grid;
+  width: 118px;
+  height: 62px;
+  place-items: center;
+  overflow: hidden;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--kys-stage);
+}
+.kys-thumb :is(img, svg) {
+  max-width: 100%;
+  max-height: 50px;
+}
+.kys-thumb[data-kind='video'] {
+  width: 96px;
+  height: 54px;
+  background: var(--kys-desk);
+  box-shadow: inset 0 0 0 1px var(--kys-line);
+}
+.kys-thumb[data-kind='blank'] {
+  border: 1px dashed var(--kys-edge);
+  background: transparent;
+}
+
+/* -- Messages, empty places and waiting -------------------------------------- */
+
+.kys-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 12px 10px 18px;
+  border: 1px solid var(--kys-line);
+  border-radius: 10px;
+  background: var(--kys-raised);
+  color: var(--kys-text);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.kys-message[data-float] {
+  box-shadow: var(--kys-float);
+}
+.kys-message > svg {
+  flex: none;
+  color: var(--kys-guide-text);
+}
+.kys-message[data-tone='good'] > svg {
+  color: var(--kys-good);
+}
+.kys-message[data-tone='lamp'] > svg {
+  color: var(--kys-accent-text);
+}
+.kys-message[data-tone='failed'] {
+  border-color: var(--kys-warn);
+  background: var(--kys-surface);
+}
+.kys-message[data-tone='failed'] > svg {
+  color: var(--kys-warn);
+}
+.kys-message-words {
+  flex: 1;
+  min-width: 0;
+}
+.kys-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.kys-empty-words {
+  margin: 6px 0 0;
+  color: var(--kys-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.kys-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.kys-waiting {
+  display: grid;
+  min-height: 176px;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  background: var(--kys-stage);
+  color: var(--kys-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* -- The dial: eleven ticks, and the lit ones carry the value. -- */
+
+.kys-dial-tick {
+  stroke: var(--kys-faint);
+  opacity: 0.55;
+}
+.kys-dial-tick[data-lit] {
+  stroke: var(--ui-on-text, var(--kys-guide-text));
+  opacity: 1;
+}
+.kys-waiting .kys-dial-tick[data-lit] {
+  animation: kys-dial-fill 1.6s linear infinite;
+  animation-delay: calc(var(--i) * 0.09s);
+}
+@keyframes kys-dial-fill {
+  0% {
+    opacity: 0.25;
+  }
+  12%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.25;
+  }
+}
+
+/* -- A finger, or a small screen: nothing to press is under 44 px. -- */
+
+@media (max-width: 699px), (pointer: coarse) {
+  [data-surface='consumer'] .ui-btn:not(.ui-btn-link),
+  [data-surface='consumer'] .ui-input,
+  [data-surface='consumer'] .ui-menu-item,
+  [data-surface='consumer'] .ui-tab,
+  .kys-choice,
+  .kys-search {
+    min-height: 44px;
+  }
+  [data-surface='consumer'] .ui-btn.ui-btn-icon {
+    width: 44px;
+  }
+  .kys-choice,
+  [data-surface='consumer'] .ui-tab {
+    min-width: 44px;
+  }
+  /* The drawn size stays; the room round it is pressed too. */
+  [data-surface='consumer'] .ui-switch::before {
+    content: '';
+    position: absolute;
+    inset: -5px 0;
+  }
+}
+
+/* A phone's header: the icons stand edge to edge, so the name beside them is not cut short. */
+@media (max-width: 639px) {
+  [data-surface='consumer'] header .ui-btn.ui-btn-icon {
+    margin-inline: -4px;
+  }
+}
+
+/* -- Movement: a cap travels in 60 ms, a lamp comes up in 120. -- */
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-surface='consumer'] .ui-btn,
+  .kys-choice,
+  .kys-dot {
+    transition:
+      background-color 0.12s,
+      box-shadow 0.12s,
+      color 0.12s,
+      translate 0.06s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kys-waiting .kys-dial-tick[data-lit] {
+    animation: none;
+  }
+  [data-surface='consumer'] .ui-switch-thumb {
+    transition: none;
+  }
+}

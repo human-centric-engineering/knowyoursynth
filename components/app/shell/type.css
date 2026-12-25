@@ -84,7 +84,7 @@
 /* A phone's header has the menu, the theme and the account beside it: small letters fit there and capitals do not. */
 @media (max-width: 639px) {
   .kys-brand-name {
-    font-size: 0.66em;
+    font-size: 0.62em;
     letter-spacing: 0;
     text-transform: none;
   }

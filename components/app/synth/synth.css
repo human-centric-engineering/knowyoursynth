@@ -2074,13 +2074,13 @@ svg .kys-hit:focus-visible {
   flex-direction: column;
   width: min(400px, 34vw);
   max-height: calc(100vh - var(--kys-dock-h, 0px) - var(--kys-strip-h, 0px) - 120px);
-  border-radius: 16px;
+  border-radius: 12px;
   color: var(--kys-text);
-  background: color-mix(in srgb, var(--kys-surface) 96%, transparent);
+  background: var(--kys-surface);
   box-shadow:
-    0 0 0 1px rgb(var(--kys-wash) / 0.09),
-    0 30px 60px -20px var(--kys-shadow);
-  animation: kys-fade 0.2s ease-out;
+    0 0 0 1px var(--kys-line),
+    var(--kys-float);
+  animation: kys-fade 0.18s ease-out;
 }
 .kys-card[data-side='left'] {
   right: auto;
@@ -2281,11 +2281,18 @@ svg .kys-hit:focus-visible {
   flex-direction: column;
   width: clamp(340px, 30vw, 440px);
   border: 1px solid var(--kys-line);
-  border-radius: 16px;
+  border-radius: 12px;
   color: var(--kys-text);
   background: var(--kys-surface);
-  box-shadow: -24px 0 60px -20px var(--kys-shadow);
-  animation: kys-drawer-in 0.22s ease-out;
+  box-shadow:
+    0 0 0 1px var(--kys-line),
+    var(--kys-float);
+  animation: kys-drawer-in 0.18s ease-out;
+}
+.kys-drawer[data-side='left'] {
+  right: auto;
+  left: 16px;
+  --drawer-from: -32px;
 }
 .kys-drawer[hidden] {
   display: none;
@@ -2293,7 +2300,7 @@ svg .kys-hit:focus-visible {
 @keyframes kys-drawer-in {
   from {
     opacity: 0;
-    translate: 32px 0;
+    translate: var(--drawer-from, 32px) 0;
   }
 }
 .kys-drawer-head {
@@ -2321,6 +2328,10 @@ svg .kys-hit:focus-visible {
   min-height: 0;
   overflow: hidden;
   padding: 16px 18px 20px;
+}
+.kys-drawer-body.is-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 /* The video feel: with the pointer at rest, the secondary controls fade until it

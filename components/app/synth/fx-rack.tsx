@@ -109,7 +109,7 @@ function Slider({
         onChange={(e) => onChange(Number(e.target.value))}
         onDoubleClick={() => onChange(null)}
         className="w-full cursor-pointer"
-        style={{ accentColor: 'var(--kys-accent)' }}
+        style={{ accentColor: 'var(--kys-accent-text)' }}
       />
     </div>
   );
