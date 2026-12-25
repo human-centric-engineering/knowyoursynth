@@ -4,8 +4,8 @@ import '@fontsource/archivo-narrow/latin-500.css';
 import '@fontsource/archivo-narrow/latin-700.css';
 import '@fontsource/barlow-semi-condensed/latin-500.css';
 
-import { PanelFooter } from '@/components/app/shell/panel-footer';
-import { PanelHeader } from '@/components/app/shell/panel-header';
+import { SiteFooter } from '@/components/app/shell/site-footer';
+import { SiteHeader } from '@/components/app/shell/site-header';
 import { MaintenanceWrapper } from '@/components/maintenance-wrapper';
 import { BRAND } from '@/lib/brand';
 
@@ -15,7 +15,7 @@ import { BRAND } from '@/lib/brand';
  * A route group of its own because a synth panel is a full-window instrument,
  * not a page in the site's centred column: `(public)` and `(protected)` wrap
  * their pages in `container mx-auto`, and a nested layout cannot escape its
- * parent. The header and footer here run the full width instead.
+ * parent. The header and footer are the site's (`components/app/shell/`).
  *
  * Public, like `(public)`: anyone can open a synth without an account (plan §4),
  * so nothing here is in `protected-routes.ts`. Maintenance mode still applies.
@@ -36,9 +36,9 @@ export default function PanelLayout({ children }: Readonly<{ children: React.Rea
   return (
     <MaintenanceWrapper>
       <div className="kys-frame bg-background text-foreground flex min-h-screen flex-col">
-        <PanelHeader />
+        <SiteHeader />
         <main className="flex flex-1 flex-col">{children}</main>
-        <PanelFooter />
+        <SiteFooter />
       </div>
     </MaintenanceWrapper>
   );

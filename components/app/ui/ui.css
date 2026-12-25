@@ -913,13 +913,6 @@
   }
 }
 
-/* A phone's header: the icons stand edge to edge, so the name beside them is not cut short. */
-@media (max-width: 639px) {
-  [data-surface='consumer'] header .ui-btn.ui-btn-icon {
-    margin-inline: -4px;
-  }
-}
-
 /* -- Movement: a cap travels in 60 ms, a lamp comes up in 120. -- */
 
 @media (prefers-reduced-motion: no-preference) {

@@ -177,7 +177,7 @@ describe('the site’s menu', () => {
     header();
     expect(screen.getByRole('button', { name: SITE }).textContent).toBe('AE');
     openMenu(SITE);
-    expect(items().slice(0, 3)).toEqual(['Profile', 'Settings', 'Sign out']);
+    expect(items().slice(0, 4)).toEqual(['My synths', 'Profile', 'Settings', 'Sign out']);
     expect(screen.getByText('Ada Example')).toBeTruthy();
     fireEvent.click(screen.getByRole('menuitem', { name: 'Sign out' }));
     expect(auth.signOut).toHaveBeenCalledTimes(1);

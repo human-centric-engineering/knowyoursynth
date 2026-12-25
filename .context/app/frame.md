@@ -20,11 +20,16 @@ parent. Public: a synth opens without an account, so nothing here is in `protect
 
 The frame is `components/app/shell/`:
 
-| File                  | What it is                                                                |
-| --------------------- | ------------------------------------------------------------------------- |
-| `panel-header.tsx`    | Wordmark, `PublicNav`, `HeaderActions`; `AppHeader` without its container |
-| `panel-footer.tsx`    | One slim line: legal links, **Cookie Preferences**, the attribution line  |
-| `type.ts`, `type.css` | The whole app's faces and type classes (see The faces)                    |
+| File                  | What it is                                                                                         |
+| --------------------- | -------------------------------------------------------------------------------------------------- |
+| `site-header.tsx`     | The mark, the menu, **My synths** for someone signed in, Sunrise's theme switch and account button |
+| `site-footer.tsx`     | The notice, the pages the menu leaves out, the legal links, **Cookie Preferences**, the credit     |
+| `site.css`            | How the two are drawn                                                                              |
+| `type.ts`, `type.css` | The whole app's faces and type classes (see The faces)                                             |
+
+**Every page has the same two** (`f-site-look` t-466): the `(public)`, `(panel)` and `(protected)` layouts all render
+them, in place of Sunrise's (divergence rows 20 and 29). Under 768 px the menu folds into a button at the end of the
+row. The sign-in pages have a frame of their own, and `/admin` is Sunrise's.
 
 From `lg` up the synth player draws neither: it is a frame as tall as the window, and its own header's
 **Account, theme and site** menu holds the account, the theme, the site's pages, the legal links, Cookie
@@ -171,17 +176,18 @@ A plain card is Sunrise's `Card`, or the class `kys-box`. `kys-card` is the card
 
 ## The nav seams
 
-- `lib/app/protected-nav.ts`: Sunrise's four links, with `/dashboard` called **My synths**, and **Synths**, Explore
-  and Sound Design Intro after it.
+- `lib/app/protected-nav.ts`: the header reads one link from it, the page people land on, called **My synths**. The rest
+  keeps Sunrise's `ProtectedNav` right for anything that renders it.
 - `lib/app/auth-landing.ts`: the label only. The landing stays `/dashboard`.
-- `lib/app/public-nav.ts`: the header list, which starts with **Synths** (`/synths`, `f-choose-a-synth` t-465) and has no
-  Home, since the wordmark leads there; and the footer's list of links. The legal list stays `null`: a filled copy of a
-  default stops tracking upstream. The player's menu lists the same links.
+- `lib/app/public-nav.ts`: the menu's four places, **Synths**, **Learn** (`/sound-design-intro`, which keeps the name
+  Sound Design Intro on its page), **Databank** and **Explore** (owner, 2026-12-24). The footer's list has the pages the
+  menu leaves out: Pricing, Apps, About and Contact. The mark leads home. The legal list stays `null`: a filled copy of a
+  default stops tracking upstream. The player's menu lists both.
 - `lib/app/footer.ts`: the not-affiliated notice, verbatim and with no year (`f-front-door` t-63,
-  `planning/site-copy.md` §4). The public, protected and panel footers all read it through
+  `planning/site-copy.md` §4). The footer and the player's menu read it through
   `resolveFooterCopyright`. About carries the notice in full.
 
-**A nav link joins when its route exists.** `/bank` (plan §4, route map) has none yet. A link to a 404 is worse than none.
+**A nav link joins when its route exists.** A link to a 404 is worse than none.
 
 ## The marketing pages
 

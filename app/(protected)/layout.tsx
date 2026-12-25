@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { AppHeader } from '@/components/layouts/app-header';
-import { ProtectedNav } from '@/components/layouts/protected-nav';
-import { ProtectedFooter } from '@/components/layouts/protected-footer';
+// FORK: Know Your Synth's own header and footer, as on its public pages (f-site-look t-466, divergence row 29).
+import { SiteFooter } from '@/components/app/shell/site-footer';
+import { SiteHeader } from '@/components/app/shell/site-header';
 import { MaintenanceWrapperWithAdminNotice } from '@/components/maintenance-wrapper';
 import { BRAND } from '@/lib/brand';
-import { AUTH_LANDING_ROUTE } from '@/lib/auth-landing/route';
 import { requestMemberPlatformAdmin } from '@/lib/auth/admin-page-viewer';
 import { MemberPlatformAdminBanner } from '@/components/layouts/member-platform-admin-banner';
 import { logger } from '@/lib/logging';
@@ -50,9 +49,9 @@ export default async function ProtectedLayout({
     <MaintenanceWrapperWithAdminNotice>
       <div className="bg-background flex min-h-screen flex-col">
         {memberAdmin && <MemberPlatformAdminBanner view={memberAdmin} />}
-        <AppHeader logoHref={AUTH_LANDING_ROUTE} navigation={<ProtectedNav />} />
+        <SiteHeader />
         <main className="container mx-auto flex-1 px-4 py-8">{children}</main>
-        <ProtectedFooter />
+        <SiteFooter />
       </div>
     </MaintenanceWrapperWithAdminNotice>
   );

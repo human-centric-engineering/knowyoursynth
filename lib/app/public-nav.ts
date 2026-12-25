@@ -14,9 +14,8 @@
  * Auto-wired: `components/layouts/public-nav.tsx` reads `publicNavItems`;
  * `public-footer.tsx` reads `footerNavItems` and `footerLegalItems`. The
  * `next/link` / active-state glue stays in those platform components.
- * (Know Your Synth: the `(public)` layout renders
- * `components/app/shell/site-footer.tsx` instead, which reads the two footer
- * lists the same way; `PanelFooter` reads `footerLegalItems`.)
+ * (Know Your Synth: its layouts render `components/app/shell/site-header.tsx`
+ * and `site-footer.tsx` instead, which read these lists the same way.)
  *
  * Not overridable: the footer's **Cookie Preferences** control is always
  * rendered by the platform regardless of `footerLegalItems` — this seam governs
@@ -27,29 +26,23 @@
  *
  * Full guide: CUSTOMIZATION.md §4 · lib/public-nav/types.ts
  */
-import { Compass, GraduationCap, Info, Mail, Piano, Smartphone, Tag } from 'lucide-react';
+import { Compass, GraduationCap, LibraryBig, Piano } from 'lucide-react';
 
 import type { PublicNavItem } from '@/lib/public-nav/types';
 
 /** Header nav. `null` = platform default; a non-null array replaces it. */
-// Know Your Synth: Synths (`f-choose-a-synth` t-465) in the place of the platform's Home, which the wordmark beside it
-// leads to; then Explore (`f-sharing` h2), Sound Design Intro (`f-learn`), and Pricing and Apps (`f-prelaunch-site`
-// t-398) before About. Retyped rather than spread from `DEFAULT_PUBLIC_NAV`, as `protected-nav.ts` is, because they go
-// in the middle.
+// Know Your Synth: the four places in the menu (owner, 2026-12-24, `f-site-look` t-466). Learn leads to Sound Design
+// Intro, which keeps that name on its page. The mark beside the menu leads home, and the footer has the other pages.
 export const publicNavItems: PublicNavItem[] | null = [
   { href: '/synths', label: 'Synths', icon: Piano },
+  { href: '/sound-design-intro', label: 'Learn', icon: GraduationCap },
+  { href: '/bank', label: 'Databank', icon: LibraryBig },
   { href: '/explore', label: 'Explore', icon: Compass },
-  { href: '/sound-design-intro', label: 'Sound Design Intro', icon: GraduationCap },
-  { href: '/pricing', label: 'Pricing', icon: Tag },
-  { href: '/apps', label: 'Apps', icon: Smartphone },
-  { href: '/about', label: 'About', icon: Info },
-  { href: '/contact', label: 'Contact', icon: Mail },
 ];
 
 /** Footer link cluster. `null` = platform default; a non-null array replaces it. */
-// Know Your Synth: the platform's three with Pricing and Apps (`f-prelaunch-site` t-398) before About.
+// Know Your Synth: the pages the menu leaves out. Not Home, which the mark on every page leads to.
 export const footerNavItems: PublicNavItem[] | null = [
-  { href: '/', label: 'Home' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/apps', label: 'Apps' },
   { href: '/about', label: 'About' },
