@@ -3,7 +3,7 @@
 /**
  * The tutor's drawer from `lg` up (`f-player` t-74), at the right of the stage, which gives it its room. The lesson and
  * the inspector are in the card beside the panel. Where the window has no room for both and a panel that can be read
- * (`bothFrom()`), the two share the place: one in front, the other kept as it was, and `BesideSwitch` at the head of
+ * (`roomForBoth()`), the two share the place: one in front, the other kept as it was, and `BesideSwitch` at the head of
  * whichever is showing.
  *
  * The tutor is rendered all the time, the drawer `hidden` while closed, so a closed one keeps its state (an answer goes

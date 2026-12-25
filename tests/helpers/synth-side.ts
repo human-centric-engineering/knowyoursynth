@@ -79,8 +79,8 @@ export function tallScreen(height = 1000): void {
   viewport({ width: 1024, height });
 }
 
-/** A window wide enough for the tutor and the lesson card to stand beside the panel together (`bothFrom`). */
-export const wideScreen = (width = 1720): void => viewport({ width });
+/** A window wide enough for the tutor and the lesson card to stand beside the panel together (`roomForBoth`). */
+export const wideScreen = (width = 2600): void => viewport({ width });
 
 const viewport = (v: { width?: number; height?: number }) =>
   (window as unknown as { happyDOM: { setViewport(v: object): void } }).happyDOM.setViewport(v);

@@ -49,6 +49,7 @@ import {
   showPatches,
   stepShown,
   tallScreen,
+  wideScreen,
 } from '@/tests/helpers/synth-side';
 
 const { router, engine, auth, api } = vi.hoisted(() => ({
@@ -667,6 +668,12 @@ describe('an offer, before it is taken (f-player-drawers t-463)', () => {
     expect(litStore.get()).toEqual(['filter.cutoff']);
     fireEvent.click(walk().getByRole('button', { name: 'Next' }));
     expect(litStore.get()).toEqual(['filter.emphasis']);
+    // Only the stop it is on is ringed, not the rest of the offer.
+    expect(ringed()).toEqual(['filter.emphasis']);
+    // Its button does not say the stop's name over again.
+    expect(walk().getByRole('button', { name: /^What it does/ })).toHaveTextContent(
+      /^What it does$/
+    );
     expect(cutoff()).toBe('1');
 
     // Applied from under it, there is nothing left to look at first.
@@ -674,6 +681,11 @@ describe('an offer, before it is taken (f-player-drawers t-463)', () => {
     expect(screen.queryByRole('region', { name: 'Walkthrough' })).toBeNull();
     expect(litStore.get()).toEqual([]);
     expect(cutoff()).toBe('-3');
+    // Nor does it come back by itself as the change is undone: the offer is there to be shown again.
+    fireEvent.click(within(tutor()).getByRole('button', { name: 'Undo' }));
+    expect(cutoff()).toBe('1');
+    expect(screen.queryByRole('region', { name: 'Walkthrough' })).toBeNull();
+    expect(ringed()).toEqual(['filter.cutoff', 'filter.emphasis']);
   });
 
   it('lists the first six changes, and the rest when asked', async () => {
@@ -1079,6 +1091,12 @@ describe('a designed sound', () => {
 
     await waitFor(() => expect(loadedName()).toBe('Dark round bass'));
     expect(cutoff()).toBe('-2');
+    // A screen reader is told that the panel has changed, with the answer.
+    await waitFor(() =>
+      expect(screen.getByTestId('tutor-said').textContent).toMatch(
+        /Trust your ears\. It opened Dark round bass on the panel\./
+      )
+    );
     expect(screen.getByText('from the tutor')).toBeTruthy();
     const lesson = lessonPanel();
     expect(within(lesson).getByRole('heading', { level: 2 }).textContent).toBe('Dark round bass');
@@ -2441,16 +2459,9 @@ describe("an answer's sources", () => {
 // ── sharing the place beside the panel (`f-player-drawers` t-462) ──────────
 
 describe('beside a lesson, in a window with no room for both', () => {
-  const wide = (window: number) =>
-    vi.spyOn(globalThis.window, 'matchMedia').mockImplementation((query: string) => {
-      const max = /^\(max-width: (\d+)px\)$/.exec(query)?.[1];
-      return {
-        matches: max !== undefined && window <= Number(max),
-        media: query,
-        addEventListener: () => undefined,
-        removeEventListener: () => undefined,
-      } as unknown as MediaQueryList;
-    });
+  // happy-dom's own window again.
+  afterEach(() => wideScreen(1024));
+
   const card = () => screen.getByTestId('lesson-card');
   const drawer = () => document.getElementById('kys-drawer');
   const openLesson = () => {
@@ -2466,7 +2477,7 @@ describe('beside a lesson, in a window with no room for both', () => {
   const tutorPanel = () => screen.getByRole('region', { name: 'AI tutor' });
 
   it('puts the tutor in front as it is asked for, and each comes back as it was left', async () => {
-    wide(1440);
+    wideScreen(1440);
     page();
     openLesson();
     expect(card()).toBeVisible();
@@ -2492,7 +2503,7 @@ describe('beside a lesson, in a window with no room for both', () => {
   });
 
   it('brings the one asked for to the front from the page’s own buttons, and closing one leaves the other', () => {
-    wide(1440);
+    wideScreen(1440);
     page();
     openLesson();
     fireEvent.click(button('Ask the tutor'));
@@ -2508,7 +2519,7 @@ describe('beside a lesson, in a window with no room for both', () => {
   });
 
   it('keeps focus on the switch as it moves from one to the other', () => {
-    wide(1440);
+    wideScreen(1440);
     page();
     openLesson();
     fireEvent.click(button('Ask the tutor'));
@@ -2522,7 +2533,7 @@ describe('beside a lesson, in a window with no room for both', () => {
   });
 
   it('stands them side by side where there is room for both and the panel', () => {
-    wide(1720);
+    wideScreen();
     page();
     openLesson();
     fireEvent.click(button('Ask the tutor'));

@@ -605,7 +605,7 @@ svg .kys-hit:focus-visible {
    lip along its top and a dark rim), standing on a 2px skirt so it reads as a key to press, and sinking onto it when
    pressed. Its arrow is engraved in pale green-white, a groove parts it from the word, and the word is in the panel's
    silkscreen lettering. While it runs, the key glows from inside, slowly. The same on the night and the day stage;
-   the word is 4.5:1 on the key's middle. */
+   the word is over 4.5:1 on all of the key. */
 .kys-play {
   position: relative;
   display: inline-flex;
@@ -1930,6 +1930,10 @@ svg .kys-hit:focus-visible {
   font-size: 14px;
   line-height: 1.45;
   resize: none;
+}
+/* The box round it has the ring. */
+.kys-tutor-ask > textarea:focus-visible {
+  outline: none;
 }
 .kys-tutor-ask > textarea::placeholder {
   color: var(--kys-faint);
@@ -4334,10 +4338,11 @@ svg .kys-hit:focus-visible {
   font-family: var(--kys-face-value);
   font-size: 12px;
 }
+/* Lit in the module's own colour in a dark seat, as the marks on a faceplate are, so it is seen on any of them. */
 .kys-route-lamp {
-  fill: var(--rt-tone);
-  stroke: color-mix(in srgb, var(--rt-ink) 35%, var(--rt-face));
-  stroke-width: 0.8;
+  stroke: var(--kys-mark-ink);
+  stroke-width: 2.6;
+  paint-order: stroke;
 }
 /* Not used: there, but quiet. Its words are still words, so they keep the contrast of the face's quiet text. */
 .kys-route-block:not(.is-live) .kys-route-box {

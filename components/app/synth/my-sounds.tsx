@@ -502,8 +502,9 @@ export function SoundActions({
             >
               Links…
             </button>
-            <button
-              type="button"
+            <Button
+              variant="destructive"
+              size="sm"
               aria-expanded={confirmDelete}
               onClick={() => {
                 setForm(null);
@@ -511,10 +512,9 @@ export function SoundActions({
                 setStatus(null);
                 setConfirmDelete((c) => !c);
               }}
-              className={buttonClass}
             >
               Delete…
-            </button>
+            </Button>
           </>
         ) : startOpen && form === 'new' ? null : (
           <PlayerTip name={newLabel} help={newHelp}>

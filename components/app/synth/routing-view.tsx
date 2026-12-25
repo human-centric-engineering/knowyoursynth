@@ -485,7 +485,15 @@ export function RoutingView({
                 >
                   {live ? (reading ?? TAG[sym]) : 'Not used'}
                 </text>
-                {live && <circle cx={blockW - 9} cy={9} r={4} className="kys-route-lamp" />}
+                {live && (
+                  <circle
+                    cx={blockW - 6}
+                    cy={6}
+                    r={4.6}
+                    fill={moduleOf(b.module).color}
+                    className="kys-route-lamp"
+                  />
+                )}
               </g>
             );
           })}

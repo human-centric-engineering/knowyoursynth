@@ -18,11 +18,15 @@ import {
   MIN_PANEL,
   MIN_SMALL_PANEL,
   STRIP_H,
-  bothFrom,
+  KEPT_BESIDE_BOTH,
+  LESSON_STRIP,
+  drawerTakes,
+  keysDeck,
   lessonPlaces,
   panelFit,
   panelInset,
   roomBesideBoth,
+  roomForBoth,
   roomIn,
   smallestPanel,
   useFitPanel,
@@ -291,18 +295,46 @@ describe('useFitPanel', () => {
 });
 
 describe('the tutor and a lesson beside the panel', () => {
+  const shapeOf = (id: string) => {
+    const def = getSynthDef(id);
+    const panel = def && faceView(layoutDef(def, false));
+    if (!def || !panel) throw new Error(`${id} has no face to measure`);
+    return { panel, min: smallestPanel(panel, def.controls.length) };
+  };
+  const modelD = shapeOf('model-d');
+
   it('share a place on a laptop, where the panel would be drawn under its smallest', () => {
     expect(roomBesideBoth(1440)).toBeLessThan(MIN_PANEL);
-    expect(bothFrom(MIN_PANEL)).toBeGreaterThan(1440);
+    expect(roomForBoth({ w: 1440, h: 900 }, modelD.panel, modelD.min, true)).toBe(false);
   });
 
-  it('stand side by side from the first window that leaves the panel its smallest', () => {
-    for (const min of [MIN_PANEL, MIN_SMALL_PANEL]) {
-      const from = bothFrom(min);
-      expect(roomBesideBoth(from)).toBeGreaterThanOrEqual(min);
-      expect(roomBesideBoth(from - 1)).toBeLessThan(min);
-    }
-    expect(bothFrom(MIN_PANEL)).toBeLessThanOrEqual(1600);
+  it('share it too where the panel would only be much smaller than beside one of them', () => {
+    expect(roomBesideBoth(1600)).toBeGreaterThan(MIN_PANEL);
+    for (const w of [1600, 1728])
+      expect(roomForBoth({ w, h: 900 }, modelD.panel, modelD.min, true), `${w}`).toBe(false);
+  });
+
+  it('stand side by side where the panel leaves the room at its sides', () => {
+    expect(roomForBoth({ w: 1920, h: 900 }, modelD.panel, modelD.min, true)).toBe(true);
+    const crave = shapeOf('crave');
+    expect(roomForBoth({ w: 1920, h: 1080 }, crave.panel, crave.min, true)).toBe(true);
+  });
+
+  it('never draw a panel much smaller for a wider window', () => {
+    for (const { panel, min } of [modelD, shapeOf('crave'), shapeOf('buchla-easel')])
+      for (const h of [720, 900, 1080, 1440])
+        for (const strip of [false, true]) {
+          const under = strip ? FRAME.underLesson + LESSON_STRIP : FRAME.under;
+          const tall = h - FRAME.header - FRAME.over - under - keysDeck(h);
+          let most = 0;
+          for (let w = 1024; w <= 3000; w += 8) {
+            const both = roomForBoth({ w, h }, panel, min, strip);
+            const room = both ? roomBesideBoth(w) : w - FRAME.side - drawerTakes(w);
+            const { width } = panelFit({ w: room, h: tall }, panel, min);
+            expect(width, `${w} by ${h}`).toBeGreaterThanOrEqual(KEPT_BESIDE_BOTH * most);
+            most = Math.max(most, width);
+          }
+        }
   });
 
   it('takes the drawer’s width from the stylesheet', () => {

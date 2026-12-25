@@ -242,21 +242,26 @@ function SignedInTutor({
   }, [openButton, only]);
 
   // What the last offer would change is ringed on the panel for as long as it can be taken: not once it is applied, the
-  // panel has moved on, or the tutor is put away, nor under a walkthrough of something else.
+  // panel has moved on, or the tutor is put away, nor under a walkthrough of something else. Shown first, it is ringed
+  // a stop at a time.
   const offer = chat.messages.findLast((m) => m.proposal);
   const ringed =
     shown && offer?.proposal && chat.canApply(offer) && (!open || open.offer)
       ? offer.proposal
       : null;
+  const stop = open?.offer ? open.walkthrough.stops[open.at] : undefined;
   useEffect(() => {
     if (!ringed) return undefined;
     const { set, addCables, removeCables } = ringed.change;
-    offerStore.set([
-      ...Object.entries(set).map(([id, value]) => ({ id, value })),
-      ...[...new Set([...addCables, ...removeCables].flat())].map((id) => ({ id })),
-    ]);
+    const at = stop && new Set([...stop.controls, ...stop.jacks, ...stop.cables.flat()]);
+    offerStore.set(
+      [
+        ...Object.entries(set).map(([id, value]) => ({ id, value })),
+        ...[...new Set([...addCables, ...removeCables].flat())].map((id) => ({ id })),
+      ].filter(({ id }) => !at || at.has(id))
+    );
     return () => offerStore.set([]);
-  }, [ringed]);
+  }, [ringed, stop]);
 
   const submit = () => {
     if (!draft.trim() || chat.busy || closed) return;
@@ -479,6 +484,10 @@ export function wholeAnswer(messages: readonly TutorMessage[]): string {
       m.proposal && !m.proposal.applied ? `It offers ${proposalLabel(m.proposal.change)}.` : '',
       m.pattern && !m.pattern.applied ? 'It offers a pattern for the sequencer.' : '',
       m.walkthrough ? 'It is showing you on the panel.' : '',
+      m.design && !m.design.undone ? `It opened ${m.design.design.name} on the panel.` : '',
+      m.found?.length ? 'What it found in the library is listed.' : '',
+      ...(m.page?.said.map((s) => s.text) ?? []),
+      ...(m.page?.asks.map((a) => (a.applied ? '' : `It offers: ${askLabel(a.actions)}.`)) ?? []),
     ])
     .filter(Boolean)
     .join(' ');

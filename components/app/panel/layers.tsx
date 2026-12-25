@@ -17,6 +17,7 @@ import {
   litStore,
   mapStore,
   spotStore,
+  tutorMarksStore,
   useStore,
 } from '@/components/app/synth/stores';
 import type { ItemFocus, MapCellState } from '@/components/app/synth/stores';
@@ -206,24 +207,24 @@ function useLessonAreas(def: SynthDef): Area[] {
 
 /**
  * Whether the open lesson step dims the panel round its sections (`f-lesson-beside` t-458): it has some, so it moves
- * something, and nothing else is lighting the panel, the tutor's walkthrough or the search. `on` is false while a view
+ * something, and nothing else is marking the panel, the tutor or the search. `on` is false while a view
  * marks the panel for a reason of its own.
  */
 export function useLessonDims(on: boolean): boolean {
   const some = useStore(lessonAreaStore, (a) => a.length > 0);
-  const guided = useStore(guideStore, (g) => !!g);
+  const tutored = useStore(tutorMarksStore);
   const found = useStore(spotStore, (t) => !!t);
-  return on && some && !guided && !found;
+  return on && some && !tutored && !found;
 }
 
 /**
  * The sections the open lesson step is about, washed with the app's blue-green and outlined in it, under the controls
  * so they stay crisp. Nothing here takes the pointer. Nothing shows while the rest of the panel is dimmed round them
- * (`LessonDim`), while Explain sections tints every section, or while the tutor's walkthrough is lighting the panel.
+ * (`LessonDim`), while Explain sections tints every section, or while the tutor is marking the panel.
  */
 export function LessonAreaLayer({ def, quiet: asked = false }: { def: SynthDef; quiet?: boolean }) {
   const areas = useLessonAreas(def);
-  const quiet = useStore(guideStore, (g) => !!g) || asked;
+  const quiet = useStore(tutorMarksStore) || asked;
   if (!areas.length) return null;
   return (
     <g pointerEvents="none" data-testid="lesson-areas">
@@ -690,9 +691,9 @@ function useUnitsPerPx(ref: RefObject<SVGGElement | null>, face: number): number
  */
 export function LessonBadges({ def, values }: { def: SynthDef; values: ControlValues }) {
   const ids = useStore(badgeStore);
-  // The rings they stand on are gone while the tutor's walkthrough has the light.
-  const guided = useStore(guideStore, (g) => !!g);
-  return ids.length && !guided ? <Badges def={def} values={values} ids={ids} /> : null;
+  // The rings they stand on are gone while the tutor marks the panel.
+  const tutored = useStore(tutorMarksStore);
+  return ids.length && !tutored ? <Badges def={def} values={values} ids={ids} /> : null;
 }
 
 function Badges({ def, values, ids }: { def: SynthDef; values: ControlValues; ids: string[] }) {

@@ -455,7 +455,8 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   CRAVE and the Model D are whole at 1440 × 900; the biggest (the PERfourMER, the Matriarch) scroll sideways. A block
   is the part's sign (`ModuleMark`'s, or its own `symbol`'s), its name, what it is set to (`blockReading()`,
   `routing-reading.ts`: an oscillator's range and wave, a filter's cutoff, a contour's decay) or "Not used", and a lamp in
-  its module's colour. The colour is the shared one (`moduleOf().tone`) as it stands off that face (`faceRoles()`).
+  its module's colour. The sign's colour is the shared one (`moduleOf().tone`) as it stands off that face
+  (`faceRoles()`); the lamp is the plain one (`moduleOf().color`) in a dark seat, so it is seen on any face.
   **Lines are told apart by how they are drawn, not by colour alone**: audio thick, in the colour of what makes the
   sound all the way to the output (`soundOf()`), control thin and in ink, gate dotted, not used thin, faint and dashed.
   The player's cables are drawn over them cased, in
@@ -571,13 +572,16 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   was (`kys.cardSide`), with the width it was given kept (`--kys-card-set`) as far as the panel keeps its 700 px. Docked,
   ⇆ sends it to the other side. With the tutor's drawer open it stands between the panel and the drawer, where there is
   room for both (below).
-- **The card and the tutor share one place in a window with no room for both** (`f-player-drawers` t-462). Side by side,
-  they leave the panel less than its smallest under about 1564 px (`bothFrom` in `panel-fit.ts`), so there the one asked
-  for last is in front and the other is kept behind it, `hidden`: a lesson keeps its step, the tutor its conversation
+- **The card and the tutor share one place in a window with no room for both** (`f-player-drawers` t-462). Both
+  stand beside the panel only where it keeps nine tenths of the size it has beside one of them, and no less than its
+  smallest (`roomForBoth` in `panel-fit.ts`), so a wider window never gives a much smaller panel. That goes by the
+  window's height and the panel's shape as well as the width: with a lesson up, the Model D shares at 1600 by 900 and at
+  1920 by 1080, and the CRAVE, which is squarer, does not. Where they share, the one asked for last is in front and the other is kept behind it, `hidden`: a lesson keeps its step, the tutor its conversation
   and what was being typed. A switch at the head of each (`BesideSwitch`, "Lesson" or "Inspector", and "Tutor") turns
   one over to the other, and focus goes with it. Ask the tutor and a walkthrough bring the tutor forward; a chapter, a
   step and Inspect bring the card; closing one shows the other. A lesson the tutor opens itself leaves the tutor in
-  front, as its answer is still being read. The rings of the lesson's step stay on the panel behind the tutor. A card
+  front, as its answer is still being read. The rings of the lesson's step stay on the panel behind the tutor,
+  until the tutor marks the panel itself. A card
   lifted off the panel shares nothing. The room is the same whichever is in front (`data-shares`), so the panel does
   not change size as they turn.
 - **What a step asks for is always in view.** Where the panel is at its smallest, or zoomed, and scrolls in its own
@@ -597,8 +601,9 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   step plugs is outlined (`lessonCablesStore`) and the others fade; a pin has its hole ringed. `LessonDim` veils the
   panel outside the step's sections (`lessonAreaStore`), cut round any marked part that reaches past them. The veil is
   half dark at most, and less where some of the panel's print would fall under 3:1 (`veilDepth`: the CRAVE's is 0.38).
-  Nothing is dimmed for step 0, the finished patch or a step that moves nothing, nor while a view, the search or the
-  tutor's walkthrough is marking the panel (`useLessonDims`). The rings hold still while the strip is up, and with
+  Nothing is dimmed for step 0, the finished patch or a step that moves nothing, nor while a view, the search or
+  the tutor is marking the panel (`useLessonDims`; the tutor by its walkthrough or its offer, `tutorMarksStore`, which
+  puts the rings and numbers away too). The rings hold still while the strip is up, and with
   reduced motion nothing here moves.
 - Turning the panel over to the Diagram closes the card, whatever it shows (t-205). Showing the lesson, its header is a
   strip of the faceplate (the face roles above, t-201). The inspector (Inspect) opens in the same card, so there is one

@@ -931,7 +931,8 @@ as it arrives, and a designed sound opens as it arrives, as the prototype's did.
   box (`.kys-tutor-ask`) which grows to five lines, with Ask, or Stop, in it. What the tutor points at or offers is
   blue-green; a part of the synth has its own colour (`moduleOf`); amber stays with lamps and readouts.
 - **A screen reader hears an answer once, whole** (`Announcer`, `wholeAnswer`). The text arrives a few letters at a time,
-  so the log itself is `aria-live="off"` and the finished answer is put in a live region beside it, with what it offers.
+  so the log itself is `aria-live="off"` and the finished answer is put in a live region beside it, with what it offers,
+  the patch it opened, what it did on the page and that it found patches.
   A conversation carried on is not read out. An error is an alert of its own.
 - **The meter** reads the allowance when the panel opens and after every turn: a dial and "26 questions left today", in
   the drawer's head (`head`, a portal) or, in a sheet, a line of its own. At zero, or on a 429
@@ -985,9 +986,13 @@ above the number of synths.
   says the panel changed since, and to ask again.
 - **The last offer is ringed on the panel while it can be taken** (`offerStore`, drawn by `OfferLayer`): each control
   and jack, with a tick on a knob at the value it would be set to. The rings go when it is applied, the panel moves on,
-  or the tutor is put away, and give way to a walkthrough of something else. Undo brings them back with the offer.
+  or the tutor is put away, and give way to a walkthrough of something else. Undo brings them back with the offer. While
+  they are up the lesson's own marks wait (`tutorMarksStore`), as they do under a walkthrough: one thing marks the panel
+  at a time.
 - **Show me first** goes through the offer as a walkthrough (`offerWalkthrough`): a stop for each control and cable, with
-  what it reads now and what it would. It changes nothing, and closes if the offer is applied or no longer fits.
+  what it reads now and what it would, and only that one's ring. It changes nothing, and closes for good if the offer is
+  applied or no longer fits. A stop named after its one control has the button "What it does", for the Inspector, in
+  place of the name again.
 - **Apply** snapshots the panel, then sets the controls, takes the cables out and plugs the new ones
   in, as turning the controls would: the sound and the lesson step stay. **Undo** puts the snapshot
   back, and is enabled only while the panel still shows the change: BeatBuddy's chip rule. After

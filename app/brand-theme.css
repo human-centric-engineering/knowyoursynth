@@ -145,8 +145,8 @@
   --kys-mark-ink: var(--kys-guide-ink);
   --kys-lamp: #ffb547; /* a bulb, and the figures behind a rail's glass */
   --kys-lamp-off: #3a2a14;
-  --kys-play-hi: #33b552;
-  --kys-play: #1d8236;
+  --kys-play-hi: #1e8538; /* the word is over 4.5:1 on all of the key */
+  --kys-play: #187530;
   --kys-play-lo: #136a2a;
   --kys-play-rim: #0c4a1c;
   --kys-play-ink: #effff2;

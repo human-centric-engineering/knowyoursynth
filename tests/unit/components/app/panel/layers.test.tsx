@@ -33,6 +33,7 @@ import {
   highlightStore,
   lensStore,
   lessonAreaStore,
+  litStore,
   mapStore,
   moveStore,
   offerStore,
@@ -339,6 +340,21 @@ describe('LessonBadges', () => {
     expect(queryByTestId('lesson-badges')).toBeNull();
     act(() => guideStore.set(null));
     expect(queryByTestId('lesson-badges')).not.toBeNull();
+  });
+
+  it('leaves the panel to the tutor’s offer while it is ringed: one thing marks the panel at a time', () => {
+    const [a, b] = modelD.controls.filter((c) => c.type === 'knob');
+    act(() => {
+      badgeStore.set([a.id]);
+      highlightStore.set([a.id]);
+    });
+    const { queryByTestId } = inSvg(<LessonBadges def={modelD} values={modelD.init} />);
+    act(() => offerStore.set([{ id: b.id, value: 2 }]));
+    expect(queryByTestId('lesson-badges')).toBeNull();
+    expect(litStore.get()).toEqual([]);
+    act(() => offerStore.set([]));
+    expect(queryByTestId('lesson-badges')).not.toBeNull();
+    expect(litStore.get()).toEqual([a.id]);
   });
 });
 

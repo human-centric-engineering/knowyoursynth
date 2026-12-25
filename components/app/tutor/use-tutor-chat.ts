@@ -1153,6 +1153,8 @@ export function useTutorChat(host: TutorHost): TutorChat {
   const offer = walk?.offer ? walkedIn?.proposal : undefined;
   // An offer applied, or for a panel that has since moved, is no longer one to look at first.
   const offerOpen = !!offer && !offer.applied && samePanel(offer.basis, host.panel);
+  // Put away for good, or it would come back by itself as Undo puts the panel back.
+  if (walk?.offer && !offerOpen) setWalk(null);
   const offerWalk = useMemo(
     () =>
       offer && offerOpen

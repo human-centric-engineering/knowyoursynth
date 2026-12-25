@@ -203,7 +203,7 @@ import {
 } from '@/components/app/synth/panel-strips';
 import { stripInk } from '@/components/app/synth/strip-ink';
 import { DeckTray, TempoReadout, TraySwitch, useTray } from '@/components/app/synth/play-deck';
-import { bothFrom, smallestPanel, useFitPanel } from '@/components/app/synth/panel-fit';
+import { smallestPanel, useFitPanel, useRoomForBoth } from '@/components/app/synth/panel-fit';
 import {
   AboutMenu,
   PatchMenus,
@@ -3151,8 +3151,8 @@ function Synth({
   // The room the panel stands in from `lg` up, which says how big it is drawn (`panel-fit.ts`).
   const faceShape = faceView(def);
   const faceMin = smallestPanel(faceShape, def.controls.length);
-  const noRoomForBoth = useMediaQuery(`(max-width: ${bothFrom(faceMin) - 1}px)`);
-  const shares = !small && tutorOpen && card != null && !cardLifted && noRoomForBoth;
+  const bothFit = useRoomForBoth(faceShape, faceMin, designOpen);
+  const shares = !small && tutorOpen && card != null && !cardLifted && !bothFit;
   const cardBehind = shares && besideFront === 'tutor';
   const tutorShown = tutorOpen && !(shares && besideFront === 'card');
   const beside = {

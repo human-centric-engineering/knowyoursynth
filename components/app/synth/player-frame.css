@@ -292,7 +292,7 @@
   .kys-framed .kys-player-stage:is([data-left], [data-right]) .kys-room {
     --kys-card-col: min(var(--kys-card-set, var(--kys-card-w)), var(--kys-card-w));
   }
-  /* Sharing its place with the tutor (`bothFrom`), the card takes as much room as the drawer does, so the panel stays as
+  /* Sharing its place with the tutor (`roomForBoth`), the card takes as much room as the drawer does, so the panel stays as
      it is as one gives way to the other. */
   .kys-framed .kys-player-stage[data-shares] .kys-room {
     --kys-card-col: calc(clamp(340px, 30vw, 440px) + 16px - var(--kys-card-gap));

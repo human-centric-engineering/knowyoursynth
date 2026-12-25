@@ -114,7 +114,7 @@ describe('contrast', () => {
     ['accent-ink', ['accent', 'lamp']],
     ['guide-ink', ['guide', 'mark']],
     ['warn-ink', ['warn']],
-    ['play-ink', ['play']],
+    ['play-ink', ['play-hi', 'play', 'play-lo']],
     ['module-ink', ['filter', 'env', 'amp', 'util']],
     ['mod-text', ['ground', 'surface']],
     ['fx-text', ['ground', 'surface']],

@@ -218,23 +218,40 @@ export const lensStore = createStore<PanelPoint | null>(null); // { x, y } in pa
 export const findStore = createStore<FindTarget | null>(null); // { kind: 'control' | 'jack' | 'area', id } the search is pointing at
 /** What the tutor's walkthrough is lighting; `null` with none open. Only the walkthrough writes it. */
 export const guideStore = createStore<GuideLight | null>(null);
+/** Calls `f` when any of `stores` changes, until what it gives back is called. */
+const onAny = (stores: readonly ReadStore<unknown>[], f: () => void): (() => void) => {
+  const offs = stores.map((s) => s.subscribe(f));
+  return () => offs.forEach((off) => off());
+};
+/**
+ * The tutor has the panel: its walkthrough is lighting it, or its offer is ringed on it. A lesson step's own marks
+ * (the dimming, the numbers, the rings and the cable it plugs) wait until it is done, so one thing marks the panel at a
+ * time.
+ */
+export const tutorMarksStore: ReadStore<boolean> = {
+  get: () => guideStore.get() !== null || offerStore.get().length > 0,
+  subscribe: (f) => onAny([guideStore, offerStore], f),
+};
 /** `base` with the walkthrough's own in its place while one is open. */
 const underGuide = <T>(base: Store<T>, pick: (g: GuideLight) => T): ReadStore<T> => ({
   get: () => {
     const g = guideStore.get();
     return g ? pick(g) : base.get();
   },
-  subscribe: (f) => {
-    const offs = [base.subscribe(f), guideStore.subscribe(f)];
-    return () => offs.forEach((off) => off());
-  },
+  subscribe: (f) => onAny([base, guideStore], f),
 });
+const NOTHING_LIT: string[] = [];
 /**
  * What the panel draws lit, and what it spotlights: the walkthrough's while one is open, else `highlightStore` and
  * `findStore`. The lesson, tour, search and Undo go on writing those two underneath, never seeing the walkthrough, so
  * closing it shows what they have lit by then with nothing to put back. Write to those two; draw from these.
+ * Nothing is lit under the tutor's offer either, whose own rings mark the panel.
  */
-export const litStore = underGuide(highlightStore, (g) => g.ids);
+export const litStore: ReadStore<string[]> = {
+  get: () =>
+    guideStore.get()?.ids ?? (offerStore.get().length ? NOTHING_LIT : highlightStore.get()),
+  subscribe: (f) => onAny([highlightStore, guideStore, offerStore], f),
+};
 export const spotStore = underGuide(findStore, (g) => g.spot);
 /** The panel button being held down now (pointer or key), as the control and the value it picks: the split gesture reads it. */
 export const heldButtonStore = createStore<{ id: string; v: string } | null>(null);

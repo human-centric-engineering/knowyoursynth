@@ -101,6 +101,7 @@ export function WalkthroughCard({
         </div>
         <ul aria-label="Parts named here" className="mt-2.5 flex flex-wrap gap-1.5">
           {stopItems(def, stop).map((x) => (
+            // One called what the stop is called would only say it again, so its button says what it is for.
             <li key={x.key}>
               <Button
                 variant="outline"
@@ -108,8 +109,9 @@ export function WalkthroughCard({
                 className="h-auto min-h-8 py-1 text-left whitespace-normal"
                 onClick={() => onInspect(x.focus)}
                 title={`Explain ${x.name} in the Inspector`}
+                aria-label={x.name === stop.title ? `What it does: ${x.name}` : undefined}
               >
-                {x.name}
+                {x.name === stop.title ? 'What it does' : x.name}
               </Button>
             </li>
           ))}
