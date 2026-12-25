@@ -48,6 +48,8 @@ function carried(entry: string): Map<string, string[]> {
   return seen;
 }
 
+const STAGE = 'components/app/marketing/home-stage.tsx';
+
 const HEAVY: [what: string, file: RegExp][] = [
   ['the engine', /^lib\/app\/synths\/audio\/(?!claim\.ts)/],
   ['the engine’s owner', /^components\/app\/synth\/engine\.ts$/],
@@ -63,8 +65,17 @@ const bytes = (files: Iterable<string>): number =>
     .reduce((n, f) => n + statSync(path.join(ROOT, f)).size, 0);
 
 describe('what a page carries before a press', () => {
+  it('Home’s panel and all it brings come by an import() alone', () => {
+    const hero = readFileSync(path.join(ROOT, 'components/app/marketing/home-hero.tsx'), 'utf8');
+    expect(hero).toContain("import('@/components/app/marketing/home-stage')");
+    expect(carried('components/app/marketing/home-hero.tsx').has(STAGE)).toBe(false);
+    const stage = carried(STAGE);
+    expect([...stage.keys()].some((f) => f.startsWith('components/app/panel/'))).toBe(true);
+  });
+
   it.each([
     'components/app/play/play-patch.tsx', // Explore, public profiles and My synths
+    'components/app/marketing/home-hero.tsx', // Home
   ])('%s brings none of the engine, a definition, the sequencer or the panel', (entry) => {
     const files = carried(entry);
     for (const [what, heavy] of HEAVY) {

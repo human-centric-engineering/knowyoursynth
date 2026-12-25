@@ -10,6 +10,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { z } from 'zod';
+import { COMPUTER_KEYS_KEY } from '@/components/app/play/computer-keys';
 import { LESS_MOVEMENT_KEY } from '@/components/app/ui/less-movement';
 import { useLocalStorage } from '@/lib/hooks/use-local-storage';
 import { logger } from '@/lib/logging';
@@ -60,7 +61,7 @@ export const STORAGE_KEYS = {
   /** Things change at once rather than move, whatever the device asks (t-478). */
   lessMovement: LESS_MOVEMENT_KEY,
   /** The letters on the computer's keyboard play notes: on unless switched off (t-478). */
-  computerKeys: 'kys.computerKeys',
+  computerKeys: COMPUTER_KEYS_KEY,
   /** Who was signed in when the settings above were last changed: no one's (`null`) or a user id. */
   settingsBy: 'kys.settingsBy',
   /** When the settings above were last changed (ms since the epoch), to weigh against the account's copy. */

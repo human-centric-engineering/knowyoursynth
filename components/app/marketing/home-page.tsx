@@ -474,6 +474,7 @@ export default async function HomePage({
         name: entry.name,
         year: entry.year,
         comingSoon: !isPlayable(entry),
+        design: isPlayable(entry) ? entry.design : 'neutral',
         patches: (preview ? served : served.slice(0, OFFERED)).map(({ slug, name }) => ({
           slug,
           name,

@@ -71,6 +71,9 @@ export function silence(engine: Engine = getEngine()): void {
 /** The short phrase of a patch with none of its own: what the synth's Default patch plays. */
 export const shortPhrase = (def: AppSynthDef): Phrase => defaultPatchSound(def).phrase;
 
+/** How hard a key on screen, or on the computer, is struck: the synth page's. */
+const KEY_VELOCITY = 0.85;
+
 /** Its own draws every time, so a step with a chance of playing keeps its mind while a knob is turned. */
 const SEED = 1;
 
@@ -146,6 +149,11 @@ export function turnPanel(
   engine.send({ type: 'params', p: panelParams(def, panel) });
   if (playing?.pattern?.lanes?.length)
     engine.send({ type: 'patternEdit', loop: wholeLoop(def, panel, playing.pattern) });
+}
+
+/** A key goes down, or up. */
+export function pressKey(note: number, on: boolean, engine: Engine = getEngine()): void {
+  engine.send(on ? { type: 'noteOn', n: note, v: KEY_VELOCITY } : { type: 'noteOff', n: note });
 }
 
 /** The effects a patch comes with; off for one that brings none. */

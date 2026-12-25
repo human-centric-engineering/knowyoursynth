@@ -8,7 +8,8 @@
 
 import { describe, it, expect, vi, afterEach, beforeAll } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { Keyboard, OCTAVE_MAX, OCTAVE_MIN, QWERTY } from '@/components/app/synth/keyboard';
+import { QWERTY } from '@/components/app/play/computer-keys';
+import { Keyboard, OCTAVE_MAX, OCTAVE_MIN } from '@/components/app/synth/keyboard';
 import type { KeyboardProps, PitchWheelProps } from '@/components/app/synth/keyboard';
 import type { Dispatch, SetStateAction } from 'react';
 import { notesStore } from '@/components/app/synth/stores';
