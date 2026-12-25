@@ -3,7 +3,8 @@
  * (`--kys-*`), one colour per stage of the voice, headings and labels from `components/app/shell/type.css`.
  * Scoped to `.kys-learn`, so nothing here reaches another page.
  *
- * The stage colours are the palette's module colours, in both themes.
+ * The stage colours are the palette's module colours, in both themes. A word written in one takes a quarter of the
+ * text's colour, as `MODULES[…].text` does, so it reads on every ground.
  */
 
 .kys-learn {
@@ -135,7 +136,7 @@
 }
 .kys-learn .mod b {
   display: block;
-  color: var(--c);
+  color: color-mix(in srgb, var(--c) 75%, var(--kys-text));
   font-weight: 600;
   font-size: 14px;
 }
@@ -189,13 +190,16 @@
   font-size: 14px;
   line-height: 1.4;
 }
+.kys-learn a.st > .kys-label {
+  color: color-mix(in srgb, var(--c) 75%, var(--kys-text));
+}
 .kys-learn .st .here {
   color: var(--kys-text);
   font-size: 13px;
 }
 .kys-learn .st .here i {
   font-style: normal;
-  color: var(--c);
+  color: color-mix(in srgb, var(--c) 75%, var(--kys-text));
 }
 
 /* chapters */
@@ -222,7 +226,7 @@
   display: grid;
   place-items: center;
   background: var(--c);
-  color: #111;
+  color: var(--kys-module-ink);
   font-family: var(--kys-face-heading);
   font-size: 13px;
   flex: none;
@@ -270,7 +274,7 @@
 }
 .kys-learn .note .kys-label {
   display: block;
-  color: var(--c);
+  color: color-mix(in srgb, var(--c) 75%, var(--kys-text));
   margin-bottom: 2px;
 }
 .kys-learn .card {
@@ -834,7 +838,7 @@
   height: 24px;
   border-radius: 50%;
   border: 1.5px solid var(--c);
-  color: var(--c);
+  color: color-mix(in srgb, var(--c) 75%, var(--kys-text));
   display: grid;
   place-items: center;
   font-size: 13px;

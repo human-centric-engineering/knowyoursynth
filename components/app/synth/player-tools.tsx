@@ -493,7 +493,8 @@ export function useFootFit(fourSettings: boolean, mount?: unknown) {
   useEffect(() => {
     const rail = ref.current;
     if (!rail || typeof ResizeObserver === 'undefined') return undefined;
-    const [close, short, narrow] = fourSettings ? [1399, 1299, 1009] : [1149, 1059, 869];
+    // Each is just over the least width the step before it needs for one line, with the names at 12 px.
+    const [close, short, narrow] = fourSettings ? [1409, 1364, 1054] : [1159, 1124, 894];
     const measure = () => {
       const w = rail.offsetWidth;
       const fit = [w <= close && 'close', w <= short && 'short', w <= narrow && 'narrow']

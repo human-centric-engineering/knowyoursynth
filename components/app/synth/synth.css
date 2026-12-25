@@ -162,6 +162,10 @@ svg .kys-hit:focus-visible {
   pointer-events: none;
   background: var(--kys-stage);
 }
+/* A warning on the stage, which is too light by night for the red alone (3.3:1). */
+.kys-stage-warn {
+  color: color-mix(in srgb, var(--kys-warn) 55%, var(--kys-text));
+}
 
 /* The wordmark at the right of the strip's heading: a broadcast bug with an LED in it. */
 .kys-player-mark {

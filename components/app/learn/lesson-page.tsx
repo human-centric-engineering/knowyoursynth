@@ -269,9 +269,7 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
               href={chapter('ch-osc')}
               style={vars({ gridArea: 's0', '--c': 'var(--osc)' })}
             >
-              <span className="kys-label" style={{ color: 'var(--osc)' }}>
-                O
-              </span>
+              <span className="kys-label">O</span>
               <span className="kys-title">Oscillator</span>
               <svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
                 <path
@@ -291,9 +289,7 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
               href={chapter('ch-filter')}
               style={vars({ gridArea: 's1', '--c': 'var(--filter)' })}
             >
-              <span className="kys-label" style={{ color: 'var(--filter)' }}>
-                F
-              </span>
+              <span className="kys-label">F</span>
               <span className="kys-title">Filter</span>
               <svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
                 <path
@@ -313,9 +309,7 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
               href={chapter('ch-amp')}
               style={vars({ gridArea: 's2', '--c': 'var(--amp)' })}
             >
-              <span className="kys-label" style={{ color: 'var(--amp)' }}>
-                A
-              </span>
+              <span className="kys-label">A</span>
               <span className="kys-title">Amplifier</span>
               <svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
                 <path

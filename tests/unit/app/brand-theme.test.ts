@@ -139,6 +139,18 @@ describe('contrast', () => {
     }
   });
 
+  it('a warning on the stage reads, mixed as `.kys-stage-warn` writes it', () => {
+    const sheet = readFileSync(join(ROOT, 'components/app/synth/synth.css'), 'utf8');
+    const kept = /\.kys-stage-warn \{\s*color: color-mix\(in srgb, var\(--kys-warn\) (\d+)%/.exec(
+      sheet
+    );
+    expect(kept).not.toBeNull();
+    for (const theme of ['dark', 'light'] as const) {
+      const words = mix(value(theme, 'warn'), Number(kept?.[1]) / 100, value(theme, 'text'));
+      expect(contrast(words, value(theme, 'stage')), theme).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it.each(['edge', 'guide-text', 'guide-rim'])('%s outlines a control, 3:1', (role) => {
     for (const theme of ['dark', 'light'] as const) {
       for (const on of ['desk', 'ground', 'surface']) {
@@ -182,6 +194,10 @@ describe('one job each', () => {
     }
     expect(css).toContain('--color-primary: var(--kys-guide)');
     expect(css).toContain('--color-ring: var(--kys-guide-text)');
+  });
+
+  it('numbers a lesson page in the ink of its module, not one that is dark by day too', () => {
+    expect(rule('.kys-learn .step .n')).toContain('color: var(--kys-module-ink)');
   });
 
   it('lights a lamp in amber, and Play in green', () => {

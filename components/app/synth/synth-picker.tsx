@@ -427,7 +427,7 @@ export function SynthPicker({
         {variant === 'caption' ? (
           <span className="flex flex-col">
             {/* The maker is the page heading's; the button keeps the name it has as a plain button. */}
-            <span aria-hidden="true" className="kys-label text-(--kys-faint)">
+            <span aria-hidden="true" className="kys-label text-(--kys-muted)">
               {shown.maker}
             </span>
             <span className="kys-name text-[clamp(20px,1.8vw,26px)] leading-[1.05] whitespace-nowrap text-(--kys-text) group-hover:text-(--kys-guide-text)">

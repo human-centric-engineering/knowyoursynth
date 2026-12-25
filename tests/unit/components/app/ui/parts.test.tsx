@@ -389,6 +389,23 @@ describe('Sunrise’s parts, in the app’s look', () => {
     expect(css).toMatch(/\.kys-readout \{[^}]*min-height: 44px/);
   });
 
+  it('lets a caller ask for a delete, room at a field’s end, or a round avatar', () => {
+    // These rules are unlayered, so a utility on the part is lost unless there is a rule for it here.
+    const rule = (selector: string): string =>
+      [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+        .filter((m) => m[1].trim() === `[data-surface='consumer'] ${selector}`)
+        .map((m) => m[2])
+        .join('\n');
+    for (const selector of [
+      '.ui-btn:where(.ui-btn-default).bg-destructive',
+      '.ui-btn:where(.ui-btn-default).bg-destructive:hover',
+      '.ui-btn.ui-btn-ghost.text-destructive',
+    ])
+      expect(rule(selector), selector).toContain('color: var(--kys-warn)');
+    expect(rule('.ui-input.pr-10')).toContain('padding-right: 40px');
+    expect(rule('.ui-btn.rounded-full.p-0')).toMatch(/min-width: 40px[^]*min-width: 44px/);
+  });
+
   it('rings whatever has the focus in the guide colour', () => {
     expect(css).toMatch(
       /:where\(\[data-surface='consumer'\]\) :focus-visible \{\s*outline: 2px solid var\(--kys-guide-text\);\s*outline-offset: 3px;/

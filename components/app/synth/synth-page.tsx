@@ -4383,12 +4383,12 @@ function Synth({
                             aria-label="About the patch"
                             className="mt-1 max-w-[80ch] text-sm leading-relaxed text-(--kys-muted)"
                           >
-                            <p className="kys-label text-(--kys-faint)">{described.ref}</p>
+                            <p className="kys-label">{described.ref}</p>
                             <p className="mt-0.5">{described.blurb}</p>
                           </section>
                         )}
                         {(mineNotice || sharedNotice) && (
-                          <p role="status" className="mt-1 max-w-[80ch] text-sm text-(--kys-warn)">
+                          <p role="status" className="kys-stage-warn mt-1 max-w-[80ch] text-sm">
                             {mineNotice ?? sharedNotice}
                           </p>
                         )}
@@ -4413,7 +4413,7 @@ function Synth({
                       )}
                       {mapOn && <WhyAsker mapperRef={mapperRef} />}
                       {engineError && (
-                        <p role="alert" className="mt-2 text-sm text-(--kys-warn)">
+                        <p role="alert" className="kys-stage-warn mt-2 text-sm">
                           This panel setting could not be turned into sound: {engineError}
                         </p>
                       )}

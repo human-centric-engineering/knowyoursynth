@@ -93,6 +93,9 @@ blue-green alone is too close to eleven of the faces (the yellow, orange, red an
 `tests/unit/components/app/synth/face-roles.test.ts` lists them. Draw one with `MarkCircle` or `MarkRect`
 (`components/app/panel/parts.tsx`).
 
+The stage is lighter than the page by night. Write on it in `text` or `muted`, not `faint` (3.1:1), and a warning in
+`.kys-stage-warn`.
+
 A few roles are the same day and night, because they are drawn on the instrument: `--kys-mark` (what
 the app marks on a faceplate, with a dark rim), `--kys-lamp` (a bulb) and the Play key's greens.
 
@@ -129,6 +132,10 @@ which `components/app/ui/ui.css` styles on the consumer surface only. `/admin` k
 | `destructive` | Deletes something: an outline with its words in red.      |
 
 Play is none of these: it is the green `PlayButton`.
+
+`ui.css` is unlayered, so a Tailwind utility put on one of these parts is lost unless `ui.css` has a rule for it. It has
+one for a delete in a dialog (`bg-destructive` on `AlertDialogAction`), a red ghost button (`text-destructive`), a
+password's room for its eye (`pr-10`) and the round avatar button (`rounded-full p-0`).
 
 **Ours, in `components/app/ui/`.**
 

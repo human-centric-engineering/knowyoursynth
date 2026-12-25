@@ -57,6 +57,10 @@
 [data-surface='consumer'] .ui-btn.rounded-full {
   border-radius: 999px;
 }
+/* The avatar: as wide as it is tall, so it stays a circle. */
+[data-surface='consumer'] .ui-btn.rounded-full.p-0 {
+  min-width: 40px;
+}
 [data-surface='consumer'] .ui-btn:hover {
   box-shadow:
     inset 0 1px 0 var(--kys-hi),
@@ -119,6 +123,18 @@
 [data-surface='consumer'] .ui-btn.ui-btn-destructive {
   color: var(--kys-warn);
 }
+/* A dialog's own button is lit; one asked for as a delete is drawn as Delete is. */
+[data-surface='consumer'] .ui-btn:where(.ui-btn-default).bg-destructive {
+  background: transparent;
+  color: var(--kys-warn);
+  box-shadow: inset 0 0 0 1px var(--kys-edge);
+}
+[data-surface='consumer'] .ui-btn:where(.ui-btn-default).bg-destructive:hover {
+  background: var(--kys-raised);
+  color: var(--kys-warn);
+  box-shadow: inset 0 0 0 1px var(--kys-edge);
+  filter: none;
+}
 /* Quiet: one that repeats in a row. */
 [data-surface='consumer'] .ui-btn.ui-btn-ghost {
   background: transparent;
@@ -128,6 +144,9 @@
 [data-surface='consumer'] .ui-btn.ui-btn-ghost:hover {
   background: var(--kys-raised);
   color: var(--kys-text);
+}
+[data-surface='consumer'] .ui-btn.ui-btn-ghost.text-destructive {
+  color: var(--kys-warn);
 }
 [data-surface='consumer']
   .ui-btn.ui-btn-ghost:is(:active, [aria-pressed='true'], [data-state='open']) {
@@ -174,6 +193,10 @@
   box-shadow:
     var(--kys-sink),
     inset 0 0 0 1px var(--kys-edge);
+}
+/* A password's: room for the eye at its end. */
+[data-surface='consumer'] .ui-input.pr-10 {
+  padding-right: 40px;
 }
 [data-surface='consumer'] .ui-input::placeholder {
   color: var(--kys-faint);
@@ -793,6 +816,17 @@
     content: '';
     position: absolute;
     inset: -5px 0;
+  }
+  [data-surface='consumer'] .ui-slider-thumb {
+    position: relative;
+  }
+  [data-surface='consumer'] .ui-slider-thumb::before {
+    content: '';
+    position: absolute;
+    inset: -13px;
+  }
+  [data-surface='consumer'] .ui-btn.rounded-full.p-0 {
+    min-width: 44px;
   }
 }
 
