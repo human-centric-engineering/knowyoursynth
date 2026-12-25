@@ -257,7 +257,7 @@ afterEach(() => {
 describe('what it tells the tutor', () => {
   it('sends the open patch, its lesson, what is showing and the tempo with the question', async () => {
     page();
-    fireEvent.click(toggle('Dim unused parts'));
+    fireEvent.click(toggle('In use'));
     answer();
     await ask();
     expect(sent()[0].page).toMatchObject({
@@ -273,11 +273,11 @@ describe('what it tells the tutor', () => {
 
 describe('what is done as it arrives', () => {
   it.each([
-    ['routing', 'Signal diagram', 'Showing the signal diagram'],
-    ['sound_map', 'Show sensitive controls', 'Showing the sensitive controls'],
-    ['unused_parts', 'Dim unused parts', 'Showing the unused parts dimmed'],
+    ['routing', 'Signal', 'Showing the signal diagram'],
+    ['sound_map', 'Sensitive', 'Showing the sensitive controls'],
+    ['unused_parts', 'In use', 'Showing the unused parts dimmed'],
     ['live_signal', 'Live signal', 'Showing the live signal'],
-    ['sections', 'Explain sections', 'Showing the sections explained'],
+    ['sections', 'Sections', 'Showing the sections explained'],
     ['tour', 'Orientation tour', 'Showing the orientation tour'],
     ['sequencer', 'Sequencer', 'Showing the sequencer'],
   ])('opens %s, and puts it away', async (view, name, said) => {
@@ -323,7 +323,7 @@ describe('what is done as it arrives', () => {
     answer(use({ action: 'open', view: 'sections' }, { action: 'open', view: 'tour' }));
     await ask();
     expect(toggle('Orientation tour')).toHaveAttribute('aria-pressed', 'true');
-    expect(toggle('Explain sections')).toHaveAttribute('aria-pressed', 'false');
+    expect(toggle('Sections')).toHaveAttribute('aria-pressed', 'false');
   });
 
   it('sounds a chord once and lets it go, without touching the pattern', async () => {
@@ -364,7 +364,7 @@ describe('what is done as it arrives', () => {
       )
     );
     await ask();
-    expect(toggle('Hold')).toHaveAttribute('aria-pressed', 'true');
+    expect(toggle('Hold notes')).toHaveAttribute('aria-pressed', 'true');
     expect(done()).toEqual([
       'Tempo 140 BPM',
       'Octave +1',
@@ -387,7 +387,7 @@ describe('what is done as it arrives', () => {
     page();
     answer({ ...use({ action: 'open', view: 'routing' }), over });
     await ask();
-    expect(toggle('Signal diagram')).toHaveAttribute('aria-pressed', 'false');
+    expect(toggle('Signal')).toHaveAttribute('aria-pressed', 'false');
     expect(done()).toEqual([]);
   });
 
@@ -403,7 +403,7 @@ describe('what is done as it arrives', () => {
     openSide('Tutor');
     await waitFor(() => expect(within(tutor()).getByText('It is open.')).toBeTruthy());
     await settle();
-    expect(toggle('Signal diagram')).toHaveAttribute('aria-pressed', 'false');
+    expect(toggle('Signal')).toHaveAttribute('aria-pressed', 'false');
     expect(notes('noteOn')).toEqual([]);
   });
 });
@@ -530,12 +530,12 @@ describe('beside a walkthrough of the same answer', () => {
     answer(...calls);
     await ask();
     expect(screen.getByRole('region', { name: 'Walkthrough' })).toBeTruthy();
-    expect(toggle('Signal diagram')).toHaveAttribute('aria-pressed', 'false');
+    expect(toggle('Signal')).toHaveAttribute('aria-pressed', 'false');
     expect(done()).toEqual([]);
 
     press('Show the signal diagram');
     await settle();
-    expect(toggle('Signal diagram')).toHaveAttribute('aria-pressed', 'true');
+    expect(toggle('Signal')).toHaveAttribute('aria-pressed', 'true');
     expect(screen.queryByRole('region', { name: 'Walkthrough' })).toBeNull();
   });
 
@@ -543,7 +543,7 @@ describe('beside a walkthrough of the same answer', () => {
     page();
     answer(LIGHT, use({ action: 'open', view: 'unused_parts' }));
     await ask();
-    expect(toggle('Dim unused parts')).toHaveAttribute('aria-pressed', 'true');
+    expect(toggle('In use')).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('region', { name: 'Walkthrough' })).toBeTruthy();
   });
 });
@@ -715,7 +715,7 @@ describe('what waits, and what cancels it', () => {
   const inMotion = async () => {
     matching();
     page();
-    await waitFor(() => expect(toggle('Hold')).toBeTruthy());
+    await waitFor(() => expect(toggle('Hold notes')).toBeTruthy());
     await settle(500);
   };
 
@@ -915,6 +915,7 @@ describe('the Undo of what replaced the patch', () => {
     press('Undo');
     await settle();
     // The patch put back plays its own riff, and theirs is one Undo away in the sequencer.
+    await openSequencer();
     const seqUndo = within(
       screen.getByRole('region', { name: 'Sequencer', hidden: true })
     ).getByRole('button', { name: 'Undo', hidden: true });
@@ -959,12 +960,12 @@ describe('a view beside something left to press, on a small screen', () => {
     answer(use({ action: 'open', view: 'routing' }, other));
     await ask();
     expect(sheet()).toHaveAttribute('aria-expanded', 'true');
-    expect(toggle('Signal diagram')).toHaveAttribute('aria-pressed', 'false');
+    expect(toggle('Signal')).toHaveAttribute('aria-pressed', 'false');
     if (label) expect(inTutor(label)).toBeTruthy();
     else expect(within(tutor()).getByText(/There is no step 9/)).toBeTruthy();
 
     press('Show the signal diagram');
     await waitFor(() => expect(sheet()).toHaveAttribute('aria-expanded', 'false'));
-    expect(toggle('Signal diagram')).toHaveAttribute('aria-pressed', 'true');
+    expect(toggle('Signal')).toHaveAttribute('aria-pressed', 'true');
   });
 });

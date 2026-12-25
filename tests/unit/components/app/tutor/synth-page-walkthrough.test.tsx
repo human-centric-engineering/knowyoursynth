@@ -452,7 +452,7 @@ describe('asking for what is already there also takes the light', () => {
     page();
     await ask();
     press('Next');
-    fireEvent.click(screen.getByRole('button', { name: 'Signal diagram' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Signal' }));
     const diagram = screen.getByRole('group', { name: 'Model D signal routing' });
     fireEvent.click(within(diagram).getByRole('button', { name: /^Filter/i }));
     fireEvent.click(screen.getAllByTitle('Show it on the panel')[0]);
@@ -464,7 +464,7 @@ describe('asking for what is already there also takes the light', () => {
   it('Explain sections coming on, but not going off', async () => {
     page();
     await ask();
-    const sections = screen.getByRole('button', { name: 'Explain sections' });
+    const sections = screen.getByRole('button', { name: 'Sections' });
     fireEvent.click(sections);
     expect(noCard()).toBeNull();
     showAgain();

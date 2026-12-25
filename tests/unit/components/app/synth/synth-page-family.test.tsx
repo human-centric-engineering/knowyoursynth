@@ -19,7 +19,7 @@ import type { SynthFamily } from '@/lib/app/families/read';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { loadSynthDef } from '@/lib/app/synths/defs/load';
 import { defaultPatchState } from '@/lib/app/synths/default-patch';
-import { tallScreen } from '@/tests/helpers/synth-side';
+import { pickFromMenu, tallScreen } from '@/tests/helpers/synth-side';
 import { comeBackTo } from '@/tests/helpers/synth-session';
 import { TB_303_FAMILY } from '@/tests/helpers/synth-family';
 import { FACTORY_PICKER } from '@/lib/app/picker/settings';
@@ -490,7 +490,7 @@ describe('an unmodelled member (t-321)', () => {
 
   it('closes the dialogs over the page as the blank panel comes', () => {
     page(0);
-    fireEvent.click(screen.getByRole('button', { name: 'About ›' }));
+    pickFromMenu('About', 'About this synth');
     expect(screen.getByRole('dialog')).toBeTruthy();
     act(() => {
       window.history.replaceState(null, '', '/synths/td-3?member=rebirth');

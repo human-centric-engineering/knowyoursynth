@@ -163,22 +163,16 @@ describe('Tour', () => {
   it('ends by pointing at the panel switches: sections, the Signal switches and the sensitive controls', () => {
     setup();
     goTo(stops.length - 1);
-    for (const name of [
-      'Explain sections',
-      'Dim unused',
-      'Live signal',
-      'Signal diagram',
-      'Show sensitive controls',
-    ])
+    for (const name of ['Sections', 'In use', 'Live signal', 'Signal', 'Sensitive'])
       expect(within(dialog()).getByText(name)).toBeTruthy();
   });
 
   it('leaves Live signal and Signal diagram out on a synth without a routing, where they are not on the rail', () => {
     setup(false);
     goTo(stops.length - 1);
-    expect(within(dialog()).getByText('Dim unused')).toBeTruthy();
+    expect(within(dialog()).getByText('In use')).toBeTruthy();
     expect(within(dialog()).queryByText('Live signal')).toBeNull();
-    expect(within(dialog()).queryByText('Signal diagram')).toBeNull();
+    expect(within(dialog()).queryByText('Signal')).toBeNull();
   });
 
   it('rings a naming note’s controls on hover, and finds the first on the panel on click', () => {

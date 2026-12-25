@@ -20,23 +20,20 @@ afterEach(() => {
 
 const item = (label: string, on = false, onClick = vi.fn()): RailMenuItem => ({
   label,
-  icon: <svg aria-hidden="true" />,
   on,
   onClick,
   help: `What ${label} does.`,
 });
 
 function layers(groups: RailMenuItem[][]) {
-  render(
-    <RailMenu label="View layers over the panel" short="View" icon={<svg />} groups={groups} />
-  );
+  render(<RailMenu label="View layers over the panel" short="View" groups={groups} />);
   return screen.getByRole('button', { name: 'View layers over the panel' });
 }
 
 describe('RailMenu', () => {
   it('lights its LED while any layer is on, and not while none is', () => {
     const { unmount } = render(
-      <RailMenu label="Layers" short="View" icon={<svg />} groups={[[item('Dim unused parts')]]} />
+      <RailMenu label="Layers" short="View" groups={[[item('In use')]]} />
     );
     expect(screen.getByRole('button', { name: 'Layers' })).not.toHaveClass('is-on');
     unmount();
@@ -44,28 +41,26 @@ describe('RailMenu', () => {
       <RailMenu
         label="Layers"
         short="View"
-        icon={<svg />}
-        groups={[[item('Dim unused parts'), item('Show sensitive controls', true)]]}
+
+        groups={[[item('In use'), item('Sensitive', true)]]}
       />
     );
     expect(screen.getByRole('button', { name: 'Layers' })).toHaveClass('is-on');
   });
 
   it('shows nothing of the layers until it is opened, so no toggle is on the page twice', () => {
-    layers([[item('Dim unused parts')]]);
+    layers([[item('In use')]]);
     expect(screen.queryByRole('menuitemcheckbox')).toBeNull();
   });
 
   it('opens onto each layer by its full name, ticked while it is on, leaving out an empty group', async () => {
     const user = userEvent.setup();
-    await user.click(
-      layers([[], [item('Dim unused parts', true), item('Show sensitive controls')]])
-    );
+    await user.click(layers([[], [item('In use', true), item('Sensitive')]]));
     const menu = screen.getByRole('menu');
     const items = within(menu).getAllByRole('menuitemcheckbox');
     expect(items).toHaveLength(2);
-    expect(items[0]).toHaveAccessibleName('Dim unused parts');
-    expect(items[1]).toHaveAccessibleName('Show sensitive controls');
+    expect(items[0]).toHaveAccessibleName('In use');
+    expect(items[1]).toHaveAccessibleName('Sensitive');
     expect(items[0]).toHaveAttribute('aria-checked', 'true');
     expect(items[1]).toHaveAttribute('aria-checked', 'false');
     // The empty group draws no rule before the first.
@@ -87,7 +82,7 @@ describe('RailMenu', () => {
     // The test DOM has no full screen; the page reads only this.
     Object.defineProperty(document, 'fullscreenElement', { configurable: true, get: () => player });
     try {
-      await user.click(layers([[item('Dim unused parts')]]));
+      await user.click(layers([[item('In use')]]));
       expect(player.contains(screen.getByRole('menu'))).toBe(true);
     } finally {
       Reflect.deleteProperty(document, 'fullscreenElement');
@@ -97,20 +92,20 @@ describe('RailMenu', () => {
 
   it('opens into the body when nothing is full screen', async () => {
     const user = userEvent.setup();
-    await user.click(layers([[item('Dim unused parts')]]));
+    await user.click(layers([[item('In use')]]));
     expect(screen.getByRole('menu').parentElement?.parentElement).toBe(document.body);
   });
 
   it('closes when a layer that changes the whole view is picked', async () => {
     const user = userEvent.setup();
-    await user.click(layers([[{ ...item('Signal diagram'), closes: true }]]));
-    await user.click(screen.getByRole('menuitemcheckbox', { name: 'Signal diagram' }));
+    await user.click(layers([[{ ...item('Signal'), closes: true }]]));
+    await user.click(screen.getByRole('menuitemcheckbox', { name: 'Signal' }));
     expect(screen.queryByRole('menu')).toBeNull();
   });
 
   it('rules groups off from each other', async () => {
     const user = userEvent.setup();
-    await user.click(layers([[item('Signal diagram')], [item('Dim unused parts')]]));
+    await user.click(layers([[item('Signal')], [item('In use')]]));
     expect(within(screen.getByRole('menu')).getAllByRole('separator')).toHaveLength(1);
   });
 
@@ -121,8 +116,8 @@ describe('RailMenu', () => {
         ref={ref}
         label="View layers"
         short="View"
-        icon={<svg />}
-        groups={[[item('Signal diagram')]]}
+
+        groups={[[item('Signal')]]}
       />
     );
     expect(ref.current).toBe(screen.getByRole('button', { name: 'View layers' }));
@@ -133,8 +128,8 @@ describe('RailMenu', () => {
       <RailMenu
         label="View layers over the panel"
         short="View"
-        icon={<svg />}
-        groups={[[item('Dim unused parts')]]}
+
+        groups={[[item('In use')]]}
       />
     );
     const key = screen.getByRole('button', { name: 'View layers over the panel' });
@@ -144,8 +139,8 @@ describe('RailMenu', () => {
   it('turns a layer on, and stays open for the next', async () => {
     const user = userEvent.setup();
     const onClick = vi.fn();
-    await user.click(layers([[item('Explain sections', false, onClick)]]));
-    await user.click(screen.getByRole('menuitemcheckbox', { name: 'Explain sections' }));
+    await user.click(layers([[item('Sections', false, onClick)]]));
+    await user.click(screen.getByRole('menuitemcheckbox', { name: 'Sections' }));
     expect(onClick).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('menu')).toBeInTheDocument();
   });
@@ -158,7 +153,7 @@ function settingsMenu(over: { layout?: 'modular'; language?: string } = {}) {
   const onEnglish = vi.fn();
   render(
     <PlayerSettings
-      menu
+      mode="menu"
       view={{ outline: false, long: false }}
       onView={onView}
       layout={over.layout ?? null}

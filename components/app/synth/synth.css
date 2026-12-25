@@ -1087,15 +1087,6 @@ svg .kys-hit:focus-visible {
   background: color-mix(in srgb, var(--kys-accent) 12%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kys-accent) 45%, transparent);
 }
-/* What the button opens is under way (the effects switched on), or it is the one to press next (the tutor, pointed
-   at): filled with the blue-green. */
-.kys-layer.is-filled,
-.kys-layer.is-filled:hover,
-.kys-layer.is-hover-fill:hover {
-  color: var(--kys-guide-ink);
-  background: var(--kys-guide);
-  box-shadow: inset 0 0 0 1px var(--kys-guide-rim);
-}
 
 /* The player's tooltip: a button's name, and a line on what it does. */
 .kys-tip {
@@ -1137,81 +1128,6 @@ svg .kys-hit:focus-visible {
   line-height: 1.25;
   letter-spacing: -0.006em;
   white-space: nowrap;
-}
-
-/* The panel's rails: strips of the faceplate along its head and foot, as a
-   hardware panel's lip carries its smaller switches. The head carries the layers
-   over the panel, the inspector and the tour; the foot how the panel is drawn and
-   the search. They are the faceplate's own colour and print in its silkscreen ink
-   (`--rail-face`, `--rail-face2`, `--rail-print`, set by the page from the synth's
-   theme, or the outline drawing's paper and ink). Quiet until the pointer or
-   focus comes to them. Their tooltips are inside them, so they set their own
-   variables rather than the player's. */
-.kys-rail {
-  --rail-ink: color-mix(in srgb, var(--rail-print, #ece9e2) 58%, var(--rail-face, #16181e));
-  --rail-ink-hi: color-mix(in srgb, var(--rail-print, #ece9e2) 85%, var(--rail-face, #16181e));
-  --rail-on: var(--rail-print, #ece9e2);
-  --rail-rule: color-mix(in srgb, var(--rail-print, #ece9e2) 22%, transparent);
-  --rail-led: var(--kys-lamp);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 20px;
-  min-height: 36px;
-  padding: 3px 6px 3px 14px;
-  color: var(--rail-on);
-}
-/* Their shadows are the panel's, as box-shadows: a filter would make them the
-   containing block of their tooltips, which are positioned fixed. */
-.kys-rail.is-foot {
-  border-radius: 0 0 10px 10px;
-  background: linear-gradient(
-    180deg,
-    var(--rail-face2, #16181e),
-    color-mix(in srgb, var(--rail-face2, #16181e) 86%, #000)
-  );
-  box-shadow:
-    inset 0 2px 2px -1px rgb(0 0 0 / 0.35),
-    inset 0 -1px 0 rgb(0 0 0 / 0.35),
-    0 22px 30px -12px rgb(0 0 0 / 0.55),
-    0 4px 6px rgb(0 0 0 / 0.35);
-}
-.kys-rail.is-top {
-  border-radius: 10px 10px 0 0;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--rail-face, #16181e) 90%, #fff),
-    var(--rail-face, #16181e)
-  );
-  box-shadow:
-    inset 0 -2px 2px -1px rgb(0 0 0 / 0.3),
-    0 -2px 10px rgb(0 0 0 / 0.25);
-}
-.kys-rail.is-foot.is-outline {
-  box-shadow:
-    inset 0 2px 2px -1px rgb(0 0 0 / 0.12),
-    0 16px 24px -10px rgb(0 0 0 / 0.2),
-    0 3px 5px rgb(0 0 0 / 0.14);
-}
-.kys-rail.is-top.is-outline {
-  background: var(--rail-face);
-  box-shadow:
-    inset 0 -2px 2px -1px rgb(0 0 0 / 0.1),
-    0 -2px 8px rgb(0 0 0 / 0.08);
-}
-
-/* The rails of a light faceplate, by day: the same softer lift as the panel between them. */
-:root:not(.dark) .kys-rail.is-foot.is-light {
-  box-shadow:
-    inset 0 2px 2px -1px rgb(0 0 0 / 0.14),
-    inset 0 -1px 0 rgb(0 0 0 / 0.12),
-    0 18px 26px -12px rgb(20 28 40 / 0.24),
-    0 3px 5px rgb(20 28 40 / 0.16);
-}
-:root:not(.dark) .kys-rail.is-top.is-light {
-  box-shadow:
-    inset 0 -2px 2px -1px rgb(0 0 0 / 0.12),
-    0 -2px 8px rgb(20 28 40 / 0.1);
 }
 
 /* Under the rail, at its right end: a key in the faceplate's colours and print, lifted as the panel is, so it reads
@@ -1276,256 +1192,7 @@ svg .kys-hit:focus-visible {
     0 2px 4px rgb(20 28 40 / 0.14);
 }
 
-/* The foot: each setting is its name, then its choices, each with an LED. */
-.kys-settings {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 0;
-}
-.kys-setting {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-inline: 11px;
-}
-.kys-setting:first-child {
-  padding-left: 0;
-}
-/* A hairline between settings, as the panel rules its sections. */
-.kys-setting + .kys-setting {
-  border-left: 1px solid var(--rail-rule);
-}
-.kys-setting-name {
-  width: fit-content;
-  font-family: var(--kys-face-mark);
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--rail-ink);
-  cursor: help;
-  transition: color 0.2s ease;
-}
-.kys-leds {
-  display: flex;
-  align-items: center;
-}
-.kys-led-opt {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 28px;
-  padding: 0 6px;
-  border-radius: 4px;
-  white-space: nowrap;
-  color: var(--rail-ink);
-  transition: color 0.2s ease;
-}
-.kys-led-opt:hover {
-  color: var(--rail-ink-hi);
-}
-.kys-led-opt[aria-pressed='true'] {
-  color: var(--rail-on);
-}
-.kys-rail button:focus-visible {
-  outline: 1.5px solid var(--rail-on);
-  outline-offset: 1px;
-}
-/* An LED: dark in its socket, lit in amber. On the foot's choices and the head's
-   layers alike. */
-.kys-led-dot,
-.kys-rail .kys-layer::before {
-  width: 7px;
-  height: 7px;
-  flex: none;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--rail-face, #16181e) 55%, #000);
-  box-shadow:
-    inset 0 1px 1px rgb(0 0 0 / 0.7),
-    0 0 0 1px var(--rail-rule);
-  transition:
-    background 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.kys-led-opt[aria-pressed='true'] .kys-led-dot,
-.kys-rail .kys-layer.is-on::before {
-  background: radial-gradient(circle at 35% 35%, #ffe2a8, var(--rail-led) 60%);
-  box-shadow:
-    0 0 6px color-mix(in srgb, var(--kys-lamp) 85%, transparent),
-    0 0 0 1px rgb(120 60 0 / 0.5);
-}
-/* The rail wakes with the panel: its LEDs light one after another, then settle. */
-.kys-led-opt .kys-led-dot {
-  animation: kys-led-wake 0.5s ease-out both;
-  animation-delay: calc(250ms + var(--at, 0) * 150ms);
-}
-.kys-led-opt:nth-child(2) .kys-led-dot {
-  animation-delay: calc(300ms + var(--at, 0) * 150ms);
-}
-.kys-led-opt:nth-child(3) .kys-led-dot {
-  animation-delay: calc(350ms + var(--at, 0) * 150ms);
-}
-@keyframes kys-led-wake {
-  40% {
-    background: var(--rail-led);
-    box-shadow: 0 0 8px color-mix(in srgb, var(--kys-lamp) 90%, transparent);
-  }
-}
-/* Brighter while the pointer or focus is on the rail. */
-.kys-rail:hover .kys-setting-name,
-.kys-rail:focus-within .kys-setting-name {
-  color: var(--rail-ink-hi);
-}
-
-/* The head: Signal (its diagram, Dim unused and Live signal, t-279) and the
-   layers at the left; at the right Undo and Redo, the inspector and Explain
-   sections, then the tour and its help (t-276).
-   Each toggle is an icon (with its word where there is room) and an LED lit
-   while it is over the panel. */
-.kys-rail-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px;
-}
-.kys-rail-group + .kys-rail-group {
-  padding-left: 14px;
-  border-left: 1px solid var(--rail-rule);
-}
-.kys-rail .kys-layer {
-  height: 30px;
-  gap: 6px;
-  padding: 0 9px;
-  border-radius: 6px;
-  color: var(--rail-ink);
-}
-/* The words in the panel's silkscreen: condensed capitals, spaced, as the
-   section names on the faceplate are. */
-.kys-rail .kys-layer,
-.kys-led-opt {
-  font-family: var(--kys-face-print);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-/* The LED says it is on; a press turns it off, so it needs no close mark. */
-.kys-rail .kys-layer-x {
-  display: none;
-}
-.kys-rail .kys-layer::before {
-  content: '';
-}
-.kys-rail .kys-layer:hover {
-  color: var(--rail-ink-hi);
-  background: color-mix(in srgb, var(--rail-print, #ece9e2) 9%, transparent);
-}
-.kys-rail .kys-layer.is-on {
-  color: var(--rail-on);
-  background: color-mix(in srgb, var(--rail-print, #ece9e2) 10%, transparent);
-  box-shadow: none;
-}
-/* Undo and Redo: two quiet keys in the rail's print, ruled off from the inspector and Explain sections. */
-.kys-rail-history {
-  display: flex;
-  gap: 2px;
-  padding-right: 8px;
-  border-right: 1px solid var(--rail-rule);
-}
-.kys-rail .kys-rail-history .kys-layer {
-  padding: 0 7px;
-}
-.kys-rail .kys-layer:disabled {
-  opacity: 0.35;
-  cursor: default;
-  background: none;
-}
-/* Its LED lit while its undo or redo is shown on the panel, bright even if it has just run out of steps. */
-.kys-rail .kys-layer.is-lit::before {
-  background: radial-gradient(circle at 35% 35%, #ffe2a8, var(--rail-led) 60%);
-  box-shadow:
-    0 0 6px color-mix(in srgb, var(--kys-lamp) 85%, transparent),
-    0 0 0 1px rgb(120 60 0 / 0.5);
-}
-.kys-rail .kys-layer.is-lit:disabled {
-  opacity: 1;
-}
-.kys-rail-end {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 4px 8px;
-  margin-left: auto;
-}
-/* The inspector and Explain sections, ruled off from the tour as Undo and Redo are from them. */
-.kys-rail-end > .kys-rail-group {
-  padding-right: 8px;
-  border-right: 1px solid var(--rail-rule);
-}
-.kys-rail-end > button {
-  height: 28px;
-  border: 1px solid color-mix(in srgb, var(--rail-print, #ece9e2) 45%, transparent);
-  border-radius: 6px;
-  padding: 0 12px;
-  font-family: var(--kys-face-mark);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--rail-on);
-  background: transparent;
-  transition:
-    background 0.15s ease,
-    color 0.15s ease;
-}
-.kys-rail-end > button:hover {
-  background: color-mix(in srgb, var(--rail-print, #ece9e2) 12%, transparent);
-}
-.kys-rail-end > button[aria-pressed='true'] {
-  color: var(--rail-face, #16181e);
-  background: var(--rail-on);
-}
-/* The help: a round ? at the end. */
-.kys-rail-end > button:last-child {
-  width: 28px;
-  padding: 0;
-  border-radius: 50%;
-  font-family: var(--kys-face-print);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-/* The head packs to what fits on one line of it (`useTopFit`): closer, then the toggles' icons without their words. */
-.kys-rail.is-top[data-fit~='short'] {
-  column-gap: 10px;
-}
-.kys-rail.is-top[data-fit~='short'] .kys-rail-group + .kys-rail-group {
-  padding-left: 8px;
-}
-.kys-rail.is-top[data-fit~='short'] .kys-rail-end > .kys-rail-group,
-.kys-rail.is-top[data-fit~='short'] .kys-rail-history {
-  padding-right: 6px;
-}
-.kys-rail.is-top[data-fit~='icons'] .kys-layer-word {
-  display: none;
-}
-.kys-rail.is-top[data-fit~='icons'] .kys-layer {
-  padding: 0 7px;
-}
-/* On a phone each rail's toggles or settings are one dropdown (t-286): a key in the rail's print with a chevron, and
-   the menu in the rail's lettering. The settings' key has no LED: it is never on, only open. */
-.kys-rail .kys-rail-menu-trigger svg:last-child {
-  opacity: 0.7;
-}
-.kys-rail .kys-layer.is-plain::before {
-  display: none;
-}
-.kys-rail .kys-rail-menu-trigger[data-state='open'] {
-  color: var(--rail-on);
-  background: color-mix(in srgb, var(--rail-print, #ece9e2) 10%, transparent);
-}
+/* The menus the strips' switches go into where there is no room for them, in the strips' lettering. */
 .kys-rail-menu {
   min-width: 13rem;
   font-family: var(--kys-face-print);
@@ -1555,7 +1222,7 @@ svg .kys-hit:focus-visible {
   .kys-bar-tools > .flex-1 {
     display: none;
   }
-  .kys-bar-tools > .kys-autohide {
+  .kys-bar-tools > div {
     flex-wrap: nowrap;
     gap: 2px;
   }
@@ -1572,223 +1239,6 @@ svg .kys-hit:focus-visible {
     white-space: nowrap;
   }
 }
-/* A finger needs a bigger target than a pointer. */
-@media (pointer: coarse) {
-  .kys-rail .kys-layer,
-  .kys-rail-end > button,
-  .kys-led-opt {
-    min-height: 40px;
-  }
-  .kys-rail-end > button:last-child {
-    width: 40px;
-  }
-}
-
-/* The zoom on the foot rail (t-209): its name in the rail's print, − and + as the rail's keys, and between them a
-   readout in the find's recessed amber that fits the panel to the page again. A hairline parts it from the settings. */
-.kys-rail-zoom {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding-left: 14px;
-  border-left: 1px solid var(--rail-rule);
-}
-.kys-rail-zoom .kys-setting-name {
-  margin-right: 4px;
-}
-.kys-zoom-step {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 5px;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--rail-ink);
-  transition: color 0.2s ease;
-}
-.kys-zoom-step:hover:enabled {
-  color: var(--rail-on);
-}
-.kys-zoom-step:disabled {
-  opacity: 0.35;
-}
-.kys-zoom-read {
-  min-width: 52px;
-  height: 26px;
-  padding: 0 8px;
-  border-radius: 5px;
-  font-family: var(--kys-face-value);
-  font-size: 12px;
-  text-align: center;
-  text-transform: uppercase;
-  color: var(--kys-lamp);
-  background:
-    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px), #0b0b0d;
-  box-shadow:
-    inset 0 1px 3px rgb(0 0 0 / 0.8),
-    inset 0 0 0 1px color-mix(in srgb, var(--kys-lamp) 10%, transparent);
-  transition: box-shadow 0.15s ease;
-}
-.kys-zoom-read:hover {
-  box-shadow:
-    inset 0 1px 3px rgb(0 0 0 / 0.8),
-    inset 0 0 0 1px color-mix(in srgb, var(--kys-lamp) 28%, transparent);
-}
-.kys-rail:hover .kys-rail-zoom .kys-zoom-step:enabled,
-.kys-rail:focus-within .kys-rail-zoom .kys-zoom-step:enabled {
-  color: var(--rail-ink-hi);
-}
-/* The key under the pointer lit, over the rail's brightening above, which a hover on it always sets too. */
-.kys-rail:hover .kys-rail-zoom .kys-zoom-step:hover:enabled {
-  color: var(--rail-on);
-}
-/* A finger needs a bigger target, as the rail's other keys get: after the keys' own sizes, so it wins. */
-@media (pointer: coarse) {
-  .kys-zoom-step,
-  .kys-zoom-read {
-    height: 40px;
-  }
-  .kys-zoom-step {
-    width: 40px;
-  }
-}
-
-/* The search: a recessed amber readout at the rail's right, as the sequencer's. */
-.kys-rail-find {
-  flex: 1 1 160px;
-  min-width: 150px;
-  max-width: 340px;
-  margin-left: auto;
-  transition: max-width 0.2s ease;
-}
-.kys-rail-find:focus-within {
-  max-width: 460px;
-}
-.kys-rail-find input {
-  height: 28px;
-  border: 0;
-  border-radius: 5px;
-  font-family: var(--kys-face-value);
-  font-size: 12.5px;
-  color: var(--kys-lamp);
-  caret-color: var(--kys-lamp);
-  background:
-    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px), #0b0b0d;
-  box-shadow:
-    inset 0 1px 3px rgb(0 0 0 / 0.8),
-    inset 0 0 0 1px color-mix(in srgb, var(--kys-lamp) 10%, transparent);
-  transition: box-shadow 0.15s ease;
-}
-.kys-rail-find input::placeholder {
-  color: #9a7440;
-}
-.kys-rail-find input:hover {
-  box-shadow:
-    inset 0 1px 3px rgb(0 0 0 / 0.8),
-    inset 0 0 0 1px color-mix(in srgb, var(--kys-lamp) 28%, transparent);
-}
-.kys-rail-find input:focus-visible {
-  outline: none;
-  box-shadow:
-    inset 0 1px 3px rgb(0 0 0 / 0.8),
-    inset 0 0 0 1px var(--kys-lamp),
-    0 0 12px -2px color-mix(in srgb, var(--kys-lamp) 55%, transparent);
-}
-.kys-rail-find > svg {
-  color: #9a7440;
-}
-.kys-find-key {
-  position: absolute;
-  top: 50%;
-  right: 6px;
-  translate: 0 -50%;
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 4px;
-  font-family: var(--kys-face-value);
-  font-size: 12px;
-  color: #9a7440;
-  background: #1a1b20;
-  box-shadow:
-    inset 0 -1px 0 rgb(0 0 0 / 0.6),
-    0 0 0 1px color-mix(in srgb, var(--kys-lamp) 15%, transparent);
-  pointer-events: none;
-}
-.kys-rail-find:focus-within .kys-find-key {
-  display: none;
-}
-/*
- * The foot on one row (t-226). It is as wide as the panel is fitted, which is often narrower than the screen (a tall
- * panel, a short window, zoomed out), so it goes by the rail's own width, not the screen's: `data-fit`, which
- * `useFootFit` in `player-tools.tsx` measures. As it narrows it closes up (`close`), then the settings take their short
- * names (`short`): Lens and Tips, and no name where the choices say it (Hardware / Outline, Modular / Long); then Zoom's
- * name goes beside its − Fit +, and the search gives up width, its placeholder cut short (`narrow`). The spacing and
- * the search's width are for a screen from 768px: on a phone's (`max-width: 767px` below) the search still takes a
- * line of its own.
- */
-.kys-rail.is-foot {
-  column-gap: 14px;
-}
-.kys-rail-find input:placeholder-shown {
-  text-overflow: ellipsis;
-}
-.kys-name-short {
-  display: none;
-}
-.kys-rail[data-fit~='short'] :is(.kys-name-long, .kys-setting-name.is-droppable),
-.kys-rail[data-fit~='narrow'] .kys-rail-zoom .is-droppable-narrow {
-  display: none;
-}
-.kys-rail[data-fit~='short'] .kys-name-short {
-  display: inline;
-}
-@media (min-width: 768px) {
-  .kys-rail[data-fit~='close'] .kys-setting {
-    padding-right: 10px;
-  }
-  .kys-rail[data-fit~='close'] .kys-setting + .kys-setting,
-  .kys-rail[data-fit~='close'] .kys-rail-zoom {
-    padding-left: 10px;
-  }
-  .kys-rail[data-fit~='close'] .kys-led-opt {
-    padding-inline: 4px;
-  }
-  .kys-rail[data-fit~='narrow'] .kys-setting {
-    padding-right: 8px;
-  }
-  .kys-rail[data-fit~='narrow'] .kys-setting + .kys-setting {
-    padding-left: 8px;
-  }
-  .kys-rail[data-fit~='narrow'] .kys-led-opt {
-    letter-spacing: 0.04em;
-  }
-  .kys-rail[data-fit~='narrow'] .kys-rail-find {
-    flex-basis: 100px;
-    min-width: 100px;
-  }
-}
-
-/* Narrow, the search takes a line of its own under the settings. */
-@media (max-width: 767px) {
-  .kys-rail {
-    padding: 4px 8px 8px;
-  }
-  .kys-settings {
-    width: 100%;
-  }
-  .kys-setting {
-    padding-inline: 10px;
-  }
-  .kys-rail-find {
-    flex-basis: 100%;
-    max-width: none;
-  }
-}
-
 /* The deck: the keyboard and the scope, under the bar. */
 .kys-player-deck {
   border-top: 1px solid rgb(var(--kys-wash) / 0.05);
@@ -1799,18 +1249,15 @@ svg .kys-hit:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .kys-card,
   .kys-sounds-pop,
-  .kys-led-dot,
   .kys-tip,
   .kys-play.is-playing {
     animation: none;
   }
   .kys-chapter-track,
   .kys-design-tab,
-  .kys-dock .kys-design-body,
   .kys-title-pick,
   .kys-play,
   .kys-step-btn,
-  .kys-autohide,
   .kys-layer,
   .kys-led {
     transition: none;
@@ -1818,14 +1265,12 @@ svg .kys-hit:focus-visible {
 }
 
 /* ==========================================================================
- * The dock and what floats over the panel (`f-player` t-74)
+ * What floats over the panel (`f-player` t-74)
  * ==========================================================================
- * From `lg` up the strip, the bar and the deck are pinned to the bottom of the
- * screen, as a video's controls are, and the page keeps room under it to scroll
- * past (`--kys-dock-h`, set by the page). What opens from it floats over the
- * panel rather than pushing anything: the lesson card, the sounds over the
- * strip, and the tutor's drawer. Below `lg` the dock is in the page's flow and
- * the regions are bottom sheets.
+ * The lesson card, the library's drawer and the tutor's. From `lg` up the
+ * player's frame says where they stand (`player-frame.css`); `--kys-dock-h`,
+ * set by the page, is the height of its Play deck. Below `lg` they are bottom
+ * sheets, and the deck is in the page's flow.
  */
 @media (min-width: 1024px) {
   .kys-synth {
@@ -1833,201 +1278,6 @@ svg .kys-hit:focus-visible {
   }
   .kys-player-stage {
     border-radius: 20px;
-  }
-  .kys-dock {
-    position: fixed;
-    z-index: 30;
-    bottom: 0;
-    left: 24px;
-    right: 24px;
-    max-width: 1672px;
-    margin-inline: auto;
-    border-radius: 18px 18px 0 0;
-    background: var(--kys-desk);
-    box-shadow:
-      0 0 0 1px rgb(var(--kys-wash) / 0.07),
-      0 -24px 48px -24px var(--kys-shadow);
-  }
-  .kys-dock .kys-design {
-    border-top: 0;
-    border-radius: 18px 18px 0 0;
-  }
-  .kys-dock .kys-player-bar {
-    border-top: 0;
-  }
-  .kys-dock .kys-player-deck {
-    border-radius: 0;
-  }
-  /* With the strip gone (the sequencer open), the bar is the dock's top. */
-  .kys-dock > .kys-player-bar:first-child {
-    border-radius: 18px 18px 0 0;
-  }
-}
-/* With a pointer, the strip is a drawer over the foot of the panel instead of
-   taking room in the dock. Its tab always shows on the dock's top, lifting a
-   little while the pointer is near (`data-near`, set by the page) to invite a
-   press; a press slides the strip up (`data-open`) by its own height, a grid row
-   going from 0fr to 1fr, and it stays up until the tab is pressed again. Closed,
-   the strip is `visibility: hidden` (after its slide), so Tab passes it by. */
-@media (hover: hover) and (min-width: 1024px) {
-  .kys-dock .kys-design {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    padding: 0;
-    background: none;
-    pointer-events: none;
-  }
-  .kys-dock .kys-design::before {
-    display: none;
-  }
-  .kys-dock .kys-design-tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    position: relative;
-    z-index: 1;
-    height: 28px;
-    margin-right: 22px;
-    padding: 0 11px 1px 14px;
-    border-radius: 10px 10px 0 0;
-    font-family: var(--kys-face-mark);
-    font-size: 12px;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    color: var(--kys-text);
-    background: var(--kys-stage-hi);
-    box-shadow:
-      inset 0 1px 0 rgb(var(--kys-wash) / 0.07),
-      0 -8px 18px -10px var(--kys-shadow);
-    pointer-events: auto;
-    transition:
-      height 0.2s ease,
-      translate 0.25s ease,
-      background-color 0.25s ease,
-      box-shadow 0.25s ease,
-      color 0.15s ease;
-  }
-  /* Open, the tab settles down into the strip's head (by its own height), its tab shape gone: the strip's title, at
-     its right, with the × that closes it. */
-  .kys-dock .kys-design[data-open] .kys-design-tab {
-    translate: 0 28px;
-    background: transparent;
-    box-shadow: none;
-  }
-  .kys-dock .kys-design-tab:hover {
-    text-decoration: none;
-  }
-  .kys-dock .kys-design-tab:focus-visible {
-    outline: 2px solid var(--kys-guide-text);
-    outline-offset: 2px;
-  }
-  /* The pointer near: the closed tab rises and glows, as a drawer's handle invites a pull. It grows upward rather than
-     moving, so its foot stays on the dock: the strip is anchored at its bottom, so a taller tab is a higher top. */
-  .kys-dock[data-near] .kys-design:not([data-open]) .kys-design-tab {
-    height: 33px;
-    box-shadow:
-      inset 0 1px 0 rgb(var(--kys-wash) / 0.1),
-      0 -6px 18px -6px var(--kys-shadow);
-  }
-  .kys-design-tab-icon {
-    flex: none;
-  }
-  .kys-dock .kys-design-body {
-    display: grid;
-    grid-template-rows: 0fr;
-    align-self: stretch;
-    visibility: hidden;
-    border-radius: 18px 18px 0 0;
-    background: linear-gradient(var(--kys-stage-hi), var(--kys-stage));
-    pointer-events: auto;
-    transition:
-      grid-template-rows 0.25s ease,
-      visibility 0s linear 0.25s;
-  }
-  .kys-dock .kys-design.kys-face .kys-design-body {
-    background: linear-gradient(var(--kys-stage-hi), var(--kys-stage));
-  }
-  .kys-dock .kys-design[data-open] .kys-design-body {
-    grid-template-rows: 1fr;
-    visibility: visible;
-    box-shadow: 0 -16px 32px -16px var(--kys-shadow);
-    transition: grid-template-rows 0.25s ease;
-  }
-  .kys-dock .kys-design-inner {
-    min-height: 0;
-    overflow: hidden;
-  }
-  /* The tab names the drawer, so the heading inside it is for assistive technology only; the wordmark stays. */
-  /* The head's row is the tab's height, so the tab settles level with the wordmark. */
-  .kys-dock .kys-design-head {
-    justify-content: flex-start;
-    min-height: 28px;
-    margin: 0 0 4px;
-    padding: 0 12px;
-  }
-  .kys-dock .kys-design-head[data-closes] {
-    cursor: pointer;
-  }
-  .kys-dock .kys-design-h {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .kys-dock .kys-design-aim {
-    padding: 0 12px;
-  }
-  .kys-dock .kys-design-row {
-    padding: 0 12px 8px;
-  }
-  .kys-dock .kys-player-bar {
-    border-radius: 18px 18px 0 0;
-    transition: border-radius 0.2s ease;
-  }
-  /* With the strip up, the strip and the bar are one block: only its top is rounded,
-     so the bar's corners do not notch the strip's square foot. */
-  .kys-dock:has(.kys-design[data-open]),
-  .kys-dock:has(.kys-design[data-open]) .kys-player-bar {
-    border-radius: 0;
-  }
-}
-/* The drawer in the faceplate's colours takes the lesson card's bezel along its top (t-206), so it lifts off a panel
-   of its own colour above it: the closed tab is edged round its top and sides, sitting straight on the dock, and the
-   open drawer along its top only. The drawer's edge is an inset shadow, not a border: a border would hold the closed
-   drawer 3px tall, a gap between the tab and the dock. Open, the tab is the drawer's title, and its edge goes with
-   its shape. */
-@media (hover: hover) and (min-width: 1024px) {
-  .kys-dock .kys-design.kys-face .kys-design-tab {
-    border: 3px solid var(--kys-desk);
-    border-bottom: 0;
-  }
-  .kys-dock .kys-design.kys-face[data-open] .kys-design-body {
-    box-shadow:
-      inset 0 3px 0 var(--kys-desk),
-      0 -16px 32px -16px var(--kys-shadow);
-  }
-  /* Its top edge dropped, so its title is the full row the wordmark is centred in. */
-  .kys-dock .kys-design.kys-face[data-open] .kys-design-tab {
-    border-color: transparent;
-    border-top-width: 0;
-  }
-}
-
-/* The strip up rises into the band the lesson card and the tutor's drawer stand
-   on: the dock stacks over them meanwhile, so neither covers the chapters. The
-   card and the drawer also stand on the open strip (`--kys-strip-h`, t-174), so
-   its chapters do not hide their feet. The library's drawer is the player's own
-   now, outside the dock (t-207), and stacks over all of them by itself. */
-@media (min-width: 1024px) {
-  .kys-dock:has(.kys-design[data-open]) {
-    z-index: 46;
   }
 }
 
@@ -2072,12 +1322,11 @@ svg .kys-hit:focus-visible {
   position: fixed;
   z-index: 35;
   right: 40px;
-  /* Above the dock and, with a pointer, the Sound Design drawer standing on it when open (`--kys-strip-h`). */
-  bottom: calc(var(--kys-dock-h, 0px) + var(--kys-strip-h, 0px) + 16px);
+  bottom: calc(var(--kys-dock-h, 0px) + 16px);
   display: flex;
   flex-direction: column;
   width: min(400px, 34vw);
-  max-height: calc(100vh - var(--kys-dock-h, 0px) - var(--kys-strip-h, 0px) - 120px);
+  max-height: calc(100vh - var(--kys-dock-h, 0px) - 120px);
   border-radius: 12px;
   color: var(--kys-text);
   background: var(--kys-surface);
@@ -2273,14 +1522,13 @@ svg .kys-hit:focus-visible {
   background: rgb(var(--kys-wash) / 0.05);
 }
 
-/* The tutor's drawer: slides in over the right of the panel, down to the dock, or
-   to the Sound Design strip while that is open (`--kys-strip-h`). */
+/* The tutor's drawer: slides in at the right, down to the dock. */
 .kys-drawer {
   position: fixed;
   z-index: 45;
   top: 16px;
   right: 16px;
-  bottom: calc(var(--kys-dock-h, 0px) + var(--kys-strip-h, 0px) + 16px);
+  bottom: calc(var(--kys-dock-h, 0px) + 16px);
   display: flex;
   flex-direction: column;
   width: clamp(340px, 30vw, 440px);
@@ -2336,22 +1584,6 @@ svg .kys-hit:focus-visible {
 .kys-drawer-body.is-scroll {
   overflow-y: auto;
   overscroll-behavior: contain;
-}
-
-/* The video feel: with the pointer at rest, the secondary controls fade until it
-   moves again, or while it is over the dock or over them. Only where there is a pointer to
-   rest: a touch screen has no hover to bring them back. */
-.kys-autohide {
-  transition: opacity 0.35s ease;
-}
-@media (hover: hover) and (min-width: 1024px) {
-  .kys-synth[data-idle] .kys-autohide:not(:focus-within) {
-    opacity: 0;
-  }
-  .kys-synth[data-idle] .kys-dock:hover .kys-autohide,
-  .kys-synth[data-idle] .kys-autohide:hover {
-    opacity: 1;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

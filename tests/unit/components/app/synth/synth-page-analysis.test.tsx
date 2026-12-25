@@ -24,7 +24,7 @@ import type { ProbeJob, ProbeResult } from '@/lib/app/synths/audio/probe';
 import { controlMap, displayName } from '@/lib/app/synths/lib/patch';
 import { modelDRows } from '@/tests/helpers/model-d-detail';
 import { logger } from '@/lib/logging';
-import { openSide, tallScreen } from '@/tests/helpers/synth-side';
+import { openSide, pickFromMenu, tallScreen } from '@/tests/helpers/synth-side';
 import { signalOn, turnSignal } from '@/tests/helpers/signal-switches';
 import { FULL_CATALOGUE } from '@/lib/app/catalogue/scope';
 
@@ -189,33 +189,30 @@ async function release() {
 }
 
 describe('the panel switches', () => {
-  it('remembers the Signal layer, Show sensitive controls and Show harmonics in browser storage', () => {
+  it('remembers the view of the panel in browser storage, one at a time', () => {
     vi.stubGlobal('Worker', undefined);
     const { unmount } = page();
-    expect(signalOn('Dim unused parts')).toBe(false);
-    turnSignal('Dim unused parts', true);
-    expect(signalOn('Dim unused parts')).toBe(true);
-    for (const name of ['Show sensitive controls', 'Show harmonics']) {
-      expect(pressed(name)).toBe('false');
-      fireEvent.click(button(name));
-      expect(pressed(name)).toBe('true');
-    }
-    expect(['kys.dim', 'kys.heat', 'kys.harm'].map((k) => window.localStorage.getItem(k))).toEqual([
-      'true',
-      'true',
+    expect(signalOn('In use')).toBe(false);
+    turnSignal('In use', true);
+    expect(signalOn('In use')).toBe(true);
+    fireEvent.click(button('Sensitive'));
+    expect(pressed('Sensitive')).toBe('true');
+    expect(signalOn('In use')).toBe(false);
+    expect(['kys.dim', 'kys.heat'].map((k) => window.localStorage.getItem(k))).toEqual([
+      'false',
       'true',
     ]);
     unmount();
     page();
-    expect(signalOn('Dim unused parts')).toBe(true);
-    expect(pressed('Show harmonics')).toBe('true');
+    expect(signalOn('In use')).toBe(false);
+    expect(pressed('Sensitive')).toBe('true');
   });
 
   it('keeps Live signal in this browser, a switch of its own beside Dim unused parts', () => {
     vi.stubGlobal('Worker', undefined);
     window.localStorage.setItem('kys.dim', 'true');
     const { unmount } = page();
-    expect(signalOn('Dim unused parts')).toBe(true);
+    expect(signalOn('In use')).toBe(true);
     expect(signalOn('Live signal')).toBe(false);
     expect(screen.queryByTestId('live-layer')).toBeNull();
     turnSignal('Live signal', true);
@@ -228,7 +225,7 @@ describe('the panel switches', () => {
     page();
     expect(signalOn('Live signal')).toBe(true);
     // Dimming off leaves the live signal on.
-    turnSignal('Dim unused parts', false);
+    turnSignal('In use', false);
     expect(signalOn('Live signal')).toBe(true);
     expect(screen.getByTestId('live-layer')).toBeTruthy();
     expect(window.localStorage.getItem('kys.dim')).toBe('false');
@@ -265,7 +262,7 @@ describe('the sound map', () => {
     loaded.length = 0;
     vi.stubGlobal('Worker', FakeWorker);
     page();
-    fireEvent.click(button('Show sensitive controls'));
+    fireEvent.click(button('Sensitive'));
     await settle(400);
     expect(loaded.length).toBeGreaterThan(0);
     expect(new Set(loaded)).toEqual(new Set([PROBE_WORKER_URL]));
@@ -281,7 +278,7 @@ describe('the sound map', () => {
   it('falls back to the main thread when workers are unavailable, and the map still arrives', async () => {
     vi.stubGlobal('Worker', undefined);
     page();
-    turnSignal('Dim unused parts', true);
+    turnSignal('In use', true);
     expect(mapStore.get().status).toBe('working');
     await settle(400 + 40 * 400);
     expect(createProbe).toHaveBeenCalled();
@@ -295,7 +292,7 @@ describe('the sound map', () => {
   it('says in the inspector what the map found for the control pointed at', async () => {
     vi.stubGlobal('Worker', FakeWorker);
     page();
-    turnSignal('Dim unused parts', true);
+    turnSignal('In use', true);
     await settle(400);
     openSide('Inspect');
     act(() => focusStore.set({ kind: 'control', id: GLIDE, x: 0, y: 0, tip: false }));
@@ -308,7 +305,7 @@ describe('the sound map', () => {
     held.length = 0;
     vi.stubGlobal('Worker', HoldingWorker);
     page();
-    turnSignal('Dim unused parts', true);
+    turnSignal('In use', true);
     await settle(300); // the first sound's analysis is under way, its answers held
     const other = detail.sounds[1];
     openSide('Sounds');
@@ -338,7 +335,7 @@ describe('the sound map', () => {
       },
     });
     page();
-    turnSignal('Dim unused parts', true);
+    turnSignal('In use', true);
     // Said twice while it works: in the bar over the panel (t-222) and in the legend under it.
     expect(
       screen.getByRole('progressbar', { name: 'Working out what is in this patch' })
@@ -365,7 +362,7 @@ describe('the sound map', () => {
       },
     });
     page();
-    turnSignal('Dim unused parts', true);
+    turnSignal('In use', true);
     await settle(400 + 40 * 400);
     expect(mapStore.get().status).toBe('failed');
     fireEvent.keyDown(screen.getByRole('slider', { name: 'Mod wheel' }), { key: 'ArrowUp' });
@@ -385,10 +382,10 @@ describe('the sound map', () => {
       },
     });
     page();
-    turnSignal('Dim unused parts', true);
+    turnSignal('In use', true);
     await settle(400 + 40 * 400);
     expect(mapStore.get().status).toBe('failed');
-    turnSignal('Dim unused parts', false);
+    turnSignal('In use', false);
     expect(mapStore.get()).toEqual(MAP_OFF);
     expect(screen.queryByText(/Could not work out/)).toBeNull();
   });
@@ -404,7 +401,7 @@ describe('the sound map', () => {
       },
     });
     page();
-    turnSignal('Dim unused parts', true);
+    turnSignal('In use', true);
     await settle(300 + 8); // the first analysis is under way on the main thread
     const key = mapStore.get().key;
     const measured = n;
@@ -422,7 +419,7 @@ describe('the sound map', () => {
   it('works the map out again for another sound, and clears it when both switches go off', async () => {
     vi.stubGlobal('Worker', FakeWorker);
     page();
-    turnSignal('Dim unused parts', true);
+    turnSignal('In use', true);
     await settle(400);
     const first = mapStore.get().key;
     const other = detail.sounds[1];
@@ -435,7 +432,7 @@ describe('the sound map', () => {
     await settle(400);
     expect(mapStore.get().key).not.toBe(first);
     expect(mapStore.get().key).toContain(other.id);
-    turnSignal('Dim unused parts', false);
+    turnSignal('In use', false);
     expect(mapStore.get().status).toBe('off');
     expect(screen.queryByText('Bright:')).toBeNull();
   });
@@ -444,11 +441,11 @@ describe('the sound map', () => {
 describe('the harmonics strip and the big view', () => {
   const khz = (f: number) => (f < 1000 ? `${Math.round(f)} Hz` : `${(f / 1000).toFixed(1)} kHz`);
 
-  it('shows Model D’s predicted sound and its cutoff under the panel', async () => {
+  it('shows Model D’s predicted sound and its cutoff in the scope’s tray', async () => {
     vi.stubGlobal('Worker', undefined);
     page();
     expect(screen.queryByRole('region', { name: 'Harmonics of the sound' })).toBeNull();
-    fireEvent.click(button('Show harmonics'));
+    fireEvent.click(button('Scope'));
     await settle(100);
     const strip = within(screen.getByRole('region', { name: 'Harmonics of the sound' }));
     expect(strip.getByText('Predicted · C3')).toBeTruthy();
@@ -465,17 +462,17 @@ describe('the harmonics strip and the big view', () => {
     expect(strip.getByText(khz(cutoff))).toBeTruthy();
   });
 
-  it('shows the harmonics with the piano put away, and the piano only when it is out', async () => {
+  it('shows the harmonics in place of the keys, and goes back to them', async () => {
     vi.stubGlobal('Worker', undefined);
     page();
-    fireEvent.click(button('Piano'));
-    expect(screen.queryByRole('slider', { name: 'Mod wheel' })).toBeNull();
-    fireEvent.click(button('Show harmonics'));
+    expect(screen.getByRole('slider', { name: 'Mod wheel' })).toBeTruthy();
+    fireEvent.click(button('Scope'));
     await settle(100);
     expect(screen.getByRole('region', { name: 'Harmonics of the sound' })).toBeTruthy();
     expect(screen.queryByRole('slider', { name: 'Mod wheel' })).toBeNull();
-    fireEvent.click(button('Show harmonics'));
+    fireEvent.click(button('Scope'));
     expect(screen.queryByRole('region', { name: 'Harmonics of the sound' })).toBeNull();
+    expect(screen.getByRole('slider', { name: 'Mod wheel' })).toBeTruthy();
   });
 
   it('opens the big view from the scope strip and from the harmonics strip', async () => {
@@ -488,7 +485,7 @@ describe('the harmonics strip and the big view', () => {
     expect(dialog()?.open).toBe(true);
     fireEvent.click(within(dialog() ?? document.body).getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('heading', { name: 'The wave this patch is making' })).toBeNull();
-    fireEvent.click(button('Show harmonics'));
+    fireEvent.click(button('Scope'));
     fireEvent.click(button('Big view ›'));
     expect(dialog()?.open).toBe(true);
     await settle(100);
@@ -507,7 +504,7 @@ describe('the harmonics strip and the big view', () => {
   it('still keeps the computer keys out of the other dialogs', () => {
     vi.stubGlobal('Worker', undefined);
     page();
-    fireEvent.click(button('What is not modelled ›'));
+    pickFromMenu('About', 'What is not modelled');
     const limits = screen.getByRole('heading', { name: 'What is not modelled' }).closest('dialog');
     if (!limits) throw new Error('no limits dialog');
     fireEvent.keyDown(within(limits).getByRole('button', { name: 'Close' }), {

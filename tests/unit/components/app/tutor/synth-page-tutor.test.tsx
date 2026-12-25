@@ -41,7 +41,7 @@ import type { CatalogueSound, CatalogueSynth, SynthDetail } from '@/lib/app/cata
 import type { UserSoundDetail } from '@/lib/app/sounds/data';
 import type { CablePair, ControlValues } from '@/lib/app/synths/contract';
 import { darkBassDesign, panelContext, testPattern } from '@/tests/helpers/tutor';
-import { openSide, stepShown, tallScreen } from '@/tests/helpers/synth-side';
+import { openSide, pickFromMenu, stepShown, tallScreen } from '@/tests/helpers/synth-side';
 
 const { router, engine, auth, api } = vi.hoisted(() => ({
   router: { push: vi.fn(), replace: vi.fn() },
@@ -940,11 +940,10 @@ describe('a designed sound', () => {
     expect(within(lesson).getByText('AI designed · check by ear')).toBeTruthy();
     expect(within(lesson).getByText(darkBassDesign().how)).toBeTruthy();
     expect(within(lesson).getByRole('button', { name: /Build it step by step/ })).toBeTruthy();
-    expect(
-      within(screen.getByRole('region', { name: 'About the patch' })).getByText(
-        darkBassDesign().blurb
-      )
-    ).toBeTruthy();
+    pickFromMenu('About', 'About this patch');
+    const about = within(screen.getByRole('dialog', { name: 'Dark round bass' }));
+    expect(about.getByText(darkBassDesign().blurb)).toBeTruthy();
+    fireEvent.click(about.getByRole('button', { name: 'Close' }));
     expect(within(library()).queryAllByRole('button', { current: true })).toHaveLength(0);
     expect(within(tutor()).getByText(/Opened on the panel/)).toBeTruthy();
 
@@ -1051,7 +1050,7 @@ describe('a designed sound', () => {
     await ask('Design a dark round bass');
     await waitFor(() => expect(loadedName()).toBe('Dark round bass'));
 
-    fireEvent.click(button('Save…'));
+    fireEvent.click(button('Save this patch'));
     expect(screen.getByRole('textbox', { name: /Name/ })).toHaveValue('Dark round bass');
     expect(screen.getByText(/keeps the tutor's lesson/)).toBeTruthy();
     fireEvent.click(

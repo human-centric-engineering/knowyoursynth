@@ -17,12 +17,18 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
 | `app/(panel)/synths/page.tsx`             | `/synths`: reopens the last synth opened, or the first listed                                                 |
 | `components/app/synth/synth-page.tsx`     | Holds the page state (`App.jsx`'s) and lays out the regions                                                   |
 | `components/app/synth/synth.css`          | The instrument's classes: `kys-label`, `kys-player`, `kys-pulse`, …                                           |
+| `components/app/synth/player-frame.css`   | The frame from `lg` up: header, stage, deck, and what stands in them                                          |
+| `components/app/synth/player-header.tsx`  | The player's header: its menus, Save and Share, the way to the rest of the site                               |
+| `components/app/synth/panel-fit.ts`       | How big the panel is drawn (`panelFit`, `useFitPanel`)                                                        |
+| `components/app/synth/panel-strips.tsx`   | The switches on the panel's two strips, and how a strip fits one line; `panel-strips.css`                     |
+| `components/app/synth/strip-ink.ts`       | The strips' print: the legend's colour, or the nearest to it that reads                                       |
+| `components/app/synth/play-deck.tsx`      | The Play deck: which tray is open (`useTray`), the tray, its switches, the bar's tempo                        |
 | `components/app/synth/player.tsx`         | The player's pieces: wordmark, the Sound Design strip, the patch picker and its drawer, play, full screen     |
 | `components/app/synth/face-roles.ts`      | The player's colour roles in a faceplate's colours, for the strip and the lesson card's header                |
-| `components/app/synth/player-tools.tsx`   | The bar's layer toggles and the panel settings on the panel's rail                                            |
+| `components/app/synth/player-tools.tsx`   | The panel settings on the foot strip, the strips' menus, and the small screen's bar toggles                   |
 | `components/app/synth/pattern-picker.tsx` | The sequencer's pattern picker (its Pattern readout), and `use-ranked-patterns.ts`, the library ranked for it |
 | `components/app/synth/drawers.tsx`        | The tutor's drawer, sliding over the panel from `lg` up                                                       |
-| `components/app/synth/lesson-card.tsx`    | The card over the panel from `lg` up: lesson, inspector or effects                                            |
+| `components/app/synth/lesson-card.tsx`    | The card over the panel from `lg` up: lesson or inspector                                                     |
 | `components/app/synth/routing-view.tsx`   | The back of the panel: how the synth's parts are wired, the live path lit                                     |
 | `components/app/synth/engine.ts`          | One audio engine for the visit                                                                                |
 | `components/app/synth/storage.ts`         | What a signed-out visitor's browser keeps                                                                     |
@@ -35,7 +41,7 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
 | `components/app/synth/tour.tsx`           | The orientation tour, docked under the panel                                                                  |
 | `components/app/synth/lineage.tsx`        | The lineage dialog (History)                                                                                  |
 | `components/app/synth/limits.tsx`         | The "What is not modelled" dialog                                                                             |
-| `components/app/synth/about.tsx`          | The About dialog: the synth's summary                                                                         |
+| `components/app/synth/about.tsx`          | The About dialogs: the synth's summary, and the patch's own words                                             |
 | `components/app/synth/use-dialog.ts`      | Opens and closes a native `<dialog>` from an `open` prop                                                      |
 | `components/app/synth/scope.tsx`          | The scope strip, the harmonics strip and the big scope view                                                   |
 | `components/app/synth/sound-map.tsx`      | The sound map's legend, its "why is it dark?" line and its card note                                          |
@@ -81,7 +87,7 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
   `kys.synth`, the last synth opened, with this one (`switchedTo`), and only a refresh, which comes back to the same
   synth, restores the stored panel. The Default patch is then set as a change the visitor made, so the browser and
   the account keep it and the account's older panel does not replace it; `?sound=`, a shared sound and `?mine=` still
-  open their own sound over it. The same switch turns Dim unused, Live signal and Show sensitive controls off: all are kept
+  open their own sound over it. The same switch turns In use, Live signal and Sensitive off: all are kept
   as settings, so they would otherwise carry over from the synth before. A dated history of each synth's recent
   panels, to get one back, is Hub idea #32. The library lists it
   above its sounds, outside their search, categories and count; it is no catalogue row. So nothing that reads or
@@ -146,78 +152,85 @@ playing, choosing and learning are gathered round it as a video player gathers i
 BeatBreaker's drummer player is the precedent (`components/app/studio/player/` there).
 
 ```
-┌ the page from `lg` up ─────────────────────────────────────────────────────────────────────┐
-│ ┌ the player (`section`, "<synth> panel") ─────────────────────┐ ┌ drawer ───────┐ ┌rail┐ │
-│ │ ● KNOW YOUR SYNTH                 [Find a control…][Tour][?]  │ │ SOUNDS      ✕ │ │Snds│ │
-│ │ BEHRINGER · Model D ▾ ☆ · heritage · ABOUT › · HISTORY › · …  │ │ My patches    │ │Lssn│ │
-│ │               ┌──────────── the panel ────────────┐           │ │ Patch library │ │Insp│ │
-│ │               └───────────────────────────────────┘           │ │  …            │ │Tutr│ │
-│ │ DRAWN AS·MAGNIFIER·HOVER HELP · ZOOM −[FIT]+  [🔍 Find…]      │ │               │ └────┘ │
-│ │ map legend · why is it dark? · engine error                   │ │               │        │
-│ ├───────────────────────────────────────────────────────────────┤ │               │        │
-│ │ LEARN SOUND DESIGN              (chapters, shown on approach)  │
-│ │ ▬▬▬▬▬▬ ▬▬▬▬▬▬ ▬▬▬▬▬▬ ▬▬▬▬▬▬ ▬▬▬                                │ │               │        │
-│ │ ①OSCILLATORS ②FILTER ③ENVELOPES ④AMPLIFIER ✓FINISHED          │ │               │        │
-│ │ step title    step title  …                 The whole sound   │ │               │        │
-│ │   (‹ Previous)  ┌ Step 2 of 4 · FILTER ──────┐  (Next step ›)  │ │               │        │
-│ │                 │ title · why, ≤68ch          │                 │ │               │        │
-│ ├───────────────────────────────────────────────────────────────┤ │               │        │
-│ │ [▶ PLAY] [PLAYS The patch's riff ▴] [Sequencer] [🔊 Mute]       │ │               │        │
-│ │         [Piano] [Harmonics] [Effects] MIDI [?]            [⛶]   │ │               │        │
-│ ├───────────────────────────────────────────────────────────────┤ │               │        │
-│ │ harmonics strip · keyboard │ scope · [Harmonics] MIDI · rack  │ │               │        │
-│ └───────────────────────────────────────────────────────────────┘ │               │        │
-│ [<name>                ▾] [mine] 3 controls moved                │
-│ ref · blurb                                                       │               │        │
-│ Save / Save as / Rename / Share …                                 └───────────────┘        │
-└─────────────────────────────────────────────────────────────────────────────────────────────┘
+┌ from `lg` up, as tall as the window: nothing scrolls but a panel at its smallest ─────────────┐
+│ (●) MODEL D ▾  [Model D|2016|…]  About ▾            Save  Share  [Ask the tutor]  (you)       │ header
+├───────────────────────────────────────────────────────────────────────────────────────────────┤
+│     ┌ LOOK ●Panel ○In use ○Signal ○Sensitive ○Sections │ ○Live signal   ↶ ↷ │ Inspect Tour ?┐│ head strip
+│     │                                  the panel                                             ││ stage
+│     └ DRAWN AS ●Hardware ○Outline │ MAGNIFIER … │ HOVER HELP …   ZOOM −[Fit]+ [Find a control]┘│ foot strip
+│                                                                  ┌ LEARN SOUND DESIGN ▴ ┐     │
+├───────────────────────────────────────────────────────────────────────────────────────────────┤
+│ (the lesson's chapters, while the tab is open)                                                │
+│ [Octave · Hold notes] [Pitch Mod] [ the keys                               ] [ Scope        ] │ tray
+├───────────────────────────────────────────────────────────────────────────────────────────────┤
+│ [Patch ▾] [▶ PLAY] [126 BPM]  ●Keys ○Sequencer ○Effects ○Scope       MIDI  Mute  ?  ⛶         │ bar
+└───────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
+- **From `lg` up the page is a frame as tall as the window** (`f-player-frame`; `.kys-framed`, `player-frame.css`):
+  the header, the stage with the panel on it, and the Play deck. The page does not scroll. The site's header and
+  footer are not drawn there (`.kys-frame:has(.kys-framed)` in the stylesheet, so nothing flashes), and the player's
+  header holds the way to all they carry. Under `lg` the page is as it was: under the site's header, scrolling, the
+  regions in bottom sheets.
+- **How big the panel is drawn is one function** (t-456): `panelFit(room, panel, min)` in `panel-fit.ts`. The room is
+  what the frame leaves between the header and the deck; the panel, its two strips included, takes the largest size
+  that fits whole in it, never narrower than `MIN_PANEL` (700 px). Where that does not fit, it stays at 700 and
+  scrolls in its own space, its strips, the header and the deck staying put. A tall panel with few controls
+  (`smallestPanel`: under 30 of them, and nearly square, such as the Dark Energy) reads well smaller and may go down to 440. `useFitPanel` watches the room and writes
+  `--kys-panel-w` on it, without a render; `panelFrameStyle` and `panelRailStyle` multiply that by the zoom, so Zoom
+  works from the fitted size. **Anything that wants room takes it by its own place in the frame and does nothing
+  else**: a tray by its height in the deck, a drawer by the padding it puts on the stage (`data-left`,
+  `data-right`), the tour by its padding under it (`data-tour`), a note by its line under the panel. The panel refits
+  by itself. Until the page has measured, the stylesheet does the same sum, so the first paint is the right size.
+- **The header is one row** (t-453, `player-header.tsx`): the mark (home); the synth's name, which opens the picker;
+  its versions, where it has a family; **About** (About this synth, About this patch, History, What is not modelled,
+  Videos and links); then Save, Share, Ask the tutor, and a round button for **Account, theme and site**: the account's
+  links, the theme (Light, Dark, As this device), the site's pages and the legal ones. So theme and account are two
+  presses away. On a narrow window the maker's name goes, then the row closes up, then Save and Share keep only their
+  icons (`useHeadFit`, `data-tight`). Save and Share open small panels holding the same actions the patch's row holds
+  under `lg` (`SoundActions`); a guest gets the way to sign in, or in try-me the waitlist, from them and from Ask the
+  tutor.
 - **The stage is a plain grey, dark by night and near white by day** (`--kys-stage`), so a black panel and a
   cream one both stand off it; the faceplate keeps its own colours. The player's colours are the palette's
   (`frame.md`): `.kys-player` adds only the tint of its hairlines and the shadow under what floats. Nothing
   that holds the panel may carry `transform`, `filter` or `backdrop-filter`: the info cards, the magnifier
   and the tooltips are `fixed`.
-- **The caption is the synth.** The wordmark's LED is lit amber while the sound is on, and yellow while a lesson is
-  being walked (a step chosen, step 0 included; `Wordmark lesson`, t-204). The synth's name
-  is the picker (`SynthPicker variant="caption"`). The page's `h1` is visually hidden, since the
-  picker shows the name, on one line. Beside it the description (up to two lines from `lg`), with
-  About (the synth's summary, in a dialog), History and What is not modelled under it. On the right of the header are the layers (Sections,
-  Signal, Sensitive) and Inspect, icons with their words from `xl`, then Tour, the one
-  switch that starts something. At the header's far right, from `lg` up, is **Ask AI** (the tutor):
-  always named (`keepShort`), filled on hover (`hoverFill`), and not faded with the tools when the
-  pointer rests. Under the panel, on the stage, is the sound on it (see below), then the panel
-  settings and the search (its matches open upward). The wordmark is at the far right of the Sound
-  Design strip's heading.
-- **With the pointer at rest the secondary controls fade** (`.kys-autohide`, under
-  `.kys-synth[data-idle]`), as a video player's do; focus inside one, or hovering it or the dock, brings
-  it back.
 - **The Sound Design strip teaches the sound** (t-71), over the bar, where a video's chapters are
-  (`SoundDesign` in `player.tsx`). From `lg` up with a pointer it is a drawer over the foot of the
-  panel: its "Learn sound design" tab always shows at the right of the dock's top and lifts a little while the
-  pointer is within `STRIP_REACH` px of the dock (`stripNear`, `data-near` on the dock, set without a
-  render), but not while the panel is being worked (a drag, or a press or wheel on it in the last
-  `PANEL_QUIET_MS`). A press on the tab slides the strip up (`data-open`, the page's `designOpen`), the tab settling into the strip's head (the wordmark at its left) with an × that closes it,
-  and it stays up until its tab or its head is pressed. Before a chapter has been chosen since it opened (`chapterChosen`), a press anywhere outside the strip and the lesson card puts it away too; once one has, the lesson is being followed, and only its tab or head does, whatever is pressed meanwhile (the panel, the keys, Play, a dialog); closed it is
-  `visibility: hidden`, so Tab passes it. On touch and below `lg` there is no tab and the strip sits
-  in the dock's flow. Putting it away closes the lesson card it opened; the inspector and the effects, from the bar,
-  stay (`closeDesign`, t-205).
+  (`SoundDesign` in `player.tsx`). From `lg` up its "Learn sound design" tab stands on the deck's top edge at the right,
+  in the foot of the stage, and lifts a little while the pointer is within `STRIP_REACH` px of the deck (`stripNear`,
+  `data-near` on the dock, set without a render), but not while the panel is being worked (a drag, or a press or wheel
+  on it in the last `PANEL_QUIET_MS`). A press on the tab opens the strip as the top of the deck (`data-open`, the
+  page's `designOpen`), the panel giving it the room, and it stays up until its tab or its head is pressed. Before a
+  chapter has been chosen since it opened (`chapterChosen`), a press anywhere outside the strip and the lesson card puts
+  it away too; once one has, the lesson is being followed, and only its tab or head does. Below `lg` there is no tab and
+  the strip is always in the dock's flow. Putting it away closes the lesson card it opened; the inspector stays
+  (`closeDesign`, t-205). Opening it puts the sequencer's tray back to the keys: the two are too tall together.
 - **The strip is drawn in the faceplate's colours** (t-201), as the rails are: `faceRoles(face, face2, ink)`
   (`face-roles.ts`) redeclares the player's `--kys-*` roles from the rails' three colours (or the outline drawing's
   paper and ink), keeping text, accent and module colours at least 3:1 off the face (4.5:1 for muted text) where the
-  print allows; the accent falls from amber to the day amber to the ink. With a pointer, the closed tab carries the
-  lesson card's desk-tone bezel round its top and sides, and the open drawer along its top (an inset shadow, so the
-  closed drawer takes no height; t-206).
+  print allows; the accent falls from amber to the day amber to the ink. The tab carries the
+  lesson card's desk-tone bezel round its top and sides.
 - **The patch is chosen at the start of the Play deck's bar, before Play** (`SoundPicker` with `compact`, t-279; from
   its name under the panel from t-207 until then, where it is now only named, "Patch: …"), boxed as a select at Play's
   height (the caret in its own segment; on a phone it takes the row's room beside Play): it opens the library as a drawer down the left of the screen (`SoundsDrawer`,
   rendered in the player outside its stage, so it stacks over the dock), or the Library sheet below `lg`, and puts
   focus in its search. Its ref is its tooltip. The Default patch is first in the library; the bar has
   no button of its own for it (t-208).
-- **The foot of the player is the Play deck**: the bar, the piano and scope, and MIDI, where the
-  synth is played from (owner ruling, 2026-11-07). **Play is its biggest control** (`PlayButton`, t-210), after the patch picker, outside the
-  bar's scrolling row so nothing clips it, drawn as a lit green transport key at the bar's 44px; it glows from inside
-  while it runs. While a pattern plays (the patch's riff included, which plays through the sequencer, t-234), the glow is
+- **The foot of the player is the Play deck** (`f-player-frame` t-455, `play-deck.tsx`): a tray, and the bar under it.
+  **The tray holds one thing at a time**: Keys (the octave, Hold notes, the wheels, the keys, and the scope beside
+  them), the Sequencer (its rack module, [`sequencer.md`](./sequencer.md)), the Effects rack, or the Scope (the wave and
+  the harmonics as the settings predict them, beside the live trace). `useTray` is the one place that says which:
+  `open(tray)` opens one and closes the last, `press(tray)` is what its switch does (pressed again it goes back to the
+  keys, and Keys pressed again puts the tray away, which gives the panel the most room), and it is kept in this browser
+  (`kys.tray`; a browser from before it opens as its `kys.deck` and `kys.harm` say). However tall what is in it, the deck leaves 320 px over it for the header and some of the panel, and the
+  tray scrolls. To put something else in the tray, add it to `TRAYS` and give `DeckTray` its body. The keys stay on the page behind the others, and the computer's keys
+  and MIDI in never go through them, so both play whatever is open.
+  **The bar never moves**: the patch (its name, and under it what is said of it: mine, from the tutor, made on another
+  version, how many controls have moved), Play, the tempo (typed, or the arrow keys; it reads only while a MIDI clock or
+  the panel's own tempo knob has it), the four switches with a lamp each, then Restore patch, MIDI, Mute, help and full
+  screen. Under `lg` the bar is over the keyboard, as it was, with Show harmonics as a switch of its own.
+  **Play is its biggest control** (`PlayButton`, t-210), after the patch picker, drawn as a lit green transport key at the
+  bar's 44px; it glows from inside while it runs. While a pattern plays (the patch's riff included, which plays through the sequencer, t-234), the glow is
   held steady and brightens every fourth step, from the playhead (`useStepTick`, t-225); under reduced motion it stays
   steady.
 - **The sequencer's Pattern readout is the pattern picker** (`PatternPicker`, `f-pattern-picker` t-213; a select
@@ -275,39 +288,37 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   its button is "Build it step by step"; from the last step Next finishes. Their names ("Previous
   lesson step", "Next lesson step", "Finish the lesson", "Lesson step 1: …") differ from the Lesson
   region's own arrows so both can be on the page.
-- **The layers and the panel settings** (t-72, `player-tools.tsx`) are on **the panel's rails**
-  (`.kys-rail`): strips of the faceplate along its head and foot, the width of the panel as it fits
-  the screen, as a hardware panel's lip carries its smaller switches. They take the synth's own
-  faceplate colour and print in its silkscreen ink (`theme.panel`, `panel2` and `ink`, passed as
-  `--rail-face`, `--rail-face2` and `--rail-print`), or the outline drawing's paper and ink. The
-  head (`.is-top`) carries Signal (Diagram and Live signal, with no rule between them, t-279; only on a synth with a
-  routing), then after a rule Dim unused and Sensitive, at the left, and at the right Undo and
-  Redo, the inspector, Sections, then the tour and its help (t-276); each layer is its icon, with its word, and an LED
-  lit while it is over the panel. The head stays on one row as long as it can (t-284): `useTopFit` tries `data-fit`
-  steps until every button sits on one line, `short` (closer together, the tour's short name "Tour") then `short
-icons` (the toggles' icons and LEDs without their words, which stay in their tooltips), and wraps only past that. The head's tips open below it, over the panel, not up into the page's header
-  (`TipSide` in `player-tip.tsx`, t-279). The foot (`.is-foot`) carries how the panel is drawn (Hardware or
-  Outline; Layout, on a synth with a layout of its own (below): Modular or Long, or Compact or Full; and on a panel printed in another language, its Labels in that language or
-  English, `kys.english`, kept in this browser), the magnifier and Hover help (the card that pops up when you point at a
-  control; `kys.tips`): each its name in the panel's lettering, which explains it on hover, then its
-  choices, each a word with an LED lit for the one in use (`aria-pressed` buttons in a named group). The
-  foot stays on one row (t-226): `useFootFit` measures the rail's own width into `data-fit` (not a container
-  query, which would make the rail the containing block of its fixed-position tooltips), and as it narrows it
-  closes up, the settings take their short names (`Setting`'s `short`: Lens, Tips; `drop` for Drawn as,
-  Layout and Labels, whose choices say it, their tip then hanging from the whole setting), Zoom's name goes and the search
-  narrows, each step at a wider rail when there is a Layout or Labels setting. On a phone the search keeps a line of its
-  own. Zoom is not on the foot while the routing view shows, which is at no zoom.
-  On a phone (`PHONE_QUERY`, under 640 px; t-286) each rail puts its line in one dropdown: the head's layers in a
-  View menu ("View layers over the panel", `RailMenu`: checkable items by their full names, each with what it does under it, its LED lit while any is on), Undo, Redo, the tour and help
-  staying on the rail; the foot's settings in a Display menu ("Display settings", `PlayerSettings` with `menu`: a radio group per
-  setting), Zoom and the search staying on the rail. The menus' items are drawn only while open, so nothing is on the
-  page twice, and into the full-screen player while it is full screen (the body is not drawn then).
-- **Dim unused** and **Live signal** (`f-live-panel` t-150; a Signal menu of modes until t-279, now two toggles
-  of their own: Live signal in the head rail's Signal group beside Diagram, Dim unused after the rule beside
-  Sensitive) are the patch's signal on the panel's face. Either
-  turned on while the diagram shows turns the panel face up; turned off, they leave the diagram where it is.
-  **Dim unused** is the sound map's dimming of what the patch does not use (it was the Dim unused toggle, then the
-  Signal menu's In use; still `kys.dim`, kept in the account). **Live signal** lights each part the patch uses over its
+- **The panel's two strips** (`.kys-rail`; `f-player-frame` t-454, `panel-strips.tsx`, `panel-strips.css`) are strips of
+  the faceplate along its head and foot, the width of the panel, as a hardware panel's lip carries its smaller switches.
+  They are the synth's own faceplate colour (`theme.panel`, `panel2`), or the outline drawing's paper, passed as
+  `--rail-face` and `--rail-face2`, and **print in its legend colour at full strength** (`--rail-print`): `stripInk()`
+  takes the case ink toward black or white only where it would not reach 4.5:1 on some part of the strip, a lit switch's
+  wash included, and on a mid-toned plate turns the wash (`--rail-wash`) away from the print and drops the head's lift
+  (`--rail-lift`), and `strip-ink.test.ts` holds every synth to that. Every switch has a lamp and a wash behind it while it
+  is on, and says so to a screen reader (`aria-pressed`), so nothing rests on colour.
+  **The head** is how the panel is shown, one view at a time (`LookSwitches`): **Panel**, **In use**, **Signal** (only on a
+  synth with a routing), **Sensitive**, **Sections**. Choosing one puts the last off, and pressing the one that is on goes
+  back to Panel. The page keeps each as it did when they were switches of their own (`kys.dim` and `kys.heat`, the other
+  two not kept), and `lookOf()` reads them as one view, so a browser left with two on opens on the first of them.
+  `setLook` is the one way to change it, for the strip, the phone's menu and the tutor. **Live signal** beside them is its
+  own switch and stays as it is whatever view is chosen; turned on over Signal, it turns the panel face up. Then Undo and
+  Redo, Inspect, the tour and help. The head's tips open below it, over the panel (`TipSide`, t-279).
+  **The foot** is how the panel is drawn (Hardware or Outline; Layout, on a synth with a layout of its own (below): Modular
+  or Long, or Compact or Full; and on a panel printed in another language, its Labels in that language or English,
+  `kys.english`, kept in this browser), the magnifier and Hover help (the card that pops up when you point at a control;
+  `kys.tips`), the zoom (not over Signal, which is at no zoom) and Find a control.
+  **Each strip is one line at every width** (`useStripFit`): it is measured, not given breakpoints, since it is as wide as
+  the panel and not the screen (and not a container query, which would make it the containing block of its fixed tooltips).
+  It takes the first step that fits, written on it as `data-step`. The head loses the word Look and says Live, then packs
+  closer, then puts the views in one Look menu. The foot loses its settings' names, the magnifier becoming one switch that
+  goes 2×, 3×, off, and Hover help another, then all of them go into one **Display** menu.
+  On a phone (`PHONE_QUERY`, under 640 px; t-286) both menus are always used ("Look at the panel", `RailMenu`; "Display
+  settings", `PlayerSettings` with `mode="menu"`) and the search takes a line of its own. The menus' items are drawn only
+  while open, so nothing is on the page twice, and into the full-screen player while it is full screen (the body is not
+  drawn then).
+- **In use** and **Live signal** (`f-live-panel` t-150) are the patch's signal on the panel's face.
+  **In use** is the sound map's dimming of what the patch does not use (Dim unused until t-454; still `kys.dim`, kept
+  in the account). **Live signal** lights each part the patch uses over its
   controls as signal goes through it, with or without the dimming. It shows nothing until there is sound, so its tip says to play the Piano or a MIDI keyboard, or start a
   Sequencer pattern. It is offered wherever the synth has a routing
   (`getSynthRouting()`) and is kept in this browser (`kys.live`). Its glow (`LiveLayer`, `components/app/panel/live-layer.tsx`) is the
@@ -337,10 +348,9 @@ icons` (the toggles' icons and LEDs without their words, which stay in their too
   pins; never a patch cable, which the face already draws, so a modular has none. `LiveLayer`'s loop writes
   each line's `--a` (the brightest of its edges' and pins' `routingActivity()` levels) and the dashes' `--run`,
   which it leaves at 0 under reduced motion: the lines show, and do not move. Kept as `kys.live` = `"flow"`.
-  The foot's LEDs light in a sweep when the page loads (not with reduced motion). The search is at
-  the foot's right as an amber readout, and `/` outside a field puts the cursor in it. Under the
-  foot's right end, while cables are plugged, a key in the same faceplate colours and print
-  (`.kys-panel-key`) floats as a part of the synth: **Unplug all cables**, or **Remove all pins** on
+  The search is at the foot's right as an amber readout, and `/` outside a field puts the cursor in it. Under the
+  foot, while cables are plugged, a key in the same faceplate colours and print (`.kys-panel-key`) floats as a part of
+  the synth, at its left end from `lg` up, clear of the lesson's tab: **Unplug all cables**, or **Remove all pins** on
   a pin matrix (`synthDef.matrix`). At the head's right, before the tour, **Undo** and **Redo**
   take back and put back the last 20 changes to the panel's controls and cables (`usePanelHistory`
   over `lib/app/synths/lib/history.ts`): every change goes through the page's `patch`, which the
@@ -394,14 +404,13 @@ icons` (the toggles' icons and LEDs without their words, which stay in their too
   reads as "wait". The synth arriving is a load too, from the Default patch: it waits `ARRIVE_MS`
   on it, and the stored panel landing meanwhile carries the glide on.
   Choosing another synth turns the instrument on a turntable (`ViewTransition`, transition type
-  `synth-change`, `.kys-panel-turn`): the old turns away edge-on, the new turns in. The rails'
+  `synth-change`, `.kys-panel-turn`): the old turns away edge-on, the new turns in. The strips'
   shadows are `box-shadow`s, not filters, and they set their own `--rail-*` variables rather than
-  the player's, because their tooltips are inside them. The foot's height (`RAIL_H`) is counted in
-  the room the panel is fitted to; the head is above the scroller, so it is counted already. The
-  tutor stays in the row over the panel. Harmonics is in the deck, beside the scope it extends.
-- **Diagram turns the panel over** (`f-routing-view` t-142, `routing-view.tsx`; Signal routing until t-279, and
-  "Signal diagram" in full, its tooltip and accessible name): the first toggle in the head rail's Signal group, at every width, for a synth with a routing (`getSynthRouting`, see
-  [`synths.md`](./synths.md#signal-routing)); a synth without one has no toggle. Its back is a diagram of the
+  the player's, because their tooltips are inside them.
+- **Signal turns the panel over** (`f-routing-view` t-142, `routing-view.tsx`; Signal routing, then Diagram, until
+  t-454): one of the head strip's views, at every width, for a synth with a routing (`getSynthRouting`, see
+  [`synths.md`](./synths.md#signal-routing)); a synth without one has no such view. In the frame its back fills the
+  stage and scrolls in it. Its back is a diagram of the
   synth's blocks, laid out by `layoutRouting()`
   (`lib/app/synths/lib/routing-layout.ts`): left to right, the audio band (sources, mixer, filter, amplifier,
   output) on a straight line, and pitch, modulation and contours in the band beneath, each a column left of what
@@ -440,9 +449,8 @@ icons` (the toggles' icons and LEDs without their words, which stay in their too
   glow shares. It is drawn from `sess` (the panel as shown, glides and undos included) and the mod wheel, so it
   follows the panel while it shows. The panel stays laid out underneath (`.is-away`, `inert`), so its fit and
   scroll are kept for the flip back. Whatever works on the panel itself turns it face up again as it comes
-  on: a find (a new one too), a lesson step, the tour, Explain sections or the Inspector (its card, or its sheet
-  under `lg`). Turning one off does not, nor does Undo, which the view follows, nor Signal or Sensitive, which
-  point at nothing and come from stored settings that can land after the view is open. The flip is a view transition (transition type `routing-flip`,
+  on: a find (a new one too), a lesson step, the tour, another view or the Inspector (its card, or its sheet
+  under `lg`). Turning one off does not, nor does Undo, which the view follows. The flip is a view transition (transition type `routing-flip`,
   `.kys-panel-flip`, nested in the instrument's): only the snapshots turn, so nothing that holds the panel takes
   a transform; with reduced motion, or no view transitions, it swaps. Under `lg` the diagram keeps a readable
   size (`min-width: 900px`) and scrolls sideways in its own scroller.
@@ -454,7 +462,7 @@ icons` (the toggles' icons and LEDs without their words, which stay in their too
   and returns focus to the block; a press elsewhere closes it. Choosing a control or jack finds it on the panel
   (`findStore`) and turns the panel face up, through the page's flip rather than the find (the page marks the find
   seen, so its check does not turn the view off first), so a control already found turns it over too; focus
-  goes to the Diagram switch. A Radix popover, not portalled, so it comes into full screen with the panel.
+  goes to the Signal switch. A Radix popover, not portalled, so it comes into full screen with the panel.
   Above the list, a picture of where the block sits (t-147): the faceplate under the view reused through
   `<use href="#kysPanelAll">` (`PANEL_ALL_ID`), so it is the panel at its current values, cables and design with
   no second render, cropped by `panelCrops()` (`lib/routing.ts`) and lit in the module's colour, the rest of the
@@ -505,28 +513,18 @@ icons` (the toggles' icons and LEDs without their words, which stay in their too
   screen. The info cards and the tour are rendered inside the player so they still show there.
   The stage, not the player, isolates its stacking, so they still stack over the page's bottom
   nav, and they read the player's dark roles.
-- **Under the panel, on the stage,** is the title row, as under a video: the loaded sound ("Patch:" and its
-  name on one line in the panel's label face, `.kys-sound-title`; chosen in the Play deck's bar, t-279), its marks, the save actions (Save a copy…, with a tooltip on what it keeps) and Unplug
-  all. The sound's "In
-  the style of…" and blurb run the whole width under both, as a video's description is under its
-  title.
-- **The piano is out by default on a tall screen** (`min-height: 900px`) and put away on a short
-  one, until the Piano button says otherwise (stored as `kys.deck`). Harmonics show in the deck
-  with the piano put away. **In the light theme the stage is light** (the player's tokens follow
-  the theme; the faceplate keeps its own colours). **MIDI** is one button in the bar, opening a
-  dialog with the status, Connect / Try again / Stop, and how to connect a keyboard.
+- **Under `lg`, under the panel, is the title row**, as under a video: the loaded sound ("Patch:" and its name on one
+  line, `.kys-sound-title`), its marks and the save actions, then its ref and blurb. From `lg` up the name and marks are
+  in the bar, the actions are the header's Save and Share, and the words are About this patch, in the About menu.
+- **In the light theme the stage is light** (the player's tokens follow the theme; the faceplate keeps its own
+  colours). **MIDI** is one button in the bar, opening a dialog with the status, Connect / Try again / Stop, and how to
+  connect a keyboard.
 - **On a phone** the bar's buttons wrap rather than scroll, with their words, at 44px on a touch
-  screen; the head rail's layers, and its right-hand end (Undo and Redo, the inspector, Sections, the tour), wrap as the rail narrows; below `md` the foot rail's search takes a line of its
-  own under the settings; the wordmark hides below `md`. The strip over the keys scrolls them by a drag the page handles, so a
-  mouse drags it too. **Full screen** lifts the panel's 1560px cap (`--kys-fit-max`), so it takes
-  the screen's width. The step the panel is at is not repeated here: the
+  screen; the wordmark hides below `md`. The strip over the keys scrolls them by a drag the page handles, so a
+  mouse drags it too. **Full screen** from `lg` up is the same frame at the screen's size. The step the panel is at is not repeated here: the
   chapters and the card show it. The description is of the sound on
   the panel. It does not show a library sound's words under one of the user's own sounds, or a
   shared sound, that has no lesson of its own.
-- **From `lg` up the dock is pinned to the screen** (t-74): the Sound Design strip, the bar and
-  the piano sit at the bottom, and the panel is fitted to the height left above them. Nothing
-  opens beside the player any more, so the panel never refits while you use it. (t-70's tab strip
-  and pushing drawer, and its `kys.side`, are gone.)
 - **The lesson card floats over the panel** (`lesson-card.tsx`), opened from a chapter: one
   section of the lesson, its moves numbered ①②③ on the card and on the panel (`badgeStore`). It
   does not block the panel, since it tells you to turn the knobs under it. It can be dragged by its
@@ -540,22 +538,22 @@ icons` (the toggles' icons and LEDs without their words, which stay in their too
   since t-298). Dragged or docked with ⇆, it stays where it is put until closed. Turning the panel over to the Diagram
   closes it, whatever it shows (t-205). Showing the lesson, its header is a strip of the faceplate (the face roles
   above) and the card sits in a desk-tone bezel, opaque, so it lifts off a panel of its own colour (t-201). Docked, it
-  stands above the dock and, with a pointer, above the Sound Design drawer while that is open: the drawer
-  stands on the dock outside its height, so the page measures it into `--kys-strip-h` as it slides,
-  and the card rises with it (t-174). The inspector
-  (Inspect) and the effects rack (Effects, in the bar) open in the same card, so there is one card
-  at a time; below `lg` the rack stays under the keyboard. As the Inspector the card keeps off what it explains
+  stands above the deck (`--kys-dock-h`, which the page writes), the open strip and tray included. The inspector
+  (Inspect) opens in the same card, so there is one card at a time. As the Inspector the card keeps off what it explains
   (t-369): the section of the control, jack or cable's jacks being inspected (or a box round one outside every section,
   or the section or mark itself) is drawn unseen by `InspectTargetLayer` (`data-inspect-target`), and when the docked
   card is over it, the card crosses to the other side if it would be over less of it there (`crossesOver`). It does not
   follow the pointer: it stays put until the subject comes under it, measures only once the subject has stayed the
   same for `INSPECT_DWELL_MS` (so a pointer crossing the panel does not send it about), and never moves while the
   pointer is on it. Dragged or docked with ⇆, it stays where it is put, as for a lesson.
-- **The tutor slides in over the panel** (`TutorDrawer`, `drawers.tsx`) rather than pushing the
-  player narrower. It is rendered all the time, the drawer `hidden` while closed, so an answer
-  streams on and a closed one is out of the accessibility tree. Ask AI, the drawer's ✕ and Escape
-  inside it close it; the last two hand focus back to Ask AI. Asking the tutor from the library
-  opens it. Below `lg` none of this is drawn and the bottom sheets (below) are used instead.
+- **The library's drawer and the tutor's stand at the sides of the stage** (`SoundsDrawer`, `TutorDrawer`), between the
+  header and the deck, and the panel refits beside them (`data-left`, `data-right` on the stage, t-456). The tutor's is
+  rendered all the time, `hidden` while closed, so an answer streams on and a closed one is out of the accessibility
+  tree. Ask the tutor, the drawer's ✕ and Escape inside it close it; the last two hand focus back to the button. Asking
+  the tutor from the library opens it. Below `lg` none of this is drawn and the bottom sheets (below) are used instead.
+- **The tour stands over the deck** from `lg` up, its words scrolling in it, and the panel gives it the rest of its
+  height, so what a stop lights is never under it. On a window over 820 px tall it stands above the bar, so Play is in
+  reach to hear a stop by.
 
 ## On phones and tablets
 
@@ -565,21 +563,17 @@ controls, a view of this same page's state, with the full panel one tap away. Wh
 the note below gives way to a bar leading back to it. `f-phone-and-tablet` t-65 made the panel and keyboard work on
 touch:
 
-- **The panel fits the page by default, at every width.** There is no minimum width any more. The
-  zoom on the panel's foot rail (−, a readout reading Fit or the size, +; t-209) draws the panel at 90% of the fitted width, or up from it in tenths to
+- **Under `lg` the panel is fitted as it was before the frame** (from `lg` up see `panel-fit.ts` above). The
+  zoom on the panel's foot strip (−, a readout reading Fit or the size, +; t-209) draws the panel at 90% of the fitted width, or up from it in tenths to
   200%, inside its
   horizontal scroller, and keeps the middle of the view in the middle. The panel is drawn bigger,
   not magnified, so every control still works, and a drag on bare panel scrolls the page. Only the
   controls themselves are `touch-action: none`. The magnifier lens is a separate control and is
-  kept. A synth with its own layout is capped at a width that fits the height left between the
-  header and the dock, but never below 1100 px (or the page's width): a tall panel such as the
-  2600 is drawn at a working size and the page scrolls, rather than shrinking it to fit. On a screen under 1100 px (a phone, a tablet
+  kept. On a screen under `lg` (a phone, a tablet
   held upright, a narrow window) the fitted panel is drawn no narrower than `--kys-fit-min` (1600 px), or than fills
-  the screen's height if that is less, and is swiped or scrolled sideways (t-285, t-287); a landscape tablet and a
-  desktop fit as before. On a phone the bar's tools are one row, each an icon over a short caption (`.kys-bar-tools`),
+  the screen's height if that is less, and is swiped or scrolled sideways (t-285, t-287). On a phone the bar's tools are one row, each an icon over a short caption (`.kys-bar-tools`),
   and an open sequencer keeps a 760 px working width, its rack's face scrolling sideways between the ears, sixteen
-  steps to a row (t-287). From
-  `lg` up the header over the panel is one row that never wraps.
+  steps to a row (t-287).
 - **Under 1024 px a note sits above the panel.** It tells a tablet held upright (portrait, at
   least 600 px wide, with a touch screen) to turn sideways. Anything else under 1024 px is told the panel is made for a
   landscape tablet or a bigger screen. It is a notice, not a block. OK hides it for good in that
@@ -655,13 +649,14 @@ when the page comes back to the synth in `kys.synth`; one chosen over another op
 | `kys.tips`             | Info cards on                                                                                                                                                                                                                                                      |
 | `kys.fx`, `kys.fxOpen` | The effects rack and whether it is unfolded. Set by each patch chosen: its own effects, or off (t-302, `sequencer.md`)                                                                                                                                             |
 | `kys.midi`             | Reconnect MIDI on the next visit                                                                                                                                                                                                                                   |
-| `kys.dim`, `kys.heat`  | Dim unused (the sound map's "Dim unused parts") and "Show sensitive controls"                                                                                                                                                                                      |
+| `kys.dim`, `kys.heat`  | The views In use and Sensitive, each on or off (`lookOf()` reads them as one)                                                                                                                                                                                      |
 | `kys.live`             | Live signal is on (`true`; a `"flow"` kept before t-279 reads as on too) (`f-live-panel`). In this browser only, never kept in the account                                                                                                                         |
-| `kys.harm`             | The harmonics strip under the panel                                                                                                                                                                                                                                |
+| `kys.harm`             | The harmonics strip under the panel, under `lg`                                                                                                                                                                                                                    |
 | `kys.picker`           | How the synth picker lists synths: only the choices changed from the site's (`PickerPrefs`, [`synth-picker.md`](./synth-picker.md))                                                                                                                                |
 | `kys.english`          | A panel printed in another language (the Polivoks) is shown in English: the foot rail's Labels. In this browser only, never kept in the account                                                                                                                    |
 | `kys.rotateSeen`       | The small-screen note above the panel has been put away                                                                                                                                                                                                            |
-| `kys.deck`             | The Piano button's choice: out, put away, or `null` for the screen's default                                                                                                                                                                                       |
+| `kys.deck`             | The Piano button's choice until t-455. Read for a browser with no `kys.tray`                                                                                                                                                                                       |
+| `kys.tray`             | What the Play deck's tray holds from `lg` up: `keys`, `sequencer`, `effects`, `scope` or `none`. In this browser only                                                                                                                                              |
 | `kys.cardSide`         | Which side of the panel the lesson card docks on from `lg` up (`left` or `right`)                                                                                                                                                                                  |
 | `kys.settingsBy`       | Who was signed in when the settings were last changed (`null` for no one), so another user's are not filled into an account                                                                                                                                        |
 | `kys.settingsAt`       | When the settings were last changed (ms), weighed against the account's copy                                                                                                                                                                                       |
