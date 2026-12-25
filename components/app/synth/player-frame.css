@@ -327,6 +327,19 @@
   .kys-framed .kys-player-stage[data-lesson] .kys-stage-notes {
     margin-right: 0;
   }
+  /* The ring round what a step moves is as wide on the screen whatever size the panel is drawn at. Not the thin ones,
+     round a matrix's holes. */
+  .kys-framed .kys-pulse:not([data-thin]) > :is(.kys-mark-rim, .kys-mark-line) {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 3px;
+  }
+  .kys-framed .kys-pulse:not([data-thin]) > .kys-mark-rim {
+    stroke-width: 6px;
+  }
+  /* A lesson's rings stay for as long as the step does, so they hold still. */
+  .kys-framed .kys-player-stage[data-lesson] .kys-pulse[data-mark] {
+    animation: none;
+  }
   .kys-framed .kys-instrument {
     display: flex;
     flex: 0 1 auto;

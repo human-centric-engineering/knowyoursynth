@@ -1252,7 +1252,6 @@ svg .kys-hit:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kys-card,
   .kys-sounds-pop,
   .kys-tip,
   .kys-play.is-playing {
@@ -1335,6 +1334,12 @@ svg .kys-hit:focus-visible {
     0 0 0 1px var(--kys-line),
     var(--kys-float);
   animation: kys-fade 0.18s ease-out;
+}
+/* After the rule above, which would win over it from any earlier place. */
+@media (prefers-reduced-motion: reduce) {
+  .kys-card {
+    animation: none;
+  }
 }
 /* With no foot (the inspector), the body stops short of the sizing grip, so the grip is not over the foot of its
    scrollbar. */

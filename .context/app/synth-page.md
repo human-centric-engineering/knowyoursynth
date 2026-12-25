@@ -552,6 +552,16 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
 - **The card's list says each move once.** A step's `why` repeats its moves as lines of its own (`lesson-writer.ts`).
   `stepNotes` puts what such a line says of a control under that control's name and value in the list, and takes out
   "Listen for". A line that does not name one of the step's own controls and its value stays in the text as written.
+- **A step marks its part of the panel and dims the rest** (t-458; `components/app/panel/lesson-focus.ts` works it out,
+  `layers.tsx` draws it). Each control and jack the step moves is ringed (`MarkCircle`, `MarkRect`, `data-mark` with its
+  id) and carries the number of its line in the card (`LessonBadges`, over the cables, the same size on the screen on
+  every panel). `placeBadges` stands a number on its ring's edge, clear of the other numbers and parts. The cable the
+  step plugs is outlined (`lessonCablesStore`) and the others fade; a pin has its hole ringed. `LessonDim` veils the
+  panel outside the step's sections (`lessonAreaStore`), cut round any marked part that reaches past them. The veil is
+  half dark at most, and less where some of the panel's print would fall under 3:1 (`veilDepth`: the CRAVE's is 0.38).
+  Nothing is dimmed for step 0, the finished patch or a step that moves nothing, nor while a view, the search or the
+  tutor's walkthrough is marking the panel (`useLessonDims`). The rings hold still while the strip is up, and with
+  reduced motion nothing here moves.
 - Turning the panel over to the Diagram closes the card, whatever it shows (t-205). Showing the lesson, its header is a
   strip of the faceplate (the face roles above, t-201). The inspector (Inspect) opens in the same card, so there is one
   card at a time.

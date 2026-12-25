@@ -60,6 +60,7 @@ import {
   focusStore,
   highlightStore,
   lessonAreaStore,
+  lessonCablesStore,
   moveStore,
   useStore,
 } from '@/components/app/synth/stores';
@@ -252,6 +253,12 @@ export function LessonCard({
     lessonAreaStore.set(areaKey ? areaKey.split('|') : []);
   }, [areaKey]);
   useEffect(() => () => lessonAreaStore.set([]), []);
+  const cableKey =
+    section === 'build' ? (current?.cables ?? []).map(([a, b]) => `${a}>${b}`).join('|') : '';
+  useEffect(() => {
+    lessonCablesStore.set(cableKey ? cableKey.split('|') : []);
+  }, [cableKey]);
+  useEffect(() => () => lessonCablesStore.set([]), []);
 
   // A width the card has been given is the column's when it is docked: the room is told, and gives it as far as the
   // panel can spare it (`--kys-card-w` in `player-frame.css`).

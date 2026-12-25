@@ -1102,16 +1102,35 @@ export function MarkCircle({
   cy,
   r,
   w = 4,
+  of,
 }: {
   cx: number;
   cy: number;
   r: number;
   w?: number;
+  /** The id of the control or jack it is round (`data-mark`). */
+  of?: string;
 }) {
   return (
-    <g className="kys-pulse" pointerEvents="none">
-      <circle cx={cx} cy={cy} r={r} fill="none" stroke={MARK_INK} strokeWidth={w + 4} />
-      <circle cx={cx} cy={cy} r={r} fill="none" stroke={MARK} strokeWidth={w} />
+    <g className="kys-pulse" data-mark={of} data-thin={w < 4 || undefined} pointerEvents="none">
+      <circle
+        className="kys-mark-rim"
+        cx={cx}
+        cy={cy}
+        r={r}
+        fill="none"
+        stroke={MARK_INK}
+        strokeWidth={w + 4}
+      />
+      <circle
+        className="kys-mark-line"
+        cx={cx}
+        cy={cy}
+        r={r}
+        fill="none"
+        stroke={MARK}
+        strokeWidth={w}
+      />
     </g>
   );
 }
@@ -1119,6 +1138,7 @@ export function MarkCircle({
 /** The same mark round a part that is not round. */
 export function MarkRect({
   w = 4,
+  of,
   ...box
 }: {
   x: number;
@@ -1127,11 +1147,12 @@ export function MarkRect({
   height: number;
   rx: string;
   w?: number;
+  of?: string;
 }) {
   return (
-    <g className="kys-pulse" pointerEvents="none">
-      <rect {...box} fill="none" stroke={MARK_INK} strokeWidth={w + 4} />
-      <rect {...box} fill="none" stroke={MARK} strokeWidth={w} />
+    <g className="kys-pulse" data-mark={of} data-thin={w < 4 || undefined} pointerEvents="none">
+      <rect className="kys-mark-rim" {...box} fill="none" stroke={MARK_INK} strokeWidth={w + 4} />
+      <rect className="kys-mark-line" {...box} fill="none" stroke={MARK} strokeWidth={w} />
     </g>
   );
 }
@@ -1173,7 +1194,14 @@ export const MenuRow = memo(function MenuRow({
   return (
     <g>
       {hl && (
-        <MarkRect x={left - 3} y={c.y - c.h / 2 - 2} width={c.w + 6} height={c.h + 4} rx="4" />
+        <MarkRect
+          of={c.id}
+          x={left - 3}
+          y={c.y - c.h / 2 - 2}
+          width={c.w + 6}
+          height={c.h + 4}
+          rx="4"
+        />
       )}
       <text
         x={left + 8}
@@ -1518,6 +1546,7 @@ export const Select = memo(function Select({
             )}
             {hl && (
               <MarkRect
+                of={c.id}
                 x={ox - c.w / 2 - 8}
                 y={oy - c.h / 2 - 8}
                 width={c.w + 16}
@@ -1642,7 +1671,7 @@ function MatrixPoints({
         const on = typeof amount === 'number' && amount !== 0;
         return (
           <g key={String(o.v)}>
-            {hl && <MarkCircle cx={ox} cy={oy} r={r + 6} w={3} />}
+            {hl && <MarkCircle of={c.id} cx={ox} cy={oy} r={r + 6} w={3} />}
             {chosen && (
               <circle
                 className="kys-blink"
@@ -1804,6 +1833,7 @@ function SprungLever({
     <g>
       {hl && (
         <MarkRect
+          of={c.id}
           x={h ? x - len - r - 8 : x - r - 8}
           y={h ? y - r - 8 : y - len - r - 8}
           width={h ? 2 * (len + r + 8) : 2 * (r + 8)}
@@ -2065,7 +2095,7 @@ function Highlight({ c, r }: { c: Control; r: number }) {
   return (
     <g pointerEvents="none">
       <circle cx={c.x} cy={c.y} r={r} fill={MARK} opacity="0.16" />
-      <MarkCircle cx={c.x} cy={c.y} r={r} />
+      <MarkCircle of={c.id} cx={c.x} cy={c.y} r={r} />
     </g>
   );
 }
@@ -3410,7 +3440,18 @@ export const Switch = memo(function Switch({
         extentTop={h / 2 + 9}
         extentBottom={c.labelPos === 'bottom' ? h / 2 + 4 : w / 2 + 8}
       />
-      <Highlight c={c} r={Math.max(Math.max(w, h) * 0.78, reach + 6)} />
+      {c.type === 'toggle' ? (
+        <Highlight c={c} r={Math.max(Math.max(w, h) * 0.78, reach + 6)} />
+      ) : (
+        <BoxHighlight
+          id={c.id}
+          x={x - w / 2 - 9}
+          y={y - h / 2 - 9}
+          width={w + 18}
+          height={h + 18}
+          rx="11"
+        />
+      )}
       {body}
       {ghost}
       <rect
@@ -3613,7 +3654,7 @@ export const Fader = memo(function Fader({
         extentTop={vert ? len / 2 + 16 : 18}
         extentBottom={vert ? len / 2 + 14 : 18}
       />
-      <FaderHighlight c={c} r={hl} />
+      <BoxHighlight id={c.id} {...hl} rx="16" />
       <g stroke={ctx.ink} strokeWidth="2.2" strokeLinecap="round" opacity={ctx.outline ? 0.8 : 0.9}>
         {ticks}
       </g>
@@ -3768,19 +3809,23 @@ export const Fader = memo(function Fader({
   );
 });
 
-function FaderHighlight({
-  c,
-  r,
+function BoxHighlight({
+  id,
+  ...box
 }: {
-  c: FaderControl;
-  r: { x: number; y: number; width: number; height: number };
+  id: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  rx: string;
 }) {
-  const on = useStore(litStore, (ids) => ids.includes(c.id));
+  const on = useStore(litStore, (ids) => ids.includes(id));
   if (!on) return null;
   return (
     <g pointerEvents="none">
-      <rect {...r} rx="16" fill={MARK} opacity="0.16" />
-      <MarkRect {...r} rx="16" />
+      <rect {...box} fill={MARK} opacity="0.16" />
+      <MarkRect of={id} {...box} />
     </g>
   );
 }
@@ -3850,7 +3895,7 @@ export const Jack = memo(function Jack({
           ctx={ctx}
         />
       )}
-      {hl && <MarkCircle cx={j.x} cy={j.y} r={r * 1.7} />}
+      {hl && <MarkCircle of={j.id} cx={j.x} cy={j.y} r={r * 1.7} />}
       {ctx.outline ? (
         <g stroke={INK} fill={PAPER} strokeWidth="1.8">
           <polygon points={hex} />
@@ -3948,6 +3993,8 @@ export interface CableProps {
   onRemove?: (e: MouseEvent<SVGElement>) => void;
   ghost?: boolean;
   active?: boolean;
+  /** The open lesson step plugs it: outlined as a ring is (`MarkCircle`). */
+  marked?: boolean;
   faded?: boolean;
   hover?: CableHandlers | null;
   plugs?: [CableHandlers, CableHandlers] | null;
@@ -4102,6 +4149,7 @@ export function Cable({
   onRemove,
   ghost,
   active,
+  marked,
   faded,
   hover,
   plugs,
@@ -4127,6 +4175,12 @@ export function Cable({
       onClick={onRemove}
       {...(hover || {})}
     >
+      {marked && (
+        <g data-cable-mark="" fill="none" strokeLinecap="round">
+          <path d={d} stroke={MARK_INK} strokeWidth={22 * scale} />
+          <path d={d} stroke={MARK} strokeWidth={17 * scale} />
+        </g>
+      )}
       {active && (
         <path
           d={d}
@@ -4676,7 +4730,16 @@ export function Matrix({
     if (!lit.includes(r)) return;
     m.cols.forEach((cId, j) => {
       if (lit.includes(cId))
-        rings.push(<MarkCircle key={`h${i},${j}`} cx={hx(j)} cy={hy(i)} r={P * 0.55} w={3.5} />);
+        rings.push(
+          <MarkCircle
+            key={`h${i},${j}`}
+            of={`${r}>${cId}`}
+            cx={hx(j)}
+            cy={hy(i)}
+            r={P * 0.55}
+            w={3.5}
+          />
+        );
     });
   });
   const legends = [
@@ -4758,6 +4821,7 @@ function MatrixLegend({ j, w, h, on }: { j: JackDef; w: number; h: number; on: b
     <g>
       {on && (
         <MarkRect
+          of={j.id}
           x={j.x - w / 2 - 3}
           y={j.y - h / 2 - 3}
           width={w + 6}
