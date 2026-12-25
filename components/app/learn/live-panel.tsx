@@ -182,6 +182,8 @@ export function LivePanel({
               onWheel={onWheel}
               hold={hold}
               onHold={onHold}
+              // Nothing on this page hears the computer's keys.
+              typed={false}
               noteOn={keyOn}
               noteOff={keyOff}
             />

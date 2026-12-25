@@ -876,6 +876,30 @@ describe('SynthPage patch', () => {
     expect(button('Redo')).toBeDisabled();
   }, 10_000);
 
+  it('undoes at once with less movement chosen in Settings, on a device that asks for none (t-478)', async () => {
+    localStorage.setItem('kys.lessMovement', 'true');
+    page();
+    openSide('Inspect');
+    act(() =>
+      focusStore.set({
+        kind: 'cable',
+        id: 'j.lfoTri>j.cutCv',
+        from: 'j.lfoTri',
+        to: 'j.cutCv',
+        x: 0,
+        y: 0,
+        tip: false,
+      })
+    );
+    fireEvent.click(button('Plug it in'));
+    expect(button('Unplug all cables')).toBeTruthy();
+    fireEvent.click(button('Undo'));
+    expect(screen.queryByRole('button', { name: 'Unplug all cables' })).toBeNull();
+    expect(document.documentElement).toHaveAttribute('data-less-movement');
+    localStorage.removeItem('kys.lessMovement');
+    document.documentElement.removeAttribute('data-less-movement');
+  });
+
   it('undoes with ⌘Z and redoes with ⇧⌘Z or Ctrl+Y, but not from a field or with Alt, and at once with reduced motion', () => {
     vi.spyOn(window, 'matchMedia').mockImplementation(
       (query: string) =>

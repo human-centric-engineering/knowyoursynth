@@ -38,6 +38,8 @@ function toSettings(row: UserPreference | null): AccountSettings {
     // Checked on the way out: a value that is not one is read as none, so the site's choices apply.
     picker:
       row?.picker == null ? null : (StoredPickerPrefsSchema.safeParse(row.picker).data ?? null),
+    lessMovement: row?.lessMovement ?? null,
+    computerKeys: row?.computerKeys ?? null,
     updatedAt: row ? row.updatedAt.toISOString() : null,
     now: new Date().toISOString(),
   };
@@ -60,6 +62,8 @@ export async function updateSettings(
     ...(patch.harm !== undefined && { harm: patch.harm }),
     ...(patch.fx !== undefined && { fx: toJson(patch.fx) }),
     ...(patch.picker !== undefined && { picker: toJson(patch.picker) }),
+    ...(patch.lessMovement !== undefined && { lessMovement: patch.lessMovement }),
+    ...(patch.computerKeys !== undefined && { computerKeys: patch.computerKeys }),
   };
   const row = await prisma.userPreference.upsert({
     where: { userId },

@@ -24,7 +24,7 @@
 import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { comeBackTo } from '@/tests/helpers/synth-session';
-import { PanelChoices } from '@/components/app/account/panel-choices';
+import { PlayerParts } from '@/components/app/account/player-parts';
 import { SynthPage } from '@/components/app/synth/synth-page';
 import {
   ACCOUNT_WRITE_DELAY_MS,
@@ -33,6 +33,7 @@ import {
 } from '@/components/app/synth/account-storage';
 import { readStored } from '@/components/app/synth/storage';
 import { normalizeFx } from '@/lib/app/synths/audio/fx';
+import { lessMovement } from '@/components/app/ui/less-movement';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { loadSynthDef } from '@/lib/app/synths/defs/load';
 import type { CatalogueSound, CatalogueSynth, SynthDetail } from '@/lib/app/catalogue/read';
@@ -144,6 +145,8 @@ const NO_SETTINGS: KeptSettings = {
   harm: null,
   fx: null,
   picker: null,
+  lessMovement: null,
+  computerKeys: null,
   updatedAt: null,
 };
 const KEPT_AT = '2026-10-16T08:00:00.000Z';
@@ -582,6 +585,8 @@ describe('signed in, writing to the account', () => {
       harm: false,
       fx: null,
       picker: null,
+      lessMovement: null,
+      computerKeys: null,
       updatedAt: KEPT_AT,
     };
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
@@ -863,7 +868,7 @@ describe('the settings page and the player', () => {
   });
 
   it('shows in the player what was chosen in Settings, and sends hover help to the account', async () => {
-    const settings = render(<PanelChoices userId="user-1" />);
+    const settings = render(<PlayerParts userId="user-1" />);
     await settle();
     expect(inSettings()).toEqual({ tips: 'true', outline: 'false', magnifier: 'Off' });
     fireEvent.click(screen.getByRole('switch', { name: 'Hover help' }));
@@ -890,7 +895,7 @@ describe('the settings page and the player', () => {
     chooseInPlayer('Magnifier', '2×');
     player.unmount();
 
-    render(<PanelChoices userId="user-1" />);
+    render(<PlayerParts userId="user-1" />);
     await settle();
     expect(inSettings()).toEqual({ tips: 'false', outline: 'true', magnifier: '2×' });
   });
@@ -916,7 +921,7 @@ describe('the settings page and the player', () => {
     expect(settingsPatches()).toEqual([]);
 
     window.localStorage.clear();
-    render(<PanelChoices userId="user-1" />);
+    render(<PlayerParts userId="user-1" />);
     await settle();
     expect(inSettings()).toEqual({ tips: 'true', outline: 'false', magnifier: 'Off' });
     await change();
@@ -924,7 +929,7 @@ describe('the settings page and the player', () => {
   });
 
   it("drops its own older change still waiting to go, and keeps another person's out", async () => {
-    render(<PanelChoices userId="user-1" />);
+    render(<PlayerParts userId="user-1" />);
     await settle();
     const tips = screen.getByRole('switch', { name: 'Hover help' });
     fireEvent.click(tips);
@@ -938,6 +943,91 @@ describe('the settings page and the player', () => {
       fromAnotherTab('kys.tips', false);
     });
     expect(inSettings().tips).toBe('true');
+  });
+
+  it('plays no letter once the computer keyboard is off in Settings, and still the drawn keys and MIDI (t-478)', async () => {
+    const input = { id: 'k', name: 'Keystation', state: 'connected', onmidimessage: null };
+    const heard: { onmidimessage: ((e: unknown) => void) | null } = input;
+    Object.defineProperty(navigator, 'requestMIDIAccess', {
+      value: vi.fn().mockResolvedValue({
+        inputs: new Map([['k', input]]),
+        outputs: new Map(),
+        onstatechange: null,
+      }),
+      configurable: true,
+    });
+    const on = () =>
+      engine.send.mock.calls
+        .map((c) => c[0] as { type: string; n?: number })
+        .filter((m) => m.type === 'noteOn')
+        .map((m) => m.n);
+    const press = (key: string) => {
+      fireEvent.keyDown(document.body, { key, code: `Key${key.toUpperCase()}` });
+      fireEvent.keyUp(document.body, { key, code: `Key${key.toUpperCase()}` });
+    };
+    const drawn = (n: number) => screen.getAllByRole('button', { name: `Note ${n}` })[0];
+
+    const settings = render(<PlayerParts userId="user-1" />);
+    await settle();
+    fireEvent.click(screen.getByRole('switch', { name: 'Play from the computer keyboard' }));
+    settings.unmount();
+    expect(settingsPatches().map((c) => (c[1] as { body: unknown }).body)).toEqual([
+      { computerKeys: false },
+    ]);
+
+    storeLocal('kys.midi', true);
+    storeLocal('kys.tray', 'keys');
+    page();
+    await settle();
+    engine.send.mockClear();
+    press('a');
+    press('w');
+    expect(on()).toEqual([]);
+    expect(drawn(48)).not.toHaveTextContent('A');
+    // nor the octave
+    press('x');
+    fireEvent.pointerDown(drawn(48), { pointerId: 1 });
+    fireEvent.pointerUp(drawn(48), { pointerId: 1 });
+    expect(on()).toEqual([48]);
+    act(() => heard.onmidimessage?.({ data: new Uint8Array([0x90, 60, 100]), timeStamp: 0 }));
+    expect(on()).toEqual([48, 60]);
+
+    // On again in another tab: heard here straight away.
+    await act(async () => fromAnotherTab('kys.computerKeys', true));
+    press('a');
+    expect(on()).toEqual([48, 60, 48]);
+    // Off while one is held: it is let go.
+    fireEvent.keyDown(document.body, { key: 's', code: 'KeyS' });
+    engine.send.mockClear();
+    await act(async () => fromAnotherTab('kys.computerKeys', false));
+    expect(engine.send).toHaveBeenCalledWith(expect.objectContaining({ type: 'noteOff', n: 50 }));
+    Reflect.deleteProperty(navigator, 'requestMIDIAccess');
+  });
+
+  it('keeps still once less movement is on in Settings, and says so in Settings when the account has it (t-478)', async () => {
+    const settings = render(<PlayerParts userId="user-1" />);
+    await settle();
+    fireEvent.click(screen.getByRole('switch', { name: 'Less movement' }));
+    expect(lessMovement()).toBe(true);
+    settings.unmount();
+    expect(settingsPatches().map((c) => (c[1] as { body: unknown }).body)).toEqual([
+      { lessMovement: true },
+    ]);
+
+    // Another browser, with nothing kept: the account's.
+    window.localStorage.clear();
+    document.documentElement.removeAttribute('data-less-movement');
+    account.settings = { ...NO_SETTINGS, lessMovement: true, updatedAt: KEPT_AT };
+    const player = page();
+    await settle();
+    expect(document.documentElement).toHaveAttribute('data-less-movement');
+    expect(lessMovement()).toBe(true);
+    player.unmount();
+    render(<PlayerParts userId="user-1" />);
+    await settle();
+    expect(screen.getByRole('switch', { name: 'Less movement' })).toBeChecked();
+    fireEvent.click(screen.getByRole('switch', { name: 'Less movement' }));
+    expect(lessMovement()).toBe(false);
   });
 
   it('comes back to a synth with the drawing chosen since, but keeps one a link asked for', async () => {

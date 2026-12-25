@@ -3,8 +3,7 @@ import Link from 'next/link';
 
 import { DeleteLink } from '@/components/app/account/delete-link';
 import { LookChoice } from '@/components/app/account/look-choice';
-import { MidiChoice } from '@/components/app/account/midi-choice';
-import { PanelChoices } from '@/components/app/account/panel-choices';
+import { PlayerParts } from '@/components/app/account/player-parts';
 import { SettingsPart } from '@/components/app/account/settings-parts';
 import { Button } from '@/components/ui/button';
 import { panelSize } from '@/lib/app/synths/panel-size';
@@ -24,12 +23,7 @@ export function PlayerSettingsParts({ userId }: { userId: string }) {
       >
         <LookChoice pictured={PICTURED} size={panelSize(PICTURED)} />
       </SettingsPart>
-      <SettingsPart id="panel">
-        <PanelChoices userId={userId} />
-      </SettingsPart>
-      <SettingsPart id="playing">
-        <MidiChoice />
-      </SettingsPart>
+      <PlayerParts userId={userId} />
     </>
   );
 }

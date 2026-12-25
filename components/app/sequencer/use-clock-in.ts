@@ -15,9 +15,8 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { z } from 'zod';
 import type { Midi, MidiPortInfo, MidiStatus } from '@/components/app/synth/use-midi';
-import { STORAGE_KEYS, useStoredPref } from '@/components/app/synth/storage';
+import { useClockChoice } from '@/components/app/sequencer/midi-choices';
 import type { MidiOutEngine } from '@/components/app/sequencer/use-midi-out';
 import { audioClock } from '@/lib/app/midi/clock';
 import { createClockFollower, type ClockTransport } from '@/lib/app/midi/follow';
@@ -26,12 +25,6 @@ import type { SynthEvent, SynthMessage } from '@/lib/app/synths/audio/dsp-core';
 
 /** How often a clock gone quiet is looked for, in ms. */
 export const CHECK_MS = 100;
-
-const ClockChoiceSchema = z.object({
-  input: z.object({ id: z.string().min(1).max(256), name: z.string().max(256) }).nullable(),
-});
-type ClockChoice = z.infer<typeof ClockChoiceSchema>;
-const INTERNAL: ClockChoice = { input: null };
 
 /** What the sequencer tells the clock follower, and how it is driven. */
 export interface SequencerClock {
@@ -67,7 +60,7 @@ export function useClockIn({
   midi: Pick<Midi, 'status' | 'inputs' | 'listen'>;
   engine: MidiOutEngine | null;
 }): ClockIn {
-  const [choice, setChoice] = useStoredPref(STORAGE_KEYS.midiClock, ClockChoiceSchema, INTERNAL);
+  const [choice, setChoice] = useClockChoice();
   const source = choice.input;
   const id = source?.id ?? null;
   const connected = midi.status === 'on' && id !== null && midi.inputs.some((i) => i.id === id);

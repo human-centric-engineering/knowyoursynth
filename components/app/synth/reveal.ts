@@ -7,6 +7,7 @@
  * panel's own scroller (when it is zoomed) scrolls them into its width.
  */
 
+import { scrollMotion } from '@/components/app/ui/less-movement';
 import { controlMap, jackMap } from '@/lib/app/synths/lib/patch';
 import type { SynthDef } from '@/lib/app/synths/contract';
 
@@ -86,10 +87,10 @@ export function revealOnPanel(opts: {
   if (scroller) {
     const r = scroller.getBoundingClientRect();
     const dx = revealDelta(box.x, { start: r.left, end: Math.min(r.right, right) });
-    if (dx) scroller.scrollBy({ left: dx, behavior: 'smooth' });
+    if (dx) scroller.scrollBy({ left: dx, behavior: scrollMotion() });
   }
   const dy = revealDelta(box.y, { start: 0, end: sheetTop });
-  if (dy) window.scrollBy({ top: dy, behavior: 'smooth' });
+  if (dy) window.scrollBy({ top: dy, behavior: scrollMotion() });
 }
 
 /**
@@ -113,12 +114,5 @@ export function revealInScroller(opts: {
   if (!box) return;
   const left = revealDelta(box.x, { start: r.left, end: r.left + room.w });
   const top = revealDelta(box.y, { start: r.top, end: r.top + room.h });
-  if (left || top) scroller.scrollBy({ left, top, behavior: stepMotion() });
+  if (left || top) scroller.scrollBy({ left, top, behavior: scrollMotion() });
 }
-
-/** A smooth scroll, or a jump where the reader has asked for no motion. */
-const stepMotion = (): ScrollBehavior =>
-  typeof window.matchMedia === 'function' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ? 'instant'
-    : 'smooth';

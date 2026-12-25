@@ -14,6 +14,7 @@ import {
   useStore,
 } from '@/components/app/synth/stores';
 import type { ItemFocus } from '@/components/app/synth/stores';
+import { lessMovement } from '@/components/app/ui/less-movement';
 import { MotorDisc } from '@/components/app/panel/motor-disc';
 import { LAMP as ACCENT, MARK, MARK_INK } from '@/lib/app/synths/lib/palette';
 import { matrixClick } from '@/lib/app/synths/lib/matrix-points';
@@ -4043,12 +4044,6 @@ export function swingStep(s: Swing, rx: number, ry: number, len: number, dt: num
   return { px: s.px + vx * dt, py: s.py + vy * dt, vx, vy };
 }
 
-/** Whether the visitor asks for less motion: the panel's animations are then done at once. */
-export const reducedMotion = () =>
-  typeof window !== 'undefined' &&
-  typeof window.matchMedia === 'function' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 /**
  * How far a cable's belly is from where it hangs, while it swings: (0, 0) at rest, which is all a static render (a
  * shared image, a test) ever sees. It runs a frame loop only while there is a swing.
@@ -4083,7 +4078,7 @@ function useSwing(rx: number, ry: number, len: number, sag: number, drop: boolea
   const frame = useRef(0);
 
   useEffect(() => {
-    if (reducedMotion()) return;
+    if (lessMovement()) return;
     if (!body.current) {
       // A cable just plugged in carries on the swing of the one it replaces, jolted a little as its plug seats, or
       // with none to carry on, falls into place; one already there hangs still.
@@ -4258,7 +4253,7 @@ export function FallingCable({
     done.current = onDone;
   });
   useEffect(() => {
-    if (reducedMotion()) {
+    if (lessMovement()) {
       done.current();
       return undefined;
     }

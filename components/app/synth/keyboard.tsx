@@ -397,6 +397,8 @@ export interface KeyboardProps {
    * octave and Hold in a line of their own.
    */
   deck?: boolean | 'strip' | 'phone';
+  /** The computer's own keys play these, so each has its letter. Not where nothing hears them, or when they are switched off. */
+  typed?: boolean;
   /** Whether it has a Hold of its own. Not in the strip beside the arp's, which is the same one. */
   holds?: boolean;
 }
@@ -416,6 +418,7 @@ export function Keyboard({
   noteOn,
   noteOff,
   deck = false,
+  typed = true,
   holds = true,
 }: KeyboardProps) {
   const active = useStore(notesStore);
@@ -507,7 +510,7 @@ export function Keyboard({
       if (e.buttons && down.current.has(e.pointerId)) press(e.pointerId, n);
     },
   });
-  const qLabel = (n: number) => QWERTY_LABEL[n - (base + 12)];
+  const qLabel = (n: number) => (typed ? QWERTY_LABEL[n - (base + 12)] : undefined);
 
   const wheels = (
     <div
@@ -754,7 +757,7 @@ export function Keyboard({
                 Split at {noteName(split)}
               </span>
             ) : (
-              'Type, click or plug in a MIDI keyboard.'
+              `${typed ? 'Type, click' : 'Click'} or plug in a MIDI keyboard.`
             )}
           </p>
         </div>

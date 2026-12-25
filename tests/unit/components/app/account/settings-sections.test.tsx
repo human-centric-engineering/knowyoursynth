@@ -125,6 +125,98 @@ describe('MIDI keyboard', () => {
   });
 });
 
+describe('Clock (f-look-new-things t-478)', () => {
+  const tr8 = { id: 'tr8', name: 'TR-8', state: 'connected', onmidimessage: null };
+  const keys = { id: 'k', name: 'Keystation', state: 'connected', onmidimessage: null };
+  const td3 = { id: 'td3', name: 'TD-3', state: 'connected', send: vi.fn() };
+  const out = (over: object = {}) =>
+    localStorage.setItem(
+      'kys.midiOut',
+      JSON.stringify({ output: { id: 'td3', name: 'TD-3' }, channel: 1, plays: 'both', ...over })
+    );
+  const open = async (inputs = [tr8, keys]) => {
+    device(false);
+    localStorage.setItem('kys.midi', 'true');
+    Object.defineProperty(navigator, 'requestMIDIAccess', {
+      value: vi.fn().mockResolvedValue({
+        inputs: new Map(inputs.map((i) => [i.id, i])),
+        outputs: new Map([['td3', td3]]),
+        onstatechange: null,
+      }),
+      configurable: true,
+    });
+    await act(async () => {
+      parts();
+    });
+  };
+  const button = (name: string) => screen.getByRole('button', { name });
+  const now = () =>
+    ['Off', 'Follow', 'Send'].filter(
+      (n) =>
+        within(screen.getByRole('group', { name: 'Clock' }))
+          .getByRole('button', { name: n })
+          .getAttribute('aria-pressed') === 'true'
+    );
+  const clockButton = (name: string) =>
+    within(screen.getByRole('group', { name: 'Clock' })).getByRole('button', { name });
+  const kept = (key: string): unknown => JSON.parse(localStorage.getItem(key) ?? 'null');
+
+  it('offers only what can be done, and says what is missing', () => {
+    device(false);
+    parts();
+    expect(now()).toEqual(['Off']);
+    expect(clockButton('Follow')).toBeDisabled();
+    expect(clockButton('Send')).toBeDisabled();
+    expect(
+      screen.getByText(
+        'To follow, connect MIDI above first. To send, first choose a MIDI output in the sequencer.'
+      )
+    ).toBeInTheDocument();
+    expect(button('Connect MIDI')).toBeEnabled();
+  });
+
+  it('follows an input, any of several, and goes back to its own time', async () => {
+    await open();
+    fireEvent.click(clockButton('Follow'));
+    expect(now()).toEqual(['Follow']);
+    expect(kept('kys.midiClock')).toEqual({ input: { id: 'tr8', name: 'TR-8' } });
+    fireEvent.change(screen.getByRole('combobox', { name: 'Device to follow' }), {
+      target: { value: 'k' },
+    });
+    expect(kept('kys.midiClock')).toEqual({ input: { id: 'k', name: 'Keystation' } });
+    expect(screen.getByText(/^Following Keystation\./)).toBeInTheDocument();
+    fireEvent.click(clockButton('Off'));
+    expect(kept('kys.midiClock')).toEqual({ input: null });
+  });
+
+  it('sends to the output chosen in the sequencer, leaving the rest of that choice, and only one of the two', async () => {
+    out({ clock: ['another'] });
+    await open();
+    fireEvent.click(clockButton('Follow'));
+    fireEvent.click(clockButton('Send'));
+    expect(now()).toEqual(['Send']);
+    expect(screen.getByText('Sent to TD-3 while a pattern plays.')).toBeInTheDocument();
+    expect(kept('kys.midiClock')).toEqual({ input: null });
+    expect(kept('kys.midiOut')).toMatchObject({
+      channel: 1,
+      plays: 'both',
+      clock: ['another', 'td3'],
+    });
+    fireEvent.click(clockButton('Follow'));
+    expect(kept('kys.midiOut')).toMatchObject({ clock: ['another'] });
+  });
+
+  it('shows what the sequencer was left on, one unplugged since included', async () => {
+    localStorage.setItem('kys.midiClock', JSON.stringify({ input: { id: 'mpc', name: 'MPC' } }));
+    out({ clock: ['td3'], plays: 'synth' });
+    await open([]);
+    expect(now()).toEqual(['Follow']);
+    expect(screen.getByText(/^MPC is not connected/)).toBeInTheDocument();
+    // Synth only sends the output nothing.
+    expect(clockButton('Send')).toBeDisabled();
+  });
+});
+
 it('has a help note on every setting, and says which stay in this browser', () => {
   device(false);
   parts();
@@ -133,11 +225,14 @@ it('has a help note on every setting, and says which stay in this browser', () =
     'Hover help',
     'Draw panels as an outline',
     'Magnifier',
+    'Less movement',
+    'Play from the computer keyboard',
     'MIDI keyboard',
+    'Clock',
   ])
     expect(screen.getByRole('button', { name: `About ${name}` })).toBeInTheDocument();
-  // All but hover help, which goes with the account.
-  expect(screen.getAllByText('This browser only.')).toHaveLength(4);
+  // All but hover help, less movement and the computer keyboard, which go with the account.
+  expect(screen.getAllByText('This browser only.')).toHaveLength(5);
 });
 
 describe('Privacy and data', () => {

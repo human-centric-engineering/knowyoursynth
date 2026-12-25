@@ -20,6 +20,7 @@ import {
   tutorMarksStore,
   useStore,
 } from '@/components/app/synth/stores';
+import { scrollMotion } from '@/components/app/ui/less-movement';
 import type { ItemFocus, MapCellState } from '@/components/app/synth/stores';
 import { panelCells } from '@/lib/app/synths/lib/cells';
 import { moduleOf } from '@/lib/app/synths/lib/modules';
@@ -354,7 +355,7 @@ export function Locator({ def }: { def: SynthDef }) {
   useEffect(() => {
     // The page brings a walkthrough's stop into view itself, clear of the tutor.
     if (key && !guided && ref.current && ref.current.scrollIntoView)
-      ref.current.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      ref.current.scrollIntoView({ block: 'nearest', inline: 'center', behavior: scrollMotion() });
   }, [key, guided]);
   if (!t) return null;
   const { view } = def;

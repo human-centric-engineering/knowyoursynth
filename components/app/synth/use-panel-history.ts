@@ -48,6 +48,7 @@ import {
   type PanelHistory,
   type PanelSnap,
 } from '@/lib/app/synths/lib/history';
+import { lessMovement } from '@/components/app/ui/less-movement';
 import { glideMotion } from '@/components/app/synth/motion';
 import { defaultPatchState } from '@/lib/app/synths/default-patch';
 import { highlightStore, moveStore } from '@/components/app/synth/stores';
@@ -81,10 +82,6 @@ export const ARRIVE_MS = 350;
 
 /** Slow at either end, as a hand turns a knob. */
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-
-const reducedMotion = () =>
-  typeof window.matchMedia === 'function' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** What the hook needs of the page's session. */
 interface Panelled {
@@ -369,7 +366,7 @@ export function usePanelHistory<S extends Panelled>(
         if (prev.current) prev.current = { ...prev.current, snap: to };
         put(to.values, to.cables);
       };
-      if (reducedMotion()) {
+      if (lessMovement()) {
         done();
         return;
       }
@@ -403,7 +400,7 @@ export function usePanelHistory<S extends Panelled>(
     (fn: (s: S) => S, from: PanelSnap, moves: readonly StepMove[], onEnd?: () => void) => {
       finishShowing();
       onTakeOverRef.current?.();
-      if (reducedMotion() || moves.length === 0) {
+      if (lessMovement() || moves.length === 0) {
         setSess(marked(fn, 'change'));
         return false;
       }

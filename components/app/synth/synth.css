@@ -4457,6 +4457,10 @@ svg .kys-hit:focus-visible {
   }
 }
 /* Reduced motion: the line glows with the signal, without moving. */
+:root[data-less-movement] .kys-route-flow {
+  stroke-dasharray: none;
+  opacity: calc(var(--a) * 0.7);
+}
 @media (prefers-reduced-motion: reduce) {
   .kys-route-flow {
     animation: none;

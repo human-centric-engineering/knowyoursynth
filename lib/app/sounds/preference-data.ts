@@ -3,7 +3,7 @@
  * `/api/v1/me/panels/:synthId` take and return. Shapes only, with no database client, so the synth page checks with the
  * same schemas the routes do.
  *
- * They are the browser's `kys.tips`, `dim`, `heat`, `harm`, `fx`, `picker` and `kys.session.<id>`
+ * They are the browser's `kys.tips`, `dim`, `heat`, `harm`, `fx`, `picker`, `lessMovement`, `computerKeys` and `kys.session.<id>`
  * (`components/app/synth/storage.ts`), kept under the account, and when each synth was last played. Screen-only keys stay in the browser (D4).
  */
 import { z } from 'zod';
@@ -40,6 +40,9 @@ export const SettingsPatchSchema = z
     fx: RackFxSchema.optional(),
     /** How the synth picker lists synths: only the choices changed from the site's. `{}` follows the site. */
     picker: PickerPrefsSchema.optional(),
+    lessMovement: z.boolean().optional(),
+    /** The letters on the computer's keyboard play notes. */
+    computerKeys: z.boolean().optional(),
   })
   .strict()
   .refine((v) => Object.values(v).some((x) => x !== undefined), { message: 'Nothing to change' });
@@ -53,6 +56,8 @@ export interface AccountSettings {
   harm: boolean | null;
   fx: RackFx | null;
   picker: PickerPrefs | null;
+  lessMovement: boolean | null;
+  computerKeys: boolean | null;
   /** When they were last changed, or `null` when the account has none yet. */
   updatedAt: string | null;
   /** The server's time as it answered, so the page can weigh `updatedAt` against its own clock. */
@@ -67,12 +72,23 @@ export const AccountSettingsSchema = z.object({
   harm: z.boolean().nullable(),
   fx: RackFxSchema.nullable(),
   picker: PickerPrefsSchema.nullable(),
+  lessMovement: z.boolean().nullable(),
+  computerKeys: z.boolean().nullable(),
   updatedAt: z.iso.datetime().nullable(),
   now: z.iso.datetime(),
 });
 
 /** The settings the account keeps, in the order the page reads them. */
-export const SETTING_KEYS = ['tips', 'dim', 'heat', 'harm', 'fx', 'picker'] as const;
+export const SETTING_KEYS = [
+  'tips',
+  'dim',
+  'heat',
+  'harm',
+  'fx',
+  'picker',
+  'lessMovement',
+  'computerKeys',
+] as const;
 export type SettingKey = (typeof SETTING_KEYS)[number];
 
 /** More lesson steps than any sound has. */

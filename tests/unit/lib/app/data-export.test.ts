@@ -33,6 +33,7 @@ vi.mock('@/lib/db/client', () => ({
 }));
 
 import { prisma } from '@/lib/db/client';
+import { SETTING_KEYS } from '@/lib/app/sounds/preference-data';
 import { collectAppSubjectData } from '@/lib/app/data-export';
 
 const at = new Date('2026-10-16T10:00:00.000Z');
@@ -276,5 +277,22 @@ describe('collectAppSubjectData, synths asked to be modelled (f-synth-picker t-3
     expect(
       (vi.mocked(prisma.modelRequest.findMany).mock.lastCall![0] as { where: unknown }).where
     ).toEqual({ userId: 'user-1' });
+  });
+});
+
+describe('collectAppSubjectData, panels and settings', () => {
+  it('has when each synth was last played, and every setting the account keeps', async () => {
+    const panel = { synthId: 'model-d', lastPlayedAt: at, updatedAt: at };
+    vi.mocked(prisma.synthPreference.findMany).mockResolvedValue([panel] as never);
+    const data = await collectAppSubjectData({ userId: 'user-1', email: 'user@example.com' });
+    expect(Object.values(data)).toContainEqual([panel]);
+    expect(prisma.synthPreference.findMany).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        where: { userId: 'user-1' },
+        select: expect.objectContaining({ lastPlayedAt: true }) as unknown,
+      })
+    );
+    const asked = vi.mocked(prisma.userPreference.findMany).mock.lastCall?.[0]?.select ?? {};
+    expect(Object.keys(asked)).toEqual(expect.arrayContaining([...SETTING_KEYS]));
   });
 });

@@ -12,7 +12,6 @@ import type { KeyboardEvent, MouseEvent, PointerEvent } from 'react';
 import {
   Cable,
   FallingCable,
-  reducedMotion,
   Fader,
   INK,
   Jack,
@@ -30,6 +29,7 @@ import {
   StaticDecor,
   Switch,
 } from '@/components/app/panel/parts';
+import { lessMovement } from '@/components/app/ui/less-movement';
 import type { NotePress } from '@/components/app/panel/parts';
 import { tweenCables } from '@/lib/app/synths/lib/history';
 import type {
@@ -301,7 +301,7 @@ export function SynthPanel({
       from.filter((cb) => !has.has(cableKey(cb))).length +
       to.filter((cb) => !had.has(cableKey(cb))).length;
     const settling = performance.now() - openedAt.current < REPATCH_SETTLE_MS;
-    if (n <= 1 || !sameSynth || settling || reducedMotion()) {
+    if (n <= 1 || !sameSynth || settling || lessMovement()) {
       setDrawnCables(to);
       return undefined;
     }

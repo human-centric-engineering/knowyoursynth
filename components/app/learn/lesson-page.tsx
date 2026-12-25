@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useMemo, useState, type ReactNode } from 'react';
 
+import { lessMovement } from '@/components/app/ui/less-movement';
 import { LivePanel } from '@/components/app/learn/live-panel';
 import { vars } from '@/components/app/learn/lesson-controls';
 import { LESSON_PARTS, partHref } from '@/components/app/learn/lesson-parts';
@@ -183,9 +184,7 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
     const target = PART_ONE_CROPS.find((c) => cropIds(c).includes(ids[0]));
     if (target)
       document.getElementById(`crop-${target}`)?.scrollIntoView({
-        behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-          ? 'auto'
-          : 'smooth',
+        behavior: lessMovement() ? 'auto' : 'smooth',
         block: 'center',
       });
     highlightStore.set(ids);

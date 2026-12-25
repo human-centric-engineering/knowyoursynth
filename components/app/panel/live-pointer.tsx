@@ -26,7 +26,8 @@ import {
 import { moduleOf } from '@/lib/app/synths/lib/modules';
 import { settle } from '@/lib/app/synths/lib/routing-activity';
 import { meterStore } from '@/components/app/synth/stores';
-import { knobRim, reducedMotion } from '@/components/app/panel/parts';
+import { knobRim } from '@/components/app/panel/parts';
+import { useLessMovement } from '@/components/app/ui/less-movement';
 
 /** Nearer its control's own position than this share of the travel, a pointer is under the control's own and hidden. */
 const SAME = 0.01;
@@ -94,12 +95,12 @@ export function LivePointers({
     live.current = { pointers, values };
   });
   const any = pointers.length > 0;
+  const steady = useLessMovement();
   useEffect(() => {
     if (!any) return;
     // Each pointer's eased place, and what was last written to it: a write is skipped when nothing would change.
     const shown = new Map<string, number>();
     const written = new WeakMap<Element, string>();
-    const steady = reducedMotion();
     let last = performance.now();
     let frame = requestAnimationFrame(function tick(now) {
       const dt = now - last;
@@ -129,7 +130,7 @@ export function LivePointers({
       frame = requestAnimationFrame(tick);
     });
     return () => cancelAnimationFrame(frame);
-  }, [any]);
+  }, [any, steady]);
 
   if (!any) return null;
   // The loop alone sets a pointer's transform: written here too, React would put it back under the knob's own pointer

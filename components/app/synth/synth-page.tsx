@@ -280,6 +280,7 @@ import {
 } from '@/components/app/synth/storage';
 import type { Session, Zoom } from '@/components/app/synth/storage';
 import { usePlayed } from '@/components/app/synth/account-storage';
+import { lessMovement, scrollMotion } from '@/components/app/ui/less-movement';
 import { useAudible } from '@/components/app/synth/volume';
 import { useSettings } from '@/components/app/synth/settings';
 import {
@@ -368,7 +369,7 @@ const PLAY_HELP = [
   ],
   [
     'Computer keys',
-    'The middle row (A S D F G H J K L ;) plays the white keys and the row above (W E T Y U O P) the black ones, as the letters on the piano show. Z and X move down and up an octave. They play whatever is open over the bar.',
+    'The middle row (A S D F G H J K L ;) plays the white keys and the row above (W E T Y U O P) the black ones, as the letters on the piano show. Z and X move down and up an octave. They play whatever is open over the bar. Signed in, you can switch them off in Settings, under Playing and MIDI.',
   ],
   [
     'Octave, Hold and the mod wheel',
@@ -1089,6 +1090,7 @@ function Synth({
   const [scopeOpen, setScopeOpen] = useState(false);
   const settings = useSettings(userId);
   const [tipsOn, setTipsOn] = settings.tips;
+  const [computerKeys] = settings.computerKeys;
   const [dimOn, setDimOn] = settings.dim;
   // Signal on the panel's face (`f-live-panel` t-150, three buttons since t-279): Dim unused is the sound map's
   // "Dim unused parts", kept with the settings; Live signal is the live glow with the lines between the lit parts
@@ -1209,11 +1211,7 @@ function Synth({
     const keys = sess.cables.map((c) => `${c.from}>${c.to}`);
     const out = (key: string) =>
       patch((s) => ({ ...s, cables: s.cables.filter((c) => `${c.from}>${c.to}` !== key) }));
-    if (
-      keys.length < 2 ||
-      (typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-    ) {
+    if (keys.length < 2 || lessMovement()) {
       patch((s) => ({ ...s, cables: [] }));
       return;
     }
@@ -2428,6 +2426,12 @@ function Synth({
   const downKeysRef = useRef(new Map<string, number>());
   useEffect(() => {
     const downKeys = downKeysRef.current;
+    // Switched off in Settings (t-478): no letter is ours, and one held as it went off is let go.
+    if (!computerKeys) {
+      downKeys.forEach((n) => noteOff(n));
+      downKeys.clear();
+      return undefined;
+    }
     // Held keys are tracked by the physical key: its character can change between press and release (Shift turns
     // `;` into `:`), and a release that did not match would leave the note sounding.
     const physical = (e: KeyboardEvent) => e.code || e.key.toLowerCase();
@@ -2470,7 +2474,7 @@ function Synth({
       window.removeEventListener('keyup', ku);
       window.removeEventListener('blur', blur);
     };
-  }, [noteOn, noteOff, octave]);
+  }, [noteOn, noteOff, octave, computerKeys]);
 
   // ── actions ──
   const onChange = useCallback(
@@ -4282,6 +4286,7 @@ function Synth({
       hold={hold}
       onHold={setHoldMode}
       split={splitShown}
+      typed={computerKeys}
       noteOn={noteOn}
       noteOff={noteOff}
     />
@@ -5321,7 +5326,7 @@ function Synth({
           onClose={() => setLineageOpen(false)}
           onSelect={(id) => {
             choose({ kind: 'preset', id });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollMotion() });
           }}
         />
       )}

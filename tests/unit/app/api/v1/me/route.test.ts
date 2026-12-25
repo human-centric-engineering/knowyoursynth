@@ -181,6 +181,8 @@ describe('settings', () => {
       harm: null,
       fx: null,
       picker: null,
+      lessMovement: null,
+      computerKeys: null,
       updatedAt: null,
       now: expect.any(String),
     });
@@ -198,6 +200,8 @@ describe('settings', () => {
       harm: null,
       fx,
       picker: null,
+      lessMovement: null,
+      computerKeys: null,
       updatedAt: expect.any(String),
       now: expect.any(String),
     };
@@ -248,6 +252,21 @@ describe('settings', () => {
     ).toMatchObject({ picker: {} });
   });
 
+  it('keep less movement and the computer keyboard, and refuse one that is not on or off (t-478)', async () => {
+    await changeSettings(request('PATCH', '/api/v1/me/settings', { computerKeys: false }));
+    await changeSettings(request('PATCH', '/api/v1/me/settings', { lessMovement: true }));
+    expect(settings.rows.get('user-1')).toMatchObject({ computerKeys: false, lessMovement: true });
+    const read = async () =>
+      (await json(await readSettings(request('GET', '/api/v1/me/settings')))).data;
+    expect(await read()).toMatchObject({ computerKeys: false, lessMovement: true, tips: null });
+
+    const bad = await changeSettings(
+      request('PATCH', '/api/v1/me/settings', { lessMovement: 'yes' })
+    );
+    expect(bad.status).toBe(400);
+    expect(await read()).toMatchObject({ lessMovement: true });
+  });
+
   it('read a stored picker setting that is not one as none, so the site’s choices apply (t-329)', async () => {
     settings.rows.set('user-1', {
       userId: 'user-1',
@@ -257,6 +276,8 @@ describe('settings', () => {
       harm: null,
       fx: null,
       picker: { group: 'by colour' },
+      lessMovement: null,
+      computerKeys: null,
       updatedAt: new Date('2026-11-27T08:00:00.000Z'),
     });
     const { data } = await json(await readSettings(request('GET', '/api/v1/me/settings')));
@@ -272,6 +293,8 @@ describe('settings', () => {
       harm: null,
       fx: null,
       picker: { kinds: ['mono', 'theremin'] },
+      lessMovement: null,
+      computerKeys: null,
       updatedAt: new Date('2026-11-27T08:00:00.000Z'),
     });
     const { data } = await json(await readSettings(request('GET', '/api/v1/me/settings')));

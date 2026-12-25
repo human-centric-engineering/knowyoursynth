@@ -994,6 +994,10 @@
     grid-template-columns: 6.4em minmax(0, 1fr) 3.4em;
   }
 }
+/* Less movement chosen in Settings: the same still ring as below. */
+:root[data-less-movement] .kys-learn .flash {
+  animation: kys-learn-flash-still 2.8s steps(1, end) forwards !important;
+}
 @media (prefers-reduced-motion: reduce) {
   .kys-learn .flash {
     /* No pulse: the ring shows, still, then goes. */

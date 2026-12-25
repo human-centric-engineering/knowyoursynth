@@ -2,7 +2,8 @@
 
 /**
  * The synth page's settings (`f-my-sounds` s3): hover help (`kys.tips`), the sound map's two toggles (`dim`, `heat`),
- * the harmonics strip (`harm`), the effects rack (`fx`) and how the synth picker lists synths (`picker`, t-329).
+ * the harmonics strip (`harm`), the effects rack (`fx`), how the synth picker lists synths (`picker`, t-329), less
+ * movement (`lessMovement`) and playing from the computer keyboard (`computerKeys`, both t-478).
  * From browser storage, as always, and signed in, from the account as well (`/api/v1/me/settings`). How the two
  * agree, and how often the account is written, is in `account-storage.ts`.
  */
@@ -26,6 +27,7 @@ import {
   useStoredPref,
   writeStored,
 } from '@/components/app/synth/storage';
+import { useMarkLessMovement } from '@/components/app/ui/less-movement';
 import {
   settingsPath,
   skewOf,
@@ -43,6 +45,8 @@ const SCHEMAS = {
   harm: BoolSchema,
   fx: FxSchema,
   picker: StoredPickerPrefsSchema,
+  lessMovement: BoolSchema,
+  computerKeys: BoolSchema,
 } satisfies Record<SettingKey, z.ZodType>;
 const SettingsBySchema = z.string().nullable();
 const SettingsAtSchema = z.number();
@@ -66,6 +70,8 @@ const DEFAULTS: { [K in SettingKey]: SettingValue<K> } = {
   fx: normalizeFx(null),
   // The site's choices, untouched.
   picker: {},
+  lessMovement: false,
+  computerKeys: true,
 };
 
 /** A setting the browser has stored, or `undefined` when it has none (a default is not a value to fill with). */
@@ -106,6 +112,16 @@ export function useSettings(userId: string | null): PageSettings {
     harm: useStoredPref(STORAGE_KEYS.harm, SCHEMAS.harm, DEFAULTS.harm),
     fx: useStoredPref<RackFx>(STORAGE_KEYS.fx, SCHEMAS.fx, DEFAULTS.fx),
     picker: useStoredPref<PickerPrefs>(STORAGE_KEYS.picker, SCHEMAS.picker, DEFAULTS.picker),
+    lessMovement: useStoredPref(
+      STORAGE_KEYS.lessMovement,
+      SCHEMAS.lessMovement,
+      DEFAULTS.lessMovement
+    ),
+    computerKeys: useStoredPref(
+      STORAGE_KEYS.computerKeys,
+      SCHEMAS.computerKeys,
+      DEFAULTS.computerKeys
+    ),
   };
   // The browser's stored settings are read in an effect after mount (declared above this one, so read before it runs).
   const [hydrated, setHydrated] = useState(false);
@@ -252,6 +268,8 @@ export function useSettings(userId: string | null): PageSettings {
       harm: (v) => change('harm', v),
       fx: (v) => change('fx', v),
       picker: (v) => change('picker', v),
+      lessMovement: (v) => change('lessMovement', v),
+      computerKeys: (v) => change('computerKeys', v),
     }),
     [change]
   );
@@ -262,6 +280,8 @@ export function useSettings(userId: string | null): PageSettings {
     acct?.[key] ?? browser[key][0],
     setters[key],
   ];
+  const lessMovement = setting('lessMovement');
+  useMarkLessMovement(lessMovement[0], hydrated);
   return {
     tips: setting('tips'),
     dim: setting('dim'),
@@ -269,6 +289,8 @@ export function useSettings(userId: string | null): PageSettings {
     harm: setting('harm'),
     fx: setting('fx'),
     picker: setting('picker'),
+    lessMovement,
+    computerKeys: setting('computerKeys'),
     settled: hydrated && (!signedIn || readFor === userId),
   };
 }

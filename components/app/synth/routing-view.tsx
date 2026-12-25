@@ -37,7 +37,7 @@ import { ROUTING_FLOOR, routingState, wheelReach } from '@/lib/app/synths/lib/ro
 import { routingActivity, settle } from '@/lib/app/synths/lib/routing-activity';
 import { layoutRouting } from '@/lib/app/synths/lib/routing-layout';
 import { createMeterReader, type LiveSource } from '@/components/app/synth/live-meters';
-import { reducedMotion } from '@/components/app/panel/parts';
+import { useLessMovement } from '@/components/app/ui/less-movement';
 import { MODULE_MARKS } from '@/components/app/synth/module-mark';
 import { RoutingCard, type RoutingShowTarget } from '@/components/app/synth/routing-card';
 import type { CableLike } from '@/lib/app/synths/lib/patch';
@@ -325,6 +325,7 @@ export function RoutingView({
       cables: byAttr('data-cable-index'),
     };
   }, [routing, layout, cableKeys]);
+  const steady = useLessMovement();
   useEffect(() => {
     // Each part's eased level, and what was last written to it: a write is skipped when it would not show, but the
     // easing carries on from the exact level, or a slow fade on a fast screen would stall in steps too small to write.
@@ -332,7 +333,6 @@ export function RoutingView({
     const shown = new WeakMap<Element, number>();
     const written = new WeakMap<Element, number>();
     const read = createMeterReader();
-    const steady = reducedMotion();
     let last = performance.now();
     let frame = requestAnimationFrame(function tick(now) {
       const meters = read(sourceRef.current, steady);
@@ -359,7 +359,7 @@ export function RoutingView({
       frame = requestAnimationFrame(tick);
     });
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [steady]);
 
   const cardId = `${titleId}-card`;
   const open = card ? byId.get(card.id) : undefined;

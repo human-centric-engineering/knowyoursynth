@@ -162,7 +162,7 @@ export function initAppSubjectSources(): void {
         section: SETTINGS_SECTION,
         disposition: 'export',
         description:
-          'Your synth page settings: hover help, the sound map toggles, the harmonics strip, the effects rack and how the synth picker lists synths.',
+          'Your synth page settings: hover help, the sound map toggles, the harmonics strip, the effects rack, how the synth picker lists synths, less movement and playing from the computer keyboard.',
       },
       {
         model: 'LessonProgress',
@@ -547,6 +547,8 @@ function collectSettings(userId: string) {
       harm: true,
       fx: true,
       picker: true,
+      lessMovement: true,
+      computerKeys: true,
       updatedAt: true,
     },
   });

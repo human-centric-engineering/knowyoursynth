@@ -705,7 +705,8 @@ touch:
 ## Browser storage
 
 Keys are the prototype's. Every value is checked when read; a bad one falls back to its default.
-Signed in, `kys.session.<id>`, `kys.tips`, `kys.fx`, `kys.dim`, `kys.heat`, `kys.harm` and `kys.picker` are kept
+Signed in, `kys.session.<id>`, `kys.tips`, `kys.fx`, `kys.dim`, `kys.heat`, `kys.harm`, `kys.picker`,
+`kys.lessMovement` and `kys.computerKeys` are kept
 in the account as well. The newer copy wins ([`sounds.md`](./sounds.md)). A synth's stored panel is restored only
 when the page comes back to the synth in `kys.synth`; one chosen over another opens on its Default patch, with
 `kys.dim` and `kys.heat` off.
@@ -725,6 +726,8 @@ when the page comes back to the synth in `kys.synth`; one chosen over another op
 | `kys.live`             | Live signal is on (`true`; a `"flow"` kept before t-279 reads as on too) (`f-live-panel`). In this browser only, never kept in the account                                                                                                                             |
 | `kys.harm`             | The harmonics strip under the panel, under `lg`                                                                                                                                                                                                                        |
 | `kys.picker`           | How the synth picker lists synths: only the choices changed from the site's (`PickerPrefs`, [`synth-picker.md`](./synth-picker.md))                                                                                                                                    |
+| `kys.lessMovement`     | Things change at once rather than move, whatever the device asks: "reduced motion" on this page is either one (`f-look-new-things` t-478, [`profiles.md`](./profiles.md))                                                                                              |
+| `kys.computerKeys`     | The letters on the computer's keyboard play notes, on unless switched off in Settings (t-478). Off, no letter plays or moves the octave and the drawn keys lose their letters                                                                                          |
 | `kys.english`          | A panel printed in another language (the Polivoks) is shown in English: the foot rail's Labels. In this browser only, never kept in the account                                                                                                                        |
 | `kys.rotateSeen`       | The small-screen note above the panel has been put away                                                                                                                                                                                                                |
 | `kys.deck`             | The Piano button's choice until t-455. Read for a browser with no `kys.tray`                                                                                                                                                                                           |

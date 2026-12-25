@@ -40,6 +40,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { z } from 'zod';
 import type { Midi, MidiPortInfo, MidiStatus } from '@/components/app/synth/use-midi';
+import {
+  sendsClock,
+  useMidiOutChoice,
+  withClock,
+  type MidiOutChoice,
+  type MidiPlays,
+} from '@/components/app/sequencer/midi-choices';
 import { STORAGE_KEYS, useStoredPref } from '@/components/app/synth/storage';
 import { audioClock, type AudioClockSource } from '@/lib/app/midi/clock';
 import { createMidiScheduler, type MidiPort, type MidiProgram } from '@/lib/app/midi/scheduler';
@@ -54,28 +61,20 @@ import type { SynthDef } from '@/lib/app/synths/contract';
 import { playable } from '@/lib/app/synths/audio/pattern-player';
 import type { SynthEvent, SynthMessage } from '@/lib/app/synths/audio/dsp-core';
 
+export {
+  MIDI_PLAYS,
+  type MidiOutChoice,
+  type MidiPlays,
+} from '@/components/app/sequencer/midi-choices';
+
 /** How often the look-ahead is refilled, in ms: well inside it, so a late timer still finds notes queued. */
 export const PUMP_MS = 25;
 
-/** Where the pattern plays while an output is chosen. */
-export const MIDI_PLAYS = ['midi', 'both', 'synth'] as const;
-export type MidiPlays = (typeof MIDI_PLAYS)[number];
 export const MIDI_PLAYS_LABELS: Record<MidiPlays, string> = {
   midi: 'MIDI only',
   both: 'MIDI + synth',
   synth: 'Synth only',
 };
-
-const MidiOutChoiceSchema = z.object({
-  output: z.object({ id: z.string().min(1).max(256), name: z.string().max(256) }).nullable(),
-  channel: z.number().int().min(1).max(16),
-  plays: z.enum(MIDI_PLAYS),
-  /** The outputs MIDI clock is sent to (t-89): left out by a choice kept before there was a clock. */
-  clock: z.array(z.string().min(1).max(256)).max(64).optional().catch(undefined),
-});
-export type MidiOutChoice = z.infer<typeof MidiOutChoiceSchema>;
-
-const NO_CHOICE: MidiOutChoice = { output: null, channel: 1, plays: 'midi' };
 
 /**
  * The CCs given to lanes, per synth: synth id → lane control id → CC. A synth's map that doesn't read is dropped, not
@@ -172,7 +171,7 @@ export function useMidiOut({
    */
   wheels?: Readonly<Record<string, number>>;
 }): MidiOut {
-  const [choice, setChoice] = useStoredPref(STORAGE_KEYS.midiOut, MidiOutChoiceSchema, NO_CHOICE);
+  const [choice, setChoice] = useMidiOutChoice();
   // One per engine, which is the page's for its life; the clock reads the engine's context when asked, as the context
   // is made only once the sound is turned on.
   const s = useMemo(() => createMidiScheduler(audioClock(() => engine?.ctx ?? null)), [engine]);
@@ -182,7 +181,7 @@ export function useMidiOut({
   const sending = connected && choice.plays !== 'synth';
   const muted = sending && choice.plays === 'midi';
   useEffect(() => s.setMuted(silent), [s, silent]);
-  const clock = id !== null && (choice.clock ?? []).includes(id);
+  const clock = sendsClock(choice);
 
   const { output } = midi;
   const echoes = useMemo(() => createEchoLog(), []);
@@ -290,11 +289,9 @@ export function useMidiOut({
   );
   const setClock = useCallback(
     (on: boolean) => {
-      if (id === null) return;
-      const rest = (choice.clock ?? []).filter((o) => o !== id);
-      setChoice({ ...choice, clock: on ? [...rest, id].slice(-64) : rest });
+      if (choice.output) setChoice(withClock(choice, on));
     },
-    [choice, id, setChoice]
+    [choice, setChoice]
   );
 
   const out = useMemo<SequencerOut>(
