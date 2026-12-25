@@ -10,13 +10,17 @@ import type { SynthEvent } from '@/lib/app/synths/audio/dsp-core';
 
 const made = vi.hoisted(() => ({
   callbacks: [] as Array<(e: unknown) => void>,
-  engines: [] as Array<{ unlock: () => void }>,
+  engines: [] as Array<{ unlock: () => void; setVolume: (v: number) => void }>,
 }));
 
 vi.mock('@/lib/app/synths/audio/engine', () => ({
-  Engine: vi.fn(function (this: { unlock: () => void }, cb: (e: unknown) => void) {
+  Engine: vi.fn(function (
+    this: { unlock: () => void; setVolume: (v: number) => void },
+    cb: (e: unknown) => void
+  ) {
     made.callbacks.push(cb);
     this.unlock = vi.fn();
+    this.setVolume = vi.fn();
     made.engines.push(this);
   }),
 }));
@@ -180,6 +184,18 @@ describe('getEngine', () => {
     GESTURES.forEach((type) => btn.dispatchEvent(new Event(type, { bubbles: true })));
     expect(unlock).toHaveBeenCalledTimes(1 + GESTURES.length);
     btn.remove();
+  });
+
+  it('plays as loud as this browser was left, and follows the volume from then on (t-475)', async () => {
+    window.localStorage.setItem('kys.volume', '40');
+    const { getEngine } = await load();
+    const { setVolume } = await import('@/components/app/synth/volume');
+    getEngine();
+    const heard = vi.mocked(made.engines[0].setVolume);
+    expect(heard).toHaveBeenLastCalledWith(0.4);
+    setVolume(70);
+    expect(heard).toHaveBeenLastCalledWith(0.7);
+    window.localStorage.clear();
   });
 
   it('still feeds the stores with no listener', async () => {

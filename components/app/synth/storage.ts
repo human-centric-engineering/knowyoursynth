@@ -37,6 +37,11 @@ export const STORAGE_KEYS = {
    * screen, so it is kept in this browser only (`f-account-look` t-472).
    */
   zoom: 'kys.zoom',
+  /**
+   * How loud everything is, 0 to 100 (`volume.ts`). It is about this device, so it is kept in this browser only, never
+   * stamped or kept in the account (`f-look-new-things` t-475).
+   */
+  volume: 'kys.volume',
   /** The effects rack's settings. */
   fx: 'kys.fx',
   /** The effects rack is unfolded. */

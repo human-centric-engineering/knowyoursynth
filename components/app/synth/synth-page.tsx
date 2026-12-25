@@ -106,7 +106,7 @@ import type {
   SiblingSound,
   SynthDetail,
 } from '@/lib/app/catalogue/read';
-import { HelpButton, MidiStatus } from '@/components/app/synth/bar-controls';
+import { HelpButton, MidiStatus, VolumeSlider } from '@/components/app/synth/bar-controls';
 import { afterPress } from '@/components/app/synth/after-press';
 import { usePanelHistory } from '@/components/app/synth/use-panel-history';
 import { stepFrom, stepMoves } from '@/lib/app/synths/lib/history';
@@ -218,6 +218,7 @@ import {
 import '@/components/app/synth/panel-strips.css';
 import '@/components/app/synth/player-frame.css';
 import {
+  PHONE_PLAYER_QUERY,
   PHONE_QUERY,
   RotatePrompt,
   SMALL_QUERY,
@@ -372,7 +373,7 @@ const PLAY_HELP = [
   ],
   [
     'No sound?',
-    'The first note you play turns the sound on. If it is still silent, press Unmute in the bar and check the computer’s volume.',
+    'The first note you play turns the sound on. If it is still silent, press the speaker in the bar, look at the volume beside it, and check the computer’s own.',
     <Volume2 key="volume" size={14} />,
   ],
 ] as const;
@@ -3248,6 +3249,8 @@ function Synth({
   // On a phone the head's layers and the foot's settings each go into one dropdown (t-286): the rails are too narrow
   // for them in a line, and an icon alone tells a finger nothing, with no hover to name it.
   const phone = useMediaQuery(PHONE_QUERY);
+  // A phone's screen, either way up, whichever player is on it.
+  const handset = useMediaQuery(PHONE_PLAYER_QUERY);
   // How much each strip has room to say, by its own width: it is the panel's, not the screen's.
   const headStrip = useStripFit(3, `${!!routing} ${small}`, `${phoneView.shown} ${phone}`);
   const footStrip = useStripFit(
@@ -4043,18 +4046,48 @@ function Synth({
     focusStore.set({ kind: 'control', id, x: 0, y: 0, tip: false });
     openSheet('inspector');
   };
-  // The bar's own switches, the same under 1024 px and in the frame. Named for what it will do, as a video's mute button
-  // is: Mute while the sound is on.
+  // The bar's own switches. Named for what it will do, as a video's mute button is: Mute while the sound is on. In the
+  // frame it is the speaker alone with the volume beside it, as a video's is (t-475); its word comes back to say that the
+  // sound is starting or would not start, when there is nothing to turn up. Muting leaves the volume where it is.
+  const muteWord =
+    audio === 'on'
+      ? 'Mute'
+      : audio === 'starting'
+        ? 'Starting…'
+        : audio === 'error'
+          ? 'Sound unavailable'
+          : 'Unmute';
+  const muteHelp =
+    audio === 'on'
+      ? 'Turn the sound off. The panel keeps its settings.'
+      : audio === 'error'
+        ? 'This browser would not start the sound. Press to try again.'
+        : 'Turn the sound on, to hear the panel as you play and turn it.';
+  const deckMute = (
+    <>
+      <PlayerTip name={muteWord} help={muteHelp}>
+        <button
+          type="button"
+          aria-label={muteWord}
+          onClick={() => void toggleAudio()}
+          className="kys-deck-mute"
+          data-audio={audio}
+        >
+          {audio === 'on' ? (
+            <Volume2 size={18} aria-hidden="true" />
+          ) : (
+            <VolumeX size={18} aria-hidden="true" />
+          )}
+          {audio === 'error' && muteWord}
+        </button>
+      </PlayerTip>
+      {audio !== 'error' && <VolumeSlider />}
+    </>
+  );
   const muteButton = (
     <PlayerTip
       name={audio === 'on' ? 'Mute' : audio === 'error' ? 'Sound unavailable' : 'Unmute'}
-      help={
-        audio === 'on'
-          ? 'Turn the sound off. The panel keeps its settings.'
-          : audio === 'error'
-            ? 'This browser would not start the sound. Press to try again.'
-            : 'Turn the sound on, to hear the panel as you play and turn it.'
-      }
+      help={muteHelp}
     >
       <button
         type="button"
@@ -4066,13 +4099,7 @@ function Synth({
         ) : (
           <VolumeX size={17} aria-hidden="true" />
         )}
-        {audio === 'on'
-          ? 'Mute'
-          : audio === 'starting'
-            ? 'Starting…'
-            : audio === 'error'
-              ? 'Sound unavailable'
-              : 'Unmute'}
+        {muteWord}
       </button>
     </PlayerTip>
   );
@@ -4081,7 +4108,12 @@ function Synth({
       name="Restore patch"
       help="Put the patch back as it was before you moved its controls."
     >
-      <button type="button" onClick={restoreSound} className="kys-layer" aria-label="Restore patch">
+      <button
+        type="button"
+        onClick={restoreSound}
+        className="kys-layer kys-restore"
+        aria-label="Restore patch"
+      >
         <RotateCcw size={16} aria-hidden="true" />
         {/* On a phone its caption is the short word (t-287). */}
         <span className="max-sm:hidden">Restore patch</span>
@@ -4699,7 +4731,7 @@ function Synth({
                         <div className="kys-deck-end">
                           {restoreButton}
                           <MidiStatus midi={midi} onConnect={connectMidi} />
-                          {muteButton}
+                          {deckMute}
                           <HelpButton title="How to play sounds" items={PLAY_HELP} />
                           <FullscreenButton target={playerRef} />
                         </div>
@@ -4728,6 +4760,8 @@ function Synth({
                           {sequencerLamp}
                         </LayerToggle>
                         {muteButton}
+                        {/* A phone has its own volume buttons, and its bar is as it was signed off. */}
+                        {!handset && <VolumeSlider />}
                         {restoreButton}
                         <span className="flex-1" />
                         <div className="flex max-w-full flex-wrap items-center gap-2">

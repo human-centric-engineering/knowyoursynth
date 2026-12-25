@@ -20,6 +20,15 @@ export const WORKLET_TIMEOUT_MS = 10_000;
 /** At most one log line a while for a voice that keeps being reset (t-391), unless it falls silent or plays again. */
 export const RESET_LOG_MS = 5_000;
 
+/** How fast a change of volume lands, as a time constant in seconds: quick to the ear, and no step in the wave. */
+const VOLUME_GLIDE = 0.015;
+
+/**
+ * The gain for a volume of 0 to 1. Squared, as the ear hears loudness: halfway is 12 dB down, which sounds about half as
+ * loud, where a straight half (6 dB) hardly would. 1 is the engine's own level, neither raised nor lowered.
+ */
+export const volumeGain = (volume: number): number => volume * volume;
+
 /** Some Safari versions only have the prefixed constructor. */
 interface WebkitWindow extends Window {
   webkitAudioContext?: typeof AudioContext;
@@ -60,6 +69,10 @@ export class Engine {
   pending: SynthMessage[];
   lastFx: unknown;
   rack: Rack | null;
+  /** The last thing before the speakers, which everything goes through: the volume (`setVolume`). */
+  out: GainNode | null;
+  /** 0 to 1. */
+  volume: number;
   mode: EngineMode;
   starting: Promise<EngineMode> | null;
   /** Turned off with `suspend`: then a gesture is not to bring the sound back (see `unlock`). */
@@ -98,6 +111,8 @@ export class Engine {
     this.pending = [];
     this.lastFx = null;
     this.rack = null;
+    this.out = null;
+    this.volume = 1;
     this.mode = 'off';
     this.starting = null;
     this.muted = false;
@@ -220,16 +235,22 @@ export class Engine {
     // The scope reads the synth itself; the effects rack sits after it, before the speakers.
     this.rack = createRack(ctx);
     if (this.lastFx) this.rack.set(this.lastFx);
-    // The drums, count-in and metronome go straight to the speakers, past the scope and the rack (t-305).
+    // The volume comes after everything, so the synth, its effects and what plays along are turned down together, and the
+    // scope still shows the patch at its own level (t-475).
+    const out = ctx.createGain();
+    out.gain.value = volumeGain(this.volume);
+    out.connect(ctx.destination);
+    this.out = out;
+    // The drums, count-in and metronome go straight there, past the scope and the rack (t-305).
     if (synthOut && backOut) {
       synthOut.connect(this.analyser);
-      backOut.connect(ctx.destination);
+      backOut.connect(out);
     } else {
       node.connect(this.analyser, 0);
-      node.connect(ctx.destination, 1);
+      node.connect(out, 1);
     }
     this.analyser.connect(this.rack.input);
-    this.rack.output.connect(ctx.destination);
+    this.rack.output.connect(out);
     if (this.lastParams) this.send({ type: 'params', p: this.lastParams });
     if (this.lastTempo) this.send({ type: 'tempo', bpm: this.lastTempo });
     // What was played while the voice loaded (the first key press is what starts it): played now, in order.
@@ -293,6 +314,13 @@ export class Engine {
     const state: string = ctx.state;
     if (state === 'suspended' || state === 'interrupted')
       void Promise.resolve(ctx.resume()).catch(() => {});
+  }
+
+  /** How loud everything is, 0 to 1. The voice and the panel's own volume know nothing of it. */
+  setVolume(volume: number): void {
+    this.volume = Math.min(1, Math.max(0, volume));
+    if (!this.out || !this.ctx) return;
+    this.out.gain.setTargetAtTime(volumeGain(this.volume), this.ctx.currentTime, VOLUME_GLIDE);
   }
 
   /** The outboard rack's setting: anything stored or partial (see `normalizeFx`). */

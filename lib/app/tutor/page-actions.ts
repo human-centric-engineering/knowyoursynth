@@ -236,6 +236,11 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
     names: ['Mute', 'Unmute', 'Starting…', 'Sound unavailable'],
     user: 'A browser starts the sound only from the visitor’s own press.',
   },
+  {
+    what: 'The volume',
+    names: ['App volume'],
+    user: 'How loud the app is in the visitor’s own room. The patch and its own volume stay as they are.',
+  },
   { what: 'MIDI', names: ['MIDI', 'Connect MIDI'], user: DEVICE },
   {
     what: 'The effects rack',

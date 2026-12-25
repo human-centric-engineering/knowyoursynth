@@ -921,10 +921,37 @@
   .kys-tray-switch {
     gap: 9px;
   }
-  .kys-deck-end :is(.kys-layer, .kys-bar-mute) {
+  .kys-deck-end .kys-layer {
     height: 40px;
     padding: 0 12px;
     border-radius: 7px;
+  }
+
+  /* The sound: the speaker, and the volume beside it. */
+  .kys-deck-mute {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: none;
+    height: 40px;
+    min-width: 36px;
+    padding: 0 8px;
+    border-radius: 7px;
+    color: var(--kys-muted);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .kys-deck-mute:hover {
+    background: var(--kys-raised);
+    color: var(--kys-text);
+  }
+  .kys-deck-mute[data-audio='error'] {
+    color: var(--kys-warn);
+  }
+  .kys-deck-end .kys-volume {
+    width: 100px;
+    margin-right: 10px;
   }
 
   /* -- The lesson's tab and strip ------------------------------------------- */
@@ -1273,8 +1300,11 @@
     .kys-deck-bar {
       gap: 8px;
     }
-    .kys-deck-end :is(.kys-layer, .kys-bar-mute) {
+    .kys-deck-end .kys-layer {
       padding: 0 9px;
+    }
+    .kys-deck-end .kys-volume {
+      width: 76px;
     }
     .kys-tray-switch {
       gap: 7px;
@@ -1296,6 +1326,13 @@
     .kys-deck-switches {
       gap: 5px;
       margin-left: 2px;
+    }
+    /* Its arrow alone, with its name in its tip: the bar has no room for the words beside the volume. */
+    .kys-deck-end .kys-restore > span {
+      display: none;
+    }
+    .kys-deck-end .kys-volume {
+      width: 60px;
     }
     .kys-tray-switch {
       padding: 0 8px;
