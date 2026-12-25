@@ -760,7 +760,7 @@ These follow §6 and `frame.md`. The preview adds pages, in the same look.
   Pricing, Apps and a Coming Soon page. On the home page the primary action stays **Play this
   patch**, and the form's button uses the secondary style.
 - **Pricing has no price table.** No tier cards, no greyed-out prices, no "$—". It is a short text
-  column at About's width, with the form.
+  beside the form, in the layout About has.
 - **Apps has no device mockups and no store badges.** The page shows nothing that suggests the apps
   are out.
   The App Store and Google Play badges come with their owners' rules, and wait until the apps are

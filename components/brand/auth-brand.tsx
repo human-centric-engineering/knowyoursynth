@@ -1,5 +1,4 @@
-import { KnobMark } from '@/components/app/brand/knob-mark';
-import { BRAND } from '@/lib/brand';
+import { SignInSide } from '@/components/app/brand/sign-in-side';
 
 /**
  * The sign-in brand slots: two places a fork can put its brand on the auth
@@ -38,23 +37,21 @@ import { BRAND } from '@/lib/brand';
  * Full guide: CUSTOMIZATION.md §2.
  */
 
-/** Full-width band across the top of every auth page. Renders nothing by default. */
+/**
+ * Full-width band across the top of every auth page. Sunrise ships it rendering
+ * nothing.
+ *
+ * FORK (Know Your Synth): filled with the mark at the top and a stack of
+ * panels down one side (t-470). Keep this body when syncing.
+ */
 export function AuthBand(): React.ReactNode {
-  return null;
+  return <SignInSide />;
 }
 
 /**
- * Brand above the form, inside the centred column. Sunrise ships it rendering
- * nothing.
- *
- * FORK (Know Your Synth): filled with the knob mark over the name (t-395).
- * Keep this body when syncing.
+ * Brand above the form, inside the centred column. Renders nothing by default,
+ * and here: the mark is in the band (t-470; it held the mark from t-395).
  */
 export function AuthBrand(): React.ReactNode {
-  return (
-    <div className="text-foreground mb-6 flex flex-col items-center gap-2">
-      <KnobMark className="h-14 w-14" />
-      <span className="text-xl font-semibold tracking-tight">{BRAND.name}</span>
-    </div>
-  );
+  return null;
 }

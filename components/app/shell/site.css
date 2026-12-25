@@ -222,7 +222,7 @@
 }
 .kys-page-head p,
 .kys-page-words {
-  max-width: 68ch;
+  max-width: 50ch;
   margin-top: 8px;
   color: var(--kys-muted);
   font-size: 15px;

@@ -1,0 +1,82 @@
+/* The sign-in pages (`sign-in-side.tsx`), round Sunrise's own layout and cards. */
+
+.kys-auth-top {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  padding: 10px 16px;
+  color: var(--kys-text);
+}
+.kys-auth-top a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: 18px;
+}
+.kys-auth-side {
+  display: none;
+}
+/* The column with the form in it, under the mark. The card's own padding is the page's here, as the card has no edge. */
+.kys-auth-side ~ div:last-child {
+  padding: 72px 0 32px;
+}
+.kys-auth-side ~ div .ui-card {
+  border: 0;
+  background: transparent;
+}
+.kys-auth-side ~ div .ui-card span.bg-background {
+  background: var(--kys-ground);
+}
+.kys-auth-side ~ div .ui-card-title {
+  font-size: clamp(28px, 18px + 1.6vw, 38px);
+  font-stretch: 118%;
+  letter-spacing: -0.018em;
+  line-height: 1.1;
+}
+
+/* The theme switch stands over the panels on a wide screen, so it has a ground of its own. */
+[data-surface='consumer'] .kys-auth-side + div .ui-btn {
+  background: var(--kys-raised);
+  color: var(--kys-text);
+}
+
+@media (min-width: 1024px) {
+  .kys-auth-top {
+    padding: 14px 32px;
+  }
+  .kys-auth-side ~ div:last-child {
+    width: 50%;
+  }
+  .kys-auth-side {
+    position: absolute;
+    display: block;
+    inset: 0 0 0 50%;
+    background: var(--kys-stage);
+  }
+  /* It keeps to the window while a long form scrolls, and shows what fits of each panel. */
+  .kys-auth-side > div {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    overflow: hidden;
+  }
+  .kys-auth-side span {
+    flex: none;
+    margin-left: 40px;
+  }
+  .kys-auth-side span:nth-child(even) {
+    margin-left: -120px;
+  }
+  .kys-auth-side img {
+    width: auto;
+    max-width: none;
+    height: 34vh;
+    border-radius: 6px;
+    box-shadow: var(--kys-float);
+  }
+}

@@ -110,7 +110,7 @@ export function LivePanel({
     <section className="band live" id="panel" aria-label={`The ${synthName} panel`}>
       <div className="wrap">
         <div className="live-head">
-          <h2>Play along on the {synthName}</h2>
+          <h2 className="kys-section-title">Play along on the {synthName}</h2>
           <button
             type="button"
             className="tog"

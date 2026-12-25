@@ -196,8 +196,12 @@ file re-exports a module in `components/app/marketing/`. The first three replace
 have a divergence row; Pricing and Apps (`f-prelaunch-site` t-398) are new files. The words are
 [`planning/site-copy.md`](./planning/site-copy.md)'s.
 
-- **Type.** The faces and type classes are the site's. Each page imports `faces.ts` for the synth stylesheet and the
-  faces a drawn panel prints.
+- **The pages to read** (About, Pricing, Apps, Contact, and the legal pages below) are one layout, `ReadingPage` and
+  `ReadingSection` (`components/app/shell/reading-page.tsx`, `f-site-look` t-470): the title and what the page says first
+  on one side, its sections on the other, one column under 1024px. A line of words is at most about 75 letters
+  everywhere on the site, which in Instrument Sans is about `50ch`, not `75ch`: its 0 is a wide figure.
+- **Type.** The faces and type classes are the site's. Home and the lessons import `faces.ts` for the synth stylesheet
+  and the faces a drawn panel prints.
 - **Home reads the catalogue** (`listSynths`, or `listCatalogue` in the preview) with the patches the viewer is served,
   and is one layout for both (`f-site-look` t-467). Someone served whole libraries is offered the first eight patches of a
   synth, and its page has the rest. The row of panels has twelve synths, and `/synths` has them all. Nothing on the page
@@ -219,10 +223,24 @@ have a divergence row; Pricing and Apps (`f-prelaunch-site` t-398) are new files
   `components/app/legal/owner-field.tsx` until they are filled. `grep -rn "OwnerField"
 components/app` lists what is left.
 
+## The sign-in pages
+
+Sign in, sign up, reset, verify and invitations are Sunrise's pages in Sunrise's `app/(auth)/layout.tsx`, which is as
+shipped. The fork fills its `AuthBand` slot (`components/brand/auth-brand.tsx`) with `SignInSide`
+(`components/app/brand/sign-in-side.tsx`, t-470): the mark, which leads home, and from 1024px four panels on the stage
+down the right half. `sign-in.css` moves the layout's column to the left half and takes the edge off its card, reaching
+both as what follows the slot. The panels are for looks: hidden from a screen reader, not asked for on a phone, and left
+out if they will not load.
+
+## An address with nothing at it
+
+`NothingHere` (`components/app/shell/nothing-here.tsx`, t-469) says what happened and gives one way on. It is
+`app/(public)/not-found.tsx` for the public site, and the pages for a shared patch or pattern that is gone.
+
 ## The legal pages
 
 `/privacy` and `/terms` are thin shims too, onto `components/app/legal/{privacy,terms}-page.tsx`, in
-the About page's frame (`legal-page.tsx`). Each has a divergence row.
+the reading pages' layout (`legal-page.tsx`). Each has a divergence row.
 
 - **The policy is written from the code, not a template.** It is prose by hand: a new kind of
   data, or a new service that receives any, needs a sentence, and "Who else handles it" names every
