@@ -587,7 +587,7 @@ export async function getSynthDetail(
   };
 }
 
-/** A library sound as the try-me home page lists it (`f-try-me` t-405): one line of the patch rack. */
+/** A library sound as the home page lists it (`f-try-me` t-405): one of the patches to choose from. */
 export interface ServedPatch {
   slug: string;
   name: string;
@@ -609,7 +609,7 @@ export function __resetServedPatchChecksForTests(): void {
 }
 
 /**
- * The library sounds the viewer is served, by synth id in library order: the try-me home page's patch rack, so a guest
+ * The library sounds the viewer is served, by synth id in library order: the home page's patches, so a guest
  * sees only the ticked sounds of the live synths (`f-try-me` t-405). Each is checked as the synth page checks it
  * (`validSound`), so the rack lists no sound the page would not open; a failure is logged at debug level here, since
  * the synth page reports it. A synth with none served is absent.

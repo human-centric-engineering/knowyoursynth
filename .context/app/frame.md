@@ -198,19 +198,22 @@ have a divergence row; Pricing and Apps (`f-prelaunch-site` t-398) are new files
 
 - **Type.** The faces and type classes are the site's. Each page imports `faces.ts` for the synth stylesheet and the
   faces a drawn panel prints.
-- **Home reads the catalogue** (`listSynths`): the play link and the picture are the first listed
-  synth, and the synth list is every listed one. Nothing on the page counts anything.
-- **The picture** is that synth's panel at its starting values, in its catalogue design, drawn on
-  the server by `panelSvg` (`components/app/sharing/panel-svg.ts`, the social card's renderer) and
-  written into the page as SVG (`hero-panel.tsx`). It is kept per synth, definition version and
-  design. A drawing that fails is logged and left out, and tried again on the next visit. The SVG
-  is about 180 KB, carried twice (HTML and the RSC payload); the page is about 46 KB gzipped.
+- **Home reads the catalogue** (`listSynths`, or `listCatalogue` in the preview) with the patches the viewer is served,
+  and is one layout for both (`f-site-look` t-467). Someone served whole libraries is offered the first eight patches of a
+  synth, and its page has the rest. The row of panels has twelve synths, and `/synths` has them all. Nothing on the page
+  counts anything.
+- **The picture** at the top (`home-hero.tsx`) is the chosen synth's panel at the chosen patch, from
+  `/synths/[id]/panel.png` (`panel-picture.ts`). It is asked for first and the row's only as they are scrolled to. The
+  bench it stands on keeps one shape, so nothing under it moves as synths are chosen or pictures arrive. It can't be
+  played yet: that is `f-play-anywhere`.
+- **The page's own parts** are in `components/app/shell/site.css`: `kys-wide` (the column), `kys-band` (the stage across
+  the page) and `kys-site-link`.
 - **The waitlist form** on Pricing and Apps is `site-waitlist.tsx`: Sunrise's `<Waitlist>` with the
   site's words (§15) on a `--kys-surface` panel. It renders nothing until `lib/app/waitlist-config.ts`
   is filled. Its thank-you and closed lines end before "Follow along on {channels}": the copy prop
   takes a string there, so it can't carry the links.
 - **Social channels** are one list, `social.ts` (`{ channel, url }`), read by the footer's **Follow
-  along** column, Contact's **Follow along** card and About's "Who makes it". A channel with no URL
+  along** line, Contact's **Follow along** card and About's "Who makes it". A channel with no URL
   is shown nowhere, so give a channel its URL when its account exists. Named in text, no logos.
 - **Owner facts** (the origin story on About, the contact address) show as `[OWNER: …]` through
   `components/app/legal/owner-field.tsx` until they are filled. `grep -rn "OwnerField"

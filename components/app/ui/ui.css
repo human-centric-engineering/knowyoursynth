@@ -566,6 +566,10 @@
 [data-surface='consumer'] .ui-menu.ui-select-menu {
   padding: 2px;
 }
+/* Sunrise's own limit is written in a way Tailwind 4 drops, so a long list ran off the window. */
+[data-surface='consumer'] .ui-select-menu {
+  max-height: min(440px, var(--radix-select-content-available-height));
+}
 [data-surface='consumer'] .ui-menu-label {
   padding: 9px 12px 5px;
   color: var(--kys-muted);

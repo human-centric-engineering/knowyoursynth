@@ -8,7 +8,7 @@ import { faceView, sanitizeCables, sanitizeSet } from '@/lib/app/synths/lib/patc
 /**
  * A panel as standalone SVG: the synth page's own faceplate (`SynthPanel`), drawn with the given values and cables in
  * the given design, by the stand-alone renderer (`panel-render.ts`). The social card rasterises it (`panel-image.ts`);
- * the home page writes it into the page as it is (`components/app/marketing/hero-panel.tsx`).
+ * the home page shows it as a picture (`panel-picture.ts`).
  *
  * A module of its own, apart from the rasteriser, so a page can draw a panel without loading resvg's native binding,
  * which the App Router's page layer cannot resolve.

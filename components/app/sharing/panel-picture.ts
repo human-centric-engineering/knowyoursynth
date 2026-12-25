@@ -7,7 +7,7 @@ import { computeETag } from '@/lib/api/etag';
 import { logger } from '@/lib/logging';
 
 /**
- * A synth's panel as a large PNG, at its starting values or at one of its library sounds: the try-me home page's hero
+ * A synth's panel as a large PNG, at its starting values or at one of its library sounds: the home page's hero
  * picture (`f-try-me` t-405), which changes as a guest picks a synth and a patch. Drawn by the share card's renderer
  * (`panelPng`) through the queue every server-drawn panel shares (`drawing.ts`). Server only.
  *
@@ -19,8 +19,12 @@ import { logger } from '@/lib/logging';
  * not draw is not tried again for `NOT_DRAWN_SECONDS` (the thumbnail's).
  */
 
-/** The box a picture fits inside: about twice the hero's widest column, for high-density screens. */
-export const PICTURE_BOX = { width: 1200, height: 800 } as const;
+/**
+ * The box a picture fits inside. The home page shows it up to 1,312 px wide, so this is sharp there on an ordinary
+ * screen and close to it on a high-density one, at about 450 KB (700 KB for the busiest panels). Twice the width would
+ * be over 1 MB.
+ */
+export const PICTURE_BOX = { width: 1800, height: 900 } as const;
 
 /** Bumped when the way pictures are drawn changes without the panel changing, so a browser is sent the new one. */
 const PICTURE_DRAWING = 1;
@@ -64,7 +68,7 @@ async function draw({ def, design, state }: DrawInput): Promise<Buffer | undefin
   }
 }
 
-/** The drawn pictures: a few hundred KB each, so the live synths' ticked patches fit with room to spare. */
+/** The drawn pictures: about half a megabyte each, so the hundred or so asked for most stay. */
 const kept = new LRUCache<string, Buffer, DrawInput>({
   max: 200,
   maxSize: 64 * 1024 * 1024,
