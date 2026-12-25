@@ -467,22 +467,26 @@ Its anchor is `#waitlist`, so the guest prompts and other pages can link to it.
 
 ## 8. A Coming Soon synth's page — `/synths/{id}`
 
-What a guest sees at a Coming Soon synth's address (`components/app/synth/coming-soon.tsx`). The
-page exists without the form today. t-404 adds the form.
+What a guest sees at a Coming Soon synth's address (`components/app/synth/coming-soon.tsx`, redrawn in
+`f-choose-a-synth` t-465).
 
 **Meta title:** {name} — coming soon
 **Meta description:** The {maker} {name} isn't live on Know Your Synth yet. Join the waitlist to hear
 when it is.
 
-> _Coming soon_
+> # {name}
 >
-> # {maker} {name}
->
-> {year}
+> {maker}, {year} · _Coming soon_
 >
 > [its panel picture]
 >
+> ## What to expect
+>
 > {summary}
+>
+> [What it is, Kind, Controls, Patching, Sequencer: those it has]
+>
+> [Read about it in the databank]
 >
 > ## Want to play it before it goes live?
 >
@@ -492,7 +496,9 @@ when it is.
 >
 > [the waitlist form, §15, with this synth chosen as the next synth]
 >
-> [Play a synth that's live now](/synths)
+> ## Play one now
+>
+> [up to four synths that play now] · [See every synth](/synths)
 
 Without a form (no waitlist config), the section is replaced by "A new synth family goes live every
 few days." as today.

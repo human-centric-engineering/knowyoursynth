@@ -46,6 +46,9 @@ const mockCatalogue = vi.hoisted(() => vi.fn());
 
 // The waitlist forms a guest is handed (t-403): which ones, and when, are their own test (guest-waitlist.test.tsx).
 vi.mock('@/lib/auth/signup-mode', () => ({ isInviteOnly: () => true }));
+vi.mock('@/lib/app/picker/teaser', () => ({
+  readTeaser: vi.fn(async (synth: { id: string }, scope: unknown) => ({ about: synth.id, scope })),
+}));
 vi.mock('@/components/app/try-me/guest-waitlist', () => ({
   guestWaitlist: vi.fn(async () => null),
   teaserWaitlist: vi.fn(async (id: string) => ({ form: 'teaser', id })),
@@ -214,6 +217,7 @@ describe('the metadata', () => {
     // the invitation line only while sign-ups are by invitation
     expect(el.props).toEqual({
       synth: teaser,
+      teaser: { about: 'model-d', scope: GUEST_PREVIEW },
       waitlist: { form: 'teaser', id: 'model-d' },
       inviteOnly: true,
     });

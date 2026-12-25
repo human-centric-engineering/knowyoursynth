@@ -18,9 +18,7 @@ import '@/components/app/choose/choose.css';
 import { synthThumbnailHref } from '@/components/app/synth/routes';
 import { Lamp } from '@/components/app/ui/lamp';
 import { Tag } from '@/components/app/ui/tag';
-import { kindLabel, type SynthEntry } from '@/lib/app/picker/list';
-
-export type CardSynth = Omit<SynthEntry, 'key' | 'words' | 'lineage'>;
+import { kindLabel, type CardSynth } from '@/lib/app/picker/list';
 
 export function SynthCard({
   synth,

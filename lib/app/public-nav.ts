@@ -27,16 +27,17 @@
  *
  * Full guide: CUSTOMIZATION.md §4 · lib/public-nav/types.ts
  */
-import { Compass, GraduationCap, Home, Info, Mail, Smartphone, Tag } from 'lucide-react';
+import { Compass, GraduationCap, Info, Mail, Piano, Smartphone, Tag } from 'lucide-react';
 
 import type { PublicNavItem } from '@/lib/public-nav/types';
 
 /** Header nav. `null` = platform default; a non-null array replaces it. */
-// Know Your Synth: the platform's three links with Explore (`f-sharing` h2) and Sound Design Intro (`f-learn`) after
-// Home, and Pricing and Apps (`f-prelaunch-site` t-398) before About. Retyped rather than spread from
-// `DEFAULT_PUBLIC_NAV`, as `protected-nav.ts` is, because they go in the middle.
+// Know Your Synth: Synths (`f-choose-a-synth` t-465) in the place of the platform's Home, which the wordmark beside it
+// leads to; then Explore (`f-sharing` h2), Sound Design Intro (`f-learn`), and Pricing and Apps (`f-prelaunch-site`
+// t-398) before About. Retyped rather than spread from `DEFAULT_PUBLIC_NAV`, as `protected-nav.ts` is, because they go
+// in the middle.
 export const publicNavItems: PublicNavItem[] | null = [
-  { href: '/', label: 'Home', icon: Home },
+  { href: '/synths', label: 'Synths', icon: Piano },
   { href: '/explore', label: 'Explore', icon: Compass },
   { href: '/sound-design-intro', label: 'Sound Design Intro', icon: GraduationCap },
   { href: '/pricing', label: 'Pricing', icon: Tag },

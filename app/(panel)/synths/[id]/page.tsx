@@ -7,6 +7,7 @@ import '@/components/app/synth/synth.css';
 import { ComingSoon } from '@/components/app/synth/coming-soon';
 import { SynthPage } from '@/components/app/synth/synth-page';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
+import { readTeaser } from '@/lib/app/picker/teaser';
 import { guestWaitlist, teaserWaitlist } from '@/components/app/try-me/guest-waitlist';
 import { isInviteOnly } from '@/lib/auth/signup-mode';
 import {
@@ -94,6 +95,7 @@ export default async function SynthRoute({ params, searchParams }: Props) {
     return (
       <ComingSoon
         synth={teaser}
+        teaser={await readTeaser(teaser, scope)}
         waitlist={await teaserWaitlist(teaser.id)}
         inviteOnly={isInviteOnly()}
       />

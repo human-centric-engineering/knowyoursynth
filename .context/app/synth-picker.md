@@ -21,9 +21,11 @@ This page is the binding design. The owner chose it from a clickable mockup with
 
 ## A row
 
-Name and maker first, then the year and kind (`mono`, `poly`, `module`…), a **Plays** or **Not modelled** mark, and one
-line of description, cut at two lines: a synth's heritage, or what an unmodelled member changed from the rest of its
-family. A synth that plays has a thumbnail of its panel to the left; an unmodelled member has an empty box saying so.
+The panel on the bench, then the name, the maker, year and kind (`Behringer, 2018 · Mono`), and one line of description, cut
+at two lines: a synth's heritage, or what an unmodelled member changed from the rest of its family. At the end of the name's
+line, **Plays** beside a lit lamp, **Coming soon** as a tag, or **Not modelled** beside an unlit one (board `Lists`,
+`f-choose-a-synth` t-465). An unmodelled member has an empty box in place of a panel, and so has a picture that will not
+load. The row that is open has a bar and a wash.
 
 A synth's kind is the databank's, from the first instrument it models (by id). A synth that models none has no kind,
 and its row shows the year alone. An unmodelled member's name is its databank instrument's without the maker it starts
@@ -51,7 +53,8 @@ spelling of it appears.
 The box finds a row by its name, maker, brand or family name, by its maker or brand and name together, or by its full
 databank name, so "moog" finds every Moog, "arp odyssey" finds the Odyssey Mk II and "tb-303" finds every member of
 the TB-303 family. Enter opens the first match; the arrow keys move through the rows of every group; typing
-on the list carries on in the box.
+on the list carries on in the box. Tab goes from a row past the rest of them to **See every synth**, the link to
+[the page](#the-page) at the foot of the list.
 
 ## Thumbnails
 
@@ -163,7 +166,8 @@ written by hand in the migration, `ON DELETE CASCADE`, pinned by a drift probe, 
 
 `/synths` is every synth the app has, to choose one from (`f-choose-a-synth` t-464; boards `Picker` and `Lists`). It took
 the place of a page that reopened the last synth. Each card is the panel's picture, the synth's name, maker, year, kind
-and one line about it, and leads where its row in the player's list leads.
+and one line about it, and leads where its row in the player's list leads. It is reached from the foot of the player's list, from **Synths** in
+the site's menus and the player's, and from a coming-soon page.
 
 - **The same entries as the player's list.** `readSynthList` (`lib/app/picker/read.ts`) reads the catalogue, the families,
   the site's settings and the visitor's lists for the viewer's scope, builds the rows with `pickerRows`, and cuts each to

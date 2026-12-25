@@ -173,6 +173,11 @@ once and pass both lists down. The waitlist forms come from `components/app/try-
   has no Coming Soon synths, so the group is never there for them.
 - **The version switch** shows only served members. `listFamilies(scope)` already leaves out a Coming Soon member
   (t-401), and the family rule keeps a family from being half live.
+- **The teaser** (board `ComingSoon`, `f-choose-a-synth` t-465) is the panel's large picture on the bench, what to expect
+  of the synth, the waitlist, and up to four synths that play now, its own kind first, with a link to `/synths`.
+  `readTeaser` (`lib/app/picker/teaser.ts`) reads all but the synth and the form: the picture's proportions, so its place is
+  kept; facts from the definition (kind, controls, patch points, a sequencer of its own); and the databank instrument it
+  models. It says nothing about the synth's sounds, and what it cannot read is left out.
 - **The teaser** gets the waitlist form whenever the app has a waitlist (`teaserWaitlist`), with the synth already
   chosen as the one they want next. Sunrise's form takes `defaultDetails` for that (divergence row 22). Its line
   that people invited from the list get an account shows only while sign-ups are by invitation.

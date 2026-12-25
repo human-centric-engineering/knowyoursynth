@@ -77,6 +77,9 @@ export function siteSort({ group, order }: Pick<SitePickerSettings, 'group' | 'o
   return group === 'name' ? order : group;
 }
 
+/** What one card shows. */
+export type CardSynth = Omit<SynthEntry, 'key' | 'words' | 'lineage'>;
+
 /** A kind as the page prints it: "Semi-modular". */
 export const kindLabel = (kind: string): string => kind.charAt(0).toUpperCase() + kind.slice(1);
 

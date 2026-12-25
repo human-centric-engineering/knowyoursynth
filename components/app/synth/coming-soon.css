@@ -1,0 +1,104 @@
+/* A Coming Soon synth's page (`coming-soon.tsx`, board `ComingSoon`). */
+
+.kys-soon {
+  width: 100%;
+  flex: 1;
+  padding-bottom: 56px;
+  color: var(--kys-text);
+}
+.kys-soon-in {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4.45vw, 64px);
+}
+.kys-soon-stage {
+  padding: 34px 0 40px;
+  background: var(--kys-stage);
+}
+.kys-soon-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+}
+.kys-soon-head p {
+  font-size: 17px;
+}
+/* On the bench a tag needs a ground of its own to be read. */
+.kys-soon-head .kys-tag {
+  min-height: 26px;
+  background: var(--kys-surface);
+}
+/* As wide as the page, or as tall as leaves the words under it in sight. Its proportions keep its place. */
+.kys-soon-panel {
+  display: block;
+  width: min(100%, 440px * var(--panel-ratio));
+  height: auto;
+  aspect-ratio: var(--panel-ratio);
+  margin: 24px auto 0;
+  border-radius: 6px;
+  box-shadow: var(--kys-float);
+}
+
+.kys-soon-body {
+  display: grid;
+  gap: 40px 72px;
+  padding-top: 40px;
+}
+.kys-soon-summary {
+  max-width: 40rem;
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.kys-soon-facts {
+  margin: 20px 0;
+  font-size: 15px;
+}
+.kys-soon-facts > div {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--kys-line);
+}
+.kys-soon-facts dt,
+.kys-soon-note {
+  color: var(--kys-muted);
+}
+.kys-soon-facts dd {
+  margin: 0;
+}
+.kys-soon-note {
+  max-width: 40rem;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.kys-soon-now {
+  margin-top: 48px;
+}
+.kys-soon-now-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 18px;
+}
+
+@media (min-width: 900px) {
+  .kys-soon-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 699px) {
+  .kys-soon-stage {
+    padding: 22px 0 26px;
+  }
+  .kys-soon-panel {
+    margin-top: 16px;
+  }
+}
