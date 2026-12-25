@@ -88,8 +88,16 @@ describe('soundCard', () => {
       width: 1104,
       height: 395,
     });
-    expect(props).toMatchObject({ name: 'Glass pluck', author: 'patchwork', theme: def.theme });
-    expect(options).toEqual({ width: 1200, height: 630 });
+    expect(props).toMatchObject({ name: 'Glass pluck', author: 'patchwork' });
+    expect(options).toMatchObject({ width: 1200, height: 630 });
+    // the site's own lettering, read from its files
+    const { fonts } = options as { fonts: { name: string; weight: number; data: Buffer }[] };
+    expect(fonts.map((f) => `${f.name} ${f.weight}`)).toEqual([
+      'Instrument Sans 500',
+      'Instrument Sans 700',
+      'Michroma 400',
+    ]);
+    for (const f of fonts) expect(f.data.toString('ascii', 0, 4)).toBe('wOFF');
   });
 
   it('draws what still fits when the synth has moved on', async () => {

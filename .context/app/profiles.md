@@ -130,7 +130,9 @@ synth** (`components/app/bank/suggest-form.tsx`) sits beside the search for one 
 surface with nothing added to `classifySurface`. It reads the same `getPublicProfile()` the API
 serves, in-process, as the databank's pages read theirs, once per request for the page and its
 metadata. `components/app/profile/public-profile.tsx` shows the username, the links (opened in a
-new tab, `nofollow`), their published sounds, and owned and wishlist where shown, each synth opening its databank page.
+new tab, `nofollow`), **Copy the link**, owned and wishlist where shown, each synth opening its
+databank page, then their published patches and patterns on the cards Explore uses. A private or
+unknown name is the site's not-found page (`app/(public)/not-found.tsx`).
 A shown list that is empty says so. The title is the username, and the description says which
 lists it carries. Tested in `tests/unit/app/public/profile-page.test.tsx`, over the same fake
 tables as the route (`tests/helpers/public-profile-db.ts`), which can join the user's row so a

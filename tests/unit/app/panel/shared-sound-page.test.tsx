@@ -1,14 +1,13 @@
 /**
  * `/synths/[id]/s/[slug]`: a shared sound's page, its metadata and its social card (`f-sharing` h2).
  *
- * The reads are fakes; the definitions are the real registry's, so the card's colours are checked against each
- * synth's own theme. Pins:
+ * The reads are fakes; the definitions are the real registry's. Pins:
  *
  * - a link and a published sound render the synth page with the sound, as the catalogue serves the synth (its design
  *   included);
  * - private, unknown and on another synth are each the 404, and so is a synth the registry or catalogue lacks;
  * - a link share is `noindex`; a published sound is canonical at its address;
- * - the card's colours are the synth's theme, so two synths give two cards, and the byline is the read's;
+ * - the card names the synth, and the byline is the read's;
  * - the card carries the sound's panel, drawn in the synth's design from the catalogue (t-50).
  *
  * The panel picture itself is `panel-image.test.ts`'s; here it is a fake.
@@ -239,7 +238,7 @@ describe('the metadata', () => {
 });
 
 describe('the social card', () => {
-  it.each(['model-d', 'pro-1'])("draws %s's card in that synth's own theme", async (id) => {
+  it.each(['model-d', 'pro-1'])("draws %s's card, naming that synth", async (id) => {
     const def = getSynthDef(id)!;
     vi.mocked(getSharedSound).mockResolvedValue({ ...SOUND, synthId: id });
     await Image({ params: Promise.resolve({ id, slug: SLUG }) });
@@ -251,7 +250,6 @@ describe('the social card', () => {
       synthName: def.name,
       maker: def.maker,
       author: 'patchwork',
-      theme: def.theme,
       panel: { src: `data:image/png;base64,${Buffer.from('png').toString('base64')}`, width: 1104 },
     });
   });
@@ -272,27 +270,10 @@ describe('the social card', () => {
     );
   });
 
-  it('gives two synths with different faceplates two different cards', () => {
-    const a = getSynthDef('model-d')!.theme;
-    const b = getSynthDef('pro-1')!.theme;
-    expect(a.panel).not.toBe(b.panel);
-    const html = (theme: typeof a) =>
-      renderToStaticMarkup(
-        <SocialCard name="X" synthName="Y" maker="Z" author={null} theme={theme} brand="B" />
-      );
-    for (const theme of [a, b]) {
-      const out = html(theme);
-      expect(out).toContain(theme.panel);
-      expect(out).toContain(theme.panel2);
-      expect(out).toContain(theme.ink);
-    }
-  });
-
   it('names the author only when the byline rule gives one', () => {
-    const theme = getSynthDef('model-d')!.theme;
     const card = (author: string | null) =>
       renderToStaticMarkup(
-        <SocialCard name="X" synthName="Y" maker="Z" author={author} theme={theme} brand="B" />
+        <SocialCard name="X" synthName="Y" maker="Z" author={author} brand="B" />
       );
     expect(card('patchwork')).toContain('@patchwork');
     expect(card(null)).not.toContain('@');

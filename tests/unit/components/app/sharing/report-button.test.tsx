@@ -62,7 +62,6 @@ const strip = (viewer: SharedViewer) =>
       signInHref="/login"
       onCopy={vi.fn()}
       onOpen={vi.fn()}
-      buttonClass="btn"
     />
   );
 
@@ -85,7 +84,7 @@ describe('the strip', () => {
 
 describe('ReportButton', () => {
   const open = async () => {
-    render(<ReportButton slug={SLUG} soundName="Their bass" buttonClass="btn" />);
+    render(<ReportButton slug={SLUG} soundName="Their bass" />);
     await userEvent.click(screen.getByRole('button', { name: 'Report' }));
     return screen.getByRole('dialog');
   };

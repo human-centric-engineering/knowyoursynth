@@ -11,6 +11,7 @@
 
 import { useId, useState } from 'react';
 
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -19,6 +20,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { FieldHelp } from '@/components/ui/field-help';
+import { Textarea } from '@/components/ui/textarea';
 import { APIClientError, apiClient } from '@/lib/api/client';
 import {
   REPORT_NOTE_MAX,
@@ -51,13 +53,11 @@ function failureOf(err: unknown, kind: ReportKind): string {
 export function ReportButton({
   slug,
   soundName,
-  buttonClass,
   kind = 'sound',
 }: {
   slug: string;
   /** The sound's name, or the pattern's. */
   soundName: string;
-  buttonClass: string;
   kind?: ReportKind;
 }) {
   const [open, setOpen] = useState(false);
@@ -87,16 +87,16 @@ export function ReportButton({
 
   return (
     <>
-      <button
-        type="button"
+      <Button
+        variant="ghost"
+        size="sm"
         onClick={() => {
           setFailure(null);
           setOpen(true);
         }}
-        className={buttonClass}
       >
         Report
-      </button>
+      </Button>
       {sent && (
         <span role="status" className="text-(--kys-muted)">
           Reported. Thanks, an admin will look at it.
@@ -104,8 +104,8 @@ export function ReportButton({
       )}
       {open && (
         <Dialog open onOpenChange={(o) => !o && setOpen(false)}>
-          <DialogContent className="w-[min(480px,calc(100vw-32px))] rounded-xl border-(--kys-line) bg-(--kys-raised) p-5 text-(--kys-text)">
-            <DialogTitle className="text-base font-semibold">Report {soundName}</DialogTitle>
+          <DialogContent className="w-[min(480px,calc(100vw-32px))]">
+            <DialogTitle>Report {soundName}</DialogTitle>
             <form
               method="post"
               noValidate
@@ -159,13 +159,12 @@ export function ReportButton({
                     </p>
                   </FieldHelp>
                 </div>
-                <textarea
+                <Textarea
                   id={noteId}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   maxLength={REPORT_NOTE_MAX}
                   rows={3}
-                  className="w-full rounded-md border border-(--kys-line) bg-(--kys-surface) px-2 py-1.5"
                 />
               </div>
               {failure && (
@@ -174,12 +173,12 @@ export function ReportButton({
                 </p>
               )}
               <DialogFooter>
-                <button type="button" onClick={() => setOpen(false)} className={buttonClass}>
+                <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
                   Cancel
-                </button>
-                <button type="submit" disabled={!reason || busy} className={buttonClass}>
+                </Button>
+                <Button type="submit" disabled={!reason || busy}>
                   {busy ? 'Sending…' : 'Send report'}
-                </button>
+                </Button>
               </DialogFooter>
             </form>
           </DialogContent>

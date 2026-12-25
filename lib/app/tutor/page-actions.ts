@@ -272,6 +272,7 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
       'Share this patch',
       'Save it first',
       'Copy link',
+      'Copy the link',
       'Save as…',
       'Save…',
       'Save a copy',
