@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 
 import '@fontsource/archivo-narrow/latin-500.css';
 import '@fontsource/archivo-narrow/latin-700.css';
@@ -31,6 +31,9 @@ export const metadata: Metadata = {
   },
   description: BRAND.description,
 };
+
+/** To the edges of a phone's screen. The frame keeps clear of the notch and the home bar itself (`phone.css`). */
+export const viewport: Viewport = { viewportFit: 'cover' };
 
 export default function PanelLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

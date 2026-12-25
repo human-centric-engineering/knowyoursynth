@@ -332,7 +332,7 @@ export function SynthPicker({
         : {})}
       className={
         everything
-          ? 'fixed inset-x-4 top-[max(24px,env(safe-area-inset-top))] bottom-6 z-50 mx-auto flex max-w-[1100px] flex-col gap-1 rounded-xl border border-(--kys-line) bg-(--kys-raised) p-2 shadow-2xl'
+          ? 'fixed top-[max(24px,var(--kys-safe-t,0px))] right-[max(16px,var(--kys-safe-r,0px))] bottom-[max(24px,var(--kys-safe-b,0px))] left-[max(16px,var(--kys-safe-l,0px))] z-50 mx-auto flex max-w-[1100px] flex-col gap-1 rounded-xl border border-(--kys-line) bg-(--kys-raised) p-2 shadow-2xl'
           : 'absolute top-[calc(100%+6px)] left-0 z-40 flex w-[min(460px,calc(100vw-64px))] flex-col gap-1 rounded-xl border border-(--kys-line) bg-(--kys-raised) p-2 whitespace-normal shadow-2xl'
       }
     >

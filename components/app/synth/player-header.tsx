@@ -148,7 +148,7 @@ const sitePages = [
 const landing = protectedNavItems?.find((item) => item.href === AUTH_LANDING_ROUTE);
 
 /** What the site's menu holds. Its own component so what it reads is read only while it is open. */
-function SiteMenuItems({ signInHref }: { signInHref: string }) {
+function SiteMenuItems({ signInHref, home }: { signInHref: string; home: boolean }) {
   const { data: session } = useSession();
   const { choice, setTheme, clearTheme } = useTheme();
   const { openPreferences } = useConsent();
@@ -221,6 +221,11 @@ function SiteMenuItems({ signInHref }: { signInHref: string }) {
       </DropdownMenuRadioGroup>
       <DropdownMenuSeparator />
       <div className="kys-head-pages">
+        {home && (
+          <DropdownMenuItem asChild>
+            <Link href="/">Home</Link>
+          </DropdownMenuItem>
+        )}
         {sitePages.map((item) => (
           <DropdownMenuItem key={item.href} asChild>
             <Link href={item.href}>{item.label}</Link>
@@ -254,11 +259,14 @@ export function SiteMenu({
   name,
   image = null,
   signInHref,
+  home = false,
 }: {
   name: string | null;
   /** The visitor's picture; their initials without one. */
   image?: string | null;
   signInHref: string;
+  /** Home among the pages: on the phone player, whose row has no room for the mark on the smallest screens. */
+  home?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -274,7 +282,7 @@ export function SiteMenu({
         )}
       </DropdownMenuTrigger>
       <HeaderMenu align="end">
-        <SiteMenuItems signInHref={signInHref} />
+        <SiteMenuItems signInHref={signInHref} home={home} />
       </HeaderMenu>
     </DropdownMenu>
   );

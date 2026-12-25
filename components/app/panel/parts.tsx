@@ -72,7 +72,8 @@ export interface PanelCtx {
   boxRings?: boolean;
   /**
    * Drawn alone in the phone player's tray (`f-phone-player`), which scrolls with the page: a swipe over a control
-   * must scroll, not turn it. A knob then turns by a sideways drag only, and a fader from its cap only.
+   * must scroll, not turn it. A knob then turns by a sideways drag only, and a fader from its cap only. Its printed
+   * name is left out, as the tray has it over the control.
    */
   tray?: boolean;
 }
@@ -2113,7 +2114,7 @@ function ControlLabel({
   extentTop: number;
   extentBottom: number;
 }) {
-  if (!c.label || c.labelPos === 'none' || !c.labelPos) return null;
+  if (ctx.tray || !c.label || c.labelPos === 'none' || !c.labelPos) return null;
   const size = c.labelSize || (c.type === 'knob' ? 17 : 12);
   const lines = printed(ctx, c.label).split('\n').length;
   const gap = c.labelGap || 0;
@@ -3577,6 +3578,9 @@ function useFaderDrag(c: FaderControl, value: number, onChange: ControlChange): 
   };
 }
 
+/** The reach of a fader's cap in the phone player's tray, in view units: 44 px at the size the tray draws a fader. */
+export const TRAY_CAP = 79;
+
 export const Fader = memo(function Fader({
   c,
   value: raw,
@@ -3783,7 +3787,7 @@ export const Fader = memo(function Fader({
       over the slot scrolls. On the panel, the whole slot. */}
       <rect
         {...(ctx.tray
-          ? { x: cx - capW / 2 - 10, y: cy - capH / 2 - 10, width: capW + 20, height: capH + 20 }
+          ? { x: cx - TRAY_CAP / 2, y: cy - TRAY_CAP / 2, width: TRAY_CAP, height: TRAY_CAP }
           : {
               x: Math.min(slot.x, cx - capW / 2) - 6,
               y: Math.min(slot.y, cy - capH / 2) - 6,

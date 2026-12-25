@@ -8,13 +8,20 @@
  * full panel and back changes nothing on the synth.
  */
 
-import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
-import { Undo2 } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import Link from 'next/link';
+import { ChevronLeft, ChevronRight, Info, Maximize2, Repeat2, Undo2 } from 'lucide-react';
+import { KnobMark } from '@/components/app/brand/knob-mark';
 import { SynthPanel } from '@/components/app/panel/synth-panel';
-import type { ControlChange } from '@/components/app/panel/parts';
+import { MarkCircle, MarkRect, PanelDefs, type ControlChange } from '@/components/app/panel/parts';
 import { Chapters } from '@/components/app/synth/player';
 import { StepText, stepIds, type StepHow } from '@/components/app/synth/lesson';
+import { ModuleMark } from '@/components/app/synth/module-mark';
+import { toneOf } from '@/components/app/phone-player/tone';
 import { Tray, type TrayCell } from '@/components/app/phone-player/tray';
+import { Button } from '@/components/ui/button';
+import { BRAND } from '@/lib/brand';
+import '@/components/app/phone-player/phone.css';
 import type {
   ControlValues,
   PatchCable,
@@ -23,10 +30,11 @@ import type {
   SynthDef,
 } from '@/lib/app/synths/contract';
 import { controlMap, controlReach, displayName, faceView } from '@/lib/app/synths/lib/patch';
+import { moduleOf } from '@/lib/app/synths/lib/modules';
 import { START_STEP } from '@/lib/app/sounds/preference-data';
 
 /** The panel picture's height at most, in CSS pixels: a tall panel is drawn narrower, centred. */
-export const PICTURE_MAX_H = 118;
+export const PICTURE_MAX_H = 140;
 
 const noop = () => undefined;
 
@@ -95,20 +103,30 @@ function PanelPicture({
         />
         <svg
           viewBox={`${String(face.x)} 0 ${String(face.w)} ${String(face.h)}`}
-          className="pointer-events-none absolute inset-0 h-full w-full"
+          className="kys-phone-rings pointer-events-none absolute inset-0 h-full w-full"
           aria-hidden="true"
         >
           {ringed.map((id) => {
             const c = byId[id];
-            return c ? (
-              <circle
-                key={id}
-                cx={c.x}
-                cy={c.y}
-                r={Math.max(30, controlReach(c))}
-                className="kys-phone-ring"
-              />
-            ) : null;
+            if (!c) return null;
+            // Round its slot, where its reach is the length of its travel.
+            if (c.type === 'fader' && c.orient !== 'h') {
+              const h = (c.len || 200) + 40;
+              return (
+                <MarkRect
+                  key={id}
+                  x={c.x - 26}
+                  y={c.y - h / 2}
+                  width={52}
+                  height={h}
+                  rx="18"
+                  w={8}
+                />
+              );
+            }
+            return (
+              <MarkCircle key={id} cx={c.x} cy={c.y} r={Math.max(30, controlReach(c))} w={8} />
+            );
           })}
         </svg>
       </div>
@@ -138,11 +156,11 @@ function MakeItYours({
   };
   return (
     <section aria-label="Make it yours" className="kys-phone-yours">
-      <p className="kys-label text-(--kys-faint)">Make it yours</p>
+      <h2 className="kys-title">Make it yours</h2>
       <p className="mt-1 text-sm leading-snug">
         <span className="font-semibold">{name(first.id)}:</span> {first.try}. {first.hear}
       </p>
-      <div className="mt-2 flex flex-wrap gap-1.5">
+      <div className="mt-2.5 flex flex-wrap gap-2">
         {shown.map((t) => (
           <button
             key={t.id}
@@ -156,6 +174,23 @@ function MakeItYours({
         ))}
       </div>
     </section>
+  );
+}
+
+/** The strip of steps, which scrolls sideways when a lesson has more than fit: the one it is at is kept in view. */
+function StepStrip({ step, children }: { step: number; children: ReactNode }) {
+  const row = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const at = row.current?.querySelector<HTMLElement>('[aria-current="step"]');
+    if (!row.current || !at) return;
+    const box = row.current.getBoundingClientRect();
+    const own = at.getBoundingClientRect();
+    row.current.scrollLeft += own.left + own.width / 2 - (box.left + box.width / 2);
+  }, [step]);
+  return (
+    <div ref={row} className="kys-phone-steps">
+      {children}
+    </div>
   );
 }
 
@@ -175,8 +210,14 @@ export interface PhonePlayerProps {
   target: ControlValues | null;
   cables: PatchCable[];
   onChange: ControlChange;
+  /** The page's heading, read rather than seen: the name's button says it. */
+  heading: string;
   /** The synth's name as the synth picker. */
   picker: ReactNode;
+  /** The menu that stands in for the site's own header, which is not drawn over the phone player. */
+  site: ReactNode;
+  /** What the page was sent with: a shared patch's or pattern's strip. */
+  strips?: ReactNode;
   onAbout: () => void;
   onFullPanel: () => void;
   /** The patch picker and Play. */
@@ -200,7 +241,10 @@ export function PhonePlayer({
   target,
   cables,
   onChange,
+  heading,
   picker,
+  site,
+  strips,
   onAbout,
   onFullPanel,
   transport,
@@ -239,7 +283,7 @@ export function PhonePlayer({
 
   const head = (
     <>
-      <p className="kys-label min-w-0 truncate text-(--kys-muted)">
+      <p className="kys-tray-title">
         {following && step
           ? `${k === START_STEP ? 'Step 0' : `Step ${String((k ?? 0) + 1)}`} · what it sets`
           : 'Main controls'}
@@ -247,83 +291,119 @@ export function PhonePlayer({
       <span className="flex shrink-0 items-center gap-1.5">
         {step &&
           (following ? (
-            <button
-              type="button"
-              className="kys-phone-btn"
+            <Button
+              variant="ghost"
               onClick={() => k != null && lesson && setMainAt({ k, of: lesson.steps })}
             >
               Main controls
-            </button>
+            </Button>
           ) : (
-            <button type="button" className="kys-phone-btn" onClick={() => setMainAt(null)}>
+            <Button variant="ghost" onClick={() => setMainAt(null)}>
               Step controls
-            </button>
+            </Button>
           ))}
-        <button
-          type="button"
-          className="kys-phone-btn"
-          aria-label="Undo"
-          disabled={!canUndo}
-          onClick={undo}
-        >
-          <Undo2 size={16} aria-hidden="true" />
-        </button>
+        <Button variant="ghost" size="icon" aria-label="Undo" disabled={!canUndo} onClick={undo}>
+          <Undo2 aria-hidden="true" />
+        </Button>
       </span>
     </>
   );
 
   return (
-    <div className="kys-phone" data-testid="phone-player">
-      {/* One grid, laid out by `synth.css`: in portrait from the top, header, picture, patch and Play, the tray, Make it
-      yours and the keys; in landscape the patch and Play join the header's row and the tray has Make it yours (or the
-      step card) beside it. */}
-      <header className="kys-phone-header">{picker}</header>
+    <div className="kys-phone" data-testid="phone-player" data-step={stepCard || undefined}>
+      {/* The gradients and filters the panel's parts draw with. First in the player, and never hidden: a name is looked
+      up by the first element that has it, and one inside a drawing that is not displayed draws nothing. The panel
+      picture has a copy of its own, after this one. */}
+      <svg width="0" height="0" aria-hidden="true" className="kys-phone-defs">
+        <PanelDefs />
+      </svg>
+      <h1 className="sr-only">{heading}</h1>
+      {/* One grid, laid out by `phone.css`: in portrait from the top, header, picture, patch and Play, the tray, Make it
+      yours and the keys; in landscape the patch and Play join the header's row, and the picture stands beside the
+      tray, the keys under both. */}
+      <header className="kys-phone-header">
+        <Link href="/" className="kys-phone-mark" aria-label={`${BRAND.name}, home`}>
+          <KnobMark className="h-[28px] w-[28px]" />
+        </Link>
+        {picker}
+      </header>
       <span className="kys-phone-tools">
-        <button type="button" className="kys-phone-link" onClick={onAbout}>
-          About
-        </button>
-        <button type="button" className="kys-phone-btn" onClick={onFullPanel}>
-          Full panel
-        </button>
+        <Button variant="ghost" size="icon" aria-label="About" onClick={onAbout}>
+          <Info aria-hidden="true" />
+        </Button>
+        <Button
+          variant="secondary"
+          className="kys-phone-full"
+          aria-label="Full panel"
+          onClick={onFullPanel}
+        >
+          <Maximize2 aria-hidden="true" />
+          <span>Full panel</span>
+        </Button>
+        {site}
       </span>
-
       {stepCard ? (
         <section aria-label="Lesson step" className="kys-phone-step">
-          <Chapters steps={lesson.steps} start={lesson.start} step={k} onStep={(to) => go(to)} />
-          <h2 className="mt-2 text-[15px] font-semibold">{step.title}</h2>
-          <StepText text={step.why} className="mt-1 text-[13.5px]" />
-          {stepCables(step) > 0 && (
-            <p className="mt-2 text-sm text-(--kys-muted)">
-              This step patches {stepCables(step)} cable{stepCables(step) === 1 ? '' : 's'}.{' '}
-              <button type="button" className="kys-phone-link" onClick={onFullPanel}>
-                See it on the full panel
-              </button>
+          {/* The strip of steps and the step's name, in the panel's colours as they are on the full player. */}
+          <div className="kys-phone-step-head kys-face" style={face}>
+            <StepStrip step={k}>
+              <Chapters
+                steps={lesson.steps}
+                start={lesson.start}
+                step={k}
+                onStep={(to) => go(to)}
+              />
+            </StepStrip>
+            <p className="kys-phone-step-of" style={toneOf(step.module)}>
+              <span className="kys-phone-sign">
+                <ModuleMark module={step.module} />
+              </span>
+              {k === START_STEP
+                ? 'Step 0'
+                : `Step ${String(k + 1)} of ${String(lesson.steps.length)}`}{' '}
+              · {moduleOf(step.module).label}
             </p>
-          )}
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button
-              type="button"
-              className="kys-phone-btn"
+            <h2 className="kys-title">{step.title}</h2>
+          </div>
+          <div className="kys-phone-step-body">
+            <StepText text={step.why} className="text-[14.5px]" />
+            {stepCables(step) > 0 && (
+              <p className="mt-2 text-sm text-(--kys-muted)">
+                This step patches {stepCables(step)} cable{stepCables(step) === 1 ? '' : 's'}.{' '}
+                <button type="button" className="kys-phone-link" onClick={onFullPanel}>
+                  See it on the full panel
+                </button>
+              </p>
+            )}
+          </div>
+          <div className="kys-phone-step-foot">
+            <Button
+              variant="secondary"
+              size="icon"
+              aria-label="Back to the previous lesson step"
               disabled={previous == null}
               onClick={() => previous != null && go(previous)}
             >
-              Previous
-            </button>
-            <button type="button" className="kys-phone-btn" onClick={() => go(k, 'replay')}>
-              Replay changes
-            </button>
+              <ChevronLeft aria-hidden="true" />
+            </Button>
+            <Button
+              variant="secondary"
+              size="icon"
+              aria-label="Replay changes"
+              title="Replay changes: put the panel back to the step before and make this step's moves again"
+              onClick={() => go(k, 'replay')}
+            >
+              <Repeat2 aria-hidden="true" />
+            </Button>
             {k < last ? (
-              <button
-                type="button"
-                className="kys-phone-btn is-main"
-                onClick={() => go(k + 1, 'next')}
-              >
+              <Button className="kys-phone-next" onClick={() => go(k + 1, 'next')}>
                 Next step
-              </button>
+                <ChevronRight aria-hidden="true" />
+              </Button>
             ) : (
-              <button type="button" className="kys-phone-btn is-main" onClick={() => go(null)}>
+              <Button className="kys-phone-next" onClick={() => go(null)}>
                 Finish
-              </button>
+              </Button>
             )}
           </div>
         </section>
@@ -338,6 +418,8 @@ export function PhonePlayer({
       )}
 
       <div className="kys-phone-transport">{transport}</div>
+      {/* After Play, so what a link was sent for can be heard without scrolling. */}
+      {strips && <div className="kys-phone-strips">{strips}</div>}
 
       <Tray
         def={def}
@@ -367,7 +449,7 @@ export function PhonePlayer({
 
 /**
  * What a phone paints first, before the page has read the window and the stored choice: the phone player's frame
- * (its header, an empty tray, the keys' strip), shown by `synth.css` under the phone query and hidden above it. A
+ * (its header, an empty tray, the keys' strip), shown by `phone.css` under the phone query and hidden above it. A
  * desktop's first paint is the full panel, unchanged.
  */
 export function PhonePlayerSkeleton({ name }: { name: string }) {
@@ -375,13 +457,20 @@ export function PhonePlayerSkeleton({ name }: { name: string }) {
     <div className="kys-view-skeleton" aria-hidden="true">
       <div className="kys-phone">
         <div className="kys-phone-header">
-          <span className="kys-sound-title truncate">{name}</span>
+          <span className="kys-phone-mark">
+            <KnobMark className="h-[28px] w-[28px]" />
+          </span>
+          <span className="kys-name kys-head-synth">{name}</span>
         </div>
-        <div className="kys-phone-skel-block h-[118px]" />
-        <div className="kys-phone-skel-block h-11" />
-        <div className="kys-phone-skel-block h-64" />
+        <div className="kys-phone-picture h-[156px]" />
+        <div className="kys-phone-transport">
+          <div className="kys-phone-skel-block h-12" />
+        </div>
+        <div className="kys-tray">
+          <div className="kys-phone-skel-block h-64" />
+        </div>
         <div className="kys-phone-keys">
-          <div className="kys-phone-skel-block h-36" />
+          <div className="kys-phone-skel-block h-44" />
         </div>
       </div>
     </div>

@@ -1,0 +1,1030 @@
+/* The phone player (`f-phone-player`, redrawn in `f-phone-look`; `.context/app/phone-player.md`).
+ *
+ * Colours are the palette's, type and parts the site's. The tray and the head of a lesson's step are in the faceplate's
+ * colours (`faceRoles()` redeclares the roles on them). Laid out by the window's size alone, never by the pointer, and
+ * nothing here is wider than the window. What can be pressed is 44 px at least.
+ */
+
+/* What a phone keeps for its notch and its home bar. Nothing on a screen without them. */
+:root {
+  --kys-safe-t: env(safe-area-inset-top, 0px);
+  --kys-safe-r: env(safe-area-inset-right, 0px);
+  --kys-safe-b: env(safe-area-inset-bottom, 0px);
+  --kys-safe-l: env(safe-area-inset-left, 0px);
+}
+
+@media (max-width: 1023px) {
+  .kys-frame {
+    padding: var(--kys-safe-t) var(--kys-safe-r) var(--kys-safe-b) var(--kys-safe-l);
+  }
+}
+
+/* The first paint, before the page has read the window and the stored choice: the full panel and the phone player's
+skeleton are both in the HTML, and this query (`PHONE_PLAYER_QUERY` in `rotate-prompt.tsx`: keep the two the same)
+shows one. Once the client has read both, the page mounts the chosen view alone and these classes are gone. */
+.kys-view-skeleton {
+  display: none;
+}
+@media (max-width: 639px), (max-width: 1023px) and (max-height: 479px) {
+  .kys-view-full {
+    display: none;
+  }
+  .kys-view-skeleton {
+    display: block;
+  }
+
+  /* The player's own row holds the way to all the site's header does (`SiteMenu`), as it does in the frame. */
+  .kys-frame:has(.kys-phone) > header {
+    display: none;
+  }
+  .kys-synth:has(> .kys-phone, > .kys-view-skeleton) {
+    gap: 0;
+    padding: 0;
+  }
+}
+
+.kys-phone {
+  --phone-bar-h: calc(64px + var(--kys-safe-b));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'head tools'
+    'pic pic'
+    'trans trans'
+    'strips strips'
+    'tray tray'
+    'yours yours'
+    'keys keys';
+}
+.kys-phone-defs {
+  position: absolute;
+}
+[data-surface='consumer'] .kys-phone .ui-btn.ui-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+[data-surface='consumer'] .kys-phone .ui-btn.ui-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* -- The header: the mark, the synth, and what is about it. -- */
+
+.kys-phone-header {
+  grid-area: head;
+  display: flex;
+  min-width: 0;
+  min-height: 56px;
+  align-items: center;
+  gap: 2px;
+  padding-left: 6px;
+  border-bottom: 1px solid var(--kys-line);
+}
+.kys-phone-header > .relative {
+  min-width: 0;
+}
+.kys-phone-mark {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--kys-text);
+}
+.kys-phone-header .kys-head-name {
+  display: flex;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  border-radius: 6px;
+  color: var(--kys-text);
+  text-align: left;
+}
+.kys-phone-header .kys-head-name > svg {
+  flex: none;
+}
+/* Its whole name, over two lines where one is not enough. */
+.kys-phone-header .kys-head-synth {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 15px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.kys-phone-header .kys-star {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+}
+/* The list of synths, open under the name: to the foot of the window, and no further. */
+.kys-phone-header .relative :is(input, a, button) {
+  min-height: 44px;
+}
+.kys-phone-header .relative [role='listbox'] {
+  max-height: min(70vh, calc(100dvh - var(--kys-safe-t) - var(--kys-safe-b) - 180px));
+}
+.kys-phone-tools {
+  grid-area: tools;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 6px;
+  border-bottom: 1px solid var(--kys-line);
+}
+[data-surface='consumer'] .kys-phone .ui-btn.kys-phone-full {
+  padding-inline: 12px;
+}
+[data-surface='consumer'] .kys-phone .ui-btn.kys-phone-full svg {
+  display: none;
+}
+.kys-phone .kys-head-you {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--kys-text);
+}
+/* The ring is the avatar's size; the button is the finger's. */
+.kys-phone .kys-head-you > * {
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--kys-line);
+}
+.kys-phone .kys-head-you > svg {
+  padding: 8px;
+}
+.kys-phone .kys-head-you:is(:hover, [data-state='open']) > * {
+  background: var(--kys-raised);
+  box-shadow: inset 0 0 0 1px var(--kys-edge);
+}
+@media (max-width: 1023px) {
+  .kys-head-menu {
+    max-width: calc(100vw - 16px);
+  }
+  [data-surface='consumer'] .kys-head-menu .ui-menu-item.ui-menu-item {
+    min-height: 44px;
+  }
+}
+/* Little room: the word gives way to its sign, then the mark to the synth's name (Home is in the menu). */
+@media (max-width: 359px) {
+  .kys-phone-mark {
+    display: none;
+  }
+  [data-surface='consumer'] .kys-phone .ui-btn.kys-phone-full {
+    padding: 0;
+  }
+  [data-surface='consumer'] .kys-phone .ui-btn.kys-phone-full svg {
+    display: block;
+  }
+  .kys-phone-full > span {
+    display: none;
+  }
+}
+@media (max-width: 429px) {
+  .kys-phone-header:has(.kys-star) .kys-phone-mark {
+    display: none;
+  }
+}
+
+.kys-phone-strips {
+  grid-area: strips;
+  min-width: 0;
+  padding: 0 10px 2px;
+}
+.kys-phone-strips .kys-shared {
+  margin: 0 0 10px;
+}
+
+/* -- The panel, still, on its stage: a press opens the full one. -- */
+
+.kys-phone-picture {
+  grid-area: pic;
+  display: block;
+  width: 100%;
+  padding: 10px 8px;
+  background: linear-gradient(var(--kys-stage-hi, var(--kys-stage)), var(--kys-stage));
+}
+.kys-phone-picture:focus-visible {
+  outline-offset: -3px;
+}
+/* The rings only say where the main controls are, so they hold still. */
+.kys-phone-rings .kys-pulse,
+.kys-phone-rings .kys-pulse > * {
+  animation: none;
+}
+
+/* -- A lesson's step, in the picture's place. -- */
+
+.kys-phone-step {
+  grid-area: pic;
+  min-width: 0;
+  border-bottom: 1px solid var(--kys-line);
+  background: var(--kys-ground);
+}
+.kys-phone-step-head {
+  padding: 8px 14px 12px;
+  background: linear-gradient(var(--kys-stage-hi), var(--kys-stage));
+  color: var(--kys-text);
+}
+.kys-phone-steps {
+  margin-inline: -8px;
+  padding-inline: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.kys-phone-steps .kys-chapter,
+.kys-phone-steps :is(.kys-chapter-start, .kys-chapter-end) {
+  flex: 1 0 44px;
+  min-width: 44px;
+}
+.kys-phone-steps .kys-chapter > button {
+  min-height: 44px;
+  justify-content: center;
+  padding-inline: 3px;
+}
+.kys-phone-steps .kys-chapter > button:focus-visible {
+  outline-offset: -2px;
+}
+/* The number alone, whichever way the phone is held: the step's name is under the strip. */
+.kys-phone-steps .kys-chapter-module {
+  display: none;
+}
+.kys-phone-steps .kys-chapter-area {
+  justify-content: center;
+}
+.kys-phone-steps .kys-chapter-num {
+  width: 20px;
+  height: 20px;
+}
+/* The ring keeps its module's colour, which stands 3:1 off the face; a digit wants 4.5:1. */
+.kys-phone-steps .kys-chapter:not([data-state='now']) .kys-chapter-digit {
+  color: var(--kys-muted);
+}
+.kys-phone-step-of {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-family: var(--kys-face-print);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kys-muted);
+}
+.kys-phone-sign {
+  display: inline-flex;
+  flex: none;
+  color: color-mix(in srgb, var(--tone) var(--kys-module-mix, 100%), var(--kys-text));
+}
+.kys-phone-step-body {
+  padding: 12px 14px 4px;
+}
+.kys-phone-step-foot {
+  display: flex;
+  gap: 8px;
+  padding: 8px 14px 12px;
+}
+.kys-phone-next {
+  flex: 1 1 auto;
+}
+.kys-phone-link {
+  min-height: 44px;
+  color: var(--kys-guide-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* -- The patch and Play. -- */
+
+.kys-phone-transport {
+  grid-area: trans;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 10px 12px;
+}
+.kys-phone-transport .kys-title-pick.is-compact {
+  flex: 1 1 0;
+  height: 48px;
+}
+.kys-phone-transport .kys-play {
+  height: 46px;
+}
+
+/* -- The tray: a few controls, on the faceplate. -- */
+
+.kys-tray {
+  grid-area: tray;
+  min-width: 0;
+  margin: 0 10px 12px;
+  padding: 4px 8px 12px;
+  border-radius: 10px;
+  background: linear-gradient(
+    180deg,
+    var(--kys-stage-hi, var(--kys-surface)),
+    var(--kys-stage, var(--kys-surface))
+  );
+  color: var(--kys-text);
+  /* The cells scroll with the page, so they pan up and down; a knob turns by a sideways drag and a fader from its cap
+  (`PanelCtx.tray`). */
+  touch-action: pan-y;
+}
+.kys-tray-head {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-left: 6px;
+}
+.kys-tray-title {
+  min-width: 0;
+  font-family: var(--kys-face-heading);
+  font-size: 15.5px;
+  font-stretch: 108%;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.kys-tray-cells {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.kys-tray-cell {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 8px;
+  padding: 0 2px 6px;
+}
+/* What a Make it yours chip, or the move being made, points at. */
+.kys-tray-cell[data-lit] {
+  background: var(--kys-guide-wash);
+  box-shadow: inset 0 0 0 2px var(--kys-guide-rim);
+}
+.kys-tray-cell[data-own]:not([data-lit]) {
+  box-shadow: inset 0 0 0 1px var(--kys-line);
+}
+.kys-tray-name {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 6px;
+  font-family: var(--kys-face-heading);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.kys-tray-name > :last-child {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow-wrap: break-word;
+}
+.kys-tray-num {
+  width: 22px;
+  height: 22px;
+}
+.kys-tray-svg {
+  display: block;
+  width: 84px;
+  height: 84px;
+  overflow: visible;
+}
+.kys-tray-svg[data-kind='fader'] {
+  width: 46px;
+  margin-bottom: 4px;
+}
+.kys-tray-svg[data-lying] {
+  width: 84px;
+  height: 46px;
+  margin-block: 19px;
+}
+.kys-tray-value {
+  max-width: 100%;
+  overflow: hidden;
+  font-family: var(--kys-face-value);
+  font-size: 12.5px;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--kys-accent-text);
+}
+.kys-tray-own {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--kys-muted);
+}
+.kys-tray-segments {
+  display: grid;
+  width: 100%;
+  min-height: 84px;
+  align-content: center;
+  gap: 4px;
+}
+.kys-tray-segments[data-many] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.kys-tray-segments > button {
+  min-width: 0;
+  min-height: 44px;
+  overflow: hidden;
+  border-radius: 6px;
+  padding-inline: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  background: var(--kys-raised);
+  box-shadow: inset 0 0 0 1px var(--kys-line);
+}
+.kys-tray-segments[data-many] > button:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.kys-tray-segments > button[aria-checked='true'] {
+  background: var(--kys-accent);
+  color: var(--kys-accent-ink);
+  box-shadow: none;
+}
+.kys-tray-select,
+.kys-tray-range {
+  width: 100%;
+  min-height: 44px;
+  margin-block: 20px;
+}
+.kys-tray-select {
+  border: 1px solid var(--kys-edge);
+  border-radius: 6px;
+  background: var(--kys-surface);
+  padding-inline: 6px;
+  /* Under 16 px a phone zooms the page in as the list is opened. */
+  font-size: 16px;
+}
+
+/* -- Make it yours. -- */
+
+.kys-phone-yours {
+  grid-area: yours;
+  min-width: 0;
+  margin: 0 10px 12px;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--kys-line);
+  border-radius: 10px;
+  background: var(--kys-surface);
+}
+.kys-phone-chip {
+  min-height: 44px;
+  border-radius: 7px;
+  padding: 4px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  background: var(--kys-raised);
+  box-shadow: inset 0 0 0 1px var(--kys-line);
+}
+.kys-phone-chip[aria-pressed='true'] {
+  background: var(--kys-guide-wash);
+  box-shadow: inset 0 0 0 1.5px var(--kys-guide-rim);
+}
+
+/* -- The keys, over the bar. -- */
+
+.kys-phone-keys {
+  grid-area: keys;
+  position: sticky;
+  bottom: var(--phone-bar-h);
+  z-index: 30;
+  min-width: 0;
+  padding: 6px 10px 8px;
+  border-top: 1px solid var(--kys-line);
+  background: var(--kys-ground);
+}
+.kys-phone-keyboard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'wheels keys';
+  column-gap: 10px;
+}
+.kys-phone-keyboard::before {
+  content: none;
+}
+.kys-phone-octave,
+.kys-phone-hold {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.kys-phone-octave {
+  grid-area: 1 / 1 / 2 / 3;
+  justify-self: start;
+}
+.kys-phone-hold {
+  grid-area: 1 / 1 / 2 / 3;
+  justify-self: end;
+  font-size: 12.5px;
+  color: var(--kys-muted);
+}
+.kys-phone-octave .kys-deck-value {
+  min-width: 32px;
+  text-align: center;
+}
+.kys-phone-keyboard .kys-deck-cap {
+  min-width: 44px;
+  min-height: 44px;
+}
+.kys-phone-octave .kys-deck-cap {
+  padding: 0;
+}
+.kys-phone-wheels {
+  grid-area: 2 / 1 / 3 / 2;
+  align-self: end;
+}
+.kys-phone-wheels > div {
+  gap: 6px;
+}
+.kys-phone-wheels [role='slider'] {
+  width: 44px;
+  height: 118px;
+  border-radius: 6px;
+}
+.kys-phone-wheels .kys-wheel-handle {
+  inset-inline: 3px;
+  height: 22px;
+  border-radius: 4px;
+  background: linear-gradient(
+    var(--kys-raised) calc(50% - 1px),
+    var(--kys-lamp) 0 calc(50% + 1px),
+    var(--kys-raised) 0
+  );
+  box-shadow:
+    inset 0 0 0 1px var(--kys-edge),
+    0 1px 3px rgb(0 0 0 / 0.5);
+}
+.kys-phone-wheels .kys-label {
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--kys-text);
+}
+.kys-phone-scroller {
+  grid-area: 2 / 2 / 3 / 3;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+/* What a finger drags to scroll the keys: 44 px to the finger, and the line it sees is the lower part of it. */
+.kys-phone-strip {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  border-top: 16px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-radius: 6px;
+  background: repeating-linear-gradient(90deg, var(--kys-line) 0 1px, transparent 1px 10px)
+    padding-box;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.kys-phone-strip:active {
+  cursor: grabbing;
+}
+.kys-phone-strip > span {
+  position: sticky;
+  left: 0;
+  padding-right: 8px;
+  background: var(--kys-ground);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--kys-muted);
+}
+.kys-phone-keys .kys-deck-keys {
+  --kys-keys-h: 112px;
+}
+.kys-phone-keys :is(.kys-deck-white, .kys-deck-black).is-down {
+  color: var(--kys-accent-ink);
+  background: var(--kys-accent);
+}
+.kys-phone-keys :is(.kys-deck-white, .kys-deck-black):focus-visible {
+  outline-offset: -3px;
+}
+
+.kys-phone-skel-block {
+  width: 100%;
+  border-radius: 10px;
+  background: var(--kys-surface);
+}
+
+/* -- The bar: a sheet each. Under 1024 px, the full panel has it too. -- */
+
+.kys-sheet-bar {
+  position: sticky;
+  z-index: 40;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-inline: -16px;
+  padding: 5px 6px max(6px, var(--kys-safe-b));
+  border-top: 1px solid var(--kys-line);
+  background: var(--kys-ground);
+}
+@media (min-width: 640px) {
+  .kys-sheet-bar {
+    margin-inline: -24px;
+  }
+}
+.kys-sheet-bar[data-phone] {
+  margin-inline: 0;
+  padding-bottom: calc(6px + var(--kys-safe-b));
+}
+.kys-sheet-bar > button {
+  display: flex;
+  min-width: 0;
+  min-height: 52px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--kys-muted);
+}
+.kys-sheet-bar > button:hover {
+  color: var(--kys-text);
+}
+.kys-sheet-bar > button[aria-expanded='true'] {
+  background: var(--kys-guide-wash);
+  color: var(--kys-guide-text);
+}
+.kys-sheet-bar > button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* -- On its side: one row for the header, the patch and Play; the panel beside the controls, in one row that scrolls
+sideways; the keys under them; and the bar down the left. All of it is on screen at 360 px tall. -- */
+
+@media (min-width: 640px) and (max-width: 1023px) and (max-height: 479px) {
+  .kys-synth:has(> .kys-phone, > .kys-view-skeleton) {
+    padding-left: 62px;
+  }
+  .kys-frame:has(.kys-phone) > footer {
+    padding-left: 78px;
+  }
+  .kys-phone {
+    min-height: calc(100dvh - var(--kys-safe-t));
+    grid-template-columns: 176px clamp(0px, calc(25vw - 176px), 36px) minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(142px, 1fr) auto auto;
+    grid-template-areas:
+      'head trans trans tools'
+      'pic pic tray tray'
+      'keys keys keys keys'
+      'strips strips strips strips'
+      'yours yours yours yours';
+  }
+  /* A step wants reading room: it stands beside the controls and the keys both. */
+  .kys-phone[data-step] {
+    grid-template-columns: 176px clamp(94px, calc(38vw - 176px), 154px) minmax(0, 1fr) auto;
+    grid-template-areas:
+      'head trans trans tools'
+      'pic pic tray tray'
+      'pic pic keys keys'
+      'strips strips strips strips'
+      'yours yours yours yours';
+  }
+  .kys-phone-header {
+    min-height: 50px;
+    padding-left: 2px;
+  }
+  .kys-phone-header .kys-head-synth {
+    font-size: 14px;
+  }
+  .kys-phone-transport {
+    gap: 8px;
+    padding: 0 6px;
+    border-bottom: 1px solid var(--kys-line);
+  }
+  .kys-phone-transport .kys-title-pick.is-compact {
+    height: 44px;
+  }
+  .kys-phone-transport .kys-play {
+    height: 42px;
+  }
+  .kys-phone-picture {
+    display: grid;
+    min-height: 0;
+    padding: 8px;
+    align-content: center;
+  }
+  .kys-phone-step {
+    display: flex;
+    min-height: 0;
+    /* As tall as what is beside it, never what makes the page taller. */
+    height: 0;
+    min-height: 100%;
+    flex-direction: column;
+    border-right: 1px solid var(--kys-line);
+    border-bottom: 0;
+  }
+  .kys-phone-step-head {
+    padding-block: 4px 8px;
+  }
+  .kys-phone-step-body {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-y: auto;
+  }
+  .kys-phone-step-foot {
+    border-top: 1px solid var(--kys-line);
+    padding-block: 6px 8px;
+  }
+  .kys-tray {
+    display: flex;
+    margin: 0;
+    padding: 2px 0 6px 8px;
+    border-radius: 0;
+    gap: 6px;
+  }
+  .kys-tray-head {
+    flex: none;
+    width: 84px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    padding-left: 2px;
+  }
+  .kys-tray-title {
+    font-size: 13px;
+  }
+  .kys-tray-head > span {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  [data-surface='consumer'] .kys-tray-head .ui-btn.ui-btn {
+    padding-inline: 4px;
+    font-size: 13px;
+    text-align: left;
+    white-space: normal;
+  }
+  .kys-tray-cells {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 2px;
+    overflow-x: auto;
+    padding-right: 8px;
+    scrollbar-width: none;
+  }
+  .kys-tray-cell {
+    flex: 1 0 74px;
+    max-width: 132px;
+    padding-bottom: 2px;
+  }
+  .kys-tray-cell:has(.kys-tray-num) {
+    flex-basis: 98px;
+  }
+  .kys-tray-cell[data-kind='segments'] {
+    flex-basis: 116px;
+  }
+  .kys-tray-cell[data-kind='dropdown'] {
+    flex-basis: 120px;
+  }
+  /* Narrower letters, and no sign: a name has the cell to itself. */
+  .kys-tray-name {
+    font-stretch: 86%;
+  }
+  .kys-tray-name > .kys-phone-sign {
+    display: none;
+  }
+  .kys-tray-value {
+    font-size: 12px;
+    letter-spacing: -0.05em;
+  }
+  .kys-tray-svg {
+    width: 68px;
+    height: 68px;
+  }
+  .kys-tray-svg[data-kind='fader'] {
+    height: 84px;
+  }
+  .kys-tray-svg[data-lying] {
+    width: 84px;
+    height: 46px;
+    margin-block: 11px;
+  }
+  .kys-tray-segments {
+    min-height: 68px;
+  }
+  .kys-tray-select,
+  .kys-tray-range {
+    margin-block: 12px;
+  }
+  .kys-phone-keys {
+    position: static;
+    display: grid;
+    padding: 6px 8px calc(8px + var(--kys-safe-b));
+  }
+  .kys-phone-keyboard {
+    min-height: 0;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: 1fr 1fr;
+  }
+  .kys-phone-octave {
+    grid-area: 1 / 3 / 2 / 4;
+    align-self: center;
+    gap: 2px;
+  }
+  .kys-phone-hold {
+    grid-area: 2 / 3 / 3 / 4;
+    flex-direction: column;
+    align-self: center;
+    justify-self: stretch;
+    align-items: stretch;
+    gap: 2px;
+    text-align: center;
+  }
+  .kys-phone-wheels {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: center;
+  }
+  .kys-phone-wheels [role='slider'] {
+    height: clamp(88px, calc(100dvh - 262px), 128px);
+  }
+  .kys-phone-scroller {
+    grid-area: 1 / 2 / 3 / 3;
+    /* The strip's finger room is the tray's foot. */
+    margin-top: -14px;
+  }
+  .kys-phone-scroller > div {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+  }
+  .kys-phone-strip {
+    flex: none;
+  }
+  .kys-phone-keys .kys-deck-keys {
+    height: auto;
+    min-height: 84px;
+    flex: 1 1 auto;
+  }
+  .kys-phone-yours {
+    margin: 10px;
+  }
+  .kys-sheet-bar[data-phone] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: calc(62px + var(--kys-safe-l));
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 6px;
+    padding: 6px 3px calc(6px + var(--kys-safe-b)) calc(3px + var(--kys-safe-l));
+    border-top: 0;
+    border-right: 1px solid var(--kys-line);
+  }
+}
+/* Not much width on its side: the word gives way to its sign. */
+@media (min-width: 640px) and (max-width: 779px) and (max-height: 479px) {
+  [data-surface='consumer'] .kys-phone .ui-btn.kys-phone-full {
+    padding: 0;
+  }
+  [data-surface='consumer'] .kys-phone .ui-btn.kys-phone-full svg {
+    display: block;
+  }
+  .kys-phone-full > span {
+    display: none;
+  }
+  .kys-phone-header:has(.kys-star) .kys-phone-mark {
+    display: none;
+  }
+}
+
+/* -- In a sheet: what is pressed is a finger's size, whatever width shows it. -- */
+
+[data-kys-sheet] {
+  padding-right: var(--kys-safe-r);
+  padding-left: var(--kys-safe-l);
+}
+.kys-lesson-sheet button {
+  min-height: 44px;
+}
+[data-kys-sheet]
+  :is(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea) {
+  min-height: 44px;
+}
+/* Drawn small, pressed large: the lamp by the mod wheel, and a field's help. */
+[data-kys-sheet] button:has(> .lucide-info:only-child),
+.kys-phone-wheels .kys-wheel-lamp {
+  position: relative;
+}
+[data-kys-sheet] button:has(> .lucide-info:only-child)::after,
+.kys-phone-wheels .kys-wheel-lamp::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  content: '';
+  transform: translate(-50%, -50%);
+}
+
+/* -- The sequencer's sheet, opened by a shared pattern: its readouts in columns, a finger high, none past the edge. -- */
+
+[data-kys-sheet] .kys-seq {
+  padding-inline: 0;
+}
+[data-kys-sheet] :is(.kys-seq-head, .kys-seq-backing) {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  align-items: stretch;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-kys-sheet] :is(.kys-seq-backing-label, .kys-seq-backing > .kys-cell-dropdown) {
+  grid-column: 1 / -1;
+}
+[data-kys-sheet] .kys-seq-backing {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+[data-kys-sheet] :is(.kys-seq-head, .kys-seq-backing) .kys-seq-toggle,
+[data-kys-sheet] :is(.kys-seq-play, .kys-cell-hit, .kys-cell-select) {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  justify-content: center;
+}
+[data-kys-sheet] .kys-cell-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-kys-sheet] .kys-cell-part {
+  height: auto;
+  min-width: 0;
+  padding-top: 7px;
+}
+[data-kys-sheet] .kys-seq-head .kys-cell-part {
+  grid-column: span 2;
+}
+[data-kys-sheet] :is(.kys-seq-part, .kys-seq-page, .kys-seq-chip) {
+  min-width: 44px;
+  height: 44px;
+  justify-content: center;
+}
+[data-kys-sheet] :is(.kys-patpick-btn, .kys-seq-tool, .kys-seq-inspect-toggles .kys-seq-toggle) {
+  min-width: 44px;
+  height: 44px;
+}
+[data-kys-sheet] .kys-patpick-btn {
+  align-items: center;
+}
+[data-kys-sheet] :is(.kys-seq-lib-action, .kys-seq-lib-signin, .kys-patfind-take) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+/* Eight steps to a row, or one beat to a row where eight would be too narrow to press. */
+@media (max-width: 900px) {
+  [data-kys-sheet] :is(.kys-seq-keys, .kys-seq-lane-cells) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+@media (max-width: 479px) {
+  [data-kys-sheet] :is(.kys-seq-keys, .kys-seq-lane-cells) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  [data-kys-sheet] :is(.kys-seq-key, .kys-seq-lane-cell):nth-child(4n) {
+    margin-right: 0;
+  }
+  [data-kys-sheet] .kys-seq-key {
+    height: 52px;
+  }
+}
