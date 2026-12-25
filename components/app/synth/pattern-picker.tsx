@@ -31,6 +31,7 @@ import type { SoundPatterns } from '@/components/app/sequencer/use-sound-pattern
 import { PatternCredit, patternLength } from '@/components/app/sequencer/sound-pattern-picker';
 import type { RankedPatterns } from '@/components/app/synth/use-ranked-patterns';
 import { BottomSheet } from '@/components/app/ui/bottom-sheet';
+import { usePop } from '@/components/app/sequencer/use-pop';
 import {
   FindingRows,
   FresherBar,
@@ -120,6 +121,8 @@ export function PatternPicker(props: PatternPickerProps) {
     });
   }, [open, sheet]);
 
+  const stands = usePop(open && !sheet, button, place?.down);
+
   const close = () => {
     onOpenChange(false);
     button.current?.focus({ preventScroll: true });
@@ -186,7 +189,7 @@ export function PatternPicker(props: PatternPickerProps) {
             ref={pop}
             id={popId}
             className={`kys-patpick-pop ${place?.down ? 'is-down' : ''}`}
-            style={place ? { maxHeight: place.max } : undefined}
+            style={place ? { maxHeight: place.max, ...stands } : undefined}
             role="dialog"
             aria-label="Patterns"
           >

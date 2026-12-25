@@ -285,7 +285,8 @@ describe('the pattern picker in the sequencer', () => {
     page();
     expect(screen.queryByRole('button', { name: /^Choose what Play plays/ })).toBeNull();
     sequencer();
-    expect(picker().closest('.kys-seq-lib-row')).not.toBeNull();
+    // The first of the readouts, which it is one of.
+    expect(picker().closest('.kys-seq-head')?.firstElementChild?.contains(picker())).toBe(true);
     expect(picker().textContent).toContain('Pattern');
     expect(picker().textContent).not.toContain('Plays');
   });

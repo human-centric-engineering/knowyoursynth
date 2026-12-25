@@ -10,6 +10,7 @@ import {
   moveStore,
   focusStore,
   guideStore,
+  laneStore,
   lensStore,
   lessonAreaStore,
   litStore,
@@ -882,6 +883,74 @@ export function DoorRings({ def, values }: { def: SynthDef; values: ControlValue
           </g>
         );
       })}
+    </g>
+  );
+}
+
+/**
+ * The control the sequencer's open mod lane moves (`f-sequencer-tray`): a steady ring round it, so the lane and the knob
+ * read as one, with a tag naming the step being read or drawn and, on a knob, a tick at what that step sets.
+ */
+export function LaneLayer({ def, values }: { def: SynthDef; values: ControlValues }) {
+  const lane = useStore(laneStore);
+  const ref = useRef<SVGGElement>(null);
+  const face = useMemo(() => faceView(def), [def]);
+  const px = useUnitsPerPx(ref, face.w) ?? 1.2;
+  const c = lane ? controlMap(def)[lane.id] : undefined;
+  if (!lane || !c || !isShown(c, values)) return null;
+  const b = markBox(c);
+  const ring = b.round
+    ? { cx: b.x, cy: b.y, r: b.hw }
+    : { x: b.x - b.hw, y: b.y - b.hh, width: b.hw * 2, height: b.hh * 2, rx: 8 };
+  const a =
+    c.type === 'knob' && c.kind === 'cont' && lane.value !== undefined
+      ? valueAngle(c, lane.value)
+      : null;
+  const [x1, y1] = a === null ? [0, 0] : polar(b.x, b.y, b.hw - 5 * px, a);
+  const [x2, y2] = a === null ? [0, 0] : polar(b.x, b.y, b.hw + 5 * px, a);
+  const tag = `STEP ${lane.step + 1}`;
+  const [tw, th] = [(tag.length * 7.3 + 10) * px, 17 * px];
+  // Under the ring, or over it at the foot of the face; never off its sides.
+  const under = b.y + b.hh + th + 4 * px <= face.h;
+  const ty = under ? b.y + b.hh + 2 * px : b.y - b.hh - th - 2 * px;
+  const tx = Math.min(face.x + face.w - tw, Math.max(face.x, b.x - tw / 2));
+  const draw = (stroke: string, w: number) =>
+    b.round ? (
+      <circle {...ring} fill="none" stroke={stroke} strokeWidth={w * px} />
+    ) : (
+      <rect {...ring} fill="none" stroke={stroke} strokeWidth={w * px} />
+    );
+  return (
+    <g ref={ref} pointerEvents="none" data-testid="lane-mark" data-lane={lane.id}>
+      {draw(MARK_INK, 5)}
+      {draw(MARK, 2.5)}
+      {a !== null && (
+        <g strokeLinecap="round" data-lane-value={String(lane.value)}>
+          <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={MARK_INK} strokeWidth={7 * px} />
+          <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={MARK} strokeWidth={4 * px} />
+        </g>
+      )}
+      <rect
+        x={tx}
+        y={ty}
+        width={tw}
+        height={th}
+        rx={4 * px}
+        fill={MARK}
+        stroke={MARK_INK}
+        strokeWidth={1.5 * px}
+      />
+      <text
+        x={tx + tw / 2}
+        y={ty + th / 2 + 4.3 * px}
+        textAnchor="middle"
+        fontSize={12 * px}
+        fontWeight="700"
+        fontFamily="'JetBrains Mono', ui-monospace, monospace"
+        fill={MARK_INK}
+      >
+        {tag}
+      </text>
     </g>
   );
 }

@@ -54,6 +54,7 @@ import {
 } from '@/components/app/sequencer/pattern-finding';
 import type { LibraryPatternView } from '@/lib/app/patterns/library';
 import { PlayerTip } from '@/components/app/synth/player-tip';
+import { usePop } from '@/components/app/sequencer/use-pop';
 import { PatternSharing } from '@/components/app/sharing/pattern-sharing';
 import { soundStateLabel } from '@/components/app/sharing/visibility';
 import { synthHref } from '@/components/app/synth/routes';
@@ -155,15 +156,29 @@ export function useLoadSoundDefault(seq: Sequencer, soundPatterns: SoundPatterns
   }, [soundDefault, soundKey, loaded, edited, load]);
 }
 
+/** The strip's parts, for a module that lays them out apart (the rack). */
+export interface PatternLibraryParts {
+  /** What is held, by name: the pattern picker, or the readout. */
+  held: ReactNode;
+  /**
+   * The patterns' own tools, and `aside` after them. What one opens (a name to type, a question, a list, what the last
+   * one did) stands over them, so the module is no taller for it.
+   */
+  tools: ReactNode;
+}
+
 export function PatternLibrary({
   seq,
   library,
   aside,
+  layout,
 }: {
   seq: Sequencer;
   library: PatternLibraryProps;
   /** Shown at the row's right, after the patterns' tools: what plays along (t-281). */
   aside?: ReactNode;
+  /** Puts the parts where the module wants them. Left out, they are a strip of their own. */
+  layout?: (parts: PatternLibraryParts) => ReactNode;
 }) {
   const {
     signedIn,
@@ -393,6 +408,36 @@ export function PatternLibrary({
     });
   };
 
+  // Laid out apart, what a tool opens stands over the module: a press elsewhere, or Escape, puts it away. Not a name
+  // being typed or a question asked, which have their own ways out.
+  const strip = useRef<HTMLDivElement | null>(null);
+  const over = !!layout && (panel !== null || status !== null);
+  useEffect(() => {
+    if (!over) return undefined;
+    const close = () => {
+      setPanel(null);
+      setStatus(null);
+    };
+    const onDown = (e: PointerEvent) => {
+      if (e.target instanceof Node && !strip.current?.contains(e.target)) close();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      const inside = strip.current?.contains(document.activeElement);
+      close();
+      if (inside) strip.current?.querySelector<HTMLElement>('[aria-expanded="true"]')?.focus();
+    };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [over]);
+
+  const showing = !!(form || confirmDelete || status || panel);
+  const popPlace = usePop(!!layout && showing, strip);
+
   const playsWithSound = !!sound && !!own && sound.patternId === own.id;
   const toggleDefault = () => {
     if (!sound || !own) return;
@@ -429,137 +474,135 @@ export function PatternLibrary({
     </PlayerTip>
   );
 
-  return (
-    <div className="kys-seq-lib">
-      <div className="kys-seq-lib-row" role="toolbar" aria-label="Patterns">
-        {library.picker ? (
-          library.picker(loaded?.name ?? riffName, edited)
-        ) : (
-          <p className="kys-seq-lib-name" aria-live="polite">
-            <span className="kys-seq-lib-label">Pattern</span>
-            <span className="kys-seq-lib-value">{loaded?.name ?? riffName}</span>
-            {edited && <span className="kys-seq-lib-edited">edited</span>}
-          </p>
-        )}
-        <div className="kys-seq-tool-group">
-          {signedIn === false ? (
-            <a className="kys-seq-lib-signin" href={signInHref}>
-              Sign in to save patterns
-            </a>
-          ) : signedIn ? (
-            <>
-              {sharedHeld && (
-                <span className="kys-seq-lib-signin">Save a copy, above the panel, to keep it</span>
-              )}
-              {!sharedHeld &&
-                button(
-                  own ? `Save ${own.name}` : 'Save to My patterns',
-                  own
-                    ? 'Saves the pattern as it is now over the saved one.'
-                    : 'Names the pattern and keeps it in My patterns, to play on any synth.',
-                  <Save size={15} aria-hidden="true" />,
-                  save,
-                  { disabled: !!own && !edited, text: 'Save' }
-                )}
-              {!sharedHeld &&
-                button(
-                  'Save as',
-                  'Keeps the pattern as a new one in My patterns, under another name.',
-                  <SaveAll size={15} aria-hidden="true" />,
-                  () =>
-                    setForm({
-                      mode: 'saveAs',
-                      name: loaded ? `${loaded.name} 2` : '',
-                      error: null,
-                    }),
-                  { disabled: !loaded }
-                )}
-              {button(
-                'Rename',
-                'Gives the saved pattern another name.',
-                <Pencil size={14} aria-hidden="true" />,
-                () => own && setForm({ mode: 'rename', name: own.name, error: null, id: own.id }),
-                { disabled: !own }
-              )}
-              {button(
-                'Delete',
-                'Removes the pattern from My patterns. Patches that played it play their own riff.',
-                <Trash2 size={14} aria-hidden="true" />,
-                () => own && setConfirmDelete({ id: own.id, name: own.name }),
-                { disabled: !own }
-              )}
-              {button(
-                'My patterns',
-                'Your saved patterns. Open one to play and edit it.',
-                <FolderOpen size={15} aria-hidden="true" />,
-                () => {
-                  const next = panel === 'mine' ? null : 'mine';
-                  setPanel(next);
-                  // A list that could not be read closes again, so the status says so alone and this button tries again.
-                  if (next && mine.patterns === null)
-                    void run('read My patterns', () =>
-                      mine.refresh().catch((err: unknown) => {
-                        setPanel(null);
-                        throw err;
-                      })
-                    );
-                },
-                { expanded: panel === 'mine' }
-              )}
-              {button(
-                'Share',
-                own
-                  ? 'Share the saved pattern by a link, or publish it on Explore for anyone to play and copy.'
-                  : 'Save the pattern first: a pattern is shared as it is saved.',
-                <Share2 size={15} aria-hidden="true" />,
-                openSharing,
-                { disabled: !own || sharedHeld, expanded: panel === 'share' }
-              )}
-            </>
-          ) : null}
-          {(soundPatterns || suggested) &&
+  const held = library.picker ? (
+    library.picker(loaded?.name ?? riffName, edited)
+  ) : (
+    <p className="kys-seq-lib-name" aria-live="polite">
+      <span className="kys-seq-lib-label">Pattern</span>
+      <span className="kys-seq-lib-value">{loaded?.name ?? riffName}</span>
+      {edited && <span className="kys-seq-lib-edited">edited</span>}
+    </p>
+  );
+  const tools = (
+    <div className="kys-seq-tool-group">
+      {signedIn === false ? (
+        <a className="kys-seq-lib-signin" href={signInHref}>
+          Sign in to save patterns
+        </a>
+      ) : signedIn ? (
+        <>
+          {sharedHeld && (
+            <span className="kys-seq-lib-signin">Save a copy, above the panel, to keep it</span>
+          )}
+          {!sharedHeld &&
             button(
-              soundPatterns
-                ? `${soundPatterns.sound.name}’s patterns`
-                : 'Patterns that suit this sound',
-              soundPatterns
-                ? 'The patterns that come with this patch, its default first, and once you have changed it, patterns that suit what it sounds like now. Open one to play and edit it.'
-                : 'Library patterns that suit what this patch sounds like. Open one to play and edit it.',
-              <ListMusic size={15} aria-hidden="true" />,
-              () => {
-                const next = panel === 'sound' ? null : 'sound';
-                setPanel(next);
-                if (next && soundPatterns?.error) soundPatterns.retry();
-              },
-              {
-                expanded: panel === 'sound',
-                text: soundPatterns?.patterns
-                  ? `Patterns (${soundPatterns.patterns.length})`
-                  : 'Patterns',
-              }
+              own ? `Save ${own.name}` : 'Save to My patterns',
+              own
+                ? 'Saves the pattern as it is now over the saved one.'
+                : 'Names the pattern and keeps it in My patterns, to play on any synth.',
+              <Save size={15} aria-hidden="true" />,
+              save,
+              { disabled: !!own && !edited, text: 'Save' }
+            )}
+          {!sharedHeld &&
+            button(
+              'Save as',
+              'Keeps the pattern as a new one in My patterns, under another name.',
+              <SaveAll size={15} aria-hidden="true" />,
+              () =>
+                setForm({
+                  mode: 'saveAs',
+                  name: loaded ? `${loaded.name} 2` : '',
+                  error: null,
+                }),
+              { disabled: !loaded }
             )}
           {button(
-            'Library',
-            'Every synth’s library riffs. Open one as a starting point: it plays on this synth.',
-            <BookOpen size={15} aria-hidden="true" />,
-            () => setPanel(panel === 'library' ? null : 'library'),
-            { expanded: panel === 'library' }
+            'Rename',
+            'Gives the saved pattern another name.',
+            <Pencil size={14} aria-hidden="true" />,
+            () => own && setForm({ mode: 'rename', name: own.name, error: null, id: own.id }),
+            { disabled: !own }
           )}
-          {sound &&
-            signedIn &&
-            button(
-              `Play with ${sound.name}`,
-              own
-                ? `Opens the sequencer on this pattern whenever ${sound.name} opens.`
-                : 'Save the pattern first: a patch plays one of My patterns.',
-              <Link2 size={15} aria-hidden="true" />,
-              toggleDefault,
-              { disabled: !own, pressed: playsWithSound, text: 'With patch' }
-            )}
-        </div>
-        {aside}
-      </div>
-
+          {button(
+            'Delete',
+            'Removes the pattern from My patterns. Patches that played it play their own riff.',
+            <Trash2 size={14} aria-hidden="true" />,
+            () => own && setConfirmDelete({ id: own.id, name: own.name }),
+            { disabled: !own }
+          )}
+          {button(
+            'My patterns',
+            'Your saved patterns. Open one to play and edit it.',
+            <FolderOpen size={15} aria-hidden="true" />,
+            () => {
+              const next = panel === 'mine' ? null : 'mine';
+              setPanel(next);
+              // A list that could not be read closes again, so the status says so alone and this button tries again.
+              if (next && mine.patterns === null)
+                void run('read My patterns', () =>
+                  mine.refresh().catch((err: unknown) => {
+                    setPanel(null);
+                    throw err;
+                  })
+                );
+            },
+            { expanded: panel === 'mine' }
+          )}
+          {button(
+            'Share',
+            own
+              ? 'Share the saved pattern by a link, or publish it on Explore for anyone to play and copy.'
+              : 'Save the pattern first: a pattern is shared as it is saved.',
+            <Share2 size={15} aria-hidden="true" />,
+            openSharing,
+            { disabled: !own || sharedHeld, expanded: panel === 'share' }
+          )}
+        </>
+      ) : null}
+      {(soundPatterns || suggested) &&
+        button(
+          soundPatterns
+            ? `${soundPatterns.sound.name}’s patterns`
+            : 'Patterns that suit this sound',
+          soundPatterns
+            ? 'The patterns that come with this patch, its default first, and once you have changed it, patterns that suit what it sounds like now. Open one to play and edit it.'
+            : 'Library patterns that suit what this patch sounds like. Open one to play and edit it.',
+          <ListMusic size={15} aria-hidden="true" />,
+          () => {
+            const next = panel === 'sound' ? null : 'sound';
+            setPanel(next);
+            if (next && soundPatterns?.error) soundPatterns.retry();
+          },
+          {
+            expanded: panel === 'sound',
+            text: soundPatterns?.patterns
+              ? `Patterns (${soundPatterns.patterns.length})`
+              : 'Patterns',
+          }
+        )}
+      {button(
+        'Library',
+        'Every synth’s library riffs. Open one as a starting point: it plays on this synth.',
+        <BookOpen size={15} aria-hidden="true" />,
+        () => setPanel(panel === 'library' ? null : 'library'),
+        { expanded: panel === 'library' }
+      )}
+      {sound &&
+        signedIn &&
+        button(
+          `Play with ${sound.name}`,
+          own
+            ? `Opens the sequencer on this pattern whenever ${sound.name} opens.`
+            : 'Save the pattern first: a patch plays one of My patterns.',
+          <Link2 size={15} aria-hidden="true" />,
+          toggleDefault,
+          { disabled: !own, pressed: playsWithSound, text: 'With patch' }
+        )}
+    </div>
+  );
+  const opened = (
+    <>
       {form && (
         <form method="post" className="kys-seq-lib-form" onSubmit={submit} noValidate>
           <label htmlFor={nameId} className="kys-seq-lib-label">
@@ -680,6 +723,31 @@ export function PatternLibrary({
       {panel === 'library' && (
         <LibraryBrowser synthId={synthId} synths={synths} onOpen={openRiff} />
       )}
+    </>
+  );
+  if (layout)
+    return layout({
+      held,
+      tools: (
+        <div ref={strip} className="kys-seq-lib-strip">
+          <div className="kys-seq-lib-row" role="toolbar" aria-label="Patterns">
+            {tools}
+            {aside}
+          </div>
+          <div className="kys-seq-lib-pop" data-shown={showing || undefined} style={popPlace}>
+            {opened}
+          </div>
+        </div>
+      ),
+    });
+  return (
+    <div className="kys-seq-lib">
+      <div className="kys-seq-lib-row" role="toolbar" aria-label="Patterns">
+        {held}
+        {tools}
+        {aside}
+      </div>
+      {opened}
     </div>
   );
 }

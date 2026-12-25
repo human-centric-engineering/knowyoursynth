@@ -211,7 +211,9 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   the strip is always in the dock's flow. Up, in the frame, the tab is the cross in the strip's head and the stage's foot
   closes up (`data-lesson` on the stage), so the strip lies between the panel and the keys and the panel gives it only
   what it needs (`f-lesson-beside` t-457). Its height never changes with the step, so the panel's does not. Putting it away closes the lesson card it opened; the inspector stays
-  (`closeDesign`, t-205). Opening it puts the sequencer's tray back to the keys: the two are too tall together.
+  (`closeDesign`, t-205). Opening it puts the sequencer's tray back to the keys: the two are too tall together. Opening
+  the sequencer puts the strip away but leaves the lesson's card beside the panel, with its Back and Next, so a step can
+  be followed over the steps (`showSequencer`, `f-sequencer-tray` t-459).
 - **The strip is drawn in the faceplate's colours** (t-201), as the rails are: `faceRoles(face, face2, ink)`
   (`face-roles.ts`) redeclares the player's `--kys-*` roles from the rails' three colours (or the outline drawing's
   paper and ink), keeping text, accent and module colours at least 3:1 off the face (4.5:1 for muted text) where the

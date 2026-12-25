@@ -515,6 +515,20 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
     names: ['Sign in to save patterns', 'Save pattern…', 'Save'],
     user: ACCOUNT,
   },
+  { in: 'sequencer', what: 'The keys on the rack', names: [/^Note \d+$/], action: 'play_notes' },
+  {
+    in: 'sequencer',
+    what: 'Which octave the rack’s keys are on',
+    names: ['Keys an octave lower', 'Keys an octave higher'],
+    action: 'set_octave',
+  },
+  { in: 'sequencer', what: 'Hold', names: ['Hold notes', 'Hold'], action: 'set_hold' },
+  {
+    in: 'sequencer',
+    what: 'The wheels on the rack',
+    names: ['Pitch wheel', 'Mod wheel', /^Where the mod wheel reaches: /],
+    user: 'Moved by hand, to be felt as it is played.',
+  },
   {
     in: 'sequencer',
     what: 'Its Undo',

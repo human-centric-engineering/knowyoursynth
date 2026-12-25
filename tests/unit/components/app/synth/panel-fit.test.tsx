@@ -36,8 +36,8 @@ const WINDOWS = [
   { w: 1440, h: 900, deck: 241 },
   { w: 1920, h: 1080, deck: 241 },
 ] as const;
-/** The deck with the sequencer in its tray, the tallest thing it holds. */
-const TALL_DECK = 532;
+/** The deck with the sequencer in its tray, a lane open and MIDI out on a line of its own: the tallest it is. */
+const TALL_DECK = 404;
 
 describe('panelFit', () => {
   it.each(WINDOWS)(

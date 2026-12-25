@@ -626,6 +626,10 @@
     outline: 2px solid var(--kys-guide-text);
     outline-offset: 1px;
   }
+  /* The search in the sequencer's pattern picker shows its focus round its whole box. */
+  .kys-dock .kys-patpick-search input:focus-visible {
+    outline: none;
+  }
   .kys-deck-led {
     flex: none;
     width: 8px;

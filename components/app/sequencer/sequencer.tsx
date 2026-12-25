@@ -120,6 +120,8 @@ import type { MidiPortInfo } from '@/components/app/synth/use-midi';
 import { noteInOctave, type StepButton } from '@/components/app/sequencer/panel-buttons';
 import { HelpButton } from '@/components/app/synth/bar-controls';
 import { PlayerTip } from '@/components/app/synth/player-tip';
+import { usePop } from '@/components/app/sequencer/use-pop';
+import { RackPlate } from '@/components/app/sequencer/sequencer-rack';
 
 /** Steps on one page of keys. */
 export const PAGE = 16;
@@ -144,7 +146,7 @@ export const SEQ_HELP: readonly (readonly [string, string])[] = [
   ],
   [
     'Ride the wheel',
-    'On a pattern with a mod wheel or pitch wheel lane. The lane stops playing the wheel and yours plays instead: the lane’s moves show as a dashed outline on the wheel to follow, and under the wheels it says how close you are. Off, the lane plays the wheel again.',
+    'On a pattern with a mod wheel or pitch wheel lane. The lane stops playing the wheel and yours plays instead: the lane’s moves show as a dashed outline on the wheel to follow, and by the wheels it says how close you are. Off, the lane plays the wheel again.',
   ],
   [
     'Count-in and Metronome',
@@ -187,7 +189,7 @@ export const SEQ_HELP: readonly (readonly [string, string])[] = [
   ],
   [
     'Keys',
-    'What notes played on the piano, the computer keyboard or MIDI do. Edit step puts each on the chosen step. Step record puts a note or chord on the chosen step and moves to the next; Rest and Tie move on too. Live record writes what you play over the loop while it plays. Arp plays the keys you hold through the steps, one note a step.',
+    'What notes played on the keys on screen, the computer keyboard or MIDI do. Edit step puts each on the chosen step. Step record puts a note or chord on the chosen step and moves to the next; Rest and Tie move on too. Live record writes what you play over the loop while it plays. Arp plays the keys you hold through the steps, one note a step.',
   ],
   [
     'Live record',
@@ -199,7 +201,7 @@ export const SEQ_HELP: readonly (readonly [string, string])[] = [
   ],
   [
     'Mod lanes',
-    'Add lane, under the steps, starts one. Each lane moves one panel control, step by step: draw values across its cells, double-press a cell to clear it, and the control plays the panel’s value there (the dashed line). Stop puts the panel back. A lane for a control this synth lacks is kept, silent.',
+    'Add lane, under the steps, starts one. Each lane moves one panel control, step by step, ringed on the panel while its lane is open: draw values across its cells, double-press a cell to clear it, and the control plays the panel’s value there (the dashed line). Stop puts the panel back. A lane for a control this synth lacks is kept, silent.',
   ],
 ];
 
@@ -258,10 +260,16 @@ export function Sequencer({
   clockIn,
   backing,
   rack = false,
+  keyboard = null,
 }: {
   seq: SequencerState;
-  /** In the rack, whose faceplate (t-282) carries the module's help: the tool row then has none. */
+  /**
+   * In the rack (`sequencer-rack.tsx`): laid out low and wide, to share the screen with the panel (`f-sequencer-tray`
+   * t-459), with the patterns' tools, what plays along and the help (t-282) on its faceplate.
+   */
   rack?: boolean;
+  /** In the rack: the keys and wheels, to play into it with a mouse, on the module's last line. */
+  keyboard?: ReactNode;
   /** What plays along: count-in, metronome and drums (t-266, t-267). Left out, the module has none of their controls. */
   backing?: Backing;
   /** Following a MIDI clock (`f-midi-hardware-lead` t-91). Left out, the module has no Clock select. */
@@ -578,7 +586,7 @@ export function Sequencer({
     </PlayerTip>
   );
 
-  // What plays along, on the pattern's line at its right (t-281): the drums are chosen for the pattern.
+  // What plays along, after the patterns' tools (t-281): the drums are chosen for the pattern.
   const playAlong = backing && (
     <div className="kys-seq-backing" role="group" aria-label="Play along">
       <span className="kys-seq-backing-label" aria-hidden="true">
@@ -600,6 +608,539 @@ export function Sequencer({
     </div>
   );
 
+  const transportKeys = (
+    <>
+      {transport && (
+        <PlayerTip
+          name={playing ? 'Stop' : 'Play the pattern'}
+          help={playing ? undefined : 'From its first step. The same transport as Play on the bar.'}
+        >
+          <button
+            type="button"
+            className={`kys-seq-play ${seq.playing ? 'is-playing' : ''}`}
+            onClick={playing ? onStop : onPlay}
+          >
+            {playing ? (
+              <Square size={13} fill="currentColor" aria-hidden="true" />
+            ) : (
+              <Play size={15} fill="currentColor" aria-hidden="true" />
+            )}
+            {playing ? 'Stop' : 'Play'}
+          </button>
+        </PlayerTip>
+      )}
+      <Toggle
+        label="Fill"
+        on={seq.fill}
+        help="Steps set to “Only with Fill” play, and “Not with Fill” rest, from the next loop."
+        onClick={() => seq.setFill(!seq.fill)}
+      />
+      <Toggle
+        label="Loop"
+        on={p.loop}
+        help="Plays the pattern again from the top. Off, it plays once and stops."
+        onClick={() => setP('loop', !p.loop)}
+      />
+      {seq.canPlayAlong && (
+        <Toggle
+          label="Ride the wheel"
+          on={seq.playAlong}
+          help="The wheel lane stops moving the wheel. Its moves show as a dashed outline on the wheel for you to follow, with the wheel on screen or on your MIDI keyboard, and a word by the wheels says how close you are. Through MIDI out, your wheel isn’t sent: the synth’s own wheel is the one it hears."
+          onClick={() => seq.setPlayAlong(!seq.playAlong)}
+        />
+      )}
+    </>
+  );
+  const clock = clockIn && (clockIn.status === 'on' || clockIn.source) && (
+    <ClockSelect clock={clockIn} />
+  );
+  const settings = (
+    <>
+      <Encoder
+        label="Tempo"
+        value={followed ? (followed.clock.bpm ?? p.bpm) : p.bpm}
+        min={MIN_BPM}
+        max={MAX_BPM}
+        format={(v) => `${Math.round(v)}`}
+        help={
+          followed
+            ? `The tempo of the MIDI clock from ${followed.source?.name ?? 'the input chosen'}, which the pattern follows. Choose Internal under Clock to set it here.`
+            : 'Beats per minute.'
+        }
+        onChange={(v) => setP('bpm', v, 'bpm')}
+        readOnly={!!followed}
+      />
+      {!rack && clock}
+      <Encoder
+        label="Swing"
+        value={p.swing}
+        min={50}
+        max={75}
+        big={5}
+        format={(v) => `${v}%`}
+        help="How late every second step is. 50% is straight; 75% delays it by half a step."
+        onChange={(v) => setP('swing', v, 'swing')}
+      />
+      <Encoder
+        label="Length"
+        value={len}
+        min={1}
+        max={MAX_STEPS}
+        big={PAGE}
+        help="How many steps the pattern has. Steps added at the end are rests. Shortening cuts steps from the end; Undo brings them back."
+        onChange={(v) => seq.edit((q) => resizePattern(q, v), { group: 'length' })}
+      />
+      <Encoder
+        label="Transpose"
+        value={p.transpose}
+        min={-MAX_TRANSPOSE}
+        max={MAX_TRANSPOSE}
+        big={12}
+        format={(v) => (v > 0 ? `+${v}` : `${v}`)}
+        help="Moves every note by semitones as it plays, before the scale. Page Up and Page Down move an octave."
+        onChange={(v) => setP('transpose', v, 'transpose')}
+      />
+      <Select
+        label="Step"
+        help="How long each step is. A triplet fits three in the time of two."
+        value={p.stepSize}
+        options={STEP_SIZE_NAMES.map((s) => [s, STEP_SIZE_LABELS[s]])}
+        onChange={(v) => {
+          const size = STEP_SIZE_NAMES.find((x) => x === v);
+          if (size) setP('stepSize', size);
+        }}
+      />
+      <Select
+        label="Direction"
+        help="The order the steps play in, each pass."
+        value={p.direction}
+        options={DIRECTIONS.map((d) => [d, DIRECTION_LABELS[d]])}
+        onChange={(v) => {
+          const d = DIRECTIONS.find((x) => x === v);
+          if (d) setP('direction', d);
+        }}
+      />
+      <Select
+        label="Root"
+        help="The scale's first note."
+        value={String(p.root)}
+        options={ROOT_NAMES.map((n, i) => [String(i), n])}
+        onChange={(v) => setP('root', Number(v))}
+      />
+      <Select
+        label="Scale"
+        help="Every note moves to the nearest note of the scale as it plays. Chromatic leaves them as they are."
+        value={p.scale}
+        options={SCALE_NAMES.map((s) => [s, SCALE_LABELS[s]])}
+        onChange={(v) => {
+          const scale = SCALE_NAMES.find((x) => x === v);
+          if (scale) setP('scale', scale);
+        }}
+      />
+    </>
+  );
+  const partKeys = (
+    <div className="kys-seq-parts">
+      {/* The part buttons carry a name under them, as every control in the row does. */}
+      <div className="kys-cell kys-cell-part">
+        <span className="kys-cell-label" aria-hidden="true">
+          Part
+        </span>
+        <div className="kys-seq-part-row" role="group" aria-label="Parts">
+          {p.parts.map((_, i) => (
+            <PlayerTip
+              key={i}
+              name={`Edit part ${PART_NAMES[i]}`}
+              help={playingPart === i ? 'Playing now.' : undefined}
+            >
+              <button
+                type="button"
+                aria-pressed={editing === i}
+                aria-label={`Edit part ${PART_NAMES[i]}`}
+                className={`kys-seq-part ${editing === i ? 'is-on' : ''}`}
+                onClick={() => setPart(i)}
+              >
+                <span
+                  className={`kys-led ${playingPart === i ? 'is-lit' : ''}`}
+                  aria-hidden="true"
+                />
+                {PART_NAMES[i]}
+              </button>
+            </PlayerTip>
+          ))}
+          {p.parts.length < 2 ? (
+            <PlayerTip name="Add part B" help="A variation, copied from A, that plays after it.">
+              <button type="button" className="kys-seq-part" aria-label="Add part B" onClick={addB}>
+                + B
+              </button>
+            </PlayerTip>
+          ) : null}
+        </div>
+      </div>
+      {p.parts.length > 1 && (
+        <Select
+          label="Chain"
+          help="The order the parts play in, a loop each, then round again."
+          value={chainKey}
+          options={chains.map((c) => [c.key, c.label])}
+          onChange={(v) => {
+            const c = chains.find((x) => x.key === v);
+            if (c) setP('chain', c.chain);
+          }}
+        />
+      )}
+    </div>
+  );
+  const pageKeys = pages > 1 && (
+    <div className="kys-cell kys-cell-part kys-seq-pages">
+      <span className="kys-cell-label" aria-hidden="true">
+        Page
+      </span>
+      <div className="kys-seq-part-row" role="group" aria-label="Pages">
+        {Array.from({ length: pages }, (_, k) => {
+          const lit = at !== null && at.part === editing && Math.floor(at.step / PAGE) === k;
+          return (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={page === k}
+              aria-label={`Page ${k + 1}, steps ${k * PAGE + 1} to ${Math.min(len, (k + 1) * PAGE)}`}
+              className={`kys-seq-page ${page === k ? 'is-on' : ''}`}
+              onClick={() => choose(k * PAGE + (sel % PAGE), false)}
+            >
+              <span className={`kys-led ${lit ? 'is-lit' : ''}`} aria-hidden="true" />
+              {k + 1}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+  const stepKeys = (
+    <div className="kys-seq-keys" role="group" aria-label={`Steps of part ${PART_NAMES[editing]}`}>
+      {shown.map((s, k) => {
+        const i = page * PAGE + k;
+        const plays = s.on && s.notes.length > 0;
+        const here = at !== null && at.part === editing && at.step === i;
+        const n = s.notes[0];
+        return (
+          <button
+            key={k}
+            ref={(el) => {
+              if (el) keyRefs.current.set(i, el);
+              else keyRefs.current.delete(i);
+            }}
+            type="button"
+            // With the chosen step on another page, the key in its place is the one Tab reaches.
+            tabIndex={
+              i === sel || (!selShown && k === Math.min(sel % PAGE, shown.length - 1)) ? 0 : -1
+            }
+            aria-current={i === sel ? 'true' : undefined}
+            aria-label={keyLabel(s, i)}
+            data-beat={i % 4 === 0 || undefined}
+            data-plays={plays || undefined}
+            data-muted={(!s.on && s.notes.length > 0) || undefined}
+            data-here={here || undefined}
+            className="kys-seq-key"
+            // A press chooses a step; a press on the chosen one turns it on or off (a double tap on a
+            // touch screen is not reliably a double click).
+            onClick={() => (i === sel ? toggle(i) : choose(i, false))}
+            onKeyDown={(e) => onKeyKey(e, i)}
+            onFocus={() => {
+              keyFocus.current = k;
+            }}
+            onBlur={() => {
+              keyFocus.current = null;
+            }}
+          >
+            <span className="kys-seq-key-led" aria-hidden="true" />
+            <span className="kys-seq-key-num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <span className="kys-seq-key-note" aria-hidden="true">
+              {n ? noteName(n.note) : '·'}
+              {s.notes.length > 1 && <sup>+{s.notes.length - 1}</sup>}
+            </span>
+            <span className="kys-seq-key-marks" aria-hidden="true">
+              {s.accent && <span title="Accent">&gt;</span>}
+              {s.slide && <span title="Slide">⌒</span>}
+              {s.ratchet && s.ratchet > 1 && <span>×{s.ratchet}</span>}
+              {s.probability !== undefined && s.probability < 1 && (
+                <span>{Math.round(s.probability * 100)}%</span>
+              )}
+              {conditionMark(s.condition) && <span>{conditionMark(s.condition)}</span>}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+  const lanes = def && (
+    <ModLanes
+      pattern={p}
+      def={def}
+      panel={panel ?? def.init}
+      part={editing}
+      first={page * PAGE}
+      count={shown.length}
+      at={at}
+      onDrawing={(on) => {
+        setLaneDrawing(on);
+        if (on) setHeld(page);
+      }}
+      onEdit={(fn, group) => seq.edit(fn, { group })}
+      // Only while notes go to an output: Synth only, or the output not connected, sends it nothing.
+      cc={midiOut?.sending ? { ccs: midiOut.ccs, set: midiOut.setCc } : null}
+      chosen={rack ? sel : undefined}
+    />
+  );
+  const toolRow = (
+    <div className="kys-seq-tools" role="toolbar" aria-label="Pattern tools">
+      <div className="kys-seq-tool-group">
+        <Encoder
+          label="Hits"
+          compact
+          value={hits}
+          min={0}
+          max={len}
+          big={4}
+          help="How many hits Euclid spreads over the part."
+          onChange={setHits}
+        />
+        {tool(
+          'Euclid',
+          'Spreads the hits as evenly as they go over the part. Steps it turns off keep their notes.',
+          <Dices size={15} aria-hidden="true" />,
+          () => setSteps(euclidFill(steps, hits, 0, defaultNote, 1)),
+          { short: 'Euclid' }
+        )}
+      </div>
+      <div className="kys-seq-tool-group">
+        {tool(
+          'Rotate left',
+          'Every step one place earlier, round the end.',
+          <ChevronLeft size={16} aria-hidden="true" />,
+          () => setSteps(rotateSteps(steps, -1))
+        )}
+        {tool(
+          'Rotate right',
+          'Every step one place later, round the end.',
+          <ChevronRight size={16} aria-hidden="true" />,
+          () => setSteps(rotateSteps(steps, 1))
+        )}
+        {tool(
+          'Reverse',
+          'The steps back to front.',
+          <ArrowLeftRight size={15} aria-hidden="true" />,
+          () => setSteps(reverseSteps(steps))
+        )}
+      </div>
+      <div className="kys-seq-tool-group">
+        <span className="kys-seq-tool-label" aria-hidden="true">
+          Oct
+        </span>
+        {tool(
+          'Octave down',
+          'Every note an octave lower.',
+          null,
+          () => setSteps(shiftOctave(steps, -1)),
+          { short: '−' }
+        )}
+        {tool(
+          'Octave up',
+          'Every note an octave higher.',
+          null,
+          () => setSteps(shiftOctave(steps, 1)),
+          { short: '+' }
+        )}
+      </div>
+      <div className="kys-seq-tool-group">
+        <span className="kys-seq-tool-label" aria-hidden="true">
+          Deg
+        </span>
+        {tool(
+          'Degree down',
+          'Every note one note down the scale.',
+          null,
+          () => setSteps(shiftDegree(steps, -1, p.root, p.scale)),
+          { short: '−' }
+        )}
+        {tool(
+          'Degree up',
+          'Every note one note up the scale.',
+          null,
+          () => setSteps(shiftDegree(steps, 1, p.root, p.scale)),
+          { short: '+' }
+        )}
+      </div>
+      <div className="kys-seq-tool-group">
+        {tool(
+          'Randomise',
+          'A fresh line on the scale, in the range the part already uses.',
+          <Dices size={15} aria-hidden="true" />,
+          () => {
+            const [low, high] = noteRange(steps, p.root);
+            setSteps(
+              keepMods(
+                steps,
+                randomise(len, Math.random, {
+                  root: p.root,
+                  scale: p.scale,
+                  low,
+                  high,
+                  density: 0.6,
+                  accents: 0.2,
+                  slides: 0.15,
+                })
+              )
+            );
+          },
+          { short: 'Random' }
+        )}
+        {tool(
+          'Mutate',
+          'A variation: some notes move a step along the scale, and a few steps are muted or come back.',
+          <Shuffle size={15} aria-hidden="true" />,
+          () => setSteps(mutate(steps, Math.random, 0.25, p.root, p.scale)),
+          { short: 'Mutate' }
+        )}
+      </div>
+      <EditMenu
+        items={[
+          {
+            name: 'Copy step',
+            icon: <Copy size={15} aria-hidden="true" />,
+            run: () => setClip({ kind: 'step', steps: copySteps(steps, sel, sel + 1) }),
+          },
+          {
+            name: 'Copy page',
+            icon: <Copy size={15} aria-hidden="true" />,
+            run: () =>
+              setClip({
+                kind: 'page',
+                steps: copySteps(steps, page * PAGE, page * PAGE + PAGE),
+              }),
+          },
+          {
+            name: clip?.kind === 'page' ? 'Paste page' : 'Paste step',
+            icon: <ClipboardPaste size={15} aria-hidden="true" />,
+            disabled: !clip,
+            run: () => {
+              if (clip)
+                setSteps(
+                  pasteSteps(
+                    steps,
+                    clip.kind === 'page' ? page * PAGE : sel,
+                    onlyLanes(clip.steps, p.lanes ?? [])
+                  )
+                );
+            },
+          },
+          {
+            name: 'Clear',
+            icon: <Eraser size={15} aria-hidden="true" />,
+            run: () => setSteps(keepMods(steps, clearSteps(steps))),
+          },
+        ]}
+      />
+      {rack && <KeysHint seq={seq} step={sel} />}
+      <div className="kys-seq-tool-group kys-seq-undo">
+        {tool(
+          'Undo',
+          'Takes back the last change to the pattern.',
+          <Undo2 size={15} aria-hidden="true" />,
+          seq.undo,
+          {
+            short: 'Undo',
+            disabled: !seq.canUndo,
+          }
+        )}
+        {!rack && <SequencerHelp />}
+      </div>
+    </div>
+  );
+  const inspector = (
+    <StepInspector
+      key={`${editing}:${sel}`}
+      step={steps[sel]}
+      index={sel}
+      part={PART_NAMES[editing]}
+      defaultNote={defaultNote}
+      onChange={(fn, group) => changeStep(sel, fn, group)}
+      compact={rack}
+    />
+  );
+  const keysRow = (
+    <KeysRow
+      seq={seq}
+      hold={hold}
+      step={sel}
+      onRest={() => restOrTie(false)}
+      onTie={() => restOrTie(true)}
+      hinted={!rack}
+    />
+  );
+  const midiRow = midiOut && (
+    <MidiOutRow midi={midiOut} clockFrom={followed?.source ?? null} brief={rack} />
+  );
+  if (rack) {
+    const faceplate = (tools: ReactNode) => (
+      <RackPlate help={<SequencerHelp />}>
+        <div className="kys-seq-transport">{transportKeys}</div>
+        {tools}
+      </RackPlate>
+    );
+    const readout = (held: ReactNode) => (
+      <div className="kys-seq-head">
+        {held}
+        <div className="kys-seq-controls">{settings}</div>
+        {partKeys}
+        {pageKeys}
+      </div>
+    );
+    return (
+      <section className="kys-seq" data-rack="" aria-label="Sequencer">
+        {library ? (
+          <PatternLibrary
+            seq={seq}
+            library={library}
+            aside={playAlong}
+            layout={({ held, tools }) => (
+              <>
+                {faceplate(tools)}
+                {readout(held)}
+              </>
+            )}
+          />
+        ) : (
+          <>
+            {faceplate(playAlong)}
+            {readout(null)}
+          </>
+        )}
+        <div className="kys-seq-body">
+          <div className="kys-seq-main">
+            {stepKeys}
+            {lanes}
+            {toolRow}
+          </div>
+          {inspector}
+        </div>
+        {/* Playing into it, by the keys on screen or any others, and out of it. */}
+        <div className="kys-seq-foot">
+          {keysRow}
+          {keyboard}
+          {(clock || midiRow) && (
+            <div className="kys-seq-midi">
+              {clock}
+              {midiRow}
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="kys-seq" aria-label="Sequencer">
       {library ? (
@@ -608,484 +1149,23 @@ export function Sequencer({
         playAlong && <div className="kys-seq-lib">{playAlong}</div>
       )}
       <div className="kys-seq-head">
-        <div className="kys-seq-transport">
-          {transport && (
-            <PlayerTip
-              name={playing ? 'Stop' : 'Play the pattern'}
-              help={
-                playing ? undefined : 'From its first step. The same transport as Play on the bar.'
-              }
-            >
-              <button
-                type="button"
-                className={`kys-seq-play ${seq.playing ? 'is-playing' : ''}`}
-                onClick={playing ? onStop : onPlay}
-              >
-                {playing ? (
-                  <Square size={13} fill="currentColor" aria-hidden="true" />
-                ) : (
-                  <Play size={15} fill="currentColor" aria-hidden="true" />
-                )}
-                {playing ? 'Stop' : 'Play'}
-              </button>
-            </PlayerTip>
-          )}
-          <Toggle
-            label="Fill"
-            on={seq.fill}
-            help="Steps set to “Only with Fill” play, and “Not with Fill” rest, from the next loop."
-            onClick={() => seq.setFill(!seq.fill)}
-          />
-          <Toggle
-            label="Loop"
-            on={p.loop}
-            help="Plays the pattern again from the top. Off, it plays once and stops."
-            onClick={() => setP('loop', !p.loop)}
-          />
-          {seq.canPlayAlong && (
-            <Toggle
-              label="Ride the wheel"
-              on={seq.playAlong}
-              help="The wheel lane stops moving the wheel. Its moves show as a dashed outline on the wheel for you to follow, with the wheel on screen or on your MIDI keyboard, and a word under the wheels says how close you are. Through MIDI out, your wheel isn’t sent: the synth’s own wheel is the one it hears."
-              onClick={() => seq.setPlayAlong(!seq.playAlong)}
-            />
-          )}
-        </div>
-        <div className="kys-seq-controls">
-          <Encoder
-            label="Tempo"
-            value={followed ? (followed.clock.bpm ?? p.bpm) : p.bpm}
-            min={MIN_BPM}
-            max={MAX_BPM}
-            format={(v) => `${Math.round(v)}`}
-            help={
-              followed
-                ? `The tempo of the MIDI clock from ${followed.source?.name ?? 'the input chosen'}, which the pattern follows. Choose Internal under Clock to set it here.`
-                : 'Beats per minute.'
-            }
-            onChange={(v) => setP('bpm', v, 'bpm')}
-            readOnly={!!followed}
-          />
-          {clockIn && (clockIn.status === 'on' || clockIn.source) && (
-            <ClockSelect clock={clockIn} />
-          )}
-          <Encoder
-            label="Swing"
-            value={p.swing}
-            min={50}
-            max={75}
-            big={5}
-            format={(v) => `${v}%`}
-            help="How late every second step is. 50% is straight; 75% delays it by half a step."
-            onChange={(v) => setP('swing', v, 'swing')}
-          />
-          <Encoder
-            label="Length"
-            value={len}
-            min={1}
-            max={MAX_STEPS}
-            big={PAGE}
-            help="How many steps the pattern has. Steps added at the end are rests. Shortening cuts steps from the end; Undo brings them back."
-            onChange={(v) => seq.edit((q) => resizePattern(q, v), { group: 'length' })}
-          />
-          <Encoder
-            label="Transpose"
-            value={p.transpose}
-            min={-MAX_TRANSPOSE}
-            max={MAX_TRANSPOSE}
-            big={12}
-            format={(v) => (v > 0 ? `+${v}` : `${v}`)}
-            help="Moves every note by semitones as it plays, before the scale. Page Up and Page Down move an octave."
-            onChange={(v) => setP('transpose', v, 'transpose')}
-          />
-          <Select
-            label="Step"
-            help="How long each step is. A triplet fits three in the time of two."
-            value={p.stepSize}
-            options={STEP_SIZE_NAMES.map((s) => [s, STEP_SIZE_LABELS[s]])}
-            onChange={(v) => {
-              const size = STEP_SIZE_NAMES.find((x) => x === v);
-              if (size) setP('stepSize', size);
-            }}
-          />
-          <Select
-            label="Direction"
-            help="The order the steps play in, each pass."
-            value={p.direction}
-            options={DIRECTIONS.map((d) => [d, DIRECTION_LABELS[d]])}
-            onChange={(v) => {
-              const d = DIRECTIONS.find((x) => x === v);
-              if (d) setP('direction', d);
-            }}
-          />
-          <Select
-            label="Root"
-            help="The scale's first note."
-            value={String(p.root)}
-            options={ROOT_NAMES.map((n, i) => [String(i), n])}
-            onChange={(v) => setP('root', Number(v))}
-          />
-          <Select
-            label="Scale"
-            help="Every note moves to the nearest note of the scale as it plays. Chromatic leaves them as they are."
-            value={p.scale}
-            options={SCALE_NAMES.map((s) => [s, SCALE_LABELS[s]])}
-            onChange={(v) => {
-              const scale = SCALE_NAMES.find((x) => x === v);
-              if (scale) setP('scale', scale);
-            }}
-          />
-        </div>
-        <div className="kys-seq-parts">
-          {/* The part buttons carry a name under them, as every control in the row does. */}
-          <div className="kys-cell kys-cell-part">
-            <span className="kys-cell-label" aria-hidden="true">
-              Part
-            </span>
-            <div className="kys-seq-part-row" role="group" aria-label="Parts">
-              {p.parts.map((_, i) => (
-                <PlayerTip
-                  key={i}
-                  name={`Edit part ${PART_NAMES[i]}`}
-                  help={playingPart === i ? 'Playing now.' : undefined}
-                >
-                  <button
-                    type="button"
-                    aria-pressed={editing === i}
-                    aria-label={`Edit part ${PART_NAMES[i]}`}
-                    className={`kys-seq-part ${editing === i ? 'is-on' : ''}`}
-                    onClick={() => setPart(i)}
-                  >
-                    <span
-                      className={`kys-led ${playingPart === i ? 'is-lit' : ''}`}
-                      aria-hidden="true"
-                    />
-                    {PART_NAMES[i]}
-                  </button>
-                </PlayerTip>
-              ))}
-              {p.parts.length < 2 ? (
-                <PlayerTip
-                  name="Add part B"
-                  help="A variation, copied from A, that plays after it."
-                >
-                  <button
-                    type="button"
-                    className="kys-seq-part"
-                    aria-label="Add part B"
-                    onClick={addB}
-                  >
-                    + B
-                  </button>
-                </PlayerTip>
-              ) : null}
-            </div>
-          </div>
-          {p.parts.length > 1 && (
-            <Select
-              label="Chain"
-              help="The order the parts play in, a loop each, then round again."
-              value={chainKey}
-              options={chains.map((c) => [c.key, c.label])}
-              onChange={(v) => {
-                const c = chains.find((x) => x.key === v);
-                if (c) setP('chain', c.chain);
-              }}
-            />
-          )}
-        </div>
+        <div className="kys-seq-transport">{transportKeys}</div>
+        <div className="kys-seq-controls">{settings}</div>
+        {partKeys}
       </div>
       <div className="kys-seq-body">
         <div className="kys-seq-main">
-          {pages > 1 && (
-            <div className="kys-cell kys-cell-part kys-seq-pages">
-              <span className="kys-cell-label" aria-hidden="true">
-                Page
-              </span>
-              <div className="kys-seq-part-row" role="group" aria-label="Pages">
-                {Array.from({ length: pages }, (_, k) => {
-                  const lit =
-                    at !== null && at.part === editing && Math.floor(at.step / PAGE) === k;
-                  return (
-                    <button
-                      key={k}
-                      type="button"
-                      aria-pressed={page === k}
-                      aria-label={`Page ${k + 1}, steps ${k * PAGE + 1} to ${Math.min(len, (k + 1) * PAGE)}`}
-                      className={`kys-seq-page ${page === k ? 'is-on' : ''}`}
-                      onClick={() => choose(k * PAGE + (sel % PAGE), false)}
-                    >
-                      <span className={`kys-led ${lit ? 'is-lit' : ''}`} aria-hidden="true" />
-                      {k + 1}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-          <div
-            className="kys-seq-keys"
-            role="group"
-            aria-label={`Steps of part ${PART_NAMES[editing]}`}
-          >
-            {shown.map((s, k) => {
-              const i = page * PAGE + k;
-              const plays = s.on && s.notes.length > 0;
-              const here = at !== null && at.part === editing && at.step === i;
-              const n = s.notes[0];
-              return (
-                <button
-                  key={k}
-                  ref={(el) => {
-                    if (el) keyRefs.current.set(i, el);
-                    else keyRefs.current.delete(i);
-                  }}
-                  type="button"
-                  // With the chosen step on another page, the key in its place is the one Tab reaches.
-                  tabIndex={
-                    i === sel || (!selShown && k === Math.min(sel % PAGE, shown.length - 1))
-                      ? 0
-                      : -1
-                  }
-                  aria-current={i === sel ? 'true' : undefined}
-                  aria-label={keyLabel(s, i)}
-                  data-beat={i % 4 === 0 || undefined}
-                  data-plays={plays || undefined}
-                  data-muted={(!s.on && s.notes.length > 0) || undefined}
-                  data-here={here || undefined}
-                  className="kys-seq-key"
-                  // A press chooses a step; a press on the chosen one turns it on or off (a double tap on a
-                  // touch screen is not reliably a double click).
-                  onClick={() => (i === sel ? toggle(i) : choose(i, false))}
-                  onKeyDown={(e) => onKeyKey(e, i)}
-                  onFocus={() => {
-                    keyFocus.current = k;
-                  }}
-                  onBlur={() => {
-                    keyFocus.current = null;
-                  }}
-                >
-                  <span className="kys-seq-key-led" aria-hidden="true" />
-                  <span className="kys-seq-key-num" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <span className="kys-seq-key-note" aria-hidden="true">
-                    {n ? noteName(n.note) : '·'}
-                    {s.notes.length > 1 && <sup>+{s.notes.length - 1}</sup>}
-                  </span>
-                  <span className="kys-seq-key-marks" aria-hidden="true">
-                    {s.accent && <span title="Accent">&gt;</span>}
-                    {s.slide && <span title="Slide">⌒</span>}
-                    {s.ratchet && s.ratchet > 1 && <span>×{s.ratchet}</span>}
-                    {s.probability !== undefined && s.probability < 1 && (
-                      <span>{Math.round(s.probability * 100)}%</span>
-                    )}
-                    {conditionMark(s.condition) && <span>{conditionMark(s.condition)}</span>}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          {def && (
-            <ModLanes
-              pattern={p}
-              def={def}
-              panel={panel ?? def.init}
-              part={editing}
-              first={page * PAGE}
-              count={shown.length}
-              at={at}
-              onDrawing={(on) => {
-                setLaneDrawing(on);
-                if (on) setHeld(page);
-              }}
-              onEdit={(fn, group) => seq.edit(fn, { group })}
-              // Only while notes go to an output: Synth only, or the output not connected, sends it nothing.
-              cc={midiOut?.sending ? { ccs: midiOut.ccs, set: midiOut.setCc } : null}
-            />
-          )}
-          <div className="kys-seq-tools" role="toolbar" aria-label="Pattern tools">
-            <div className="kys-seq-tool-group">
-              <Encoder
-                label="Hits"
-                compact
-                value={hits}
-                min={0}
-                max={len}
-                big={4}
-                help="How many hits Euclid spreads over the part."
-                onChange={setHits}
-              />
-              {tool(
-                'Euclid',
-                'Spreads the hits as evenly as they go over the part. Steps it turns off keep their notes.',
-                <Dices size={15} aria-hidden="true" />,
-                () => setSteps(euclidFill(steps, hits, 0, defaultNote, 1)),
-                { short: 'Euclid' }
-              )}
-            </div>
-            <div className="kys-seq-tool-group">
-              {tool(
-                'Rotate left',
-                'Every step one place earlier, round the end.',
-                <ChevronLeft size={16} aria-hidden="true" />,
-                () => setSteps(rotateSteps(steps, -1))
-              )}
-              {tool(
-                'Rotate right',
-                'Every step one place later, round the end.',
-                <ChevronRight size={16} aria-hidden="true" />,
-                () => setSteps(rotateSteps(steps, 1))
-              )}
-              {tool(
-                'Reverse',
-                'The steps back to front.',
-                <ArrowLeftRight size={15} aria-hidden="true" />,
-                () => setSteps(reverseSteps(steps))
-              )}
-            </div>
-            <div className="kys-seq-tool-group">
-              <span className="kys-seq-tool-label" aria-hidden="true">
-                Oct
-              </span>
-              {tool(
-                'Octave down',
-                'Every note an octave lower.',
-                null,
-                () => setSteps(shiftOctave(steps, -1)),
-                { short: '−' }
-              )}
-              {tool(
-                'Octave up',
-                'Every note an octave higher.',
-                null,
-                () => setSteps(shiftOctave(steps, 1)),
-                { short: '+' }
-              )}
-            </div>
-            <div className="kys-seq-tool-group">
-              <span className="kys-seq-tool-label" aria-hidden="true">
-                Deg
-              </span>
-              {tool(
-                'Degree down',
-                'Every note one note down the scale.',
-                null,
-                () => setSteps(shiftDegree(steps, -1, p.root, p.scale)),
-                { short: '−' }
-              )}
-              {tool(
-                'Degree up',
-                'Every note one note up the scale.',
-                null,
-                () => setSteps(shiftDegree(steps, 1, p.root, p.scale)),
-                { short: '+' }
-              )}
-            </div>
-            <div className="kys-seq-tool-group">
-              {tool(
-                'Randomise',
-                'A fresh line on the scale, in the range the part already uses.',
-                <Dices size={15} aria-hidden="true" />,
-                () => {
-                  const [low, high] = noteRange(steps, p.root);
-                  setSteps(
-                    keepMods(
-                      steps,
-                      randomise(len, Math.random, {
-                        root: p.root,
-                        scale: p.scale,
-                        low,
-                        high,
-                        density: 0.6,
-                        accents: 0.2,
-                        slides: 0.15,
-                      })
-                    )
-                  );
-                },
-                { short: 'Random' }
-              )}
-              {tool(
-                'Mutate',
-                'A variation: some notes move a step along the scale, and a few steps are muted or come back.',
-                <Shuffle size={15} aria-hidden="true" />,
-                () => setSteps(mutate(steps, Math.random, 0.25, p.root, p.scale)),
-                { short: 'Mutate' }
-              )}
-            </div>
-            <EditMenu
-              items={[
-                {
-                  name: 'Copy step',
-                  icon: <Copy size={15} aria-hidden="true" />,
-                  run: () => setClip({ kind: 'step', steps: copySteps(steps, sel, sel + 1) }),
-                },
-                {
-                  name: 'Copy page',
-                  icon: <Copy size={15} aria-hidden="true" />,
-                  run: () =>
-                    setClip({
-                      kind: 'page',
-                      steps: copySteps(steps, page * PAGE, page * PAGE + PAGE),
-                    }),
-                },
-                {
-                  name: clip?.kind === 'page' ? 'Paste page' : 'Paste step',
-                  icon: <ClipboardPaste size={15} aria-hidden="true" />,
-                  disabled: !clip,
-                  run: () => {
-                    if (clip)
-                      setSteps(
-                        pasteSteps(
-                          steps,
-                          clip.kind === 'page' ? page * PAGE : sel,
-                          onlyLanes(clip.steps, p.lanes ?? [])
-                        )
-                      );
-                  },
-                },
-                {
-                  name: 'Clear',
-                  icon: <Eraser size={15} aria-hidden="true" />,
-                  run: () => setSteps(keepMods(steps, clearSteps(steps))),
-                },
-              ]}
-            />
-            <div className="kys-seq-tool-group kys-seq-undo">
-              {tool(
-                'Undo',
-                'Takes back the last change to the pattern.',
-                <Undo2 size={15} aria-hidden="true" />,
-                seq.undo,
-                {
-                  short: 'Undo',
-                  disabled: !seq.canUndo,
-                }
-              )}
-              {!rack && <SequencerHelp />}
-            </div>
-          </div>
+          {pageKeys}
+          {stepKeys}
+          {lanes}
+          {toolRow}
         </div>
-        <StepInspector
-          key={`${editing}:${sel}`}
-          step={steps[sel]}
-          index={sel}
-          part={PART_NAMES[editing]}
-          defaultNote={defaultNote}
-          onChange={(fn, group) => changeStep(sel, fn, group)}
-        />
+        {inspector}
       </div>
       {/* Playing into it and out of it, side by side under the steps and the inspector. */}
       <div className="kys-seq-foot">
-        <KeysRow
-          seq={seq}
-          hold={hold}
-          step={sel}
-          onRest={() => restOrTie(false)}
-          onTie={() => restOrTie(true)}
-        />
-        {midiOut && <MidiOutRow midi={midiOut} clockFrom={followed?.source ?? null} />}
+        {keysRow}
+        {midiRow}
       </div>
     </section>
   );
@@ -1109,23 +1189,8 @@ const LIVE_MODE_LABELS: Record<SequencerState['liveMode'], string> = {
   replace: 'Replace',
 };
 
-/**
- * What notes played do (t-86), and the controls of the mode chosen: Rest and Tie for step record, Quantise and Overdub
- * or Replace for live record, and the arp's order, octaves and Hold.
- */
-function KeysRow({
-  seq,
-  hold,
-  step,
-  onRest,
-  onTie,
-}: {
-  seq: SequencerState;
-  hold?: { on: boolean; set: (on: boolean) => void };
-  step: number;
-  onRest: () => void;
-  onTie: () => void;
-}) {
+/** What happens next when notes are played, for the mode Keys is in; nothing where it is as it looks. */
+function KeysHint({ seq, step }: { seq: SequencerState; step: number }) {
   const hint =
     seq.keys === 'step'
       ? `Play a note or a chord: it goes on step ${step + 1}, then the next step is chosen.`
@@ -1138,6 +1203,35 @@ function KeysRow({
             ? `Playing ${seq.arpHeld.map((n) => noteName(n)).join(' ')}`
             : 'Hold keys to play them through the steps.'
           : null;
+  return (
+    hint && (
+      <span className="kys-seq-keys-hint" aria-live="polite" title={hint}>
+        {hint}
+      </span>
+    )
+  );
+}
+
+/**
+ * What notes played do (t-86), and the controls of the mode chosen: Rest and Tie for step record, Quantise and Overdub
+ * or Replace for live record, and the arp's order, octaves and Hold.
+ */
+function KeysRow({
+  seq,
+  hold,
+  step,
+  onRest,
+  onTie,
+  hinted,
+}: {
+  seq: SequencerState;
+  hold?: { on: boolean; set: (on: boolean) => void };
+  step: number;
+  onRest: () => void;
+  onTie: () => void;
+  /** Whether the row says what happens next itself. The rack says it in the tools' row, which has the room. */
+  hinted: boolean;
+}) {
   return (
     <div className="kys-seq-keys-row" role="group" aria-label="Playing into the sequencer">
       <Select
@@ -1217,11 +1311,7 @@ function KeysRow({
           )}
         </>
       )}
-      {hint && (
-        <span className="kys-seq-keys-hint" aria-live="polite">
-          {hint}
-        </span>
-      )}
+      {hinted && <KeysHint seq={seq} step={step} />}
     </div>
   );
 }
@@ -1355,10 +1445,13 @@ function ProgramSelects({ midi }: { midi: MidiOut }) {
 function MidiOutRow({
   midi,
   clockFrom = null,
+  brief = false,
 }: {
   midi: MidiOut;
   /** The input whose clock the sequencer follows: none is sent meanwhile. */
   clockFrom?: MidiPortInfo | null;
+  /** In the rack: what Connect MIDI is for is left to its tip. What is wrong is still said. */
+  brief?: boolean;
 }) {
   const { choice } = midi;
   const note = MIDI_OUT_NOTE[midi.status];
@@ -1374,7 +1467,9 @@ function MidiOutRow({
   const hint = note
     ? note
     : midi.status !== 'on'
-      ? 'Play the pattern on a hardware synth over MIDI.'
+      ? brief
+        ? null
+        : 'Play the pattern on a hardware synth over MIDI.'
       : midi.outputs.length === 0 && !chosen
         ? 'No MIDI outputs. Plug one in and it appears here.'
         : chosen && !midi.connected
@@ -1432,7 +1527,7 @@ function MidiOutRow({
         !note && (
           <PlayerTip
             name="Connect MIDI"
-            help="The browser asks once, for MIDI keyboards and outputs alike."
+            help={`${brief ? 'Plays the pattern on a hardware synth. ' : ''}The browser asks once, for MIDI keyboards and outputs alike.`}
           >
             <button type="button" className="kys-seq-tool" onClick={midi.connect}>
               <MidiPort size={15} aria-hidden="true" />
@@ -1442,7 +1537,7 @@ function MidiOutRow({
         )
       )}
       {hint && (
-        <span className="kys-seq-keys-hint" aria-live="polite">
+        <span className="kys-seq-keys-hint" aria-live="polite" title={brief ? hint : undefined}>
           {hint}
         </span>
       )}
@@ -1466,6 +1561,7 @@ function EditMenu({ items }: { items: readonly EditItem[] }) {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement | null>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
+  const place = usePop(open, trigger);
   useEffect(() => {
     if (!open) return undefined;
     const onDown = (e: PointerEvent) => {
@@ -1504,7 +1600,7 @@ function EditMenu({ items }: { items: readonly EditItem[] }) {
         </button>
       </PlayerTip>
       {open && (
-        <div role="menu" aria-label="Copy, paste and clear" className="kys-seq-menu">
+        <div role="menu" aria-label="Copy, paste and clear" className="kys-seq-menu" style={place}>
           {items.map((it) => (
             <button
               key={it.name}

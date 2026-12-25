@@ -2,18 +2,26 @@
 
 /**
  * The sequencer's chassis from `lg` up (t-281): a rack unit bolted in under the synth's panel, as if the two shared
- * one rack. Ears with their screws either side, a faceplate with the unit's name engraved along its top and a power
- * switch that puts the module away (the bar's Sequencer button brings it back). The module's help is on the faceplate
- * too, by the Run lamp, rather than in its tool row (t-282). Below `lg` the sequencer is a bottom
- * sheet and has no chassis.
+ * one rack. `SequencerRack` is its ears, with their screws, and its face. `RackPlate` is the strip along the top of the
+ * face, which the module draws, as it carries some of its controls (`f-sequencer-tray` t-459): the unit's name, what the
+ * module puts on it, its help (t-282), the Run lamp, and the power switch that puts the module away (the bar's Sequencer
+ * button brings it back). Below `lg` the sequencer is a bottom sheet and has no chassis.
  *
  * Drawn in CSS only (`.kys-rack` in `synth.css`). No `transform` on it: the module's tooltips are positioned `fixed`.
  */
 
-import type { ReactNode, Ref } from 'react';
+import { createContext, useContext, useMemo, type ReactNode, type Ref } from 'react';
 import { Power } from 'lucide-react';
 import { PlayerTip } from '@/components/app/synth/player-tip';
-import { SequencerHelp } from '@/components/app/sequencer/sequencer';
+
+/** What the plate shows and works of the rack it is on. */
+interface Chassis {
+  /** The pattern is playing: the Run lamp is lit. */
+  running: boolean;
+  /** The power switch: puts the module away. */
+  onPower: () => void;
+}
+const ChassisContext = createContext<Chassis | null>(null);
 
 /** One rack ear: two screws, top and bottom, with an engraving between them. */
 function Ear({ side, engraving }: { side: 'left' | 'right'; engraving: string }) {
@@ -42,6 +50,7 @@ export function SequencerRack({
   away?: boolean;
   children: ReactNode;
 }) {
+  const chassis = useMemo(() => ({ running, onPower }), [running, onPower]);
   return (
     <div
       ref={ref}
@@ -51,40 +60,48 @@ export function SequencerRack({
     >
       <Ear side="left" engraving="KYS" />
       <div className="kys-rack-face">
-        <div className="kys-rack-plate">
-          <span className="kys-rack-model" aria-hidden="true">
-            SQ<span className="kys-rack-model-dot">·</span>16
-          </span>
-          <span className="kys-rack-name" aria-hidden="true">
-            Step sequencer
-          </span>
-          <span className="kys-rack-groove" aria-hidden="true" />
-          <span className="kys-rack-help">
-            <SequencerHelp />
-          </span>
-          <span className="kys-rack-run" aria-hidden="true">
-            <span className="kys-rack-run-led" />
-            Run
-          </span>
-          <span className="kys-rack-vents" aria-hidden="true" />
-          <PlayerTip
-            name="Put the sequencer away"
-            help="Hides the module. The pattern stays as it is, and plays on if it is playing. Sequencer on the bar brings it back."
-          >
-            <button
-              type="button"
-              className="kys-rack-power"
-              aria-label="Put the sequencer away"
-              onClick={onPower}
-            >
-              <span className="kys-rack-power-led" aria-hidden="true" />
-              <Power size={13} strokeWidth={2.5} aria-hidden="true" />
-            </button>
-          </PlayerTip>
-        </div>
-        {children}
+        <ChassisContext value={chassis}>{children}</ChassisContext>
       </div>
       <Ear side="right" engraving="SQ-16" />
+    </div>
+  );
+}
+
+/** The strip along the top of the face: the unit's name, the module's own `children`, its help, the lamp and the power. */
+export function RackPlate({ help, children }: { help: ReactNode; children?: ReactNode }) {
+  const chassis = useContext(ChassisContext);
+  return (
+    <div className="kys-rack-plate">
+      <span className="kys-rack-model" aria-hidden="true">
+        SQ<span className="kys-rack-model-dot">·</span>16
+      </span>
+      <span className="kys-rack-name" aria-hidden="true">
+        Step sequencer
+      </span>
+      <span className="kys-rack-groove" aria-hidden="true" />
+      {children}
+      <span className="kys-rack-help">{help}</span>
+      <span className="kys-rack-run" aria-hidden="true">
+        <span className="kys-rack-run-led" />
+        <span className="kys-rack-run-word">Run</span>
+      </span>
+      <span className="kys-rack-vents" aria-hidden="true" />
+      {chassis && (
+        <PlayerTip
+          name="Put the sequencer away"
+          help="Hides the module. The pattern stays as it is, and plays on if it is playing. Sequencer on the bar brings it back."
+        >
+          <button
+            type="button"
+            className="kys-rack-power"
+            aria-label="Put the sequencer away"
+            onClick={chassis.onPower}
+          >
+            <span className="kys-rack-power-led" aria-hidden="true" />
+            <Power size={13} strokeWidth={2.5} aria-hidden="true" />
+          </button>
+        </PlayerTip>
+      )}
     </div>
   );
 }

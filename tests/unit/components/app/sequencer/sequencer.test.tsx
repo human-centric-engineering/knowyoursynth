@@ -865,14 +865,14 @@ describe('the help', () => {
     expect(button('How the sequencer works')).toBeTruthy();
   });
 
-  it('leaves its help to the rack’s faceplate when it is in the rack (t-282)', () => {
+  it('puts its help on the rack’s faceplate, and only there, when it is in the rack (t-282, t-459)', () => {
     function InRack() {
       const seq = useSequencer({ engine, ensureAudio: async () => true, riff: RIFF });
       return <Sequencer seq={seq} playing={false} onPlay={() => {}} onStop={() => {}} rack />;
     }
     render(<InRack />);
-    expect(screen.queryByRole('button', { name: 'How the sequencer works' })).toBeNull();
-    expect(button('Undo')).toBeTruthy();
+    expect(button('How the sequencer works').closest('.kys-rack-plate')).not.toBeNull();
+    expect(button('Undo').closest('.kys-rack-plate')).toBeNull();
   });
 });
 

@@ -196,15 +196,42 @@ From `lg` up it is one of the Play deck's trays (`f-player-frame` t-455;
 [`synth-page.md`](./synth-page.md#the-player)): it takes the place of the keys over the bar, and closing it brings them
 back. The keys stay on the page behind it, and the computer's keys and MIDI still play. It is a rack module there: a
 19-inch unit (`SequencerRack`, `sequencer-rack.tsx`) with screwed ears, a brushed faceplate, the unit's name and a Run
-lamp along its top, and a power switch that puts it away, as the bar's button does. The keys and wheels on
-screen are not in reach while it is open there, so step edit, live record and the arp are played from the computer's keys
-or MIDI. The panel refits to the room left
-over it, and on a short window the module scrolls in the tray. While it is open the Learn sound design strip is put
-away. Below `lg` it is a docked bottom sheet at half height, with the panel live above it; there an open toggle on the
-bar shows a ×.
+lamp along its top, and a power switch that puts it away, as the bar's button does. Below `lg` it is a docked bottom
+sheet at half height, with the panel live above it; there an open toggle on the bar shows a ×.
 
-The pattern picker's line carries what plays along at its right: Count-in, Metronome and Drums (t-281; they were in
-the readout before).
+**In the rack it shares the screen with the panel** (`f-sequencer-tray` t-459). The point is to see the step and the knob
+it moves together, so every row is as low as it can be worked at: 262 px in all, 299 with a lane open. At 1440 by 900
+the Model D, the CRAVE and the Easel are whole over it; at 1280 by 720 a panel is at its 700 px least and scrolls in its
+own space, 79% of the Model D and 56% of the CRAVE showing. A row made taller comes off the panel, and
+`rack-on-screen.test.ts` adds them up. From the top:
+
+1. **The faceplate** (`RackPlate`): Fill, Loop and Ride the wheel, the patterns' tools, what plays along, the help, the
+   Run lamp and the power switch.
+2. **The readouts**, the Pattern first, the pages last.
+3. **The steps, the lanes' row and the tools**, beside **the step inspector**, which is three lines there (`compact`).
+4. **The keys** (`Keyboard` with `deck="strip"`): Keys and its mode's controls, the octave, Hold, the wheels and three
+   octaves of keys (two and a C in a window under 1440 px), so a pattern can be step-edited, recorded live and
+   arpeggiated with a mouse alone. The wheels lie on their sides, up to the right. With the arp on, its Hold is the only
+   one. MIDI is at the line's end, on a line of its own once an output is chosen.
+
+- **Lists, menus and the pattern library stand over the rack**, not in it: the tray scrolls in a short window, and would
+  clip them. `usePop` gives them their place, as CSS properties only `.kys-seq[data-rack]` reads, where they are
+  `position: fixed`. So nothing round them there may be a containing block for fixed parts: no `transform` on the rack,
+  and no size container (the steps' column is one in the sheet and the admin form, not here).
+- **What a pattern tool opens** (the libraries, a name to type, Delete's question, what was done) is one box over the
+  faceplate. Escape or a press elsewhere closes a list; a name or a question has its own ways out.
+- **The open lane's control is ringed on the panel** (`laneStore`, `LaneLayer`), in the blue-green the app points with,
+  tagged with the step being read, and on a knob with a tick at what that step sets. It is brought into view as the lane
+  opens, unless a lesson is being followed, whose step keeps the panel where it is. The chosen step's column is marked
+  in the lane.
+- **With a lesson.** Opening the sequencer puts the Learn sound design strip away and leaves the lesson's card beside
+  the panel, so the lesson goes on by its Back and Next. Opening the strip again brings the keys back in the
+  sequencer's place.
+- Under 1440 px, with a mouse, the tools are their icons and the unit's name and vents go. A finger keeps the words and
+  44 px targets, and the rows wrap.
+- Every control of the module is held to a list, `rack-controls.test.tsx`.
+
+What plays along is Count-in, Metronome and Drums, after the patterns' tools (t-281).
 
 The page owns the pattern through `useSequencer` (`use-sequencer.ts`), so closing the module keeps every edit. The
 hook is handed the riff of the sound on the panel and imports it whenever that riff's content changes. Choosing another sound replaces the pattern. If the pattern had been edited, one Undo brings it back. A sound read again with the same riff (a rename, a save)
@@ -289,10 +316,9 @@ order. The keys redraw only when the step changes.
 - **Help.** Every control has the player's tooltip (name and what it does) on hover and focus. The **?** lists them all,
   in two columns, and the list scrolls inside the dialog on a short screen. In the rack the ? is on the faceplate by
   the Run lamp (the `rack` prop leaves it out of the tool row); in the sheet it ends the tool row (t-282).
-- **Layout.** From `lg` the head runs across the module, then two columns: the page tabs, keys and tools on the left,
-  the step inspector on the right. Under both, a footer on the same two columns holds the Keys row (under the steps)
-  and MIDI out (under the inspector) (t-282). The head's controls wrap one by one. Below `lg` (the bottom sheet),
-  everything stacks. The keys go eight to a row when the module is narrower
+- **Layout.** The rack's is above. In the admin pattern form, the head runs across the module, then two columns: the
+  page tabs, keys and tools on the left, the step inspector on the right, and a footer on the same two columns for the
+  Keys row and MIDI out (t-282). The head's controls wrap one by one. In the bottom sheet everything stacks. The keys go eight to a row when the module is narrower
   than 620px. Coarse pointers get 44px targets.
 
 ## Playing into it

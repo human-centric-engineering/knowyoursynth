@@ -2477,14 +2477,20 @@ describe('SynthPage player', () => {
     fireEvent.click(tab());
     expect(card()).toBeNull();
 
-    // The docked sequencer takes the strip's place: the drawer is put away and the lesson with it, so the strip does
-    // not come back up open when the sequencer closes.
+    // The docked sequencer takes the strip's place, which does not come back up open when the sequencer closes. The
+    // lesson's card stays beside the panel, with its own Back and Next, and the step is followed over the steps (t-459).
     fireEvent.click(tab());
     fireEvent.click(button('Lesson step 1: Open the mixer'));
     fireEvent.click(button('Sequencer'));
-    expect(card()).toBeNull();
+    expect(card()).not.toBeNull();
+    expect(tab()).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('region', { name: 'Sequencer' })).toBeTruthy();
     fireEvent.click(button('Sequencer'));
     expect(tab()).toHaveAttribute('aria-expanded', 'false');
+    // Its tab, twice, puts the drawer and the lesson away as before.
+    fireEvent.click(tab());
+    fireEvent.click(tab());
+    expect(card()).toBeNull();
 
     // The inspector, from the panel's strip, is not the drawer's: it stays.
     fireEvent.click(tab());
