@@ -60,6 +60,19 @@ values, or if a text or edge colour loses the contrast the `Palette` board gives
 
 Change a colour in the `--kys-*` block; the `--color-*` mapping follows it.
 
+**Three signals, one job each.** No colour does another's job, so a glance says which is meant.
+
+- **Amber is lit.** `accent`, `accent-ink`, `accent-text` and `lamp` are for a lamp, a readout, a sounding key and a
+  switch that is on.
+- **Blue-green is pointed at.** `guide` and its set are for a link, the main button, the focus ring, a lesson's numbers
+  and Next step, the tutor's offers, what is chosen in a list, and every ring the app draws on a panel.
+- **Green goes.** The `play` set is for Play, and `good` for saved and connected.
+
+The focus ring is `guide-text`; on a faceplate it is `mark`. A mark on a faceplate always has its dark rim: the
+blue-green alone is too close to eleven of the faces (the yellow, orange, red and pale ones), and
+`tests/unit/components/app/synth/face-roles.test.ts` lists them. Draw one with `MarkCircle` or `MarkRect`
+(`components/app/panel/parts.tsx`).
+
 A few roles are the same day and night, because they are drawn on the instrument: `--kys-mark` (what
 the app marks on a faceplate, with a dark rim), `--kys-lamp` (a bulb) and the Play key's greens.
 

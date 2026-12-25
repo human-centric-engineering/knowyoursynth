@@ -20,7 +20,7 @@ export function PublicProfileView({ profile }: { profile: PublicProfile }) {
   return (
     <article className="mx-auto w-full max-w-[960px] px-4 py-8 text-(--kys-text) sm:px-6">
       <header className="border-b border-(--kys-line) pb-5">
-        <p className="kys-label text-(--kys-accent)">Synth profile</p>
+        <p className="kys-label text-(--kys-muted)">Synth profile</p>
         <h1 className="kys-display mt-1 text-[24px] leading-tight break-words">{username}</h1>
         {links.length > 0 && (
           <ul className="mt-4 flex flex-wrap gap-2" aria-label="Where their music is">
@@ -30,7 +30,7 @@ export function PublicProfileView({ profile }: { profile: PublicProfile }) {
                   href={l.url}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="inline-flex items-baseline gap-1.5 rounded-md border border-(--kys-line) px-2.5 py-1 text-sm hover:border-(--kys-accent) hover:text-(--kys-accent)"
+                  className="inline-flex items-baseline gap-1.5 rounded-md border border-(--kys-line) px-2.5 py-1 text-sm hover:border-(--kys-guide-rim) hover:text-(--kys-guide-text)"
                 >
                   <span className="kys-label text-[11px] text-(--kys-muted)">
                     {LINK_LABELS[l.platform]}
@@ -75,7 +75,7 @@ function SynthList({ title, synths }: { title: string; synths: PublicSynth[] }) 
             <li key={s.instrumentId}>
               <Link
                 href={bankHref('instruments', s.instrumentId)}
-                className="block h-full rounded-md border border-(--kys-line) bg-(--kys-surface) px-3 py-2 hover:border-(--kys-accent)"
+                className="block h-full rounded-md border border-(--kys-line) bg-(--kys-surface) px-3 py-2 hover:border-(--kys-guide-rim)"
               >
                 <span className="block font-semibold">{s.name}</span>
                 <span className="block text-[13px] text-(--kys-muted)">

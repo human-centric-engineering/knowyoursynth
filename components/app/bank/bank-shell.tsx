@@ -110,7 +110,7 @@ export function BankShell({ lists, children }: BankShellProps) {
   return (
     <div className="kys-bank mx-auto flex w-full max-w-[1280px] flex-col px-4 text-(--kys-text) sm:px-6">
       <header className="border-b border-(--kys-line) pt-6">
-        <p className="kys-label text-(--kys-accent)">Databank</p>
+        <p className="kys-label text-(--kys-muted)">Databank</p>
         <h1 className="kys-display mt-1 text-[19px] leading-tight text-balance">
           Synth artists, their records, and the people who built the instruments
         </h1>
@@ -124,7 +124,7 @@ export function BankShell({ lists, children }: BankShellProps) {
                 key={t}
                 href={bankHref(t)}
                 aria-current={tab === t ? 'page' : undefined}
-                className={`flex shrink-0 items-baseline gap-1.5 border-b-2 px-2 py-2 text-sm font-semibold sm:px-3 ${tab === t ? 'border-(--kys-accent) text-(--kys-text)' : 'border-transparent text-(--kys-muted) hover:text-(--kys-text)'}`}
+                className={`flex shrink-0 items-baseline gap-1.5 border-b-2 px-2 py-2 text-sm font-semibold sm:px-3 ${tab === t ? 'border-(--kys-guide-rim) text-(--kys-text)' : 'border-transparent text-(--kys-muted) hover:text-(--kys-text)'}`}
               >
                 {label}
                 {/* Dropped on a phone, so all four tabs fit, unless a search is on: then they say which tab holds the matches. */}
@@ -184,7 +184,7 @@ export function BankShell({ lists, children }: BankShellProps) {
                     <Link
                       href={bankHref(tab, r.id)}
                       aria-current={id === r.id ? 'page' : undefined}
-                      className={`block w-full rounded-lg px-2.5 py-1.5 text-left ${id === r.id ? 'bg-(--kys-accent)/12' : 'hover:bg-(--kys-ground)'}`}
+                      className={`block w-full rounded-lg px-2.5 py-1.5 text-left ${id === r.id ? 'bg-(--kys-guide-wash)' : 'hover:bg-(--kys-ground)'}`}
                     >
                       <span className="block text-[14px] leading-snug font-semibold">
                         {r.title}
@@ -205,7 +205,7 @@ export function BankShell({ lists, children }: BankShellProps) {
             <button
               type="button"
               onClick={back}
-              className="kys-label mb-3 text-(--kys-accent) hover:underline"
+              className="kys-label mb-3 text-(--kys-guide-text) hover:underline"
             >
               ‹ Back
             </button>

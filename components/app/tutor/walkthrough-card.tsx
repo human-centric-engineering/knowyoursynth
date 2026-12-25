@@ -76,7 +76,7 @@ export function WalkthroughCard({
   return (
     <section
       aria-label="Walkthrough"
-      className={`flex min-h-0 flex-col gap-2 rounded-lg border border-(--kys-accent) bg-(--kys-ground) p-3 ${fill ? 'flex-1' : 'max-h-[45%] shrink-0'}`}
+      className={`flex min-h-0 flex-col gap-2 rounded-lg border border-(--kys-guide-rim) bg-(--kys-ground) p-3 ${fill ? 'flex-1' : 'max-h-[45%] shrink-0'}`}
     >
       <div className="flex items-center gap-2">
         <h3 className="min-w-0 flex-1 truncate text-[14px] font-semibold">{stop.title}</h3>
@@ -127,7 +127,7 @@ export function WalkthroughCard({
               type="button"
               onClick={() => onGo(at + 1)}
               aria-disabled={last}
-              className={`rounded-md bg-(--kys-accent) px-3 py-1.5 text-[13px] font-semibold text-(--kys-accent-ink) ${last ? 'opacity-40' : ''}`}
+              className={`rounded-md bg-(--kys-guide) px-3 py-1.5 text-[13px] font-semibold text-(--kys-guide-ink) ${last ? 'opacity-40' : ''}`}
             >
               Next
             </button>

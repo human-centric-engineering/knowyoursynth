@@ -71,7 +71,7 @@ export default async function ExploreRoute({ searchParams }: Props) {
   return (
     <article className="mx-auto w-full max-w-[960px] px-4 py-8 text-(--kys-text) sm:px-6">
       <header className="border-b border-(--kys-line) pb-5">
-        <p className="kys-label text-(--kys-accent)">Explore</p>
+        <p className="kys-label text-(--kys-muted)">Explore</p>
         <h1 className="kys-display mt-1 text-[24px] leading-tight">Published patches</h1>
         <p className="mt-2 text-[15px] text-(--kys-muted)">
           Patches people made on these synths. Open one to play it; signed in, you can save a copy
@@ -121,14 +121,14 @@ export default async function ExploreRoute({ searchParams }: Props) {
         </label>
         <button
           type="submit"
-          className="h-9 rounded-md border border-(--kys-accent) px-3 text-sm font-semibold text-(--kys-accent) hover:bg-(--kys-accent) hover:text-(--kys-surface)"
+          className="h-9 rounded-md border border-(--kys-guide-rim) px-3 text-sm font-semibold text-(--kys-guide-text) hover:bg-(--kys-guide) hover:text-(--kys-guide-ink)"
         >
           Show
         </button>
         {filtered && (
           <Link
             href={exploreHref({ ...applied, synth: undefined, tag: undefined, page: 1 })}
-            className="self-center text-sm text-(--kys-muted) underline hover:text-(--kys-accent)"
+            className="self-center text-sm text-(--kys-muted) underline hover:text-(--kys-guide-text)"
           >
             Clear filters
           </Link>
@@ -143,7 +143,7 @@ export default async function ExploreRoute({ searchParams }: Props) {
                 There aren&apos;t that many pages.{' '}
                 <Link
                   href={exploreHref({ ...applied, page: 1 })}
-                  className="underline hover:text-(--kys-accent)"
+                  className="underline hover:text-(--kys-guide-text)"
                 >
                   Back to the first page
                 </Link>
@@ -154,7 +154,7 @@ export default async function ExploreRoute({ searchParams }: Props) {
             ) : (
               <>
                 Nobody has published a patch yet. Open a{' '}
-                <Link href="/synths" className="underline hover:text-(--kys-accent)">
+                <Link href="/synths" className="underline hover:text-(--kys-guide-text)">
                   synth
                 </Link>
                 , make something you like, save it, and publish it from its sharing options.
@@ -171,7 +171,7 @@ export default async function ExploreRoute({ searchParams }: Props) {
           {applied.page > 1 ? (
             <Link
               href={exploreHref({ ...applied, page: Math.min(applied.page - 1, pages) })}
-              className="hover:text-(--kys-accent)"
+              className="hover:text-(--kys-guide-text)"
             >
               ← Previous
             </Link>
@@ -184,7 +184,7 @@ export default async function ExploreRoute({ searchParams }: Props) {
           {applied.page < pages ? (
             <Link
               href={exploreHref({ ...applied, page: applied.page + 1 })}
-              className="hover:text-(--kys-accent)"
+              className="hover:text-(--kys-guide-text)"
             >
               Next →
             </Link>

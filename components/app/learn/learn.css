@@ -25,7 +25,7 @@
   cursor: pointer;
 }
 .kys-learn :focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: 2px;
 }
 .kys-learn .mono {
@@ -62,7 +62,7 @@
   text-decoration: none;
 }
 .kys-learn .crumb a:hover {
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-learn .head {
   display: grid;
@@ -432,8 +432,8 @@
 }
 .kys-learn .play {
   border: 0;
-  background: var(--kys-accent);
-  color: var(--kys-accent-ink);
+  background: var(--kys-play);
+  color: var(--kys-play-ink);
   border-radius: 8px;
   padding: 9px 16px;
   font-weight: 600;
@@ -562,7 +562,7 @@
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
   white-space: nowrap;
 }
 
@@ -577,7 +577,7 @@
 .kys-learn .prog i {
   display: block;
   height: 100%;
-  background: var(--kys-accent);
+  background: var(--kys-guide-text);
   transition: width 0.3s;
 }
 .kys-learn .check {
@@ -601,7 +601,7 @@
 .kys-learn .check input {
   width: 22px;
   height: 22px;
-  accent-color: var(--kys-accent);
+  accent-color: var(--kys-guide-text);
   margin: 2px 0 0;
 }
 .kys-learn .check b {
@@ -615,7 +615,7 @@
 }
 .kys-learn .check li.done b {
   text-decoration: line-through;
-  text-decoration-color: var(--kys-accent);
+  text-decoration-color: var(--kys-guide-text);
   color: var(--kys-muted);
 }
 .kys-learn .check button {
@@ -683,8 +683,8 @@
   padding-top: 6px;
 }
 .kys-learn .rc.on {
-  border-color: var(--kys-accent);
-  box-shadow: 0 0 0 1px var(--kys-accent);
+  border-color: var(--kys-guide-text);
+  box-shadow: 0 0 0 1px var(--kys-guide-text);
 }
 
 /* the area's index */
@@ -701,7 +701,7 @@
   flex-direction: column;
   background: var(--kys-surface);
   border: 1px solid var(--kys-line);
-  border-top: 4px solid var(--kys-accent);
+  border-top: 4px solid var(--kys-guide-text);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -714,7 +714,7 @@
   text-decoration: none;
 }
 .kys-learn .lessons .lesson:hover h2 {
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-learn .lessons h2 {
   font-size: 20px;
@@ -773,7 +773,7 @@
   text-decoration: none;
 }
 .kys-learn .parts a:hover {
-  border-color: var(--kys-accent);
+  border-color: var(--kys-guide-text);
 }
 .kys-learn .parts b {
   font-family: Michroma, sans-serif;
@@ -789,11 +789,11 @@
   font-size: 12px;
 }
 .kys-learn .parts a[aria-current='page'] {
-  border-color: var(--kys-accent);
-  box-shadow: inset 0 -3px 0 var(--kys-accent);
+  border-color: var(--kys-guide-text);
+  box-shadow: inset 0 -3px 0 var(--kys-guide-text);
 }
 .kys-learn .parts a[aria-current='page'] .kys-label {
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-learn .nextpart {
   display: flex;
@@ -860,7 +860,7 @@
   text-decoration: none;
 }
 .kys-learn .more a:hover {
-  border-color: var(--kys-accent);
+  border-color: var(--kys-guide-text);
 }
 .kys-learn .more b {
   display: block;
@@ -871,7 +871,7 @@
   font-size: 14px;
 }
 .kys-learn .more .cur {
-  border-color: var(--kys-accent);
+  border-color: var(--kys-guide-text);
 }
 
 @media (max-width: 1100px) {

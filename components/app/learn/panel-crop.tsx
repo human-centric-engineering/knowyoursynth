@@ -3,7 +3,6 @@
 import { PANEL_ALL_ID } from '@/components/app/panel/synth-panel';
 import { cropRect, type CropSpec } from '@/lib/app/learn/lesson-map';
 import type { Control, SynthDef } from '@/lib/app/synths/contract';
-import { moduleOf } from '@/lib/app/synths/lib/modules';
 
 /**
  * A close-up of the live panel (`f-learn` t-375, t-376): the panel drawn above (`SynthPanel`'s whole drawing, by its id),
@@ -21,18 +20,11 @@ function ringOf(c: Control): { x: number; y: number; r: number } {
 
 function Ring({ c, flash }: { c: Control; flash: number | null }) {
   const { x, y, r } = ringOf(c);
-  const col = moduleOf(c.module).color;
   return (
     <g>
-      <circle
-        cx={x}
-        cy={y}
-        r={r + 24}
-        fill="none"
-        stroke={col}
-        strokeWidth={3}
-        strokeDasharray="8 6"
-      />
+      {/* The app pointing: blue-green over a dark line, so the ring reads on every face. */}
+      <circle cx={x} cy={y} r={r + 24} fill="none" stroke="var(--kys-mark-ink)" strokeWidth={6} />
+      <circle cx={x} cy={y} r={r + 24} fill="none" stroke="var(--kys-mark)" strokeWidth={3} />
       {flash !== null && (
         <circle
           key={`flash${flash}`}
@@ -41,7 +33,7 @@ function Ring({ c, flash }: { c: Control; flash: number | null }) {
           cy={y}
           r={r + 20}
           fill="none"
-          stroke="var(--kys-accent)"
+          stroke="var(--kys-mark)"
           strokeWidth={6}
         />
       )}

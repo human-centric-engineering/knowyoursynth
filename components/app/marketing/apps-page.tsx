@@ -29,7 +29,7 @@ export default function AppsPage() {
   return (
     <article className="kys-frame mx-auto w-full max-w-[720px] px-4 py-12 text-(--kys-text) sm:px-6 md:py-16">
       <header className="border-b border-(--kys-line) pb-6">
-        <p className="kys-label text-(--kys-accent)">Apps</p>
+        <p className="kys-label text-(--kys-muted)">Apps</p>
         <h1 className="kys-display mt-1 text-[28px] leading-tight sm:text-[32px]">Apps</h1>
         <div className="mt-4 space-y-3 text-[16px] leading-relaxed text-(--kys-muted)">
           <p>

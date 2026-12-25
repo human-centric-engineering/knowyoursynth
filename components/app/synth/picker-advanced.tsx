@@ -73,7 +73,7 @@ function Segments<V extends string>({
             type="button"
             aria-pressed={value === o}
             onClick={() => onPick(o)}
-            className={`kys-label rounded-md border px-2 py-1 text-[11px] ${value === o ? 'border-(--kys-accent) bg-(--kys-accent) text-(--kys-accent-ink)' : 'border-(--kys-line) text-(--kys-muted) hover:border-(--kys-muted)'}`}
+            className={`kys-label rounded-md border px-2 py-1 text-[11px] ${value === o ? 'border-(--kys-guide-rim) bg-(--kys-guide) text-(--kys-guide-ink)' : 'border-(--kys-line) text-(--kys-muted) hover:border-(--kys-muted)'}`}
           >
             {labels[o]}
           </button>
@@ -143,7 +143,7 @@ export function PickerAdvanced({
           type="checkbox"
           checked={choices.thumbs}
           onChange={(e) => onChange('thumbs', e.target.checked)}
-          className="accent-(--kys-accent)"
+          className="accent-(--kys-guide-text)"
         />
         Panel thumbnails
       </label>
@@ -155,7 +155,7 @@ export function PickerAdvanced({
           type="button"
           onClick={onReset}
           disabled={!changed}
-          className="kys-label text-[11px] text-(--kys-accent) disabled:text-(--kys-faint)"
+          className="kys-label text-[11px] text-(--kys-guide-text) disabled:text-(--kys-faint)"
         >
           Reset to the site’s settings
         </button>

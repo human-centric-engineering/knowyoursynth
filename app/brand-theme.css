@@ -210,9 +210,9 @@
   --color-border: var(--kys-line);
   --color-input: var(--kys-edge);
 
-  --color-primary: var(--kys-accent);
-  --color-primary-foreground: var(--kys-accent-ink);
-  --color-ring: var(--kys-accent);
+  --color-primary: var(--kys-guide);
+  --color-primary-foreground: var(--kys-guide-ink);
+  --color-ring: var(--kys-guide-text);
 
   --color-secondary: var(--kys-raised);
   --color-secondary-foreground: var(--kys-text);
@@ -223,4 +223,12 @@
 
   --color-destructive: var(--kys-warn);
   --color-destructive-foreground: var(--kys-warn-ink);
+}
+
+/* Primary is a fill here (a lit cap), too pale to write in by day. Sunrise's components
+   write in it too (`text-primary` on the auth pages' links and the link button), so
+   there it is the blue-green to write in. */
+[data-surface='consumer'] .text-primary,
+[data-surface='consumer'] .hover\:text-primary:hover {
+  color: var(--kys-guide-text);
 }

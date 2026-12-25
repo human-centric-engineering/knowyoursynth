@@ -49,7 +49,7 @@ function Notes({ notes }: { notes: TourNote[] }) {
             onPointerLeave={() => highlightStore.set([])}
             onClick={() => reveal(n.kind, n.id)}
             title={`Find ${n.names[0]} on the panel`}
-            className="kys-label text-left text-(--kys-accent) underline-offset-2 hover:underline"
+            className="kys-label text-left text-(--kys-guide-text) underline-offset-2 hover:underline"
           >
             <Names names={n.names} />
           </button>
@@ -208,7 +208,7 @@ function StopBody({
           <p className="mt-0.5 text-[14.5px] leading-relaxed">{a.help}</p>
           {a.unusual && (
             <p className="mt-1.5 border-l-2 border-(--kys-line) pl-2.5 text-[14px] leading-relaxed text-(--kys-muted)">
-              <span className="kys-label text-(--kys-accent)">Unusual here · </span>
+              <span className="kys-label text-(--kys-guide-text)">Unusual here · </span>
               {a.unusual}
             </p>
           )}
@@ -297,7 +297,7 @@ export function Tour({ def, notes, routed, onStop, onClose }: TourProps) {
   }, [i, last, go, onClose]);
 
   const primary =
-    'rounded-md bg-(--kys-accent) px-3 py-1.5 text-sm font-semibold text-(--kys-accent-ink)';
+    'rounded-md bg-(--kys-guide) px-3 py-1.5 text-sm font-semibold text-(--kys-guide-ink)';
   return (
     <div
       className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-3"

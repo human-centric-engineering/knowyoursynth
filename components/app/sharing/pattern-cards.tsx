@@ -22,11 +22,11 @@ export function PatternCards({
       {patterns.map((p) => (
         <li
           key={p.slug}
-          className="flex h-full flex-col gap-1 rounded-md border border-(--kys-line) bg-(--kys-surface) px-3 py-2 hover:border-(--kys-accent)"
+          className="flex h-full flex-col gap-1 rounded-md border border-(--kys-line) bg-(--kys-surface) px-3 py-2 hover:border-(--kys-guide-rim)"
         >
           <Link
             href={patternHref(p.slug)}
-            className="font-semibold break-words hover:text-(--kys-accent)"
+            className="font-semibold break-words hover:text-(--kys-guide-text)"
           >
             {p.name}
           </Link>

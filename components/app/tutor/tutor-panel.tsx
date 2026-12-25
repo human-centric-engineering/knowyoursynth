@@ -119,7 +119,10 @@ export function TutorPanel(props: TutorPanelProps) {
           <p className="text-sm text-(--kys-muted)">
             The tutor explains the patch on the panel, suggests changes you can apply and undo, and
             designs new patches with a lesson.{' '}
-            <Link href={signInHref} className="text-(--kys-accent) underline underline-offset-2">
+            <Link
+              href={signInHref}
+              className="text-(--kys-guide-text) underline underline-offset-2"
+            >
               Sign in
             </Link>{' '}
             to ask it. It&apos;s free, with a daily allowance.
@@ -389,7 +392,7 @@ function SignedInTutor({
             <button
               type="submit"
               disabled={!draft.trim() || closed}
-              className="rounded-md bg-(--kys-accent) px-3 py-2 text-sm font-semibold text-(--kys-accent-ink) disabled:opacity-40"
+              className="rounded-md bg-(--kys-guide) px-3 py-2 text-sm font-semibold text-(--kys-guide-ink) disabled:opacity-40"
             >
               Ask
             </button>
@@ -533,7 +536,7 @@ function PageAskRow({
         type="button"
         onClick={() => chat.pressAsk(m, ask)}
         disabled={waiting}
-        className="rounded-md border border-(--kys-accent) px-2.5 py-1 text-[13px] font-semibold text-(--kys-accent) enabled:hover:bg-(--kys-accent) enabled:hover:text-(--kys-accent-ink) disabled:opacity-40"
+        className="rounded-md border border-(--kys-guide-rim) px-2.5 py-1 text-[13px] font-semibold text-(--kys-guide-text) enabled:hover:bg-(--kys-guide) enabled:hover:text-(--kys-guide-ink) disabled:opacity-40"
       >
         {askLabel(ask.actions)}
       </button>
@@ -582,7 +585,7 @@ function ProposalChip({
               type="button"
               onClick={() => chat.apply(m)}
               disabled={waiting}
-              className="rounded-md border border-(--kys-accent) px-2.5 py-1 text-[13px] font-semibold text-(--kys-accent) enabled:hover:bg-(--kys-accent) enabled:hover:text-(--kys-accent-ink) disabled:opacity-40"
+              className="rounded-md border border-(--kys-guide-rim) px-2.5 py-1 text-[13px] font-semibold text-(--kys-guide-text) enabled:hover:bg-(--kys-guide) enabled:hover:text-(--kys-guide-ink) disabled:opacity-40"
             >
               {proposalLabel(p.change)}
             </button>
@@ -648,7 +651,7 @@ function PatternChip({
               type="button"
               onClick={() => chat.applyPattern(m)}
               disabled={waiting}
-              className="rounded-md border border-(--kys-accent) px-2.5 py-1 text-[13px] font-semibold text-(--kys-accent) enabled:hover:bg-(--kys-accent) enabled:hover:text-(--kys-accent-ink) disabled:opacity-40"
+              className="rounded-md border border-(--kys-guide-rim) px-2.5 py-1 text-[13px] font-semibold text-(--kys-guide-text) enabled:hover:bg-(--kys-guide) enabled:hover:text-(--kys-guide-ink) disabled:opacity-40"
             >
               {patternLabel(p.change)}
             </button>

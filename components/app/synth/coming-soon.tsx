@@ -28,7 +28,7 @@ export function ComingSoon({
   return (
     <article className="mx-auto w-full max-w-[720px] flex-1 px-4 py-12 text-(--kys-text) sm:px-6">
       <ComingSoonEvents synth={synth.id} />
-      <p className="kys-label text-(--kys-accent)">Coming soon</p>
+      <p className="kys-label text-(--kys-muted)">Coming soon</p>
       <h1 className="kys-display mt-1 text-[26px] leading-tight sm:text-[30px]">
         {synth.maker} {synth.name}
       </h1>

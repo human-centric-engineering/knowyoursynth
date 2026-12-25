@@ -31,7 +31,7 @@ export function Limits({ synth, limits, open, onClose }: LimitsProps) {
         <header className="border-b border-(--kys-line) px-4 pt-4 sm:px-6 sm:pt-5">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <p className="kys-label text-(--kys-accent)">
+              <p className="kys-label text-(--kys-muted)">
                 {synth.maker} {synth.name}
               </p>
               <h2 id="limits-h" className="kys-display mt-1 text-[19px] leading-tight">

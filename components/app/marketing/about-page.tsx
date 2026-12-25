@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: `About - ${BRAND.name}`, description },
 };
 
-const textLink = 'text-(--kys-accent) underline-offset-4 hover:underline';
+const textLink = 'text-(--kys-guide-text) underline-offset-4 hover:underline';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -48,7 +48,7 @@ export default function AboutPage() {
   return (
     <article className="kys-frame mx-auto w-full max-w-[720px] px-4 py-12 text-(--kys-text) sm:px-6 md:py-16">
       <header className="border-b border-(--kys-line) pb-6">
-        <p className="kys-label text-(--kys-accent)">About</p>
+        <p className="kys-label text-(--kys-muted)">About</p>
         <h1 className="kys-display mt-1 text-[28px] leading-tight sm:text-[32px]">
           About {BRAND.name}
         </h1>

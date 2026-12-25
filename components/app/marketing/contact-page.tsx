@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: `Contact - ${BRAND.name}`, description },
 };
 
-const textLink = 'text-(--kys-accent) underline-offset-4 hover:underline';
+const textLink = 'text-(--kys-guide-text) underline-offset-4 hover:underline';
 
 export default function ContactPage() {
   const channels = channelsWithUrl(socialChannels);
@@ -38,7 +38,7 @@ export default function ContactPage() {
   return (
     <div className="kys-frame mx-auto w-full max-w-[1040px] px-4 py-12 text-(--kys-text) sm:px-6 md:py-16">
       <header className="max-w-[42rem]">
-        <p className="kys-label text-(--kys-accent)">Contact</p>
+        <p className="kys-label text-(--kys-muted)">Contact</p>
         <h1 className="kys-display mt-1 text-[28px] leading-tight sm:text-[32px]">Get in touch</h1>
         <div className="mt-4 space-y-3 text-[16px] leading-relaxed text-(--kys-muted)">
           <p>

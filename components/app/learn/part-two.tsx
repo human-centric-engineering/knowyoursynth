@@ -33,7 +33,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
 
   return (
     <>
-      <section className="band ch" style={vars({ '--c': 'var(--kys-accent)' })}>
+      <section className="band ch" style={vars({ '--c': 'var(--kys-guide-text)' })}>
         <div className="wrap">
           <div className="step">
             <span className="n">2</span>
@@ -248,7 +248,11 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
       </section>
 
       {words && (
-        <section className="band ch" id="more-words" style={vars({ '--c': 'var(--kys-accent)' })}>
+        <section
+          className="band ch"
+          id="more-words"
+          style={vars({ '--c': 'var(--kys-guide-text)' })}
+        >
           <div className="wrap chgrid">
             <div>
               <div className="step">

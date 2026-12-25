@@ -183,7 +183,7 @@ export function SoundSharing({
           <>
             Shared: anyone with{' '}
             {path && (
-              <Link href={path} className="text-(--kys-accent) underline underline-offset-2">
+              <Link href={path} className="text-(--kys-guide-text) underline underline-offset-2">
                 the link
               </Link>
             )}{' '}
@@ -193,7 +193,7 @@ export function SoundSharing({
           <>
             Published: listed on Explore and your profile, at{' '}
             {path && (
-              <Link href={path} className="text-(--kys-accent) underline underline-offset-2">
+              <Link href={path} className="text-(--kys-guide-text) underline underline-offset-2">
                 its page
               </Link>
             )}
@@ -445,7 +445,7 @@ export function PublishDialog({
                     return (
                       <label
                         key={t}
-                        className={`cursor-pointer rounded border px-2 py-0.5 text-[13px] ${on ? 'border-(--kys-accent) text-(--kys-text)' : 'border-(--kys-line) text-(--kys-muted)'} has-disabled:cursor-not-allowed has-disabled:opacity-50`}
+                        className={`cursor-pointer rounded border px-2 py-0.5 text-[13px] ${on ? 'border-(--kys-guide-rim) text-(--kys-text)' : 'border-(--kys-line) text-(--kys-muted)'} has-disabled:cursor-not-allowed has-disabled:opacity-50`}
                       >
                         <input
                           type="checkbox"

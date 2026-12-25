@@ -20,15 +20,17 @@
   cursor: pointer;
 }
 .kys-synth :focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: 2px;
 }
 svg .kys-hit:focus {
   outline: none;
 }
 svg .kys-hit:focus-visible {
-  stroke: var(--kys-accent);
-  stroke-width: 3;
+  stroke: var(--kys-mark);
+  stroke-width: 4;
+  /* The dark rim, so it reads on a pale face as well as a black one. */
+  filter: drop-shadow(0 0 1px var(--kys-mark-ink)) drop-shadow(0 0 1px var(--kys-mark-ink));
 }
 
 .kys-display {
@@ -182,7 +184,7 @@ svg .kys-hit:focus-visible {
   font-size: 10.5px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--kys-accent);
+  color: var(--kys-text);
   white-space: nowrap;
 }
 /* The wordmark at the strip's heading only where there is room for both on one line. */
@@ -216,30 +218,19 @@ svg .kys-hit:focus-visible {
 }
 
 /* The Sound Design strip: over the bar, where a video's chapters are. One row,
-   the lesson's steps. A hairline of the accent along its top. */
+   the lesson's steps. A hairline along its top. */
 .kys-design {
   position: relative;
   padding: 8px 12px;
   border-top: 1px solid rgb(var(--kys-wash) / 0.06);
-  background:
-    radial-gradient(
-      70% 140% at 50% 0%,
-      color-mix(in srgb, var(--kys-accent) 7%, transparent),
-      transparent 70%
-    ),
-    linear-gradient(var(--kys-stage-hi), var(--kys-stage));
+  background: linear-gradient(var(--kys-stage-hi), var(--kys-stage));
 }
 .kys-design::before {
   content: '';
   position: absolute;
   inset: -1px 18% auto;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, var(--kys-accent) 55%, transparent),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, var(--kys-line), transparent);
 }
 .kys-design-head {
   display: flex;
@@ -257,7 +248,7 @@ svg .kys-hit:focus-visible {
   font-weight: 400;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--kys-accent);
+  color: var(--kys-text);
 }
 .kys-design-row {
   display: flex;
@@ -319,9 +310,9 @@ svg .kys-hit:focus-visible {
 .kys-title-pick:hover,
 .kys-title-pick:focus-visible,
 .kys-title-pick[aria-expanded='true'] {
-  background: color-mix(in srgb, var(--kys-surface) 92%, var(--kys-accent));
+  background: color-mix(in srgb, var(--kys-surface) 92%, var(--kys-guide-text));
   box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--kys-accent) 60%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--kys-guide-text) 60%, transparent),
     0 1px 2px rgb(0 0 0 / 0.12);
 }
 .kys-title-pick-caret {
@@ -336,7 +327,7 @@ svg .kys-hit:focus-visible {
 }
 .kys-title-pick:hover .kys-title-pick-caret,
 .kys-title-pick[aria-expanded='true'] .kys-title-pick-caret {
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 /* In the Play deck's bar, before Play (t-279): at Play's height, as wide as the bar can spare, its name at the bar's
    size. On a phone it takes the row's room beside Play. */
@@ -466,7 +457,7 @@ svg .kys-hit:focus-visible {
   color: var(--kys-text);
 }
 .kys-chapter[data-state='now'] .kys-chapter-num {
-  color: var(--kys-accent-ink);
+  color: var(--kys-module-ink);
   background: var(--chapter);
   box-shadow: none;
 }
@@ -491,7 +482,7 @@ svg .kys-hit:focus-visible {
 .kys-chapter-start {
   flex: 0 0 auto;
   min-width: 96px;
-  --chapter: var(--kys-accent);
+  --chapter: var(--kys-util);
 }
 @media (max-width: 639px) {
   .kys-chapter-start {
@@ -502,7 +493,7 @@ svg .kys-hit:focus-visible {
 .kys-chapter-end {
   flex: 0 0 auto;
   min-width: 110px;
-  --chapter: var(--kys-accent);
+  --chapter: var(--kys-util);
 }
 @media (max-width: 639px) {
   .kys-chapter-end {
@@ -520,12 +511,7 @@ svg .kys-hit:focus-visible {
   background: linear-gradient(var(--kys-stage-hi), var(--kys-stage));
 }
 .kys-design.kys-face::before {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, var(--kys-accent) 55%, transparent),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, var(--kys-line), transparent);
 }
 .kys-face .kys-chapter > button {
   --chapter-ink: color-mix(in srgb, var(--chapter) var(--kys-module-mix, 100%), var(--kys-text));
@@ -580,12 +566,14 @@ svg .kys-hit:focus-visible {
   opacity: 0.3;
 }
 .kys-step-btn.is-primary {
-  color: var(--kys-accent-ink);
-  background: var(--kys-accent);
-  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--kys-accent) 80%, transparent);
+  color: var(--kys-guide-ink);
+  background: var(--kys-guide);
+  box-shadow:
+    inset 0 0 0 1px var(--kys-guide-rim),
+    var(--kys-glow);
 }
 .kys-step-btn.is-primary:hover {
-  background: var(--kys-lamp);
+  background: color-mix(in srgb, var(--kys-guide) 88%, #fff);
 }
 @media (max-width: 639px) {
   .kys-step-btn {
@@ -738,7 +726,7 @@ svg .kys-hit:focus-visible {
 .kys-patpick-btn:hover,
 .kys-patpick-btn:focus-visible,
 .kys-patpick-btn[aria-expanded='true'] {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kys-accent) 60%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kys-guide-text) 60%, transparent);
 }
 .kys-patpick-caret {
   flex: none;
@@ -794,7 +782,7 @@ svg .kys-hit:focus-visible {
   box-shadow: inset 0 0 0 1px var(--kys-line);
 }
 .kys-patpick-search:focus-within {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kys-accent) 70%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kys-guide-text) 70%, transparent);
 }
 .kys-patpick-search input {
   flex: 1 1 auto;
@@ -866,7 +854,7 @@ svg .kys-hit:focus-visible {
   background: rgb(var(--kys-wash) / 0.07);
 }
 .kys-patpick-row[aria-current='true'] {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kys-accent) 70%, transparent);
+  background: var(--kys-guide-wash);
 }
 .kys-patpick-row[aria-busy='true'] {
   opacity: 0.6;
@@ -884,7 +872,7 @@ svg .kys-hit:focus-visible {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
   background: rgb(var(--kys-wash) / 0.07);
 }
 .kys-patpick-row-meta {
@@ -898,7 +886,7 @@ svg .kys-hit:focus-visible {
   border-radius: 6px;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-patpick-more:hover {
   background: rgb(var(--kys-wash) / 0.07);
@@ -1001,7 +989,7 @@ svg .kys-hit:focus-visible {
   border-radius: 6px;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-patfind-take:hover,
 .kys-patfind-take:focus-visible {
@@ -1098,21 +1086,22 @@ svg .kys-hit:focus-visible {
   min-width: 6ch;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
-  color: var(--kys-accent);
+  color: var(--kys-accent-text);
   text-align: left;
 }
 .kys-layer.is-on {
-  color: var(--kys-accent);
+  color: var(--kys-accent-text);
   background: color-mix(in srgb, var(--kys-accent) 12%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kys-accent) 45%, transparent);
 }
-/* What the button controls is switched on (the effects): filled with the accent. */
+/* What the button opens is under way (the effects switched on), or it is the one to press next (the tutor, pointed
+   at): filled with the blue-green. */
 .kys-layer.is-filled,
 .kys-layer.is-filled:hover,
 .kys-layer.is-hover-fill:hover {
-  color: var(--kys-accent-ink);
-  background: var(--kys-accent);
-  box-shadow: 0 0 12px -2px color-mix(in srgb, var(--kys-accent) 60%, transparent);
+  color: var(--kys-guide-ink);
+  background: var(--kys-guide);
+  box-shadow: inset 0 0 0 1px var(--kys-guide-rim);
 }
 
 /* The player's tooltip: a button's name, and a line on what it does. */
@@ -1280,7 +1269,7 @@ svg .kys-hit:focus-visible {
     0 4px 8px -4px rgb(0 0 0 / 0.5);
 }
 .kys-panel-key:focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--rail-print, var(--kys-mark));
   outline-offset: 2px;
 }
 /* On a light faceplate (by day) or the outline drawing, the lift is softer, as the panel's is. */
@@ -1917,7 +1906,7 @@ svg .kys-hit:focus-visible {
     letter-spacing: 0.22em;
     text-transform: uppercase;
     white-space: nowrap;
-    color: var(--kys-accent);
+    color: var(--kys-text);
     background: var(--kys-stage-hi);
     box-shadow:
       inset 0 1px 0 rgb(var(--kys-wash) / 0.07),
@@ -1938,10 +1927,10 @@ svg .kys-hit:focus-visible {
     box-shadow: none;
   }
   .kys-dock .kys-design-tab:hover {
-    color: var(--kys-text);
+    text-decoration: none;
   }
   .kys-dock .kys-design-tab:focus-visible {
-    outline: 2px solid var(--kys-accent);
+    outline: 2px solid var(--kys-guide-text);
     outline-offset: 2px;
   }
   /* The pointer near: the closed tab rises and glows, as a drawer's handle invites a pull. It grows upward rather than
@@ -1950,7 +1939,7 @@ svg .kys-hit:focus-visible {
     height: 33px;
     box-shadow:
       inset 0 1px 0 rgb(var(--kys-wash) / 0.1),
-      0 -6px 18px -6px color-mix(in srgb, var(--kys-accent) 45%, transparent);
+      0 -6px 18px -6px var(--kys-shadow);
   }
   .kys-design-tab-icon {
     flex: none;
@@ -1961,13 +1950,7 @@ svg .kys-hit:focus-visible {
     align-self: stretch;
     visibility: hidden;
     border-radius: 18px 18px 0 0;
-    background:
-      radial-gradient(
-        70% 140% at 50% 0%,
-        color-mix(in srgb, var(--kys-accent) 7%, transparent),
-        transparent 70%
-      ),
-      linear-gradient(var(--kys-stage-hi), var(--kys-stage));
+    background: linear-gradient(var(--kys-stage-hi), var(--kys-stage));
     pointer-events: auto;
     transition:
       grid-template-rows 0.25s ease,
@@ -2157,7 +2140,7 @@ svg .kys-hit:focus-visible {
 }
 .kys-card-grip:hover,
 .kys-card-grip:focus-visible {
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-card-head {
   display: flex;
@@ -2259,8 +2242,10 @@ svg .kys-hit:focus-visible {
   font-family: ui-monospace, 'SF Mono', Menlo, monospace;
   font-size: 12px;
   font-weight: 700;
-  color: var(--kys-accent-ink);
-  background: var(--kys-accent);
+  color: var(--kys-guide-ink);
+  background: var(--kys-guide);
+  /* The dark rim it has on the panel, so the two are seen to be the same number. */
+  box-shadow: 0 0 0 1.5px var(--kys-guide-ink);
 }
 .kys-card-move {
   display: flex;
@@ -2278,8 +2263,8 @@ svg .kys-hit:focus-visible {
 /* The move being made on the panel (`f-step-moves`): its number rings while it is lit and turned. */
 .kys-card-num[data-now] {
   box-shadow:
-    0 0 0 3px rgb(var(--kys-wash) / 0.18),
-    0 0 0 5px var(--kys-accent);
+    0 0 0 2px var(--kys-guide-ink),
+    0 0 0 5px var(--kys-guide-rim);
 }
 .kys-card-replay {
   display: inline-flex;
@@ -2288,7 +2273,7 @@ svg .kys-hit:focus-visible {
   padding: 2px 6px;
   border-radius: 6px;
   font-size: 12.5px;
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-card-replay:hover {
   background: rgb(var(--kys-wash) / 0.05);
@@ -2568,7 +2553,7 @@ svg .kys-hit:focus-visible {
   font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
   font-size: 11px;
   letter-spacing: 0.16em;
-  color: var(--kys-accent);
+  color: var(--kys-accent-text);
   white-space: nowrap;
 }
 .kys-rack-model-dot {
@@ -2658,7 +2643,7 @@ svg .kys-hit:focus-visible {
   color: var(--kys-text);
 }
 .kys-rack-power:focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: 2px;
 }
 .kys-rack-power:active {
@@ -3169,9 +3154,11 @@ svg .kys-hit:focus-visible {
   border-radius: 8px;
   font-size: 13px;
   font-weight: 700;
-  color: var(--kys-accent-ink);
-  background: var(--kys-accent);
-  box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--kys-accent) 70%, transparent);
+  color: var(--kys-play-ink);
+  background: linear-gradient(var(--kys-play-hi), var(--kys-play) 52%, var(--kys-play-lo));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.38),
+    0 0 0 1px var(--kys-play-rim);
 }
 .kys-seq-play.is-playing {
   animation: kys-pulse 1.3s ease-in-out infinite;
@@ -3293,7 +3280,7 @@ svg .kys-hit:focus-visible {
     0 0 14px var(--key-here-glow);
 }
 .kys-seq-key[aria-current] {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: 1px;
 }
 .kys-seq-key-num {
@@ -3311,7 +3298,7 @@ svg .kys-hit:focus-visible {
 .kys-seq-key-note sup {
   margin-left: 1px;
   font-size: 8.5px;
-  color: var(--kys-accent);
+  color: var(--kys-accent-text);
 }
 .kys-seq-key-marks {
   display: flex;
@@ -3450,7 +3437,7 @@ svg .kys-hit:focus-visible {
   box-shadow: 0 0 0 1px var(--lane-here);
 }
 .kys-seq-lane-cell:focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: 1px;
 }
 .kys-seq-lane-bar {
@@ -3899,7 +3886,7 @@ svg .kys-hit:focus-visible {
   color: var(--kys-text);
 }
 .kys-seq-chip.is-on {
-  color: var(--kys-accent);
+  color: var(--kys-accent-text);
   background: color-mix(in srgb, var(--kys-accent) 10%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kys-accent) 55%, transparent);
 }
@@ -4330,7 +4317,7 @@ svg .kys-hit:focus-visible {
 }
 .kys-routing-card:focus-visible {
   box-shadow:
-    0 0 0 2px var(--kys-accent),
+    0 0 0 2px var(--kys-mark),
     0 12px 32px -10px var(--kys-shadow);
 }
 .kys-routing-card-arrow {
@@ -4423,7 +4410,7 @@ button.kys-routing-card-item:hover {
   border-color: var(--kys-muted);
 }
 button.kys-routing-card-item:focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: 1px;
 }
 .kys-routing-card-note {
@@ -4556,10 +4543,10 @@ button.kys-routing-card-item:focus-visible {
     box-shadow 0.2s ease;
 }
 .kys-links:hover {
-  border-color: color-mix(in srgb, var(--kys-accent) 45%, var(--kys-line));
+  border-color: var(--kys-guide-rim);
 }
 .kys-links:has(.kys-links-bar[aria-expanded='true']) {
-  border-color: color-mix(in srgb, var(--kys-accent) 30%, var(--kys-line));
+  border-color: var(--kys-edge);
 }
 .kys-links-bar {
   display: flex;
@@ -4571,7 +4558,7 @@ button.kys-routing-card-item:focus-visible {
   text-align: left;
 }
 .kys-links-bar:focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: -2px;
 }
 .kys-links-name {
@@ -4622,7 +4609,7 @@ button.kys-routing-card-item:focus-visible {
     color 0.2s ease;
 }
 .kys-links:hover .kys-links-chev {
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-links-bar[aria-expanded='true'] .kys-links-chev {
   transform: rotate(180deg);
@@ -4688,11 +4675,11 @@ button.kys-routing-card-item:focus-visible {
   align-items: center;
   gap: 6px;
   padding: 6px 12px 6px 14px;
-  border: 1px solid color-mix(in srgb, var(--kys-accent) 50%, var(--kys-line));
+  border: 1px solid var(--kys-edge);
   border-radius: 999px;
   background: var(--kys-raised);
   box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.4);
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
   font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
   font-size: 12px;
   font-weight: 600;
@@ -4747,7 +4734,7 @@ button.kys-routing-card-item:focus-visible {
 .kys-link-shot:focus-visible .kys-link-screen {
   transform: translateY(-2px);
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--kys-accent) 60%, #000),
+    0 0 0 1px var(--kys-guide-text),
     0 18px 32px -14px rgb(0 0 0 / 0.6);
 }
 .kys-link-shot {
@@ -4756,7 +4743,7 @@ button.kys-routing-card-item:focus-visible {
   border-radius: 10px;
 }
 .kys-link-shot:focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: 3px;
 }
 .kys-link-screen img {
@@ -4896,7 +4883,7 @@ button.kys-routing-card-item:focus-visible {
 }
 .kys-link-shot:hover + .kys-link-title,
 a.kys-link-shot:hover .kys-link-title {
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-link-meta {
   display: flex;
@@ -4913,9 +4900,9 @@ a.kys-link-shot:hover .kys-link-title {
 }
 .kys-link-ours {
   padding: 1px 6px;
-  border: 1px solid var(--kys-accent);
+  border: 1px solid var(--kys-guide-text);
   border-radius: 4px;
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-link-out {
   display: inline-flex;
@@ -4925,7 +4912,7 @@ a.kys-link-shot:hover .kys-link-title {
   transition: color 0.2s ease;
 }
 .kys-link-out:hover {
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 /* On a patch's list, a link about the song or artist it is inspired by. */
 .kys-link-via {
@@ -4952,10 +4939,10 @@ a.kys-link-shot:hover .kys-link-title {
 }
 .kys-links-toggle-btn:hover,
 .kys-links-toggle-btn[aria-expanded='true'] {
-  border-color: color-mix(in srgb, var(--kys-accent) 45%, var(--kys-line));
+  border-color: var(--kys-guide-rim);
 }
 .kys-links-toggle-btn:focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: 2px;
 }
 .kys-links-toggle-kinds {
@@ -5188,9 +5175,9 @@ shows one. Once the client has read both, the page mounts the chosen view alone 
 }
 .kys-phone-ring {
   fill: none;
-  stroke: var(--kys-accent);
+  stroke: var(--kys-mark);
   stroke-width: 7;
-  opacity: 0.9;
+  filter: drop-shadow(0 0 1px var(--kys-mark-ink)) drop-shadow(0 0 2px var(--kys-mark-ink));
 }
 .kys-phone-step {
   border: 1px solid var(--kys-line);
@@ -5241,15 +5228,15 @@ shows one. Once the client has read both, the page mounts the chosen view alone 
   opacity: 0.45;
 }
 .kys-phone-btn.is-main {
-  border-color: var(--kys-accent);
-  background: var(--kys-accent);
-  color: var(--kys-accent-ink, var(--kys-ground));
+  border-color: var(--kys-guide-rim);
+  background: var(--kys-guide);
+  color: var(--kys-guide-ink);
 }
 .kys-phone-link {
   min-height: 2.75rem;
   padding-inline: 6px;
   font-size: 13px;
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-phone-chip {
   min-height: 2.25rem;
@@ -5259,8 +5246,8 @@ shows one. Once the client has read both, the page mounts the chosen view alone 
   font-size: 13px;
 }
 .kys-phone-chip[aria-pressed='true'] {
-  border-color: var(--kys-accent);
-  background: var(--kys-raised);
+  border-color: var(--kys-guide-rim);
+  background: var(--kys-guide-wash);
   color: var(--kys-text);
 }
 .kys-phone-skel-block {
@@ -5305,7 +5292,9 @@ a knob turns by a sideways drag and a fader from its cap (`PanelCtx.tray`). */
   padding: 4px 2px 6px;
 }
 .kys-tray-cell[data-lit] {
-  box-shadow: 0 0 0 2px var(--kys-accent);
+  box-shadow:
+    0 0 0 2px var(--kys-guide),
+    0 0 0 4px var(--kys-guide-ink);
 }
 .kys-tray-cell[data-own] {
   box-shadow: inset 0 0 0 1px var(--kys-line);
@@ -5369,7 +5358,7 @@ a knob turns by a sideways drag and a fader from its cap (`PanelCtx.tray`). */
 .kys-tray-segments > button[aria-checked='true'] {
   border-color: var(--kys-accent);
   background: var(--kys-accent);
-  color: var(--kys-accent-ink, #000);
+  color: var(--kys-accent-ink);
 }
 .kys-tray-select,
 .kys-tray-range {

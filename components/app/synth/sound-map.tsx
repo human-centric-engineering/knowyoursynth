@@ -172,7 +172,7 @@ export function MapProgress({ heatOn }: { heatOn: boolean }) {
         >
           <div
             key={key}
-            className="h-full rounded-full bg-(--kys-accent) transition-[width] duration-200"
+            className="h-full rounded-full bg-(--kys-guide) transition-[width] duration-200"
             style={{ width: `${Math.max(pct, 3)}%` }}
           />
         </div>
@@ -282,7 +282,7 @@ function DoorStep({
       type="button"
       onClick={() => findStore.set({ kind: 'control', id: c.id })}
       title="Show this control on the panel"
-      className="font-semibold text-(--kys-accent) underline underline-offset-2"
+      className="font-semibold text-(--kys-guide-text) underline underline-offset-2"
     >
       {displayName(def, c)}
     </button>

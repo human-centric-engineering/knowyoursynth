@@ -12,7 +12,7 @@ import { foundKey, type Found } from '@/lib/app/tutor/library-results';
 export const RESULTS_GONE = 'The library results are not kept here. Ask again to see them.';
 
 const btn = 'shrink-0 rounded-md border px-2.5 py-1 text-[13px] disabled:opacity-40';
-const loadBtn = `${btn} border-(--kys-accent) font-semibold text-(--kys-accent) enabled:hover:bg-(--kys-accent) enabled:hover:text-(--kys-accent-ink)`;
+const loadBtn = `${btn} border-(--kys-guide-rim) font-semibold text-(--kys-guide-text) enabled:hover:bg-(--kys-guide) enabled:hover:text-(--kys-guide-ink)`;
 const undoBtn = `${btn} border-(--kys-line) text-(--kys-muted) enabled:hover:text-(--kys-text)`;
 
 const GROUPS = [

@@ -40,8 +40,8 @@ export interface HeroSynth {
 }
 
 const primary =
-  'inline-flex h-11 items-center rounded-md bg-(--kys-accent) px-5 text-[15px] font-semibold text-(--kys-accent-ink) hover:opacity-90';
-const textLink = 'text-(--kys-accent) underline-offset-4 hover:underline';
+  'inline-flex h-11 items-center rounded-md bg-(--kys-guide) px-5 text-[15px] font-semibold text-(--kys-guide-ink) hover:opacity-90';
+const textLink = 'text-(--kys-guide-text) underline-offset-4 hover:underline';
 
 function SynthOption({ synth }: { synth: HeroSynth }) {
   return (
@@ -159,7 +159,7 @@ export function TryMeHomeHero({
                           aria-pressed={chosen}
                           onClick={() => setPatchSlug(p.slug)}
                           className={`flex w-full items-baseline justify-between gap-3 border-l-2 py-2 pr-2 pl-3 text-left text-[15px] hover:bg-(--kys-raised) ${
-                            chosen ? 'border-(--kys-accent) font-semibold' : 'border-transparent'
+                            chosen ? 'border-(--kys-guide-rim) font-semibold' : 'border-transparent'
                           }`}
                         >
                           <span>{p.name}</span>

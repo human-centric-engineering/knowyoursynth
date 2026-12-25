@@ -338,12 +338,12 @@ export function Tooltip({
       )}
       {ctxLine && (
         <p className="mt-2 border-t border-(--kys-line) pt-2 leading-snug">
-          <span className="font-semibold text-(--kys-accent)">In this patch: </span>
+          <span className="font-semibold text-(--kys-text)">In this patch: </span>
           {ctxLine}
         </p>
       )}
       {c && target && target[c.id] !== values[c.id] && (
-        <p className="mt-2 font-mono text-xs text-(--kys-accent)">
+        <p className="mt-2 font-mono text-xs text-(--kys-accent-text)">
           Patch setting: {formatValue(c, target[c.id], target)}
         </p>
       )}
@@ -417,7 +417,7 @@ function CableList({
           return (
             <li
               key={id}
-              className={`flex items-start gap-1 rounded-lg border ${focusedId === id ? 'border-(--kys-accent) bg-(--kys-raised)' : 'border-(--kys-line) bg-(--kys-ground)'}`}
+              className={`flex items-start gap-1 rounded-lg border ${focusedId === id ? 'border-(--kys-guide-rim) bg-(--kys-raised)' : 'border-(--kys-line) bg-(--kys-ground)'}`}
             >
               <button
                 type="button"
@@ -659,7 +659,7 @@ export function Inspector({
         {c && <MapNote def={def} c={c} values={values} link className="mt-3 text-[14.5px]" />}
         {ctxLine && (
           <p className="mt-3 rounded-lg bg-(--kys-ground) p-3 text-[14.5px] leading-relaxed">
-            <span className="font-semibold text-(--kys-accent)">In this patch: </span>
+            <span className="font-semibold text-(--kys-text)">In this patch: </span>
             {ctxLine}
           </p>
         )}
@@ -667,7 +667,7 @@ export function Inspector({
           <div className="mt-3 flex items-center justify-between gap-2 text-sm">
             <span className="text-(--kys-muted)">
               The patch has this at{' '}
-              <span className="font-mono text-(--kys-accent)">
+              <span className="font-mono text-(--kys-accent-text)">
                 {formatValue(c, target[c.id], target)}
               </span>
             </span>

@@ -148,3 +148,46 @@ describe('contrast', () => {
     }
   });
 });
+
+describe('one job each', () => {
+  const sheets = ['components/app/synth/synth.css', 'components/app/learn/learn.css']
+    .map((f) => readFileSync(join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''))
+    .join('\n');
+  /** What the rules for a selector, listed alone or among others, declare. */
+  const rule = (selector: string): string =>
+    [...sheets.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+      .filter((m) => m[1].split(',').some((one) => one.trim() === selector))
+      .map((m) => m[2])
+      .join('\n');
+
+  it('rings what has the focus in blue-green, never amber', () => {
+    expect(rule('.kys-synth :focus-visible')).toContain('var(--kys-guide-text)');
+    expect(rule('svg .kys-hit:focus-visible')).toContain('var(--kys-mark)');
+    const focused = [...sheets.matchAll(/([^{}]*:focus-visible[^{}]*)\{([^{}]*)\}/g)];
+    expect(focused.length).toBeGreaterThan(10);
+    for (const [, selector, body] of focused) {
+      const outline = /outline:[^;]*;/.exec(body)?.[0] ?? '';
+      expect(outline, selector.trim()).not.toMatch(/--kys-(accent|lamp)/);
+    }
+  });
+
+  it('draws a lesson number and the main button in the guide colour', () => {
+    for (const selector of [
+      '.kys-card-num',
+      '.kys-step-btn.is-primary',
+      '.kys-phone-btn.is-main',
+    ]) {
+      expect(rule(selector), selector).toContain('background: var(--kys-guide)');
+      expect(rule(selector), selector).toContain('color: var(--kys-guide-ink)');
+    }
+    expect(css).toContain('--color-primary: var(--kys-guide)');
+    expect(css).toContain('--color-ring: var(--kys-guide-text)');
+  });
+
+  it('lights a lamp in amber, and Play in green', () => {
+    expect(rule('.kys-led.is-lit')).toContain('background: var(--kys-lamp)');
+    expect(rule('.kys-rail .kys-layer.is-on::before')).toContain('--rail-led');
+    expect(rule('.kys-rail')).toContain('--rail-led: var(--kys-lamp)');
+    expect(rule('.kys-play')).toContain('var(--kys-play)');
+  });
+});

@@ -3545,7 +3545,7 @@ function Synth({
     if (small) openSheet('inspector');
     else setCard('inspector');
   };
-  const linkBtn = 'kys-label text-(--kys-accent) underline-offset-2 hover:underline';
+  const linkBtn = 'kys-label text-(--kys-guide-text) underline-offset-2 hover:underline';
   const smallBtn =
     'rounded-md border border-(--kys-line) bg-(--kys-surface) px-2.5 py-1.5 text-(--kys-muted) hover:text-(--kys-text)';
   // The buttons beside the sound's name: the height, type and weight of the panel settings' switches on the same row.
@@ -4340,7 +4340,7 @@ function Synth({
                               </span>
                             )}
                             {changed > 0 && (
-                              <span className="shrink-0 text-sm text-(--kys-accent)">
+                              <span className="shrink-0 text-sm text-(--kys-muted)">
                                 {changed} control{changed === 1 ? '' : 's'} moved
                               </span>
                             )}
@@ -4420,7 +4420,7 @@ function Synth({
                     </div>
                   )}
                   {areasOn && !blankMember && (
-                    <p className="px-4 pb-3 text-xs text-(--kys-accent) sm:px-6">
+                    <p className="px-4 pb-3 text-xs text-(--kys-guide-text) sm:px-6">
                       Explain sections is on: point at (or tap) a coloured section to read what it
                       does. Knobs and jacks are locked until you turn it off.
                     </p>

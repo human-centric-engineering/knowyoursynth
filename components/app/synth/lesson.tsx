@@ -102,7 +102,7 @@ export function StepText({
 }
 
 const chipClass =
-  'inline-flex items-center gap-1.5 rounded-md border border-(--kys-line) bg-(--kys-ground) px-2 py-1 text-left text-[12.5px] hover:border-(--kys-muted) data-now:border-(--kys-accent) data-now:bg-(--kys-raised)';
+  'inline-flex items-center gap-1.5 rounded-md border border-(--kys-line) bg-(--kys-ground) px-2 py-1 text-left text-[12.5px] hover:border-(--kys-muted) data-now:border-(--kys-guide-rim) data-now:bg-(--kys-raised)';
 
 // A chip lights what it names, and back to the step's controls as it is left; not while a move is being made on the
 // panel (`f-step-moves`), which keeps the move lit.
@@ -298,7 +298,7 @@ function Tabs({
             {t.label}
             {t.badge && (
               <span
-                className={`font-mono text-xs ${on ? 'text-(--kys-accent)' : 'text-(--kys-faint)'}`}
+                className={`font-mono text-xs ${on ? 'text-(--kys-guide-text)' : 'text-(--kys-faint)'}`}
               >
                 {t.badge}
               </span>
@@ -487,7 +487,7 @@ function StepCarousel({
               className="w-full shrink-0 snap-start snap-always px-0.5"
             >
               <div
-                className={`rounded-xl border p-3.5 transition-colors ${state === 'now' ? 'border-(--kys-accent) bg-(--kys-raised)' : 'border-(--kys-line) bg-(--kys-surface)'} ${state === 'todo' ? 'opacity-55' : ''}`}
+                className={`rounded-xl border p-3.5 transition-colors ${state === 'now' ? 'border-(--kys-guide-rim) bg-(--kys-raised)' : 'border-(--kys-line) bg-(--kys-surface)'} ${state === 'todo' ? 'opacity-55' : ''}`}
                 onPointerEnter={() => !walking && highlightStore.set(ids)}
                 onPointerLeave={() => !walking && highlightStore.set([])}
               >
@@ -547,7 +547,7 @@ function StepCarousel({
                     <button
                       type="button"
                       onClick={() => onStep(i, 'replay')}
-                      className="text-[12.5px] text-(--kys-accent) underline underline-offset-2"
+                      className="text-[12.5px] text-(--kys-guide-text) underline underline-offset-2"
                     >
                       Replay changes
                     </button>
@@ -615,7 +615,7 @@ function StartLine({
       onPointerLeave={() => light(base)}
       aria-current={now ? 'step' : undefined}
       title={now ? undefined : `Set the panel to the ${s.title}`}
-      className={`mb-3 flex w-full items-start gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm ${now ? 'border-(--kys-accent) bg-(--kys-raised)' : 'border-(--kys-line) bg-(--kys-surface) hover:border-(--kys-muted)'}`}
+      className={`mb-3 flex w-full items-start gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm ${now ? 'border-(--kys-guide-rim) bg-(--kys-raised)' : 'border-(--kys-line) bg-(--kys-surface) hover:border-(--kys-muted)'}`}
     >
       <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-(--kys-muted) font-mono text-[11px] font-semibold text-(--kys-muted)">
         0
@@ -671,7 +671,7 @@ export function Lesson({
   });
 
   const primary =
-    'rounded-md bg-(--kys-accent) px-3 py-1.5 text-sm font-semibold text-(--kys-accent-ink)';
+    'rounded-md bg-(--kys-guide) px-3 py-1.5 text-sm font-semibold text-(--kys-guide-ink)';
   const secondary =
     'rounded-md border border-(--kys-line) px-3 py-1.5 text-sm text-(--kys-muted) enabled:hover:text-(--kys-text) disabled:opacity-40';
 
@@ -679,7 +679,7 @@ export function Lesson({
     <article aria-labelledby="lesson-h" className="flex flex-col gap-5">
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="kys-label text-(--kys-accent)">{preset.tags[0]}</span>
+          <span className="kys-label text-(--kys-guide-text)">{preset.tags[0]}</span>
           <LevelDots level={preset.level} />
           {preset.ai && (
             <span className="kys-label rounded bg-(--kys-raised) px-1.5 py-0.5 text-(--kys-muted)">
@@ -704,7 +704,7 @@ export function Lesson({
               <button
                 type="button"
                 onClick={() => onStep(reachedStep(mark, n))}
-                className="text-(--kys-accent) underline underline-offset-2"
+                className="text-(--kys-guide-text) underline underline-offset-2"
               >
                 Continue from step {reachedStep(mark, n) + 1}
               </button>

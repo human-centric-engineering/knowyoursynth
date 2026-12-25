@@ -74,7 +74,7 @@ export function Lineage({ synth, lineage: l, sounds, open, onClose, onSelect }: 
         <header className="border-b border-(--kys-line) px-4 pt-4 sm:px-6 sm:pt-5">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <p className="kys-label text-(--kys-accent)">
+              <p className="kys-label text-(--kys-muted)">
                 Lineage · {synth.maker} {synth.name}
               </p>
               <h2
@@ -105,7 +105,7 @@ export function Lineage({ synth, lineage: l, sounds, open, onClose, onSelect }: 
                 aria-selected={tab === id}
                 aria-controls="lineage-panel"
                 onClick={() => setTab(id)}
-                className={`-mb-px flex shrink-0 items-baseline gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold ${tab === id ? 'border-(--kys-accent) text-(--kys-text)' : 'border-transparent text-(--kys-muted) hover:text-(--kys-text)'}`}
+                className={`-mb-px flex shrink-0 items-baseline gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold ${tab === id ? 'border-(--kys-guide-rim) text-(--kys-text)' : 'border-transparent text-(--kys-muted) hover:text-(--kys-text)'}`}
               >
                 {label}
                 <span className="font-mono text-xs text-(--kys-faint)">{count}</span>
@@ -126,16 +126,16 @@ export function Lineage({ synth, lineage: l, sounds, open, onClose, onSelect }: 
                   key={i}
                   className="grid grid-cols-[64px_minmax(0,1fr)] gap-x-3 sm:grid-cols-[84px_minmax(0,1fr)]"
                 >
-                  <span className="pt-0.5 text-right font-mono text-[13px] text-(--kys-accent)">
+                  <span className="pt-0.5 text-right font-mono text-[13px] text-(--kys-guide-text)">
                     {t.year}
                   </span>
                   <div
-                    className={`border-l pb-4 pl-4 ${t.tag ? 'border-(--kys-accent)' : 'border-(--kys-line)'}`}
+                    className={`border-l pb-4 pl-4 ${t.tag ? 'border-(--kys-guide-rim)' : 'border-(--kys-line)'}`}
                   >
                     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 leading-snug font-semibold">
                       {t.name}
                       {t.tag && (
-                        <span className="kys-label rounded bg-(--kys-accent) px-1.5 py-0.5 text-(--kys-accent-ink)">
+                        <span className="kys-label rounded bg-(--kys-guide) px-1.5 py-0.5 text-(--kys-guide-ink)">
                           {t.tag}
                         </span>
                       )}
@@ -202,7 +202,7 @@ export function Lineage({ synth, lineage: l, sounds, open, onClose, onSelect }: 
                                     <Link
                                       key={id}
                                       href={bankHref('artists', id)}
-                                      className="text-(--kys-accent) underline-offset-2 hover:underline"
+                                      className="text-(--kys-guide-text) underline-offset-2 hover:underline"
                                     >
                                       About {name} ›
                                     </Link>,

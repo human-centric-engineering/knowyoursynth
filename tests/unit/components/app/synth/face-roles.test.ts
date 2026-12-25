@@ -55,6 +55,38 @@ const roles = (face: string, face2: string, ink: string) => {
   return r;
 };
 
+describe('what the app marks on a panel', () => {
+  /**
+   * The faces the blue-green alone is under 3:1 off, by their panel colour: on these the mark is told by its dark rim.
+   * A new synth with a mid or pale face joins the list; every ring the app draws carries the rim (`MarkCircle`,
+   * `MarkRect`, `AreaOutline`), so nothing else has to change.
+   */
+  const NEEDS_THE_RIM = [
+    '2-xm',
+    'buchla-easel',
+    'crave',
+    'ems-vcs3',
+    'oscar',
+    'outline',
+    'solar-42n',
+    'sub-phatty',
+    'super-gemini',
+    'tb-303',
+    'td-3',
+  ];
+
+  it('stands off every synth’s panel, by its colour or by its rim', () => {
+    const rimmed: string[] = [];
+    for (const [id, face] of FACES) {
+      if (contrast(MARK, face) >= MIN_CONTRAST) continue;
+      rimmed.push(id);
+      expect(contrast(MARK_INK, face), id).toBeGreaterThanOrEqual(MIN_CONTRAST);
+      expect(contrast(MARK_INK, MARK)).toBeGreaterThanOrEqual(BODY_CONTRAST);
+    }
+    expect(rimmed.sort()).toEqual(NEEDS_THE_RIM);
+  });
+});
+
 describe('faceRoles', () => {
   it('keeps the player amber on a black face', () => {
     const r = roles('#1b1c1e', '#121314', '#ecebe6');

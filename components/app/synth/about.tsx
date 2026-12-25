@@ -25,7 +25,7 @@ export function About({ synth, open, onClose }: AboutProps) {
       <div className="kys-scroll max-h-[calc(100vh-32px)] overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="kys-label text-(--kys-accent)">
+            <p className="kys-label text-(--kys-muted)">
               {synth.maker} {synth.name}
             </p>
             <h2 id="about-h" className="kys-display mt-1 text-[19px] leading-tight">

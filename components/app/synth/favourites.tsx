@@ -126,7 +126,7 @@ export function StarButton({ on, name, onToggle, className = '' }: StarButtonPro
       aria-pressed={on}
       aria-label={on ? `Remove ${name} from favourites` : `Add ${name} to favourites`}
       title={on ? 'In your favourites' : 'Add to favourites'}
-      className={`shrink-0 rounded-md p-1.5 ${on ? 'text-(--kys-accent)' : 'text-(--kys-faint) hover:text-(--kys-text)'} ${className}`}
+      className={`shrink-0 rounded-md p-1.5 ${on ? 'text-(--kys-guide-text)' : 'text-(--kys-faint) hover:text-(--kys-text)'} ${className}`}
     >
       <StarIcon filled={on} />
     </button>

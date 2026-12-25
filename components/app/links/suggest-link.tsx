@@ -119,7 +119,7 @@ function Suggest({
         Know a good video?{' '}
         <Link
           href={here ? `/login?callbackUrl=${encodeURIComponent(here)}` : '/login'}
-          className="text-(--kys-accent) underline"
+          className="text-(--kys-guide-text) underline"
         >
           Sign in to suggest a link
         </Link>
@@ -134,7 +134,7 @@ function Suggest({
         </p>
         <button
           type="button"
-          className="mt-1 text-(--kys-accent) underline"
+          className="mt-1 text-(--kys-guide-text) underline"
           onClick={() => {
             setSent(false);
             setDraft(empty());
@@ -152,7 +152,7 @@ function Suggest({
         Know a good video?{' '}
         <button
           type="button"
-          className="text-(--kys-accent) underline"
+          className="text-(--kys-guide-text) underline"
           onClick={() => setOpen(true)}
         >
           Suggest a link
@@ -318,7 +318,7 @@ function Suggest({
         <button
           type="submit"
           disabled={sending}
-          className="rounded-md border border-(--kys-accent)/60 px-3 py-1 text-sm text-(--kys-accent) hover:bg-(--kys-accent) hover:text-(--kys-accent-ink) disabled:opacity-50"
+          className="rounded-md border border-(--kys-guide-rim) px-3 py-1 text-sm text-(--kys-guide-text) hover:bg-(--kys-guide) hover:text-(--kys-guide-ink) disabled:opacity-50"
         >
           {sending ? 'Sending…' : 'Send suggestion'}
         </button>

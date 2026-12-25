@@ -198,7 +198,7 @@ function ModWheel({
         }}
       >
         <div
-          className={`absolute inset-x-0 bottom-0 ${lane ? 'kys-wheel-lane-fill' : 'bg-(--kys-accent)/25'}`}
+          className={`absolute inset-x-0 bottom-0 ${lane ? 'kys-wheel-lane-fill' : 'bg-(--kys-accent)/40'}`}
           style={{ height: `${value * 100}%` }}
         />
         {/* A lane is playing the wheel: its colour down the wheel's edge (`f-performance-wheels`). */}
@@ -321,7 +321,7 @@ function PitchWheel({
         {/* The middle, where it rests. */}
         <div className="absolute inset-x-0 top-1/2 h-px bg-(--kys-line)" />
         <div
-          className={`absolute inset-x-0 ${lane ? 'kys-wheel-lane-fill' : 'bg-(--kys-accent)/25'}`}
+          className={`absolute inset-x-0 ${lane ? 'kys-wheel-lane-fill' : 'bg-(--kys-accent)/40'}`}
           style={
             v >= 0 ? { bottom: '50%', height: `${v * 50}%` } : { top: '50%', height: `${-v * 50}%` }
           }

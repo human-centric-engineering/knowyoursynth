@@ -20,7 +20,7 @@ import {
 import type { Focus, ItemFocus, MapCellState } from '@/components/app/synth/stores';
 import { panelCells } from '@/lib/app/synths/lib/cells';
 import { moduleOf } from '@/lib/app/synths/lib/modules';
-import { LAMP, LAMP_INK } from '@/lib/app/synths/lib/palette';
+import { LAMP_INK, MARK, MARK_INK } from '@/lib/app/synths/lib/palette';
 import { areaMap, areaOf, areaPath, rectsPath } from '@/lib/app/synths/lib/areas';
 import {
   controlMap,
@@ -32,7 +32,7 @@ import {
   jackReach,
 } from '@/lib/app/synths/lib/patch';
 import { WHEEL } from '@/lib/app/synths/lib/soundmap';
-import { knobRim, polar, valueAngle } from '@/components/app/panel/parts';
+import { MarkCircle, knobRim, polar, valueAngle } from '@/components/app/panel/parts';
 import type {
   Area,
   Control,
@@ -55,33 +55,50 @@ function AreaOutline({
   color,
   view,
   id = 'kysAreaEdge',
+  rim = false,
 }: {
   rects: ViewRect[];
   color: string;
+  /** With the dark rim a mark of the app's own has, so it reads on every face. */
+  rim?: boolean;
   view: SynthDef['view'];
   id?: string;
 }) {
   return (
     <g pointerEvents="none">
-      <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width={view.w} height={view.h}>
-        {rects.map((r, i) => (
-          <rect
-            key={i}
-            x={r.x}
-            y={r.y}
-            width={r.w}
-            height={r.h}
-            fill="none"
-            stroke="#fff"
-            strokeWidth="8"
-            strokeLinejoin="round"
-          />
-        ))}
-        {rects.map((r, i) => (
-          <rect key={`f${i}`} x={r.x} y={r.y} width={r.w} height={r.h} fill="#000" />
-        ))}
-      </mask>
-      <rect x="0" y="0" width={view.w} height={view.h} fill={color} mask={`url(#${id})`} />
+      {(rim ? [true, false] : [false]).map((under) => {
+        const edge = under ? `${id}-rim` : id;
+        return (
+          <g key={edge}>
+            <mask id={edge} maskUnits="userSpaceOnUse" x="0" y="0" width={view.w} height={view.h}>
+              {rects.map((r, i) => (
+                <rect
+                  key={i}
+                  x={r.x}
+                  y={r.y}
+                  width={r.w}
+                  height={r.h}
+                  fill="none"
+                  stroke="#fff"
+                  strokeWidth={under ? 13 : 8}
+                  strokeLinejoin="round"
+                />
+              ))}
+              {rects.map((r, i) => (
+                <rect key={`f${i}`} x={r.x} y={r.y} width={r.w} height={r.h} fill="#000" />
+              ))}
+            </mask>
+            <rect
+              x="0"
+              y="0"
+              width={view.w}
+              height={view.h}
+              fill={under ? MARK_INK : color}
+              mask={`url(#${edge})`}
+            />
+          </g>
+        );
+      })}
     </g>
   );
 }
@@ -169,7 +186,7 @@ export function AreaLayer({ def }: { def: SynthDef }) {
 }
 
 /**
- * The sections the open lesson step is about, tinted as Explain sections tints them and outlined, under the controls
+ * The sections the open lesson step is about, washed with the app's blue-green and outlined in it, under the controls
  * so they stay crisp. Nothing here takes the pointer. The lesson card stands beside them (`data-lesson-area`).
  * `quiet` while Explain sections tints every section: drawn unseen, so the card still has them to stand beside. Unseen
  * too while the tutor's walkthrough is lighting the panel.
@@ -186,7 +203,6 @@ export function LessonAreaLayer({ def, quiet: asked = false }: { def: SynthDef; 
   return (
     <g pointerEvents="none" data-testid="lesson-areas">
       {areas.map((a) => {
-        const color = moduleOf(a.module).color;
         return (
           <g key={a.id}>
             {a.rects.map((r, i) => (
@@ -198,14 +214,15 @@ export function LessonAreaLayer({ def, quiet: asked = false }: { def: SynthDef; 
                 width={r.w}
                 height={r.h}
                 rx={a.rects.length > 1 ? 0 : 8}
-                fill={color}
-                fillOpacity={quiet ? 0 : 0.2}
+                fill={MARK}
+                fillOpacity={quiet ? 0 : 0.1}
               />
             ))}
             {!quiet && (
               <AreaOutline
                 rects={a.rects}
-                color={color}
+                color={MARK}
+                rim
                 view={def.view}
                 id={`kysLessonEdge-${a.id}`}
               />
@@ -309,7 +326,7 @@ export function Locator({ def }: { def: SynthDef }) {
         <path d={frame + rectsPath(rects)} fillRule="evenodd" fill={DIM} opacity="0.62" />
         <rect ref={ref} x={box.x} y={box.y} width={box.w} height={box.h} fill="none" />
         <g className="kys-pulse">
-          <AreaOutline rects={rects} color={LAMP} view={view} id="kysFindEdge" />
+          <AreaOutline rects={rects} color={MARK} rim view={view} id="kysFindEdge" />
         </g>
       </g>
     );
@@ -334,16 +351,8 @@ export function Locator({ def }: { def: SynthDef }) {
         fill={DIM}
         opacity="0.62"
       />
-      <circle
-        ref={ref}
-        className="kys-pulse"
-        cx={p.x}
-        cy={p.y}
-        r={r}
-        fill="none"
-        stroke={LAMP}
-        strokeWidth="5"
-      />
+      <circle ref={ref} cx={p.x} cy={p.y} r={r} fill="none" />
+      <MarkCircle cx={p.x} cy={p.y} r={r} w={5} />
     </g>
   );
 }
@@ -624,9 +633,9 @@ export function LessonBadges({ def, values }: { def: SynthDef; values: ControlVa
         return (
           <g key={id} data-now={moving === id || undefined}>
             {moving === id && (
-              <circle cx={x} cy={y} r="20" fill="none" stroke={LAMP} strokeWidth="3" />
+              <circle cx={x} cy={y} r="20" fill="none" stroke={MARK} strokeWidth="3" />
             )}
-            <circle cx={x} cy={y} r="14" fill={LAMP} stroke={LAMP_INK} strokeWidth="2.5" />
+            <circle cx={x} cy={y} r="14" fill={MARK} stroke={MARK_INK} strokeWidth="2.5" />
             <text
               x={x}
               y={y + 6}
@@ -634,7 +643,7 @@ export function LessonBadges({ def, values }: { def: SynthDef; values: ControlVa
               fontSize="17"
               fontWeight="700"
               fontFamily="'JetBrains Mono', ui-monospace, monospace"
-              fill={LAMP_INK}
+              fill={MARK_INK}
             >
               {i + 1}
             </text>

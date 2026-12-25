@@ -111,7 +111,7 @@ export function FamilyToggle({
                 if (m.synthId) onSwitch(m.synthId);
                 else onBlank?.(m.slug);
               }}
-              className={`rounded-md px-2.5 py-1 text-xs font-semibold whitespace-nowrap ${on ? 'bg-(--kys-accent) text-(--kys-accent-ink)' : 'text-(--kys-muted) hover:text-(--kys-text)'}`}
+              className={`rounded-md px-2.5 py-1 text-xs font-semibold whitespace-nowrap ${on ? 'bg-(--kys-guide) text-(--kys-guide-ink)' : 'text-(--kys-muted) hover:text-(--kys-text)'}`}
             >
               {m.label}
             </button>

@@ -342,7 +342,7 @@ export function SynthPicker({
           >
             Advanced
             {changed > 0 && (
-              <span className="rounded-full bg-(--kys-accent) px-1.5 text-(--kys-accent-ink)">
+              <span className="rounded-full bg-(--kys-guide) px-1.5 text-(--kys-guide-ink)">
                 {changed}
                 <span className="sr-only"> changed</span>
               </span>
@@ -377,7 +377,7 @@ export function SynthPicker({
             {g.label && (
               <div
                 aria-hidden="true"
-                className="kys-label sticky top-0 z-10 bg-(--kys-raised) px-2.5 pt-2.5 pb-1 text-(--kys-accent)"
+                className="kys-label sticky top-0 z-10 bg-(--kys-raised) px-2.5 pt-2.5 pb-1 text-(--kys-muted)"
               >
                 {g.label}
               </div>
@@ -430,7 +430,7 @@ export function SynthPicker({
             <span aria-hidden="true" className="kys-label text-(--kys-faint)">
               {shown.maker}
             </span>
-            <span className="kys-display text-[clamp(20px,1.8vw,26px)] leading-[1.05] whitespace-nowrap text-(--kys-text) group-hover:text-(--kys-accent)">
+            <span className="kys-display text-[clamp(20px,1.8vw,26px)] leading-[1.05] whitespace-nowrap text-(--kys-text) group-hover:text-(--kys-guide-text)">
               <span className="sr-only">{caption ? 'Instrument ' : 'Synth '}</span>
               {shown.name}
             </span>
@@ -511,10 +511,10 @@ function PickerOption({
       onClick={onChoose}
       onKeyDown={onKeyDown}
       // An original listed only to show where its member sits (lineage) is muted: the box or a kind did not find it.
-      className={`flex w-full items-start gap-2.5 rounded-lg py-2 pr-2.5 text-left ${row.depth ? 'pl-8' : 'pl-2.5'} ${row.context ? 'opacity-60' : ''} ${on ? 'bg-(--kys-accent)/12' : 'hover:bg-(--kys-surface)'}`}
+      className={`flex w-full items-start gap-2.5 rounded-lg py-2 pr-2.5 text-left ${row.depth ? 'pl-8' : 'pl-2.5'} ${row.context ? 'opacity-60' : ''} ${on ? 'bg-(--kys-guide-wash)' : 'hover:bg-(--kys-surface)'}`}
     >
       <span
-        className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${on ? 'bg-(--kys-accent)' : 'bg-transparent'}`}
+        className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${on ? 'bg-(--kys-guide)' : 'bg-transparent'}`}
       />
       {!thumbs ? null : synthId !== null && !noPicture ? (
         // A picture of a page, from the app's own route: next/image would only re-encode it.
@@ -547,7 +547,7 @@ function PickerOption({
           </span>
           <span className="text-sm text-(--kys-muted)">{row.maker}</span>
           {starred && (
-            <span className="self-center text-(--kys-accent)" title="In your favourites">
+            <span className="self-center text-(--kys-guide-text)" title="In your favourites">
               <StarIcon filled />
               <span className="sr-only">(in your favourites)</span>
             </span>

@@ -28,7 +28,7 @@ export const siteWaitlistCopy: Partial<WaitlistFormCopy> = {
     <>
       We&apos;ll email you to confirm your address, then about invitations, new synths and the apps.
       You can leave at any time.{' '}
-      <Link href="/privacy" className="text-(--kys-accent) underline-offset-4 hover:underline">
+      <Link href="/privacy" className="text-(--kys-guide-text) underline-offset-4 hover:underline">
         Privacy
       </Link>
     </>

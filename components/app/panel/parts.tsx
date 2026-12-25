@@ -15,8 +15,7 @@ import {
 } from '@/components/app/synth/stores';
 import type { ItemFocus } from '@/components/app/synth/stores';
 import { MotorDisc } from '@/components/app/panel/motor-disc';
-import { moduleOf } from '@/lib/app/synths/lib/modules';
-import { LAMP as ACCENT } from '@/lib/app/synths/lib/palette';
+import { LAMP as ACCENT, MARK, MARK_INK } from '@/lib/app/synths/lib/palette';
 import { matrixClick } from '@/lib/app/synths/lib/matrix-points';
 import { formatValue, luminance } from '@/lib/app/synths/lib/patch';
 import type {
@@ -1094,6 +1093,49 @@ function Screen({ d, ctx, values }: { d: LcdDecor; ctx: PanelCtx; values: Contro
   );
 }
 
+/**
+ * The ring the app draws round a part it is pointing at (a lesson's step, the search, the tutor): blue-green with a
+ * dark rim either side, so it reads on a red, an orange and a cream face as it does on a black one.
+ */
+export function MarkCircle({
+  cx,
+  cy,
+  r,
+  w = 4,
+}: {
+  cx: number;
+  cy: number;
+  r: number;
+  w?: number;
+}) {
+  return (
+    <g className="kys-pulse" pointerEvents="none">
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke={MARK_INK} strokeWidth={w + 4} />
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke={MARK} strokeWidth={w} />
+    </g>
+  );
+}
+
+/** The same mark round a part that is not round. */
+export function MarkRect({
+  w = 4,
+  ...box
+}: {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  rx: string;
+  w?: number;
+}) {
+  return (
+    <g className="kys-pulse" pointerEvents="none">
+      <rect {...box} fill="none" stroke={MARK_INK} strokeWidth={w + 4} />
+      <rect {...box} fill="none" stroke={MARK} strokeWidth={w} />
+    </g>
+  );
+}
+
 /** What every control part takes. */
 export interface ControlPartProps<C extends Control> {
   c: C;
@@ -1131,18 +1173,7 @@ export const MenuRow = memo(function MenuRow({
   return (
     <g>
       {hl && (
-        <rect
-          className="kys-pulse"
-          x={left - 3}
-          y={c.y - c.h / 2 - 2}
-          width={c.w + 6}
-          height={c.h + 4}
-          rx="4"
-          fill="none"
-          stroke={moduleOf(c.module).color}
-          strokeWidth="4"
-          pointerEvents="none"
-        />
+        <MarkRect x={left - 3} y={c.y - c.h / 2 - 2} width={c.w + 6} height={c.h + 4} rx="4" />
       )}
       <text
         x={left + 8}
@@ -1176,8 +1207,8 @@ export const MenuRow = memo(function MenuRow({
         <path
           transform={`translate(${right - vw - 12} ${c.y})`}
           d="M5 0 L-6 -6 L-6 6 Z"
-          fill={ACCENT}
-          stroke="#0008"
+          fill={MARK}
+          stroke={MARK_INK}
           strokeWidth="1"
           pointerEvents="none"
         />
@@ -1451,7 +1482,6 @@ export const Select = memo(function Select({
     },
     [c.id]
   );
-  const col = moduleOf(c.module).color;
   // a matrix without the panel's values would read every point as off: drawn as plain buttons instead
   if (c.matrix && values)
     return (
@@ -1463,7 +1493,7 @@ export const Select = memo(function Select({
         onChange={onChange}
         values={values}
         hover={hover}
-        hl={hl ? col : null}
+        hl={hl}
       />
     );
   return (
@@ -1487,17 +1517,12 @@ export const Select = memo(function Select({
               />
             )}
             {hl && (
-              <rect
-                className="kys-pulse"
+              <MarkRect
                 x={ox - c.w / 2 - 8}
                 y={oy - c.h / 2 - 8}
                 width={c.w + 16}
                 height={c.h + 16}
                 rx="9"
-                fill="none"
-                stroke={col}
-                strokeWidth="4"
-                pointerEvents="none"
               />
             )}
             {cap ? (
@@ -1530,8 +1555,8 @@ export const Select = memo(function Select({
                 cx={ox + c.w / 2 + 5}
                 cy={oy - c.h / 2 - 5}
                 r="6"
-                fill={ACCENT}
-                stroke="#0008"
+                fill={MARK}
+                stroke={MARK_INK}
                 pointerEvents="none"
               />
             )}
@@ -1576,14 +1601,7 @@ export const Select = memo(function Select({
         );
       })}
       {c.lever && (
-        <SprungLever
-          c={c}
-          value={value}
-          ctx={ctx}
-          onChange={onChange}
-          hover={hover}
-          hl={hl ? col : null}
-        />
+        <SprungLever c={c} value={value} ctx={ctx} onChange={onChange} hover={hover} hl={hl} />
       )}
     </g>
   );
@@ -1606,7 +1624,7 @@ function MatrixPoints({
 }: ControlPartProps<SelectControl> & {
   values: ControlValues;
   hover: HoverHandlers;
-  hl: string | null;
+  hl: boolean;
 }) {
   const r = c.w / 2;
   // decided on the pick the panel draws (a lane's, while one plays it)
@@ -1624,18 +1642,7 @@ function MatrixPoints({
         const on = typeof amount === 'number' && amount !== 0;
         return (
           <g key={String(o.v)}>
-            {hl && (
-              <circle
-                className="kys-pulse"
-                cx={ox}
-                cy={oy}
-                r={r + 6}
-                fill="none"
-                stroke={hl}
-                strokeWidth="3"
-                pointerEvents="none"
-              />
-            )}
+            {hl && <MarkCircle cx={ox} cy={oy} r={r + 6} w={3} />}
             {chosen && (
               <circle
                 className="kys-blink"
@@ -1653,8 +1660,8 @@ function MatrixPoints({
                 cx={ox + r}
                 cy={oy - r}
                 r="5"
-                fill={ACCENT}
-                stroke="#0008"
+                fill={MARK}
+                stroke={MARK_INK}
                 pointerEvents="none"
               />
             )}
@@ -1718,7 +1725,7 @@ function SprungLever({
 }: Pick<ControlPartProps<SelectControl>, 'c' | 'value' | 'ctx' | 'onChange'> & {
   hover: ReturnType<typeof useHover>;
   /** The highlight's colour while the control is highlighted: the lever pulses with its lamps. */
-  hl: string | null;
+  hl: boolean;
 }) {
   const [push, setPush] = useState<-1 | 0 | 1>(0);
   if (!c.lever) return null;
@@ -1796,17 +1803,12 @@ function SprungLever({
   return (
     <g>
       {hl && (
-        <rect
-          className="kys-pulse"
+        <MarkRect
           x={h ? x - len - r - 8 : x - r - 8}
           y={h ? y - r - 8 : y - len - r - 8}
           width={h ? 2 * (len + r + 8) : 2 * (r + 8)}
           height={h ? 2 * (r + 8) : 2 * (len + r + 8)}
           rx="9"
-          fill="none"
-          stroke={hl}
-          strokeWidth="4"
-          pointerEvents="none"
         />
       )}
       {body}
@@ -2060,19 +2062,10 @@ function useKnobDrag(
 function Highlight({ c, r }: { c: Control; r: number }) {
   const on = useStore(litStore, (ids) => ids.includes(c.id));
   if (!on) return null;
-  const col = moduleOf(c.module).color;
   return (
     <g pointerEvents="none">
-      <circle cx={c.x} cy={c.y} r={r} fill={col} opacity="0.16" />
-      <circle
-        className="kys-pulse"
-        cx={c.x}
-        cy={c.y}
-        r={r}
-        fill="none"
-        stroke={col}
-        strokeWidth="4"
-      />
+      <circle cx={c.x} cy={c.y} r={r} fill={MARK} opacity="0.16" />
+      <MarkCircle cx={c.x} cy={c.y} r={r} />
     </g>
   );
 }
@@ -2922,8 +2915,8 @@ export const Knob = memo(function Knob({
       <path
         transform={`translate(${gx} ${gy}) rotate(${ta})`}
         d="M0 5 L7 -8 L-7 -8 Z"
-        fill={ACCENT}
-        stroke="#0008"
+        fill={MARK}
+        stroke={MARK_INK}
         strokeWidth="1"
         pointerEvents="none"
       />
@@ -3392,8 +3385,8 @@ export const Switch = memo(function Switch({
         cx={vert ? x + w / 2 + 9 : x + f * w}
         cy={vert ? y + f * h : y - h / 2 - 9}
         r="5"
-        fill={ACCENT}
-        stroke="#0008"
+        fill={MARK}
+        stroke={MARK_INK}
         pointerEvents="none"
       />
     );
@@ -3403,8 +3396,8 @@ export const Switch = memo(function Switch({
         cx={x + w / 2 + 6}
         cy={y - h / 2 - 6}
         r="5"
-        fill={ACCENT}
-        stroke="#0008"
+        fill={MARK}
+        stroke={MARK_INK}
         pointerEvents="none"
       />
     );
@@ -3595,8 +3588,8 @@ export const Fader = memo(function Fader({
       <path
         transform={`translate(${c.x - 20} ${gy})`}
         d="M5 0 L-8 -7 L-8 7 Z"
-        fill={ACCENT}
-        stroke="#0008"
+        fill={MARK}
+        stroke={MARK_INK}
         strokeWidth="1"
         pointerEvents="none"
       />
@@ -3604,8 +3597,8 @@ export const Fader = memo(function Fader({
       <path
         transform={`translate(${gx} ${c.y + 20})`}
         d="M0 -5 L-7 8 L7 8 Z"
-        fill={ACCENT}
-        stroke="#0008"
+        fill={MARK}
+        stroke={MARK_INK}
         strokeWidth="1"
         pointerEvents="none"
       />
@@ -3784,11 +3777,10 @@ function FaderHighlight({
 }) {
   const on = useStore(litStore, (ids) => ids.includes(c.id));
   if (!on) return null;
-  const col = moduleOf(c.module).color;
   return (
     <g pointerEvents="none">
-      <rect {...r} rx="16" fill={col} opacity="0.16" />
-      <rect {...r} rx="16" className="kys-pulse" fill="none" stroke={col} strokeWidth="4" />
+      <rect {...r} rx="16" fill={MARK} opacity="0.16" />
+      <MarkRect {...r} rx="16" />
     </g>
   );
 }
@@ -3858,18 +3850,7 @@ export const Jack = memo(function Jack({
           ctx={ctx}
         />
       )}
-      {hl && (
-        <circle
-          className="kys-pulse"
-          cx={j.x}
-          cy={j.y}
-          r={r * 1.7}
-          fill="none"
-          stroke="#ff5d8f"
-          strokeWidth="4"
-          pointerEvents="none"
-        />
-      )}
+      {hl && <MarkCircle cx={j.x} cy={j.y} r={r * 1.7} />}
       {ctx.outline ? (
         <g stroke={INK} fill={PAPER} strokeWidth="1.8">
           <polygon points={hex} />
@@ -3919,18 +3900,7 @@ export const Jack = memo(function Jack({
           <circle cx={j.x} cy={j.y} r={r * 0.46} fill="#050505" />
         </g>
       )}
-      {pending && (
-        <circle
-          className="kys-pulse"
-          cx={j.x}
-          cy={j.y}
-          r={r * 1.45}
-          fill="none"
-          stroke="#fff"
-          strokeWidth="3"
-          pointerEvents="none"
-        />
-      )}
+      {pending && <MarkCircle cx={j.x} cy={j.y} r={r * 1.45} w={3} />}
       <circle
         cx={j.x}
         cy={j.y}
@@ -4432,8 +4402,8 @@ export const Joystick = memo(function Joystick({
         cx={c.x + num(target) * reach}
         cy={c.y - y * reach}
         r="6"
-        fill={ACCENT}
-        stroke="#0008"
+        fill={MARK}
+        stroke={MARK_INK}
         pointerEvents="none"
       />
     ) : null;
@@ -4706,18 +4676,7 @@ export function Matrix({
     if (!lit.includes(r)) return;
     m.cols.forEach((cId, j) => {
       if (lit.includes(cId))
-        rings.push(
-          <circle
-            key={`h${i},${j}`}
-            className="kys-pulse"
-            cx={hx(j)}
-            cy={hy(i)}
-            r={P * 0.55}
-            fill="none"
-            stroke="#ff5d8f"
-            strokeWidth="3.5"
-          />
-        );
+        rings.push(<MarkCircle key={`h${i},${j}`} cx={hx(j)} cy={hy(i)} r={P * 0.55} w={3.5} />);
     });
   });
   const legends = [
@@ -4798,17 +4757,13 @@ function MatrixLegend({ j, w, h, on }: { j: JackDef; w: number; h: number; on: b
   return (
     <g>
       {on && (
-        <rect
-          className="kys-pulse"
+        <MarkRect
           x={j.x - w / 2 - 3}
           y={j.y - h / 2 - 3}
           width={w + 6}
           height={h + 6}
           rx="5"
-          fill="none"
-          stroke="#ff5d8f"
-          strokeWidth="3"
-          pointerEvents="none"
+          w={3}
         />
       )}
       <rect

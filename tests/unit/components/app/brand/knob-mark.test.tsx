@@ -2,7 +2,8 @@
 
 /**
  * The knob mark (t-395): decorative, ten marks round the dial in the text
- * colour, and the pointer plus the eleventh mark in the consumer accent.
+ * colour, and the pointer plus the eleventh mark in the blue-green
+ * of what the app points at.
  *
  * @see components/app/brand/knob-mark.tsx
  */
@@ -33,7 +34,7 @@ describe('KnobMark', () => {
     expect(accented).toHaveLength(2);
     for (const line of accented) {
       expect(line.getAttribute('transform')).toBe('rotate(135 50 50)');
-      expect(line.getAttribute('style')).toContain('var(--kys-accent, var(--color-primary))');
+      expect(line.getAttribute('style')).toContain('var(--kys-guide-text, var(--color-primary))');
     }
   });
 

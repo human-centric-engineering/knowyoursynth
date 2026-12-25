@@ -814,7 +814,7 @@ export function HarmonicsStrip({
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <p className="kys-label text-(--kys-muted)">The sound this patch makes</p>
           <span
-            className={`flex items-center gap-1.5 rounded-full border px-2 py-0.5 ${live ? 'border-(--kys-accent)/60 text-(--kys-accent)' : 'border-(--kys-line) text-(--kys-faint)'}`}
+            className={`flex items-center gap-1.5 rounded-full border px-2 py-0.5 ${live ? 'border-(--kys-accent) text-(--kys-accent-text)' : 'border-(--kys-line) text-(--kys-faint)'}`}
           >
             <span
               aria-hidden="true"
@@ -836,7 +836,7 @@ export function HarmonicsStrip({
           <button
             type="button"
             onClick={onExpand}
-            className="kys-label text-(--kys-accent) underline-offset-2 hover:underline"
+            className="kys-label text-(--kys-guide-text) underline-offset-2 hover:underline"
           >
             Big view ›
           </button>
@@ -958,7 +958,7 @@ function Help({ label, open, onClick }: { label: string; open: boolean; onClick:
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] leading-none font-semibold ${open ? 'border-(--kys-accent) bg-(--kys-accent) text-(--kys-accent-ink)' : 'border-(--kys-line) bg-(--kys-surface) text-(--kys-faint) hover:text-(--kys-text)'}`}
+      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] leading-none font-semibold ${open ? 'border-(--kys-guide-rim) bg-(--kys-guide) text-(--kys-guide-ink)' : 'border-(--kys-line) bg-(--kys-surface) text-(--kys-faint) hover:text-(--kys-text)'}`}
     >
       ?
     </button>
@@ -1158,7 +1158,7 @@ export function ScopeDialog({
           <header className="shrink-0 border-b border-(--kys-line) px-4 py-2.5 sm:px-6">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <p className="kys-label text-(--kys-accent)">
+                <p className="kys-label text-(--kys-muted)">
                   Oscilloscope · {def.maker} {def.name}
                 </p>
                 <div className="mt-0.5 flex items-center gap-2">
@@ -1236,7 +1236,7 @@ export function ScopeDialog({
                   <button
                     type="button"
                     onClick={() => (playing ? onStop() : onPlay(phrase))}
-                    className={`rounded-md border px-2.5 py-1 text-xs font-semibold ${playing ? 'border-(--kys-accent) bg-(--kys-accent) text-(--kys-accent-ink)' : 'border-(--kys-line) bg-(--kys-surface) text-(--kys-text) hover:border-(--kys-muted)'}`}
+                    className={`rounded-md border px-2.5 py-1 text-xs font-semibold ${playing ? 'border-(--kys-play-rim) bg-(--kys-play) text-(--kys-play-ink)' : 'border-(--kys-line) bg-(--kys-surface) text-(--kys-text) hover:border-(--kys-muted)'}`}
                   >
                     {playing ? '■ Stop' : '▶ Play'}
                   </button>
