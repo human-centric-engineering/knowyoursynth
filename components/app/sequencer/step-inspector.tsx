@@ -7,7 +7,7 @@
  * (`compact`, `f-sequencer-tray` t-459) it is three lines, no taller than the keys, the lanes' row and the tools beside
  * it: the notes are chosen at the end of the head, and what belongs to the note comes before what belongs to the step.
  * - The head: the step, and its On / Accent / Slide.
- * - What belongs to the step: ratchet, chance and condition.
+ * - What belongs to the step: repeats (a ratchet, `Step.ratchet`), chance and condition.
  * - Its notes: a chip per note of the chord (and one to add a note), with one row of encoders (pitch, gate, velocity,
  *   nudge) for the chip chosen, since a chord's notes are not always struck or let go together. A rest has no notes,
  *   and says so in the same space.
@@ -132,7 +132,7 @@ export function StepInspector({
   const whole = (
     <div className="kys-seq-inspect-row">
       <Encoder
-        label="Ratchet"
+        label="Repeats"
         value={step.ratchet ?? 1}
         min={1}
         max={MAX_RATCHET}

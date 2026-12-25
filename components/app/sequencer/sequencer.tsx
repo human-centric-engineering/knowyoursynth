@@ -130,7 +130,7 @@ export const PAGE = 16;
 export const SEQ_HELP: readonly (readonly [string, string])[] = [
   [
     'Step keys',
-    'Press a key to choose its step; press it again to turn it on or off. Its lamp is lit when it is on. A bar at its foot is an accent, › a slide, ×3 a ratchet and 60% its chance. From the keyboard: the arrows move along, Up and Down move its notes a semitone, Enter or Space turns it on or off, Delete makes it a rest.',
+    'Press a key to choose its step; press it again to turn it on or off. Its lamp is lit when it is on. A bar at its foot is an accent, › a slide, ×3 how many times it repeats and 60% its chance; + is more than the key has room for, all of it in the step inspector. From the keyboard: the arrows move along, Up and Down move its notes a semitone, Enter or Space turns it on or off, Delete makes it a rest.',
   ],
   [
     'Pages',
@@ -185,7 +185,7 @@ export const SEQ_HELP: readonly (readonly [string, string])[] = [
   ],
   [
     'Step inspector',
-    'The chosen step: on, accent, slide, ratchet, chance and condition, and each note’s pitch, gate, velocity and nudge.',
+    'The chosen step: on, accent, slide, repeats, chance and condition, and each note’s pitch, gate, velocity and nudge.',
   ],
   [
     'Keys',
@@ -197,7 +197,7 @@ export const SEQ_HELP: readonly (readonly [string, string])[] = [
   ],
   [
     'Arp',
-    'The steps that play keep the rhythm, gate, accent, ratchet and chance; the notes come from the keys held, in the order and over the octaves chosen. A key pressed with the pattern stopped starts it, and letting go stops it, unless Hold is on.',
+    'The steps that play keep the rhythm, gate, accent, repeats and chance; the notes come from the keys held, in the order and over the octaves chosen. A key pressed with the pattern stopped starts it, and letting go stops it, unless Hold is on.',
   ],
   [
     'Mod lanes',
@@ -239,13 +239,47 @@ function keyLabel(s: Step, i: number, here: boolean): string {
     here && 'playing now',
     s.accent && 'accent',
     s.slide && 'slide',
-    s.ratchet && s.ratchet > 1 && `ratchet ${s.ratchet}`,
+    s.ratchet && s.ratchet > 1 && `repeats ${s.ratchet}`,
     s.probability !== undefined &&
       s.probability < 1 &&
       `${Math.round(s.probability * 100)}% chance`,
     s.condition && conditionMark(s.condition),
   ].filter(Boolean);
   return `Step ${i + 1}: ${what}${extras.length ? `, ${extras.join(', ')}` : ''}`;
+}
+
+/** How many characters a key's line of marks takes at its narrowest from 1280 px up; the gap between two is half of one. */
+const MARK_ROOM = 6;
+/** And from 1024 px, where what is past it gives way to the `+` (`data-tight`). */
+const TIGHT_ROOM = 3.5;
+
+/**
+ * What stands on a key's last line, each mark whole: those that fit, whether any are left out, and whether a narrower
+ * key has room for the first only. A slide stands by the note, unless a chord's count is there.
+ */
+export function lineOfMarks(s: Step): {
+  marks: [mark: string, text: string][];
+  more: boolean;
+  tight: boolean;
+} {
+  const all: [string, string][] = [];
+  if (s.slide && s.notes.length > 1) all.push(['slide', '›']);
+  if (s.ratchet && s.ratchet > 1) all.push(['ratchet', `×${s.ratchet}`]);
+  if (s.probability !== undefined && s.probability < 1)
+    all.push(['chance', `${Math.round(s.probability * 100)}%`]);
+  const condition = conditionMark(s.condition);
+  if (condition) all.push(['condition', condition]);
+  let room = MARK_ROOM;
+  const fits = all.findIndex(([, text], k) => {
+    // The `+` that says there is more needs its own place, unless this is the last.
+    const over = text.length + (k < all.length - 1 ? 1.5 : 0) > room;
+    room -= text.length + 0.5;
+    return over;
+  });
+  const marks = fits < 0 ? all : all.slice(0, fits);
+  const more = fits >= 0;
+  const long = marks.reduce((n, [, text]) => n + text.length + 0.5, more ? 1 : -0.5);
+  return { marks, more, tight: marks.length > 1 && long > TIGHT_ROOM };
 }
 
 export function Sequencer({
@@ -825,6 +859,7 @@ export function Sequencer({
         const plays = s.on && s.notes.length > 0;
         const here = at !== null && at.part === editing && at.step === i;
         const n = s.notes[0];
+        const { marks, more, tight } = lineOfMarks(s);
         return (
           <button
             key={k}
@@ -864,16 +899,15 @@ export function Sequencer({
             <span className="kys-seq-key-note" aria-hidden="true">
               {n ? noteName(n.note) : '·'}
               {s.notes.length > 1 && <sup>+{s.notes.length - 1}</sup>}
+              {s.slide && s.notes.length < 2 && <span data-mark="slide">›</span>}
             </span>
-            <span className="kys-seq-key-marks" aria-hidden="true">
-              {s.slide && <span data-mark="slide">›</span>}
-              {s.ratchet && s.ratchet > 1 && <span data-mark="ratchet">×{s.ratchet}</span>}
-              {s.probability !== undefined && s.probability < 1 && (
-                <span data-mark="chance">{Math.round(s.probability * 100)}%</span>
-              )}
-              {conditionMark(s.condition) && (
-                <span data-mark="condition">{conditionMark(s.condition)}</span>
-              )}
+            <span className="kys-seq-key-marks" data-tight={tight || undefined} aria-hidden="true">
+              {marks.map(([mark, text]) => (
+                <span key={mark} data-mark={mark}>
+                  {text}
+                </span>
+              ))}
+              {more && <span data-mark="more">+</span>}
             </span>
             {s.accent && <span className="kys-seq-key-accent" data-mark="accent" aria-hidden />}
           </button>

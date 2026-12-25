@@ -64,6 +64,8 @@ export const FRAME = {
   under: 40,
   /** Under it with the lesson's strip open: the tab is in the strip then. */
   underLesson: 14,
+  /** Under a panel at its smallest that scrolls, and stands clear of the tab: it hangs beside the panel then. */
+  underSpare: 10,
 } as const;
 
 /** The lesson's strip at the top of the deck, in px, in a window over 820 px high; under that it is less. */
@@ -93,6 +95,14 @@ export function roomIn(window: Size, deck: number, sides = 0): Size {
 /** The lesson card's width in a window, as `--kys-card-w` in `player-frame.css` has it. */
 export const cardWidth = (window: number): number =>
   Math.min(CARD.w, Math.max(CARD.least, window * CARD.share));
+
+/** Whether a panel `drawn` px wide, in the middle of its room, ends short of the lesson's tab at the stage's right. */
+function clearOfTab(room: HTMLElement, drawn: number): boolean {
+  const tab = room.closest('.kys-framed')?.querySelector('.kys-design-tab');
+  if (!tab) return true;
+  const r = room.getBoundingClientRect();
+  return (r.left + r.right + drawn) / 2 + 6 <= tab.getBoundingClientRect().left;
+}
 
 export interface Box extends Size {
   x: number;
@@ -144,6 +154,10 @@ export function lessonPlaces(
  * element, not in state, so a drawer opening or the window being dragged does not render the page. `on` is false where
  * there is no frame (under 1024 px), which clears it. `mount` changes when the room is put on the page again.
  *
+ * A panel that has to scroll and stands clear of the lesson's tab is marked `data-spare`, and the stylesheet gives it most
+ * of the foot of the stage, if nothing else hangs there. It shows more of itself for it, and is drawn no bigger. The
+ * mark goes by the room there would be without it, so giving the room does not take the mark away.
+ *
  * It also keeps `--kys-panel-inset` there (`panelInset`), for what is docked beside the panel; `scale` is the zoom.
  */
 export function useFitPanel(
@@ -163,11 +177,17 @@ export function useFitPanel(
     const fit = () => {
       // Not laid out (hidden, or a test's page): the stylesheet's own answer stands.
       if (!room.clientWidth || !room.clientHeight) return;
-      const { width, whole } = panelFit(
-        { w: room.clientWidth, h: room.clientHeight },
-        { w, h },
-        min
-      );
+      const size = { w: room.clientWidth, h: room.clientHeight };
+      const foot = room.parentElement
+        ? Number.parseFloat(getComputedStyle(room.parentElement).paddingBottom)
+        : NaN;
+      const lent = foot === FRAME.underSpare ? FRAME.under - FRAME.underSpare : 0;
+      const usual = panelFit({ w: size.w, h: size.h - lent }, { w, h }, min);
+      const spare = !usual.whole && usual.width <= size.w && clearOfTab(room, usual.width * scale);
+      room.toggleAttribute('data-spare', spare);
+      const { width, whole } = spare
+        ? { width: usual.width, whole: (usual.width * h) / w <= size.h - 2 * STRIP_H + 1 }
+        : usual;
       const next = `${width}px`;
       if (next !== last) room.style.setProperty('--kys-panel-w', next);
       last = next;
@@ -179,6 +199,7 @@ export function useFitPanel(
     };
     fit();
     // The room's size comes from the frame, never from what is in it, so writing here cannot start a loop.
+    // The one thing written here that changes it is the foot, which is taken off again before the sum.
     const ro = new ResizeObserver(fit);
     ro.observe(room);
     return () => {
@@ -186,6 +207,7 @@ export function useFitPanel(
       room.style.removeProperty('--kys-panel-w');
       room.style.removeProperty('--kys-panel-inset');
       room.removeAttribute('data-overflows');
+      room.removeAttribute('data-spare');
     };
   }, [w, h, min, on, mount, scale]);
   return ref;

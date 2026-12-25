@@ -448,7 +448,7 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
       'On',
       'Accent',
       'Slide',
-      'Ratchet',
+      'Repeats',
       'Chance',
       /^Note \d+ of the step: /,
       'Add a note to the chord',

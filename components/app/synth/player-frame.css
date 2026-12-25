@@ -327,6 +327,21 @@
   .kys-framed .kys-player-stage[data-lesson] .kys-stage-notes {
     margin-right: 0;
   }
+  /* A panel that scrolls for want of height, and stands clear of the lesson's tab (`useFitPanel`), has the foot of the
+     stage too, unless something hangs in it: a drawer's edge, the unplug key, a view's legend, a note, a lesson's card. */
+  .kys-framed:not([data-tour])
+    .kys-player-stage:not([data-lesson], [data-left], [data-right]):has(
+      > .kys-room[data-spare]
+    ):not(
+      :has(
+        .kys-panel-key,
+        .kys-stage-legend > *,
+        .kys-stage-notes > *,
+        .kys-card:not([data-detached])
+      )
+    ) {
+    padding-bottom: 10px;
+  }
   /* The ring round what a step moves is as wide on the screen whatever size the panel is drawn at. Not the thin ones,
      round a matrix's holes. */
   .kys-framed .kys-pulse:not([data-thin]) > :is(.kys-mark-rim, .kys-mark-line) {
@@ -929,6 +944,12 @@
     color: var(--kys-text);
     background: var(--kys-stage-hi);
     box-shadow: 0 -8px 18px -10px var(--kys-shadow);
+  }
+  /* In the narrowest windows it stands at the deck's edge, clear of a panel at its smallest. */
+  @media (max-width: 1320px) {
+    .kys-framed .kys-dock .kys-design:not([data-open]) .kys-design-tab {
+      right: 10px;
+    }
   }
   /* The pointer near: it rises a little, as a drawer's handle invites a pull. Its foot stays on the deck. */
   .kys-dock[data-near] .kys-design:not([data-open]) .kys-design-tab {

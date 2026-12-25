@@ -178,7 +178,9 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   what the frame leaves between the header and the deck; the panel, its two strips included, takes the largest size
   that fits whole in it, never narrower than `MIN_PANEL` (700 px). Where that does not fit, it stays at 700 and
   scrolls in its own space, its strips, the header and the deck staying put. A tall panel with few controls
-  (`smallestPanel`: under 30 of them, and nearly square, such as the Dark Energy) reads well smaller and may go down to 440. `useFitPanel` watches the room and writes
+  (`smallestPanel`: under 30 of them, and nearly square, such as the Dark Energy) reads well smaller and may go down to 440.
+  A panel that scrolls and ends short of the lesson's tab, which hangs in the stage's foot, has 30 px of that foot too
+  (`data-spare`), unless a drawer, a lesson's card, the unplug key, a view's legend or a note is there. It is drawn no bigger for it. `useFitPanel` watches the room and writes
   `--kys-panel-w` on it, without a render; `panelFrameStyle` and `panelRailStyle` multiply that by the zoom, so Zoom
   works from the fitted size. **Anything that wants room takes it by its own place in the frame and does nothing
   else**: a tray by its height in the deck, a drawer by the padding it puts on the stage (`data-left`,

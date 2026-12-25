@@ -2548,19 +2548,34 @@ svg .kys-hit:focus-visible {
   font-size: 12px;
   color: var(--key-mark);
 }
+.kys-seq-key-note [data-mark='slide'] {
+  margin-left: 1px;
+  color: var(--key-mark);
+}
+/* Each mark is whole or not there: one with no room on a very narrow key wraps out of the line. */
 .kys-seq-key-marks {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 3px;
   max-width: 100%;
-  min-height: 12px;
+  height: 12px;
   font-family: var(--kys-face-value);
   font-size: 12px;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.05em;
   color: var(--key-mark);
   white-space: nowrap;
   overflow: hidden;
+}
+/* On the narrowest keys the first stands for the rest, with a + after it. */
+@media (min-width: 701px) and (max-width: 860px), (min-width: 1024px) and (max-width: 1180px) {
+  .kys-seq-key-marks[data-tight] > :not(:first-child) {
+    display: none;
+  }
+  .kys-seq-key-marks[data-tight]::after {
+    content: '+';
+  }
 }
 .kys-seq-key-accent {
   position: absolute;

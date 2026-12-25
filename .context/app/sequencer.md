@@ -202,8 +202,9 @@ sheet at half height, with the panel live above it; there an open toggle on the 
 **In the rack it shares the screen with the panel** (`f-sequencer-tray` t-459). The point is to see the step and the knob
 it moves together, so every row is as low as it can be worked at: 262 px in all, 299 with a lane open. At 1440 by 900
 the Model D, the CRAVE and the Easel are whole over it; at 1280 by 720 a panel is at its 700 px least and scrolls in its
-own space, 79% of the Model D and 56% of the CRAVE showing. A row made taller comes off the panel, and
-`rack-on-screen.test.ts` adds them up. From the top:
+own space, 79% of the Model D and 56% of the CRAVE showing, and 30 px more where it has the foot of the stage
+([`synth-page.md`](./synth-page.md#the-player)). A row made taller comes off the panel, and `rack-on-screen.test.ts`
+adds them up. From the top:
 
 1. **The faceplate** (`RackPlate`): Fill, Loop and Ride the wheel, the patterns' tools, what plays along, the help, the
    Run lamp and the power switch.
@@ -223,7 +224,9 @@ own space, 79% of the Model D and 56% of the CRAVE showing. A row made taller co
 - **The open lane's control is ringed on the panel** (`laneStore`, `LaneLayer`), in the blue-green the app points with,
   tagged with the step being read, and on a knob with a tick at what that step sets. It is brought into view as the lane
   opens, unless a lesson is being followed, whose step keeps the panel where it is. The chosen step's column is marked
-  in the lane.
+  in the lane. The step being read is the chosen one, or the cell under the pointer or with focus while it is. Pointing
+  at a cell, or drawing on it, does not choose its step: that is where notes played go, so a lane drawn between two
+  recorded notes would move them.
 - **With a lesson.** Opening the sequencer puts the Learn sound design strip away and leaves the lesson's card beside
   the panel, so the lesson goes on by its Back and Next. Opening the strip again brings the keys back in the
   sequencer's place.
@@ -280,8 +283,10 @@ order. The keys redraw only when the step changes.
 - **Step keys**, sixteen to a page, with a page button for each sixteen past the first, over the keys (t-282). Each state of a step is
   a mark as well as a colour (`data-mark`, the `SeqParts` board, `f-sequencer-tray` t-460), and is in the key's name:
   **off** is a sunk key with its lamp a ring, a rest or a step that keeps its notes; **on** a raised key with its lamp lit;
-  **playing now** the whole key in amber with a pointer over it; **accent** a bar at the foot; **slide** ›; a **ratchet**
-  ×3; a **chance** 60%; and a condition its short form (1:2, Fill).
+  **playing now** the whole key in amber with a pointer over it; **accent** a bar at the foot; **slide** ›
+  after the note; **repeats** ×3; a **chance** 60%; and a condition its short form (1:2, Fill). The last three share the
+  key's last line, each whole or not there: `lineOfMarks` puts a + for what has no room, and the narrowest keys show the
+  first and a +. The key's name and the step inspector have them all. (Repeats is `Step.ratchet` in the pattern.)
 - **Following the playhead (t-87).** While the part on show plays, the keys and the mod lanes show the page the
   playhead is on. Only the page on show turns: the chosen step stays where it is, so notes played in (piano, computer
   keyboard, MIDI) and the step tools still land on the step the player picked, even while it is off the page. With it
@@ -301,7 +306,7 @@ order. The keys redraw only when the step changes.
   900px wide (a container query, not the screen's width) the tools' words give way to their icons. Copy step, Copy page, Paste and
   Clear are behind **Edit**, a menu that opens upward and closes on a choice, Escape or a press outside it. Each tool
   works on the part being edited.
-- **The step inspector.** On, accent and slide, then ratchet, chance and condition, then a chip per note of the
+- **The step inspector.** On, accent and slide, then repeats, chance and condition, then a chip per note of the
   chord and the chosen note's pitch, gate, velocity and nudge. It is the same height for every step, and beside the
   steps no taller than what it holds; its cells share out each line's width. A velocity the note does not set shows the default, dimmed.
   **Add note** / **Add to chord** adds up to six notes.

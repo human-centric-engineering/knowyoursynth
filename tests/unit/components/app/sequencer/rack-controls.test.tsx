@@ -149,7 +149,7 @@ const ALWAYS: readonly Listed[] = [
   ['button', 'On'],
   ['button', 'Accent'],
   ['button', 'Slide'],
-  ['slider', /^(Ratchet|Repeats)$/],
+  ['slider', 'Repeats'],
   ['slider', 'Chance'],
   ['combobox', 'Condition'],
   ['button', 'Note 1 of the step: C2'],

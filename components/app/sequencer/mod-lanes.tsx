@@ -482,8 +482,10 @@ function Lane({
     e.stopPropagation();
   };
 
-  // What the readout reads: the cell under the pointer or with focus, else (in the rack) the step chosen above.
-  const readAt = shownAt ?? chosen ?? null;
+  // What the readout reads: the cell under the pointer or with focus, else (in the rack) the step chosen above. A cell
+  // that went as the page turned is not under the pointer any more.
+  const pointed = shownAt !== null && shownAt >= first && shownAt < first + count ? shownAt : null;
+  const readAt = pointed ?? chosen ?? null;
   const shownValue = readAt !== null ? valueOf(readAt) : undefined;
   const readout =
     readAt === null || !c
@@ -492,10 +494,13 @@ function Lane({
   // The panel rings the control the lane moves, and marks on it what that step sets.
   const marks = chosen !== undefined && !!c && !own;
   useEffect(() => {
-    if (!marks || readAt === null) return undefined;
-    laneStore.set({ id, step: readAt, value: shownValue });
-    return () => laneStore.set((now) => (now?.id === id ? null : now));
+    if (marks && readAt !== null) laneStore.set({ id, step: readAt, value: shownValue });
   }, [marks, id, readAt, shownValue]);
+  // Taken away only as the lane goes: the page reads whose lane it is, and a gap between two steps would render it.
+  useEffect(() => {
+    if (!marks) return undefined;
+    return () => laneStore.set((now) => (now?.id === id ? null : now));
+  }, [marks, id]);
   const restPos = c && restValue !== undefined ? lanePos(c, restValue) : null;
 
   return (
