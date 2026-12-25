@@ -27,7 +27,7 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
 | `components/app/synth/face-roles.ts`      | The player's colour roles in a faceplate's colours, for the strip and the lesson card's header                |
 | `components/app/synth/player-tools.tsx`   | The panel settings on the foot strip, the strips' menus, and the small screen's bar toggles                   |
 | `components/app/synth/pattern-picker.tsx` | The sequencer's pattern picker (its Pattern readout), and `use-ranked-patterns.ts`, the library ranked for it |
-| `components/app/synth/drawers.tsx`        | The tutor's drawer, sliding over the panel from `lg` up                                                       |
+| `components/app/synth/drawers.tsx`        | The library's and the tutor's drawers, and the switch the tutor shares with the lesson card                   |
 | `components/app/synth/lesson-card.tsx`    | The card beside the panel from `lg` up: lesson or inspector                                                   |
 | `components/app/synth/routing-view.tsx`   | The back of the panel: how the synth's parts are wired, the live path lit                                     |
 | `components/app/synth/engine.ts`          | One audio engine for the visit                                                                                |
@@ -569,7 +569,17 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   the tutor's drawer (t-202) while the panel takes the room back. Its grip at the bottom right sizes it, by pointer or
   the arrow keys, down to 280×180, lifting it off (t-203). "Put the card back beside the panel" docks it on the side it
   was (`kys.cardSide`), with the width it was given kept (`--kys-card-set`) as far as the panel keeps its 700 px. Docked,
-  ⇆ sends it to the other side. With the tutor's drawer open it stands between the panel and the drawer.
+  ⇆ sends it to the other side. With the tutor's drawer open it stands between the panel and the drawer, where there is
+  room for both (below).
+- **The card and the tutor share one place in a window with no room for both** (`f-player-drawers` t-462). Side by side,
+  they leave the panel less than its smallest under about 1564 px (`bothFrom` in `panel-fit.ts`), so there the one asked
+  for last is in front and the other is kept behind it, `hidden`: a lesson keeps its step, the tutor its conversation
+  and what was being typed. A switch at the head of each (`BesideSwitch`, "Lesson" or "Inspector", and "Tutor") turns
+  one over to the other, and focus goes with it. Ask the tutor and a walkthrough bring the tutor forward; a chapter, a
+  step and Inspect bring the card; closing one shows the other. A lesson the tutor opens itself leaves the tutor in
+  front, as its answer is still being read. The rings of the lesson's step stay on the panel behind the tutor. A card
+  lifted off the panel shares nothing. The room is the same whichever is in front (`data-shares`), so the panel does
+  not change size as they turn.
 - **What a step asks for is always in view.** Where the panel is at its smallest, or zoomed, and scrolls in its own
   space, `revealInScroller` brings the step's controls into it as the lesson opens, on each step, as each move is made
   (`moveStore`), and when their line in the card is pointed at or focused.

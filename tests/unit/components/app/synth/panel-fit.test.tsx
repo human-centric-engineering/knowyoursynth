@@ -13,13 +13,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
 import {
   CARD,
+  DRAWER,
   FRAME,
   MIN_PANEL,
   MIN_SMALL_PANEL,
   STRIP_H,
+  bothFrom,
   lessonPlaces,
   panelFit,
   panelInset,
+  roomBesideBoth,
   roomIn,
   smallestPanel,
   useFitPanel,
@@ -284,5 +287,28 @@ describe('useFitPanel', () => {
     rerender(<Room on={false} />);
     expect(width()).toBe('');
     expect(resized).toBeNull();
+  });
+});
+
+describe('the tutor and a lesson beside the panel', () => {
+  it('share a place on a laptop, where the panel would be drawn under its smallest', () => {
+    expect(roomBesideBoth(1440)).toBeLessThan(MIN_PANEL);
+    expect(bothFrom(MIN_PANEL)).toBeGreaterThan(1440);
+  });
+
+  it('stand side by side from the first window that leaves the panel its smallest', () => {
+    for (const min of [MIN_PANEL, MIN_SMALL_PANEL]) {
+      const from = bothFrom(min);
+      expect(roomBesideBoth(from)).toBeGreaterThanOrEqual(min);
+      expect(roomBesideBoth(from - 1)).toBeLessThan(min);
+    }
+    expect(bothFrom(MIN_PANEL)).toBeLessThanOrEqual(1600);
+  });
+
+  it('takes the drawer’s width from the stylesheet', () => {
+    const css = readFileSync(join(process.cwd(), 'components/app/synth/player-frame.css'), 'utf8');
+    expect(css).toContain(
+      `padding-right: calc(clamp(${DRAWER.least}px, ${DRAWER.share * 100}vw, ${DRAWER.w}px) + ${DRAWER.margins}px)`
+    );
   });
 });

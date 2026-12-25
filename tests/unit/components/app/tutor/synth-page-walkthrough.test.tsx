@@ -31,7 +31,7 @@ import type { CatalogueSound, SynthDetail } from '@/lib/app/catalogue/read';
 import type { CablePair, ControlValues } from '@/lib/app/synths/contract';
 import { panelContext } from '@/tests/helpers/tutor';
 import { storeSound } from '@/tests/helpers/synth-session';
-import { openSide, tallScreen } from '@/tests/helpers/synth-side';
+import { openSide, tallScreen, wideScreen } from '@/tests/helpers/synth-side';
 
 const { router, engine, api } = vi.hoisted(() => ({
   router: { push: vi.fn(), replace: vi.fn() },
@@ -296,14 +296,17 @@ describe('a walkthrough', () => {
     press('CUTOFF FREQUENCY');
 
     expect(focusStore.get()).toMatchObject({ kind: 'control', id: 'filter.cutoff' });
-    expect(screen.getByRole('button', { name: 'Inspector' })).toHaveAttribute(
-      'aria-pressed',
-      'true'
-    );
+    expect(screen.getByTestId('lesson-card')).toBeVisible();
+    // It stands in front of the tutor here, with no room for both, and the walkthrough keeps the light behind it.
     expect(litStore.get()).toEqual(['filter.cutoff']);
+    const beside = screen.getByRole('group', { name: 'Beside the panel' });
+    expect(within(beside).getByRole('button', { name: 'Inspector', pressed: true })).toBeTruthy();
+    fireEvent.click(within(beside).getByRole('button', { name: 'Tutor' }));
+    expect(within(card()).getByText('2 / 3')).toBeTruthy();
   });
 
   it('opens the Inspector beside the panel, on the side the visitor keeps it on, with the tutor open (t-457)', async () => {
+    wideScreen();
     page();
     await ask();
     press('Next');
@@ -393,6 +396,7 @@ describe('who has the light', () => {
     expect(noCard()).toBeNull();
     await waitFor(() => expect(litStore.get()).toEqual(['filter.emphasis']));
 
+    openSide('Tutor');
     press('Show on the panel', tutor());
     expect(card()).toBeTruthy();
     act(() => findStore.set({ kind: 'control', id: 'osc1.wave' }));
@@ -499,7 +503,8 @@ describe('asking for what is already there also takes the light', () => {
 describe('where the tutor covers the panel', () => {
   const settle = () => act(() => new Promise((r) => setTimeout(r, 40)));
 
-  it('from lg up, lends the panel room for the drawer and scrolls the stop clear of it', async () => {
+  // The stage refits beside the drawer (t-456), so nothing is lent: only a panel that scrolls is scrolled.
+  it('from lg up, scrolls the stop clear of the drawer', async () => {
     page();
     const frame = screen.getByTestId('panel-frame');
     const scroller = frame.parentElement;
@@ -516,15 +521,11 @@ describe('where the tutor covers the panel', () => {
     press('Next');
     await settle();
 
-    const room = frame.lastElementChild as HTMLElement;
-    expect(room.style.width).toBe('416px');
     const cutoff = def.controls.find((c) => c.id === 'filter.cutoff');
     expect(scroller.scrollBy).toHaveBeenLastCalledWith({
       left: (cutoff?.x ?? 0) + 24 - 584,
       behavior: 'smooth',
     });
-    press('Close');
-    expect(frame.lastElementChild).not.toBe(room);
     delete (document.documentElement as { clientWidth?: number }).clientWidth;
   });
 

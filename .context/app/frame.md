@@ -158,7 +158,7 @@ password's room for its eye (`pr-10`) and the round avatar button (`rounded-full
 | `Message` (`message.tsx`)            | One line about what happened. A failure is announced at once.                                                                                                                                                          |
 | `Empty` (`empty.tsx`)                | A place with nothing in it, or that needs an account.                                                                                                                                                                  |
 | `Waiting` (`waiting.tsx`)            | Something on its way, where it will stand.                                                                                                                                                                             |
-| `Drawer` (`drawer.tsx`)              | Slides over the player from either side, from `lg` up. Below that, `BottomSheet`.                                                                                                                                      |
+| `Drawer` (`drawer.tsx`)              | Stands at either side of the player, from `lg` up. Below that, `BottomSheet`. `lead`: a row under its head.                                                                                                            |
 
 A plain card is Sunrise's `Card`, or the class `kys-box`. `kys-card` is the card floating over the panel, not this.
 

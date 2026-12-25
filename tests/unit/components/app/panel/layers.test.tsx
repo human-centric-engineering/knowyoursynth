@@ -28,6 +28,7 @@ import {
   badgeStore,
   findStore,
   focusStore,
+  guideStore,
   highlightStore,
   lensStore,
   lessonAreaStore,
@@ -325,6 +326,17 @@ describe('LessonBadges', () => {
     expect(badges()[1]).toHaveAttribute('data-now');
     expect(badges()[1].querySelectorAll('circle')).toHaveLength(2);
     expect(badges()[0]).not.toHaveAttribute('data-now');
+  });
+
+  it('puts the numbers away while the tutor’s walkthrough has the light, as the rings they stand on are gone', () => {
+    const [a] = modelD.controls.filter((c) => c.type === 'knob');
+    act(() => badgeStore.set([a.id]));
+    const { queryByTestId } = inSvg(<LessonBadges def={modelD} values={modelD.init} />);
+    expect(queryByTestId('lesson-badges')).not.toBeNull();
+    act(() => guideStore.set({ key: 'w:1:0', ids: [], cables: [], spot: null }));
+    expect(queryByTestId('lesson-badges')).toBeNull();
+    act(() => guideStore.set(null));
+    expect(queryByTestId('lesson-badges')).not.toBeNull();
   });
 });
 

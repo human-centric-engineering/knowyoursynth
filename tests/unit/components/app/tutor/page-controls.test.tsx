@@ -285,7 +285,7 @@ async function walkThePage() {
   press('Play');
   await settle();
   look();
-  press('Big view ›');
+  press('Big view');
   press('Keys');
   fromMenu('About', 'Videos and links');
   fromMenu('About', 'What is not modelled');

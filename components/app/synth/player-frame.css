@@ -292,10 +292,15 @@
   .kys-framed .kys-player-stage:is([data-left], [data-right]) .kys-room {
     --kys-card-col: min(var(--kys-card-set, var(--kys-card-w)), var(--kys-card-w));
   }
-  .kys-framed .kys-room:has(> .kys-card[data-side='right']:not([data-detached])) {
+  /* Sharing its place with the tutor (`bothFrom`), the card takes as much room as the drawer does, so the panel stays as
+     it is as one gives way to the other. */
+  .kys-framed .kys-player-stage[data-shares] .kys-room {
+    --kys-card-col: calc(clamp(340px, 30vw, 440px) + 16px - var(--kys-card-gap));
+  }
+  .kys-framed .kys-room:has(> .kys-card[data-side='right']:not([data-detached], [hidden])) {
     margin-right: calc(var(--kys-card-col) + var(--kys-card-gap));
   }
-  .kys-framed .kys-room:has(> .kys-card[data-side='left']:not([data-detached])) {
+  .kys-framed .kys-room:has(> .kys-card[data-side='left']:not([data-detached], [hidden])) {
     margin-left: calc(var(--kys-card-col) + var(--kys-card-gap));
   }
   .kys-framed .kys-card {
@@ -521,6 +526,9 @@
   /* On the right it stands clear of the lesson's tab, which hangs in the stage's foot there. */
   .kys-framed .kys-player-stage > .kys-drawer:not([data-side='left']) {
     bottom: 44px;
+  }
+  .kys-framed .kys-player-stage[data-lesson] > .kys-drawer:not([data-side='left']) {
+    bottom: 14px;
   }
 
   /* -- The deck: the tray, and the bar under it ----------------------------- */

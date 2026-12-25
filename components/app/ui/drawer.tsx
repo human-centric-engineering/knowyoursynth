@@ -21,6 +21,8 @@ export interface DrawerProps {
   side?: 'left' | 'right';
   /** The body scrolls, as a list does. Off, what is inside fills it and scrolls itself, as the tutor does. */
   scrolls?: boolean;
+  /** A line of its own under the title, over the body: a switch to what shares the drawer's place. */
+  lead?: ReactNode;
   children: ReactNode;
 }
 
@@ -31,6 +33,7 @@ export function Drawer({
   onClose,
   side = 'right',
   scrolls = true,
+  lead,
   children,
 }: DrawerProps) {
   const ref = useRef<HTMLElement | null>(null);
@@ -65,6 +68,7 @@ export function Drawer({
           <X size={17} aria-hidden="true" />
         </button>
       </div>
+      {lead}
       <div className={`kys-drawer-body ${scrolls ? 'is-scroll' : 'is-fill'}`}>{children}</div>
     </aside>
   );

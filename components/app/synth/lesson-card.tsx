@@ -149,6 +149,12 @@ export interface LessonCardProps {
   suggestLink?: readonly SuggestTarget[];
   /** The player's colour roles in the faceplate's colours (`faceRoles`), for the lesson's header. */
   face?: CSSProperties;
+  /** The tutor shares the card's place and is in front of it: the card is kept as it is, and not shown. Never one lifted off. */
+  behind?: boolean;
+  /** The switch to the tutor, while the two share a place. */
+  lead?: ReactNode;
+  /** Told as the card is lifted off its place, and as it is put back. */
+  onLift?: (off: boolean) => void;
 }
 
 /** One thing the step moves: its number, what it is, what it is set to, and what the lesson says of it. */
@@ -195,10 +201,17 @@ export function LessonCard({
   links,
   suggestLink,
   face,
+  behind = false,
+  lead,
+  onLift,
 }: LessonCardProps) {
   const ref = useRef<HTMLElement | null>(null);
   // Where the card has been dragged to, or `null` while it is docked at its side.
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
+  const lifted = pos != null;
+  useEffect(() => {
+    onLift?.(lifted);
+  }, [lifted, onLift]);
   const drag = useRef<{
     id: number;
     dx: number;
@@ -731,6 +744,7 @@ export function LessonCard({
       className={`kys-card ${lesson ? 'is-faced' : ''}`}
       data-side={side}
       data-detached={pos ? '' : undefined}
+      hidden={behind && !pos}
       style={
         pos
           ? {
@@ -792,6 +806,7 @@ export function LessonCard({
           </button>
         </div>
       </header>
+      {!pos && lead}
       {/* The lesson is announced as it moves on; the inspector changes on every hover and drag, and
       is not. */}
       <div

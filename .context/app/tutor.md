@@ -1038,14 +1038,16 @@ are the walkthrough's light while there is one and those two stores otherwise. S
   stop of it, or Sections coming on closes the walkthrough. The page counts the asking in `pointed`, not a
   change in what is shown, so asking for the step or the find already there closes it too. The tour's own sections in
   `findStore` are not counted: it puts them back by itself when the panel is pressed.
-- Putting the tutor away puts the light out, and opening it again lights the same stop.
+- Putting the tutor away puts the light out, and opening it again lights the same stop. Turning its place over to the
+  lesson card (`synth-page.md`, f-player-drawers t-462) does the same, and a walkthrough that arrives while the card is
+  in front brings the tutor forward.
 
 Code that lights the panel writes to `highlightStore` or `findStore`; code that draws it reads `litStore` or
 `spotStore`. Don't read the first two to draw, or it will not follow the walkthrough.
 
 **Keeping it in view.** The page scrolls each stop into the part of the panel the tutor leaves clear. From `lg` up that
-the stage beside the drawer: the panel refits to it (t-456), and one at its smallest is scrolled to the stop. Where
-something still covers it, it is lent that much room on its right, taken back on closing. Below `lg` the tutor's sheet is docked at half height while a walkthrough
+is the stage beside the drawer: the panel refits to it (t-456), and one at its smallest is scrolled to the stop.
+Below `lg` the tutor's sheet is docked at half height while a walkthrough
 is open, showing the stop alone; pulled taller it shows the conversation and composer too. On a phone the full panel
 stands in for the phone player until it closes, without touching the learner's own choice of view.
 

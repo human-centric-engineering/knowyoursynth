@@ -688,7 +688,9 @@ function useUnitsPerPx(ref: RefObject<SVGGElement | null>, face: number): number
  */
 export function LessonBadges({ def, values }: { def: SynthDef; values: ControlValues }) {
   const ids = useStore(badgeStore);
-  return ids.length ? <Badges def={def} values={values} ids={ids} /> : null;
+  // The rings they stand on are gone while the tutor's walkthrough has the light.
+  const guided = useStore(guideStore, (g) => !!g);
+  return ids.length && !guided ? <Badges def={def} values={values} ids={ids} /> : null;
 }
 
 function Badges({ def, values, ids }: { def: SynthDef; values: ControlValues; ids: string[] }) {

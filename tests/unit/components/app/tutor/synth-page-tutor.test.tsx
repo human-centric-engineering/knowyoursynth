@@ -2302,6 +2302,100 @@ describe("an answer's sources", () => {
   });
 });
 
+// ── sharing the place beside the panel (`f-player-drawers` t-462) ──────────
+
+describe('beside a lesson, in a window with no room for both', () => {
+  const wide = (window: number) =>
+    vi.spyOn(globalThis.window, 'matchMedia').mockImplementation((query: string) => {
+      const max = /^\(max-width: (\d+)px\)$/.exec(query)?.[1];
+      return {
+        matches: max !== undefined && window <= Number(max),
+        media: query,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+      } as unknown as MediaQueryList;
+    });
+  const card = () => screen.getByTestId('lesson-card');
+  const drawer = () => document.getElementById('kys-drawer');
+  const openLesson = () => {
+    fireEvent.click(button('Learn sound design'));
+    fireEvent.click(button(/^Lesson step 0:/));
+  };
+  /** The switch is at the head of each of the two; the one that shows is the only one there is to a screen reader. */
+  const switchTo = (name: 'Lesson' | 'Tutor') =>
+    fireEvent.click(
+      within(screen.getByRole('group', { name: 'Beside the panel' })).getByRole('button', { name })
+    );
+  const draft = () => within(tutorPanel()).getByRole('textbox', { name: /Ask the tutor/ });
+  const tutorPanel = () => screen.getByRole('region', { name: 'AI tutor' });
+
+  it('puts the tutor in front as it is asked for, and each comes back as it was left', async () => {
+    wide(1440);
+    page();
+    openLesson();
+    expect(card()).toBeVisible();
+    expect(screen.queryByRole('group', { name: 'Beside the panel' })).toBeNull();
+
+    fireEvent.click(button('Ask the tutor'));
+    expect(card()).not.toBeVisible();
+    expect(drawer()).toBeVisible();
+    await waitFor(() => expect(draft()).toBeEnabled());
+    fireEvent.change(draft(), { target: { value: 'Why is it round?' } });
+
+    switchTo('Lesson');
+    expect(card()).toBeVisible();
+    expect(drawer()).not.toBeVisible();
+    fireEvent.click(within(card()).getByRole('button', { name: 'Next lesson step' }));
+    const at = card().textContent;
+
+    switchTo('Tutor');
+    expect(draft()).toHaveValue('Why is it round?');
+    switchTo('Lesson');
+    expect(card().textContent).toBe(at);
+    expect(at).toMatch(/Step 1 of 1/);
+  });
+
+  it('brings the one asked for to the front from the page’s own buttons, and closing one leaves the other', () => {
+    wide(1440);
+    page();
+    openLesson();
+    fireEvent.click(button('Ask the tutor'));
+    // A chapter of the strip is the lesson asked for.
+    fireEvent.click(button(/^Lesson step 1:/));
+    expect(card()).toBeVisible();
+    // The tutor is open behind it: its button brings it up rather than closing it.
+    fireEvent.click(button('Ask the tutor'));
+    expect(drawer()).toBeVisible();
+    fireEvent.click(button('Close the Tutor drawer'));
+    expect(card()).toBeVisible();
+    expect(screen.queryByRole('group', { name: 'Beside the panel' })).toBeNull();
+  });
+
+  it('keeps focus on the switch as it moves from one to the other', () => {
+    wide(1440);
+    page();
+    openLesson();
+    fireEvent.click(button('Ask the tutor'));
+    const to = within(screen.getByRole('group', { name: 'Beside the panel' })).getByRole('button', {
+      name: 'Lesson',
+    });
+    to.focus();
+    fireEvent.click(to);
+    expect(card().contains(document.activeElement)).toBe(true);
+    expect(document.activeElement?.textContent).toBe('Lesson');
+  });
+
+  it('stands them side by side where there is room for both and the panel', () => {
+    wide(1720);
+    page();
+    openLesson();
+    fireEvent.click(button('Ask the tutor'));
+    expect(card()).toBeVisible();
+    expect(drawer()).toBeVisible();
+    expect(screen.queryByRole('group', { name: 'Beside the panel' })).toBeNull();
+  });
+});
+
 // ── in a bottom sheet (`f-phone-and-tablet` t-66) ───────────────────────────
 
 describe('in a bottom sheet, below lg', () => {

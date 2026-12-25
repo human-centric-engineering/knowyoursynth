@@ -1696,6 +1696,19 @@ svg .kys-hit:focus-visible {
   line-height: 1.28;
   color: var(--kys-text);
 }
+/* The switch between the lesson and the tutor, at the head of each, where they share a place. */
+.kys-beside {
+  flex: none;
+  padding: 9px 18px;
+  border-bottom: 1px solid var(--kys-line);
+}
+.kys-beside .kys-choices {
+  display: flex;
+  width: 100%;
+}
+.kys-beside .kys-choice {
+  flex: 1;
+}
 .kys-drawer-body {
   display: flex;
   flex: 1 1 auto;

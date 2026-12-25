@@ -173,7 +173,13 @@ import type { RoutingShowTarget } from '@/components/app/synth/routing-card';
 import { getSynthRouting } from '@/lib/app/synths/routing';
 import { ROUTING_FLOOR, routingState, wheelReach } from '@/lib/app/synths/lib/routing';
 import type { LiveGlow } from '@/components/app/panel/live-layer';
-import { TUTOR_DRAWER_EDGE, TUTOR_DRAWER_ID, TutorDrawer } from '@/components/app/synth/drawers';
+import {
+  BesideSwitch,
+  TUTOR_DRAWER_EDGE,
+  TUTOR_DRAWER_ID,
+  TutorDrawer,
+  type Beside,
+} from '@/components/app/synth/drawers';
 import { LessonCard, type CardId } from '@/components/app/synth/lesson-card';
 import {
   FullscreenButton,
@@ -197,7 +203,7 @@ import {
 } from '@/components/app/synth/panel-strips';
 import { stripInk } from '@/components/app/synth/strip-ink';
 import { DeckTray, TempoReadout, TraySwitch, useTray } from '@/components/app/synth/play-deck';
-import { smallestPanel, useFitPanel } from '@/components/app/synth/panel-fit';
+import { bothFrom, smallestPanel, useFitPanel } from '@/components/app/synth/panel-fit';
 import {
   AboutMenu,
   PatchMenus,
@@ -1124,6 +1130,14 @@ function Synth({
     };
   }, [designOpen, small, closeDesign]);
   const [tutorOpen, setTutorOpen] = useState(false);
+  // The lesson's card (or the inspector) and the tutor's drawer stand at the panel's side. Where the window has no room
+  // for both, they share it (`f-player-drawers` t-462): the one asked for last is in front, and neither is put away.
+  const [besideFront, setBesideFront] = useState<Beside>('card');
+  const [cardLifted, setCardLifted] = useState(false);
+  const openTutor = () => {
+    setTutorOpen(true);
+    setBesideFront('tutor');
+  };
   // What the Play deck's tray holds from `lg` up (`f-player-frame` t-455): the keys, the sequencer, the effects or the
   // scope, one at a time, or nothing.
   const { tray, open: openTray, press: pressTray } = useTray();
@@ -1157,7 +1171,9 @@ function Synth({
   // A lesson section from the strip: the card from `lg` up, the Lesson sheet below it.
   const openSection = (id: CardId) => {
     if (small) return openSheet(id === 'inspector' ? 'inspector' : 'lesson');
-    setCard((c) => (c === id && id !== 'build' ? null : id));
+    setBesideFront('card');
+    // Pressed for a card the tutor is in front of, it brings the card up rather than closing what is not in sight.
+    setCard((c) => (c === id && id !== 'build' && !cardBehind ? null : id));
   };
 
   // From `lg` up the player is a frame as tall as the window: the header, the stage, the deck (`player-frame.css`). The
@@ -2673,7 +2689,7 @@ function Synth({
       // A walkthrough left open would come back with the sheet, and hide the composer the question is in.
       pointElsewhere();
       openSheet('tutor');
-    } else setTutorOpen(true);
+    } else openTutor();
   };
 
   // Open one of the user's sounds: it replaces the panel, as choosing a library sound does. One the synth has moved on
@@ -3134,6 +3150,21 @@ function Synth({
   // The room the panel stands in from `lg` up, which says how big it is drawn (`panel-fit.ts`).
   const faceShape = faceView(def);
   const faceMin = smallestPanel(faceShape, def.controls.length);
+  const noRoomForBoth = useMediaQuery(`(max-width: ${bothFrom(faceMin) - 1}px)`);
+  const shares = !small && tutorOpen && card != null && !cardLifted && noRoomForBoth;
+  const cardBehind = shares && besideFront === 'tutor';
+  const tutorShown = tutorOpen && !(shares && besideFront === 'card');
+  const beside = {
+    card: card === 'inspector' ? 'Inspector' : 'Lesson',
+    front: besideFront,
+    onFront: setBesideFront,
+  };
+  // The tutor's walkthrough starting brings the tutor up, if the lesson has come in front of it since it was asked.
+  const [guided, setGuided] = useState(!!guide);
+  if (guided !== !!guide) {
+    setGuided(!!guide);
+    if (guide) setBesideFront('tutor');
+  }
   const roomRef = useFitPanel(faceShape, faceMin, !small, phoneView.shown, scale);
   const roomStyle: CSSProperties &
     Record<'--kys-panel-shape' | '--kys-panel-min' | '--kys-panel-scale', string> = {
@@ -3488,12 +3519,16 @@ function Synth({
       />
     </div>
   );
-  // A name in the tutor's walkthrough: the Inspector on it. From `lg` up it opens on the left, clear of the tutor; below, its sheet takes
-  // the tutor's place, and the walkthrough is at the same stop when the tutor is opened again.
+  // A name in the tutor's walkthrough: the Inspector on it. From `lg` up it opens beside the panel, in front of the
+  // tutor where they share a place; below, its sheet takes the tutor's place. Either way the walkthrough is at the same stop
+  // when the tutor is back.
   const inspectFromTutor = (f: Focus) => {
     focusStore.set(f);
     if (small) openSheet('inspector');
-    else setCard('inspector');
+    else {
+      setCard('inspector');
+      setBesideFront('card');
+    }
   };
   const smallBtn =
     'rounded-md border border-(--kys-line) bg-(--kys-surface) px-2.5 py-1.5 text-(--kys-muted) hover:text-(--kys-text)';
@@ -3644,7 +3679,11 @@ function Synth({
           // Shown being made from the step before, as Next step shows it, with the lesson open at it.
           setStep(a.action === 'finish_lesson' ? null : lessonStep(a.step), 'next');
           if (chosenView.shown === 'phone') setSheet(null);
-          else openSection('build');
+          else {
+            openSection('build');
+            // The tutor did it, and is still talking: the lesson is a press away.
+            setBesideFront('tutor');
+          }
         }
       }),
     sound: {
@@ -3721,7 +3760,12 @@ function Synth({
       library={tutorLibrary}
       ask={tutorAsk}
       fill
-      shown={(small ? sheet === 'tutor' : tutorOpen) && !blankMember}
+      // Behind the inspector it opened, a walkthrough is still the thing being looked at; behind a lesson, the light is
+      // the lesson's.
+      shown={
+        (small ? sheet === 'tutor' : tutorShown || (tutorOpen && card === 'inspector')) &&
+        !blankMember
+      }
       pointed={pointed}
       compact={small && !!guide && dockSnap === 'half'}
       onInspect={inspectFromTutor}
@@ -4061,11 +4105,9 @@ function Synth({
                       )
                     }
                     onTutor={
-                      blankMember
-                        ? undefined
-                        : () => (tutorOpen ? closeTutor() : setTutorOpen(true))
+                      blankMember ? undefined : () => (tutorShown ? closeTutor() : openTutor())
                     }
-                    tutorOpen={tutorOpen}
+                    tutorOpen={tutorShown}
                     tutorRef={tutorBtnRef}
                     site={<SiteMenu name={userName} image={userImage} signInHref={signInHref} />}
                   />
@@ -4076,7 +4118,8 @@ function Synth({
                 <div
                   className="kys-player-stage"
                   data-left={(!small && soundsOpen) || undefined}
-                  data-right={(!small && tutorOpen) || undefined}
+                  data-right={(!small && tutorShown) || undefined}
+                  data-shares={shares || undefined}
                   data-lesson={(!small && designOpen) || undefined}
                 >
                   {/* Under 1024 px and on a phone's full panel, the row over the panel: the synth, its versions, one line on
@@ -4204,7 +4247,7 @@ function Synth({
                                     name="Inspector"
                                     word="Inspect"
                                     help="Open the inspector over the panel: what the control under the pointer does, and its value."
-                                    on={card === 'inspector'}
+                                    on={card === 'inspector' && !cardBehind}
                                     onClick={() => openSection('inspector')}
                                   />
                                 )}
@@ -4358,6 +4401,9 @@ function Synth({
                         links={shownLinks}
                         suggestLink={suggestForSound}
                         face={face}
+                        behind={cardBehind}
+                        lead={shares && <BesideSwitch at="card" {...beside} />}
+                        onLift={setCardLifted}
                       />
                     )}
                   </div>
@@ -4437,7 +4483,11 @@ function Synth({
                     </SoundsDrawer>
                   )}
                   {!small && (
-                    <TutorDrawer open={tutorOpen} onClose={closeTutor}>
+                    <TutorDrawer
+                      open={tutorShown}
+                      onClose={closeTutor}
+                      lead={shares && <BesideSwitch at="tutor" {...beside} />}
+                    >
                       {tutor}
                     </TutorDrawer>
                   )}

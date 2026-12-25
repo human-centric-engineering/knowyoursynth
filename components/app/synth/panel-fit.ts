@@ -96,6 +96,29 @@ export function roomIn(window: Size, deck: number, sides = 0): Size {
 export const cardWidth = (window: number): number =>
   Math.min(CARD.w, Math.max(CARD.least, window * CARD.share));
 
+/** The tutor's drawer in a window, and the stage's margins round it: a share of the width, between two, as
+ * `player-frame.css` has it. */
+export const DRAWER = { w: 440, least: 340, share: 0.3, margins: 32 } as const;
+
+/** The width the tutor's drawer takes of a window, its margins included. */
+export const drawerTakes = (window: number): number =>
+  Math.min(DRAWER.w, Math.max(DRAWER.least, window * DRAWER.share)) + DRAWER.margins;
+
+/** What is left for the panel, across, with the tutor's drawer and a card docked beside it both up. */
+export const roomBesideBoth = (window: number): number =>
+  window - FRAME.side - drawerTakes(window) - cardWidth(window) - CARD.gap;
+
+/**
+ * The narrowest window the tutor and the lesson's card both stand in beside a panel that is drawn no smaller than `min`.
+ * In a narrower one they share a place, one in front (`f-player-drawers` t-462): with both up at 1440 px a wide panel had
+ * 586 px, and showed half of itself.
+ */
+export function bothFrom(min: number): number {
+  let window = 1024;
+  while (roomBesideBoth(window) < min) window += 1;
+  return window;
+}
+
 /** Whether a panel `drawn` px wide, in the middle of its room, ends short of the lesson's tab at the stage's right. */
 function clearOfTab(room: HTMLElement, drawn: number): boolean {
   const tab = room.closest('.kys-framed')?.querySelector('.kys-design-tab');
