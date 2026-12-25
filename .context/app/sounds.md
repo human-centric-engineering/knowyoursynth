@@ -104,7 +104,8 @@ through `eraseUser()`, and the export.
   the user comes back.
 - **The name form is inline, not a modal `<dialog>`**: its ⓘ help opens in a popover outside the
   dialog, which a modal dialog would leave inert behind it.
-- **My synths (`/dashboard`) lists every one of the user's sounds**, each linking to `/synths/<id>?mine=<sound>`
+- **My synths (`/dashboard`) lists every one of the user's sounds**, each with Play
+  ([`sharing.md`](./sharing.md#hearing-a-patch-from-its-card)) and linking to `/synths/<id>?mine=<sound>`
   ([below](#my-synths-the-first-page-after-signing-in)). A sound on a synth no longer listed has no link.
 
 ### Keep your changes? (`f-look-new-things` t-476)

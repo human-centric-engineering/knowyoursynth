@@ -90,7 +90,8 @@ What a guest in try-me gets, reader by reader:
 | `GET /api/v1/synths/sounds/search`                 | Only its ticked sounds           | Nothing, as for a synth that does not exist           |
 | `?sound=` naming an unticked sound                 | Opens on its first ticked sound  | The teaser                                            |
 | Families (`GET /api/v1/synths/families`, toggle)   | Served                           | Its members left out                                  |
-| Shared sounds (`/s/`, its API), Explore, profiles  | Served                           | Hidden with the synth; `/s/` shows the synth's teaser |
+| Shared sounds (`/s/`, its API), Explore, profiles  | Served, with Play on the card    | Hidden with the synth; `/s/` shows the synth's teaser |
+| `GET /api/v1/synths/:id/sounds/:slug`, to play one | Ticked patches only, else a 404  | 404                                                   |
 | Shared patterns on a synth (`/p/`)                 | Served                           | Sent to the pattern on a live synth                   |
 | Databank "Load a sound in this style", video links | Ticked sounds only               | None                                                  |
 | Sitemap                                            | Its page                         | Its page (the teaser)                                 |
@@ -210,8 +211,8 @@ preview's description.
   the Coming Soon ones under **Coming soon**, each group in catalogue order. It opens on the first live synth, with
   its first patch chosen, or on the synth `?synth=` names when it is one listed.
 - **The patches** are in a row under the panel, as the guest is served them (`listServedPatches`: ticked, on a live
-  synth, and valid as the synth page checks them). **Play this patch** opens the
-  synth on it (`?sound=`), and **Open the {name}** opens the synth. A Coming Soon synth shows its picture and a line
+  synth, and valid as the synth page checks them). **Play** plays the chosen one there ([below](#playing-the-panel-on-home)),
+  and **Open the {name}** opens the synth on it (`?sound=`). A Coming Soon synth has no Play and no keys, and shows its picture and a line
   linking to `/?synth=<id>#waitlist` instead (`homeWaitlistHref`, t-413), so the form below has that synth chosen as
   the one they want next. The rack's checks are kept per sound until its row changes (t-416): a visit reads which
   sounds are served and when each changed, and reads in full only those changed since.
@@ -223,6 +224,27 @@ preview's description.
 - **What's live, the waitlist and the questions.** "Live now, and what's coming" replaces §1's synth list. The
   `#waitlist` section shows whenever there is a form to show. "What you can do" keeps §1's sections with §7's two
   changes, and the questions are §14's; "Tell us which one you want next" only while some synth is Coming Soon (t-415).
+
+### Playing the panel on Home
+
+`f-play-anywhere` t-480. The hero is a picture, a Play and four octaves of keys (`components/app/play/keys.tsx`) until one
+of them is pressed. That press fetches the voice, the synth and the patch (`use-instrument.ts`, on the loader the cards
+use: [`sharing.md`](./sharing.md#hearing-a-patch-from-its-card)), so a guest can only ever put on what they are served.
+
+- **The panel** (`home-stage.tsx`) comes by its own `import()` with the first press, and takes the picture's place on the
+  same bench at the same size, so nothing under it moves. Its controls turn, and pointing at one shows its card, unless
+  hover help is off. Only at 1,024 px and over: under that the picture stays, and Play and the keys work the same.
+- **Someone who presses nothing** is sent none of it. `loads-nothing.test.ts` follows the hero's imports.
+- **A key pressed first** loads the patch without playing its riff, and sounds as soon as it can. Of several let go one
+  after another before then, the last sounds.
+- **A picture that would not load** leaves its space, with a line saying so, where the panel can come.
+- **The computer's letters** play the notes they do on the synth's page while the hero is on the screen, not in a field, a list
+  or a dialog, and not with the setting off (`kys.computerKeys`; signed out they
+  always play, as there). A letter that plays does not also pick a synth by name.
+- **Another synth or patch** stops the sound and puts its panel on, quiet until it is played. The last panel stays,
+  dimmed, until the next is there. What was turned is not carried over to the synth's page: the patch is.
+- **It counts as playing the synth** ([`analytics.md`](./analytics.md)), but not as when it was last played: that is the
+  synth page's, with the panel it keeps.
 
 ## Releasing a synth
 

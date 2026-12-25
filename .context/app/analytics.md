@@ -12,14 +12,17 @@ than reading them as totals.
 
 `components/app/analytics/events.ts`. Page views are Sunrise's own, on top of these.
 
-| Event                | Sent when                                                                       | Properties                                                                             |
-| -------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `synth_opened`       | A synth's page opens: the panel, or a Coming Soon synth's teaser                | `synth`, `state` (`live` or `coming_soon`)                                             |
-| `coming_soon_viewed` | A Coming Soon synth's teaser opens                                              | `synth`                                                                                |
-| `patch_loaded`       | A library patch is chosen on the page, or opened by a link that names it        | `synth`, `patch` (its slug)                                                            |
-| `first_note_played`  | The first note from the keys or MIDI on a synth page, once per load of the site | `synth`                                                                                |
-| `waitlist_joined`    | The waitlist form accepts a join                                                | `joined_from` (`home`, `pricing`, `apps`, `synth`, `other`), `synth` on a synth's page |
+| Event                | Sent when                                                                        | Properties                                                                             |
+| -------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `synth_opened`       | A synth's page opens (the panel, or a Coming Soon teaser), or one is put on Home | `synth`, `state` (`live` or `coming_soon`)                                             |
+| `coming_soon_viewed` | A Coming Soon synth's teaser opens                                               | `synth`                                                                                |
+| `patch_loaded`       | A library patch is chosen on the page, or opened by a link that names it         | `synth`, `patch` (its slug)                                                            |
+| `first_note_played`  | The first note from the keys or MIDI on a synth page or Home, once per load      | `synth`                                                                                |
+| `waitlist_joined`    | The waitlist form accepts a join                                                 | `joined_from` (`home`, `pricing`, `apps`, `synth`, `other`), `synth` on a synth's page |
 
+- **Playing on Home counts** (`f-play-anywhere` t-480), as playing on the synth's page does: `synth_opened` once the synth
+  is there to be played, not for its picture, and not again for its next patch; `patch_loaded` for each patch put on it,
+  as Play used to open the synth on it; and the first note by hand. Under the same consent, and with nothing new sent. Play on a patch's card sends nothing.
 - **A teaser sends two.** `synth_opened` compares every synth by `state`; `coming_soon_viewed` is a plain event name, which
   Google Analytics can mark as a key event without a filter.
 - **`patch_loaded` is only for our library's patches.** Someone's own patch, a shared one, the tutor's and a family

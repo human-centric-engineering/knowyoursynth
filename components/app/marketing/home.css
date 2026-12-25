@@ -25,6 +25,12 @@
   font-size: 18px;
   line-height: 1.5;
 }
+/* The panel and what is under it. The computer's letters play while any of it is on the screen. */
+.kys-home-stand {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
 /* One shape for every synth, so choosing another moves nothing under it: the Model D's, which the page opens on, so its
  * edges are the page's. A deeper panel stands narrower in it. */
 .kys-home-bench {
@@ -42,8 +48,29 @@
   border-radius: 8px;
   box-shadow: var(--kys-float);
 }
+/* In place of a picture that would not load. */
+.kys-home-bench > p {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  color: var(--kys-muted);
+}
+/* The panel itself, once it is played: the picture's size and place, so nothing moves as it arrives. */
+.kys-home-panel {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 8px;
+  box-shadow: var(--kys-float);
+}
+.kys-home-panel[inert] {
+  opacity: 0.6;
+}
 .kys-home-deck {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px 14px;
   min-height: 80px;
@@ -62,7 +89,7 @@
 .kys-home-patches {
   display: flex;
   min-width: 0;
-  flex: 1;
+  flex: 1 1 200px;
   gap: 4px;
   overflow-x: auto;
   padding: 4px 48px 4px 4px;
@@ -86,6 +113,14 @@
 .kys-home-soon {
   flex: 1;
   font-size: 15px;
+}
+
+.kys-home-deck > .kys-piano {
+  flex: 1 0 100%;
+}
+.kys-home-failed {
+  color: var(--kys-warn);
+  font-size: 14px;
 }
 
 /* -- The sections under it. -- */
@@ -291,9 +326,6 @@
 }
 @media (max-width: 1099px) {
   /* The two buttons take a line of their own, under the patches. */
-  .kys-home-deck {
-    flex-wrap: wrap;
-  }
   .kys-home-patches {
     flex-basis: 300px;
   }

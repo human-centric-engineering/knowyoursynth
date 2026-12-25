@@ -319,12 +319,42 @@ read `listPublishedSounds`: published sounds on synths the catalogue serves, 24 
 - **The page** (`f-site-look` t-468) and the patterns' (`/explore/patterns`) are the same parts: `ExploreTabs`,
   `ExploreFilters`, `MadeCard` and `ExplorePages` (`components/app/sharing/`). The card is the `/synths` page's
   (`choose.css`): a patch shows the panel it was made on, a pattern is drawn from its notes (`notes`, on
-  `PublishedPatternCard`, so the list is still one read). A card has no Play: it opens the patch or pattern.
+  `PublishedPatternCard`, so the list is still one read). A patch has Play
+  ([below](#hearing-a-patch-from-its-card)); a pattern opens, as it needs a synth to be heard on.
 - **The filters** are the fields of a GET form, sent as each is picked, so every view is a link. With no script the form
   has a **Show** button.
 
 A profile (`/u/<username>`, `GET /api/v1/profiles/:username`) lists the user's published sounds
 the same way (`publishedSoundsOf`), never their link shares ([`profiles.md`](./profiles.md)).
+
+## Hearing a patch from its card
+
+`f-play-anywhere` t-479. Play on a patch's card (Explore, a public profile) and on a row of My patches (`/dashboard`)
+plays it where it is, round and round, until it is pressed again, another is pressed, or the card leaves the page.
+
+- **The parts** are in `components/app/play/`. `PlayPatch` is the button and `PlaySaid` what became of the press: loading
+  and playing are told to a screen reader, and a failure is shown too, with what to do. Both follow one store
+  (`patch-player.ts`), so one patch plays at a time. Play sits beside the card's link, over its press area, never in it.
+- **Nothing is loaded before a press.** The page carries `patch-player.ts` and its button. The voice (`voice.ts`: the
+  engine, the sequencer's compiler, the effects; shared with Sound Design Intro), the synth's definition and the patch
+  are fetched by the press, side by side. `tests/unit/components/app/play/loads-nothing.test.ts` follows the imports and
+  fails on one that brings any of them back.
+- **Sound is asked for inside the press.** A browser refuses it later, so the press makes the audio context
+  (`lib/app/synths/audio/claim.ts`) and the engine takes it when it arrives. A press called off first closes it. A
+  second press, a stop or an unmount overtakes what is still loading, which then plays nothing. While it waits, each
+  gesture asks it to run again, as iOS refuses a finger landing and allows it lifting.
+- **Stop is silence.** A panic lets go of every key, and some patches sound with none held (a VCS3's drone, a sequencer
+  that runs itself). So `silence` rests the engine (`Engine.rest`): its output is shut until the synth's settings or
+  something to play are next sent, which the synth's own page does as it opens.
+- **A patch is read where opening it reads it**: a shared one from `GET /api/v1/public/sounds/:slug`, a private one from
+  its owner's `GET /api/v1/sounds/:id`, a library one through the viewer's catalogue scope. So playing has no rule of
+  its own. A patch on a synth no longer listed has no Play.
+- **What it plays**, as the synth's page would: the pattern chosen for it (its owner's read only), else its lesson's
+  phrase, else the riff of the library patch it was copied from, else the synth's short phrase (the Default patch's),
+  with no effects. A library patch plays its default pattern or riff, with its effects. A step with a chance of playing
+  is decided once per press, and the pattern's drums are not played.
+- **Not counted**: a card is not playing the synth, so it does not move "Last played" and sends no analytics event.
+- **Volume**: these pages have no slider, so the level kept is heard at 40 or more ([`synth-page.md`](./synth-page.md)).
 
 ## Navigation and the sitemap
 

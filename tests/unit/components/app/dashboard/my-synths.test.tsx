@@ -322,15 +322,24 @@ describe('patches', () => {
     expect(link('Shared page for Patch link')).toBe('/synths/model-d/s/def');
     expect(within(own).getAllByRole('link')).toHaveLength(1);
     expect(within(off).getAllByRole('link')).toHaveLength(1);
+    // Each can be heard where it is, the private ones too: they are their owner's (f-play-anywhere t-479).
+    for (const [row, name] of [
+      [pub, 'pub'],
+      [shared, 'link'],
+      [own, 'own'],
+      [off, 'off'],
+    ] as const)
+      expect(within(row).getByRole('button', { name: `Play Patch ${name}` })).toBeInTheDocument();
   });
 
-  it('keeps one on a synth no longer listed, without a link', async () => {
+  it('keeps one on a synth no longer listed, without a link or a Play', async () => {
     saved({
       patches: [patch('old', { synthId: 'gone', visibility: 'published', slug: 'abc' })],
     });
     await show();
     const [row] = rows('My patches');
     expect(within(row).queryByRole('link')).toBeNull();
+    expect(within(row).queryByRole('button')).toBeNull();
     expect(row).toHaveTextContent('gone · No longer available');
   });
 });
@@ -387,7 +396,8 @@ describe('the page as a whole', () => {
     expect(rows('My patches')).toHaveLength(8);
     await userEvent.click(screen.getByRole('button', { name: 'Show all 30 patches' }));
     expect(rows('My patches')).toHaveLength(30);
-    expect(screen.getByRole('link', { name: 'Patch p8' })).toHaveFocus();
+    // Its Play, the first thing in the row (f-play-anywhere t-479).
+    expect(screen.getByRole('button', { name: 'Play Patch p8' })).toHaveFocus();
     expect(screen.queryByRole('button', { name: /^Show all/ })).toBeNull();
     expect(fetched).not.toHaveBeenCalled();
   });

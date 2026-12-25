@@ -67,6 +67,7 @@ export interface MyLesson {
 export interface MyPatch {
   id: string;
   name: string;
+  synthId: string;
   synth: string;
   /** The library patch it was copied from. */
   source: string | null;
@@ -182,6 +183,7 @@ function toPatch(p: UserSoundLine, synths: Synths): MyPatch {
   return {
     id: p.id,
     name: p.name,
+    synthId: p.synthId,
     synth: nameOf(p.synthId, synths),
     source: p.source,
     visibility: p.visibility,

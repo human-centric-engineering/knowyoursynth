@@ -20,34 +20,11 @@ import { notesStore, useStore } from '@/components/app/synth/stores';
 import { noteName } from '@/components/app/sequencer/labels';
 import { PlayerTip } from '@/components/app/synth/player-tip';
 import type { WheelSays } from '@/lib/app/synths/lib/performance';
+import { KEY_LETTER } from '@/components/app/play/computer-keys';
 import type { FollowSign } from '@/lib/app/sequencer/play-along';
 
 const WHITE = [0, 2, 4, 5, 7, 9, 11];
 const HAS_SHARP: Record<number, boolean> = { 0: true, 2: true, 5: true, 7: true, 9: true };
-
-/** Computer key → semitones above the keyboard's C. */
-export const QWERTY: Readonly<Record<string, number>> = {
-  a: 0,
-  w: 1,
-  s: 2,
-  e: 3,
-  d: 4,
-  f: 5,
-  t: 6,
-  g: 7,
-  y: 8,
-  h: 9,
-  u: 10,
-  j: 11,
-  k: 12,
-  o: 13,
-  l: 14,
-  p: 15,
-  ';': 16,
-};
-const QWERTY_LABEL: Record<number, string> = Object.fromEntries(
-  Object.entries(QWERTY).map(([k, v]) => [v, k.toUpperCase()])
-);
 
 /** The lowest and highest octave shift. */
 export const OCTAVE_MIN = -1;
@@ -510,7 +487,7 @@ export function Keyboard({
       if (e.buttons && down.current.has(e.pointerId)) press(e.pointerId, n);
     },
   });
-  const qLabel = (n: number) => (typed ? QWERTY_LABEL[n - (base + 12)] : undefined);
+  const qLabel = (n: number) => (typed ? KEY_LETTER[n - (base + 12)] : undefined);
 
   const wheels = (
     <div

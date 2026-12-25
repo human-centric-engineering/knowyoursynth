@@ -25,6 +25,9 @@ const { engine, loadSynthDef } = vi.hoisted(() => {
     }),
     send: vi.fn(),
     setFx: vi.fn(),
+    rest: vi.fn(() => {
+      engine.send({ type: 'panic' });
+    }),
   };
   return { engine, loadSynthDef: vi.fn() };
 });

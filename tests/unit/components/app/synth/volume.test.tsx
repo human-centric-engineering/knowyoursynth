@@ -76,10 +76,10 @@ describe('VolumeSlider', () => {
 
 describe('followVolume', () => {
   it('tells the level now and at each change, until it is stopped', () => {
-    window.localStorage.setItem(KEY, '20');
+    window.localStorage.setItem(KEY, '55');
     const hear = vi.fn();
     const stop = followVolume(hear);
-    expect(hear.mock.calls).toEqual([[0.2]]);
+    expect(hear.mock.calls).toEqual([[0.55]]);
     setVolume(80);
     expect(hear).toHaveBeenLastCalledWith(0.8);
     stop();
@@ -98,6 +98,20 @@ describe('followVolume', () => {
     render(<VolumeSlider heard />);
     expect(said()).toBe('0%');
     expect(hear).toHaveBeenLastCalledWith(0);
+    stop();
+  });
+
+  it('is never too low to hear where there is no slider, and as low as it was left where there is one', () => {
+    window.localStorage.setItem(KEY, '3');
+    const hear = vi.fn();
+    const stop = followVolume(hear);
+    expect(hear.mock.calls).toEqual([[0.4]]);
+    const { unmount } = render(<VolumeSlider heard />);
+    expect(hear).toHaveBeenLastCalledWith(0.03);
+    unmount();
+    expect(hear).toHaveBeenLastCalledWith(0.4);
+    // What is kept is what they chose.
+    expect(window.localStorage.getItem(KEY)).toBe('3');
     stop();
   });
 });

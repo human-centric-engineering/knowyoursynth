@@ -3,7 +3,7 @@
 /**
  * The home page's hero (`f-try-me` t-405, redrawn in `f-site-look` t-467; `site-copy.md` §7): the panel at the chosen
  * patch, the synth dropdown, live synths then Coming Soon, and the chosen synth's patches. The page decides what is in
- * the lists (tested with the page); this is what the visitor does with them.
+ * the lists (tested with the page); this is what the visitor does with them. Playing it is `home-play.test.tsx`.
  *
  * @see components/app/marketing/home-hero.tsx
  */
@@ -19,6 +19,7 @@ const synths: HeroSynth[] = [
     name: 'Model D',
     year: 2018,
     comingSoon: false,
+    design: 'neutral',
     patches: [
       { slug: 'fat-bass', name: 'Fat bass' },
       { slug: 'lead-1', name: 'Singing lead' },
@@ -30,6 +31,7 @@ const synths: HeroSynth[] = [
     name: 'Poly D',
     year: 2019,
     comingSoon: false,
+    design: 'neutral',
     patches: [{ slug: 'strings', name: 'Strings' }],
     panel: { width: 1300, height: 420 },
   },
@@ -38,6 +40,7 @@ const synths: HeroSynth[] = [
     name: 'Jupiter-4',
     year: 1978,
     comingSoon: true,
+    design: 'neutral',
     patches: [],
     panel: { width: 1100, height: 500 },
   },
@@ -61,13 +64,10 @@ describe('HomeHero', () => {
       'aria-pressed',
       'true'
     );
-    expect(screen.getByRole('link', { name: 'Play this patch' })).toHaveAttribute(
-      'href',
-      '/synths/model-d?sound=fat-bass'
-    );
+    expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Open the Model D' })).toHaveAttribute(
       'href',
-      '/synths/model-d'
+      '/synths/model-d?sound=fat-bass'
     );
     expect(screen.getByRole('img', { name: 'The Model D panel, set to Fat bass' })).toHaveAttribute(
       'src',
@@ -110,14 +110,14 @@ describe('HomeHero', () => {
     expect(screen.queryByRole('button', { name: /Strings/ })).not.toBeInTheDocument();
   });
 
-  it('puts a chosen patch on the panel and on the play link', () => {
+  it('puts a chosen patch on the panel and on the way to its synth', () => {
     renderHero();
     fireEvent.click(screen.getByRole('button', { name: /Singing lead/ }));
     expect(screen.getByRole('button', { name: /Singing lead/ })).toHaveAttribute(
       'aria-pressed',
       'true'
     );
-    expect(screen.getByRole('link', { name: 'Play this patch' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Open the Model D' })).toHaveAttribute(
       'href',
       '/synths/model-d?sound=lead-1'
     );
@@ -133,7 +133,7 @@ describe('HomeHero', () => {
     await user.click(screen.getByRole('combobox'));
     await user.click(await screen.findByRole('option', { name: /Poly D/ }));
     expect(screen.getByRole('list', { name: 'Patches on the Poly D' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Play this patch' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Open the Poly D' })).toHaveAttribute(
       'href',
       '/synths/poly-d?sound=strings'
     );
@@ -149,7 +149,9 @@ describe('HomeHero', () => {
     await user.click(screen.getByRole('combobox'));
     await user.click(await screen.findByRole('option', { name: /Jupiter-4/ }));
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Play this patch' })).not.toBeInTheDocument();
+    // and there is nothing on it to play: no Play, no keys
+    expect(screen.queryByRole('button', { name: 'Play' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: /^Keys/ })).not.toBeInTheDocument();
     expect(screen.getByText(/The Jupiter-4 isn't live yet\./)).toBeInTheDocument();
     // the synth goes with the link, so the form below chooses it (t-413)
     expect(screen.getByRole('link', { name: 'Join the waitlist' })).toHaveAttribute(
@@ -189,7 +191,7 @@ describe('HomeHero', () => {
     renderHero();
     fireEvent.error(screen.getByRole('img'));
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Play this patch' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
   });
 
   it('leaves out a picture that failed before the page hydrated, its error heard by nobody', () => {
@@ -197,7 +199,7 @@ describe('HomeHero', () => {
     imagesComplete = true;
     renderHero();
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Play this patch' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
   });
 
   it('shows the heading alone when nothing is listed', () => {

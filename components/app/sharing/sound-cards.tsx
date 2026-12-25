@@ -7,7 +7,8 @@ import { panelSize } from '@/lib/app/synths/panel-size';
 
 /**
  * Published sounds as cards (`f-sharing` h2): what Explore and a profile list. Each shows the synth it was made on and
- * opens the sound's page; the byline links to its author's profile only when that shows anything.
+ * opens the sound's page; the byline links to its author's profile only when that shows anything. Every one has Play: the
+ * readers these come from leave out what the viewer can't open, for a guest in the preview the Coming Soon synths'.
  */
 export function SoundCards({
   sounds,
@@ -34,6 +35,7 @@ export function SoundCards({
             authorProfile={s.authorProfile}
             showAuthor={showAuthor}
             headingLevel={headingLevel}
+            patch={{ kind: 'shared', synthId: s.synthId, id: s.slug }}
             more={
               (s.tags.length > 0 || s.saves > 0) && (
                 <>

@@ -113,13 +113,9 @@ describe('home page', () => {
       Array.from({ length: 8 }, (_, i) => `Patch ${i}`)
     );
     await userEvent.setup().click(rack.getByRole('button', { name: 'Patch 3' }));
-    expect(screen.getByRole('link', { name: 'Play this patch' })).toHaveAttribute(
-      'href',
-      '/synths/model-d?sound=patch-3'
-    );
     expect(screen.getByRole('link', { name: 'Open the Model D' })).toHaveAttribute(
       'href',
-      '/synths/model-d'
+      '/synths/model-d?sound=patch-3'
     );
     // the closing section's
     expect(screen.getByRole('link', { name: 'Play the Model D' })).toHaveAttribute(
@@ -176,8 +172,9 @@ describe('home page', () => {
 
   it('quotes no counts', async () => {
     const { container } = await renderPage();
-    // Outside the catalogue's own rows (names such as Jupiter-4, and years), the page has no figures at all.
-    container.querySelectorAll('li, [role="combobox"]').forEach((row) => row.remove());
+    // Outside the catalogue's own rows (names such as Jupiter-4, and years) and the names of the keys (C3), the page has
+    // no figures at all.
+    container.querySelectorAll('li, [role="combobox"], .kys-piano').forEach((row) => row.remove());
     expect(container.textContent).not.toMatch(/\d/);
   });
 });
@@ -239,7 +236,7 @@ describe('home page, try-me (a guest while try-me is on)', () => {
         .getAllByRole('button')
         .map((b) => b.textContent)
     ).toEqual(['Fat bass']);
-    expect(screen.getByRole('link', { name: 'Play this patch' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Open the Model D' })).toHaveAttribute(
       'href',
       '/synths/model-d?sound=fat-bass'
     );
