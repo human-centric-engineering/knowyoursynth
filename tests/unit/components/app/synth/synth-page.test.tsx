@@ -237,10 +237,15 @@ const paramsSent = () =>
 const sentNow = () =>
   engine.send.mock.calls.map((c) => c[0] as { type: string } & Record<string, unknown>);
 
+/** What the page keeps in the history entry with a view the visitor chose (`VIEW_MARK`). */
+const OWN = { kysOwnView: true };
+
 beforeEach(() => {
   window.localStorage.clear();
   tallScreen();
   window.location.hash = '';
+  // A new entry each time: the page marks one whose view it chose (`VIEW_MARK`).
+  window.history.replaceState(null, '', window.location.href);
   engine.send.mockReset();
   engine.setFx.mockReset();
   engine.start.mockReset().mockResolvedValue(undefined);
@@ -1422,7 +1427,7 @@ describe('SynthPage view', () => {
 
     expect(outline().getAttribute('aria-pressed')).toBe('true');
     expect(readStored('kys.view')).toEqual({ outline: true, long: false });
-    expect(replace).toHaveBeenCalledExactlyOnceWith(null, '', '/synths/model-d?view=outline');
+    expect(replace).toHaveBeenCalledExactlyOnceWith(OWN, '', '/synths/model-d?view=outline');
     expect(router.push).not.toHaveBeenCalled();
     expect(router.replace).not.toHaveBeenCalled();
   });
@@ -1431,7 +1436,7 @@ describe('SynthPage view', () => {
     const replace = vi.spyOn(window.history, 'replaceState');
     page({ viewParam: 'outline' });
     fireEvent.click(setting('Hardware'));
-    expect(replace).toHaveBeenLastCalledWith(null, '', '/synths/model-d');
+    expect(replace).toHaveBeenLastCalledWith(OWN, '', '/synths/model-d');
     expect(readStored('kys.view')).toEqual({ outline: false, long: false });
   });
 
@@ -1447,7 +1452,7 @@ describe('SynthPage view', () => {
     page();
 
     expect(outline().getAttribute('aria-pressed')).toBe('true');
-    expect(replace).toHaveBeenCalledWith(null, '', '/synths/model-d?view=outline');
+    expect(replace).toHaveBeenCalledWith(OWN, '', '/synths/model-d?view=outline');
   });
 
   it('lets the URL win over the stored view', () => {
@@ -1503,7 +1508,7 @@ describe('SynthPage view', () => {
       const replace = vi.spyOn(window.history, 'replaceState');
       grandmother();
       expect(pressed('Full')).toBe('true');
-      expect(replace).toHaveBeenCalledWith(null, '', '/synths/grandmother?view=long');
+      expect(replace).toHaveBeenCalledWith(OWN, '', '/synths/grandmother?view=long');
     });
 
     it('does not carry a stored Long to a synth with no layout of its own', () => {
@@ -1551,7 +1556,7 @@ describe('SynthPage navigation', () => {
     page();
     expect(router.replace).not.toHaveBeenCalled();
     expect(setting('Outline').getAttribute('aria-pressed')).toBe('true');
-    expect(replace).toHaveBeenLastCalledWith(null, '', '/synths/model-d?view=outline');
+    expect(replace).toHaveBeenLastCalledWith(OWN, '', '/synths/model-d?view=outline');
     expect(readStored('kys.synth')).toBe('model-d');
   });
 
@@ -1597,7 +1602,7 @@ describe('SynthPage ?sound=', () => {
     page({ soundParam: 'wobble' });
 
     expect(loadedName()).toBe(WOBBLE.name);
-    expect(replace).toHaveBeenLastCalledWith(null, '', '/synths/model-d?view=outline');
+    expect(replace).toHaveBeenLastCalledWith(OWN, '', '/synths/model-d?view=outline');
   });
 
   it.each(['#bank/artists/kraftwerk', '#ob-x'])(

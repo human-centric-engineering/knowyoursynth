@@ -191,6 +191,12 @@
 .kys-band {
   background: var(--kys-stage);
 }
+/* A signed-in page that sets its own column: Sunrise's layout has one round every page (`app/(protected)/layout.tsx`),
+ * which would cut a band short. */
+main:has(> .kys-full) {
+  max-width: none;
+  padding: 0;
+}
 .kys-site-link {
   color: var(--kys-guide-text);
   text-decoration: underline;

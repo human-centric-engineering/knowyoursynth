@@ -32,6 +32,11 @@ export const STORAGE_KEYS = {
   layouts: 'kys.layouts',
   /** Info cards on hover. */
   tips: 'kys.tips',
+  /**
+   * The magnifier over the panel: off (0), or how many times bigger. Not one of the account's settings: it is about this
+   * screen, so it is kept in this browser only (`f-account-look` t-472).
+   */
+  zoom: 'kys.zoom',
   /** The effects rack's settings. */
   fx: 'kys.fx',
   /** The effects rack is unfolded. */
@@ -135,6 +140,18 @@ export function writeStored(key: string, value: unknown): void {
 }
 
 /**
+ * Hear another tab write a key: what it wrote, or `null` when it cleared it. For a value this tab keeps in state of its
+ * own; {@link useStoredPref} does it already. Returns the undo.
+ */
+export function followStored(key: string, onChange: (value: unknown) => void): () => void {
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === key && e.storageArea === window.localStorage) onChange(readStored(key));
+  };
+  window.addEventListener('storage', onStorage);
+  return () => window.removeEventListener('storage', onStorage);
+}
+
+/**
  * A stored preference, checked by `schema`. Starts at `fallback` on the server and the first client render, so the
  * page hydrates cleanly, then picks up the stored value.
  */
@@ -155,6 +172,11 @@ export const PanelViewSchema: z.ZodType<PanelView> = z.object({
   outline: z.boolean(),
   long: z.boolean(),
 });
+
+/** The magnifier's settings: off, twice the size, three times. */
+export type Zoom = 0 | 2 | 3;
+/** `STORAGE_KEYS.zoom`. */
+export const ZoomSchema: z.ZodType<Zoom> = z.union([z.literal(0), z.literal(2), z.literal(3)]);
 
 /** `STORAGE_KEYS.layouts`: Long / Full chosen (`true`) or not, for each kind of layout a synth can open in. */
 export const LayoutLongSchema = z.object({

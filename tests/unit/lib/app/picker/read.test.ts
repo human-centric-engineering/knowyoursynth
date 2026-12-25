@@ -74,12 +74,22 @@ const settings = (over: Partial<SitePickerSettings>) =>
     .mockResolvedValue({ ...FACTORY_PICKER, ...over } as never);
 const signedIn = () =>
   vi.mocked(getServerSession).mockResolvedValue({ user: { id: 'u1' } } as never);
-const owns = (...rows: [kind: string, instrumentId: string, synthIds: string[]][]) =>
+/** Entries on the lists: `member` is the synth that is the instrument in its family, `linked` what the databank files with it. */
+const owns = (
+  ...rows: [kind: string, instrumentId: string, member: string | null, linked?: string[]][]
+) =>
   vi.mocked(prisma.ownedInstrument.findMany).mockResolvedValue(
-    rows.map(([kind, instrumentId, synthIds]) => ({
+    rows.map(([kind, instrumentId, member, linked = []]) => ({
       kind,
       instrumentId,
-      instrument: { synths: synthIds.map((synthId) => ({ synthId })) },
+      instrument: {
+        familyMembers: [{ synthId: member }],
+        // The TB-303 is in no family here; the rest are.
+        synths: linked.map((synthId) => ({
+          synthId,
+          synth: { familyMember: synthId === 'tb-303' ? null : { id: 'm' } },
+        })),
+      },
     })) as never
   );
 const queries = () =>
@@ -168,9 +178,9 @@ describe('who is looking', () => {
   it('marks what someone signed in owns and wants, by the synth that models it', async () => {
     signedIn();
     owns(
-      ['owned', 'behringer-model-d', ['model-d']],
-      ['wishlist', 'moog-minimoog', []],
-      ['wishlist', 'nobody-made-this', []]
+      ['owned', 'behringer-model-d', 'model-d'],
+      ['wishlist', 'moog-minimoog', null, ['model-d']],
+      ['wishlist', 'nobody-made-this', null]
     );
     const { entries, lists } = await readSynthList();
     expect(Object.fromEntries(entries.map((e) => [e.key, e.mine]))).toEqual({
@@ -182,6 +192,28 @@ describe('who is looking', () => {
     expect(prisma.ownedInstrument.findMany).toHaveBeenCalledWith(
       expect.objectContaining({ where: { userId: 'u1' } })
     );
+  });
+});
+
+describe('whose synth is whose', () => {
+  const marked = async () =>
+    (await readSynthList()).entries.filter((e) => e.mine === 'own').map((e) => e.key);
+
+  beforeEach(signedIn);
+
+  it('marks a copy for the person who owns the copy, though the databank files it with the original', async () => {
+    owns(['owned', 'behringer-model-d', 'model-d']);
+    expect(await marked()).toEqual(['model-d']);
+  });
+
+  it('marks the original alone for the person who owns the original', async () => {
+    owns(['owned', 'moog-minimoog', null, ['model-d']]);
+    expect(await marked()).toEqual(['member:minimoog/Original']);
+  });
+
+  it('goes by the databank for a synth in no family', async () => {
+    owns(['owned', 'roland-tb-303', null, ['tb-303']]);
+    expect(await marked()).toEqual(['tb-303']);
   });
 });
 

@@ -225,6 +225,45 @@ describe('choice and clearTheme', () => {
   });
 });
 
+describe('picked in another tab', () => {
+  /** Another tab wrote (or removed) the pick: storage has it, and this tab hears of it. */
+  function elsewhere(pick: 'light' | 'dark' | null) {
+    if (pick === null) localStorage.removeItem(THEME_STORAGE_KEY);
+    else localStorage.setItem(THEME_STORAGE_KEY, pick);
+    window.dispatchEvent(new StorageEvent('storage', { key: THEME_STORAGE_KEY, newValue: pick }));
+  }
+
+  it('follows the pick at once, and follows the device again when it is cleared there', () => {
+    fakeDevice(false);
+    const { result } = renderTheme();
+    expect(result.current.theme).toBe('light');
+
+    act(() => elsewhere('dark'));
+    expect(result.current).toMatchObject({ theme: 'dark', choice: 'dark' });
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+
+    act(() => elsewhere(null));
+    expect(result.current).toMatchObject({ theme: 'light', choice: null });
+  });
+
+  it('is not moved by another tab writing something else, or by one when its own write failed', () => {
+    fakeDevice(false);
+    const { result } = renderTheme();
+    localStorage.setItem(THEME_STORAGE_KEY, 'dark');
+    act(() => {
+      window.dispatchEvent(new StorageEvent('storage', { key: 'kys.tips' }));
+    });
+    expect(result.current.theme).toBe('light');
+
+    readOnlyStorage();
+    act(() => result.current.setTheme('light'));
+    act(() => {
+      window.dispatchEvent(new StorageEvent('storage', { key: THEME_STORAGE_KEY }));
+    });
+    expect(result.current.theme).toBe('light');
+  });
+});
+
 describe('the no-flash script and the hook', () => {
   const STORED = [null, 'light', 'dark', 'not-a-theme'] as const;
 

@@ -1,7 +1,9 @@
 /**
  * Settings Page
  *
- * User settings with tabbed navigation for:
+ * Know Your Synth's own settings (the look, the panel, MIDI, the synth
+ * profile and lists: `components/app/account/`), then Sunrise's account
+ * settings, with tabbed navigation for:
  * - Profile: Edit profile information
  * - Security: Change password
  * - Notifications: Email preferences
@@ -22,6 +24,12 @@ import { parseUserPreferences } from '@/lib/validations/user';
 import { SettingsTabs } from '@/components/settings/settings-tabs';
 import { getInitials } from '@/lib/utils/initials';
 import { AccountSections } from '@/components/account/account-sections';
+import { SettingsFrame } from '@/components/app/account/settings-parts';
+import {
+  AccountPart,
+  PlayerSettingsParts,
+  PrivacyPart,
+} from '@/components/app/account/settings-sections';
 import { localeOptions } from '@/lib/i18n/locale-options';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -83,39 +91,38 @@ export default async function SettingsPage() {
   const t = await getTranslations('account.settings');
 
   return (
-    <div className="space-y-6">
-      {/* Page Header */}
-      <div>
-        <h1 className="text-2xl font-bold">{t('title')}</h1>
-        <p className="text-muted-foreground">{t('description')}</p>
-      </div>
+    // FORK: our frame, and our own settings before and after Sunrise's tabs (`f-account-look` t-472).
+    <SettingsFrame title={t('title')} lead={t('description')}>
+      <PlayerSettingsParts userId={user.id} />
+
+      {/* The app's registered sections (#595): the synth profile and the synths owned and wanted. */}
+      <AccountSections surface="settings" userId={user.id} />
 
       {/* Settings Tabs with URL persistence */}
-      <SettingsTabs
-        user={{
-          name: user.name,
-          email: user.email,
-          bio: user.bio,
-          phone: user.phone,
-          timezone: user.timezone,
-          location: user.location,
-          image: user.image,
-          emailVerified: user.emailVerified,
-          role: user.role,
-          createdAt: user.createdAt,
-        }}
-        preferences={preferences}
-        hasPasswordAccount={hasPasswordAccount}
-        oauthProviders={oauthProviders}
-        initials={initials}
-        language={{ locale: user.locale, options: localeOptions() }}
-      />
+      <AccountPart>
+        <SettingsTabs
+          user={{
+            name: user.name,
+            email: user.email,
+            bio: user.bio,
+            phone: user.phone,
+            timezone: user.timezone,
+            location: user.location,
+            image: user.image,
+            emailVerified: user.emailVerified,
+            role: user.role,
+            createdAt: user.createdAt,
+          }}
+          preferences={preferences}
+          hasPasswordAccount={hasPasswordAccount}
+          oauthProviders={oauthProviders}
+          initials={initials}
+          language={{ locale: user.locale, options: localeOptions() }}
+        />
+      </AccountPart>
 
-      {/* Fork-registered sections (#595). Renders nothing in vanilla Sunrise.
-          Below the tabs rather than as a fifth one: the tab list is a fixed
-          four-column grid, and a fork's section is not always tab-shaped. */}
-      <AccountSections surface="settings" userId={user.id} />
-    </div>
+      <PrivacyPart />
+    </SettingsFrame>
   );
 }
 

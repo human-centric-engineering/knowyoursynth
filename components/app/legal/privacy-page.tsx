@@ -36,7 +36,7 @@ import { BRAND } from '@/lib/brand';
  * The policy's version. `lib/app/waitlist-config.ts` names it as the waitlist's `consentVersion`, so each entry
  * records the policy it joined under: change the two together (`tests/unit/lib/app/waitlist-config.test.ts`).
  */
-export const PRIVACY_UPDATED = '22 December 2026';
+export const PRIVACY_UPDATED = '25 December 2026';
 
 const description = `What ${BRAND.name} keeps about you, what is public, who else handles it, and how to download or delete it.`;
 
@@ -245,13 +245,23 @@ export default function PrivacyPolicyPage() {
           your browser&apos;s local storage.
         </p>
         <p>
-          <strong>What the synth page keeps in your browser.</strong> The last synth you opened and
-          the view you chose, each synth&apos;s panel as you left it and the shared patch it was
-          opened from, your display choices (hover help, the sound map, the harmonics strip and the
-          effects rack, and whether the rack is open), whether to reconnect your MIDI device, and
-          when and under which account those settings last changed. Signed in, the settings and each
-          synth&apos;s panel are also saved to your account so they follow you to other devices.
-          Your MIDI devices are used only by the page in your browser.
+          <strong>What the synth page keeps in your browser.</strong> The last synth you opened;
+          each synth&apos;s panel as you left it, and the shared patch it was opened from; whether
+          panels are drawn as the hardware or an outline, and in which layout; your display choices
+          (hover help, the magnifier, the sound map, live signal, the harmonics strip, how the synth
+          picker lists synths, the effects rack and whether it is open, what is shown under the
+          panel, where the lesson card stands, English labels, the phone view, and notes you have
+          put away); the sequencer&apos;s metronome and backing; your MIDI choices (whether to
+          reconnect, the devices you send to and take the clock from, and what is sent to each
+          synth); and when and under which account those settings and panels last changed. If you
+          choose dark or light, that is kept there too, and so is what you tick on the checklist in
+          Learn.
+        </p>
+        <p>
+          Signed in, hover help, the sound map, the harmonics strip, the picker&apos;s list, the
+          effects rack and each synth&apos;s panel are also saved to your account so they follow you
+          to other devices. The rest stays in the browser. Your MIDI devices are used only by the
+          page in your browser.
         </p>
         <p>
           <strong>Optional: Google Analytics.</strong> If you accept optional cookies, we use Google

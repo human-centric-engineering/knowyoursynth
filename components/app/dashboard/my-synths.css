@@ -1,0 +1,251 @@
+/* My synths (`my-synths.tsx`): their panels on the stage, then three lists. The column, the band and the links are the
+ * site's (`components/app/shell/site.css`), the rows the shared list's. */
+
+/* -- The stage. Muted words are too faint on it, so all of them are the text's. -- */
+
+.kys-mine {
+  color: var(--kys-text);
+}
+.kys-mine-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-block: 32px 38px;
+}
+.kys-mine-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.kys-mine-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kys-mine-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.kys-mine-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.kys-mine-panels {
+  display: grid;
+  gap: 18px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kys-mine-panel {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 20px;
+}
+/* A strip across the panel, as much of it as there is room for. */
+.kys-mine-panel-picture {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.kys-mine-panel-picture img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  border-radius: 6px;
+  box-shadow: var(--kys-float);
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+.kys-mine-panel-words {
+  width: 210px;
+  flex: none;
+}
+.kys-mine-panel-words p {
+  margin: 2px 0 9px;
+  font-size: 13.5px;
+}
+@media (min-width: 1100px) {
+  .kys-mine-pairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kys-mine-pairs .kys-mine-panel-words {
+    width: 170px;
+  }
+}
+.kys-mine-more {
+  margin-top: 14px;
+  align-self: flex-start;
+}
+.kys-mine-stage .kys-mine-more {
+  margin-top: 0;
+}
+.kys-mine-none,
+.kys-mine-others {
+  font-size: 14px;
+}
+.kys-mine-others {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.kys-mine-others ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* -- Someone new: where to start, beside a panel. -- */
+
+.kys-mine-start {
+  display: grid;
+  align-items: center;
+  gap: 24px 48px;
+}
+.kys-mine-start p {
+  max-width: 50ch;
+  margin: 10px 0 18px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.kys-mine-start .kys-mine-links + p {
+  margin: 18px 0 0;
+  font-size: 14px;
+}
+.kys-mine-start-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: var(--kys-float);
+}
+@media (min-width: 900px) {
+  .kys-mine-start:has(.kys-mine-start-panel) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+.kys-mine-begin {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 38px;
+}
+
+/* -- Under it. -- */
+
+.kys-mine-notice {
+  padding-top: 24px;
+}
+/* Sunrise's email card, as a line rather than a box: its title, how it stands, what it says and its button. */
+.kys-mine-notice > * {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 10px 16px;
+}
+.kys-mine-notice > * > * {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 0;
+}
+.kys-mine-notice > * > * > * {
+  margin-block: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* "Sent" is in Sunrise's green, too pale on a light page. */
+.kys-mine-notice .text-green-600 {
+  color: var(--kys-good);
+}
+.kys-mine-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  gap: 40px 48px;
+  padding-block: 38px 56px;
+}
+.kys-mine-part {
+  min-width: 0;
+}
+.kys-mine-about {
+  margin: 4px 0 10px;
+  color: var(--kys-muted);
+  font-size: 13.5px;
+}
+.kys-mine-empty {
+  max-width: 46ch;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--kys-line);
+  color: var(--kys-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.kys-mine-part .kys-site-link {
+  white-space: nowrap;
+}
+.kys-mine-star {
+  display: flex;
+  color: var(--kys-guide-text);
+}
+
+@media (max-width: 767px) {
+  .kys-mine-stage {
+    gap: 18px;
+    padding-block: 24px 28px;
+  }
+  .kys-mine-panel {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .kys-mine-panel-picture {
+    flex: none;
+  }
+  .kys-mine-panel-picture img {
+    height: 112px;
+  }
+  .kys-mine-panel .kys-mine-panel-words {
+    display: grid;
+    width: auto;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0 12px;
+  }
+  .kys-mine-panel-words p {
+    margin: 0;
+    grid-row: 2;
+  }
+  .kys-mine-panel-words .ui-btn {
+    grid-area: 1 / 2 / 3;
+  }
+  .kys-mine-panels {
+    gap: 22px;
+  }
+  .kys-mine-lists {
+    padding-block: 28px 44px;
+  }
+}
+@media (max-width: 767px), (pointer: coarse) {
+  .kys-mine-link {
+    display: inline-block;
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+  .kys-mine-others :is(ul, li) {
+    line-height: 44px;
+  }
+}

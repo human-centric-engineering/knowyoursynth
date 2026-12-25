@@ -289,8 +289,8 @@ Copy link copies the full address; where the browser blocks it, it says to copy 
 - **`back` takes one shape only** (`backToSound` in `components/app/synth/routes.ts`): one of the
   synth page, default view. Anything else, another site included, offers no link.
 - **My patches** says each sound's state under its name, and a shared one has ↗ to its page. The
-  dashboard's card says the same, the state linking to the page (`VISIBILITY_LABELS`,
-  `components/app/sharing/visibility.ts`, a plain module so the server card can read it).
+  list on My synths (`/dashboard`) says the same, with a link to the page beside it (`VISIBILITY_LABELS`,
+  `components/app/sharing/visibility.ts`, a plain module so the server page can read it).
 
 ### Save a copy when the original has gone
 
@@ -407,7 +407,7 @@ open report per person under the lock, the 429; the queue and its actions: admin
 reporter, each action's effect, audit entry and 409); the unlisted cases in `sharing.test.ts` and
 `published-sounds.test.ts` (every public read, the credit, the copy, the owner's 409s);
 `report-button.test.tsx`, `report-queue.test.tsx`, `reports-page.test.tsx`; the unlisted state in
-`sound-sharing.test.tsx`, `synth-page-mine.test.tsx` and `my-sounds-card.test.tsx`;
+`sound-sharing.test.tsx`, `synth-page-mine.test.tsx` and `my-synths.test.tsx`;
 `npm run smoke:sounds` (the lock, unlist and restore, the export and the FKs against a real
 database).
 
@@ -415,5 +415,5 @@ h3: `tests/unit/components/app/sharing/sound-sharing.test.tsx` (each state's but
 Copy link, the dialog: the tick, the three-tag cap, no username, an unreadable profile, each refusal
 kept in the dialog); `synth-page-mine.test.tsx` (the states in My patches, sharing the open sound);
 `synth-page-shared.test.tsx` (the copy falling back to a plain sound, and only on that refusal);
-`my-sounds-card.test.tsx`; `routes.test.ts` (`backToSound`); `synth-profile-form.test.tsx` (Back
+`my-synths.test.tsx`; `routes.test.ts` (`backToSound`); `synth-profile-form.test.tsx` (Back
 to your sound).

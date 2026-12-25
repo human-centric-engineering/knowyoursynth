@@ -253,7 +253,9 @@ import {
   LayoutLongSchema,
   PanelViewSchema,
   STORAGE_KEYS,
+  ZoomSchema,
   fitPanel,
+  followStored,
   useStoredPref,
   parseSession,
   readStored,
@@ -262,7 +264,7 @@ import {
   useStoredSession,
   writeStored,
 } from '@/components/app/synth/storage';
-import type { Session } from '@/components/app/synth/storage';
+import type { Session, Zoom } from '@/components/app/synth/storage';
 import { useSettings } from '@/components/app/synth/settings';
 import {
   MAP_OFF,
@@ -307,6 +309,7 @@ import type { LibraryHost } from '@/components/app/tutor/use-library-cards';
 import { useTutorPage } from '@/components/app/tutor/use-tutor-page';
 import type { ReplaceAction } from '@/lib/app/tutor/page-actions';
 import { useSplitPoint } from '@/components/app/synth/split-point';
+import { midiPref } from '@/components/app/synth/midi-pref';
 import { useMidi } from '@/components/app/synth/use-midi';
 import { useMidiOut } from '@/components/app/sequencer/use-midi-out';
 import { useClockIn } from '@/components/app/sequencer/use-clock-in';
@@ -464,6 +467,18 @@ const pushedBlank = (state: unknown): boolean =>
  * own and leaves its idea of the address where it was.
  */
 const blankState = (state: unknown) => (pushedBlank(state) ? { [BLANK_MARK]: true } : null);
+/**
+ * Marks a history entry whose `?view=` this page wrote from the visitor's own choice, rather than one they followed a
+ * link to. Coming back to it, the choice as it stands now is shown: it may have been changed in Settings since (t-472).
+ */
+const VIEW_MARK = 'kysOwnView';
+const ownView = (state: unknown): boolean =>
+  typeof state === 'object' && state !== null && VIEW_MARK in state;
+/** The mark carried over to a new address for the same entry, which keeps its view. */
+const viewState = (state: unknown) => (ownView(state) ? { [VIEW_MARK]: true } : null);
+/** Both marks, for an entry that stays what it is while its address changes. */
+const entryState = (state: unknown) =>
+  pushedBlank(state) || ownView(state) ? { ...blankState(state), ...viewState(state) } : null;
 /** The unmodelled member the address names on this synth's own page, if any. */
 function memberAt(synthId: string): string | null {
   const url = new URL(window.location.href);
@@ -659,7 +674,11 @@ function Synth({
           [ownLayout]: next.long,
         });
       }
-      window.history.replaceState(blankState(window.history.state), '', hereHref(next));
+      window.history.replaceState(
+        { ...blankState(window.history.state), [VIEW_MARK]: true },
+        '',
+        hereHref(next)
+      );
     },
     [hereHref, ownLayout]
   );
@@ -689,16 +708,35 @@ function Synth({
       setView(hash.view);
       return;
     }
-    if (urlView) return;
+    if (urlView && !ownView(window.history.state)) return;
     // Outline is one choice for every synth; Long / Full is this kind of layout's own (`STORAGE_KEYS.layouts`).
     const stored = PanelViewSchema.safeParse(readStored(STORAGE_KEYS.view));
     const longs = LayoutLongSchema.safeParse(readStored(STORAGE_KEYS.layouts));
     const restored = {
       outline: stored.success && stored.data.outline,
-      long: !!ownLayout && longs.success && !!longs.data[ownLayout],
+      long: urlView ? urlView.long : !!ownLayout && longs.success && !!longs.data[ownLayout],
     };
-    if (restored.outline || restored.long) setView(restored);
+    const from = urlView ?? DEFAULT_VIEW;
+    if (restored.outline !== from.outline || restored.long !== from.long) setView(restored);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once, on arrival
+  // Outline chosen in another tab, on the settings page or another synth's: this panel is drawn that way too, and its
+  // address says so. Layout stays, as it is this synth's own.
+  useEffect(
+    () =>
+      followStored(STORAGE_KEYS.view, (raw) => {
+        const chosen = PanelViewSchema.safeParse(raw);
+        const now = viewRef.current;
+        if (!chosen.success || chosen.data.outline === now.outline) return;
+        const next = { ...now, outline: chosen.data.outline };
+        setViewState(next);
+        window.history.replaceState(
+          { ...blankState(window.history.state), [VIEW_MARK]: true },
+          '',
+          hereHref(next)
+        );
+      }),
+    [hereHref]
+  );
 
   // The panel as drawn: the synth's own layout (modular or compact), or the full faceplate with Long. Only positions
   // and the view differ from `synthDef`.
@@ -826,7 +864,11 @@ function Synth({
     }
     const url = new URL(window.location.href);
     url.searchParams.delete('sound');
-    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    window.history.replaceState(
+      viewState(window.history.state),
+      '',
+      `${url.pathname}${url.search}${url.hash}`
+    );
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once, on arrival
 
   // ── a shared sound (`f-sharing` h2) ──
@@ -928,7 +970,8 @@ function Synth({
   const [octave, setOctave] = useState(0);
   const [hold, setHold] = useState(false);
   const [engineError, setEngineError] = useState('');
-  const [zoom, setZoom] = useState<number>(0); // magnifier: 0 = off, else the enlargement
+  // The magnifier: 0 is off, else the enlargement. Kept in the browser, so Settings offers it as well (t-472).
+  const [zoom, setZoom] = useStoredPref<Zoom>(STORAGE_KEYS.zoom, ZoomSchema, 0);
   const [scale, setScale] = useState<PanelScale>(1); // the panel's size: 1 fits the page
   // The phone player or the full panel (`f-phone-player`): `null` until the window and the stored choice are read,
   // while both are in the page and CSS shows one. Hooks that watch the full panel's elements are told when it is put
@@ -1526,8 +1569,6 @@ function Synth({
     syncSounding(h);
   };
 
-  const rememberMidi = useCallback((v: boolean) => writeStored(STORAGE_KEYS.midi, v), []);
-  const loadMidi = useCallback(() => readStored(STORAGE_KEYS.midi) === true, []);
   // A wheel lane playing over MIDI out (`f-performance-wheels`): the pattern has one, and it is sent and playing. Its
   // CC 1 coming back in (a DAW echoing it) is not the hand, but the controller's own wheel is (t-313): what a step the
   // lane leaves alone sends, and what live record writes (t-310). So only what MIDI out has just sent on it is dropped.
@@ -1560,8 +1601,7 @@ function Synth({
     noteOff,
     onWheel: wheelIn,
     onBend: bendIn,
-    remember: rememberMidi,
-    load: loadMidi,
+    ...midiPref,
   });
   // The browser only starts sound after a click, so connecting MIDI also turns the sound on.
   const connectMidi = () => {
@@ -2763,7 +2803,11 @@ function Synth({
     if (signedIn) void openMine(mineParam);
     const url = new URL(window.location.href);
     url.searchParams.delete('mine');
-    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    window.history.replaceState(
+      viewState(window.history.state),
+      '',
+      `${url.pathname}${url.search}${url.hash}`
+    );
   }, [authPending, signedIn]); // eslint-disable-line react-hooks/exhaustive-deps -- once, when the session is known
 
   // Load the shared sound onto the panel, as opening one of the user's does. `keep`: the stored panel was opened from
@@ -2800,7 +2844,11 @@ function Synth({
     );
     if (!atShared && !sharedGone.current) {
       setAtShared(true);
-      window.history.replaceState(null, '', sharedSoundHref(synthId, shared.slug, viewRef.current));
+      window.history.replaceState(
+        viewState(window.history.state),
+        '',
+        sharedSoundHref(synthId, shared.slug, viewRef.current)
+      );
     }
   };
   // On arrival, over whatever was stored, as `?sound=` does: the address names this sound. The account's last panel
@@ -2844,7 +2892,11 @@ function Synth({
       // opens it rather than the shared sound (t-51).
       if (shared) {
         setAtShared(false);
-        window.history.replaceState(null, '', synthHref(synthId, viewRef.current));
+        window.history.replaceState(
+          viewState(window.history.state),
+          '',
+          synthHref(synthId, viewRef.current)
+        );
       }
     }
   };
@@ -3345,11 +3397,16 @@ function Synth({
     // each member seen.
     if (blankSlug)
       window.history.replaceState(
-        blankState(window.history.state),
+        entryState(window.history.state),
         '',
         memberHref(synthId, slug, view)
       );
-    else window.history.pushState({ [BLANK_MARK]: true }, '', memberHref(synthId, slug, view));
+    else
+      window.history.pushState(
+        { ...viewState(window.history.state), [BLANK_MARK]: true },
+        '',
+        memberHref(synthId, slug, view)
+      );
   };
   const hideBlank = () => {
     setBlank(null);
@@ -3358,7 +3415,7 @@ function Synth({
     // reopening the blank panel. Marked in the entry itself, so it holds across Back and Forward. One arrived on
     // directly has nothing before it on this page: its address is replaced.
     if (pushedBlank(window.history.state)) window.history.back();
-    else window.history.replaceState(null, '', synthHref(synthId, view));
+    else window.history.replaceState(viewState(window.history.state), '', synthHref(synthId, view));
   };
   // A synth chosen in the picker (`f-synth-picker` t-328). This one again leaves a blank panel for its own; another
   // member of its family is reached as the version toggle reaches it, with the panel carried across.
