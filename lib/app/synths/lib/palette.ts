@@ -12,6 +12,9 @@ export const PALETTE = {
   dark: {
     desk: '#0c0f11',
     line: '#363a3e',
+    surface: '#1f2225',
+    raised: '#2c2f34',
+    stage: '#42464a',
     text: '#eef0f3',
     muted: '#b1b6bd',
     faint: '#8e949b',

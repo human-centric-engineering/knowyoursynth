@@ -39,13 +39,19 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useTheme } from '@/hooks/use-theme';
 import { EVENTS, useAnalytics } from '@/lib/analytics';
-import { footerLegalItems, publicNavItems } from '@/lib/app/public-nav';
+import { protectedNavItems } from '@/lib/app/protected-nav';
+import { footerLegalItems, footerNavItems, publicNavItems } from '@/lib/app/public-nav';
+import { AUTH_LANDING_ROUTE } from '@/lib/auth-landing/route';
 import { authClient, useSession } from '@/lib/auth/client';
 import { isPlatformAdmin } from '@/lib/auth/roles';
 import { BRAND } from '@/lib/brand';
 import { useConsent } from '@/lib/consent';
 import { resolveFooterCopyright } from '@/lib/footer/copyright';
-import { DEFAULT_FOOTER_LEGAL, DEFAULT_PUBLIC_NAV } from '@/lib/public-nav/types';
+import {
+  DEFAULT_FOOTER_LEGAL,
+  DEFAULT_FOOTER_NAV,
+  DEFAULT_PUBLIC_NAV,
+} from '@/lib/public-nav/types';
 import { getInitials } from '@/lib/utils/initials';
 
 /** The full-screen element while there is one, which is all that is drawn then; else the page's body. */
@@ -133,6 +139,14 @@ const THEMES = [
   ['device', 'As this device'],
 ] as const;
 
+/** The site's pages: its menu, then the ones its footer has, as neither is drawn round the player. */
+const sitePages = [
+  ...(publicNavItems ?? DEFAULT_PUBLIC_NAV),
+  ...(footerNavItems ?? DEFAULT_FOOTER_NAV),
+];
+/** Where someone signed in lands: their synths. */
+const landing = protectedNavItems?.find((item) => item.href === AUTH_LANDING_ROUTE);
+
 /** What the site's menu holds. Its own component so what it reads is read only while it is open. */
 function SiteMenuItems({ signInHref }: { signInHref: string }) {
   const { data: session } = useSession();
@@ -160,6 +174,11 @@ function SiteMenuItems({ signInHref }: { signInHref: string }) {
       {user ? (
         <>
           <DropdownMenuLabel className="max-w-[260px] truncate">{user.name}</DropdownMenuLabel>
+          {landing && (
+            <DropdownMenuItem asChild>
+              <Link href={landing.href}>{landing.label}</Link>
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem asChild>
             <Link href="/profile">Profile</Link>
           </DropdownMenuItem>
@@ -202,7 +221,7 @@ function SiteMenuItems({ signInHref }: { signInHref: string }) {
       </DropdownMenuRadioGroup>
       <DropdownMenuSeparator />
       <div className="kys-head-pages">
-        {(publicNavItems ?? DEFAULT_PUBLIC_NAV).map((item) => (
+        {sitePages.map((item) => (
           <DropdownMenuItem key={item.href} asChild>
             <Link href={item.href}>{item.label}</Link>
           </DropdownMenuItem>

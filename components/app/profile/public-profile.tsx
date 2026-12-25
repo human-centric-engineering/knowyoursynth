@@ -1,88 +1,103 @@
-import Link from 'next/link';
+import '@/components/app/profile/profile.css';
 
 import { bankHref } from '@/components/app/bank/routes';
+import { CopyLink } from '@/components/app/sharing/copy-link';
 import { PatternCards } from '@/components/app/sharing/pattern-cards';
 import { SoundCards } from '@/components/app/sharing/sound-cards';
+import { Empty } from '@/components/app/ui/empty';
+import { List, ListRow } from '@/components/app/ui/list';
 import { LINK_LABELS } from '@/lib/app/profile/links';
 import type { PublicProfile, PublicSynth } from '@/lib/app/profile/public';
 
 /**
- * A user's public profile (`/u/[username]`, `f-profiles` r3): their username, where their music is, their published
- * sounds (`f-sharing` h2) and patterns (`f-step-sequencer` t-83), and the synths they own and want where they show them. Each synth opens its databank page.
+ * A user's public profile (`/u/[username]`, `f-profiles` r3; redrawn in `f-site-look` t-469): their username, where their
+ * music is, the synths they own and want where they show them, and their published sounds (`f-sharing` h2) and patterns
+ * (`f-step-sequencer` t-83). Each synth opens its databank page.
  *
- * Only the {@link PublicProfile} reaches it, so it has nothing private to show. Styled as the databank's pages are,
- * on the consumer surface's `--kys-*` roles.
+ * Only the {@link PublicProfile} reaches it, so it has nothing private to show.
  */
 export function PublicProfileView({ profile }: { profile: PublicProfile }) {
   const { username, links, owned, wishlist, sounds, patterns } = profile;
   const empty =
     links.length === 0 && sounds.length === 0 && patterns.length === 0 && !owned && !wishlist;
   return (
-    <article className="mx-auto w-full max-w-[960px] px-4 py-8 text-(--kys-text) sm:px-6">
-      <header className="border-b border-(--kys-line) pb-5">
-        <p className="kys-label text-(--kys-muted)">Synth profile</p>
-        <h1 className="kys-page-title mt-1 break-words">{username}</h1>
-        {links.length > 0 && (
-          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Where their music is">
-            {links.map((l) => (
-              <li key={l.platform}>
-                <a
-                  href={l.url}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  className="inline-flex items-baseline gap-1.5 rounded-md border border-(--kys-line) px-2.5 py-1 text-sm hover:border-(--kys-guide-rim) hover:text-(--kys-guide-text)"
-                >
-                  <span className="kys-label text-(--kys-muted)">{LINK_LABELS[l.platform]}</span>
-                  <span className="break-all">{l.display}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+    <article className="kys-wide kys-page kys-profile">
+      <header className="kys-profile-head">
+        <span aria-hidden="true" className="kys-profile-initial">
+          {username.charAt(0)}
+        </span>
+        <div className="kys-profile-words">
+          <p className="text-(--kys-muted)">Synth profile</p>
+          <h1 className="kys-page-title break-words">{username}</h1>
+          {links.length > 0 && (
+            <ul className="kys-profile-links" aria-label="Where their music is">
+              {links.map((l) => (
+                <li key={l.platform}>
+                  {LINK_LABELS[l.platform]}{' '}
+                  <a
+                    href={l.url}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    aria-label={`${LINK_LABELS[l.platform]} ${l.display}`}
+                    className="kys-site-link break-all"
+                  >
+                    {l.display}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className="kys-profile-actions">
+          <CopyLink href={`/u/${encodeURIComponent(username)}`} />
+        </div>
       </header>
+      {empty && (
+        <Empty title="Nothing shared here yet">
+          Patches and patterns they publish turn up on this page.
+        </Empty>
+      )}
+      {(owned || wishlist) && (
+        <div className="kys-profile-lists">
+          {owned && <SynthList title="Synths they own" synths={owned} />}
+          {wishlist && <SynthList title="On their wishlist" synths={wishlist} />}
+        </div>
+      )}
       {sounds.length > 0 && (
-        <section className="mt-6">
-          <h2 className="kys-label mb-2 text-(--kys-muted)">Patches ({sounds.length})</h2>
-          <SoundCards sounds={sounds} showAuthor={false} />
+        <section>
+          <h2 className="kys-section-title">Patches ({sounds.length})</h2>
+          <SoundCards sounds={sounds} showAuthor={false} headingLevel="h3" />
         </section>
       )}
       {patterns.length > 0 && (
-        <section className="mt-6">
-          <h2 className="kys-label mb-2 text-(--kys-muted)">Patterns ({patterns.length})</h2>
-          <PatternCards patterns={patterns} showAuthor={false} />
+        <section>
+          <h2 className="kys-section-title">Patterns ({patterns.length})</h2>
+          <PatternCards patterns={patterns} showAuthor={false} headingLevel="h3" />
         </section>
       )}
-      {owned && <SynthList title="Synths they own" synths={owned} />}
-      {wishlist && <SynthList title="On their wishlist" synths={wishlist} />}
-      {empty && <p className="mt-6 text-[15px] text-(--kys-muted)">Nothing shared here yet.</p>}
     </article>
   );
 }
 
 function SynthList({ title, synths }: { title: string; synths: PublicSynth[] }) {
   return (
-    <section className="mt-6">
-      <h2 className="kys-label mb-2 text-(--kys-muted)">
+    <section>
+      <h2 className="kys-section-title">
         {title} {synths.length > 0 && `(${synths.length})`}
       </h2>
       {synths.length === 0 ? (
         <p className="text-[15px] text-(--kys-muted)">None listed yet.</p>
       ) : (
-        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <List>
           {synths.map((s) => (
-            <li key={s.instrumentId}>
-              <Link
-                href={bankHref('instruments', s.instrumentId)}
-                className="block h-full rounded-md border border-(--kys-line) bg-(--kys-surface) px-3 py-2 hover:border-(--kys-guide-rim)"
-              >
-                <span className="block font-semibold">{s.name}</span>
-                <span className="block text-[13px] text-(--kys-muted)">
-                  {[s.maker, s.year].filter(Boolean).join(' · ')}
-                </span>
-              </Link>
-            </li>
+            <ListRow
+              key={s.instrumentId}
+              title={s.name}
+              sub={[s.maker, s.year].filter(Boolean).join(' · ')}
+              href={bankHref('instruments', s.instrumentId)}
+            />
           ))}
-        </ul>
+        </List>
       )}
     </section>
   );

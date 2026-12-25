@@ -1,0 +1,350 @@
+/* The home page (`home-page.tsx`): the panel as wide as the page, then the sections. The column, the band and the links
+ * are the site's (`components/app/shell/site.css`). */
+
+/* -- The top: the heading and its line side by side, the panel, and what to put on it. -- */
+
+.kys-home-hero > .kys-wide {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-block: 40px;
+}
+.kys-home-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 40px;
+}
+.kys-home-title {
+  max-width: 13ch;
+  font-size: clamp(40px, 5.6vw, 82px);
+}
+.kys-home-intro > p {
+  max-width: 400px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+/* One shape for every synth, so choosing another moves nothing under it: the Model D's, which the page opens on, so its
+ * edges are the page's. A deeper panel stands narrower in it. */
+.kys-home-bench {
+  position: relative;
+  aspect-ratio: 2.68 / 1;
+}
+.kys-home-bench img {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  margin: auto;
+  border-radius: 8px;
+  box-shadow: var(--kys-float);
+}
+.kys-home-deck {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  min-height: 80px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--kys-ground);
+  box-shadow: 0 0 0 1px var(--kys-line);
+}
+.kys-home-deck .kys-home-synth {
+  width: auto;
+  min-width: 210px;
+  flex: none;
+}
+/* The row is pushed along when it does not fit, and fades out at its end to say so. The last patch, and one reached with
+ * the keyboard, stops clear of the fade. */
+.kys-home-patches {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 4px 48px 4px 4px;
+  scroll-padding-inline: 4px 48px;
+  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+  scrollbar-width: thin;
+  scrollbar-color: var(--kys-edge) transparent;
+}
+.kys-home-patches li {
+  flex: none;
+}
+.kys-home-patches .ui-btn {
+  gap: 8px;
+}
+.kys-home-go {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+}
+.kys-home-soon {
+  flex: 1;
+  font-size: 15px;
+}
+
+/* -- The sections under it. -- */
+
+.kys-home-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 60px;
+}
+.kys-home-section + .kys-home-section {
+  padding-top: 0;
+}
+.kys-home-row {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+.kys-home-words {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 12px 48px;
+}
+.kys-home-words p,
+.kys-home-section .kys-box p,
+.kys-prose p,
+.kys-home-questions dd {
+  max-width: 50ch;
+  color: var(--kys-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* The row runs off the side and is pushed along. Its room under the panels is their shadow's. */
+.kys-home-strip {
+  display: flex;
+  gap: 26px;
+  overflow-x: auto;
+  margin: 0 -6px;
+  padding: 6px 6px 22px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--kys-edge) transparent;
+}
+.kys-home-strip li {
+  flex: none;
+}
+.kys-home-strip a {
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+}
+.kys-home-strip img {
+  width: auto;
+  max-width: none;
+  height: 150px;
+  margin-bottom: 14px;
+  border-radius: 5px;
+  background: var(--kys-raised);
+  box-shadow: var(--kys-float);
+}
+.kys-home-strip-name {
+  display: flex;
+  min-height: 26px;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.kys-home-strip a:hover .kys-home-strip-name {
+  color: var(--kys-guide-text);
+}
+.kys-home-strip-made {
+  color: var(--kys-muted);
+  font-size: 13.5px;
+}
+
+/* The words on one side, what they are about on the other. */
+.kys-home-split,
+.kys-home-waitlist {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 20px 72px;
+}
+.kys-home-waitlist {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.kys-home-waitlist p {
+  max-width: 52ch;
+}
+.kys-home-waitlist > div:first-child > p {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.kys-home-waitlist > :last-child {
+  margin-top: 0;
+}
+
+.kys-home-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.kys-home-cards .kys-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.kys-home-cards .kys-title {
+  font-size: 20px;
+}
+.kys-home-cards .kys-site-link,
+.kys-prose .kys-site-link {
+  font-size: 15px;
+  font-weight: 500;
+}
+.kys-prose {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* Four parts of a synth with the signal between them. */
+.kys-home-signal {
+  display: flex;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 14px;
+}
+.kys-home-signal > span {
+  position: relative;
+  flex: 1;
+}
+.kys-home-signal > span:last-child {
+  flex: none;
+}
+.kys-home-signal > span:not(:last-child)::before {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--kys-osc);
+  content: '';
+}
+.kys-home-signal .kys-module-name {
+  position: relative;
+  padding: 10px 12px;
+  border: 1.5px solid var(--kys-edge);
+  border-radius: 5px;
+  background: var(--kys-raised);
+}
+/* The steps of a lesson, the second one open. */
+.kys-home-steps {
+  display: flex;
+  width: 100%;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+.kys-home-steps > span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 6px;
+  border-radius: 7px;
+  background: var(--kys-desk);
+  box-shadow: var(--kys-sink);
+}
+.kys-home-steps > span[data-at='now'] {
+  background: var(--kys-raised);
+  box-shadow: inset 0 0 0 1.5px var(--kys-guide-text);
+}
+
+.kys-home-questions > div {
+  padding-block: 15px;
+  border-top: 1px solid var(--kys-line);
+}
+.kys-home-questions > div:last-child {
+  border-bottom: 1px solid var(--kys-line);
+}
+.kys-home-questions dt {
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+
+/* Five names do not fit half a page: the signs stand alone. The parts are named in full on the panel. */
+@media (max-width: 1279px) {
+  .kys-home-steps .kys-module-name {
+    gap: 0;
+    font-size: 0;
+  }
+  .kys-home-signal .kys-module-name {
+    gap: 5px;
+    padding: 9px 7px;
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 1099px) {
+  /* The two buttons take a line of their own, under the patches. */
+  .kys-home-deck {
+    flex-wrap: wrap;
+  }
+  .kys-home-patches {
+    flex-basis: 300px;
+  }
+  .kys-home-go {
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .kys-home-hero > .kys-wide {
+    gap: 20px;
+    padding-block: 28px 24px;
+  }
+  .kys-home-intro > p {
+    font-size: 17px;
+  }
+  .kys-home-bench {
+    aspect-ratio: 2 / 1;
+  }
+  .kys-home-deck {
+    padding: 12px;
+  }
+  .kys-home-deck .kys-home-synth,
+  .kys-home-patches,
+  .kys-home-go > * {
+    width: 100%;
+    flex-basis: auto;
+  }
+  .kys-home-go {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .kys-home-section {
+    gap: 18px;
+    padding-block: 44px;
+  }
+  .kys-home-strip {
+    gap: 18px;
+  }
+  .kys-home-strip img {
+    height: 112px;
+  }
+  .kys-home-split,
+  .kys-home-waitlist,
+  .kys-home-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kys-home-cards .kys-box {
+    padding: 18px;
+  }
+  .kys-home-signal .kys-module-name {
+    gap: 0;
+    font-size: 0;
+  }
+}

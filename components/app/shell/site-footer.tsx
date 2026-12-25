@@ -13,14 +13,17 @@ import { useConsent } from '@/lib/consent';
 import { resolveFooterCopyright } from '@/lib/footer/copyright';
 import { DEFAULT_FOOTER_LEGAL, DEFAULT_FOOTER_NAV } from '@/lib/public-nav/types';
 
+import '@/components/app/shell/site.css';
+
 /**
- * The marketing pages' footer (`f-ui-tweaks` t-410), in place of Sunrise's `PublicFooter` in the `(public)` layout
- * (CUSTOMIZATION.md, "When a surface needs a different frame"; divergence row 20).
+ * The site's footer (`f-ui-tweaks` t-410, redrawn in `f-site-look` t-466), in place of Sunrise's own in the `(public)`,
+ * `(panel)` and `(protected)` layouts (CUSTOMIZATION.md, "When a surface needs a different frame"; divergence rows 20
+ * and 29).
  *
- * The name and the not-affiliated notice (`lib/app/footer.ts`) on the left, the language switch under them, then the
- * links in labelled columns. **Cookie Preferences** stays in the legal column: a fork that supplies its own footer has
- * to render a real one. Then **Follow along**, the social channels that have a URL (`f-prelaunch-site` t-398), left out
- * when none has. Under it all, centred, the studio credit.
+ * The not-affiliated notice (`lib/app/footer.ts`) on the left, and on the right the pages the menu leaves out with the
+ * legal ones. **Cookie Preferences** stays among them: a fork that supplies its own footer has to render a real one.
+ * Then the language switch and **Follow along**, the social channels that have a URL (`f-prelaunch-site` t-398), each
+ * left out when there is nothing in it. Under it all, centred, the studio credit.
  */
 
 const STUDIO = { name: 'HCE Studio', href: 'https://hce.studio' };
@@ -31,29 +34,6 @@ const siteLinks = footerNavItems ?? DEFAULT_FOOTER_NAV;
 const isDefaultSite = footerNavItems == null;
 const legalLinks = footerLegalItems ?? DEFAULT_FOOTER_LEGAL;
 const isDefaultLegal = footerLegalItems == null;
-
-/** The app's own pages. The app's pages are in English, so these are too. */
-const appLinks = [
-  { href: '/synths', label: 'Synths' },
-  { href: '/sound-design-intro', label: 'Sound Design Intro' },
-  { href: '/patterns', label: 'Patterns' },
-  { href: '/explore', label: 'Explore' },
-  { href: '/bank', label: 'Databank' },
-];
-
-const linkClass = 'text-(--kys-muted) transition-colors hover:text-(--kys-text)';
-
-function Column({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return (
-    <nav aria-labelledby={id}>
-      {/* A label, not a heading, so the page's outline ends with its own sections. */}
-      <p id={id} className="kys-label text-(--kys-muted)">
-        {title}
-      </p>
-      <ul className="mt-3 space-y-2 text-[14px]">{children}</ul>
-    </nav>
-  );
-}
 
 interface SiteFooterProps {
   /** The visitor's language switch, built by the public layout. Omitted, nothing renders. */
@@ -71,80 +51,51 @@ export function SiteFooter({ languageSwitch }: SiteFooterProps = {}) {
   };
 
   return (
-    <footer className="kys-frame border-t border-(--kys-line) bg-(--kys-surface) text-(--kys-text)">
-      <div className="mx-auto w-full max-w-[960px] px-4 pt-12 pb-8 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
-            <p className="kys-wordmark text-[15px]">{BRAND.name}</p>
-            {notice && (
-              <FooterAttribution
-                line={notice}
-                className="mt-3 max-w-[22rem] text-[13px] leading-relaxed text-(--kys-muted)"
-              />
-            )}
-            {/* The switch centres itself in its box, so the box hugs it to keep it on the left. */}
-            {languageSwitch && <div className="mt-5 w-fit">{languageSwitch}</div>}
-          </div>
-
-          <div
-            className={`grid grid-cols-2 gap-10 md:col-span-3 ${channels.length > 0 ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`}
-          >
-            <Column id="footer-app" title="Play and learn">
-              {appLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className={linkClass}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </Column>
-            <Column id="footer-site" title={BRAND.name}>
-              {siteLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className={linkClass}>
-                    {labelFor(link.href, link.label, isDefaultSite)}
-                  </Link>
-                </li>
-              ))}
-            </Column>
-            <Column id="footer-legal" title="Legal">
-              {legalLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className={linkClass}>
-                    {labelFor(link.href, link.label, isDefaultLegal)}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <button type="button" onClick={openPreferences} className={linkClass}>
-                  {t('footer.cookiePreferences')}
-                </button>
-              </li>
-            </Column>
-            {channels.length > 0 && (
-              <Column id="footer-follow" title="Follow along">
-                {channels.map(({ channel, url }) => (
-                  <li key={channel}>
-                    <a href={url} className={linkClass} rel="me noopener">
-                      {channel}
-                    </a>
-                  </li>
-                ))}
-              </Column>
-            )}
-          </div>
-        </div>
-
-        <p className="mt-12 border-t border-(--kys-line) pt-6 text-center text-[13px] text-(--kys-muted)">
-          Made by{' '}
-          <a
-            href={STUDIO.href}
-            className="font-semibold text-(--kys-text) no-underline underline-offset-4 hover:underline focus-visible:underline"
-          >
-            {STUDIO.name}
-          </a>
-        </p>
+    <footer className="kys-site-footer">
+      <div className="kys-site-footer-row">
+        {notice && <FooterAttribution line={notice} />}
+        <nav aria-label="Footer" className="kys-site-footer-links">
+          {siteLinks.map((link) => (
+            <Link key={link.href} href={link.href}>
+              {labelFor(link.href, link.label, isDefaultSite)}
+            </Link>
+          ))}
+          {legalLinks.map((link) => (
+            <Link key={link.href} href={link.href}>
+              {labelFor(link.href, link.label, isDefaultLegal)}
+            </Link>
+          ))}
+          <button type="button" onClick={openPreferences}>
+            {t('footer.cookiePreferences')}
+          </button>
+        </nav>
       </div>
+
+      {(languageSwitch || channels.length > 0) && (
+        <div className="kys-site-footer-row">
+          {languageSwitch && <div>{languageSwitch}</div>}
+          {channels.length > 0 && (
+            <nav aria-labelledby="footer-follow" className="kys-site-footer-links">
+              <span id="footer-follow">Follow along</span>
+              {channels.map(({ channel, url }) => (
+                <a key={channel} href={url} rel="me noopener">
+                  {channel}
+                </a>
+              ))}
+            </nav>
+          )}
+        </div>
+      )}
+
+      <p className="text-center">
+        Made by{' '}
+        <a
+          href={STUDIO.href}
+          className="font-semibold text-(--kys-text) no-underline underline-offset-4 hover:underline focus-visible:underline"
+        >
+          {STUDIO.name}
+        </a>
+      </p>
     </footer>
   );
 }

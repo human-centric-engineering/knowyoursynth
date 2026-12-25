@@ -14,21 +14,31 @@
  * @see components/brand/auth-brand.tsx
  */
 
-import { describe, it, expect } from 'vitest';
-import { render } from '@testing-library/react';
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
 import { AuthBand, AuthBrand } from '@/components/brand/auth-brand';
 
-describe('auth brand slots, as shipped', () => {
-  it('AuthBand renders nothing', () => {
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe('auth brand slots', () => {
+  // FORK (Know Your Synth, t-470): AuthBand is filled with the mark, which leads
+  // home, and a stack of panels nobody has to be told about; AuthBrand, filled
+  // from t-395 until then, is as shipped again.
+  it('AuthBand renders the brand as a link home, over panels hidden from a screen reader', () => {
+    // happy-dom calls every image loaded and empty, which reads as one that failed
+    vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false);
     const { container } = render(<AuthBand />);
-    expect(container).toBeEmptyDOMElement();
+    expect(screen.getByRole('link', { name: 'Sunrise' })).toHaveAttribute('href', '/');
+    expect(screen.queryAllByRole('img')).toHaveLength(0);
+    const panels = [...container.querySelectorAll('[aria-hidden="true"] img')];
+    expect(panels).toHaveLength(4);
+    for (const img of panels) expect(img.getAttribute('alt')).toBe('');
   });
 
-  // FORK (Know Your Synth, t-395): AuthBrand is filled with the knob mark over
-  // the name, so its case is pinned to that; AuthBand keeps its empty guard.
-  it('AuthBrand renders the knob mark over the brand name', () => {
+  it('AuthBrand renders nothing', () => {
     const { container } = render(<AuthBrand />);
-    expect(container.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
-    expect(container.textContent).toBe('Sunrise');
+    expect(container).toBeEmptyDOMElement();
   });
 });

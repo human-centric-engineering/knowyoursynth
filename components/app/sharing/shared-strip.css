@@ -1,0 +1,59 @@
+/* The strip over a synth opened from someone's link (`shared-strip.tsx`). */
+
+.kys-shared {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--kys-line);
+  border-radius: 10px;
+  background: var(--kys-surface);
+  color: var(--kys-text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* In the player's frame it is a line of the frame's own, between the header and the stage. */
+.kys-frame-strips .kys-shared {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.kys-shared-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+.kys-shared-words {
+  min-width: 0;
+  flex: 1 1 300px;
+}
+.kys-shared-words h2 {
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+.kys-shared-words p {
+  color: var(--kys-muted);
+}
+.kys-shared-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.kys-shared-notes {
+  max-width: 80ch;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.kys-shared-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.kys-shared-said {
+  margin-top: 8px;
+}

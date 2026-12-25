@@ -69,7 +69,7 @@ export function synthThumbnailHref(id: string, size: 'row' | 'card' = 'row'): st
 
 /**
  * A synth's panel as a large picture (`f-try-me` t-405): at its starting values, or at one of its library sounds the
- * viewer is served. The try-me home page's hero.
+ * viewer is served. The home page's hero.
  */
 export function synthPanelPictureHref(id: string, sound?: string): string {
   const q = sound ? `?sound=${encodeURIComponent(sound)}` : '';

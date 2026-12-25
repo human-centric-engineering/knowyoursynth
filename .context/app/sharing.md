@@ -40,8 +40,9 @@ Patterns are shared the same way (`f-step-sequencer` t-83). What carried over an
 - **Don't decide "is this the visitor's own?" on the server from the public read.** It carries no
   owner, on purpose. The sound page asks the visitor's own sounds list (`sharedViewerOf`), which
   has each sound's slug.
-- **Don't colour a card or page by hand.** A synth's colours are its definition's `theme`
-  (`panel`, `panel2`, `ink`); `Synth.design` is only whether the maker's marks are drawn.
+- **Don't colour a panel by hand.** A synth's colours are its definition's `theme` (`panel`,
+  `panel2`, `ink`); `Synth.design` is only whether the maker's marks are drawn. What stands round a
+  panel, the page or the social card, is in the app's palette.
 
 ## Who can open a sound
 
@@ -191,22 +192,28 @@ serve are all the segment's `not-found.tsx`: "This sound isn't shared any more".
 - **Its lesson** (t-55), when it was saved with one, is in the Lesson panel in place of the
   library's, as on its owner's page. Stepping through it keeps the shared sound on show, so
   "controls moved" and Restore still count from it.
-- **The strip** (`components/app/sharing/shared-sound-strip.tsx`) above the panel: name, byline,
-  the `basedOn` and library credits, notes and tags. Signed out: **Sign in to save a copy**, back to
+- **The strip** (`components/app/sharing/shared-sound-strip.tsx`, laid out by `shared-strip.tsx`,
+  which the pattern's strip shares) above the panel: name, byline, the `basedOn` and library
+  credits, notes and tags, with its buttons beside them. For anyone: **Copy the link**
+  (`copy-link.tsx`), the page's own address. Signed out: **Sign in to save a copy**, back to
   this address. Signed in on someone else's: **Save a copy**, which sends the panel as it is with
   `source: { shared }`, so what they changed first is kept, and then opens the copy as theirs. On
-  their own: **Open it to edit**. Until the session and their list are known, nothing.
+  their own: **Open it to edit**. Until the session and their list are known, only
+  Copy the link.
 - **While the shared sound is on the panel**, the panel's own Save buttons are hidden: saving it is
   Save a copy, which credits it. "Controls moved" and Restore count from the shared panel. Opening
   any other sound leaves it; **Load it again** puts it back.
 - **Metadata:** a link share is `noindex`, and its description names no author unless the byline
   rule gives one. A published sound is canonical at its address.
 - **The social card** (`opengraph-image.tsx`, `components/app/sharing/sound-card-image.tsx`,
-  `social-card.tsx`; t-50). It is 1200×630. One line gives the maker and synth with the brand.
-  The next gives the sound's name (cut short with an ellipsis) and `@author` as the byline rule
-  allows. Below them is the synth's panel with this sound's values and cables, in the synth's
-  `Synth.design` and in the view the page opens in (the modular case for a modular synth). It sits
-  on a `panel` to `panel2` gradient in `ink`, from that synth's `theme`. A sound with nothing that
+  `social-card.tsx`; t-50, redrawn in t-469). It is 1200×630. The first line is the sound's name (cut
+  short with an ellipsis) and the app's mark and name. The next is the maker and synth, then
+  `@author` as the byline rule allows. Below them is the synth's panel with this sound's values and
+  cables, in the synth's `Synth.design` and in the view the page opens in (the modular case for a
+  modular synth). It is on the stage every panel stands on in the app, in the dark palette
+  (`lib/app/synths/lib/palette.ts`), whichever synth it is of. Its lettering is Instrument Sans and
+  Michroma, read as WOFF by `cardLetterFonts` (`card-fonts.ts`): the site's heading face ships only
+  as a variable WOFF2, which Satori cannot read. A sound with nothing that
   fits the synth any more, or a panel that fails to draw (logged), gets the text card: the same
   lines with no picture.
 - **How the panel is drawn** (owner ruling on `f-sharing`):
@@ -309,7 +316,12 @@ read `listPublishedSounds`: published sounds on synths the catalogue serves, 24 
   (`sourceUserSoundId`), then newest. The row id breaks ties, so pages do not overlap.
 - **A card** (`PublishedSoundCard`): slug, synth and its name, name, tags, `publishedAt`, `author`,
   `authorProfile` and `saves`. Never the row's id or the owner's.
-- The filters are a plain GET form, so the page needs no script.
+- **The page** (`f-site-look` t-468) and the patterns' (`/explore/patterns`) are the same parts: `ExploreTabs`,
+  `ExploreFilters`, `MadeCard` and `ExplorePages` (`components/app/sharing/`). The card is the `/synths` page's
+  (`choose.css`): a patch shows the panel it was made on, a pattern is drawn from its notes (`notes`, on
+  `PublishedPatternCard`, so the list is still one read). A card has no Play: it opens the patch or pattern.
+- **The filters** are the fields of a GET form, sent as each is picked, so every view is a link. With no script the form
+  has a **Show** button.
 
 A profile (`/u/<username>`, `GET /api/v1/profiles/:username`) lists the user's published sounds
 the same way (`publishedSoundsOf`), never their link shares ([`profiles.md`](./profiles.md)).

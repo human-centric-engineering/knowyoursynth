@@ -427,6 +427,11 @@
     inset 0 1px 0 var(--kys-hi),
     0 1px 2px var(--kys-lo);
 }
+.kys-choice-count {
+  font-family: var(--kys-face-value);
+  font-size: 12px;
+  font-weight: 400;
+}
 .kys-choice:disabled {
   color: var(--kys-faint);
   cursor: default;
@@ -565,6 +570,10 @@
 /* A select's own viewport carries the padding, so its scroll arrows reach the edge. */
 [data-surface='consumer'] .ui-menu.ui-select-menu {
   padding: 2px;
+}
+/* Sunrise's own limit is written in a way Tailwind 4 drops, so a long list ran off the window. */
+[data-surface='consumer'] .ui-select-menu {
+  max-height: min(440px, var(--radix-select-content-available-height));
 }
 [data-surface='consumer'] .ui-menu-label {
   padding: 9px 12px 5px;
@@ -910,13 +919,6 @@
   }
   [data-surface='consumer'] .ui-btn.rounded-full.p-0 {
     min-width: 44px;
-  }
-}
-
-/* A phone's header: the icons stand edge to edge, so the name beside them is not cut short. */
-@media (max-width: 639px) {
-  [data-surface='consumer'] header .ui-btn.ui-btn-icon {
-    margin-inline: -4px;
   }
 }
 

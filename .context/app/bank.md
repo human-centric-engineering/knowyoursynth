@@ -175,10 +175,14 @@ Records, Instruments. A tab's URL segment is the API's kind, so the prototype's
 - **`/bank` is the artists tab.** `/bank/artists` redirects there. `/bank/[tab]` is a tab's
   welcome, `/bank/[tab]/[id]` a row. An unknown tab or row is a 404.
 - **The layout holds the list** (`components/app/bank/bank-shell.tsx`): the tabs with their
-  counts, "Find", the era filter and the grouped rows. It persists between pages, so the search
+  counts, the search, the decade filter and the rows, filed by decade. It persists between pages, so the search
   survives a click. Its rows are worked out on the server (`lists.ts`); the search runs in the
-  browser over them. Below `lg`, the list and the page take turns, as in the prototype.
-- **The pages are server components** (`bank-detail.tsx`) over `detailFrom`. Every link is a
+  browser over them, in `words` and in the line of text each row shows (`rowMatches`), so that text is sent once.
+- **A tab is a list, and a row has the whole page** (`f-site-look` t-468): its heading, the tab's welcome, then the
+  rows. A row's page is under a bar with "‹ Back", the tabs and the search. Typing there lists what it finds in the
+  row's place, and clearing it brings the row back.
+- **The pages are server components** (`bank-detail.tsx`) over `detailFrom`: what it is on the stage, with the panel's
+  picture when a listed synth models it, its records in rows, and what it leads to beside them. Every link is a
   URL: another databank page, a synth's panel (`/synths/<id>`), or a synth with a sound loaded
   (`/synths/<id>?sound=<soundId>`). A panel or sound link shows only for a listed synth, and a
   sound only when that synth's library has it (`listSoundNames`).

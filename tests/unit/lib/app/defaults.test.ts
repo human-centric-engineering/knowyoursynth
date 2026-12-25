@@ -414,15 +414,11 @@ const SEAM_DEFAULTS: SeamDefault[] = [
     assert: () => {
       expect(publicNavItems?.map(({ href, label }) => ({ href, label }))).toEqual([
         { href: '/synths', label: 'Synths' },
+        { href: '/sound-design-intro', label: 'Learn' },
+        { href: '/bank', label: 'Databank' },
         { href: '/explore', label: 'Explore' },
-        { href: '/sound-design-intro', label: 'Sound Design Intro' },
-        { href: '/pricing', label: 'Pricing' },
-        { href: '/apps', label: 'Apps' },
-        { href: '/about', label: 'About' },
-        { href: '/contact', label: 'Contact' },
       ]);
       expect(footerNavItems).toEqual([
-        { href: '/', label: 'Home' },
         { href: '/pricing', label: 'Pricing' },
         { href: '/apps', label: 'Apps' },
         { href: '/about', label: 'About' },
@@ -441,8 +437,9 @@ const SEAM_DEFAULTS: SeamDefault[] = [
       ).toEqual([
         { href: '/dashboard', label: 'My synths', adminOnly: undefined },
         { href: '/synths', label: 'Synths', adminOnly: undefined },
+        { href: '/sound-design-intro', label: 'Learn', adminOnly: undefined },
+        { href: '/bank', label: 'Databank', adminOnly: undefined },
         { href: '/explore', label: 'Explore', adminOnly: undefined },
-        { href: '/sound-design-intro', label: 'Sound Design Intro', adminOnly: undefined },
         { href: '/profile', label: 'Profile', adminOnly: undefined },
         { href: '/settings', label: 'Settings', adminOnly: undefined },
         { href: '/admin', label: 'Admin', adminOnly: true },

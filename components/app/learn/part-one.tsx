@@ -19,6 +19,7 @@ import {
   Toggle,
   vars,
 } from '@/components/app/learn/lesson-controls';
+import { Button } from '@/components/ui/button';
 import type { LessonKit } from '@/components/app/learn/lesson-page';
 import { partHref } from '@/components/app/learn/lesson-parts';
 import { formatHz, RANGES, WAVE_SHAPES } from '@/lib/app/learn/illustrate';
@@ -62,7 +63,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
             <div>
               <div className="step">
                 <span className="n small">Aa</span>
-                <h2>Speak {words.brand}</h2>
+                <h2 className="kys-section-title">Speak {words.brand}</h2>
               </div>
               <p className="say">
                 Every maker has its own words for the same few ideas. Learn the idea once, then
@@ -119,7 +120,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
           <div>
             <div className="step">
               <span className="n">O</span>
-              <h2>The oscillator makes the raw sound</h2>
+              <h2 className="kys-section-title">The oscillator makes the raw sound</h2>
             </div>
             <p className="say">
               Start here, and only care about two things: how high it plays, and what shape its wave
@@ -192,7 +193,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
           <div>
             <div className="step">
               <span className="n">F</span>
-              <h2>The filter takes brightness away</h2>
+              <h2 className="kys-section-title">The filter takes brightness away</h2>
             </div>
             <p className="say">
               This is subtractive synthesis: start too bright, then carve. A low-pass filter lets
@@ -259,7 +260,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
           <div>
             <div className="step">
               <span className="n small">ADSR</span>
-              <h2>Envelopes move things over time</h2>
+              <h2 className="kys-section-title">Envelopes move things over time</h2>
             </div>
             <p className="say">
               An envelope is a slow on-and-off switch that fires every time you press a key. Four
@@ -420,7 +421,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
           <div>
             <div className="step">
               <span className="n">A</span>
-              <h2>The amplifier shapes the volume</h2>
+              <h2 className="kys-section-title">The amplifier shapes the volume</h2>
             </div>
             <p className="say">
               The easiest stage. It&apos;s a volume control with its own envelope, and it&apos;s the
@@ -461,7 +462,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
         <div className="wrap">
           <div className="step">
             <span className="n">✓</span>
-            <h2>A first look at any new synth</h2>
+            <h2 className="kys-section-title">A first look at any new synth</h2>
           </div>
           <p className="say wide">
             Six small jobs, one stage at a time. Tick them off as you go; &ldquo;Show me&rdquo;
@@ -475,7 +476,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
         <div className="wrap">
           <div className="step">
             <span className="n">5</span>
-            <h2>Five sounds to make</h2>
+            <h2 className="kys-section-title">Five sounds to make</h2>
           </div>
           <p className="say wide">
             Each leans on a different stage. Try it yourself first, then load ours to compare: it
@@ -486,7 +487,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
               const p = fromPanel(map, soundPanel(map, sound.id), fromPanel(map, map.base));
               return (
                 <div key={sound.id} className={loaded === sound.id ? 'rc on' : 'rc'}>
-                  <h3>{sound.name}</h3>
+                  <h3 className="kys-title">{sound.name}</h3>
                   <p>{sound.about}</p>
                   <SoundEnvelopes s={p} />
                   <ul>
@@ -533,15 +534,15 @@ export function PartOne({ kit }: { kit: LessonKit }) {
       <section className="band">
         <div className="wrap nextpart">
           <div>
-            <h2>The three stages, together</h2>
+            <h2 className="kys-section-title">The three stages, together</h2>
             <p className="say">
               Oscillator, filter, amplifier, and an envelope on each of the last two. Most sounds on
               most synths start there.
             </p>
           </div>
-          <Link className="play" href={partHref(2)}>
-            Part 2: going further
-          </Link>
+          <Button asChild size="lg">
+            <Link href={partHref(2)}>Part 2: going further</Link>
+          </Button>
         </div>
       </section>
     </>

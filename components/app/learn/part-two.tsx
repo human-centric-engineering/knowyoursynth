@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import { LfoFigure, MixFigure } from '@/components/app/learn/figures';
 import { Missing, Slider, Toggle, vars } from '@/components/app/learn/lesson-controls';
+import { Button } from '@/components/ui/button';
 import type { LessonKit } from '@/components/app/learn/lesson-page';
 import { lfoHz } from '@/lib/app/learn/illustrate';
 import { BACK_TO_START, SING, WIND } from '@/lib/app/learn/lesson';
@@ -37,7 +38,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
         <div className="wrap">
           <div className="step">
             <span className="n">2</span>
-            <h2>Going further</h2>
+            <h2 className="kys-section-title">Going further</h2>
           </div>
           <p className="say wide">
             Once the oscillator, filter and amplifier feel natural, three more tools open up a lot
@@ -51,7 +52,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
           <div>
             <div className="step">
               <span className="n small">MIX</span>
-              <h2>The mixer</h2>
+              <h2 className="kys-section-title">The mixer</h2>
             </div>
             <p className="say">
               Before the filter, everything meets in the mixer. Many guides skip it, but it holds
@@ -110,14 +111,9 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
               />
               {!noNoise && oscOut && (
                 <div>
-                  <button
-                    type="button"
-                    className="ghost"
-                    disabled={!ready}
-                    onClick={() => apply(WIND)}
-                  >
+                  <Button variant="secondary" disabled={!ready} onClick={() => apply(WIND)}>
                     Make wind from noise
-                  </button>
+                  </Button>
                 </div>
               )}
             </div>
@@ -131,7 +127,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
           <div>
             <div className="step">
               <span className="n small">LFO</span>
-              <h2>Add movement</h2>
+              <h2 className="kys-section-title">Add movement</h2>
             </div>
             <p className="say">
               An LFO is an oscillator too slow to hear. Instead of making sound, it moves a knob for
@@ -209,7 +205,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
           <div>
             <div className="step">
               <span className="n">+</span>
-              <h2>The filter&apos;s own voice</h2>
+              <h2 className="kys-section-title">The filter&apos;s own voice</h2>
             </div>
             <p className="say">
               Turn {copy.labels.emphasis} right up and the filter rings at its cutoff, with a pitch
@@ -238,9 +234,9 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
                   Try it
                 </button>
               )}
-              <button type="button" className="ghost" onClick={() => apply(BACK_TO_START)}>
+              <Button variant="secondary" onClick={() => apply(BACK_TO_START)}>
                 Back to normal
-              </button>
+              </Button>
             </div>
             {crop('voice')}
           </div>
@@ -257,7 +253,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
             <div>
               <div className="step">
                 <span className="n small">Aa</span>
-                <h2>More {words.brand} words</h2>
+                <h2 className="kys-section-title">More {words.brand} words</h2>
               </div>
               <p className="say">
                 The rest of the {synthName}&apos;s own names, for the parts covered here.
@@ -290,7 +286,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
       <section className="band" id="why-simple">
         <div className="wrap chgrid">
           <div>
-            <h2>Why start on a simple synth</h2>
+            <h2 className="kys-section-title">Why start on a simple synth</h2>
             <p className="say">
               A synth with one path and no menus hides nothing. Every sound you hear is a knob you
               can see. Once these stages are second nature, bigger synths are the same ideas with

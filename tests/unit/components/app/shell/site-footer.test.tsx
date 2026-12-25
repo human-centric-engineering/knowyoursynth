@@ -3,7 +3,7 @@
 /**
  * `SiteFooter` (`f-ui-tweaks` t-410): the marketing pages' footer in place of Sunrise's `PublicFooter`. A fork that
  * supplies its own footer has to keep a working Cookie Preferences control, so that is checked first. Then the
- * columns, the notice from `lib/app/footer.ts`, the social channels that have a URL (`f-prelaunch-site` t-398), the
+ * links, the notice from `lib/app/footer.ts`, the social channels that have a URL (`f-prelaunch-site` t-398), the
  * language switch slot, and the studio credit at the bottom.
  *
  * @see components/app/shell/site-footer.tsx
@@ -13,7 +13,6 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 
 import type { SocialChannel } from '@/components/app/marketing/social';
 import { SiteFooter } from '@/components/app/shell/site-footer';
-import { BRAND } from '@/lib/brand';
 
 // The social list, set per case: the footer shows only the channels with a URL.
 const { channels } = vi.hoisted(() => ({ channels: [] as SocialChannel[] }));
@@ -44,46 +43,37 @@ afterEach(() => {
 describe('SiteFooter', () => {
   it('keeps a Cookie Preferences control that opens the consent preferences', () => {
     render(<SiteFooter />);
-    const legal = within(screen.getByRole('navigation', { name: 'Legal' }));
-    fireEvent.click(legal.getByRole('button', { name: 'Cookie Preferences' }));
+    const links = within(screen.getByRole('navigation', { name: 'Footer' }));
+    fireEvent.click(links.getByRole('button', { name: 'Cookie Preferences' }));
     expect(openPreferences).toHaveBeenCalledTimes(1);
   });
 
-  it('groups the links under labelled columns', () => {
+  it('links the pages the menu leaves out, and the legal ones', () => {
     render(<SiteFooter />);
-    const app = within(screen.getByRole('navigation', { name: 'Play and learn' }));
-    expect(app.getByRole('link', { name: 'Synths' })).toHaveAttribute('href', '/synths');
-    expect(app.getByRole('link', { name: 'Sound Design Intro' })).toHaveAttribute(
-      'href',
-      '/sound-design-intro'
-    );
-    expect(app.getByRole('link', { name: 'Patterns' })).toHaveAttribute('href', '/patterns');
-    expect(app.getByRole('link', { name: 'Explore' })).toHaveAttribute('href', '/explore');
-    expect(app.getByRole('link', { name: 'Databank' })).toHaveAttribute('href', '/bank');
-
-    const site = within(screen.getByRole('navigation', { name: BRAND.name }));
-    expect(site.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
-    expect(site.getByRole('link', { name: 'Pricing' })).toHaveAttribute('href', '/pricing');
-    expect(site.getByRole('link', { name: 'Apps' })).toHaveAttribute('href', '/apps');
-    expect(site.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
-    expect(site.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact');
-
-    const legal = within(screen.getByRole('navigation', { name: 'Legal' }));
-    expect(legal.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '/privacy');
-    expect(legal.getByRole('link', { name: 'Terms of Service' })).toHaveAttribute('href', '/terms');
+    const links = within(screen.getByRole('navigation', { name: 'Footer' })).getAllByRole('link');
+    expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+      ['Pricing', '/pricing'],
+      ['Apps', '/apps'],
+      ['About', '/about'],
+      ['Contact', '/contact'],
+      ['Privacy Policy', '/privacy'],
+      ['Terms of Service', '/terms'],
+    ]);
   });
 
-  it('takes the site column from the footerNavItems seam when it is set', async () => {
+  it('takes its lists from the seams when they are set', async () => {
     vi.resetModules();
     vi.doMock('@/lib/app/public-nav', () => ({
       footerNavItems: [{ href: '/docs', label: 'Docs' }],
-      footerLegalItems: null,
+      footerLegalItems: [{ href: '/imprint', label: 'Imprint' }],
     }));
     const { SiteFooter: Overridden } = await import('@/components/app/shell/site-footer');
     render(<Overridden />);
-    const site = within(screen.getByRole('navigation', { name: BRAND.name }));
-    expect(site.getByRole('link', { name: 'Docs' })).toHaveAttribute('href', '/docs');
-    expect(site.queryByRole('link', { name: 'Home' })).not.toBeInTheDocument();
+    const nav = within(screen.getByRole('navigation', { name: 'Footer' }));
+    expect(nav.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
+      '/docs',
+      '/imprint',
+    ]);
   });
 
   it('lists the channels with a URL under "Follow along", and leaves out one without', () => {
@@ -100,7 +90,7 @@ describe('SiteFooter', () => {
     expect(follow.queryByText('Instagram')).toBeNull();
   });
 
-  it('leaves the "Follow along" column out when no channel has a URL', () => {
+  it('leaves "Follow along" out when no channel has a URL', () => {
     channels.push({ channel: 'Instagram', url: null });
     render(<SiteFooter />);
     expect(screen.queryByRole('navigation', { name: 'Follow along' })).toBeNull();

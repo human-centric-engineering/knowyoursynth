@@ -61,7 +61,6 @@ const strip = (links: SoundLink[]) =>
       signInHref="/login"
       onCopy={vi.fn()}
       onOpen={vi.fn()}
-      buttonClass="btn"
     />
   );
 

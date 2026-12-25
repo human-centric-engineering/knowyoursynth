@@ -18,9 +18,9 @@ vi.mock('@/components/maintenance-wrapper', () => ({
     <>{children}</>
   ),
 }));
-vi.mock('@/components/layouts/app-header', () => ({ AppHeader: () => <header /> }));
-vi.mock('@/components/layouts/protected-nav', () => ({ ProtectedNav: () => null }));
-vi.mock('@/components/layouts/protected-footer', () => ({ ProtectedFooter: () => null }));
+// FORK: Know Your Synth's header and footer in place of Sunrise's (t-466, divergence row 29).
+vi.mock('@/components/app/shell/site-header', () => ({ SiteHeader: () => <header /> }));
+vi.mock('@/components/app/shell/site-footer', () => ({ SiteFooter: () => null }));
 vi.mock('@/lib/logging', () => ({
   logger: { warn: vi.fn(), error: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));

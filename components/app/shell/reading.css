@@ -1,0 +1,89 @@
+/* A page to read (`reading-page.tsx`). Its column is the site's (`site.css`). A line is at most about 75 letters: in this
+ * face a `ch`, the width of its 0, is a letter and a half. */
+
+.kys-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: 44px 88px;
+  padding-block: 56px 80px;
+  color: var(--kys-text);
+}
+.kys-reading-side,
+.kys-reading-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 40px;
+}
+.kys-reading :is(p, li, h2) {
+  max-width: 48ch;
+}
+.kys-reading-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  color: var(--kys-muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.kys-reading-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--kys-muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+.kys-reading-section > h2 {
+  margin-bottom: 2px;
+}
+.kys-reading-section > .kys-title {
+  font-size: 18px;
+}
+.kys-reading :is(h2, h3, strong) {
+  color: var(--kys-text);
+}
+.kys-reading-section ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 20px;
+  list-style: disc;
+}
+/* A panel among the words, on its bench. */
+.kys-reading-picture {
+  display: grid;
+  max-width: 680px;
+  margin: 10px 0;
+  padding: 24px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--kys-stage);
+}
+.kys-reading-picture img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+  box-shadow: var(--kys-float);
+}
+
+@media (max-width: 1023px) {
+  .kys-reading {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 36px 60px;
+  }
+}
+@media (max-width: 767px) {
+  .kys-reading {
+    gap: 36px;
+    padding-block: 26px 44px;
+  }
+  .kys-reading-lead {
+    font-size: 16px;
+  }
+  .kys-reading-picture {
+    padding: 14px;
+  }
+}

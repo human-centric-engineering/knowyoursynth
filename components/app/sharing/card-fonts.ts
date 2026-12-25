@@ -102,6 +102,58 @@ const FACES: { family: string; files: URL[] }[] = [
   },
 ];
 
+/**
+ * The lettering round the panel, for `next/og`, which reads a WOFF as it is and picks by family and weight. The site's
+ * heading face ships only as a variable WOFF2, which it cannot read, so the name is in the text face, bold.
+ */
+const LETTERS = [
+  {
+    name: 'Instrument Sans',
+    weight: 500,
+    file: new URL(
+      '../../../node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-500-normal.woff',
+      import.meta.url
+    ),
+  },
+  {
+    name: 'Instrument Sans',
+    weight: 700,
+    file: new URL(
+      '../../../node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-700-normal.woff',
+      import.meta.url
+    ),
+  },
+  {
+    name: 'Michroma',
+    weight: 400,
+    file: new URL(
+      '../../../node_modules/@fontsource/michroma/files/michroma-latin-400-normal.woff',
+      import.meta.url
+    ),
+  },
+] as const;
+
+/** One of them, as `next/og` takes it. */
+export interface LetterFont {
+  name: string;
+  weight: 400 | 500 | 700;
+  style: 'normal';
+  data: Buffer;
+}
+
+let letters: LetterFont[] | undefined;
+
+/** {@link LETTERS}, read once per process, as the files do not change under it. */
+export function cardLetterFonts(): LetterFont[] {
+  letters ??= LETTERS.map(({ name, weight, file }) => ({
+    name,
+    weight,
+    style: 'normal',
+    data: readFileSync(fileURLToPath(file)),
+  }));
+  return letters;
+}
+
 /** The family every face falls back to. */
 export const CARD_DEFAULT_FAMILY = 'Barlow Semi Condensed';
 

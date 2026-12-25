@@ -3531,8 +3531,6 @@ function Synth({
       setBesideFront('card');
     }
   };
-  const smallBtn =
-    'rounded-md border border-(--kys-line) bg-(--kys-surface) px-2.5 py-1.5 text-(--kys-muted) hover:text-(--kys-text)';
   // What keeps, shares and removes a patch, under Save and Share: the app's small button.
   const rowBtn = buttonVariants({ variant: 'secondary', size: 'sm' });
 
@@ -3892,7 +3890,6 @@ function Synth({
           signInHref={signInHref}
           onCopy={copySharedPattern}
           onOpen={openOwnSharedPattern}
-          buttonClass={smallBtn}
         />
       )}
       {shared && (
@@ -3904,7 +3901,6 @@ function Synth({
           signInHref={signInHref}
           onCopy={copyShared}
           onOpen={() => ownShared && void openMine(ownShared.id)}
-          buttonClass={smallBtn}
         />
       )}
     </>

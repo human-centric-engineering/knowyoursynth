@@ -20,11 +20,16 @@ parent. Public: a synth opens without an account, so nothing here is in `protect
 
 The frame is `components/app/shell/`:
 
-| File                  | What it is                                                                |
-| --------------------- | ------------------------------------------------------------------------- |
-| `panel-header.tsx`    | Wordmark, `PublicNav`, `HeaderActions`; `AppHeader` without its container |
-| `panel-footer.tsx`    | One slim line: legal links, **Cookie Preferences**, the attribution line  |
-| `type.ts`, `type.css` | The whole app's faces and type classes (see The faces)                    |
+| File                  | What it is                                                                                         |
+| --------------------- | -------------------------------------------------------------------------------------------------- |
+| `site-header.tsx`     | The mark, the menu, **My synths** for someone signed in, Sunrise's theme switch and account button |
+| `site-footer.tsx`     | The notice, the pages the menu leaves out, the legal links, **Cookie Preferences**, the credit     |
+| `site.css`            | How the two are drawn                                                                              |
+| `type.ts`, `type.css` | The whole app's faces and type classes (see The faces)                                             |
+
+**Every page has the same two** (`f-site-look` t-466): the `(public)`, `(panel)` and `(protected)` layouts all render
+them, in place of Sunrise's (divergence rows 20 and 29). Under 768 px the menu folds into a button at the end of the
+row. The sign-in pages have a frame of their own, and `/admin` is Sunrise's.
 
 From `lg` up the synth player draws neither: it is a frame as tall as the window, and its own header's
 **Account, theme and site** menu holds the account, the theme, the site's pages, the legal links, Cookie
@@ -171,17 +176,18 @@ A plain card is Sunrise's `Card`, or the class `kys-box`. `kys-card` is the card
 
 ## The nav seams
 
-- `lib/app/protected-nav.ts`: Sunrise's four links, with `/dashboard` called **My synths**, and **Synths**, Explore
-  and Sound Design Intro after it.
+- `lib/app/protected-nav.ts`: the header reads one link from it, the page people land on, called **My synths**. The rest
+  keeps Sunrise's `ProtectedNav` right for anything that renders it.
 - `lib/app/auth-landing.ts`: the label only. The landing stays `/dashboard`.
-- `lib/app/public-nav.ts`: the header list, which starts with **Synths** (`/synths`, `f-choose-a-synth` t-465) and has no
-  Home, since the wordmark leads there; and the footer's list of links. The legal list stays `null`: a filled copy of a
-  default stops tracking upstream. The player's menu lists the same links.
+- `lib/app/public-nav.ts`: the menu's four places, **Synths**, **Learn** (`/sound-design-intro`, which keeps the name
+  Sound Design Intro on its page), **Databank** and **Explore** (owner, 2026-12-24). The footer's list has the pages the
+  menu leaves out: Pricing, Apps, About and Contact. The mark leads home. The legal list stays `null`: a filled copy of a
+  default stops tracking upstream. The player's menu lists both.
 - `lib/app/footer.ts`: the not-affiliated notice, verbatim and with no year (`f-front-door` t-63,
-  `planning/site-copy.md` §4). The public, protected and panel footers all read it through
+  `planning/site-copy.md` §4). The footer and the player's menu read it through
   `resolveFooterCopyright`. About carries the notice in full.
 
-**A nav link joins when its route exists.** `/bank` (plan §4, route map) has none yet. A link to a 404 is worse than none.
+**A nav link joins when its route exists.** A link to a 404 is worse than none.
 
 ## The marketing pages
 
@@ -190,30 +196,51 @@ file re-exports a module in `components/app/marketing/`. The first three replace
 have a divergence row; Pricing and Apps (`f-prelaunch-site` t-398) are new files. The words are
 [`planning/site-copy.md`](./planning/site-copy.md)'s.
 
-- **Type.** The faces and type classes are the site's. Each page imports `faces.ts` for the synth stylesheet and the
-  faces a drawn panel prints.
-- **Home reads the catalogue** (`listSynths`): the play link and the picture are the first listed
-  synth, and the synth list is every listed one. Nothing on the page counts anything.
-- **The picture** is that synth's panel at its starting values, in its catalogue design, drawn on
-  the server by `panelSvg` (`components/app/sharing/panel-svg.ts`, the social card's renderer) and
-  written into the page as SVG (`hero-panel.tsx`). It is kept per synth, definition version and
-  design. A drawing that fails is logged and left out, and tried again on the next visit. The SVG
-  is about 180 KB, carried twice (HTML and the RSC payload); the page is about 46 KB gzipped.
+- **The pages to read** (About, Pricing, Apps, Contact, and the legal pages below) are one layout, `ReadingPage` and
+  `ReadingSection` (`components/app/shell/reading-page.tsx`, `f-site-look` t-470): the title and what the page says first
+  on one side, its sections on the other, one column under 1024px. A line of words is at most about 75 letters
+  everywhere on the site, which in Instrument Sans is about `50ch`, not `75ch`: its 0 is a wide figure.
+- **Type.** The faces and type classes are the site's. Home and the lessons import `faces.ts` for the synth stylesheet
+  and the faces a drawn panel prints.
+- **Home reads the catalogue** (`listSynths`, or `listCatalogue` in the preview) with the patches the viewer is served,
+  and is one layout for both (`f-site-look` t-467). Someone served whole libraries is offered the first eight patches of a
+  synth, and its page has the rest. The row of panels has twelve synths, and `/synths` has them all. Nothing on the page
+  counts anything.
+- **The picture** at the top (`home-hero.tsx`) is the chosen synth's panel at the chosen patch, from
+  `/synths/[id]/panel.png` (`panel-picture.ts`). It is asked for first and the row's only as they are scrolled to. The
+  bench it stands on keeps one shape, so nothing under it moves as synths are chosen or pictures arrive. It can't be
+  played yet: that is `f-play-anywhere`.
+- **The page's own parts** are in `components/app/shell/site.css`: `kys-wide` (the column), `kys-band` (the stage across
+  the page) and `kys-site-link`.
 - **The waitlist form** on Pricing and Apps is `site-waitlist.tsx`: Sunrise's `<Waitlist>` with the
   site's words (§15) on a `--kys-surface` panel. It renders nothing until `lib/app/waitlist-config.ts`
   is filled. Its thank-you and closed lines end before "Follow along on {channels}": the copy prop
   takes a string there, so it can't carry the links.
 - **Social channels** are one list, `social.ts` (`{ channel, url }`), read by the footer's **Follow
-  along** column, Contact's **Follow along** card and About's "Who makes it". A channel with no URL
+  along** line, Contact's **Follow along** card and About's "Who makes it". A channel with no URL
   is shown nowhere, so give a channel its URL when its account exists. Named in text, no logos.
 - **Owner facts** (the origin story on About, the contact address) show as `[OWNER: …]` through
   `components/app/legal/owner-field.tsx` until they are filled. `grep -rn "OwnerField"
 components/app` lists what is left.
 
+## The sign-in pages
+
+Sign in, sign up, reset, verify and invitations are Sunrise's pages in Sunrise's `app/(auth)/layout.tsx`, which is as
+shipped. The fork fills its `AuthBand` slot (`components/brand/auth-brand.tsx`) with `SignInSide`
+(`components/app/brand/sign-in-side.tsx`, t-470): the mark, which leads home, and from 1024px four panels on the stage
+down the right half. `sign-in.css` moves the layout's column to the left half and takes the edge off its card, reaching
+both as what follows the slot. The panels are for looks: hidden from a screen reader, not asked for on a phone, and left
+out if they will not load.
+
+## An address with nothing at it
+
+`NothingHere` (`components/app/shell/nothing-here.tsx`, t-469) says what happened and gives one way on. It is
+`app/(public)/not-found.tsx` for the public site, and the pages for a shared patch or pattern that is gone.
+
 ## The legal pages
 
 `/privacy` and `/terms` are thin shims too, onto `components/app/legal/{privacy,terms}-page.tsx`, in
-the About page's frame (`legal-page.tsx`). Each has a divergence row.
+the reading pages' layout (`legal-page.tsx`). Each has a divergence row.
 
 - **The policy is written from the code, not a template.** It is prose by hand: a new kind of
   data, or a new service that receives any, needs a sentence, and "Who else handles it" names every

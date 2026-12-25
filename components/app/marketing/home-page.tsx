@@ -3,33 +3,41 @@ import '@/components/app/marketing/faces';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { drawHeroPanel, HeroPanel } from '@/components/app/marketing/hero-panel';
+import '@/components/app/marketing/home.css';
+
+import { HomeHero, type HeroSynth } from '@/components/app/marketing/home-hero';
 import { siteWaitlistForm } from '@/components/app/marketing/site-waitlist';
-import { synthHref } from '@/components/app/synth/routes';
-import { TryMeHomeHero, type HeroSynth } from '@/components/app/try-me/home-hero';
+import { ModuleName } from '@/components/app/synth/module-mark';
+import { synthHref, synthThumbnailHref } from '@/components/app/synth/routes';
 import { homeWaitlistSynth } from '@/components/app/try-me/home-waitlist';
-import { isPlayable, listCatalogue, listServedPatches, listSynths } from '@/lib/app/catalogue/read';
+import { Tag } from '@/components/app/ui/tag';
+import { Button } from '@/components/ui/button';
+import {
+  isPlayable,
+  listCatalogue,
+  listServedPatches,
+  listSynths,
+  type CatalogueSynth,
+  type ComingSoonSynth,
+} from '@/lib/app/catalogue/read';
 import { getCatalogueScope } from '@/lib/app/catalogue/scope';
-import { getSynthDef } from '@/lib/app/synths/defs';
-import { layoutDef } from '@/lib/app/synths/lib/layout';
-import { faceView } from '@/lib/app/synths/lib/patch';
+import { panelSize } from '@/lib/app/synths/panel-size';
 import { BRAND } from '@/lib/brand';
 
 /**
- * `/`: the home page (`f-front-door` t-63), in the words of `.context/app/planning/site-copy.md` §1. The route file is
- * a one-line shim re-exporting this module (CUSTOMIZATION.md §6).
+ * `/`: the home page (`f-front-door` t-63, redrawn in `f-site-look` t-467), in the words of
+ * `.context/app/planning/site-copy.md` §1. The route file is a one-line shim re-exporting this module
+ * (CUSTOMIZATION.md §6).
  *
- * The synth list and the first synth are the catalogue's (`listSynths`, the read `GET /api/v1/synths` serves), so the
- * page names what is there and counts nothing (the copy's "No counts" rule): a synth added to the catalogue appears
- * here with no change to this file.
+ * The synths are the catalogue's (`listSynths`, the read `GET /api/v1/synths` serves), so the page names what is there
+ * and counts nothing (the copy's "No counts" rule). It shows the first dozen, and `/synths` has them all.
  *
- * **Try-me** (`f-try-me` t-405): a guest while try-me is on gets §7's version instead (`TryMeHomePage`), read through
- * the same scope: the synth dropdown with its patch rack and panel, what's live, the waitlist (`#waitlist`), and
- * §14's questions. Anyone else, or everyone while try-me is off, gets the page above unchanged.
+ * **Try-me** (`f-try-me` t-405): a guest while try-me is on gets §7's words, read through the same scope: only live
+ * synths can be played, the rest say Coming soon, and the questions are §14's. The layout is one for both.
  *
  * **The waitlist** (`#waitlist`) is rendered on the server first: with no form to show (no waitlist, the list unreadable
  * or closed) there is no section, and nothing on the page links to it (t-414). `?synth=` chooses a Coming Soon synth
- * in the form and in the try-me hero, where the hero's waitlist link sets it (t-413).
+ * in the form and in the hero, where the hero's waitlist link sets it (t-413).
  */
 
 const description =
@@ -53,9 +61,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return metadataFor(scope.preview ? previewDescription : description);
 }
 
-const primary =
-  'inline-flex h-11 items-center rounded-md bg-(--kys-guide) px-5 text-[15px] font-semibold text-(--kys-guide-ink) hover:opacity-90';
-const textLink = 'text-(--kys-guide-text) underline-offset-4 hover:underline';
+const textLink = 'kys-site-link';
 
 interface Feature {
   title: string;
@@ -245,27 +251,57 @@ function SectionHeading({ id, children }: { id?: string; children: React.ReactNo
   );
 }
 
+/** Where the sound goes, under "Hear what each control does". A picture: the words over it say it. */
+function SignalPicture() {
+  return (
+    <div aria-hidden="true" className="kys-home-signal">
+      {(['osc', 'mixer', 'filter', 'amp'] as const).map((module) => (
+        <span key={module}>
+          <ModuleName module={module} />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** A lesson part of the way through, under "Learn the patches one step at a time". */
+function StepsPicture() {
+  return (
+    <div aria-hidden="true" className="kys-home-steps">
+      {(['osc', 'filter', 'env', 'mod', 'fx'] as const).map((module, i) => (
+        <span key={module} data-at={i === 1 ? 'now' : i < 1 ? 'done' : undefined}>
+          <ModuleName module={module} />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+const pictures: Record<string, () => React.ReactNode> = {
+  'Hear what each control does': SignalPicture,
+  'Learn the patches one step at a time': StepsPicture,
+};
+
 function FeaturesSection({ items }: { items: Feature[] }) {
   return (
-    <section className="mx-auto w-full max-w-[960px] px-4 py-14 sm:px-6">
-      <p className="kys-label text-(--kys-muted)">What you can do</p>
-      <div className="mt-6 grid gap-x-10 gap-y-10 md:grid-cols-2">
-        {items.map((f) => (
-          <div key={f.title}>
-            <h3 className="text-[18px] font-semibold">{f.title}</h3>
-            {f.body.map((para) => (
-              <p key={para} className="mt-2 text-[15px] leading-relaxed text-(--kys-muted)">
-                {para}
-              </p>
-            ))}
-            <Link
-              href={f.link.href}
-              className={`${textLink} mt-3 inline-block text-[15px] font-medium`}
-            >
-              {f.link.label} →
-            </Link>
-          </div>
-        ))}
+    <section className="kys-wide kys-home-section">
+      <SectionHeading>What you can do</SectionHeading>
+      <div className="kys-home-cards">
+        {items.map((f) => {
+          const Picture = pictures[f.title];
+          return (
+            <div key={f.title} className="kys-box">
+              <h3 className="kys-title">{f.title}</h3>
+              {f.body.map((para) => (
+                <p key={para}>{para}</p>
+              ))}
+              <Link href={f.link.href} className={textLink}>
+                {f.link.label} →
+              </Link>
+              {Picture && <Picture />}
+            </div>
+          );
+        })}
       </div>
     </section>
   );
@@ -273,17 +309,17 @@ function FeaturesSection({ items }: { items: Feature[] }) {
 
 function NotAReplacement() {
   return (
-    <section className="border-t border-(--kys-line) bg-(--kys-surface)">
-      <div className="mx-auto w-full max-w-[960px] px-4 py-12 sm:px-6">
-        <SectionHeading>Not a replacement for the instrument</SectionHeading>
-        <p className="mt-3 max-w-[44rem] text-[15px] leading-relaxed text-(--kys-muted)">
+    <section className="kys-wide kys-home-section kys-home-split">
+      <SectionHeading>Not a replacement for the instrument</SectionHeading>
+      <div className="kys-prose">
+        <p>
           Each panel is a model of the synth: the same controls and the same signal path, so what
           you learn carries across. It doesn&apos;t reproduce the hardware&apos;s circuits, and each
           synth says what it doesn&apos;t model. If you own the synth, use the app to get to know
           it, then go and play the real one. If you don&apos;t own it yet, you will have a good idea
           of what it does before you buy.
         </p>
-        <Link href="/about" className={`${textLink} mt-3 inline-block text-[15px] font-medium`}>
+        <Link href="/about" className={textLink}>
           How the panels are made →
         </Link>
       </div>
@@ -293,13 +329,13 @@ function NotAReplacement() {
 
 function QuestionsSection({ items }: { items: { q: string; a: React.ReactNode }[] }) {
   return (
-    <section className="mx-auto w-full max-w-[960px] px-4 py-14 sm:px-6">
+    <section className="kys-wide kys-home-section kys-home-split">
       <SectionHeading>Questions</SectionHeading>
-      <dl className="mt-6 divide-y divide-(--kys-line) border-y border-(--kys-line)">
+      <dl className="kys-home-questions">
         {items.map(({ q, a }) => (
-          <div key={q} className="py-4">
-            <dt className="font-semibold">{q}</dt>
-            <dd className="mt-1 text-[15px] leading-relaxed text-(--kys-muted)">{a}</dd>
+          <div key={q}>
+            <dt>{q}</dt>
+            <dd>{a}</dd>
           </div>
         ))}
       </dl>
@@ -309,12 +345,12 @@ function QuestionsSection({ items }: { items: { q: string; a: React.ReactNode }[
 
 function Closing({ play }: { play: { href: string; label: string } }) {
   return (
-    <section className="border-t border-(--kys-line) bg-(--kys-surface)">
-      <div className="mx-auto flex w-full max-w-[960px] flex-col items-start gap-5 px-4 py-14 sm:px-6">
+    <section className="kys-band">
+      <div className="kys-wide kys-home-section kys-home-row">
         <SectionHeading>Pick a synth and press a key.</SectionHeading>
-        <Link href={play.href} className={primary}>
-          {play.label}
-        </Link>
+        <Button asChild size="lg">
+          <Link href={play.href}>{play.label}</Link>
+        </Button>
       </div>
     </section>
   );
@@ -326,105 +362,87 @@ function Closing({ play }: { play: { href: string; label: string } }) {
  */
 function WaitlistSection({ form }: { form: React.ReactNode }) {
   return (
-    <section className="mx-auto w-full max-w-[960px] px-4 py-14 sm:px-6">
-      <SectionHeading id="waitlist">Join the waitlist</SectionHeading>
-      <p className="mt-3 max-w-[44rem] text-[15px] leading-relaxed text-(--kys-muted)">
-        Invitations to create an account go out from the list in small groups, and people on it hear
-        first when a new synth goes live.
-      </p>
-      <div className="max-w-[44rem]">{form}</div>
+    <section className="kys-band">
+      <div className="kys-wide kys-home-section kys-home-waitlist">
+        <div>
+          <SectionHeading id="waitlist">Join the waitlist</SectionHeading>
+          <p>
+            Invitations to create an account go out from the list in small groups, and people on it
+            hear first when a new synth goes live.
+          </p>
+        </div>
+        {form}
+      </div>
     </section>
   );
 }
 
-/**
- * §7: the home page for a guest while try-me is on. The dropdown lists the live synths, then the Coming Soon ones, in
- * catalogue order, and each live one carries the patches the guest is served (its ticked ones); a synth the registry
- * cannot lay out is left out of the dropdown. The waitlist section shows while there is a form to show
- * (`siteWaitlistForm`): a closed or unreadable list hides it.
- */
-async function TryMeHomePage({ chosen }: { chosen?: string }) {
-  const scope = await getCatalogueScope();
-  const [entries, patches, form] = await Promise.all([
-    listCatalogue(scope),
-    listServedPatches(scope),
-    siteWaitlistForm(chosen),
-  ]);
-  const synths: HeroSynth[] = [
-    ...entries.filter(isPlayable),
-    ...entries.filter((e) => !isPlayable(e)),
-  ].flatMap((entry) => {
-    const def = getSynthDef(entry.id);
-    if (!def) return [];
-    const { w, h } = faceView(layoutDef(def));
-    const live = isPlayable(entry);
-    return [
-      {
-        id: entry.id,
-        name: entry.name,
-        year: entry.year,
-        comingSoon: !live,
-        patches: live ? (patches[entry.id] ?? []) : [],
-        panel: { width: w, height: h },
-      },
-    ];
-  });
-  const firstLive = synths.find((s) => !s.comingSoon);
-  const play = firstLive
-    ? { href: synthHref(firstLive.id), label: `Play the ${firstLive.name}` }
-    : { href: '/synths', label: 'Open a synth' };
-  const waitlist = form !== null;
+type HomeSynth = CatalogueSynth | ComingSoonSynth;
 
+/** How many synths the page shows before `/synths` takes over. */
+const SHOWN = 12;
+/** How many of a synth's patches the hero offers someone who is served its whole library. */
+const OFFERED = 8;
+
+/** A row of panels, each leading to its synth. Their heights are the row's, so nothing moves as they arrive. */
+function SynthStrip({ synths }: { synths: HomeSynth[] }) {
   return (
-    <div className="kys-frame text-(--kys-text)">
-      <section className="mx-auto w-full max-w-[1120px] px-4 pt-12 pb-14 sm:px-6 md:pt-16">
-        <TryMeHomeHero
-          synths={synths}
-          waitlist={waitlist}
-          initialSynth={chosen}
-          intro={
-            <>
-              <h1 className="kys-page-title">Get to know your synth.</h1>
-              <p className="mt-5 max-w-[34rem] text-[17px] leading-relaxed text-(--kys-muted)">
-                Pick a synth, load one of its patches and play it in your browser. Point at any
-                control to find out what it does.
-              </p>
-            </>
-          }
-        />
-      </section>
+    <ul className="kys-home-strip">
+      {synths.slice(0, SHOWN).map((synth) => {
+        const size = panelSize(synth.id);
+        return (
+          <li key={synth.id}>
+            <Link href={synthHref(synth.id)} prefetch={false}>
+              {size && (
+                // A picture of a page, from the app's own route: next/image would only re-encode it.
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={synthThumbnailHref(synth.id, 'card')}
+                  alt=""
+                  width={size.width}
+                  height={size.height}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ aspectRatio: `${size.width} / ${size.height}` }}
+                />
+              )}
+              <span className="kys-home-strip-name">
+                {synth.name}
+                {!isPlayable(synth) && <Tag>Coming soon</Tag>}
+              </span>
+              <span className="kys-home-strip-made">
+                {synth.maker}, {synth.year}
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
-      <section className="border-y border-(--kys-line) bg-(--kys-surface)">
-        <div className="mx-auto w-full max-w-[960px] px-4 py-12 sm:px-6">
-          <SectionHeading id="live">Live now, and what&apos;s coming</SectionHeading>
-          <p className="mt-3 max-w-[44rem] text-[15px] leading-relaxed text-(--kys-muted)">
-            The site is open as a preview. A few synths are live, each with a selection of its
-            patches, and a new synth family goes live every few days. The rest are marked{' '}
-            <strong className="font-semibold text-(--kys-text)">Coming soon</strong>.
-          </p>
-          <p className="mt-3 max-w-[44rem] text-[15px] leading-relaxed text-(--kys-muted)">
-            Everything else works as it will at launch: patterns and the sequencer, Sound Design
-            Intro, the databank, and a MIDI keyboard if you have one.
-          </p>
-          <p className="mt-3 max-w-[44rem] text-[15px] leading-relaxed text-(--kys-muted)">
-            Saving patches, sharing them and asking the tutor need an account. Accounts are by
-            invitation{waitlist && ' from the waitlist'} for now.
-          </p>
-        </div>
-      </section>
-
-      {waitlist && <WaitlistSection form={form} />}
-
-      <FeaturesSection items={previewFeatures(waitlist)} />
-      <NotAReplacement />
-      <QuestionsSection
-        items={previewQuestions(
-          waitlist,
-          synths.some((s) => s.comingSoon)
-        )}
-      />
-      <Closing play={play} />
-    </div>
+function SynthsSection({
+  id,
+  title,
+  synths,
+  children,
+}: {
+  id: string;
+  title: React.ReactNode;
+  synths: HomeSynth[];
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="kys-wide kys-home-section">
+      <div className="kys-home-row">
+        <SectionHeading id={id}>{title}</SectionHeading>
+        <Button asChild variant="outline">
+          <Link href="/synths">See every synth</Link>
+        </Button>
+      </div>
+      <div className="kys-home-words">{children}</div>
+      {synths.length > 0 && <SynthStrip synths={synths} />}
+    </section>
   );
 }
 
@@ -435,87 +453,110 @@ export default async function HomePage({
 }) {
   const chosen = homeWaitlistSynth(await searchParams);
   const scope = await getCatalogueScope();
-  if (scope.preview) return TryMeHomePage({ chosen });
-  // what the viewer may play: the whole catalogue, try-me being off or the viewer signed in
-  const [synths, form] = await Promise.all([listSynths(scope), siteWaitlistForm(chosen)]);
-  const first = synths[0];
-  const firstDef = first ? getSynthDef(first.id) : null;
-  const panel = first && firstDef ? await drawHeroPanel(firstDef, first.design) : null;
+  const { preview } = scope;
+  // In the preview, the live synths and then the Coming Soon ones; else what the viewer may play, which is all of them.
+  const [entries, patches, form] = await Promise.all([
+    preview ? listCatalogue(scope) : listSynths(scope),
+    listServedPatches(scope),
+    siteWaitlistForm(chosen),
+  ]);
+  const synths: HomeSynth[] = preview
+    ? [...entries.filter(isPlayable), ...entries.filter((e) => !isPlayable(e))]
+    : entries;
+  // A synth the registry cannot lay out is left out of the dropdown.
+  const choices = synths.flatMap((entry): HeroSynth[] => {
+    const panel = panelSize(entry.id);
+    if (!panel) return [];
+    const served = isPlayable(entry) ? (patches[entry.id] ?? []) : [];
+    return [
+      {
+        id: entry.id,
+        name: entry.name,
+        year: entry.year,
+        comingSoon: !isPlayable(entry),
+        patches: (preview ? served : served.slice(0, OFFERED)).map(({ slug, name }) => ({
+          slug,
+          name,
+        })),
+        panel,
+      },
+    ];
+  });
+  const first = preview ? choices.find((s) => !s.comingSoon) : synths[0];
   const play = first
     ? { href: synthHref(first.id), label: `Play the ${first.name}` }
     : { href: '/synths', label: 'Open a synth' };
+  const waitlist = form !== null;
 
   return (
     <div className="kys-frame text-(--kys-text)">
-      <section className="mx-auto grid w-full max-w-[1120px] grid-cols-[minmax(0,1fr)] gap-10 px-4 pt-12 pb-14 sm:px-6 md:pt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
-        <div>
-          <h1 className="kys-page-title">Get to know your synth.</h1>
-          <p className="mt-5 max-w-[34rem] text-[17px] leading-relaxed text-(--kys-muted)">
-            Play the panel in your browser. Point at any control to find out what it does. Then
-            build the patches one step at a time, until you could make them on the hardware without
-            the app.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href={play.href} className={primary}>
-              {play.label}
-            </Link>
-            <a href="#synths" className={`${textLink} text-[15px]`}>
-              See all the synths
-            </a>
-          </div>
+      <section className="kys-band kys-home-hero">
+        <div className="kys-wide">
+          <HomeHero
+            synths={choices}
+            waitlist={waitlist}
+            initialSynth={chosen}
+            intro={
+              <>
+                <h1 className="kys-page-title kys-home-title">Get to know your synth.</h1>
+                <p>
+                  {preview
+                    ? 'Pick a synth, load one of its patches and play it in your browser. Point at any control to find out what it does.'
+                    : 'Play the panel in your browser. Point at any control to find out what it does. Then build the patches one step at a time, until you could make them on the hardware without the app.'}
+                </p>
+              </>
+            }
+          />
         </div>
-        {first && panel && <HeroPanel name={first.name} panel={panel} />}
       </section>
 
-      <section className="border-y border-(--kys-line) bg-(--kys-surface)">
-        <div className="mx-auto w-full max-w-[960px] px-4 py-12 sm:px-6">
-          <SectionHeading id="synths">The synths, panel by panel</SectionHeading>
-          <p className="mt-3 max-w-[44rem] text-[15px] leading-relaxed text-(--kys-muted)">
+      {preview ? (
+        <SynthsSection id="live" title={<>Live now, and what&apos;s coming</>} synths={synths}>
+          <p>
+            The site is open as a preview. A few synths are live, each with a selection of its
+            patches, and a new synth family goes live every few days. The rest are marked{' '}
+            <strong className="font-semibold text-(--kys-text)">Coming soon</strong>.
+          </p>
+          <p>
+            Everything else works as it will at launch: patterns and the sequencer, Sound Design
+            Intro, the databank, and a MIDI keyboard if you have one.
+          </p>
+          <p>
+            Saving patches, sharing them and asking the tutor need an account. Accounts are by
+            invitation{waitlist && ' from the waitlist'} for now.
+          </p>
+        </SynthsSection>
+      ) : (
+        <SynthsSection id="synths" title="The synths, panel by panel" synths={synths}>
+          <p>
             Monosynths, polysynths, semi-modulars and modular systems, from early classics to
             instruments still in the shops. Each one is laid out like the hardware, with the same
             controls in the same places. More are added as they are ready.
           </p>
-          {synths.length > 0 && (
-            <ul className="mt-6 divide-y divide-(--kys-line) border-y border-(--kys-line)">
-              {synths.map((s) => (
-                <li key={s.id}>
-                  <Link
-                    href={synthHref(s.id)}
-                    className="group block py-3 hover:bg-(--kys-raised) sm:grid sm:grid-cols-[minmax(0,14rem)_minmax(0,10rem)_minmax(0,1fr)_auto] sm:items-baseline sm:gap-x-4 sm:px-2"
-                  >
-                    {/* One line on a phone, name then year; on a wider screen these join the row's grid. */}
-                    <span className="flex items-baseline justify-between gap-3 sm:contents">
-                      <span className="font-semibold group-hover:text-(--kys-guide-text)">
-                        {s.name}
-                      </span>
-                      <span className="font-mono text-[13px] text-(--kys-faint) sm:order-last">
-                        {s.year}
-                      </span>
-                    </span>
-                    <span className="block text-[13px] text-(--kys-muted) sm:text-[14px]">
-                      {s.maker}
-                    </span>
-                    <span className="block text-[13px] text-(--kys-muted)">{s.heritage}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-          <p className="mt-5 text-[15px]">
+          <p>
             Don&apos;t see yours?{' '}
             <Link href="/contact" className={textLink}>
               Tell us which one
             </Link>
             .
           </p>
-        </div>
-      </section>
+        </SynthsSection>
+      )}
 
-      {form !== null && <WaitlistSection form={form} />}
+      {waitlist && <WaitlistSection form={form} />}
 
-      <FeaturesSection items={features} />
+      <FeaturesSection items={preview ? previewFeatures(waitlist) : features} />
       <NotAReplacement />
-      <QuestionsSection items={questions} />
+      <QuestionsSection
+        items={
+          preview
+            ? previewQuestions(
+                waitlist,
+                synths.some((s) => !isPlayable(s))
+              )
+            : questions
+        }
+      />
       <Closing play={play} />
     </div>
   );

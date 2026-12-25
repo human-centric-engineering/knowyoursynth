@@ -33,9 +33,7 @@ import { kindsOf, siteSort, type SynthEntry, type SynthList } from '@/lib/app/pi
 import type { SitePickerSettings } from '@/lib/app/picker/settings';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
 import { listMySynths, type MySynths } from '@/lib/app/profile/instruments';
-import { getSynthDef } from '@/lib/app/synths/defs';
-import { layoutDef } from '@/lib/app/synths/lib/layout';
-import { faceView } from '@/lib/app/synths/lib/patch';
+import { panelSize } from '@/lib/app/synths/panel-size';
 import { logger } from '@/lib/logging';
 
 /** `read`, or `instead` when it fails, logged: for what the page can do without. */
@@ -46,25 +44,6 @@ async function orElse<T>(what: string, instead: T, read: Promise<T>): Promise<T>
     logger.warn(`synths page: could not read ${what}`, { err: String(err) });
     return instead;
   }
-}
-
-interface Size {
-  width: number;
-  height: number;
-}
-
-/** Worked out once for each synth: a definition does not change while the app runs. */
-const sizes = new Map<string, Size | null>();
-
-/** The proportions of a synth's panel, as its pictures are drawn; null for one the app has no definition for. */
-export function panelSize(synthId: string): Size | null {
-  const held = sizes.get(synthId);
-  if (held !== undefined) return held;
-  const def = getSynthDef(synthId);
-  const face = def && faceView(layoutDef(def));
-  const size = face ? { width: Math.round(face.w), height: Math.round(face.h) } : null;
-  sizes.set(synthId, size);
-  return size;
 }
 
 /** Everything `/synths` shows this viewer. */

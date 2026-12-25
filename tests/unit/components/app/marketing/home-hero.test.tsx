@@ -1,17 +1,17 @@
 // @vitest-environment happy-dom
 
 /**
- * The try-me home page's hero (`f-try-me` t-405, `site-copy.md` §7): the synth dropdown, live synths then Coming Soon,
- * the chosen synth's patch rack, and the panel picture at the chosen patch. The page decides what is in the lists
- * (tested with the page); this is what the guest does with them.
+ * The home page's hero (`f-try-me` t-405, redrawn in `f-site-look` t-467; `site-copy.md` §7): the panel at the chosen
+ * patch, the synth dropdown, live synths then Coming Soon, and the chosen synth's patches. The page decides what is in
+ * the lists (tested with the page); this is what the visitor does with them.
  *
- * @see components/app/try-me/home-hero.tsx
+ * @see components/app/marketing/home-hero.tsx
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import { TryMeHomeHero, type HeroSynth } from '@/components/app/try-me/home-hero';
+import { HomeHero, type HeroSynth } from '@/components/app/marketing/home-hero';
 
 const synths: HeroSynth[] = [
   {
@@ -20,8 +20,8 @@ const synths: HeroSynth[] = [
     year: 2018,
     comingSoon: false,
     patches: [
-      { slug: 'fat-bass', name: 'Fat bass', category: 'bass' },
-      { slug: 'lead-1', name: 'Singing lead', category: 'lead' },
+      { slug: 'fat-bass', name: 'Fat bass' },
+      { slug: 'lead-1', name: 'Singing lead' },
     ],
     panel: { width: 1200, height: 400 },
   },
@@ -30,7 +30,7 @@ const synths: HeroSynth[] = [
     name: 'Poly D',
     year: 2019,
     comingSoon: false,
-    patches: [{ slug: 'strings', name: 'Strings', category: 'pad' }],
+    patches: [{ slug: 'strings', name: 'Strings' }],
     panel: { width: 1300, height: 420 },
   },
   {
@@ -44,9 +44,7 @@ const synths: HeroSynth[] = [
 ];
 
 const renderHero = (list = synths, waitlist = true) =>
-  render(
-    <TryMeHomeHero synths={list} waitlist={waitlist} intro={<h1>Get to know your synth.</h1>} />
-  );
+  render(<HomeHero synths={list} waitlist={waitlist} intro={<h1>Get to know your synth.</h1>} />);
 
 // happy-dom loads no image and calls every one complete: still loading, as a browser has it on first paint
 let imagesComplete = false;
@@ -55,7 +53,7 @@ beforeEach(() => {
   vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockImplementation(() => imagesComplete);
 });
 
-describe('TryMeHomeHero', () => {
+describe('HomeHero', () => {
   it('opens on the first live synth, its first patch chosen and on the panel', () => {
     renderHero();
     expect(screen.getByRole('combobox')).toHaveTextContent('Model D');
@@ -96,11 +94,19 @@ describe('TryMeHomeHero', () => {
     expect(within(groups[1]).getAllByRole('option')).toHaveLength(1);
   });
 
-  it('shows only the chosen synth’s patches, each named with its category', () => {
+  it('has one unnamed group when nothing is coming soon: every synth, for anyone but a guest in the preview', async () => {
+    const user = userEvent.setup();
+    renderHero(synths.slice(0, 2));
+    await user.click(screen.getByRole('combobox'));
+    expect(await screen.findAllByRole('option')).toHaveLength(2);
+    expect(screen.queryByText('Live now')).not.toBeInTheDocument();
+  });
+
+  it('shows only the chosen synth’s patches, in library order', () => {
     renderHero();
     const rack = screen.getByRole('list', { name: 'Patches on the Model D' });
     const rows = within(rack).getAllByRole('button');
-    expect(rows.map((r) => r.textContent)).toEqual(['Fat bassbass', 'Singing leadlead']);
+    expect(rows.map((r) => r.textContent)).toEqual(['Fat bass', 'Singing lead']);
     expect(screen.queryByRole('button', { name: /Strings/ })).not.toBeInTheDocument();
   });
 
@@ -163,13 +169,13 @@ describe('TryMeHomeHero', () => {
   });
 
   it('opens on the synth the page chose, when it is one listed (t-413)', () => {
-    render(<TryMeHomeHero synths={synths} waitlist initialSynth="jupiter-4" intro={<h1>Hi</h1>} />);
+    render(<HomeHero synths={synths} waitlist initialSynth="jupiter-4" intro={<h1>Hi</h1>} />);
     expect(screen.getByRole('combobox')).toHaveTextContent('Jupiter-4');
     expect(screen.getByText(/The Jupiter-4 isn't live yet\./)).toBeInTheDocument();
   });
 
   it('opens on the first live synth when the page chose one not listed', () => {
-    render(<TryMeHomeHero synths={synths} waitlist initialSynth="prophet-5" intro={<h1>Hi</h1>} />);
+    render(<HomeHero synths={synths} waitlist initialSynth="prophet-5" intro={<h1>Hi</h1>} />);
     expect(screen.getByRole('combobox')).toHaveTextContent('Model D');
   });
 

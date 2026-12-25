@@ -1,11 +1,13 @@
-import '@/components/app/marketing/faces';
-
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { OwnerField } from '@/components/app/legal/owner-field';
 import { ChannelLinks } from '@/components/app/marketing/channel-links';
 import { channelsWithUrl, socialChannels } from '@/components/app/marketing/social';
+import { PanelPicture } from '@/components/app/shell/panel-picture';
+import { ReadingPage, ReadingSection } from '@/components/app/shell/reading-page';
+import { getSynthDef } from '@/lib/app/synths/defs';
+import { panelSize } from '@/lib/app/synths/panel-size';
 import { BRAND } from '@/lib/brand';
 import { getWaitlistConfig } from '@/lib/waitlist/config';
 
@@ -29,28 +31,19 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: `About - ${BRAND.name}`, description },
 };
 
-const textLink = 'text-(--kys-guide-text) underline-offset-4 hover:underline';
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="mt-10">
-      <h2 className="kys-section-title">{title}</h2>
-      <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-(--kys-muted)">
-        {children}
-      </div>
-    </section>
-  );
-}
+/** The panel beside "How the panels are made". */
+const PICTURED = 'ems-vcs3';
 
 export default function AboutPage() {
   const channels = channelsWithUrl(socialChannels);
   const joinPath = getWaitlistConfig()?.joinPath;
+  const pictured = getSynthDef(PICTURED);
+  const size = panelSize(PICTURED);
   return (
-    <article className="kys-frame mx-auto w-full max-w-[720px] px-4 py-12 text-(--kys-text) sm:px-6 md:py-16">
-      <header className="border-b border-(--kys-line) pb-6">
-        <p className="kys-label text-(--kys-muted)">About</p>
-        <h1 className="kys-page-title mt-1">About {BRAND.name}</h1>
-        <div className="mt-4 space-y-3 text-[16px] leading-relaxed text-(--kys-muted)">
+    <ReadingPage
+      title={`About ${BRAND.name}`}
+      lead={
+        <>
           <p>
             {BRAND.name} is for people who own a synth, or are thinking about one, and want to
             understand it properly. Not just which knob does what, but why a patch is made the way
@@ -61,10 +54,10 @@ export default function AboutPage() {
               the origin story, in at most three sentences. Why you built it, and for whom.
             </OwnerField>
           </p>
-        </div>
-      </header>
-
-      <Section title="The preview">
+        </>
+      }
+    >
+      <ReadingSection title="The preview">
         <p>
           {BRAND.name} is open as a preview while we get it ready for launch. A few synths are live,
           and a new synth family goes live every few days, once its lessons and notes have been
@@ -75,7 +68,7 @@ export default function AboutPage() {
           Accounts are by invitation from the{' '}
           {/* Linked only once the app has a waitlist (t-404), to where its form is (`joinPath`: the home page's `#waitlist`). */}
           {joinPath ? (
-            <Link href={joinPath} className={textLink}>
+            <Link href={joinPath} className="kys-site-link">
               waitlist
             </Link>
           ) : (
@@ -84,41 +77,48 @@ export default function AboutPage() {
           for now. An account saves your patches and your progress, lets you share them, and lets
           you ask the tutor. It also plays every synth, including the ones not live yet.
         </p>
-      </Section>
+      </ReadingSection>
 
-      <Section title="What's coming">
-        <ul className="list-disc space-y-2 pl-5">
+      <ReadingSection title="What's coming">
+        <ul>
           <li>
-            <strong className="text-(--kys-text)">More synths.</strong> The rest of the catalogue
-            goes live a family at a time.{' '}
-            <Link href="/contact" className={textLink}>
+            <strong>More synths.</strong> The rest of the catalogue goes live a family at a time.{' '}
+            <Link href="/contact" className="kys-site-link">
               Contact
             </Link>{' '}
             us about a synth that isn&apos;t listed at all.
           </li>
           <li>
-            <strong className="text-(--kys-text)">Accounts for everyone</strong>, with{' '}
-            <Link href="/pricing" className={textLink}>
+            <strong>Accounts for everyone</strong>, with{' '}
+            <Link href="/pricing" className="kys-site-link">
               plans and prices
             </Link>{' '}
             announced when they open.
           </li>
           <li>
-            <strong className="text-(--kys-text)">Apps for iOS and Android.</strong>{' '}
-            <Link href="/apps" className={textLink}>
+            <strong>Apps for iOS and Android.</strong>{' '}
+            <Link href="/apps" className="kys-site-link">
               Apps
             </Link>{' '}
             has the details.
           </li>
         </ul>
-      </Section>
+      </ReadingSection>
 
-      <Section title="How the panels are made">
+      <ReadingSection title="How the panels are made">
         <p>
           Each synth is laid out from its published specification and manual: the same controls,
           switches and jacks in the same places, with the same ranges and the same routing. The
           modular systems are patched with cables, as the hardware is.
         </p>
+        {pictured && size && (
+          <PanelPicture
+            id={PICTURED}
+            size={size}
+            alt={`The ${pictured.name} panel`}
+            className="kys-reading-picture"
+          />
+        )}
         <p>
           Behind every panel is one shared digital voice. That is why a patch loads instantly and
           why the controls behave as they do on the hardware. It is also why the panel is a model
@@ -126,43 +126,42 @@ export default function AboutPage() {
           circuit are approximated, not reproduced.
         </p>
         <p>
-          Every synth has a <strong className="text-(--kys-text)">What is not modelled</strong> list
-          on its page that says where it differs, and some things are true of all of them. There is
-          no microphone or line input, and the hardware&apos;s own MIDI sockets and power switches
-          are drawn for reference only.
+          Every synth has a <strong>What is not modelled</strong> list on its page that says where
+          it differs, and some things are true of all of them. There is no microphone or line input,
+          and the hardware&apos;s own MIDI sockets and power switches are drawn for reference only.
         </p>
         <p>
           The descriptions, lessons and notes are written for this app, in our own words. We
           don&apos;t copy manuals.
         </p>
-      </Section>
+      </ReadingSection>
 
-      <Section title="The tutor">
+      <ReadingSection title="The tutor">
         <p>
           The tutor is an AI model given the synth on your screen and a few tools: it can read the
           panel, search the databank and search the web. It suggests changes rather than making
           them, and you choose whether to apply each one. What you type to it is sent to an AI
           provider to be answered, and its web searches go to a search service. The{' '}
-          <Link href="/privacy" className={textLink}>
+          <Link href="/privacy" className="kys-site-link">
             privacy policy
           </Link>{' '}
           names both.
         </p>
-      </Section>
+      </ReadingSection>
 
-      <Section title="The databank">
+      <ReadingSection title="The databank">
         <p>
           The databank is compiled for this app from facts: who played what on which record, who
           designed which instrument, and when. Instruments added for completeness each link the page
           their facts were checked against. If something is wrong,{' '}
-          <Link href="/contact" className={textLink}>
+          <Link href="/contact" className="kys-site-link">
             tell us
           </Link>{' '}
           and we will fix it. Synth people will know.
         </p>
-      </Section>
+      </ReadingSection>
 
-      <Section title="Not affiliated with any synth maker">
+      <ReadingSection title="Not affiliated with any synth maker">
         <p>
           {BRAND.name} is an independent learning tool. It is not made, endorsed, sponsored or
           approved by any of the companies whose instruments it models or lists, including ARP,
@@ -178,28 +177,28 @@ export default function AboutPage() {
           The panels are models made for learning. They are not the instruments, and they are not
           sold as substitutes for them. If you are a maker or rights holder and something here
           concerns you,{' '}
-          <Link href="/contact" className={textLink}>
+          <Link href="/contact" className="kys-site-link">
             contact us
           </Link>{' '}
           and we will look at it promptly.
         </p>
-      </Section>
+      </ReadingSection>
 
-      <Section title="Who makes it">
+      <ReadingSection title="Who makes it">
         <p>
           {BRAND.name} is made by HCE Studio.{' '}
-          <Link href="/contact" className={textLink}>
+          <Link href="/contact" className="kys-site-link">
             Get in touch
           </Link>
           .
         </p>
         {channels.length > 0 && (
           <p>
-            Follow along on <ChannelLinks channels={channels} className={textLink} />. New synths
-            are announced there as they go live.
+            Follow along on <ChannelLinks channels={channels} className="kys-site-link" />. New
+            synths are announced there as they go live.
           </p>
         )}
-      </Section>
-    </article>
+      </ReadingSection>
+    </ReadingPage>
   );
 }

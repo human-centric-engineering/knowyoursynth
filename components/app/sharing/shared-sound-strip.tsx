@@ -5,9 +5,13 @@ import { useState } from 'react';
 import { z } from 'zod';
 
 import { Byline } from '@/components/app/sharing/byline';
+import { CopyLink } from '@/components/app/sharing/copy-link';
 import { LinkCard } from '@/components/app/links/link-card';
 import { soundLinkViews } from '@/components/app/links/data';
 import { ReportButton } from '@/components/app/sharing/report-button';
+import { SharedStrip } from '@/components/app/sharing/shared-strip';
+import { Tag } from '@/components/app/ui/tag';
+import { Button } from '@/components/ui/button';
 import { APIClientError } from '@/lib/api/client';
 import { sharedSoundHref } from '@/components/app/synth/routes';
 import type { PublicSound } from '@/lib/app/sounds/data';
@@ -23,6 +27,7 @@ import type { PublicSound } from '@/lib/app/sounds/data';
  *   has stopped being shared since the page opened, it saves the panel alone as a new sound, without the original's
  *   name or notes (t-52), and the strip says so.
  * - **Their own:** open it as one of theirs instead, where Save writes to it.
+ * - **Copy the link** (t-469): the patch's address, for anyone.
  * - **Report** (h4), for a signed-in visitor whose sound it is not: never on their own, and not signed out.
  *
  * Under the notes and tags, its owner's videos and recordings (`f-link-suggestions` t-187), as `LinkCard`s: click to
@@ -84,7 +89,6 @@ export function SharedSoundStrip({
   signInHref,
   onCopy,
   onOpen,
-  buttonClass,
 }: {
   sound: PublicSound;
   /** Whether the shared sound is what is on the panel (the visitor may have opened another since). */
@@ -96,7 +100,6 @@ export function SharedSoundStrip({
   onCopy: () => Promise<SharedCopyResult>;
   /** Open it as one of the owner's own. */
   onOpen: () => void;
-  buttonClass: string;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -112,93 +115,79 @@ export function SharedSoundStrip({
   };
 
   return (
-    <section
-      aria-label="Shared patch"
-      className="mb-3 rounded-2xl border border-(--kys-line) bg-(--kys-surface) px-4 py-3"
-    >
-      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        <div className="min-w-0">
-          <p className="kys-label text-(--kys-muted)">
-            {sound.visibility === 'published' ? 'Published patch' : 'Shared patch'}
-          </p>
-          <h2 className="text-[19px] font-semibold break-words">{sound.name}</h2>
-          <p className="text-sm text-(--kys-muted)">
-            {sound.author ? (
-              <>
-                by <Byline author={sound.author} authorProfile={sound.authorProfile} />
-              </>
-            ) : (
-              'Shared by its maker'
-            )}
-            {sound.basedOn && (
-              <>
-                {' · from '}
-                <Link
-                  href={sharedSoundHref(sound.basedOn.synthId, sound.basedOn.slug)}
-                  className="hover:text-(--kys-guide-text)"
-                >
-                  {sound.basedOn.name}
-                </Link>{' '}
-                by @{sound.basedOn.username}
-              </>
-            )}
-            {sound.source && <> · {sound.source.ref}</>}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2 text-sm">
+    <SharedStrip
+      label="Shared patch"
+      kind={sound.visibility === 'published' ? 'Published patch' : 'Shared patch'}
+      name={sound.name}
+      about={
+        <>
+          {sound.author ? (
+            <>
+              by <Byline author={sound.author} authorProfile={sound.authorProfile} />
+            </>
+          ) : (
+            <>
+              · <span>Shared by its maker</span>
+            </>
+          )}
+          {sound.basedOn && (
+            <>
+              {' · from '}
+              <Link
+                href={sharedSoundHref(sound.basedOn.synthId, sound.basedOn.slug)}
+                className="kys-site-link"
+              >
+                {sound.basedOn.name}
+              </Link>{' '}
+              by @{sound.basedOn.username}
+            </>
+          )}
+          {sound.source && <> · {sound.source.ref}</>}
+        </>
+      }
+      actions={
+        <>
           {!loaded && (
-            <button type="button" onClick={onLoad} className={buttonClass}>
+            <Button size="sm" variant="secondary" onClick={onLoad}>
               Load it again
-            </button>
+            </Button>
           )}
           {viewer === 'guest' && (
-            <Link href={signInHref} className={buttonClass}>
-              Sign in to save a copy
-            </Link>
+            <Button asChild size="sm">
+              <Link href={signInHref}>Sign in to save a copy</Link>
+            </Button>
           )}
           {viewer === 'other' && !copied && (
-            <button
-              type="button"
-              onClick={() => void copy()}
-              disabled={busy}
-              className={buttonClass}
-            >
+            <Button size="sm" onClick={() => void copy()} disabled={busy}>
               {busy ? 'Saving…' : 'Save a copy'}
-            </button>
-          )}
-          {viewer === 'other' && (
-            <ReportButton slug={sound.slug} soundName={sound.name} buttonClass={buttonClass} />
+            </Button>
           )}
           {viewer === 'owner' && (
             <>
               <span className="text-(--kys-muted)">This is one of your patches.</span>
-              <button type="button" onClick={onOpen} className={buttonClass}>
+              <Button size="sm" onClick={onOpen}>
                 Open it to edit
-              </button>
+              </Button>
             </>
           )}
-        </div>
-      </div>
-      {sound.notes && (
-        <p className="mt-2 max-w-[80ch] text-[15px] break-words whitespace-pre-line">
-          {sound.notes}
-        </p>
-      )}
+          <CopyLink href={sharedSoundHref(sound.synthId, sound.slug)} size="sm" />
+          {viewer === 'other' && <ReportButton slug={sound.slug} soundName={sound.name} />}
+        </>
+      }
+    >
+      {sound.notes && <p className="kys-shared-notes">{sound.notes}</p>}
       {sound.tags.length > 0 && (
-        <ul
-          className="mt-2 flex flex-wrap gap-1.5 text-[12px] text-(--kys-muted)"
-          aria-label="Tags"
-        >
+        <ul className="kys-shared-tags" aria-label="Tags">
           {sound.tags.map((t) => (
-            <li key={t} className="rounded border border-(--kys-line) px-1.5">
-              {t}
+            <li key={t}>
+              <Tag>{t}</Tag>
             </li>
           ))}
         </ul>
       )}
       {links.length > 0 && (
         <section aria-label="Videos and recordings" className="mt-3">
-          <h3 className="kys-label text-(--kys-muted)">Videos and recordings</h3>
+          <h3 className="font-semibold">Videos and recordings</h3>
           <ul className="kys-links-grid mt-2">
             {links.map((link, i) => (
               <LinkCard key={link.id} link={link} index={i} />
@@ -207,15 +196,15 @@ export function SharedSoundStrip({
         </section>
       )}
       {copied && (
-        <p role="status" className="mt-2 text-sm text-(--kys-good)">
+        <p role="status" className="kys-shared-said text-(--kys-good)">
           {copied.note ?? 'Saved a copy to My patches.'} It is open on the panel.
         </p>
       )}
       {error && (
-        <p role="alert" className="mt-2 text-sm text-(--kys-warn)">
+        <p role="alert" className="kys-shared-said text-(--kys-warn)">
           {error}
         </p>
       )}
-    </section>
+    </SharedStrip>
   );
 }

@@ -52,8 +52,11 @@ describe('PublicNav', () => {
 
     expect(screen.getByRole('link', { name: /synths/i })).toHaveAttribute('href', '/synths');
     expect(screen.queryByRole('link', { name: /home/i })).toBeNull();
-    expect(screen.getByRole('link', { name: /about/i })).toHaveAttribute('href', '/about');
-    expect(screen.getByRole('link', { name: /contact/i })).toHaveAttribute('href', '/contact');
+    expect(screen.getByRole('link', { name: /learn/i })).toHaveAttribute(
+      'href',
+      '/sound-design-intro'
+    );
+    expect(screen.getByRole('link', { name: /databank/i })).toHaveAttribute('href', '/bank');
     // Synths is the active page.
     expect(screen.getByRole('link', { name: /synths/i })).toHaveAttribute('aria-current', 'page');
   });

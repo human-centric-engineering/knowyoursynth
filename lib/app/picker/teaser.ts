@@ -9,7 +9,7 @@ import { synthHref } from '@/components/app/synth/routes';
 import { listSynths, type CatalogueSynth, type ComingSoonSynth } from '@/lib/app/catalogue/read';
 import type { CatalogueScope } from '@/lib/app/catalogue/scope';
 import { kindLabel, type CardSynth } from '@/lib/app/picker/list';
-import { panelSize } from '@/lib/app/picker/read';
+import { panelSize } from '@/lib/app/synths/panel-size';
 import type { SynthDef } from '@/lib/app/synths/contract';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { prisma } from '@/lib/db/client';

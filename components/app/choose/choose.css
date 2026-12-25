@@ -160,6 +160,37 @@
   font-size: 13px;
 }
 
+/* On a card for a patch or a pattern (`components/app/sharing/`): who made it is a link of its own, over the card's. */
+.kys-synth-card-made a {
+  position: relative;
+  z-index: 1;
+}
+.kys-synth-card-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 8px;
+  color: var(--kys-muted);
+  font-size: 13px;
+}
+.kys-notes {
+  display: block;
+  width: 100%;
+  height: 132px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background: var(--kys-desk);
+  box-shadow: var(--kys-sink);
+}
+.kys-notes rect {
+  fill: var(--kys-guide-text);
+}
+.kys-notes line {
+  stroke: var(--kys-line);
+  vector-effect: non-scaling-stroke;
+}
+
 /* The name is the link, and the whole card is where it can be pressed. */
 .kys-synth-card-press::after {
   position: absolute;
@@ -233,6 +264,10 @@
   }
   .kys-bench img {
     max-height: 92px;
+  }
+  .kys-notes {
+    height: 92px;
+    margin-bottom: 9px;
   }
   .kys-synth-card-head {
     min-height: 0;

@@ -81,8 +81,10 @@ through its sounds one step at a time. Free to use.
 
 - `{first synth}` is the first listed synth by name (the Model D today), linking to
   `/synths/{id}`. A signed-out visitor can play it, so the hero goes straight there, not to sign-up.
-- "See all the synths" jumps to the synth list on the same page (below).
-- Beside or under the hero: that synth's panel, drawn by the app itself (`panel-image.ts`, the
+- **Since `f-site-look` t-467** the hero is §7's for everyone: a synth and a patch are chosen under the panel, then
+  **Play this patch** or **Open the {name}**. "Play the {first synth}" stays in the closing section, and "See all the
+  synths" is the button **See every synth**, to `/synths`.
+- Under the heading: that synth's panel, drawn by the app itself (`panel-image.ts`, the
   social card's renderer), in its catalogue design. No stock photo, no illustration of a keyboard.
 
 ### The synths
@@ -93,9 +95,9 @@ through its sounds one step at a time. Free to use.
 > still in the shops. Each one is laid out like the hardware, with the same controls in the same
 > places. More are added as they are ready.
 
-Then the list: every listed synth's name, maker and year, each linking to its page, in the
-catalogue's order. The heritage line from the catalogue goes under each name ("Modelled on the 1970
-Minimoog Model D"). Nothing is written by hand here; it is the `Synth` table.
+Then a row of the first dozen: each synth's panel, name, maker and year, linking to its page, in the
+catalogue's order. The rest, with the heritage lines, are at `/synths` (`f-site-look` t-467). Nothing is
+written by hand here; it is the `Synth` table.
 
 > Don't see yours? [Tell us which one](/contact).
 
@@ -372,15 +374,11 @@ inventing a second look for the marketing pages.
 - **The instrument is the image.** The home hero shows a real panel, rendered by the app, in the
   synth's catalogue design. Nothing else on the marketing pages is a picture: no stock photography,
   no illustrated keyboards, no gradient blobs.
-- **Type from the frame.** Michroma for the wordmark only, Instrument Sans for text, JetBrains Mono
-  for figures (years, values). Section labels in the panel's `kys-label` style, so headings read
-  like the legends printed on a faceplate. The marketing pages import the `(panel)` faces' CSS
-  (`frame.md`, "The faces").
+- **Type from the frame** (`frame.md`, "The faces"): Archivo for headings, Instrument Sans for text, Michroma for the
+  wordmark.
 - **Colour from `--kys-*`.** The ground and surface roles, with the accent kept for links and the
   one primary button per screen. Light and dark both, through Sunrise's toggle.
-- **The synth list reads like a rack**, not a grid of cards: one line per synth, name, maker, year
-  and heritage, with the year in the mono face, so the whole list scans as a
-  reference, however long it grows.
+- **The synths are a row of panels** (`f-site-look` t-467), a dozen of them, with `/synths` for the rest.
 - **Motion is minimal.** At most a single staggered reveal on the home page, off under
   `prefers-reduced-motion`. Nothing animates on scroll.
 - **One primary action per screen**: play a synth. Sign-up is a link, not a banner.
@@ -762,7 +760,7 @@ These follow §6 and `frame.md`. The preview adds pages, in the same look.
   Pricing, Apps and a Coming Soon page. On the home page the primary action stays **Play this
   patch**, and the form's button uses the secondary style.
 - **Pricing has no price table.** No tier cards, no greyed-out prices, no "$—". It is a short text
-  column at About's width, with the form.
+  beside the form, in the layout About has.
 - **Apps has no device mockups and no store badges.** The page shows nothing that suggests the apps
   are out.
   The App Store and Google Play badges come with their owners' rules, and wait until the apps are

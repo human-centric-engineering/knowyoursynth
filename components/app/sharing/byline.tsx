@@ -6,7 +6,7 @@ import Link from 'next/link';
  */
 export function Byline({ author, authorProfile }: { author: string; authorProfile: boolean }) {
   return authorProfile ? (
-    <Link href={`/u/${encodeURIComponent(author)}`} className="hover:text-(--kys-guide-text)">
+    <Link href={`/u/${encodeURIComponent(author)}`} className="kys-site-link">
       @{author}
     </Link>
   ) : (

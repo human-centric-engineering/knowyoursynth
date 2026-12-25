@@ -11,6 +11,7 @@ import { PartOne } from '@/components/app/learn/part-one';
 import { PartTwo } from '@/components/app/learn/part-two';
 import { useLessonEngine } from '@/components/app/learn/use-lesson-engine';
 import { useLessonSynth } from '@/components/app/learn/use-lesson-synth';
+import { PickOne } from '@/components/app/ui/pick-one';
 import { highlightStore } from '@/components/app/synth/stores';
 import type {
   ChecklistStep,
@@ -212,7 +213,7 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
 
   return (
     <div className="kys-learn">
-      <section className="band">
+      <section className="band top">
         <div className="wrap">
           <p className="crumb">
             <Link href="/sound-design-intro">Sound Design Intro</Link> / Approaching sound design
@@ -229,16 +230,15 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
               </p>
             </div>
             <div className="pick">
-              <label className="kys-label" htmlFor="lesson-synth">
+              <span className="kys-label" aria-hidden="true">
                 Show me on
-              </label>
-              <select id="lesson-synth" value={synth.id} onChange={(e) => onPick(e.target.value)}>
-                {synths.map((o) => (
-                  <option key={o.id} value={o.id}>
-                    {o.maker} {o.name}
-                  </option>
-                ))}
-              </select>
+              </span>
+              <PickOne
+                label="Show me on"
+                options={synths.map((o) => ({ value: o.id, label: `${o.maker} ${o.name}` }))}
+                value={synth.id}
+                onChange={onPick}
+              />
               <small>
                 Every drawing and every maker&apos;s word on this page follows the synth you pick.
               </small>
