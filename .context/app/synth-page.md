@@ -173,12 +173,11 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
 └─────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-- **The stage is dark in both themes.** `.kys-player` redeclares the `--kys-*` roles to the dark
-  palette's values for its subtree, so everything inside (switches, keyboard, scope, the picker's
-  list) reads them as anywhere else. Change a value in `app/brand-theme.css`'s dark block and the
-  same value here. Nothing that holds the panel may carry `transform`, `filter` (other than the
-  faceplate's own shadow) or `backdrop-filter`: the info cards, the magnifier and the
-  tooltips are `fixed`.
+- **The stage is a plain grey, dark by night and near white by day** (`--kys-stage`), so a black panel and a
+  cream one both stand off it; the faceplate keeps its own colours. The player's colours are the palette's
+  (`frame.md`): `.kys-player` adds only the tint of its hairlines and the shadow under what floats. Nothing
+  that holds the panel may carry `transform`, `filter` or `backdrop-filter`: the info cards, the magnifier
+  and the tooltips are `fixed`.
 - **The caption is the synth.** The wordmark's LED is lit amber while the sound is on, and yellow while a lesson is
   being walked (a step chosen, step 0 included; `Wordmark lesson`, t-204). The synth's name
   is the picker (`SynthPicker variant="caption"`). The page's `h1` is visually hidden, since the

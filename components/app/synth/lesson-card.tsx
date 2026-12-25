@@ -583,7 +583,7 @@ export function LessonCard({
     const moves = stepBadges(current);
     const values = stepValues;
     eyebrow = (
-      <span style={{ color: moduleInk(m.color) }}>
+      <span style={{ color: moduleInk(m.text) }}>
         Step {step + 1} of {n} · {m.label}
       </span>
     );
@@ -748,7 +748,7 @@ export function LessonCard({
               {i > 0 && <span className="text-(--kys-faint)">→</span>}
               <span
                 className="rounded-full border px-2 py-0.5 text-xs font-semibold"
-                style={{ borderColor: moduleOf(m).color, color: moduleOf(m).color }}
+                style={{ borderColor: moduleOf(m).text, color: moduleOf(m).text }}
               >
                 {moduleOf(m).label}
               </span>
@@ -789,7 +789,7 @@ export function LessonCard({
                           focusStore.set({ kind: 'control', id: t.id, x: 0, y: 0, tip: false })
                         }
                         className="kys-label"
-                        style={{ color: moduleOf(c.module).color }}
+                        style={{ color: moduleOf(c.module).text }}
                       >
                         {displayName(def, c)}
                       </button>

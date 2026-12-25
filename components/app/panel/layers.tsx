@@ -20,6 +20,7 @@ import {
 import type { Focus, ItemFocus, MapCellState } from '@/components/app/synth/stores';
 import { panelCells } from '@/lib/app/synths/lib/cells';
 import { moduleOf } from '@/lib/app/synths/lib/modules';
+import { LAMP, LAMP_INK } from '@/lib/app/synths/lib/palette';
 import { areaMap, areaOf, areaPath, rectsPath } from '@/lib/app/synths/lib/areas';
 import {
   controlMap,
@@ -308,7 +309,7 @@ export function Locator({ def }: { def: SynthDef }) {
         <path d={frame + rectsPath(rects)} fillRule="evenodd" fill={DIM} opacity="0.62" />
         <rect ref={ref} x={box.x} y={box.y} width={box.w} height={box.h} fill="none" />
         <g className="kys-pulse">
-          <AreaOutline rects={rects} color="#f6a63a" view={view} id="kysFindEdge" />
+          <AreaOutline rects={rects} color={LAMP} view={view} id="kysFindEdge" />
         </g>
       </g>
     );
@@ -340,7 +341,7 @@ export function Locator({ def }: { def: SynthDef }) {
         cy={p.y}
         r={r}
         fill="none"
-        stroke="#f6a63a"
+        stroke={LAMP}
         strokeWidth="5"
       />
     </g>
@@ -571,7 +572,7 @@ export function HeatRanks({
               cy={y}
               r="13"
               fill={heatColor(heat[id], def, outline)}
-              stroke="#1b1204"
+              stroke={LAMP_INK}
               strokeWidth="2"
             />
             <text
@@ -581,7 +582,7 @@ export function HeatRanks({
               fontSize="16"
               fontWeight="700"
               fontFamily="'JetBrains Mono', ui-monospace, monospace"
-              fill="#1b1204"
+              fill={LAMP_INK}
             >
               {i + 1}
             </text>
@@ -623,9 +624,9 @@ export function LessonBadges({ def, values }: { def: SynthDef; values: ControlVa
         return (
           <g key={id} data-now={moving === id || undefined}>
             {moving === id && (
-              <circle cx={x} cy={y} r="20" fill="none" stroke="#f6a63a" strokeWidth="3" />
+              <circle cx={x} cy={y} r="20" fill="none" stroke={LAMP} strokeWidth="3" />
             )}
-            <circle cx={x} cy={y} r="14" fill="#f6a63a" stroke="#1b1204" strokeWidth="2.5" />
+            <circle cx={x} cy={y} r="14" fill={LAMP} stroke={LAMP_INK} strokeWidth="2.5" />
             <text
               x={x}
               y={y + 6}
@@ -633,7 +634,7 @@ export function LessonBadges({ def, values }: { def: SynthDef; values: ControlVa
               fontSize="17"
               fontWeight="700"
               fontFamily="'JetBrains Mono', ui-monospace, monospace"
-              fill="#1b1204"
+              fill={LAMP_INK}
             >
               {i + 1}
             </text>

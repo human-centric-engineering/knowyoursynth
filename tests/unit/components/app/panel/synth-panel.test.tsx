@@ -17,6 +17,7 @@
 
 import { describe, it, expect, vi, afterEach, beforeAll } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import { LAMP } from '@/lib/app/synths/lib/palette';
 import { SynthPanel, neutralDef } from '@/components/app/panel/synth-panel';
 import type { SynthPanelProps } from '@/components/app/panel/synth-panel';
 import {
@@ -556,8 +557,8 @@ describe('controls', () => {
     const plain = render(<SynthPanel {...props()} />).container;
     const target = { ...modelD.init, 'filter.cutoff': -4 };
     const marked = render(<SynthPanel {...props({ target })} />).container;
-    expect(plain.querySelectorAll('path[fill="#f6a63a"]')).toHaveLength(0);
-    expect(marked.querySelectorAll('path[fill="#f6a63a"]')).toHaveLength(1);
+    expect(plain.querySelectorAll(`path[fill="${LAMP}"]`)).toHaveLength(0);
+    expect(marked.querySelectorAll(`path[fill="${LAMP}"]`)).toHaveLength(1);
   });
 });
 

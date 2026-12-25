@@ -19,6 +19,7 @@ import {
 import type { ScopeDialogProps, ScopeSource } from '@/components/app/synth/scope';
 import { findStore, notesStore } from '@/components/app/synth/stores';
 import { getSynthDef } from '@/lib/app/synths/defs';
+import { PALETTE } from '@/lib/app/synths/lib/palette';
 import { predict } from '@/lib/app/synths/lib/predict';
 import { waveStory } from '@/lib/app/synths/lib/wavestory';
 
@@ -104,8 +105,8 @@ afterEach(() => {
   findStore.set(null);
 });
 
-const ACCENT = '#f6a63a';
-const MUTED = '#979eac';
+const ACCENT = PALETTE.dark['accent-text'];
+const MUTED = PALETTE.dark.muted;
 
 /** An analyser playing a sine at `TONE` Hz, as the engine's would. */
 function sineSource(amp = 0.5): ScopeSource {

@@ -10,6 +10,7 @@
 
 import { describe, it, expect, vi, afterEach, beforeAll } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import { LAMP } from '@/lib/app/synths/lib/palette';
 import { SynthPanel } from '@/components/app/panel/synth-panel';
 import type { SynthPanelProps } from '@/components/app/panel/synth-panel';
 import {
@@ -295,10 +296,10 @@ describe('knobs', () => {
 
   it('shows where a lesson wants it, for continuous and enum knobs', () => {
     const plain = render(<SynthPanel {...props()} />).container;
-    const before = plain.querySelectorAll('path[fill="#f6a63a"]').length;
+    const before = plain.querySelectorAll(`path[fill="${LAMP}"]`).length;
     const target = with_({ 'knob.scaled': 4, 'knob.enum': 'b' });
     const marked = render(<SynthPanel {...props({ target })} />).container;
-    expect(marked.querySelectorAll('path[fill="#f6a63a"]').length).toBe(before + 2);
+    expect(marked.querySelectorAll(`path[fill="${LAMP}"]`).length).toBe(before + 2);
   });
 
   it('is ringed while a lesson points at it', () => {
@@ -400,7 +401,7 @@ describe('switches and buttons', () => {
   it('marks a lesson target on switches and on buttons', () => {
     const target = with_({ 'slide.v': 'z', 'rocker.v': true, 'button.plain': true });
     const { container } = render(<SynthPanel {...props({ target })} />);
-    expect(container.querySelectorAll('circle[fill="#f6a63a"]').length).toBe(3);
+    expect(container.querySelectorAll(`circle[fill="${LAMP}"]`).length).toBe(3);
   });
 });
 
@@ -578,7 +579,7 @@ describe('select buttons', () => {
       <SynthPanel {...props({ target: with_({ 'select.mode': 'three' }) })} />
     );
     expect(screen.queryByRole('radio', { name: 'select.mode: Off' })).toBeNull();
-    expect(container.querySelector('circle[r="6"][fill="#f6a63a"]')).not.toBeNull();
+    expect(container.querySelector(`circle[r="6"][fill="${LAMP}"]`)).not.toBeNull();
   });
 });
 
@@ -663,7 +664,7 @@ describe('a matrix select', () => {
 
   it('marks a lesson target and pulses while highlighted', () => {
     const { container } = draw({ mx: 'a' }, vi.fn(), { target: { ...def.init, mx: 'b' } });
-    expect(container.querySelector('circle[r="5"][fill="#f6a63a"]')).not.toBeNull();
+    expect(container.querySelector(`circle[r="5"][fill="${LAMP}"]`)).not.toBeNull();
     const before = container.querySelectorAll('.kys-pulse').length;
     act(() => highlightStore.set(['mx']));
     expect(container.querySelectorAll('.kys-pulse').length - before).toBe(2);
@@ -679,7 +680,7 @@ describe('a matrix select', () => {
 
   it('draws the picked ring in ink in the outline view', () => {
     const { container } = draw({ mx: 'a' }, vi.fn(), { outline: true });
-    expect(container.querySelector('.kys-blink')?.getAttribute('stroke')).not.toBe('#f6a63a');
+    expect(container.querySelector('.kys-blink')?.getAttribute('stroke')).not.toBe(LAMP);
   });
 });
 
@@ -864,7 +865,7 @@ describe('joystick', () => {
 
   it('marks a lesson target', () => {
     const { container } = render(<SynthPanel {...props({ target: with_({ 'joy.x': -1 }) })} />);
-    expect(container.querySelector('circle[r="6"][fill="#f6a63a"]')).not.toBeNull();
+    expect(container.querySelector(`circle[r="6"][fill="${LAMP}"]`)).not.toBeNull();
   });
 });
 

@@ -43,21 +43,37 @@ CSS.
 
 ## The palette
 
-`app/brand-theme.css` dresses the **consumer** surface, which is everything but `/admin`: the
-frame, the marketing pages, the dashboard, the auth pages and every portaled overlay. Admin
-keeps Sunrise's defaults. The surface split is the platform's default `classifySurface`; the
-seam is not filled.
+`app/brand-theme.css` is the one place a colour is written. The site and the player both read it.
+`tests/unit/app/brand-theme.test.ts` fails if a component or another stylesheet writes one of its
+values, or if a text or edge colour loses the contrast the `Palette` board gives for it.
 
-It holds the prototype's palette twice over:
-
-- **`--kys-*`** are the prototype's roles (ground, desk, surface, raised, line, text, muted,
-  faint, accent, accent-ink, good, warn), with light and dark values. The synth page's
-  components (m3) were written against these.
-- **`--color-*`** are Sunrise's tokens, mapped onto them: ground → background, surface → card
-  and popover, raised → secondary, muted and accent, line → border, accent → primary, warn →
-  destructive.
+- **`--kys-*`** are the app's roles, on `:root` with dark values under `:root.dark`: the surfaces
+  (desk, ground, surface, raised, stage), line and edge, text, muted and faint, the accent
+  (`accent`, `-ink`, `-text`), the guide (`guide`, `-ink`, `-text`, `-wash`, `-rim`), good and warn,
+  one colour per part of a synth (`osc`, `filter`, `env`, `amp`, `mod`, `fx`, `util`), and the depth
+  set (`hi`, `lo`, `sink`, `glow`, `float`). They are on `:root`, not the consumer surface, because
+  the sequencer is drawn in `/admin` too.
+- **`--color-*`** are Sunrise's tokens, mapped onto them for the **consumer** surface only, which is
+  everything but `/admin`: the frame, the marketing pages, the dashboard, the auth pages and every
+  portaled overlay. Admin keeps Sunrise's defaults. The surface split is the platform's default
+  `classifySurface`; the seam is not filled.
 
 Change a colour in the `--kys-*` block; the `--color-*` mapping follows it.
+
+A few roles are the same day and night, because they are drawn on the instrument: `--kys-mark` (what
+the app marks on a faceplate, with a dark rim), `--kys-lamp` (a bulb) and the Play key's greens.
+
+**Values in code.** Where a colour has to be worked out or drawn with no page round it (the panel's
+SVG, a canvas), read `lib/app/synths/lib/palette.ts`. It copies the values it needs, and the same
+test holds the copies to the stylesheet.
+
+**Module colours.** `moduleOf(module)` (`lib/app/synths/lib/modules.ts`) gives each part's `tone` and
+`text` for the page, `ink` for what is written on it, and `color`, a plain value, for a mark on a
+faceplate.
+
+**On a faceplate.** The pieces drawn in a synth's own colours (the lesson strip and card, the phone's
+tray) take every role again from `faceRoles()` (`components/app/synth/face-roles.ts`), which works
+out what stands off that face. Inside them, use the same `--kys-*` names as anywhere else.
 
 **Light and dark** are Sunrise's `.dark` class and its toggle, replacing the prototype's
 `kys.theme`. Sunrise saves the first preference it sees and stops following the device

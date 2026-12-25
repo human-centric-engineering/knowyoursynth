@@ -142,7 +142,7 @@ function Chip({
     >
       <span
         className="h-2 w-2 shrink-0 rounded-full"
-        style={{ background: moduleOf(c.module).color }}
+        style={{ background: moduleOf(c.module).tone }}
       />
       <span className="kys-label text-(--kys-muted)">{displayName(def, c)}</span>
       <span className="font-mono text-(--kys-text)">{formatValue(c, value, values)}</span>
@@ -190,7 +190,7 @@ function CableChip({
     >
       <span
         className="h-2 w-2 shrink-0 rounded-full"
-        style={{ background: moduleOf('patch').color }}
+        style={{ background: moduleOf('patch').tone }}
       />
       <span className="kys-label text-(--kys-muted)">Cable</span>
       <span className="font-mono text-(--kys-text)">
@@ -229,7 +229,7 @@ function UnplugChip({
     >
       <span
         className="h-2 w-2 shrink-0 rounded-full border"
-        style={{ borderColor: moduleOf('patch').color }}
+        style={{ borderColor: moduleOf('patch').tone }}
       />
       <span className="kys-label text-(--kys-muted)">Unplug</span>
       <span className="font-mono text-(--kys-text)">
@@ -435,14 +435,14 @@ function StepCarousel({
                     aria-label={`Step ${i + 1}: ${st.title}`}
                     title={st.title}
                     className={`relative flex h-7 w-7 items-center justify-center rounded font-mono text-xs font-semibold ${on ? '' : todo ? 'text-(--kys-faint) hover:text-(--kys-muted)' : 'text-(--kys-muted) hover:text-(--kys-text)'}`}
-                    style={on ? { background: m.color, color: '#111' } : undefined}
+                    style={on ? { background: m.tone, color: m.ink } : undefined}
                   >
                     {i + 1}
                     {!on && (
                       <span
                         aria-hidden="true"
                         className={`absolute inset-x-2 bottom-0.5 h-0.5 rounded-full ${todo ? 'opacity-40' : ''}`}
-                        style={{ background: m.color }}
+                        style={{ background: m.tone }}
                       />
                     )}
                   </button>
@@ -462,7 +462,7 @@ function StepCarousel({
           </button>
         </div>
         <span className="text-xs text-(--kys-muted)">
-          <span className="kys-label" style={{ color: curModule.color }}>
+          <span className="kys-label" style={{ color: curModule.text }}>
             {curModule.label}
           </span>{' '}
           · step {view + 1} of {n}
@@ -499,13 +499,13 @@ function StepCarousel({
                 >
                   <span
                     className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold"
-                    style={{ background: m.color, color: '#111' }}
+                    style={{ background: m.tone, color: m.ink }}
                   >
                     {i + 1}
                   </span>
                   <span className="min-w-0">
                     <span className="block leading-snug font-semibold">{s.title}</span>
-                    <span className="kys-label" style={{ color: m.color }}>
+                    <span className="kys-label" style={{ color: m.text }}>
                       {m.label}
                     </span>
                   </span>
@@ -734,7 +734,7 @@ export function Lesson({
                     {i > 0 && <span className="text-(--kys-faint)">→</span>}
                     <span
                       className="rounded-full border px-2 py-0.5 text-xs font-semibold"
-                      style={{ borderColor: moduleOf(m).color, color: moduleOf(m).color }}
+                      style={{ borderColor: moduleOf(m).text, color: moduleOf(m).text }}
                     >
                       {moduleOf(m).label}
                     </span>
@@ -843,7 +843,7 @@ export function Lesson({
                 {preset.tweaks.map((t, i) => {
                   const c = controlMap(def)[t.id];
                   if (!c) return null;
-                  const color = moduleOf(c.module).color;
+                  const mod = moduleOf(c.module);
                   return (
                     <li
                       key={i}
@@ -857,9 +857,9 @@ export function Lesson({
                           focusStore.set({ kind: 'control', id: t.id, x: 0, y: 0, tip: false })
                         }
                         className="kys-label flex items-center gap-1.5"
-                        style={{ color }}
+                        style={{ color: mod.text }}
                       >
-                        <span className="h-2 w-2 rounded-full" style={{ background: color }} />
+                        <span className="h-2 w-2 rounded-full" style={{ background: mod.tone }} />
                         {displayName(def, c)}
                       </button>
                       <p className="mt-1 leading-snug font-semibold">{t.try}</p>

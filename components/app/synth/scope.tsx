@@ -20,6 +20,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { MutableRefObject, ReactNode } from 'react';
 import { moduleOf } from '@/lib/app/synths/lib/modules';
+import { PALETTE } from '@/lib/app/synths/lib/palette';
 import { PREDICT_NOTE } from '@/lib/app/synths/lib/predict';
 import type { Prediction } from '@/lib/app/synths/lib/predict';
 import { buffers, detectPeriod, grab, readLevels } from '@/lib/app/synths/lib/scope-read';
@@ -61,17 +62,9 @@ export interface Measure {
 export const createMeasureStore = (): Store<Measure> =>
   createStore<Measure>({ freq: 0, peak: 0, rms: 0, centroid: 0, ms: 0 });
 
-const CSSV = ['accent', 'line', 'muted', 'faint', 'text', 'good', 'warn'] as const;
+const CSSV = ['accent-text', 'line', 'muted', 'faint', 'text', 'good', 'warn'] as const;
 type Colors = Record<(typeof CSSV)[number], string>;
-const FALLBACK: Colors = {
-  accent: '#f6a63a',
-  line: '#333',
-  muted: '#979eac',
-  faint: '#667083',
-  text: '#ece9e2',
-  good: '#7ed267',
-  warn: '#ff7d54',
-};
+const FALLBACK: Colors = PALETTE.dark;
 
 /** The theme colours, re-read whenever the light/dark setting or the system theme changes. Canvas cannot use CSS vars. */
 function useColors(): MutableRefObject<Colors> {
@@ -228,7 +221,7 @@ function TraceCanvas({
       const an = source?.analyser;
       if (!an || !running) {
         trails.length = 0;
-        g.strokeStyle = c.accent;
+        g.strokeStyle = c['accent-text'];
         g.globalAlpha = 0.5;
         g.lineWidth = 2 * dpr;
         g.beginPath();
@@ -254,7 +247,7 @@ function TraceCanvas({
       }
 
       if (o.spectrum) {
-        g.fillStyle = c.accent;
+        g.fillStyle = c['accent-text'];
         g.globalAlpha = 0.18;
         const bins = 160;
         for (let i = 0; i < bins; i++) {
@@ -301,7 +294,7 @@ function TraceCanvas({
         }
       }
 
-      g.strokeStyle = c.accent;
+      g.strokeStyle = c['accent-text'];
       g.lineWidth = Math.max(1, 1.2 * dpr);
       trails.forEach((t, i) => {
         g.globalAlpha = 0.06 + (i / TRAILS) * 0.2;
@@ -320,14 +313,14 @@ function TraceCanvas({
           g.setLineDash([5 * dpr, 4 * dpr]);
           path(g, ghost.data, w, h, o.gain);
           g.setLineDash([]);
-          beforeNow(g, dpr, c.muted, c.accent);
+          beforeNow(g, dpr, c.muted, c['accent-text']);
           g.globalAlpha = 1;
-          g.strokeStyle = c.accent;
+          g.strokeStyle = c['accent-text'];
         }
       }
 
       g.lineWidth = 2 * dpr;
-      g.shadowColor = c.accent;
+      g.shadowColor = c['accent-text'];
       g.shadowBlur = 8 * dpr;
       path(g, cur, w, h, o.gain);
       g.shadowBlur = 0;
@@ -510,7 +503,7 @@ function HarmonicsCanvas({
             for (let b = b0; b <= b1; b++) if (ls[b] > v) v = ls[b];
             return v / 255;
           },
-          c.accent,
+          c['accent-text'],
           mix
         );
         const lf = measureStore ? measureStore.get().freq : 0;
@@ -712,7 +705,7 @@ function StripTraceCanvas({
         shape = cur;
       }
       if (!shape && !p?.wave) {
-        g.strokeStyle = c.accent;
+        g.strokeStyle = c['accent-text'];
         g.globalAlpha = 0.5;
         g.lineWidth = 2 * dpr;
         g.beginPath();
@@ -724,7 +717,7 @@ function StripTraceCanvas({
       }
 
       // Predicted "now" is grey, so its ghost has to be fainter still to stay apart from it.
-      const nowCol = isLive ? c.accent : c.muted;
+      const nowCol = isLive ? c['accent-text'] : c.muted;
       const wasCol = isLive ? c.muted : c.faint;
       if (ghost) {
         const age = (now - ghost.t) / TRACE_GHOST_MS;
@@ -749,8 +742,8 @@ function StripTraceCanvas({
       }
       if (mix > 0 && shape) {
         g.globalAlpha = mix;
-        g.strokeStyle = c.accent;
-        g.shadowColor = c.accent;
+        g.strokeStyle = c['accent-text'];
+        g.shadowColor = c['accent-text'];
         g.shadowBlur = 8 * dpr;
         path(g, shape, w, h);
         g.shadowBlur = 0;
@@ -1043,7 +1036,7 @@ function Chip({ entry, onFind }: { entry: StoryEntry; onFind: (e: StoryEntry) =>
       <span
         aria-hidden="true"
         className="h-2 w-2 shrink-0 rounded-full"
-        style={{ background: moduleOf(entry.module).color }}
+        style={{ background: moduleOf(entry.module).tone }}
       />
       {entry.name}
       <span className="font-mono text-[11px] text-(--kys-faint)">{entry.value}</span>

@@ -3,30 +3,20 @@
  * (`--kys-*`), one colour per stage of the voice, Michroma headings (`kys-display`), Barlow labels (`kys-label`).
  * Scoped to `.kys-learn`, so nothing here reaches another page.
  *
- * The stage colours are `lib/app/synths/lib/modules.ts`'s in dark; light mode darkens each so text in it stays
- * readable on paper.
+ * The stage colours are the palette's module colours, in both themes.
  */
 
 .kys-learn {
-  --osc: #b86a00;
-  --mix: #9a8400;
-  --filter: #0e8576;
-  --env: #c23d72;
-  --amp: #2f8a1d;
-  --lfo: #6a4fd6;
-  --glide: #2f74c4;
+  --osc: var(--kys-osc);
+  --mix: var(--kys-util);
+  --filter: var(--kys-filter);
+  --env: var(--kys-env);
+  --amp: var(--kys-amp);
+  --lfo: var(--kys-mod-text);
+  --glide: var(--kys-mod-text);
   color: var(--kys-text);
   font-size: 16px;
   line-height: 1.6;
-}
-.dark .kys-learn {
-  --osc: #f6a63a;
-  --mix: #e6cf52;
-  --filter: #35c4b0;
-  --env: #ef6f9f;
-  --amp: #7ed267;
-  --lfo: #a48bff;
-  --glide: #6fb6ff;
 }
 .kys-learn * {
   min-width: 0;

@@ -14,7 +14,14 @@ import {
   mix,
 } from '@/components/app/synth/face-roles';
 import { INK, PAPER } from '@/components/app/panel/parts';
-import { MODULES } from '@/lib/app/synths/lib/modules';
+import {
+  LAMP,
+  LAMP_INK,
+  MARK,
+  MARK_INK,
+  MODULE_TONES,
+  PALETTE,
+} from '@/lib/app/synths/lib/palette';
 import { SYNTH_DEFS } from '@/lib/app/synths/defs';
 
 /** Every face the strip can be drawn on: each synth's, and the outline drawing's. */
@@ -54,24 +61,24 @@ describe('faceRoles', () => {
     expect(r['--kys-surface']).toBe('#1b1c1e');
     expect(r['--kys-stage']).toBe('#121314');
     expect(r['--kys-text']).toBe('#ecebe6');
-    expect(r['--kys-accent']).toBe('#f6a63a');
-    expect(r['--kys-accent-ink']).toBe('#1b1204');
+    expect(r['--kys-accent']).toBe(LAMP);
+    expect(r['--kys-accent-ink']).toBe(LAMP_INK);
     expect(r['--kys-wash']).toBe('236 235 230');
     expect(r['--kys-module-mix']).toBe('100%');
   });
 
   it('takes the day amber on the outline drawing, with white on it', () => {
     const r = roles(PAPER, PAPER, INK);
-    expect(r['--kys-accent']).toBe('#b85f06');
+    expect(r['--kys-accent']).toBe(PALETTE.light['accent-text']);
     expect(r['--kys-accent-ink']).toBe('#ffffff');
     expect(r['--kys-wash']).toBe('28 37 48');
   });
 
   it('falls back to the ink where no amber stands off the face, with the face on it', () => {
-    // A yellow face (TD-3): neither amber is 3:1 off it.
-    const r = roles('#f2b21c', '#e3a40f', '#2b2213');
-    expect(r['--kys-accent']).toBe('#2b2213');
-    expect(r['--kys-accent-ink']).toBe('#f2b21c');
+    // A red face: the night amber and the day one are both under 3:1 off it.
+    const r = roles('#d9261c', '#b81d14', '#f4f1e8');
+    expect(r['--kys-accent']).toBe('#f4f1e8');
+    expect(r['--kys-accent-ink']).toBe('#d9261c');
   });
 
   it('has no roles for a colour that is not hex, so the pieces are not drawn as faced', () => {
@@ -98,21 +105,32 @@ describe('faceRoles', () => {
     );
     // Each module's colour as the CSS mixes it: `color-mix(in srgb, module p, ink)`.
     const p = Number.parseInt(r['--kys-module-mix'] ?? '', 10) / 100;
-    for (const m of Object.values(MODULES)) {
-      expect(contrast(mix(m.color, p, ink), face)).toBeGreaterThanOrEqual(
+    const tones = [
+      ...MODULE_TONES.map((t) => `--kys-${t}` as const),
+      '--kys-mod-text',
+      '--kys-fx-text',
+    ] as const;
+    for (const t of tones) {
+      expect(contrast(mix(r[t] ?? '', p, ink), face)).toBeGreaterThanOrEqual(
         Math.min(MIN_CONTRAST, print)
       );
     }
     // The number on the chapter the panel is at, on its disc as the CSS mixes it, reads as body text does.
     const q = Number.parseInt(r['--kys-chapter-disc-mix'] ?? '', 10) / 100;
     expect(q).toBeLessThanOrEqual(p);
-    for (const c of [...Object.values(MODULES).map((m) => m.color), r['--kys-accent'] ?? '']) {
+    for (const c of [...MODULE_TONES.map((t) => r[`--kys-${t}`] ?? ''), r['--kys-accent'] ?? '']) {
       expect(contrast(r['--kys-chapter-num'] ?? '', mix(c, q, ink))).toBeGreaterThanOrEqual(
         Math.min(BODY_CONTRAST, print)
       );
     }
-    for (const k of ['--kys-good', '--kys-warn'] as const) {
+    for (const k of ['--kys-good', '--kys-warn', '--kys-edge'] as const) {
       expect(contrast(r[k] ?? '', face)).toBeGreaterThanOrEqual(Math.min(MIN_CONTRAST, print));
     }
+    for (const k of ['--kys-accent-text', '--kys-guide-text'] as const) {
+      expect(contrast(r[k] ?? '', face)).toBeGreaterThanOrEqual(Math.min(BODY_CONTRAST, print));
+    }
+    // The app's mark is the same on every face; where the blue-green does not stand off it, its rim does.
+    expect(r['--kys-guide']).toBe(MARK);
+    expect(Math.max(contrast(MARK, face), contrast(MARK_INK, face))).toBeGreaterThanOrEqual(3);
   });
 });

@@ -118,7 +118,7 @@ export function MapLegend({ def, values, dimOn, heatOn, outline }: MapLegendProp
               className="flex items-center gap-1.5 rounded-full border border-(--kys-line) bg-(--kys-ground) py-0.5 pr-2.5 pl-1 font-semibold text-(--kys-text) hover:border-(--kys-muted)"
             >
               <span
-                className="flex h-4 w-4 items-center justify-center rounded-full font-mono text-[10px] text-[#1b1204]"
+                className="flex h-4 w-4 items-center justify-center rounded-full font-mono text-[10px] text-(--kys-accent-ink)"
                 style={{ background: heatColor(map.heat?.[c.id] ?? 0, def, outline) }}
               >
                 {i + 1}

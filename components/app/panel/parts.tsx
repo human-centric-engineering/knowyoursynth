@@ -16,6 +16,7 @@ import {
 import type { ItemFocus } from '@/components/app/synth/stores';
 import { MotorDisc } from '@/components/app/panel/motor-disc';
 import { moduleOf } from '@/lib/app/synths/lib/modules';
+import { LAMP as ACCENT } from '@/lib/app/synths/lib/palette';
 import { matrixClick } from '@/lib/app/synths/lib/matrix-points';
 import { formatValue, luminance } from '@/lib/app/synths/lib/patch';
 import type {
@@ -54,7 +55,6 @@ import { maxAtBottom } from '@/lib/app/synths/contract';
 
 export const PAPER = '#f3f4ef';
 export const INK = '#1c2530';
-const ACCENT = '#f6a63a';
 
 // ── Types the parts share ───────────────────────────────────────────────────
 

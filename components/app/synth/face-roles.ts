@@ -11,20 +11,31 @@
  */
 
 import type { CSSProperties } from 'react';
-import { MODULES } from '@/lib/app/synths/lib/modules';
+import {
+  MARK,
+  MARK_INK,
+  MODULE_TONES,
+  PALETTE,
+  type ModuleTone,
+} from '@/lib/app/synths/lib/palette';
 import { hexChannels, luminance } from '@/lib/app/synths/lib/patch';
 
 /*
- * The player's own colours, from its roles in `synth.css` (`.kys-player` by night, then by day): read here because the
- * choice between them is worked out from their contrast, which the stylesheet cannot do. Keep them in step.
+ * The choice between the palette's day and night values is worked out from their contrast, which the stylesheet cannot
+ * do, so they are read here as values (`palette.ts`, held to `app/brand-theme.css` by a test).
  */
-/** The player's accent on the dark stage, then on the light one: the first that stands off the face is used. */
-const ACCENTS = ['#f6a63a', '#b85f06'] as const;
+const { dark, light } = PALETTE;
+/** The amber by night, then the one to write in by day: the first that stands off the face is used. */
+const ACCENTS = [dark.accent, light['accent-text']] as const;
+/** The amber to write in, by night then by day. */
+const ACCENT_TEXTS = [dark['accent-text'], light['accent-text']] as const;
 /** The ink on the accent: dark on the amber, white on a darker accent. */
-const ON_ACCENT = ['#1b1204', '#ffffff'] as const;
-/** The player's green (a finished lesson) and red-orange, by night then by day. */
-const GOODS = ['#7ed267', '#2f8a1d'] as const;
-const WARNS = ['#ff7d54', '#c2451f'] as const;
+const ON_ACCENT = [dark['accent-ink'], '#ffffff'] as const;
+/** Blue-green to write in, by night then by day. */
+const GUIDE_TEXTS = [dark['guide-text'], light['guide-text']] as const;
+/** The green (a finished lesson) and the red, by night then by day. */
+const GOODS = [dark.good, light.good] as const;
+const WARNS = [dark.warn, light.warn] as const;
 /** How far an accent, the faint text and a module's colour must stand off the face (WCAG's, for large text). */
 export const MIN_CONTRAST = 3;
 /** How far the muted text, and a chapter's number on its disc, must, as body text (WCAG's AA). */
@@ -37,11 +48,21 @@ export type FaceRole =
   | '--kys-stage'
   | '--kys-stage-hi'
   | '--kys-line'
+  | '--kys-edge'
   | '--kys-text'
   | '--kys-muted'
   | '--kys-faint'
   | '--kys-accent'
   | '--kys-accent-ink'
+  | '--kys-accent-text'
+  | '--kys-guide'
+  | '--kys-guide-ink'
+  | '--kys-guide-text'
+  | '--kys-guide-wash'
+  | '--kys-guide-rim'
+  | `--kys-${ModuleTone}`
+  | '--kys-mod-text'
+  | '--kys-fx-text'
   | '--kys-good'
   | '--kys-warn'
   | '--kys-wash'
@@ -68,9 +89,13 @@ export function contrast(a: string, b: string): number {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
-/** The first of a role's colours that stands off the face, or the ink where none does. */
-const first = (colours: readonly string[], face: string, ink: string): string =>
-  colours.find((a) => contrast(a, face) >= MIN_CONTRAST) ?? ink;
+/** The first of a role's colours that stands `want` off the face, or the ink where none does. */
+const first = (
+  colours: readonly string[],
+  face: string,
+  ink: string,
+  want: number = MIN_CONTRAST
+): string => colours.find((a) => contrast(a, face) >= want) ?? ink;
 
 /** The accent for a face, and the ink drawn on it: the face itself, where the accent is the ink. */
 function accentFor(face: string, ink: string): { accent: string; on: string } {
@@ -99,13 +124,24 @@ function quieter(ink: string, face: string, p: number, target: number): string {
  * How much of a module's own colour the steps and the card's module names keep, the rest the ink, as a percentage:
  * as much as leaves every module's colour `MIN_CONTRAST` off the face (all of it on a black face, less on a cream one).
  */
-function moduleMix(face: string, ink: string): number {
-  const colours = [...new Set(Object.values(MODULES).map((m) => m.color))];
+function moduleMix(face: string, ink: string, colours: readonly string[]): number {
   const want = Math.min(MIN_CONTRAST, contrast(ink, face));
   for (let p = 100; p > 0; p -= 5) {
     if (colours.every((c) => contrast(mix(c, p / 100, ink), face) >= want)) return p;
   }
   return 0;
+}
+
+/** The module colours for a face: the night ones or the day ones, whichever keep more of themselves on it. */
+function moduleColours(
+  face: string,
+  ink: string
+): { set: Record<ModuleTone | 'mod-text' | 'fx-text', string>; p: number } {
+  const [night, day] = [dark, light].map((set) => ({
+    set,
+    p: moduleMix(face, ink, [...MODULE_TONES.map((t) => set[t]), set['mod-text'], set['fx-text']]),
+  }));
+  return day.p > night.p ? day : night;
 }
 
 /**
@@ -116,10 +152,9 @@ function moduleMix(face: string, ink: string): number {
 function chapterDisc(
   face: string,
   ink: string,
-  accent: string,
+  colours: readonly string[],
   p: number
 ): { q: number; num: string } {
-  const colours = [...new Set([...Object.values(MODULES).map((m) => m.color), accent])];
   const inks = [...ON_ACCENT, ink, face];
   const want = Math.min(BODY_CONTRAST, contrast(ink, face));
   for (let q = p; q >= 0; q -= 5) {
@@ -144,24 +179,37 @@ export function faceRoles(
   if (!c || !hexChannels(face)) return undefined;
   const shade = hexChannels(face2) ? face2 : face;
   const { accent, on } = accentFor(face, ink);
-  const p = moduleMix(face, ink);
-  const disc = chapterDisc(face, ink, accent, p);
-  return {
+  const { set, p } = moduleColours(face, ink);
+  const tones = MODULE_TONES.map((t) => set[t]);
+  const disc = chapterDisc(face, ink, [...tones, accent], p);
+  const roles: CSSProperties & Partial<Record<FaceRole, string>> = {
     '--kys-surface': face,
     '--kys-raised': mix(ink, 0.1, face),
     '--kys-stage-hi': face,
     '--kys-stage': shade,
     '--kys-line': mix(ink, 0.28, face),
+    '--kys-edge': quieter(ink, face, 0.5, MIN_CONTRAST),
     '--kys-text': ink,
     '--kys-muted': quieter(ink, face, 0.8, BODY_CONTRAST),
     '--kys-faint': quieter(ink, face, 0.64, MIN_CONTRAST),
     '--kys-accent': accent,
     '--kys-accent-ink': on,
+    '--kys-accent-text': first(ACCENT_TEXTS, face, ink, BODY_CONTRAST),
+    // What the app points at is the same blue-green on every face; where it does not stand off, its rim does.
+    '--kys-guide': MARK,
+    '--kys-guide-ink': MARK_INK,
+    '--kys-guide-text': first(GUIDE_TEXTS, face, ink, BODY_CONTRAST),
+    '--kys-guide-wash': mix(MARK, 0.18, face),
+    '--kys-guide-rim': contrast(MARK, face) >= MIN_CONTRAST ? MARK : MARK_INK,
     '--kys-good': first(GOODS, face, ink),
     '--kys-warn': first(WARNS, face, ink),
+    '--kys-mod-text': set['mod-text'],
+    '--kys-fx-text': set['fx-text'],
     '--kys-wash': c.join(' '),
     '--kys-module-mix': `${String(p)}%`,
     '--kys-chapter-num': disc.num,
     '--kys-chapter-disc-mix': `${String(disc.q)}%`,
   };
+  for (const t of MODULE_TONES) roles[`--kys-${t}`] = set[t];
+  return roles;
 }

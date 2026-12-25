@@ -128,7 +128,7 @@ function StopBody({
               {i > 0 && <span className="text-(--kys-faint)">→</span>}
               <span
                 className="rounded-full border px-2 py-0.5 text-xs font-semibold"
-                style={{ borderColor: moduleOf(m).color, color: moduleOf(m).color }}
+                style={{ borderColor: moduleOf(m).text, color: moduleOf(m).text }}
               >
                 {moduleOf(m).label}
               </span>
@@ -309,7 +309,7 @@ export function Tour({ def, notes, routed, onStop, onClose }: TourProps) {
         className="kys-fade pointer-events-auto w-full max-w-[840px] rounded-2xl border border-(--kys-line) bg-(--kys-raised) shadow-2xl"
       >
         <header className="flex items-center gap-2 border-b border-(--kys-line) px-4 py-2.5">
-          <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: mod.color }} />
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: mod.tone }} />
           <h2 className="kys-label min-w-0 truncate">{stop.title}</h2>
           <span className="kys-label ml-auto shrink-0 text-(--kys-faint)">
             {i + 1} / {stops.length}
@@ -355,7 +355,7 @@ export function Tour({ def, notes, routed, onStop, onClose }: TourProps) {
                   title={s.title}
                   aria-label={`Stop ${k + 1}: ${s.title}`}
                   className={`h-2.5 rounded-full transition-all ${k === i ? 'w-6' : 'w-2.5 opacity-45 hover:opacity-90'}`}
-                  style={{ background: moduleOf(s.module).color }}
+                  style={{ background: moduleOf(s.module).tone }}
                 />
               </li>
             ))}

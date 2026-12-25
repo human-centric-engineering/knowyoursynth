@@ -41,30 +41,22 @@ svg .kys-hit:focus-visible {
   text-transform: uppercase;
   font-size: 12px;
 }
-.kys-stage {
-  background:
-    radial-gradient(
-      120% 90% at 50% 0%,
-      color-mix(in oklab, var(--kys-accent) 9%, transparent),
-      transparent 60%
-    ),
-    linear-gradient(
-      180deg,
-      var(--kys-desk),
-      color-mix(in oklab, var(--kys-desk) 70%, var(--kys-ground))
-    );
-}
+/* What stands on the stage lifts off it: a shadow under it, none at its sides, where the panel's scroller would cut
+   it off. The rails above and below a panel cast their own. */
 .kys-synth-shadow {
-  filter: drop-shadow(0 28px 34px rgb(0 0 0 / 0.5)) drop-shadow(0 4px 6px rgb(0 0 0 / 0.4));
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.35),
+    0 34px 44px -28px rgb(0 0 0 / 0.6),
+    0 10px 18px -10px rgb(0 0 0 / 0.42);
 }
-/* The outline drawing is light on a light grid: the same lift, softer. */
-.kys-synth-shadow.is-outline {
-  filter: drop-shadow(0 20px 28px rgb(0 0 0 / 0.18)) drop-shadow(0 3px 5px rgb(0 0 0 / 0.14));
-}
-/* A light faceplate (cream, red, yellow) on the light stage: the outline's softer lift, a little deeper, since the
-   face is coloured. A black panel keeps the deep shadow, which it needs to stand off a pale floor. */
-:root:not(.dark) .kys-synth-shadow.is-light {
-  filter: drop-shadow(0 22px 30px rgb(20 28 40 / 0.22)) drop-shadow(0 3px 5px rgb(20 28 40 / 0.16));
+/* The outline drawing is light on a light grid, and a light faceplate (cream, red, yellow) stands on a pale floor by
+   day: the same lift, softer. */
+.kys-synth-shadow.is-outline,
+:root:not(.dark) .kys-synth-shadow {
+  box-shadow:
+    0 0 0 1px rgb(24 28 33 / 0.16),
+    0 34px 44px -28px rgb(24 28 33 / 0.42),
+    0 10px 18px -10px rgb(24 28 33 / 0.26);
 }
 .kys-scroll {
   scrollbar-width: thin;
@@ -114,12 +106,8 @@ svg .kys-hit:focus-visible {
 /* ==========================================================================
  * The player (`f-player`)
  * ==========================================================================
- * The panel on a stage: at night in the dark theme, by day in the light one. The
- * player redeclares the `--kys-*` roles for its subtree (the values in
- * `app/brand-theme.css`'s two blocks, with a darker desk), so every control inside
- * it, the bar's switches, the keyboard and the scope, reads them as it would
- * anywhere else.
- * BeatBreaker's player does the same with its own tokens.
+ * The panel on a stage: at night in the dark theme, by day in the light one. Its
+ * colours are the palette's, in `app/brand-theme.css`, as everywhere else.
  *
  * No `transform`, `filter` or `backdrop-filter` on the player or anything that holds
  * the panel: either makes an element the containing block of its fixed
@@ -127,25 +115,9 @@ svg .kys-hit:focus-visible {
  */
 
 .kys-player {
-  --kys-ground: #111318;
-  --kys-desk: #08090c;
-  --kys-surface: #171a21;
-  --kys-raised: #20242d;
-  --kys-line: #2c323e;
-  --kys-text: #ece9e2;
-  --kys-muted: #a2a8b5;
-  --kys-faint: #6d7688;
-  --kys-accent: #f6a63a;
-  --kys-accent-ink: #1b1204;
-  --kys-good: #7ed267;
-  --kys-warn: #ff7d54;
   /* The player's own: the tint its glass and hairlines are drawn in (white on the
-     dark stage, black on the light one), the stage's floor and the dock's top, the
-     vignette at the stage's edges and the shadow under what floats. */
+     dark stage, black on the light one) and the shadow under what floats. */
   --kys-wash: 255 255 255;
-  --kys-stage: #0b0c10;
-  --kys-stage-hi: #0d0e13;
-  --kys-vignette: rgb(0 0 0 / 0.55);
   --kys-shadow: rgb(0 0 0 / 0.85);
   position: relative;
   color: var(--kys-text);
@@ -155,26 +127,9 @@ svg .kys-hit:focus-visible {
     0 0 0 1px rgb(0 0 0 / 0.4),
     0 40px 80px -40px var(--kys-shadow);
 }
-/* In the light theme the stage is lit by day: the light palette (the values in
-   `app/brand-theme.css`'s light block), on a pale floor. The faceplate keeps its own
-   colours, as the hardware does. */
+/* In the light theme the stage is lit by day. The faceplate keeps its own colours, as the hardware does. */
 :root:not(.dark) .kys-player {
-  --kys-ground: #e8ebef;
-  --kys-desk: #dde2e8;
-  --kys-surface: #f4f6f8;
-  --kys-raised: #ffffff;
-  --kys-line: #b3bcc8;
-  --kys-text: #161b25;
-  --kys-muted: #535d6f;
-  --kys-faint: #7f8999;
-  --kys-accent: #b85f06;
-  --kys-accent-ink: #ffffff;
-  --kys-good: #2f8a1d;
-  --kys-warn: #c2451f;
   --kys-wash: 0 0 0;
-  --kys-stage: #e3e7ec;
-  --kys-stage-hi: #eef1f4;
-  --kys-vignette: rgb(0 0 0 / 0.06);
   --kys-shadow: rgb(20 28 40 / 0.22);
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.08),
@@ -196,8 +151,8 @@ svg .kys-hit:focus-visible {
   --kys-fit-max: 100vw;
 }
 
-/* The stage: a warm spotlight from above, falling off into the room, over a faint
-   floor grid. Painted on a layer under the content so nothing it holds is
+/* The stage: a plain grey, lighter than the page by night and near white by day, so a
+   black panel and a cream one both stand off it. Painted on a layer under the content so nothing it holds is
    re-rasterised when the light changes. */
 .kys-player-stage {
   position: relative;
@@ -214,13 +169,7 @@ svg .kys-hit:focus-visible {
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background:
-    radial-gradient(62% 58% at 50% 46%, rgb(246 166 58 / 0.11), transparent 70%),
-    radial-gradient(90% 70% at 50% 0%, rgb(var(--kys-wash) / 0.05), transparent 60%),
-    radial-gradient(120% 100% at 50% 50%, transparent 55%, var(--kys-vignette)),
-    linear-gradient(rgb(var(--kys-wash) / 0.025) 1px, transparent 1px) 0 0 / 100% 28px,
-    linear-gradient(90deg, rgb(var(--kys-wash) / 0.025) 1px, transparent 1px) 0 0 / 28px 100%,
-    var(--kys-stage);
+  background: var(--kys-stage);
 }
 
 /* The wordmark at the right of the strip's heading: a broadcast bug with an LED in it. */
@@ -246,17 +195,17 @@ svg .kys-hit:focus-visible {
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: #3a2a14;
+  background: var(--kys-lamp-off);
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.5);
   transition:
     background-color 0.3s ease,
     box-shadow 0.3s ease;
 }
 .kys-led.is-lit {
-  background: #ffb547;
+  background: var(--kys-lamp);
   box-shadow:
-    0 0 6px 1px rgb(255 166 58 / 0.75),
-    0 0 14px 2px rgb(255 166 58 / 0.35);
+    0 0 6px 1px color-mix(in srgb, var(--kys-lamp) 75%, transparent),
+    0 0 14px 2px color-mix(in srgb, var(--kys-lamp) 35%, transparent);
 }
 /* A lesson under way (t-204): the wordmark's lamp lit yellow, apart from the sound's amber. */
 .kys-led.is-lesson {
@@ -273,7 +222,11 @@ svg .kys-hit:focus-visible {
   padding: 8px 12px;
   border-top: 1px solid rgb(var(--kys-wash) / 0.06);
   background:
-    radial-gradient(70% 140% at 50% 0%, rgb(246 166 58 / 0.07), transparent 70%),
+    radial-gradient(
+      70% 140% at 50% 0%,
+      color-mix(in srgb, var(--kys-accent) 7%, transparent),
+      transparent 70%
+    ),
     linear-gradient(var(--kys-stage-hi), var(--kys-stage));
 }
 .kys-design::before {
@@ -281,7 +234,12 @@ svg .kys-hit:focus-visible {
   position: absolute;
   inset: -1px 18% auto;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(246 166 58 / 0.55), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--kys-accent) 55%, transparent),
+    transparent
+  );
 }
 .kys-design-head {
   display: flex;
@@ -361,9 +319,9 @@ svg .kys-hit:focus-visible {
 .kys-title-pick:hover,
 .kys-title-pick:focus-visible,
 .kys-title-pick[aria-expanded='true'] {
-  background: color-mix(in srgb, var(--kys-surface) 92%, rgb(246 166 58));
+  background: color-mix(in srgb, var(--kys-surface) 92%, var(--kys-accent));
   box-shadow:
-    inset 0 0 0 1px rgb(246 166 58 / 0.6),
+    inset 0 0 0 1px color-mix(in srgb, var(--kys-accent) 60%, transparent),
     0 1px 2px rgb(0 0 0 / 0.12);
 }
 .kys-title-pick-caret {
@@ -624,10 +582,10 @@ svg .kys-hit:focus-visible {
 .kys-step-btn.is-primary {
   color: var(--kys-accent-ink);
   background: var(--kys-accent);
-  box-shadow: 0 6px 18px -8px rgb(246 166 58 / 0.8);
+  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--kys-accent) 80%, transparent);
 }
 .kys-step-btn.is-primary:hover {
-  background: #ffb547;
+  background: var(--kys-lamp);
 }
 @media (max-width: 639px) {
   .kys-step-btn {
@@ -636,8 +594,8 @@ svg .kys-hit:focus-visible {
 }
 /* The bar under the picture. */
 .kys-player-bar {
-  border-top: 1px solid rgb(var(--kys-wash) / 0.06);
-  background: linear-gradient(var(--kys-stage-hi), var(--kys-stage));
+  border-top: 1px solid var(--kys-line);
+  background: var(--kys-surface);
 }
 .kys-pbtn {
   display: inline-flex;
@@ -663,11 +621,6 @@ svg .kys-hit:focus-visible {
    silkscreen lettering. While it runs, the key glows from inside, slowly. The same on the night and the day stage;
    the word is 4.5:1 on the key's middle. */
 .kys-play {
-  --play-hi: #33b552;
-  --play-mid: #1d8236;
-  --play-lo: #136a2a;
-  --play-rim: #0c4a1c;
-  --play-ink: #effff2;
   position: relative;
   display: inline-flex;
   flex: none;
@@ -676,13 +629,18 @@ svg .kys-hit:focus-visible {
   margin-bottom: 2px;
   padding: 0 18px 0 0;
   border-radius: 10px;
-  color: var(--play-ink);
-  background: linear-gradient(180deg, var(--play-hi) 0%, var(--play-mid) 52%, var(--play-lo) 100%);
+  color: var(--kys-play-ink);
+  background: linear-gradient(
+    180deg,
+    var(--kys-play-hi) 0%,
+    var(--kys-play) 52%,
+    var(--kys-play-lo) 100%
+  );
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.38),
     inset 0 -1px 0 rgb(0 0 0 / 0.22),
-    0 0 0 1px var(--play-rim),
-    0 2px 0 1px var(--play-rim),
+    0 0 0 1px var(--kys-play-rim),
+    0 2px 0 1px var(--kys-play-rim),
     0 8px 16px -6px rgb(29 130 54 / 0.7);
   transition:
     translate 0.08s ease,
@@ -697,7 +655,7 @@ svg .kys-hit:focus-visible {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.25),
     inset 0 2px 6px rgb(0 0 0 / 0.25),
-    0 0 0 1px var(--play-rim),
+    0 0 0 1px var(--kys-play-rim),
     0 3px 8px -4px rgb(29 130 54 / 0.6);
 }
 .kys-play-dot {
@@ -707,7 +665,7 @@ svg .kys-hit:focus-visible {
   align-self: stretch;
   width: 44px;
   margin-right: 14px;
-  color: var(--play-ink);
+  color: var(--kys-play-ink);
   /* The groove between the arrow and the word: a dark line with a lit one beside it. */
   box-shadow:
     1px 0 0 rgb(0 0 0 / 0.22),
@@ -729,8 +687,8 @@ svg .kys-hit:focus-visible {
       inset 0 1px 0 rgb(255 255 255 / 0.38),
       inset 0 -1px 0 rgb(0 0 0 / 0.22),
       inset 0 0 14px rgb(170 255 190 / 0.55),
-      0 0 0 1px var(--play-rim),
-      0 2px 0 1px var(--play-rim),
+      0 0 0 1px var(--kys-play-rim),
+      0 2px 0 1px var(--kys-play-rim),
       0 8px 22px -4px rgb(47 191 74 / 0.85);
   }
 }
@@ -750,8 +708,8 @@ svg .kys-hit:focus-visible {
     inset 0 1px 0 rgb(255 255 255 / 0.38),
     inset 0 -1px 0 rgb(0 0 0 / 0.22),
     inset 0 0 10px rgb(170 255 190 / 0.35),
-    0 0 0 1px var(--play-rim),
-    0 2px 0 1px var(--play-rim),
+    0 0 0 1px var(--kys-play-rim),
+    0 2px 0 1px var(--kys-play-rim),
     0 8px 18px -5px rgb(47 191 74 / 0.75);
 }
 
@@ -780,7 +738,7 @@ svg .kys-hit:focus-visible {
 .kys-patpick-btn:hover,
 .kys-patpick-btn:focus-visible,
 .kys-patpick-btn[aria-expanded='true'] {
-  box-shadow: inset 0 0 0 1px rgb(246 166 58 / 0.6);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kys-accent) 60%, transparent);
 }
 .kys-patpick-caret {
   flex: none;
@@ -836,7 +794,7 @@ svg .kys-hit:focus-visible {
   box-shadow: inset 0 0 0 1px var(--kys-line);
 }
 .kys-patpick-search:focus-within {
-  box-shadow: inset 0 0 0 1px rgb(246 166 58 / 0.7);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kys-accent) 70%, transparent);
 }
 .kys-patpick-search input {
   flex: 1 1 auto;
@@ -908,7 +866,7 @@ svg .kys-hit:focus-visible {
   background: rgb(var(--kys-wash) / 0.07);
 }
 .kys-patpick-row[aria-current='true'] {
-  box-shadow: inset 0 0 0 1px rgb(246 166 58 / 0.7);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kys-accent) 70%, transparent);
 }
 .kys-patpick-row[aria-busy='true'] {
   opacity: 0.6;
@@ -1145,8 +1103,8 @@ svg .kys-hit:focus-visible {
 }
 .kys-layer.is-on {
   color: var(--kys-accent);
-  background: rgb(246 166 58 / 0.12);
-  box-shadow: inset 0 0 0 1px rgb(246 166 58 / 0.45);
+  background: color-mix(in srgb, var(--kys-accent) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kys-accent) 45%, transparent);
 }
 /* What the button controls is switched on (the effects): filled with the accent. */
 .kys-layer.is-filled,
@@ -1154,7 +1112,7 @@ svg .kys-hit:focus-visible {
 .kys-layer.is-hover-fill:hover {
   color: var(--kys-accent-ink);
   background: var(--kys-accent);
-  box-shadow: 0 0 12px -2px rgb(246 166 58 / 0.6);
+  box-shadow: 0 0 12px -2px color-mix(in srgb, var(--kys-accent) 60%, transparent);
 }
 
 /* The player's tooltip: a button's name, and a line on what it does. */
@@ -1211,7 +1169,7 @@ svg .kys-hit:focus-visible {
   --rail-ink-hi: color-mix(in srgb, var(--rail-print, #ece9e2) 85%, var(--rail-face, #16181e));
   --rail-on: var(--rail-print, #ece9e2);
   --rail-rule: color-mix(in srgb, var(--rail-print, #ece9e2) 22%, transparent);
-  --rail-led: #ffb547;
+  --rail-led: var(--kys-lamp);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1411,7 +1369,7 @@ svg .kys-hit:focus-visible {
 .kys-rail .kys-layer.is-on::before {
   background: radial-gradient(circle at 35% 35%, #ffe2a8, var(--rail-led) 60%);
   box-shadow:
-    0 0 6px rgb(255 166 58 / 0.85),
+    0 0 6px color-mix(in srgb, var(--kys-lamp) 85%, transparent),
     0 0 0 1px rgb(120 60 0 / 0.5);
 }
 /* The rail wakes with the panel: its LEDs light one after another, then settle. */
@@ -1428,7 +1386,7 @@ svg .kys-hit:focus-visible {
 @keyframes kys-led-wake {
   40% {
     background: var(--rail-led);
-    box-shadow: 0 0 8px rgb(255 166 58 / 0.9);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--kys-lamp) 90%, transparent);
   }
 }
 /* Brighter while the pointer or focus is on the rail. */
@@ -1504,7 +1462,7 @@ svg .kys-hit:focus-visible {
 .kys-rail .kys-layer.is-lit::before {
   background: radial-gradient(circle at 35% 35%, #ffe2a8, var(--rail-led) 60%);
   box-shadow:
-    0 0 6px rgb(255 166 58 / 0.85),
+    0 0 6px color-mix(in srgb, var(--kys-lamp) 85%, transparent),
     0 0 0 1px rgb(120 60 0 / 0.5);
 }
 .kys-rail .kys-layer.is-lit:disabled {
@@ -1682,18 +1640,18 @@ svg .kys-hit:focus-visible {
   font-size: 12px;
   text-align: center;
   text-transform: uppercase;
-  color: #ffb547;
+  color: var(--kys-lamp);
   background:
     repeating-linear-gradient(0deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px), #0b0b0d;
   box-shadow:
     inset 0 1px 3px rgb(0 0 0 / 0.8),
-    inset 0 0 0 1px rgb(255 181 71 / 0.1);
+    inset 0 0 0 1px color-mix(in srgb, var(--kys-lamp) 10%, transparent);
   transition: box-shadow 0.15s ease;
 }
 .kys-zoom-read:hover {
   box-shadow:
     inset 0 1px 3px rgb(0 0 0 / 0.8),
-    inset 0 0 0 1px rgb(255 181 71 / 0.28);
+    inset 0 0 0 1px color-mix(in srgb, var(--kys-lamp) 28%, transparent);
 }
 .kys-rail:hover .kys-rail-zoom .kys-zoom-step:enabled,
 .kys-rail:focus-within .kys-rail-zoom .kys-zoom-step:enabled {
@@ -1731,13 +1689,13 @@ svg .kys-hit:focus-visible {
   border-radius: 5px;
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 12.5px;
-  color: #ffb547;
-  caret-color: #ffb547;
+  color: var(--kys-lamp);
+  caret-color: var(--kys-lamp);
   background:
     repeating-linear-gradient(0deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px), #0b0b0d;
   box-shadow:
     inset 0 1px 3px rgb(0 0 0 / 0.8),
-    inset 0 0 0 1px rgb(255 181 71 / 0.1);
+    inset 0 0 0 1px color-mix(in srgb, var(--kys-lamp) 10%, transparent);
   transition: box-shadow 0.15s ease;
 }
 .kys-rail-find input::placeholder {
@@ -1746,14 +1704,14 @@ svg .kys-hit:focus-visible {
 .kys-rail-find input:hover {
   box-shadow:
     inset 0 1px 3px rgb(0 0 0 / 0.8),
-    inset 0 0 0 1px rgb(255 181 71 / 0.28);
+    inset 0 0 0 1px color-mix(in srgb, var(--kys-lamp) 28%, transparent);
 }
 .kys-rail-find input:focus-visible {
   outline: none;
   box-shadow:
     inset 0 1px 3px rgb(0 0 0 / 0.8),
-    inset 0 0 0 1px #ffb547,
-    0 0 12px -2px rgb(255 166 58 / 0.55);
+    inset 0 0 0 1px var(--kys-lamp),
+    0 0 12px -2px color-mix(in srgb, var(--kys-lamp) 55%, transparent);
 }
 .kys-rail-find > svg {
   color: #9a7440;
@@ -1774,7 +1732,7 @@ svg .kys-hit:focus-visible {
   background: #1a1b20;
   box-shadow:
     inset 0 -1px 0 rgb(0 0 0 / 0.6),
-    0 0 0 1px rgb(255 181 71 / 0.15);
+    0 0 0 1px color-mix(in srgb, var(--kys-lamp) 15%, transparent);
   pointer-events: none;
 }
 .kys-rail-find:focus-within .kys-find-key {
@@ -1852,7 +1810,7 @@ svg .kys-hit:focus-visible {
 .kys-player-deck {
   border-top: 1px solid rgb(var(--kys-wash) / 0.05);
   border-radius: 0 0 20px 20px;
-  background: linear-gradient(var(--kys-stage-hi), var(--kys-ground));
+  background: var(--kys-ground);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1992,7 +1950,7 @@ svg .kys-hit:focus-visible {
     height: 33px;
     box-shadow:
       inset 0 1px 0 rgb(var(--kys-wash) / 0.1),
-      0 -6px 18px -6px rgb(246 166 58 / 0.45);
+      0 -6px 18px -6px color-mix(in srgb, var(--kys-accent) 45%, transparent);
   }
   .kys-design-tab-icon {
     flex: none;
@@ -2004,7 +1962,11 @@ svg .kys-hit:focus-visible {
     visibility: hidden;
     border-radius: 18px 18px 0 0;
     background:
-      radial-gradient(70% 140% at 50% 0%, rgb(246 166 58 / 0.07), transparent 70%),
+      radial-gradient(
+        70% 140% at 50% 0%,
+        color-mix(in srgb, var(--kys-accent) 7%, transparent),
+        transparent 70%
+      ),
       linear-gradient(var(--kys-stage-hi), var(--kys-stage));
     pointer-events: auto;
     transition:
@@ -2428,7 +2390,7 @@ svg .kys-hit:focus-visible {
 /* The admin pattern form's frame for the module (`pattern-form.tsx`); the synth page draws it in `.kys-rack`. */
 .kys-seq-dock {
   border-top: 1px solid rgb(var(--kys-wash, 255 255 255) / 0.06);
-  background: linear-gradient(var(--kys-stage), var(--kys-stage-hi));
+  background: var(--kys-ground);
 }
 
 /* The rack (t-281): from `lg` up the sequencer is a 19-inch unit bolted in
@@ -2457,8 +2419,8 @@ svg .kys-hit:focus-visible {
   --rack-led-off: #3a1510;
   --rack-power: #ff5a3c;
   --rack-power-glow: rgb(255 90 60 / 0.65);
-  --rack-run: #ffb547;
-  --rack-run-glow: rgb(255 166 58 / 0.7);
+  --rack-run: var(--kys-lamp);
+  --rack-run-glow: color-mix(in srgb, var(--kys-lamp) 70%, transparent);
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr) 28px;
   margin: 10px 10px 12px;
@@ -2477,7 +2439,7 @@ svg .kys-hit:focus-visible {
   --rack-edge: #a9b1bc;
   --rack-bevel: rgb(255 255 255 / 0.9);
   --rack-ear: #d3d8de;
-  --rack-ear-hi: #eef0f3;
+  --rack-ear-hi: #edf0f3;
   --rack-groove-dark: rgb(20 28 40 / 0.22);
   --rack-groove-light: rgb(255 255 255 / 0.9);
   --rack-ink: #2a313d;
@@ -2489,8 +2451,8 @@ svg .kys-hit:focus-visible {
   --rack-led-off: #e7cfc9;
   --rack-power: #e2401f;
   --rack-power-glow: rgb(226 64 31 / 0.35);
-  --rack-run: #f59a1f;
-  --rack-run-glow: rgb(245 154 31 / 0.45);
+  --rack-run: var(--kys-accent);
+  --rack-run-glow: color-mix(in srgb, var(--kys-accent) 45%, transparent);
 }
 @keyframes kys-rack-in {
   from {
@@ -2765,14 +2727,13 @@ svg .kys-hit:focus-visible {
 /* The module's skin. `.kys-seq-skin` carries it to what the module opens outside itself (View all's dialog). */
 .kys-seq,
 .kys-seq-skin {
-  /* The readout's windows: the glass, the lit value, a value not set, the names, and the tint of their edges. */
+  /* The readout's windows: the glass, the lit value, a value not set, and the names. */
   --lcd: #0b0b0d;
-  --lcd-ink: #ffb547;
+  --lcd-ink: var(--kys-lamp);
   --lcd-dim: #9a7440;
   --lcd-label: #7c6849;
-  --lcd-tint: 255 181 71;
-  --lcd-glow: rgb(255 166 58 / 0.45);
-  --lcd-halo: rgb(255 166 58 / 0.55);
+  --lcd-glow: color-mix(in srgb, var(--kys-lamp) 45%, transparent);
+  --lcd-halo: color-mix(in srgb, var(--kys-lamp) 55%, transparent);
   --lcd-scan: rgb(255 255 255 / 0.018);
   --lcd-inset: rgb(0 0 0 / 0.75);
   --lcd-pop: #101114;
@@ -2785,9 +2746,9 @@ svg .kys-hit:focus-visible {
   --key-bot: #1d2027;
   --key-beat-top: #353a45;
   --key-beat-bot: #22262e;
-  --key-ink: #a2a8b5;
-  --key-ink-on: #ece9e2;
-  --key-num: #6d7688;
+  --key-ink: var(--kys-muted);
+  --key-ink-on: var(--kys-text);
+  --key-num: var(--kys-faint);
   --key-hi: rgb(255 255 255 / 0.07);
   --key-edge: #08090b;
   --key-drop: rgb(0 0 0 / 0.45);
@@ -2795,19 +2756,19 @@ svg .kys-hit:focus-visible {
   --key-here-bot: #3c414c;
   --key-here-ring: rgb(255 255 255 / 0.5);
   --key-here-glow: rgb(255 255 255 / 0.25);
-  --key-mark: #f6a63a;
-  --led-off: #3a2a14;
-  --led-on: #ffb547;
-  --led-glow: rgb(255 166 58 / 0.7);
+  --key-mark: var(--kys-accent);
+  --led-off: var(--kys-lamp-off);
+  --led-on: var(--kys-lamp);
+  --led-glow: color-mix(in srgb, var(--kys-lamp) 70%, transparent);
   --led-muted: #8a6020;
   /* A lane's cells and bars. */
   --lane-cell: #16181d;
   --lane-cell-beat: #1b1e24;
   --lane-here: rgb(255 255 255 / 0.45);
-  --lane-bar-top: #ffb547;
+  --lane-bar-top: var(--kys-lamp);
   --lane-bar-bot: #b9741e;
-  --lane-bar-glow: rgb(255 166 58 / 0.35);
-  --lane-rest: rgb(255 181 71 / 0.45);
+  --lane-bar-glow: color-mix(in srgb, var(--kys-lamp) 35%, transparent);
+  --lane-rest: color-mix(in srgb, var(--kys-lamp) 45%, transparent);
   /* The keycaps: Fill, Loop, On, Accent, Slide, View all. */
   --cap: linear-gradient(
     rgb(var(--kys-wash, 255 255 255) / 0.06),
@@ -2820,13 +2781,12 @@ svg .kys-hit:focus-visible {
    keys on a pale grey well. Contrast is checked against the window: ink 4.9:1, names 4.6:1. */
 :root:not(.dark) .kys-seq,
 :root:not(.dark) .kys-seq-skin {
-  --lcd: #e7eaee;
-  --lcd-ink: #9a4e08;
+  --lcd: var(--kys-ground);
+  --lcd-ink: var(--kys-accent-text);
   --lcd-dim: #7a6650;
   --lcd-label: #5f6878;
-  --lcd-tint: 154 78 8;
   --lcd-glow: transparent;
-  --lcd-halo: rgb(184 95 6 / 0.3);
+  --lcd-halo: color-mix(in srgb, var(--kys-accent-text) 30%, transparent);
   --lcd-scan: transparent;
   --lcd-inset: rgb(20 28 40 / 0.16);
   --lcd-pop: #ffffff;
@@ -2837,28 +2797,28 @@ svg .kys-hit:focus-visible {
   --key-bot: #f0f2f5;
   --key-beat-top: #f7f8fa;
   --key-beat-bot: #e6e9ee;
-  --key-ink: #535d6f;
-  --key-ink-on: #161b25;
-  --key-num: #7f8999;
+  --key-ink: var(--kys-muted);
+  --key-ink-on: var(--kys-text);
+  --key-num: var(--kys-faint);
   --key-hi: #ffffff;
   --key-edge: #bcc4ce;
   --key-drop: rgb(20 28 40 / 0.12);
   --key-here-top: #fff4e3;
   --key-here-bot: #fde3bf;
-  --key-here-ring: rgb(184 95 6 / 0.65);
-  --key-here-glow: rgb(246 166 58 / 0.25);
-  --key-mark: #b85f06;
+  --key-here-ring: color-mix(in srgb, var(--kys-accent-text) 65%, transparent);
+  --key-here-glow: color-mix(in srgb, var(--kys-accent) 25%, transparent);
+  --key-mark: var(--kys-accent-text);
   --led-off: #e4dacd;
-  --led-on: #f59a1f;
-  --led-glow: rgb(245 154 31 / 0.55);
+  --led-on: var(--kys-accent);
+  --led-glow: color-mix(in srgb, var(--kys-accent) 55%, transparent);
   --led-muted: #c08a45;
   --lane-cell: #f4f6f8;
   --lane-cell-beat: #ebeef2;
-  --lane-here: rgb(184 95 6 / 0.6);
+  --lane-here: color-mix(in srgb, var(--kys-accent-text) 60%, transparent);
   --lane-bar-top: #f5a640;
   --lane-bar-bot: #d07514;
   --lane-bar-glow: transparent;
-  --lane-rest: rgb(154 78 8 / 0.5);
+  --lane-rest: color-mix(in srgb, var(--kys-accent-text) 50%, transparent);
   --cap: linear-gradient(#ffffff, #f1f3f6);
   --cap-ring: rgb(20 28 40 / 0.16);
   --cap-drop: rgb(20 28 40 / 0.1);
@@ -2947,7 +2907,7 @@ svg .kys-hit:focus-visible {
     repeating-linear-gradient(0deg, var(--lcd-scan) 0 1px, transparent 1px 3px), var(--lcd);
   box-shadow:
     inset 0 1px 3px var(--lcd-inset),
-    inset 0 0 0 1px rgb(var(--lcd-tint) / 0.07),
+    inset 0 0 0 1px color-mix(in srgb, var(--lcd-ink) 7%, transparent),
     0 1px 0 rgb(var(--kys-wash, 255 255 255) / 0.05);
   transition: box-shadow 0.15s ease;
 }
@@ -2960,7 +2920,7 @@ svg .kys-hit:focus-visible {
 .kys-cell-select:hover {
   box-shadow:
     inset 0 1px 3px var(--lcd-inset),
-    inset 0 0 0 1px rgb(var(--lcd-tint) / 0.28),
+    inset 0 0 0 1px color-mix(in srgb, var(--lcd-ink) 28%, transparent),
     0 1px 0 rgb(var(--kys-wash, 255 255 255) / 0.05);
 }
 .kys-cell-hit:focus-visible,
@@ -3027,7 +2987,7 @@ svg .kys-hit:focus-visible {
   bottom: 4px;
   height: 2px;
   border-radius: 1px;
-  background: rgb(var(--lcd-tint) / 0.12);
+  background: color-mix(in srgb, var(--lcd-ink) 12%, transparent);
 }
 .kys-cell-meter::after {
   content: '';
@@ -3075,7 +3035,7 @@ svg .kys-hit:focus-visible {
   border-radius: 8px;
   background: var(--lcd-pop);
   box-shadow:
-    inset 0 0 0 1px rgb(var(--lcd-tint) / 0.25),
+    inset 0 0 0 1px color-mix(in srgb, var(--lcd-ink) 25%, transparent),
     0 18px 40px -12px var(--lcd-pop-shadow);
   animation: kys-fade 0.12s ease-out;
 }
@@ -3096,7 +3056,7 @@ svg .kys-hit:focus-visible {
 }
 .kys-seq-option[data-active] {
   color: var(--lcd-ink);
-  background: rgb(var(--lcd-tint) / 0.12);
+  background: color-mix(in srgb, var(--lcd-ink) 12%, transparent);
 }
 .kys-seq-option[aria-selected='true'] {
   color: var(--lcd-ink);
@@ -3150,15 +3110,15 @@ svg .kys-hit:focus-visible {
   font-size: 12px;
   font-weight: 700;
   color: var(--lcd-dim);
-  box-shadow: inset 0 0 0 1px rgb(var(--lcd-tint) / 0.16);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lcd-ink) 16%, transparent);
 }
 .kys-seq-part:hover {
   color: var(--lcd-ink);
 }
 .kys-seq-part.is-on {
   color: var(--lcd-ink);
-  background: rgb(var(--lcd-tint) / 0.12);
-  box-shadow: inset 0 0 0 1px rgb(var(--lcd-tint) / 0.5);
+  background: color-mix(in srgb, var(--lcd-ink) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lcd-ink) 50%, transparent);
 }
 .kys-seq-part .kys-led {
   width: 5px;
@@ -3211,7 +3171,7 @@ svg .kys-hit:focus-visible {
   font-weight: 700;
   color: var(--kys-accent-ink);
   background: var(--kys-accent);
-  box-shadow: 0 4px 14px -4px rgb(246 166 58 / 0.7);
+  box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--kys-accent) 70%, transparent);
 }
 .kys-seq-play.is-playing {
   animation: kys-pulse 1.3s ease-in-out infinite;
@@ -3229,15 +3189,15 @@ svg .kys-hit:focus-visible {
   font-size: 12px;
   font-weight: 700;
   color: var(--lcd-dim);
-  box-shadow: inset 0 0 0 1px rgb(var(--lcd-tint) / 0.16);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lcd-ink) 16%, transparent);
 }
 .kys-seq-page:hover {
   color: var(--lcd-ink);
 }
 .kys-seq-page.is-on {
   color: var(--lcd-ink);
-  background: rgb(var(--lcd-tint) / 0.12);
-  box-shadow: inset 0 0 0 1px rgb(var(--lcd-tint) / 0.5);
+  background: color-mix(in srgb, var(--lcd-ink) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lcd-ink) 50%, transparent);
 }
 .kys-seq-page .kys-led {
   width: 5px;
@@ -3402,7 +3362,7 @@ svg .kys-hit:focus-visible {
   margin-left: 1px;
 }
 .kys-seq-lane-tab-x:hover {
-  background: rgb(var(--lcd-tint) / 0.24);
+  background: color-mix(in srgb, var(--lcd-ink) 24%, transparent);
 }
 .kys-seq-lane-tab-name {
   overflow: hidden;
@@ -3940,8 +3900,8 @@ svg .kys-hit:focus-visible {
 }
 .kys-seq-chip.is-on {
   color: var(--kys-accent);
-  background: rgb(246 166 58 / 0.1);
-  box-shadow: inset 0 0 0 1px rgb(246 166 58 / 0.55);
+  background: color-mix(in srgb, var(--kys-accent) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kys-accent) 55%, transparent);
 }
 .kys-seq-chip-add,
 .kys-seq-chip-remove {
@@ -4640,11 +4600,11 @@ button.kys-routing-card-item:focus-visible {
   box-shadow:
     inset 0 1px 3px rgb(0 0 0 / 0.8),
     0 0 0 1px color-mix(in srgb, var(--kys-line) 70%, transparent);
-  color: #ffb547;
+  color: var(--kys-lamp);
   font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
   font-size: 13px;
   letter-spacing: 0.08em;
-  text-shadow: 0 0 8px rgb(255 166 58 / 0.55);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--kys-lamp) 55%, transparent);
   font-variant-numeric: tabular-nums;
 }
 .kys-links-chev {
@@ -4779,8 +4739,8 @@ button.kys-routing-card-item:focus-visible {
 }
 .kys-link-screen.is-on {
   box-shadow:
-    0 0 0 1px color-mix(in srgb, #ffb547 55%, #000),
-    0 0 0 4px rgb(255 166 58 / 0.12),
+    0 0 0 1px color-mix(in srgb, var(--kys-lamp) 55%, #000),
+    0 0 0 4px color-mix(in srgb, var(--kys-lamp) 12%, transparent),
     0 14px 30px -14px rgb(0 0 0 / 0.6);
 }
 .kys-link-shot:hover .kys-link-screen,
@@ -4833,9 +4793,13 @@ button.kys-routing-card-item:focus-visible {
   height: 100%;
   place-items: center;
   background:
-    radial-gradient(80% 70% at 50% 40%, rgb(255 166 58 / 0.08), transparent 70%),
+    radial-gradient(
+      80% 70% at 50% 40%,
+      color-mix(in srgb, var(--kys-lamp) 8%, transparent),
+      transparent 70%
+    ),
     repeating-linear-gradient(0deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 3px);
-  color: #667083;
+  color: var(--kys-faint);
   font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
   font-size: 10px;
   letter-spacing: 0.24em;
@@ -4868,7 +4832,7 @@ button.kys-routing-card-item:focus-visible {
   height: 6px;
 }
 .kys-link-shot:hover .kys-link-plate .kys-led {
-  background: color-mix(in srgb, #ffb547 55%, #3a2a14);
+  background: color-mix(in srgb, var(--kys-lamp) 55%, var(--kys-lamp-off));
 }
 /* Where it plays, in the bottom corner, as a broadcast bug. */
 .kys-link-bug {
@@ -4906,7 +4870,7 @@ button.kys-routing-card-item:focus-visible {
     0 0 0 5px rgb(0 0 0 / 0.35),
     inset 0 1px 0 rgb(255 255 255 / 0.12),
     0 6px 14px rgb(0 0 0 / 0.5);
-  color: #ffb547;
+  color: var(--kys-lamp);
   transition:
     background 0.25s ease,
     box-shadow 0.25s ease,
@@ -4916,11 +4880,11 @@ button.kys-routing-card-item:focus-visible {
 .kys-link-shot:hover .kys-link-play > span,
 .kys-link-shot:focus-visible .kys-link-play > span {
   transform: scale(1.08);
-  background: radial-gradient(circle at 40% 30%, #ffe2a8, #ffb547 45%, #e0861a);
-  color: #1b1204;
+  background: radial-gradient(circle at 40% 30%, #ffe2a8, var(--kys-lamp) 45%, #e0861a);
+  color: var(--kys-accent-ink);
   box-shadow:
     0 0 0 5px rgb(0 0 0 / 0.3),
-    0 0 22px 4px rgb(255 166 58 / 0.55),
+    0 0 22px 4px color-mix(in srgb, var(--kys-lamp) 55%, transparent),
     inset 0 1px 0 rgb(255 255 255 / 0.5);
 }
 
@@ -5005,11 +4969,11 @@ a.kys-link-shot:hover .kys-link-title {
   border-radius: 4px;
   background: #0b0c0f;
   box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.8);
-  color: #ffb547;
+  color: var(--kys-lamp);
   font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
   font-size: 10.5px;
   letter-spacing: 0.06em;
-  text-shadow: 0 0 6px rgb(255 166 58 / 0.5);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--kys-lamp) 50%, transparent);
   font-variant-numeric: tabular-nums;
 }
 .kys-links-toggle-chev {
@@ -5034,7 +4998,12 @@ a.kys-link-shot:hover .kys-link-title {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 30%, rgb(255 166 58 / 0.08) 50%, transparent 70%);
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, var(--kys-lamp) 8%, transparent) 50%,
+    transparent 70%
+  );
   animation: kys-link-sweep 1.3s ease-in-out infinite;
 }
 @keyframes kys-link-sweep {
@@ -5068,7 +5037,7 @@ a.kys-link-shot:hover .kys-link-title {
 /* The mod wheel while a lane plays it (`f-performance-wheels`): the lanes' amber, as their bars draw it. */
 .kys-wheel-lane-mark,
 .kys-wheel-lane-fill {
-  --wheel-lane: #ffb547;
+  --wheel-lane: var(--kys-lamp);
 }
 :root:not(.dark) .kys-wheel-lane-mark,
 :root:not(.dark) .kys-wheel-lane-fill {
@@ -5084,7 +5053,7 @@ a.kys-link-shot:hover .kys-link-title {
 /* Playing along (t-311): where the lane has the wheel, as an outline in the lanes' amber for the hand to follow. */
 .kys-wheel-ghost,
 .kys-follow {
-  --wheel-lane: #ffb547;
+  --wheel-lane: var(--kys-lamp);
 }
 :root:not(.dark) .kys-wheel-ghost,
 :root:not(.dark) .kys-follow {
@@ -5132,7 +5101,7 @@ a.kys-link-shot:hover .kys-link-title {
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: #3a2a14;
+  background: var(--kys-lamp-off);
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.5);
   transition:
     background-color 0.3s ease,
@@ -5140,11 +5109,16 @@ a.kys-link-shot:hover .kys-link-title {
 }
 .kys-wheel-lamp[data-reach='yes'] .kys-wheel-lamp-dot,
 .kys-wheel-lamp-dot[data-reach='yes'] {
-  background: color-mix(in srgb, #ffb547 calc(55% + var(--wheel, 1) * 45%), #3a2a14);
+  background: color-mix(
+    in srgb,
+    var(--kys-lamp) calc(55% + var(--wheel, 1) * 45%),
+    var(--kys-lamp-off)
+  );
   box-shadow:
     0 0 calc(3px + var(--wheel, 1) * 5px) calc(var(--wheel, 1) * 1px)
-      rgb(255 166 58 / calc(0.35 + var(--wheel, 1) * 0.45)),
-    0 0 calc(var(--wheel, 1) * 14px) calc(var(--wheel, 1) * 2px) rgb(255 166 58 / 0.3);
+      color-mix(in srgb, var(--kys-lamp) calc(35% + var(--wheel, 1) * 45%), transparent),
+    0 0 calc(var(--wheel, 1) * 14px) calc(var(--wheel, 1) * 2px)
+      color-mix(in srgb, var(--kys-lamp) 30%, transparent);
 }
 .kys-wheel-lamp[data-reach='no'] .kys-wheel-lamp-dot,
 .kys-wheel-lamp-dot[data-reach='no'] {
@@ -5214,7 +5188,7 @@ shows one. Once the client has read both, the page mounts the chosen view alone 
 }
 .kys-phone-ring {
   fill: none;
-  stroke: #f6a63a;
+  stroke: var(--kys-accent);
   stroke-width: 7;
   opacity: 0.9;
 }
