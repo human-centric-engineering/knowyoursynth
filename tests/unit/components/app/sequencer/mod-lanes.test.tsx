@@ -16,6 +16,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { useMemo } from 'react';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { Sequencer } from '@/components/app/sequencer/sequencer';
+import { moduleOf } from '@/lib/app/synths/lib/modules';
 import { controlNames, nudged } from '@/components/app/sequencer/mod-lanes';
 import type { MidiOut } from '@/components/app/sequencer/use-midi-out';
 import { SYNTH_DEFS, getSynthDef } from '@/lib/app/synths/defs';
@@ -267,6 +268,30 @@ describe('the lane tabs', () => {
     expect(screen.getByRole('tab', { name: 'gone' })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('group', { name: 'gone lane' })).toBeTruthy();
     expect(screen.queryByRole('group', { name: 'cutoff lane' })).toBeNull();
+  });
+
+  it('draws each lane in the colour of the module it moves, on its tab and on its values (t-460)', () => {
+    const AMP: Control = { ...CUTOFF, id: 'level', module: 'amp' };
+    const def = { ...DEF, controls: [CUTOFF, AMP], init: { cutoff: 40, level: 40 } } as SynthDef;
+    render(<Harness def={def} panel={{ cutoff: 40, level: 40 }} />);
+    const p = laned();
+    p.lanes = ['cutoff', 'level', 'gone'];
+    act(() => void state.load(p, { id: null, name: 'test' }));
+    const tone = (el: Element | null) =>
+      el instanceof HTMLElement ? el.style.getPropertyValue('--lane-tone') : null;
+    const lane = () => document.querySelector('.kys-seq-lane');
+    const tab = (name: string) => screen.getByRole('tab', { name });
+    expect(tone(tab('cutoff'))).toBe(moduleOf('filter').tone);
+    expect(tone(tab('level'))).toBe(moduleOf('amp').tone);
+    expect(moduleOf('filter').tone).not.toBe(moduleOf('amp').tone);
+    expect(tone(lane())).toBe(moduleOf('filter').tone);
+    expect(lane()?.getAttribute('data-module')).toBe('filter');
+    fireEvent.click(tab('level'));
+    expect(tone(lane())).toBe(moduleOf('amp').tone);
+    expect(lane()?.getAttribute('data-module')).toBe('amp');
+    // One for a control this synth has not got belongs to no module.
+    fireEvent.click(tab('gone'));
+    expect(lane()?.getAttribute('data-module')).toBeNull();
   });
 
   it('opens the tab of a lane just added', () => {

@@ -130,7 +130,7 @@ export const PAGE = 16;
 export const SEQ_HELP: readonly (readonly [string, string])[] = [
   [
     'Step keys',
-    'Press a key to choose its step; press it again to turn it on or off. From the keyboard: the arrows move along, Up and Down move its notes a semitone, Enter or Space turns it on or off, Delete makes it a rest.',
+    'Press a key to choose its step; press it again to turn it on or off. Its lamp is lit when it is on. A bar at its foot is an accent, › a slide, ×3 a ratchet and 60% its chance. From the keyboard: the arrows move along, Up and Down move its notes a semitone, Enter or Space turns it on or off, Delete makes it a rest.',
   ],
   [
     'Pages',
@@ -229,12 +229,14 @@ function noteRange(steps: readonly Step[], root: number): [number, number] {
   return hi - lo < 7 ? [lo, lo + 12] : [lo, hi];
 }
 
-function keyLabel(s: Step, i: number): string {
+/** A step as it is read out: its notes, and each state its key marks (`f-sequencer-tray` t-460). */
+function keyLabel(s: Step, i: number, here: boolean): string {
   const what =
     s.notes.length === 0
       ? 'rest'
       : `${s.notes.map((n) => noteName(n.note)).join(' ')}, ${s.on ? 'on' : 'off'}`;
   const extras = [
+    here && 'playing now',
     s.accent && 'accent',
     s.slide && 'slide',
     s.ratchet && s.ratchet > 1 && `ratchet ${s.ratchet}`,
@@ -836,10 +838,9 @@ export function Sequencer({
               i === sel || (!selShown && k === Math.min(sel % PAGE, shown.length - 1)) ? 0 : -1
             }
             aria-current={i === sel ? 'true' : undefined}
-            aria-label={keyLabel(s, i)}
+            aria-label={keyLabel(s, i, here)}
             data-beat={i % 4 === 0 || undefined}
             data-plays={plays || undefined}
-            data-muted={(!s.on && s.notes.length > 0) || undefined}
             data-here={here || undefined}
             className="kys-seq-key"
             // A press chooses a step; a press on the chosen one turns it on or off (a double tap on a
@@ -853,23 +854,28 @@ export function Sequencer({
               keyFocus.current = null;
             }}
           >
-            <span className="kys-seq-key-led" aria-hidden="true" />
-            <span className="kys-seq-key-num" aria-hidden="true">
-              {i + 1}
+            {/* Every state has a mark as well as a colour (the `SeqParts` board): the lamp is a ring when the step is
+                off and full when it is on, a pointer stands over the one playing, and an accent is a bar at the foot. */}
+            {here && <span className="kys-seq-key-now" data-mark="now" aria-hidden="true" />}
+            <span className="kys-seq-key-top" aria-hidden="true">
+              <span className="kys-seq-key-num">{i + 1}</span>
+              <span className="kys-seq-key-led" data-mark={plays ? 'on' : 'off'} />
             </span>
             <span className="kys-seq-key-note" aria-hidden="true">
               {n ? noteName(n.note) : '·'}
               {s.notes.length > 1 && <sup>+{s.notes.length - 1}</sup>}
             </span>
             <span className="kys-seq-key-marks" aria-hidden="true">
-              {s.accent && <span title="Accent">&gt;</span>}
-              {s.slide && <span title="Slide">⌒</span>}
-              {s.ratchet && s.ratchet > 1 && <span>×{s.ratchet}</span>}
+              {s.slide && <span data-mark="slide">›</span>}
+              {s.ratchet && s.ratchet > 1 && <span data-mark="ratchet">×{s.ratchet}</span>}
               {s.probability !== undefined && s.probability < 1 && (
-                <span>{Math.round(s.probability * 100)}%</span>
+                <span data-mark="chance">{Math.round(s.probability * 100)}%</span>
               )}
-              {conditionMark(s.condition) && <span>{conditionMark(s.condition)}</span>}
+              {conditionMark(s.condition) && (
+                <span data-mark="condition">{conditionMark(s.condition)}</span>
+              )}
             </span>
+            {s.accent && <span className="kys-seq-key-accent" data-mark="accent" aria-hidden />}
           </button>
         );
       })}

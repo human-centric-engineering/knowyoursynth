@@ -825,59 +825,6 @@ svg .kys-hit:focus-visible {
   font-size: 12.5px;
   color: var(--kys-muted);
 }
-.kys-patpick-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.kys-patpick-item {
-  display: flex;
-  flex-direction: column;
-}
-.kys-patpick-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  padding: 7px 10px;
-  border-radius: 7px;
-  text-align: left;
-}
-.kys-patpick-row:hover,
-.kys-patpick-row:focus-visible {
-  background: rgb(var(--kys-wash) / 0.07);
-}
-.kys-patpick-row[aria-current='true'] {
-  background: var(--kys-guide-wash);
-}
-.kys-patpick-row[aria-busy='true'] {
-  opacity: 0.6;
-}
-.kys-patpick-row-name {
-  min-width: 0;
-  font-size: 13.5px;
-  font-weight: 600;
-}
-.kys-patpick-default {
-  margin-left: 6px;
-  padding: 1px 5px;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--kys-guide-text);
-  background: rgb(var(--kys-wash) / 0.07);
-}
-.kys-patpick-row-meta {
-  flex: none;
-  font-size: 12px;
-  color: var(--kys-faint);
-}
 .kys-patpick-more {
   align-self: flex-start;
   padding: 4px 10px;
@@ -2015,23 +1962,19 @@ svg .kys-hit:focus-visible {
   --key-hi: rgb(255 255 255 / 0.07);
   --key-edge: #08090b;
   --key-drop: rgb(0 0 0 / 0.45);
-  --key-here-top: #5d636f;
-  --key-here-bot: #3c414c;
-  --key-here-ring: rgb(255 255 255 / 0.5);
-  --key-here-glow: rgb(255 255 255 / 0.25);
+  --key-off: #131519;
+  --key-off-edge: rgb(255 255 255 / 0.05);
+  --key-here: var(--kys-lamp);
+  --key-here-ink: #14120e;
+  --key-here-glow: color-mix(in srgb, var(--kys-lamp) 55%, transparent);
   --key-mark: var(--kys-accent);
-  --led-off: var(--kys-lamp-off);
   --led-on: var(--kys-lamp);
   --led-glow: color-mix(in srgb, var(--kys-lamp) 70%, transparent);
-  --led-muted: #8a6020;
+  --led-ring: #7d8594;
   /* A lane's cells and bars. */
   --lane-cell: #16181d;
   --lane-cell-beat: #1b1e24;
   --lane-here: rgb(255 255 255 / 0.45);
-  --lane-bar-top: var(--kys-lamp);
-  --lane-bar-bot: #b9741e;
-  --lane-bar-glow: color-mix(in srgb, var(--kys-lamp) 35%, transparent);
-  --lane-rest: color-mix(in srgb, var(--kys-lamp) 45%, transparent);
   /* The keycaps: Fill, Loop, On, Accent, Slide, View all. */
   --cap: linear-gradient(
     rgb(var(--kys-wash, 255 255 255) / 0.06),
@@ -2062,26 +2005,21 @@ svg .kys-hit:focus-visible {
   --key-beat-bot: #e6e9ee;
   --key-ink: var(--kys-muted);
   --key-ink-on: var(--kys-text);
-  --key-num: var(--kys-faint);
+  --key-num: #525b69;
   --key-hi: #ffffff;
   --key-edge: #bcc4ce;
   --key-drop: rgb(20 28 40 / 0.12);
-  --key-here-top: #fff4e3;
-  --key-here-bot: #fde3bf;
-  --key-here-ring: color-mix(in srgb, var(--kys-accent-text) 65%, transparent);
-  --key-here-glow: color-mix(in srgb, var(--kys-accent) 25%, transparent);
+  --key-off: #d3d8df;
+  --key-off-edge: rgb(20 28 40 / 0.08);
+  --key-here: var(--kys-accent);
+  --key-here-glow: color-mix(in srgb, var(--kys-accent) 45%, transparent);
   --key-mark: var(--kys-accent-text);
-  --led-off: #e4dacd;
   --led-on: var(--kys-accent);
   --led-glow: color-mix(in srgb, var(--kys-accent) 55%, transparent);
-  --led-muted: #c08a45;
+  --led-ring: #5f6878;
   --lane-cell: #f4f6f8;
   --lane-cell-beat: #ebeef2;
   --lane-here: color-mix(in srgb, var(--kys-accent-text) 60%, transparent);
-  --lane-bar-top: #f5a640;
-  --lane-bar-bot: #d07514;
-  --lane-bar-glow: transparent;
-  --lane-rest: color-mix(in srgb, var(--kys-accent-text) 50%, transparent);
   --cap: linear-gradient(#ffffff, #f1f3f6);
   --cap-ring: rgb(20 28 40 / 0.16);
   --cap-drop: rgb(20 28 40 / 0.1);
@@ -2187,9 +2125,11 @@ svg .kys-hit:focus-visible {
     0 1px 0 rgb(var(--kys-wash, 255 255 255) / 0.05);
 }
 .kys-cell-hit:focus-visible,
-.kys-cell-select:focus-visible,
+.kys-cell-select:focus-visible {
+  outline: 2px solid var(--kys-guide-text);
+  outline-offset: 1px;
+}
 .kys-cell-select[aria-expanded='true'] {
-  outline: none;
   box-shadow:
     inset 0 1px 3px var(--lcd-inset),
     inset 0 0 0 1px var(--lcd-ink),
@@ -2534,28 +2474,58 @@ svg .kys-hit:focus-visible {
     inset 0 1px 0 var(--key-hi),
     0 1px 0 var(--key-edge);
 }
+/* A step's states, each a mark as well as a colour (the `SeqParts` board). Off is sunk, its lamp a ring; on stands up,
+   its lamp lit; the one playing is lit whole, with a pointer over it. */
+.kys-seq-key:not([data-plays], [data-here]) {
+  background: var(--key-off);
+  box-shadow:
+    inset 0 1px 3px var(--well-inset),
+    inset 0 0 0 1px var(--key-off-edge);
+}
+.kys-seq-key-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 4px;
+}
 .kys-seq-key-led {
-  width: 55%;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--led-off);
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--led-ring);
 }
 .kys-seq-key[data-plays] .kys-seq-key-led {
   background: var(--led-on);
   box-shadow: 0 0 6px 1px var(--led-glow);
 }
-.kys-seq-key[data-muted] .kys-seq-key-led {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--led-muted);
-}
 .kys-seq-key[data-plays] {
   color: var(--key-ink-on);
 }
 .kys-seq-key[data-here] {
-  background: linear-gradient(var(--key-here-top), var(--key-here-bot));
-  box-shadow:
-    0 0 0 1px var(--key-here-ring),
-    0 0 14px var(--key-here-glow);
+  --key-num: var(--key-here-ink);
+  --key-mark: var(--key-here-ink);
+  color: var(--key-here-ink);
+  background: var(--key-here);
+  transition: none;
+  box-shadow: 0 0 14px var(--key-here-glow);
+}
+.kys-seq-key[data-here] .kys-seq-key-led {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--key-here-ink);
+}
+.kys-seq-key[data-here][data-plays] .kys-seq-key-led {
+  background: var(--key-here-ink);
+}
+.kys-seq-key-now {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  translate: -50% 0;
+  border: 5px solid transparent;
+  border-top-color: var(--led-on);
+  border-bottom-width: 0;
 }
 .kys-seq-key[aria-current] {
   outline: 2px solid var(--kys-guide-text);
@@ -2568,7 +2538,7 @@ svg .kys-hit:focus-visible {
 }
 .kys-seq-key-note {
   font-family: var(--kys-face-value);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -2576,17 +2546,30 @@ svg .kys-hit:focus-visible {
 .kys-seq-key-note sup {
   margin-left: 1px;
   font-size: 12px;
-  color: var(--kys-accent-text);
+  color: var(--key-mark);
 }
 .kys-seq-key-marks {
   display: flex;
-  gap: 2px;
-  min-height: 9px;
+  justify-content: center;
+  gap: 3px;
+  max-width: 100%;
+  min-height: 12px;
+  font-family: var(--kys-face-value);
   font-size: 12px;
   line-height: 1;
+  letter-spacing: -0.03em;
   color: var(--key-mark);
   white-space: nowrap;
   overflow: hidden;
+}
+.kys-seq-key-accent {
+  position: absolute;
+  right: 6px;
+  bottom: 1.5px;
+  left: 6px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--key-mark);
 }
 
 /* Mod lanes (t-82): a row of cells under the keys, on the same grid, each a bar to the value it sets. */
@@ -2718,18 +2701,27 @@ svg .kys-hit:focus-visible {
   outline: 2px solid var(--kys-guide-text);
   outline-offset: 1px;
 }
+/* A value is a line in the module's colour at its height, over a faint fill down to the foot. */
 .kys-seq-lane-bar {
   width: 100%;
+  border-top: 3px solid var(--lane-tone);
   border-radius: 2px 2px 0 0;
-  background: linear-gradient(var(--lane-bar-top), var(--lane-bar-bot));
-  box-shadow: 0 0 6px var(--lane-bar-glow);
+  background: color-mix(in srgb, var(--lane-tone) 24%, transparent);
+}
+/* The module's colour on the lane's tab. */
+.kys-seq-lane-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lane-tone);
 }
 .kys-seq-lane-rest {
   position: absolute;
   left: 2px;
   right: 2px;
   height: 0;
-  border-top: 1px dashed var(--lane-rest);
+  border-top: 1px dashed color-mix(in srgb, var(--lane-tone) 65%, transparent);
   pointer-events: none;
 }
 @media (pointer: coarse) {
@@ -2980,42 +2972,15 @@ svg .kys-hit:focus-visible {
   gap: 8px;
   max-width: 420px;
 }
+/* The shared rows (`ui/list.tsx`), as many across as there is room for. */
 .kys-seq-lib-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 4px;
-  max-height: 220px;
-  margin: 0;
-  padding: 0;
+  max-height: 260px;
   overflow-y: auto;
-  list-style: none;
 }
-.kys-seq-lib-item {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
-  width: 100%;
-  padding: 6px 10px;
-  border-radius: 6px;
-  text-align: left;
-  background: rgb(var(--kys-wash, 255 255 255) / 0.04);
-}
-.kys-seq-lib-item:hover,
-.kys-seq-lib-item:focus-visible {
-  background: rgb(var(--kys-wash, 255 255 255) / 0.09);
-}
-.kys-seq-lib-item[aria-current='true'] {
-  box-shadow: inset 0 0 0 1px var(--lcd-ink);
-}
-.kys-seq-lib-item-name {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--kys-text);
-}
-.kys-seq-lib-item-meta {
-  font-size: 12px;
-  color: var(--kys-faint);
+.kys-seq-lib-list .kys-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  column-gap: 14px;
 }
 
 /* The pattern picker (f-pattern-library t-123): a sound's patterns, each with its credit under it. */
@@ -3036,34 +3001,14 @@ svg .kys-hit:focus-visible {
   font-size: 12px;
   color: var(--kys-muted);
 }
-.kys-seq-lib-list.is-patterns {
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 6px;
-  max-height: 260px;
-}
-.kys-seq-pat {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.kys-seq-pat-default {
-  margin-left: 6px;
-  padding: 1px 5px;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--lcd-ink);
-  background: var(--lcd);
+.kys-seq-lib-list.is-patterns .kys-list {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 }
 .kys-seq-pat-credit {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px 6px;
-  margin: 0;
-  padding: 0 10px 4px;
   font-size: 12px;
   color: var(--kys-muted);
 }
@@ -3376,8 +3321,24 @@ svg .kys-hit:focus-visible {
       inset 0 1px 3px var(--lcd-inset),
       inset 0 0 0 1px color-mix(in srgb, var(--lcd-ink) 7%, transparent);
   }
+  .kys-seq[data-rack] .kys-patpick-btn {
+    position: relative;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    align-content: center;
+    height: 38px;
+    padding: 1px 28px 1px 10px;
+  }
+  .kys-seq[data-rack] .kys-patpick-btn .kys-seq-lib-label {
+    flex: 0 0 100%;
+    font-family: var(--kys-face-print);
+    line-height: 1;
+    letter-spacing: 0.12em;
+  }
   .kys-seq[data-rack] .kys-patpick-btn .kys-patpick-caret {
-    margin-left: auto;
+    position: absolute;
+    right: 9px;
+    bottom: 5px;
   }
   .kys-seq[data-rack] :is(.kys-cell-hit, .kys-cell-select, .kys-cell-part) {
     height: 38px;
@@ -3411,7 +3372,7 @@ svg .kys-hit:focus-visible {
   }
   .kys-seq[data-rack] .kys-seq-key {
     height: 48px;
-    padding: 4px 2px 3px;
+    padding: 4px 2px 6px;
   }
   .kys-seq[data-rack] .kys-seq-lanes {
     gap: 4px;
@@ -3432,19 +3393,13 @@ svg .kys-hit:focus-visible {
     box-shadow: inset 0 0 0 1.5px var(--kys-guide-text);
   }
   /* The open lane wears the ring its control does on the panel. */
-  .kys-seq[data-rack] .kys-seq-lane-tab.is-on::before {
-    content: '';
-    flex: none;
-    width: 9px;
-    height: 9px;
-    border: 2px solid var(--kys-guide-text);
-    border-radius: 50%;
+  .kys-seq[data-rack] .kys-seq-lane-tab.is-on:not([data-missing]) .kys-seq-lane-dot {
+    margin-inline: 2px 3px;
+    outline: 2px solid var(--kys-guide-text);
+    outline-offset: 1px;
   }
   .kys-seq[data-rack] .kys-seq-lane-tab {
     max-width: 24ch;
-  }
-  .kys-seq[data-rack] .kys-seq-lane-tab[data-missing]::before {
-    display: none;
   }
   /* The lanes' row and the tools: readouts and caps on one line, their names beside them. */
   .kys-seq[data-rack]
@@ -3624,6 +3579,9 @@ svg .kys-hit:focus-visible {
     min-width: var(--pop-w, 0);
     max-height: min(280px, var(--pop-max, 280px));
   }
+  .kys-seq[data-rack] .kys-seq-lib-pop .kys-seq-lib-browser {
+    max-width: none;
+  }
   .kys-seq[data-rack] .kys-seq-lib-pop[data-shown] {
     z-index: 60;
     display: flex;
@@ -3729,6 +3687,30 @@ svg .kys-hit:focus-visible {
   }
   .kys-seq[data-rack] .kys-seq-main .kys-seq-part {
     height: 36px;
+  }
+  /* The plate's print gives its controls the room, and what shuts the module stays on its first line. */
+  .kys-seq[data-rack] :is(.kys-rack-name, .kys-rack-vents, .kys-rack-run-word) {
+    display: none;
+  }
+  .kys-seq[data-rack] .kys-rack-plate > :is(.kys-seq-transport, .kys-seq-lib-strip) {
+    order: 1;
+  }
+  .kys-seq[data-rack] .kys-rack-power {
+    min-width: 44px;
+    height: 44px;
+  }
+  .kys-seq[data-rack] .kys-seq-head :is(.kys-cell-hit, .kys-cell-select, .kys-patpick-btn) {
+    height: 44px;
+  }
+  .kys-seq[data-rack] .kys-seq-head .kys-cell-part {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding-block: 0;
+  }
+  .kys-seq[data-rack] .kys-seq-inspect {
+    align-content: start;
   }
   .kys-deck-strip .kys-deck-keys {
     height: 64px;

@@ -277,8 +277,11 @@ order. The keys redraw only when the step changes.
   (and Play/Stop in the sheet). Then tempo, swing, length and transpose (sliders), and step size, direction, root and
   scale (selects). Then the parts: **+ B** adds B as a copy of A and chains it `A B`, and once there is a B a select
   picks the chain.
-- **Step keys**, sixteen to a page, with a page button for each sixteen past the first, over the keys (t-282). A key's LED is lit when the
-  step plays and outlined when it is muted with notes. The key the playhead is on is lit.
+- **Step keys**, sixteen to a page, with a page button for each sixteen past the first, over the keys (t-282). Each state of a step is
+  a mark as well as a colour (`data-mark`, the `SeqParts` board, `f-sequencer-tray` t-460), and is in the key's name:
+  **off** is a sunk key with its lamp a ring, a rest or a step that keeps its notes; **on** a raised key with its lamp lit;
+  **playing now** the whole key in amber with a pointer over it; **accent** a bar at the foot; **slide** ›; a **ratchet**
+  ×3; a **chance** 60%; and a condition its short form (1:2, Fill).
 - **Following the playhead (t-87).** While the part on show plays, the keys and the mod lanes show the page the
   playhead is on. Only the page on show turns: the chosen step stays where it is, so notes played in (piano, computer
   keyboard, MIDI) and the step tools still land on the step the player picked, even while it is off the page. With it
@@ -517,7 +520,9 @@ Nothing else reads them: which controls show, and what a turn starts from, are t
 control drawn at a lane's value changes the panel's by as much as it moved, a switch pressed flips the panel's, and a
 choice picked is picked (`rebase`). The panel is drawn from its own values again at Stop.
 
-**In the module** (`mod-lanes.tsx`). The lanes are always under the step keys, on the same grid, for the page of keys
+**In the module** (`mod-lanes.tsx`). A lane is in the colour of the module its control belongs to (`moduleOf`, as
+`--lane-tone`): the dot on its tab, and a line at each value's height over a faint fill (t-460). A lane for a control this
+synth lacks is grey. The lanes are always under the step keys, on the same grid, for the page of keys
 on show: with none yet, the row is **Add lane** alone, which is the way in (t-299; there is no button to show or
 hide them). One lane shows at a time: a **Lanes** cell of
 tabs (as the Part cell's keys) picks it, in one row with **Add lane**, **View all**, the lane's readout and **Clear

@@ -19,6 +19,7 @@
  *   and Page Down by more), Home and End go to either end, and Delete clears the cell.
  * - **In the rack** (`chosen`, `f-sequencer-tray`) the open lane's control is ringed on the panel, with the value the
  *   chosen step sets marked on it (`laneStore`), its column in the lane is marked, and the readout reads it.
+ * - A lane is in the colour of the module its control belongs to (`moduleOf`), as its tab's dot is (`t-460`).
  * - A dashed line marks the panel's value, which a cell with nothing set plays.
  * - A lane for a control this synth does not have stays with the pattern, silent, and says so.
  * - **CC.** While MIDI out sends to an output, each lane can be given a CC number (`f-midi-out` t-90), and its values
@@ -30,7 +31,7 @@
  */
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import type { KeyboardEvent, PointerEvent, ReactNode } from 'react';
+import type { CSSProperties, KeyboardEvent, PointerEvent, ReactNode } from 'react';
 import { ChevronDown, Eraser, Rows3, X } from 'lucide-react';
 import { MAX_LANES, type Pattern } from '@/lib/app/sequencer/pattern';
 import {
@@ -47,6 +48,7 @@ import {
   retargetLane,
   setLaneStep,
 } from '@/lib/app/sequencer/tools';
+import { moduleOf } from '@/lib/app/synths/lib/modules';
 import { displayName, formatValue } from '@/lib/app/synths/lib/patch';
 import type { Control, ControlValue, ControlValues, SynthDef } from '@/lib/app/synths/contract';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
@@ -73,6 +75,11 @@ const ccOptionsFor = (def: SynthDef): [string, string][] => {
   const taken = new Set(performanceInputs(def).map((p) => String(p.cc)));
   return taken.size ? CC_OPTIONS.filter(([v]) => !taken.has(v)) : CC_OPTIONS;
 };
+
+/** The module a lane's control belongs to, as the colour its tab and its values are drawn in. */
+const laneTone = (c: Control | null): CSSProperties & Record<'--lane-tone', string> => ({
+  '--lane-tone': c ? moduleOf(c.module).tone : 'var(--kys-faint)',
+});
 
 /** How far Up and Down move a value along its lane, and Page Up and Page Down. */
 const NUDGE = 1 / 50;
@@ -238,6 +245,8 @@ export function ModLanes({
                     tabIndex={on ? 0 : -1}
                     title={on ? `${label}: press again to move the lane to another control` : label}
                     data-missing={!laneControl(def, id) || undefined}
+                    data-module={laneControl(def, id)?.module}
+                    style={laneTone(laneControl(def, id))}
                     className={`kys-seq-part kys-seq-lane-tab ${on ? 'is-on' : ''}`}
                     onClick={() => {
                       if (on) setPicking((was) => !was);
@@ -248,6 +257,7 @@ export function ModLanes({
                     }}
                     onKeyDown={(e) => onTabKey(e, k)}
                   >
+                    <span className="kys-seq-lane-dot" aria-hidden="true" />
                     <span className="kys-seq-lane-tab-name">{label}</span>
                     {on && <ChevronDown size={11} aria-hidden="true" />}
                   </button>
@@ -489,7 +499,12 @@ function Lane({
   const restPos = c && restValue !== undefined ? lanePos(c, restValue) : null;
 
   return (
-    <div className="kys-seq-lane" data-missing={!c || undefined}>
+    <div
+      className="kys-seq-lane"
+      data-missing={!c || undefined}
+      data-module={c?.module}
+      style={laneTone(c)}
+    >
       <div className="kys-seq-lane-head">
         {tabbed ? (
           tabbed.lead
@@ -589,6 +604,10 @@ function Lane({
         onPointerCancel={endStroke}
         onPointerLeave={() => {
           if (!drawing.current) setShownAt(null);
+        }}
+        onBlur={(e) => {
+          // In the rack, focus gone from the lane, its readout goes back to the step chosen above.
+          if (chosen !== undefined && !e.currentTarget.contains(e.relatedTarget)) setShownAt(null);
         }}
       >
         {Array.from({ length: count }, (_, k) => {

@@ -53,6 +53,8 @@ import {
   shownCount,
 } from '@/components/app/sequencer/pattern-finding';
 import type { LibraryPatternView } from '@/lib/app/patterns/library';
+import { List, ListRow } from '@/components/app/ui/list';
+import { Tag } from '@/components/app/ui/tag';
 import { PlayerTip } from '@/components/app/synth/player-tip';
 import { usePop } from '@/components/app/sequencer/use-pop';
 import { PatternSharing } from '@/components/app/sharing/pattern-sharing';
@@ -771,28 +773,27 @@ function MyPatternList({
       </p>
     );
   return (
-    <ul className="kys-seq-lib-list" aria-label="My patterns">
-      {mine.patterns.map((p) => {
-        const made = synths.find((s) => s.id === p.synthId)?.name;
-        return (
-          <li key={p.id}>
-            <button
-              type="button"
-              className="kys-seq-lib-item"
-              aria-current={p.id === current ? 'true' : undefined}
-              onClick={() => onOpen(p.id)}
-            >
-              <span className="kys-seq-lib-item-name">{p.name}</span>
-              <span className="kys-seq-lib-item-meta">
-                {p.steps} steps{p.parts > 1 ? ', A and B' : ''}
-                {made ? ` · made on the ${made}` : ''}
-                {p.visibility !== 'private' || p.unlisted ? ` · ${soundStateLabel(p)}` : ''}
-              </span>
-            </button>
-          </li>
-        );
-      })}
-    </ul>
+    <div className="kys-seq-lib-list">
+      <List label="My patterns" dense>
+        {mine.patterns.map((p) => {
+          const made = synths.find((s) => s.id === p.synthId)?.name;
+          return (
+            <ListRow
+              key={p.id}
+              title={p.name}
+              sub={`${p.steps} steps${p.parts > 1 ? ', A and B' : ''}${made ? ` · made on the ${made}` : ''}`}
+              trail={
+                p.visibility !== 'private' || p.unlisted ? (
+                  <Tag>{soundStateLabel(p)}</Tag>
+                ) : undefined
+              }
+              current={p.id === current}
+              onPress={() => onOpen(p.id)}
+            />
+          );
+        })}
+      </List>
+    </div>
   );
 }
 
@@ -853,19 +854,13 @@ function LibraryBrowser({
       ) : riffs.length === 0 ? (
         <p className="kys-seq-lib-empty">The {synthName}’s library has no riffs.</p>
       ) : (
-        <ul className="kys-seq-lib-list" aria-label={`The ${synthName}’s library riffs`}>
-          {riffs.map((r) => (
-            <li key={r.id}>
-              <button
-                type="button"
-                className="kys-seq-lib-item"
-                onClick={() => onOpen(r, synthName)}
-              >
-                <span className="kys-seq-lib-item-name">{r.name}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        <div className="kys-seq-lib-list">
+          <List label={`The ${synthName}’s library riffs`} dense>
+            {riffs.map((r) => (
+              <ListRow key={r.id} title={r.name} onPress={() => onOpen(r, synthName)} />
+            ))}
+          </List>
+        </div>
       )}
     </div>
   );
