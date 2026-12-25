@@ -3,26 +3,16 @@
 /**
  * Dashboard Page Tests
  *
- * Tests the protected dashboard Server Component. Modelled on its direct
- * sibling `tests/unit/app/(protected)/profile/page.test.tsx` — same shape
- * (async server component, `getServerSession` + a single Prisma read), so the
- * mocking follows that file rather than inventing a second convention.
- *
- * Test Coverage:
- * - Redirect (via clearInvalidSession) when no session exists
- * - Redirect when the session's user is no longer in the database
- * - Greeting, email and avatar initials
- * - Profile completion arithmetic at both ends and in between
- * - Role badge, including the fallback when `role` is null
- *
- * The page had no test at all before this; it was picked up by the per-file
- * coverage floor when the role sweep touched one line of it, which is the floor
- * doing its job.
+ * FORK (Know Your Synth): the page is My synths (`f-account-look` t-471, divergence row 12), so what is checked here is
+ * what the page file still does: who may see it, whose page it asks for, and the email card for an address nobody has
+ * verified. `MySynths` is stubbed: it is an async server component with reads of its own, tested in
+ * tests/unit/components/app/dashboard/my-synths.test.tsx.
  *
  * @see app/(protected)/dashboard/page.tsx
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import type { ReactNode } from 'react';
 import { render, screen } from '@testing-library/react';
 
 vi.mock('@/lib/auth/utils', () => ({ getServerSession: vi.fn() }));
@@ -35,49 +25,34 @@ vi.mock('@/lib/auth/clear-session', () => ({
 
 vi.mock('@/lib/db/client', () => ({ prisma: { user: { findUnique: vi.fn() } } }));
 
-vi.mock('@/lib/auth/verification-status', () => ({
-  getVerificationStatus: vi.fn().mockResolvedValue({ status: 'verified' }),
-}));
+vi.mock('@/lib/auth/verification-status', () => ({ getVerificationStatus: vi.fn() }));
 
-// Stubbed to a marker that renders NO page data. It has its own test, and a
-// stub echoing the email would make `getByText(email)` ambiguous — the welcome
-// card is the one this file is asserting.
 vi.mock('@/components/dashboard/email-status-card', () => ({
-  EmailStatusCard: () => <div data-testid="email-card" />,
+  EmailStatusCard: ({ status, email }: { status: string; email: string }) => (
+    <p>
+      {email} is {status}
+    </p>
+  ),
 }));
 
-// FORK (Know Your Synth): the app's cards are async server components with reads of their own, tested in
-// tests/unit/components/app/dashboard/. Stubbed like the email card. See .context/app/platform-divergences.md.
-vi.mock('@/components/app/dashboard/synth-cards', () => ({
-  SynthCards: () => <div data-testid="synth-cards" />,
+vi.mock('@/components/app/dashboard/my-synths', () => ({
+  MySynths: ({ userId, notice }: { userId: string; notice?: ReactNode }) => (
+    <div data-testid="my-synths" data-user={userId}>
+      {notice}
+    </div>
+  ),
 }));
 
-import DashboardPage from '@/app/(protected)/dashboard/page';
+import DashboardPage, { metadata } from '@/app/(protected)/dashboard/page';
 import { getServerSession } from '@/lib/auth/utils';
+import { getVerificationStatus } from '@/lib/auth/verification-status';
 import { prisma } from '@/lib/db/client';
-import { DEFAULT_USER_ROLE, PLATFORM_ADMIN_ROLE } from '@/lib/auth/roles';
 
 const MOCK_SESSION = {
   session: { id: 'session_abc', userId: 'user_abc' },
   user: { id: 'user_abc', name: 'Ada Lovelace', email: 'ada@example.com' },
 };
-
-/** A fully-populated user — every profile field set, so completion is 100%. */
-function completeUser(overrides: Record<string, unknown> = {}) {
-  return {
-    id: 'user_abc',
-    name: 'Ada Lovelace',
-    email: 'ada@example.com',
-    emailVerified: true,
-    image: 'https://example.com/a.png',
-    role: DEFAULT_USER_ROLE,
-    bio: 'Mathematician',
-    phone: '+44 20 7946 0000',
-    timezone: 'Europe/London',
-    location: 'London',
-    ...overrides,
-  };
-}
+const USER = { id: 'user_abc', email: 'ada@example.com', emailVerified: true };
 
 const mockedSession = vi.mocked(getServerSession);
 const mockedFindUnique = vi.mocked(prisma.user.findUnique);
@@ -92,7 +67,8 @@ beforeEach(() => {
   // @ts-expect-error — the mock returns the narrow shape the page reads.
   mockedSession.mockResolvedValue(MOCK_SESSION);
   // @ts-expect-error — as above.
-  mockedFindUnique.mockResolvedValue(completeUser());
+  mockedFindUnique.mockResolvedValue(USER);
+  vi.mocked(getVerificationStatus).mockResolvedValue('verified');
 });
 
 describe('access', () => {
@@ -110,48 +86,24 @@ describe('access', () => {
 });
 
 describe('rendering', () => {
-  it('greets by first name and shows the email', async () => {
+  it("draws the signed-in user's own synths, under the name the header gives the page", async () => {
     await renderPage();
-    expect(screen.getByText('Hello, Ada!')).toBeTruthy();
-    expect(screen.getByText('ada@example.com')).toBeTruthy();
+    expect(screen.getByTestId('my-synths').dataset.user).toBe('user_abc');
+    expect(metadata.title).toBe('My synths');
   });
 
-  it('builds avatar initials from the first two name parts', async () => {
+  it('says nothing about an address that is verified', async () => {
     await renderPage();
-    expect(screen.getByText('AL')).toBeTruthy();
+    expect(screen.queryByText(/ada@example.com/)).toBeNull();
   });
 
-  it('shows the role', async () => {
-    // @ts-expect-error — narrow shape.
-    mockedFindUnique.mockResolvedValue(completeUser({ role: PLATFORM_ADMIN_ROLE }));
-    await renderPage();
-    expect(screen.getByText(PLATFORM_ADMIN_ROLE)).toBeTruthy();
-  });
-
-  it('falls back to the default role when the column is null', async () => {
-    // `role` is nullable in the schema. The badge must name a role rather than
-    // rendering empty — the fallback the sweep pointed at the constant.
-    // @ts-expect-error — narrow shape.
-    mockedFindUnique.mockResolvedValue(completeUser({ role: null }));
-    await renderPage();
-    expect(screen.getByText(DEFAULT_USER_ROLE)).toBeTruthy();
-  });
-});
-
-describe('profile completion', () => {
-  it('is 100% when every field is set', async () => {
-    await renderPage();
-    expect(screen.getByText('100%')).toBeTruthy();
-    expect(screen.getByText(/7 of 7 fields completed/)).toBeTruthy();
-  });
-
-  it('counts only the populated fields', async () => {
-    // Four of seven set (name, email, timezone, location) → 57%. Asserting the
-    // rounded number rather than the ratio, since that is what a user reads.
-    // @ts-expect-error — narrow shape.
-    mockedFindUnique.mockResolvedValue(completeUser({ image: null, bio: null, phone: null }));
-    await renderPage();
-    expect(screen.getByText('57%')).toBeTruthy();
-    expect(screen.getByText(/4 of 7 fields completed/)).toBeTruthy();
-  });
+  it.each(['pending', 'not_sent'] as const)(
+    'keeps the way to verify an address that is %s',
+    async (status) => {
+      vi.mocked(getVerificationStatus).mockResolvedValue(status);
+      await renderPage();
+      expect(getVerificationStatus).toHaveBeenCalledWith('ada@example.com', true);
+      expect(screen.getByText(`ada@example.com is ${status}`)).toBeInTheDocument();
+    }
+  );
 });

@@ -115,6 +115,58 @@ export async function listMySynths(userId: string): Promise<MySynths> {
   return { own: listed('owned'), want: listed('wishlist') };
 }
 
+/** A synth a user owns, and the app synths to play it on. */
+export interface OwnedSynth {
+  instrumentId: string;
+  name: string;
+  maker: string;
+  /** The app synths that are this very instrument. */
+  itself: string[];
+  /** The ones that are a copy of it, or that it is a copy of: near enough to play in its place. */
+  near: string[];
+}
+
+/**
+ * The synths the caller owns, in their order, each with what plays it (`f-account-look` t-471): `/dashboard`.
+ *
+ * A family's member says which instrument it is, so a Behringer Crave is the CRAVE and not the Mother-32 the databank
+ * files it with. A synth in no family is the one instrument it models.
+ */
+export async function listOwnedSynths(userId: string): Promise<OwnedSynth[]> {
+  const rows = await prisma.ownedInstrument.findMany({
+    where: { userId, kind: 'owned' },
+    orderBy: LIST_ORDER,
+    select: {
+      instrumentId: true,
+      instrument: {
+        select: {
+          name: true,
+          maker: true,
+          familyMembers: { select: { synthId: true }, orderBy: { order: 'asc' } },
+          synths: {
+            select: {
+              synthId: true,
+              synth: { select: { familyMember: { select: { id: true } } } },
+            },
+            orderBy: { synthId: 'asc' },
+          },
+        },
+      },
+    },
+  });
+  return rows.map(({ instrumentId, instrument }) => {
+    const members = instrument.familyMembers.flatMap((m) => m.synthId ?? []);
+    const models = instrument.synths.filter((s) => !members.includes(s.synthId));
+    return {
+      instrumentId,
+      name: instrument.name,
+      maker: instrument.maker,
+      itself: [...members, ...models.filter((s) => !s.synth.familyMember).map((s) => s.synthId)],
+      near: models.filter((s) => s.synth.familyMember).map((s) => s.synthId),
+    };
+  });
+}
+
 /** The position at the end of one of the caller's lists, or a 409 when it is full. */
 async function endOf(tx: Tx, userId: string, kind: OwnedKind): Promise<number> {
   const { _count, _max } = await tx.ownedInstrument.aggregate({

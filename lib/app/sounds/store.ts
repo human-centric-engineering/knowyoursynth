@@ -50,6 +50,7 @@ import {
 import type {
   CreateUserSound,
   SharedSource,
+  SoundVisibility,
   UpdateUserSound,
   UserSoundDetail,
   UserSoundSummary,
@@ -246,6 +247,44 @@ export async function listUserSounds(
     orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
   });
   return (await details(rows, false)).map(toSummary);
+}
+
+/** One of the caller's sounds, as a list of names shows it. */
+export interface UserSoundLine {
+  id: string;
+  synthId: string;
+  name: string;
+  /** The library sound it was copied from, by name. */
+  source: string | null;
+  visibility: SoundVisibility;
+  slug: string | null;
+  unlisted: boolean;
+}
+
+/**
+ * The caller's sounds on every synth, most recently changed first, without their panels (`f-account-look` t-471). For a
+ * page that only names them: {@link listUserSounds} reads and checks every stored panel, which for a few hundred of them
+ * is a lot of work for a list of names.
+ */
+export async function listUserSoundLines(userId: string): Promise<UserSoundLine[]> {
+  const rows = await prisma.userSound.findMany({
+    where: { userId },
+    orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
+    select: {
+      id: true,
+      synthId: true,
+      name: true,
+      sourceName: true,
+      visibility: true,
+      slug: true,
+      unlistedAt: true,
+    },
+  });
+  return rows.map(({ sourceName, unlistedAt, ...row }) => ({
+    ...row,
+    source: sourceName,
+    unlisted: unlistedAt !== null,
+  }));
 }
 
 /**

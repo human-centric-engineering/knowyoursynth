@@ -211,7 +211,8 @@ have a divergence row; Pricing and Apps (`f-prelaunch-site` t-398) are new files
   bench it stands on keeps one shape, so nothing under it moves as synths are chosen or pictures arrive. It can't be
   played yet: that is `f-play-anywhere`.
 - **The page's own parts** are in `components/app/shell/site.css`: `kys-wide` (the column), `kys-band` (the stage across
-  the page) and `kys-site-link`.
+  the page) and `kys-site-link`. A signed-in page puts `kys-full` on its outer element to set its own column: Sunrise's
+  layout has a narrower one round every page.
 - **The waitlist form** on Pricing and Apps is `site-waitlist.tsx`: Sunrise's `<Waitlist>` with the
   site's words (§15) on a `--kys-surface` panel. It renders nothing until `lib/app/waitlist-config.ts`
   is filled. Its thank-you and closed lines end before "Follow along on {channels}": the copy prop
