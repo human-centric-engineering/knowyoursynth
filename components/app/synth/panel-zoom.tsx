@@ -40,6 +40,9 @@ const MIN_FIT_PX = 1100;
  *
  * On a phone or tablet the screen's width would draw it too small to see or work, so there it is drawn at least
  * `--kys-fit-min` wide, or as wide as fills the screen's height if that is less, and is swiped sideways.
+ *
+ * In the player's frame (from 1024 px up) none of that is asked: the room between the header and the deck says the
+ * fitted width (`--kys-panel-w`, from `panel-fit.ts`), and the zoom is times that.
  */
 export function panelFrameStyle(
   view: { w: number; h: number } | null,
@@ -54,9 +57,9 @@ export function panelFrameStyle(
   // sideways. Unset, it is 0 and changes nothing. Its height is `svh`, not the cap's `vh`: on a phone `vh` is the screen
   // with the browser's bars hidden, so a panel that filled it would run under them while they show.
   // With no drawn panel to measure there is no height to fill, so no floor either.
-  if (!aspect) return { width: `calc(${scale} * min(100%, ${cap}))` };
+  if (!aspect) return { width: `calc(${scale} * var(--kys-panel-w, min(100%, ${cap})))` };
   const floor = `min(var(--kys-fit-min, 0px), calc((100svh - var(--kys-fit-chrome, 18vh)) * ${aspect}))`;
-  return { width: `calc(${scale} * max(min(100%, ${cap}), ${floor}))` };
+  return { width: `calc(${scale} * var(--kys-panel-w, max(min(100%, ${cap}), ${floor})))` };
 }
 
 /**
@@ -142,7 +145,7 @@ export function PanelZoom({
       aria-describedby={helpId}
     >
       <PlayerTip name="Zoom" help={ZOOM_HELP}>
-        <span className="kys-setting-name is-droppable-narrow">Zoom</span>
+        <span className="kys-strip-name">Zoom</span>
       </PlayerTip>
       <span id={helpId} className="sr-only">
         {ZOOM_HELP}

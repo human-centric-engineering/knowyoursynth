@@ -29,9 +29,9 @@ describe('panelRailStyle', () => {
 });
 
 describe('panelFrameStyle', () => {
-  it('fits a drawn panel to the scroller, up to 1560 px, with no floor where there is no panel to measure', () => {
+  it('fits a drawn panel to the scroller, up to 1560 px, where the frame has not measured it and there is no panel to', () => {
     expect(panelFrameStyle(null, 1)).toEqual({
-      width: 'calc(1 * min(100%, var(--kys-fit-max, 1560px)))',
+      width: 'calc(1 * var(--kys-panel-w, min(100%, var(--kys-fit-max, 1560px))))',
     });
   });
 
@@ -39,7 +39,7 @@ describe('panelFrameStyle', () => {
     // The height is the screen's less what the page puts above and below the panel; a 4:1 panel is 4 times as wide.
     expect(panelFrameStyle({ w: 4000, h: 1000 }, 1)).toEqual({
       width:
-        'calc(1 * max(min(100%, min(var(--kys-fit-max, 1560px), max(1100px, calc((100vh - var(--kys-fit-chrome, 18vh)) * 4.0000)))), min(var(--kys-fit-min, 0px), calc((100svh - var(--kys-fit-chrome, 18vh)) * 4.0000))))',
+        'calc(1 * var(--kys-panel-w, max(min(100%, min(var(--kys-fit-max, 1560px), max(1100px, calc((100vh - var(--kys-fit-chrome, 18vh)) * 4.0000)))), min(var(--kys-fit-min, 0px), calc((100svh - var(--kys-fit-chrome, 18vh)) * 4.0000)))))',
     });
   });
 
@@ -54,9 +54,11 @@ describe('panelFrameStyle', () => {
   });
 
   it('multiplies the fitted width by the scale', () => {
-    expect(panelFrameStyle(null, 2).width).toBe('calc(2 * min(100%, var(--kys-fit-max, 1560px)))');
+    expect(panelFrameStyle(null, 2).width).toBe(
+      'calc(2 * var(--kys-panel-w, min(100%, var(--kys-fit-max, 1560px))))'
+    );
     expect(panelFrameStyle({ w: 4000, h: 1000 }, 0.9).width).toBe(
-      'calc(0.9 * max(min(100%, min(var(--kys-fit-max, 1560px), max(1100px, calc((100vh - var(--kys-fit-chrome, 18vh)) * 4.0000)))), min(var(--kys-fit-min, 0px), calc((100svh - var(--kys-fit-chrome, 18vh)) * 4.0000))))'
+      'calc(0.9 * var(--kys-panel-w, max(min(100%, min(var(--kys-fit-max, 1560px), max(1100px, calc((100vh - var(--kys-fit-chrome, 18vh)) * 4.0000)))), min(var(--kys-fit-min, 0px), calc((100svh - var(--kys-fit-chrome, 18vh)) * 4.0000)))))'
     );
   });
 });
