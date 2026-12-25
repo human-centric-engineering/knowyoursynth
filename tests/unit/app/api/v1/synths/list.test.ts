@@ -25,7 +25,7 @@ describe('GET /api/v1/synths/list', () => {
     expect(response.status).toBe(200);
     expect(await parseJsonResponse(response)).toEqual({ success: true, data: LIST });
     expect(response.headers.get('ETag')).toBeTruthy();
-    expect(response.headers.get('Cache-Control') ?? 'private').not.toContain('public');
+    expect(response.headers.get('Cache-Control')).toBe('private, no-cache');
   });
 
   it('answers a caller that has it already with a 304', async () => {
