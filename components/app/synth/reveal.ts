@@ -12,6 +12,8 @@ import type { SynthDef } from '@/lib/app/synths/contract';
 
 /** Room left round the controls, in px. */
 const PAD = 24;
+/** The same in the player's frame, where a control has its ring and number round it. */
+const RING_PAD = 44;
 
 export interface Span {
   start: number;
@@ -34,7 +36,8 @@ export function screenBox(
   svg: SVGSVGElement,
   def: SynthDef,
   ids: string[],
-  areas: string[] = []
+  areas: string[] = [],
+  pad = PAD
 ): { x: Span; y: Span } | null {
   const ctm = svg.getScreenCTM?.();
   if (!ctm) return null;
@@ -58,8 +61,8 @@ export function screenBox(
   const xs = points.map((p) => p.x);
   const ys = points.map((p) => p.y);
   return {
-    x: { start: Math.min(...xs) - PAD, end: Math.max(...xs) + PAD },
-    y: { start: Math.min(...ys) - PAD, end: Math.max(...ys) + PAD },
+    x: { start: Math.min(...xs) - pad, end: Math.max(...xs) + pad },
+    y: { start: Math.min(...ys) - pad, end: Math.max(...ys) + pad },
   };
 }
 
@@ -88,3 +91,34 @@ export function revealOnPanel(opts: {
   const dy = revealDelta(box.y, { start: 0, end: sheetTop });
   if (dy) window.scrollBy({ top: dy, behavior: 'smooth' });
 }
+
+/**
+ * Scroll the step's controls into view in the panel's own scroller, both ways: in the player's frame the page does not
+ * scroll, and a panel at its smallest, or zoomed, is bigger than its room (`f-lesson-beside` t-457). Nothing moves where
+ * they are all in view already. Where they do not fit together, the first of them is what is shown.
+ */
+export function revealInScroller(opts: {
+  svg: SVGSVGElement;
+  scroller: HTMLElement;
+  def: SynthDef;
+  ids: string[];
+}): void {
+  const { svg, scroller, def, ids } = opts;
+  const r = scroller.getBoundingClientRect();
+  const room = { w: scroller.clientWidth, h: scroller.clientHeight };
+  const fits = (b: { x: Span; y: Span } | null) =>
+    !!b && b.x.end - b.x.start <= room.w && b.y.end - b.y.start <= room.h;
+  const all = screenBox(svg, def, ids, [], RING_PAD);
+  const box = fits(all) ? all : screenBox(svg, def, ids.slice(0, 1), [], RING_PAD);
+  if (!box) return;
+  const left = revealDelta(box.x, { start: r.left, end: r.left + room.w });
+  const top = revealDelta(box.y, { start: r.top, end: r.top + room.h });
+  if (left || top) scroller.scrollBy({ left, top, behavior: stepMotion() });
+}
+
+/** A smooth scroll, or a jump where the reader has asked for no motion. */
+const stepMotion = (): ScrollBehavior =>
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ? 'instant'
+    : 'smooth';

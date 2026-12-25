@@ -284,7 +284,7 @@ describe('lesson progress', () => {
     expect(progressPuts()).toEqual([]);
     fireEvent.click(walk('Next step'));
     fireEvent.click(walk('Next step'));
-    fireEvent.click(walk('Previous'));
+    fireEvent.click(walk('Back'));
     fireEvent.click(walk('Next step'));
     fireEvent.click(walk('Next step'));
     fireEvent.click(walk('Finish'));

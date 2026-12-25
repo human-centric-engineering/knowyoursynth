@@ -7,14 +7,13 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { INSPECT_DWELL_MS, LessonCard, crossesOver } from '@/components/app/synth/lesson-card';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { LessonCard } from '@/components/app/synth/lesson-card';
 import { faceRoles } from '@/components/app/synth/face-roles';
 import { INK, PAPER } from '@/components/app/panel/parts';
 import { stepBadges } from '@/lib/app/synths/lib/history';
 import {
   badgeStore,
-  focusStore,
   highlightStore,
   lessonAreaStore,
   moveStore,
@@ -46,24 +45,27 @@ beforeEach(() => {
 function setup() {
   const onSide = vi.fn();
   render(
-    <LessonCard
-      def={def}
-      preset={null}
-      step={null}
-      onStep={vi.fn()}
-      section="inspector"
-      onClose={vi.fn()}
-      side="right"
-      onSide={onSide}
-      inspector={null}
-    />
+    <div className="kys-room" data-testid="room">
+      <LessonCard
+        def={def}
+        preset={null}
+        step={null}
+        onStep={vi.fn()}
+        section="inspector"
+        onClose={vi.fn()}
+        side="right"
+        onSide={onSide}
+        inspector={null}
+      />
+    </div>
   );
+  const room = screen.getByTestId('room');
   const card = screen.getByTestId('lesson-card');
   // happy-dom lays nothing out: the docked card is 400 wide at (960, 300).
   card.getBoundingClientRect = () => new DOMRect(960, 300, 400, 500);
   const head = screen.getByRole('heading', { name: 'What is under the pointer' }).closest('header');
   if (!head) throw new Error('no header');
-  return { card, head, onSide };
+  return { card, head, onSide, room };
 }
 
 const drag = (el: Element, from: [number, number], to: [number, number]) => {
@@ -114,15 +116,32 @@ describe('LessonCard dragging', () => {
     expect(card).not.toHaveAttribute('data-detached');
   });
 
-  it('docks again on the other side from ⇆', () => {
-    const { card, head, onSide } = setup();
-    drag(head, [1000, 320], [300, 120]);
+  it('stays docked for a press on its header that slips a little', () => {
+    const { card, head } = setup();
+    drag(head, [1000, 320], [1002, 322]);
+    expect(card).not.toHaveAttribute('data-detached');
+  });
 
+  it('changes side from ⇆ while it is docked', () => {
+    const { card, onSide } = setup();
     fireEvent.click(screen.getByRole('button', { name: 'Move the card to the left' }));
-
     expect(onSide).toHaveBeenCalledTimes(1);
     expect(card).not.toHaveAttribute('data-detached');
+  });
+
+  it('goes back beside the panel, on the side it was, once it has been lifted off (t-457)', () => {
+    const { card, head, onSide } = setup();
+    drag(head, [1000, 320], [300, 120]);
+    // Lifted off, it is at no side to change.
+    expect(screen.queryByRole('button', { name: /^Move the card to the/ })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Put the card back beside the panel' }));
+
+    expect(onSide).not.toHaveBeenCalled();
+    expect(card).toHaveAttribute('data-side', 'right');
+    expect(card).not.toHaveAttribute('data-detached');
     expect(card.style.left).toBe('');
+    expect(card.style.top).toBe('');
   });
 });
 
@@ -180,12 +199,78 @@ describe('LessonCard sizing (t-203)', () => {
     expect(card.style.left).toBe(`${1200 - 400 - 8}px`);
   });
 
-  it('keeps its size when docked again by ⇆', () => {
+  it('stays docked for a press on the grip that does not move', () => {
     const { card } = setup();
-    size(grip(), [1355, 795], [1305, 745]);
-    fireEvent.click(screen.getByRole('button', { name: 'Move the card to the left' }));
+    fireEvent.pointerDown(grip(), { pointerId: 2, button: 0, clientX: 1355, clientY: 795 });
+    fireEvent.pointerUp(grip(), { pointerId: 2, clientX: 1355, clientY: 795 });
     expect(card).not.toHaveAttribute('data-detached');
-    expect(card.style.width).toBe('350px');
+  });
+
+  it("gives its width to the panel's room when docked again, and stands as tall as the room (t-457)", () => {
+    const { card, room } = setup();
+    size(grip(), [1355, 795], [1305, 745]);
+    fireEvent.click(screen.getByRole('button', { name: 'Put the card back beside the panel' }));
+    expect(card).not.toHaveAttribute('data-detached');
+    expect(card.style.width).toBe('');
+    expect(card.style.height).toBe('');
+    expect(room.style.getPropertyValue('--kys-card-set')).toBe('350px');
+    cleanup();
+    expect(room.style.getPropertyValue('--kys-card-set')).toBe('');
+  });
+});
+
+describe('LessonCard text longer than the card', () => {
+  const preset = defaultPatchSound(def);
+  const card = (step: number) => (
+    <LessonCard
+      def={def}
+      preset={preset}
+      step={step}
+      onStep={vi.fn()}
+      section="build"
+      onClose={vi.fn()}
+      side="right"
+      onSide={vi.fn()}
+      inspector={null}
+    />
+  );
+  const body = () => {
+    const el = document.querySelector<HTMLElement>('.kys-card-body');
+    if (!el) throw new Error('no body');
+    return el;
+  };
+  /** happy-dom lays nothing out: the text is `text` px tall in a body of 200. */
+  const tall = (text: number) => {
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(text);
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(200);
+  };
+  afterEach(() => vi.restoreAllMocks());
+
+  it('shows there is more until its end is reached, and takes focus to be scrolled by the keyboard', () => {
+    tall(500);
+    render(card(0));
+    expect(body()).toHaveAttribute('data-more');
+    expect(body()).toHaveAttribute('tabindex', '0');
+    body().scrollTop = 300;
+    fireEvent.scroll(body());
+    expect(body()).not.toHaveAttribute('data-more');
+    expect(body()).toHaveAttribute('tabindex', '0');
+  });
+
+  it('is no stop for the keyboard where it all fits', () => {
+    tall(200);
+    render(card(0));
+    expect(body()).not.toHaveAttribute('data-more');
+    expect(body()).not.toHaveAttribute('tabindex');
+  });
+
+  it('starts each step from its top', () => {
+    tall(500);
+    const { rerender } = render(card(0));
+    body().scrollTop = 300;
+    rerender(card(1));
+    expect(body().scrollTop).toBe(0);
+    expect(body()).toHaveAttribute('data-more');
   });
 });
 
@@ -379,7 +464,7 @@ describe('LessonCard step 0', () => {
     expect(el.textContent).toContain(startStep(def).why);
     // The whole panel is the Default patch: no ①②③, where the finished sound would number its tweaks.
     expect(badgeStore.get()).toEqual([]);
-    expect(screen.getByRole('button', { name: 'Previous lesson step' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Back to the previous lesson step' })).toBeDisabled();
     fireEvent.click(screen.getByRole('button', { name: 'Next lesson step' }));
     expect(onStep).toHaveBeenLastCalledWith(0, 'next');
   });
@@ -390,7 +475,7 @@ describe('LessonCard step 0', () => {
     expect(onStep).toHaveBeenLastCalledWith(START_STEP);
     cleanup();
     const at1 = card(sound, 0);
-    fireEvent.click(screen.getByRole('button', { name: 'Previous lesson step' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Back to the previous lesson step' }));
     expect(at1.onStep).toHaveBeenLastCalledWith(START_STEP);
   });
 
@@ -418,7 +503,7 @@ describe('LessonCard step 0', () => {
     expect(onStep).toHaveBeenLastCalledWith(0);
     cleanup();
     card(defaultPatchSound(def), 0);
-    expect(screen.getByRole('button', { name: 'Previous lesson step' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Back to the previous lesson step' })).toBeDisabled();
   });
 });
 
@@ -502,7 +587,7 @@ describe('LessonCard videos and links', () => {
   });
 });
 
-describe("LessonCard beside the step's sections (t-297)", () => {
+describe("LessonCard and the step's sections", () => {
   const ids = ['mix.osc1', 'filter.cutoff'];
   const sound = (d: SynthDef, set: Record<string, number>): Preset => ({
     ...defaultPatchSound(d),
@@ -525,44 +610,7 @@ describe("LessonCard beside the step's sections (t-297)", () => {
     ];
   };
 
-  // The panel's lit sections, as `LessonAreaLayer` draws them, at the given screen spans (happy-dom lays nothing out).
-  let drawn: HTMLElement[] = [];
-  const panelAt = (...spans: [number, number][]) => {
-    const made = spans.map(([left, right]) => {
-      const el = document.createElement('div');
-      el.setAttribute('data-lesson-area', 'x');
-      el.getBoundingClientRect = () => new DOMRect(left, 200, right - left, 300);
-      document.body.appendChild(el);
-      return el;
-    });
-    drawn.push(...made);
-    return made;
-  };
-
-  // What each ResizeObserver watches, and a way to fire it: happy-dom lays nothing out, so nothing resizes on its own.
-  let observed: { els: Element[]; fire: () => void }[] = [];
-  beforeEach(() => {
-    observed = [];
-    vi.stubGlobal(
-      'ResizeObserver',
-      class {
-        els: Element[] = [];
-        constructor(cb: () => void) {
-          observed.push({ els: this.els, fire: cb });
-        }
-        observe(el: Element) {
-          this.els.push(el);
-        }
-        unobserve() {}
-        disconnect() {}
-      }
-    );
-  });
-
   afterEach(() => {
-    vi.unstubAllGlobals();
-    drawn.forEach((el) => el.remove());
-    drawn = [];
     cleanup();
     act(() => lessonAreaStore.set([]));
   });
@@ -571,7 +619,6 @@ describe("LessonCard beside the step's sections (t-297)", () => {
     props: { d?: SynthDef; set?: Record<string, number>; section?: 'build' | 'inspector' } = {}
   ) {
     const d = props.d ?? def;
-    const onSide = vi.fn();
     const view = render(
       <LessonCard
         def={d}
@@ -581,15 +628,11 @@ describe("LessonCard beside the step's sections (t-297)", () => {
         section={props.section ?? 'build'}
         onClose={vi.fn()}
         side="right"
-        onSide={onSide}
+        onSide={vi.fn()}
         inspector={null}
       />
     );
-    const card = screen.getByTestId('lesson-card');
-    Object.defineProperty(card, 'offsetWidth', { configurable: true, value: 400 });
-    // Docked at the height the sections are drawn at (happy-dom lays nothing out), so they are level with it.
-    card.getBoundingClientRect = () => new DOMRect(960, 300, 400, 500);
-    return { card, onSide, view };
+    return { view };
   }
 
   it("lights the sections the step's moves are in, and lets them go when the card closes", () => {
@@ -602,132 +645,12 @@ describe("LessonCard beside the step's sections (t-297)", () => {
     expect(lessonAreaStore.get()).toEqual([]);
   });
 
-  it('stands beside the sections on the side with more room', async () => {
-    panelAt([100, 300], [250, 500]);
-    const { card } = open();
-    await waitFor(() => expect(card.style.left).toBe(`${500 + 16}px`));
-    expect(card).toHaveAttribute('data-beside');
-    expect(card).not.toHaveAttribute('data-detached');
-  });
-
-  it('stands to their left when the room is that side', async () => {
-    panelAt([900, 1300]);
-    const { card } = open();
-    await waitFor(() => expect(card.style.left).toBe(`${900 - 16 - 400}px`));
-  });
-
-  it('keeps to the far edge when it fits beside them on neither side', async () => {
-    panelAt([200, 1200]);
-    const { card } = open();
-    await waitFor(() => expect(card.style.left).toBe(`${1400 - 400 - 16}px`));
-  });
-
-  it('docks from ⇆ on the side away from the sections, and stays docked', async () => {
-    panelAt([900, 1300]);
-    const { card, onSide } = open();
-    await waitFor(() => expect(card.style.left).toBe('484px'));
-
-    fireEvent.click(screen.getByRole('button', { name: 'Move the card to the left' }));
-
-    expect(onSide).toHaveBeenCalledTimes(1);
-    expect(card).not.toHaveAttribute('data-beside');
-    expect(card.style.left).toBe('');
-  });
-
-  it('docks on its own side with ⇆ when the sections are on the other half', async () => {
-    // The card stands just right of the screen's middle, but the sections are on the left half: it docks right.
-    panelAt([100, 500]);
-    const { card, onSide } = open();
-    await waitFor(() => expect(card.style.left).toBe('516px'));
-
-    fireEvent.click(screen.getByRole('button', { name: 'Move the card to the right' }));
-
-    expect(onSide).not.toHaveBeenCalled();
-    expect(card).not.toHaveAttribute('data-beside');
-  });
-
-  it('stands beside nothing while the panel is turned away for the routing view', async () => {
-    const away = document.createElement('div');
-    away.className = 'kys-panel-scroller is-away';
-    document.body.appendChild(away);
-    drawn.push(away);
-    const [area] = panelAt([100, 500]);
-    away.appendChild(area);
-    const { card } = open();
-    await new Promise((r) => requestAnimationFrame(r));
-    expect(card).not.toHaveAttribute('data-beside');
-  });
-
-  it("does not re-measure for a scroll of the card's own text", async () => {
-    const [area] = panelAt([100, 500]);
-    const { card } = open();
-    await waitFor(() => expect(card.style.left).toBe('516px'));
-
-    area.getBoundingClientRect = () => new DOMRect(200, 200, 400, 300);
-    const body = card.querySelector('.kys-card-body');
-    if (!body) throw new Error('no card body');
-    fireEvent.scroll(body);
-    await new Promise((r) => requestAnimationFrame(r));
-    expect(card.style.left).toBe('516px');
-
-    fireEvent.scroll(window);
-    await waitFor(() => expect(card.style.left).toBe('616px'));
-  });
-
-  it('follows the sections when the window or the panel changes size', async () => {
-    const frame = document.createElement('div');
-    frame.setAttribute('data-testid', 'panel-frame');
-    document.body.appendChild(frame);
-    drawn.push(frame);
-    const [area] = panelAt([100, 500]);
-    const { card } = open();
-    await waitFor(() => expect(card.style.left).toBe('516px'));
-
-    area.getBoundingClientRect = () => new DOMRect(200, 200, 400, 300);
-    fireEvent(window, new Event('resize'));
-    await waitFor(() => expect(card.style.left).toBe('616px'));
-  });
-
-  it('keeps on screen when the sections are scrolled off it', async () => {
-    panelAt([-900, -500]);
-    const { card } = open();
-    await waitFor(() => expect(card.style.left).toBe('8px'));
-  });
-
-  it('docks as before when no sections are drawn, or the step moves nothing on the panel', async () => {
-    const { card } = open();
-    await new Promise((r) => requestAnimationFrame(r));
-    expect(card).not.toHaveAttribute('data-beside');
-    expect(card.style.left).toBe('');
-    cleanup();
-
-    open({ set: { 'not.a.control': 1 } });
-    expect(lessonAreaStore.get()).toEqual([]);
-  });
-
-  it('stays where it is dragged to', async () => {
-    panelAt([100, 500]);
-    const { card } = open();
-    await waitFor(() => expect(card.style.left).toBe('516px'));
-    card.getBoundingClientRect = () => new DOMRect(516, 300, 400, 500);
-    const head = card.querySelector('header');
-    if (!head) throw new Error('no header');
-
-    drag(head, [600, 320], [300, 120]);
-
-    expect(card).toHaveAttribute('data-detached');
-    expect(card).not.toHaveAttribute('data-beside');
-    expect(card.style.left).toBe('216px');
-    // The sections stay lit; the card just no longer stands beside them.
-    expect(lessonAreaStore.get()).toEqual(areasOf(def, ids));
-  });
-
   it('lights nothing for the inspector', () => {
     open({ section: 'inspector' });
     expect(lessonAreaStore.get()).toEqual([]);
   });
 
-  it('lights the sections and stands beside them on every synth, not just the Model D (t-298)', async () => {
+  it('lights the sections on every synth, not just the Model D (t-298)', () => {
     // The Grandmother as the page draws it: its compact layout, sections moved and split.
     const long = getSynthDef('grandmother');
     if (!long) throw new Error('grandmother is not registered');
@@ -735,14 +658,11 @@ describe("LessonCard beside the step's sections (t-297)", () => {
     expect(other).not.toBe(long);
     const c = other.controls.find((x) => areaOf(other, x));
     if (!c) throw new Error('grandmother has no control in an area');
-    panelAt([100, 500]);
-    const { card } = open({ d: other, set: { [c.id]: 5 } });
+    open({ d: other, set: { [c.id]: 5 } });
     expect(lessonAreaStore.get()).toEqual(areasOf(other, [c.id]));
-    await waitFor(() => expect(card.style.left).toBe('516px'));
-    expect(card).toHaveAttribute('data-beside');
   });
 
-  it("lights every section a patchbay step's cables run between, and keeps to the far edge when they span the panel", async () => {
+  it("lights every section a patchbay step's cables run between", () => {
     const d = getSynthDef('system-55');
     if (!d) throw new Error('system-55 is not registered');
     // An output and an input in different sections of the case: the cable crosses the panel.
@@ -761,8 +681,6 @@ describe("LessonCard beside the step's sections (t-297)", () => {
       name: 'Across',
       steps: [{ title: 'Patch it', module: 'mixer', why: 'Why.', cables: [[from.id, into.id]] }],
     };
-    // The two sections as drawn, far apart: no room for the card either side of them, and more to the right.
-    panelAt([40, 300], [1000, 1300]);
     render(
       <LessonCard
         def={d}
@@ -776,348 +694,6 @@ describe("LessonCard beside the step's sections (t-297)", () => {
         inspector={null}
       />
     );
-    const card = screen.getByTestId('lesson-card');
-    Object.defineProperty(card, 'offsetWidth', { configurable: true, value: 400 });
-    card.getBoundingClientRect = () => new DOMRect(960, 300, 400, 500);
-
     expect([...lessonAreaStore.get()].sort()).toEqual([fromArea.id, intoArea.id].sort());
-    await waitFor(() => expect(card.style.left).toBe(`${1400 - 400 - 16}px`));
-  });
-
-  it("stands beside the pieces in its own height, not a section's piece in another row", async () => {
-    // A modular layout puts a section's pieces in different rows: one in the card's height at the left, one in the row
-    // above it at the right, which would leave no room either side if both counted.
-    const [inRow, above] = panelAt([100, 500], [900, 1300]);
-    inRow.getBoundingClientRect = () => new DOMRect(100, 400, 400, 200);
-    above.getBoundingClientRect = () => new DOMRect(900, 50, 400, 200);
-    const { card } = open();
-    await waitFor(() => expect(card.style.left).toBe('516px'));
-  });
-
-  it('docks when none of the lit pieces are level with it, and moves beside them once it grows into their row', async () => {
-    const [area] = panelAt([100, 500]);
-    area.getBoundingClientRect = () => new DOMRect(100, 50, 400, 200);
-    const { card } = open();
-    await new Promise((r) => requestAnimationFrame(r));
-    expect(card).not.toHaveAttribute('data-beside');
-    expect(card.style.left).toBe('');
-
-    // A longer step's text grows the docked card up into the row above: the card's own size is watched.
-    card.getBoundingClientRect = () => new DOMRect(960, 100, 400, 700);
-    const watched = observed.find((o) => o.els.includes(card));
-    if (!watched) throw new Error('the card is not watched for its size');
-    act(() => watched.fire());
-    await waitFor(() => expect(card.style.left).toBe('516px'));
-  });
-
-  it('moves beside them when the Sound Design drawer lifts it into their row, unresized', async () => {
-    const page = document.createElement('div');
-    page.className = 'kys-synth';
-    document.body.appendChild(page);
-    drawn.push(page);
-    const [area] = panelAt([100, 500]);
-    area.getBoundingClientRect = () => new DOMRect(100, 50, 400, 200);
-    const d = def;
-    render(
-      <LessonCard
-        def={d}
-        preset={sound(d, Object.fromEntries(ids.map((id) => [id, 5])))}
-        step={0}
-        onStep={vi.fn()}
-        section="build"
-        onClose={vi.fn()}
-        side="right"
-        onSide={vi.fn()}
-        inspector={null}
-      />,
-      { container: page }
-    );
-    const card = screen.getByTestId('lesson-card');
-    Object.defineProperty(card, 'offsetWidth', { configurable: true, value: 400 });
-    card.getBoundingClientRect = () => new DOMRect(960, 300, 400, 500);
-    await new Promise((r) => requestAnimationFrame(r));
-    expect(card).not.toHaveAttribute('data-beside');
-
-    // The page writes the drawer's height on its root, and the card, standing on it, rises into the row above.
-    card.getBoundingClientRect = () => new DOMRect(960, 100, 400, 500);
-    page.style.setProperty('--kys-strip-h', '200px');
-    await waitFor(() => expect(card.style.left).toBe('516px'));
-  });
-});
-
-describe('crossesOver (t-369)', () => {
-  // A docked card 400 wide on the right of a 1400 screen; its mirror image is at 40..440.
-  const card = { left: 960, top: 300, right: 1360, bottom: 800 };
-  const box = (left: number, right: number, top = 400, bottom = 600) => ({
-    left,
-    top,
-    right,
-    bottom,
-  });
-
-  it('stays when it is over none of the targets, though they are close by on the other side', () => {
-    expect(crossesOver(card, [box(100, 300)], 1400)).toBe(false);
-    expect(crossesOver(card, [], 1400)).toBe(false);
-  });
-
-  it('crosses when it is over a target and would be over less of it on the other side', () => {
-    expect(crossesOver(card, [box(1000, 1200)], 1400)).toBe(true);
-    expect(crossesOver(card, [box(500, 1100)], 1400)).toBe(true);
-  });
-
-  it('counts a target within the gap as under it', () => {
-    expect(crossesOver(card, [box(900, 950)], 1400)).toBe(true);
-  });
-
-  it('stays when it would be over as much or more on the other side', () => {
-    expect(crossesOver(card, [box(0, 1400)], 1400)).toBe(false);
-    expect(crossesOver(card, [box(1300, 1400), box(0, 400)], 1400)).toBe(false);
-  });
-
-  it('counts only what is level with it', () => {
-    expect(crossesOver(card, [box(1000, 1200, 0, 200)], 1400)).toBe(false);
-  });
-});
-
-describe('LessonCard as the Inspector keeps off what it explains (t-369)', () => {
-  let targets: HTMLElement[] = [];
-  // What `InspectTargetLayer` draws, at a screen span level with the card (happy-dom lays nothing out).
-  const inspected = (left: number, right: number) => {
-    const el = document.createElement('div');
-    el.setAttribute('data-inspect-target', '');
-    el.getBoundingClientRect = () => new DOMRect(left, 400, right - left, 200);
-    document.body.appendChild(el);
-    targets.push(el);
-    return el;
-  };
-  const look = (id = 'filter.cutoff') =>
-    act(() => focusStore.set({ kind: 'control', id, x: 0, y: 0, tip: true }));
-  const wait = (ms = INSPECT_DWELL_MS) => {
-    act(() => {
-      vi.advanceTimersByTime(ms);
-    });
-  };
-
-  beforeEach(() => {
-    vi.useFakeTimers();
-  });
-  afterEach(() => {
-    act(() => focusStore.set(null));
-    targets.forEach((el) => el.remove());
-    targets = [];
-    cleanup();
-    vi.useRealTimers();
-  });
-
-  function open(section: 'inspector' | 'build' = 'inspector') {
-    const onSide = vi.fn();
-    const ui = (section: 'inspector' | 'build', rightTaken = false) => (
-      <LessonCard
-        def={def}
-        preset={null}
-        step={null}
-        onStep={vi.fn()}
-        section={section}
-        onClose={vi.fn()}
-        side="right"
-        rightTaken={rightTaken}
-        onSide={onSide}
-        inspector={<p>inspector</p>}
-      />
-    );
-    const { rerender } = render(ui(section));
-    const show = (next: 'inspector' | 'build') => rerender(ui(next));
-    const take = (taken: boolean) => rerender(ui(section, taken));
-    const card = screen.getByTestId('lesson-card');
-    // Docked 400 wide, on whichever side it is shown on.
-    card.getBoundingClientRect = () =>
-      card.getAttribute('data-side') === 'left'
-        ? new DOMRect(40, 300, 400, 500)
-        : new DOMRect(960, 300, 400, 500);
-    return { card, onSide, show, take };
-  }
-
-  it('crosses to the other side once the section under it has been looked at a moment', () => {
-    const { card } = open();
-    inspected(1000, 1200);
-    look();
-    wait(INSPECT_DWELL_MS - 1);
-    expect(card).toHaveAttribute('data-side', 'right');
-    wait(1);
-    expect(card).toHaveAttribute('data-side', 'left');
-  });
-
-  it('docks on the left while the tutor has the right, whatever it is over, and goes back after', () => {
-    const { card, onSide, take } = open();
-    take(true);
-    expect(card).toHaveAttribute('data-side', 'left');
-    inspected(100, 300);
-    look();
-    wait();
-    expect(card).toHaveAttribute('data-side', 'left');
-    const move = screen.getByRole('button', { name: 'Move the card to the left' });
-    expect(move).toHaveAttribute('aria-disabled', 'true');
-    fireEvent.click(move);
-    expect(onSide).not.toHaveBeenCalled();
-
-    take(false);
-    expect(card).toHaveAttribute('data-side', 'right');
-  });
-
-  it('stays where it is for a section it is not over, and does not come back when the next one is clear', () => {
-    const { card } = open();
-    const far = inspected(100, 300);
-    look();
-    wait();
-    expect(card).toHaveAttribute('data-side', 'right');
-
-    far.getBoundingClientRect = () => new DOMRect(1000, 400, 200, 200);
-    look('filter.emphasis');
-    wait();
-    expect(card).toHaveAttribute('data-side', 'left');
-
-    far.getBoundingClientRect = () => new DOMRect(500, 400, 200, 200);
-    look('filter.cutoff');
-    wait();
-    expect(card).toHaveAttribute('data-side', 'left');
-  });
-
-  it('does not move for a subject the pointer only passes over', () => {
-    const { card } = open();
-    inspected(1000, 1200);
-    look();
-    wait(INSPECT_DWELL_MS / 2);
-    act(() => focusStore.set(null));
-    wait(INSPECT_DWELL_MS * 2);
-    expect(card).toHaveAttribute('data-side', 'right');
-  });
-
-  it('does not move while the pointer is on the card', () => {
-    const { card } = open();
-    inspected(1000, 1200);
-    fireEvent.pointerEnter(card);
-    look();
-    wait();
-    expect(card).toHaveAttribute('data-side', 'right');
-
-    fireEvent.pointerLeave(card);
-    look('filter.emphasis');
-    wait();
-    expect(card).toHaveAttribute('data-side', 'left');
-  });
-
-  it('checks again once the pointer leaves the card, for the same subject', () => {
-    const { card } = open();
-    inspected(1000, 1200);
-    fireEvent.pointerEnter(card);
-    look();
-    wait();
-    expect(card).toHaveAttribute('data-side', 'right');
-
-    fireEvent.pointerLeave(card);
-    wait(INSPECT_DWELL_MS - 1);
-    expect(card).toHaveAttribute('data-side', 'right');
-    wait(1);
-    expect(card).toHaveAttribute('data-side', 'left');
-  });
-
-  it('goes back to its own side for another section, and is not crossed on coming back', () => {
-    const { card, show } = open();
-    const target = inspected(1000, 1200);
-    look();
-    wait();
-    expect(card).toHaveAttribute('data-side', 'left');
-
-    show('build');
-    expect(card).toHaveAttribute('data-side', 'right');
-
-    target.getBoundingClientRect = () => new DOMRect(500, 400, 200, 200);
-    show('inspector');
-    wait();
-    expect(card).toHaveAttribute('data-side', 'right');
-  });
-
-  it('does not move for a cable being dragged over a jack', () => {
-    const { card } = open();
-    inspected(1000, 1200);
-    act(() =>
-      focusStore.set({
-        kind: 'cable',
-        id: 'vco.out>vcf.in',
-        from: 'vco.out',
-        to: 'vcf.in',
-        x: 0,
-        y: 0,
-        tip: true,
-        prospect: true,
-      })
-    );
-    wait(INSPECT_DWELL_MS * 2);
-    expect(card).toHaveAttribute('data-side', 'right');
-  });
-
-  it('docks from ⇆ on the side it was not crossed to, and then stays there', () => {
-    const { card, onSide } = open();
-    inspected(1000, 1200);
-    look();
-    wait();
-    expect(card).toHaveAttribute('data-side', 'left');
-
-    fireEvent.click(screen.getByRole('button', { name: 'Move the card to the right' }));
-    expect(onSide).not.toHaveBeenCalled();
-    expect(card).toHaveAttribute('data-side', 'right');
-
-    look('filter.emphasis');
-    wait();
-    expect(card).toHaveAttribute('data-side', 'right');
-  });
-
-  it('stays where it is dragged to', () => {
-    const { card } = open();
-    const head = card.querySelector('header');
-    if (!head) throw new Error('no header');
-    fireEvent.pointerDown(head, { pointerId: 1, button: 0, clientX: 1000, clientY: 320 });
-    fireEvent.pointerMove(head, { pointerId: 1, clientX: 1010, clientY: 330 });
-    fireEvent.pointerUp(head, { pointerId: 1, clientX: 1010, clientY: 330 });
-    inspected(1000, 1200);
-    look();
-    wait();
-    expect(card).toHaveAttribute('data-side', 'right');
-    expect(card).toHaveAttribute('data-detached');
-  });
-
-  it('measures again when the window changes size', () => {
-    const { card } = open();
-    const t = inspected(100, 300);
-    look();
-    wait();
-    expect(card).toHaveAttribute('data-side', 'right');
-
-    t.getBoundingClientRect = () => new DOMRect(1000, 400, 200, 200);
-    act(() => {
-      window.dispatchEvent(new Event('resize'));
-    });
-    wait();
-    expect(card).toHaveAttribute('data-side', 'left');
-  });
-
-  it('ignores what is drawn on a panel turned away for the routing view', () => {
-    const { card } = open();
-    const away = document.createElement('div');
-    away.className = 'is-away';
-    document.body.appendChild(away);
-    targets.push(away);
-    away.appendChild(inspected(1000, 1200));
-    look();
-    wait();
-    expect(card).toHaveAttribute('data-side', 'right');
-  });
-
-  it('leaves the lesson where it is docked', () => {
-    const { card } = open('build');
-    inspected(1000, 1200);
-    look();
-    wait();
-    expect(card).toHaveAttribute('data-side', 'right');
   });
 });

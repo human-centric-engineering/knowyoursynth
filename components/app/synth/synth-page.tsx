@@ -214,7 +214,7 @@ import {
 } from '@/components/app/synth/rotate-prompt';
 import { PhonePlayer, PhonePlayerSkeleton } from '@/components/app/phone-player/phone-player';
 import { usePhoneView } from '@/components/app/phone-player/view-choice';
-import { revealOnPanel } from '@/components/app/synth/reveal';
+import { revealInScroller, revealOnPanel } from '@/components/app/synth/reveal';
 import { BottomSheet, HALF_HEIGHT, type SheetSnap } from '@/components/app/ui/bottom-sheet';
 import { KeptSlot, useKeptNode } from '@/components/app/ui/kept';
 import { Lineage } from '@/components/app/synth/lineage';
@@ -1097,16 +1097,16 @@ function Synth({
     );
   };
   useEffect(() => {
-    // From `lg` up, with a pointer or a touch screen: the lesson card is over the panel either way, and a press
-    // elsewhere puts it away.
+    // From `lg` up: a press elsewhere puts the strip away.
     if (!designOpen || small) return undefined;
     // It goes as the press ends: the panel takes the strip's room, and would leave what is being pressed behind.
     let pressing: (() => void) | null = null;
     const onDown = (e: PointerEvent) => {
       const t = e.target;
       if (!(t instanceof Element)) return;
-      // The strip handles its own presses (its tab, its head, its chapters), and the lesson card is the lesson's.
-      if (t.closest('.kys-design, .kys-card')) return;
+      // The strip handles its own presses (its tab, its head, its chapters), the lesson card is the lesson's, and what
+      // stands in the strip's head (Unplug all cables, a view's legend) is pressed there.
+      if (t.closest('.kys-design, .kys-card, .kys-strip-tools')) return;
       // Once a chapter is chosen the lesson is being followed, and putting the drawer away takes its card with it
       // (t-205): then only its tab or its head does, whatever is pressed meanwhile (the keys, Play, a dialog over the
       // page). Before, a press anywhere else is other work, and puts it away.
@@ -3031,6 +3031,34 @@ function Synth({
     });
   }, [small, sheet, dockSnap, def, scrollerRef]);
 
+  // In the frame the panel has a room of its own, which it is bigger than when it is at its smallest or zoomed: what the
+  // step asks for is brought into view in it as the lesson opens, on each step, as each move is made, and when its line
+  // of the card is pointed at (`f-lesson-beside` t-457).
+  const showOnPanel = useCallback(
+    (ids: string[]) => {
+      const svg = frameRef.current?.querySelector('svg');
+      const scroller = scrollerRef.current;
+      if (svg && scroller && ids.length) revealInScroller({ svg, scroller, def, ids });
+    },
+    [def, scrollerRef]
+  );
+  const onLesson = !small && (designOpen || card === 'build');
+  useEffect(() => {
+    if (!onLesson || !litKey) return undefined;
+    // Two frames on, once the panel has been fitted to the room the card leaves it.
+    let t = requestAnimationFrame(() => {
+      t = requestAnimationFrame(() => showOnPanel(litKey.split('|')));
+    });
+    return () => cancelAnimationFrame(t);
+  }, [onLesson, litKey, card, showOnPanel]);
+  useEffect(() => {
+    if (!onLesson) return undefined;
+    return moveStore.subscribe(() => {
+      const m = moveStore.get();
+      if (m) showOnPanel(m.ids);
+    });
+  }, [onLesson, showOnPanel]);
+
   // Each stop of the tutor's walkthrough is brought into the part of the panel the tutor leaves clear: above its docked
   // sheet below `lg`; from `lg` up, left of its drawer and above the dock. A panel that fits the page has nothing to
   // scroll, so it is lent as much room on its right (`guideRoomRef`) as the drawer covers.
@@ -3121,7 +3149,7 @@ function Synth({
   // The room the panel stands in from `lg` up, which says how big it is drawn (`panel-fit.ts`).
   const faceShape = faceView(def);
   const faceMin = smallestPanel(faceShape, def.controls.length);
-  const roomRef = useFitPanel(faceShape, faceMin, !small, phoneView.shown);
+  const roomRef = useFitPanel(faceShape, faceMin, !small, phoneView.shown, scale);
   const roomStyle: CSSProperties &
     Record<'--kys-panel-shape' | '--kys-panel-min' | '--kys-panel-scale', string> = {
     '--kys-panel-shape': (faceShape ? faceShape.w / faceShape.h : 3).toFixed(4),
@@ -3887,6 +3915,24 @@ function Synth({
       )}
     </>
   );
+  // The lesson's strip is up in the frame: it is the top of the deck, over the foot the stage has otherwise.
+  const stripUp = !small && designOpen;
+  // Unplugging everything is the panel's own: a key in its colours under the rail's right end, as a floating part of the
+  // synth. A pin matrix's are pins.
+  const unplugKey = sess.cables.length > 0 && (
+    <div
+      className="kys-panel-under mx-auto"
+      style={stripUp ? { ...railStyle, width: 'auto', maxWidth: 'none' } : railStyle}
+    >
+      <button
+        type="button"
+        className={`kys-panel-key ${view.outline ? 'is-outline' : ''} ${lightFace ? 'is-light' : ''}`}
+        onClick={unplugAll}
+      >
+        {synthDef.matrix ? 'Remove all pins' : 'Unplug all cables'}
+      </button>
+    </div>
+  );
   // A tap on a control's name in the phone player: the Inspector on it, as a tap on the panel opens it.
   const inspectControl = (id: string) => {
     focusStore.set({ kind: 'control', id, x: 0, y: 0, tip: false });
@@ -4045,6 +4091,7 @@ function Synth({
                   className="kys-player-stage"
                   data-left={(!small && soundsOpen) || undefined}
                   data-right={(!small && tutorOpen) || undefined}
+                  data-lesson={(!small && designOpen) || undefined}
                 >
                   {/* Under 1024 px and on a phone's full panel, the row over the panel: the synth, its versions, one line on
               what it is, and About. */}
@@ -4235,6 +4282,7 @@ function Synth({
                                     engine.send({ type: 'press', name });
                                   }}
                                   design={detail.synth.design}
+                                  boxRings={!small}
                                 />
                                 {guide && !small && (
                                   <div
@@ -4305,24 +4353,32 @@ function Synth({
                               className="kys-rail-find"
                             />
                           </div>
-                          {/* Unplugging everything is the panel's own: a key in its colours under the rail's right end, as a
-                floating part of the synth. A pin matrix's are pins. */}
-                          {sess.cables.length > 0 && (
-                            <div className="kys-panel-under mx-auto" style={railStyle}>
-                              <button
-                                type="button"
-                                className={`kys-panel-key ${view.outline ? 'is-outline' : ''} ${lightFace ? 'is-light' : ''}`}
-                                onClick={unplugAll}
-                              >
-                                {synthDef.matrix ? 'Remove all pins' : 'Unplug all cables'}
-                              </button>
-                            </div>
-                          )}
+                          {!stripUp && unplugKey}
                         </div>
                       </div>
                     </ViewTransition>
-                    {!small && !blankMember && (
+                    {!small && !blankMember && !stripUp && (
                       <div className="kys-stage-legend empty:hidden">{lookNotes}</div>
+                    )}
+                    {/* The lesson, or the inspector: beside the panel, which takes the room it leaves. */}
+                    {!small && card && (
+                      <LessonCard
+                        def={def}
+                        preset={shown ?? null}
+                        step={step}
+                        onStep={setStep}
+                        section={card}
+                        onClose={closeCard}
+                        side={cardSide}
+                        onSide={() => setCardSide(cardSide === 'right' ? 'left' : 'right')}
+                        onShow={showOnPanel}
+                        inspector={inspector}
+                        moved={lessonMoved}
+                        mark={ownLesson || !shown ? null : (progress.marks?.get(shown.id) ?? null)}
+                        links={shownLinks}
+                        suggestLink={suggestForSound}
+                        face={face}
+                      />
                     )}
                   </div>
                   {/* Under 1024 px: the sound's name and what you can do with it, and what the sound is under both. In the
@@ -4439,6 +4495,14 @@ function Synth({
                       }
                     }}
                   />
+                  {/* What hangs in the stage's foot otherwise, at the strip's head: the strip has taken that room. Beside
+                  the strip, not in it, so it keeps the stage's colours. */}
+                  {stripUp && !blankMember && (
+                    <div className="kys-strip-tools" data-legend={look !== 'panel' || undefined}>
+                      {look !== 'panel' && <div className="kys-strip-legend">{lookNotes}</div>}
+                      {unplugKey}
+                    </div>
+                  )}
                   {!small && (
                     <>
                       <DeckTray
@@ -4582,26 +4646,6 @@ function Synth({
                     </div>
                   )}
                 </div>
-
-                {!small && card && (
-                  <LessonCard
-                    def={def}
-                    preset={shown ?? null}
-                    step={step}
-                    onStep={setStep}
-                    section={card}
-                    onClose={closeCard}
-                    side={cardSide}
-                    rightTaken={tutorOpen}
-                    onSide={() => setCardSide(cardSide === 'right' ? 'left' : 'right')}
-                    inspector={inspector}
-                    moved={lessonMoved}
-                    mark={ownLesson || !shown ? null : (progress.marks?.get(shown.id) ?? null)}
-                    links={shownLinks}
-                    suggestLink={suggestForSound}
-                    face={face}
-                  />
-                )}
 
                 {/* Inside the player, so the cards and the tour still show with the player full screen. Explain sections
             is a layer of section cards, so they show with hover help off, without changing the setting. */}

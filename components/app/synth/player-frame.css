@@ -275,6 +275,71 @@
     min-width: 0;
     min-height: 0;
   }
+  /* The lesson card (or the inspector) docked beside the panel (`f-lesson-beside` t-457): the room gives up a margin on
+     its side, so the panel is fitted to what is left, and the card stands a gap off the panel's edge, wherever that is
+     (`--kys-panel-inset`), as tall as the room. Its width is the window's share, or the one its grip gave it as long as
+     the panel keeps its 700 px. Lifted off, it takes no room. */
+  .kys-framed {
+    --kys-card-w: clamp(288px, 24.7vw, 356px);
+    --kys-card-gap: 20px;
+  }
+  .kys-framed .kys-room {
+    --kys-card-col: min(
+      var(--kys-card-set, var(--kys-card-w)),
+      max(var(--kys-card-w), 100vw - 732px - var(--kys-card-gap))
+    );
+  }
+  .kys-framed .kys-player-stage:is([data-left], [data-right]) .kys-room {
+    --kys-card-col: min(var(--kys-card-set, var(--kys-card-w)), var(--kys-card-w));
+  }
+  .kys-framed .kys-room:has(> .kys-card[data-side='right']:not([data-detached])) {
+    margin-right: calc(var(--kys-card-col) + var(--kys-card-gap));
+  }
+  .kys-framed .kys-room:has(> .kys-card[data-side='left']:not([data-detached])) {
+    margin-left: calc(var(--kys-card-col) + var(--kys-card-gap));
+  }
+  .kys-framed .kys-card {
+    width: var(--kys-card-col);
+  }
+  .kys-framed .kys-card:not([data-detached]) {
+    --kys-card-off: calc(100% + var(--kys-card-gap) - var(--kys-panel-inset, 0px));
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--kys-card-off);
+  }
+  .kys-framed .kys-card[data-side='left']:not([data-detached]) {
+    right: var(--kys-card-off);
+    left: auto;
+  }
+  /* Lifted off, it floats over the deck too: the stage does not keep it in while it does, and is painted itself. */
+  .kys-framed .kys-player-stage:has(.kys-card[data-detached]) {
+    isolation: auto;
+    background: var(--kys-stage);
+  }
+  .kys-framed .kys-player-stage:has(.kys-card[data-detached])::before {
+    display: none;
+  }
+  /* With the lesson's strip up, its tab is in the strip: the stage's foot is only a margin. */
+  .kys-framed .kys-player-stage[data-lesson] {
+    padding-bottom: 14px;
+  }
+  .kys-framed .kys-player-stage[data-lesson] .kys-stage-notes {
+    margin-right: 0;
+  }
+  /* The ring round what a step moves is as wide on the screen whatever size the panel is drawn at. Not the thin ones,
+     round a matrix's holes. */
+  .kys-framed .kys-pulse:not([data-thin]) > :is(.kys-mark-rim, .kys-mark-line) {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 3px;
+  }
+  .kys-framed .kys-pulse:not([data-thin]) > .kys-mark-rim {
+    stroke-width: 6px;
+  }
+  /* A lesson's rings stay for as long as the step does, so they hold still. */
+  .kys-framed .kys-player-stage[data-lesson] .kys-pulse[data-mark] {
+    animation: none;
+  }
   .kys-framed .kys-instrument {
     display: flex;
     flex: 0 1 auto;
@@ -429,11 +494,6 @@
   }
   .kys-framed .kys-tour-body {
     max-height: var(--kys-tour-body);
-  }
-
-  /* The card over the panel stands clear of the lesson's tab too. */
-  .kys-framed .kys-card:not([data-detached]) {
-    bottom: calc(var(--kys-dock-h, 0px) + 44px);
   }
 
   /* The drawers stand at the sides of the stage, and the stage gives them their room. */
@@ -872,24 +932,276 @@
   }
   .kys-framed .kys-dock .kys-design-body {
     display: none;
-    padding: 8px 16px 6px;
+    padding: 9px 16px 10px;
+    border-top: 3px solid var(--kys-desk);
+    border-radius: 12px 12px 0 0;
     background: linear-gradient(var(--kys-stage-hi), var(--kys-stage));
   }
   .kys-framed .kys-dock .kys-design[data-open] .kys-design-body {
     display: block;
   }
-  /* The tab names the strip, so the heading in it is for assistive technology only. */
-  .kys-framed .kys-dock .kys-design-h {
+  .kys-framed .kys-dock:has(> .kys-design[data-open]) {
+    border-top: 0;
+    background: linear-gradient(var(--kys-stage) 24px, transparent 24px), var(--kys-ground);
+  }
+  /* Up, the tab is the cross at the right of the strip's head. */
+  .kys-framed .kys-dock .kys-design[data-open] .kys-design-tab {
+    z-index: 2;
+    top: 8px;
+    right: 14px;
+    bottom: auto;
+    justify-content: center;
+    width: 34px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    box-shadow: none;
+  }
+  .kys-framed .kys-dock .kys-design[data-open] .kys-design-tab:hover {
+    background: rgb(var(--kys-wash) / 0.13);
+  }
+  .kys-framed .kys-dock .kys-design[data-open] .kys-design-tab-word {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
   }
+  /* The strip's head on one line: its name, and what the area is for as far as there is room to say it. */
+  .kys-framed .kys-dock .kys-design-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 18px;
+  }
+  .kys-framed .kys-dock .kys-design-head {
+    min-height: 26px;
+    margin: 0 0 7px;
+    cursor: pointer;
+  }
+  .kys-framed .kys-dock .kys-design-aim {
+    margin: 0 44px 7px 0;
+    overflow: hidden;
+    font-size: 13px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--kys-text);
+  }
+  .kys-framed .kys-dock:has(.kys-panel-key) .kys-design-aim {
+    margin-right: 220px;
+  }
+  .kys-framed .kys-dock:has(> .kys-strip-tools[data-legend]) .kys-design-aim {
+    visibility: hidden;
+  }
+  .kys-framed .kys-dock .kys-design-row {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  /* What hangs in the stage's foot when the strip is down: the unplug key, and what the view that is on marks the panel
+     with. In the head, whose height it never changes. */
+  .kys-strip-tools {
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    right: 58px;
+    left: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    height: 28px;
+    pointer-events: none;
+  }
+  .kys-strip-tools > * {
+    pointer-events: auto;
+  }
+  .kys-strip-legend:empty {
+    display: none;
+  }
+  .kys-strip-legend {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .kys-framed .kys-strip-tools .kys-panel-under {
+    flex: none;
+    width: auto;
+    height: 24px;
+    margin: 0;
+  }
+  /* Low and with little shadow, so it stands clear of the steps' bars under it. */
+  .kys-framed .kys-strip-tools .kys-panel-under .kys-panel-key {
+    display: block;
+    position: static;
+    height: 24px;
+    border-radius: 6px;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent),
+      0 1px 2px rgb(0 0 0 / 0.25);
+  }
+  .kys-framed .kys-strip-legend > p {
+    overflow: hidden;
+    padding: 5px 10px;
+    border-radius: 7px;
+    line-height: 18px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background: var(--kys-surface);
+  }
+  .kys-framed .kys-strip-legend .kys-map-legend {
+    max-height: 28px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    background: var(--kys-surface);
+  }
+
+  /* The steps, in the panel's own print: filled as far as the panel has got, and outlined past it. */
+  .kys-framed .kys-dock .kys-chapters {
+    gap: 6px;
+  }
+  .kys-framed .kys-dock .kys-chapter {
+    flex: 1.5 1 0;
+  }
+  .kys-framed .kys-dock :is(.kys-chapter-start, .kys-chapter-end) {
+    flex: 0.7 1 0;
+    min-width: 116px;
+  }
+  .kys-framed .kys-dock .kys-chapter > button {
+    gap: 0;
+    padding: 0;
+    border-radius: 3px 3px 6px 6px;
+  }
+  .kys-framed .kys-dock .kys-chapter > button:hover {
+    background: rgb(var(--kys-wash) / 0.07);
+  }
+  .kys-framed .kys-dock .kys-chapter[data-state='now'] > button {
+    background: rgb(var(--kys-wash) / 0.13);
+  }
+  .kys-framed .kys-dock .kys-chapter > button:focus-visible {
+    outline-color: var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter .kys-chapter-track {
+    height: 5px;
+    border-radius: 3px;
+    background: var(--kys-text);
+    box-shadow: none;
+  }
+  .kys-framed .kys-dock .kys-chapter[data-state='todo'] .kys-chapter-track {
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter > button:is(:hover, :focus-visible) .kys-chapter-track {
+    background: var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter-label {
+    display: grid;
+    grid-template: 'num area' auto 'num name' auto / 24px minmax(0, 1fr);
+    align-items: center;
+    gap: 0 9px;
+    padding: 6px 8px 5px;
+    color: var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter-area {
+    display: contents;
+  }
+  .kys-framed .kys-dock .kys-chapter-num {
+    grid-area: num;
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+    font-weight: 700;
+    color: inherit;
+    background: none;
+    box-shadow: inset 0 0 0 1.5px var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter[data-state='now'] .kys-chapter-num {
+    color: var(--kys-stage-hi);
+    background: var(--kys-text);
+  }
+  .kys-framed
+    .kys-dock
+    .kys-chapter[data-state='done']
+    .kys-chapter-digit:has(+ .kys-chapter-tick) {
+    display: none;
+  }
+  .kys-framed .kys-dock .kys-chapter[data-state='done'] .kys-chapter-tick {
+    display: block;
+    color: var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter-done {
+    display: none;
+  }
+  .kys-framed .kys-dock .kys-chapter-flag {
+    display: block;
+    grid-area: num;
+    width: 24px;
+    height: 24px;
+    padding: 5px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1.5px var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter[data-state='now'] .kys-chapter-flag {
+    color: var(--kys-stage-hi);
+    background: var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter-module {
+    grid-area: area;
+    font-family: var(--kys-face-print);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter .kys-chapter-name {
+    grid-area: name;
+    font-size: 13px;
+    line-height: 17px;
+    color: var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter[data-state='now'] .kys-chapter-name {
+    font-weight: 600;
+  }
+  @media (max-width: 1759px) {
+    .kys-framed .kys-dock .kys-design-more {
+      display: none;
+    }
+  }
 
   /* -- Less room ------------------------------------------------------------- */
 
   @media (max-height: 820px) {
+    .kys-framed .kys-dock .kys-design-body {
+      padding-block: 6px 7px;
+    }
+    .kys-framed .kys-dock .kys-design[data-open] .kys-design-tab {
+      top: 4px;
+    }
+    .kys-strip-tools {
+      top: 6px;
+    }
+    .kys-framed .kys-dock :is(.kys-design-head, .kys-design-aim) {
+      margin-bottom: 4px;
+    }
+    .kys-framed .kys-dock .kys-chapter-label {
+      padding-block: 4px 3px;
+    }
+    .kys-card-head {
+      padding-block: 9px 8px;
+    }
+    .kys-card-title {
+      margin-top: 3px;
+      font-size: 17px;
+      text-wrap: wrap;
+    }
+    .kys-card-body {
+      padding-block: 10px 12px;
+    }
+    .kys-card-foot {
+      padding-block: 7px;
+    }
     .kys-framed {
       --kys-keys-h: 116px;
       --kys-tour-lift: 58px;
@@ -928,6 +1240,13 @@
     }
   }
   @media (max-width: 1180px) {
+    .kys-framed {
+      --kys-card-gap: 12px;
+    }
+    .kys-framed
+      .kys-player-stage:not([data-left], [data-right]):has(.kys-card:not([data-detached])) {
+      padding-inline: 12px;
+    }
     .kys-deck-bar {
       gap: 6px;
       padding-inline: 10px;

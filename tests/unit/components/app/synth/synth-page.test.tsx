@@ -2410,6 +2410,41 @@ describe('SynthPage player', () => {
     expect(tab()).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('leaves the strip up for a press on what stands in its head (review of f-lesson-beside)', () => {
+    storeSession({
+      presetId: 'wobble',
+      step: null,
+      values: {},
+      cables: [['j.lfoTri', 'j.cutCv']],
+    });
+    page();
+    const tab = () => button('Learn sound design');
+    fireEvent.click(tab());
+    press(button('Unplug all cables'));
+    expect(tab()).toHaveAttribute('aria-expanded', 'true');
+    press(document.body);
+    expect(tab()).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('stands the lesson card in the panel’s room, and the strip at the top of the deck (t-457)', () => {
+    twoSteps();
+    const stage = () => player().querySelector('.kys-player-stage');
+    expect(stage()).not.toHaveAttribute('data-lesson');
+    fireEvent.click(button('Learn sound design'));
+    // Its tab is in the strip while it is up, so the stage's foot is the panel's.
+    expect(stage()).toHaveAttribute('data-lesson');
+    fireEvent.click(button('Lesson step 2: Close the filter'));
+    const card = within(player()).getByTestId('lesson-card');
+    expect(card.parentElement).toHaveClass('kys-room');
+    expect(card).not.toHaveAttribute('data-detached');
+    expect(
+      within(player()).getByRole('region', { name: 'Learn sound design' }).closest('.kys-dock')
+    ).not.toBeNull();
+    fireEvent.click(button('Learn sound design'));
+    expect(stage()).not.toHaveAttribute('data-lesson');
+    expect(within(player()).queryByTestId('lesson-card')).toBeNull();
+  });
+
   it('says what Learn sound design is for, where it opens (t-227)', () => {
     twoSteps();
     fireEvent.click(button('Learn sound design'));
@@ -2509,7 +2544,7 @@ describe('SynthPage player', () => {
     fireEvent.click(button('The finished patch'));
     fireEvent.click(button('Build it step by step'));
     expect(stepShown()).toBe('step 0 of 2');
-    expect(button('Previous lesson step').hasAttribute('disabled')).toBe(true);
+    expect(button('Back to the previous lesson step').hasAttribute('disabled')).toBe(true);
 
     fireEvent.click(button('Next lesson step'));
     expect(stepShown()).toBe('step 1 of 2');
@@ -2517,7 +2552,7 @@ describe('SynthPage player', () => {
     fireEvent.click(button('Next lesson step'));
     expect(stepShown()).toBe('step 2 of 2');
 
-    fireEvent.click(button('Previous lesson step'));
+    fireEvent.click(button('Back to the previous lesson step'));
     expect(stepShown()).toBe('step 1 of 2');
 
     fireEvent.click(button('Next lesson step'));
@@ -2588,7 +2623,9 @@ describe('SynthPage player', () => {
     fireEvent.click(within(card).getByRole('button', { name: 'Next lesson step' }));
     expect(card.textContent).toMatch(/Step 1 of 2 · Mixer/);
     expect(card.textContent).toMatch(/Loud\./);
-    expect(within(card).getByRole('button', { name: 'Previous lesson step' })).toBeTruthy();
+    expect(
+      within(card).getByRole('button', { name: 'Back to the previous lesson step' })
+    ).toBeTruthy();
     expect(within(card).getByRole('button', { name: 'Next lesson step' })).toBeTruthy();
   });
 

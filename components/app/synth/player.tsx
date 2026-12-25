@@ -22,6 +22,7 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  Flag,
   Loader2,
   Maximize,
   Minimize,
@@ -233,10 +234,10 @@ export function SoundDesign({
         aria-controls={bodyId}
         onClick={onToggle}
       >
-        Learn sound design
+        <span className="kys-design-tab-word">Learn sound design</span>
         {/* Closed, a caret inviting the pull; open, the tab is in the strip's head and closes it. */}
         {open ? (
-          <X size={13} strokeWidth={2.5} className="kys-design-tab-icon" aria-hidden="true" />
+          <X size={18} strokeWidth={2} className="kys-design-tab-icon" aria-hidden="true" />
         ) : (
           <ChevronUp
             size={13}
@@ -265,9 +266,13 @@ export function SoundDesign({
           {/* What the area is for, met on entering it (t-227): a patch with a walkthrough to follow. */}
           {hasLesson && (
             <p className="kys-design-aim">
-              Follow along on your own synth and experiment. Analog never sounds exactly the same
-              twice, so the aim isn&apos;t to copy a sound note for note: it&apos;s to discover new
-              sounds, and what your synth can do.
+              Follow along on your own synth and experiment.
+              {/* In the frame the line has the strip's head to share, and this shows where there is room for it. */}
+              <span className="kys-design-more">
+                {' '}
+                Analog never sounds exactly the same twice, so the aim isn&apos;t to copy a sound
+                note for note: it&apos;s to discover new sounds, and what your synth can do.
+              </span>
             </p>
           )}
           <div className="kys-design-row">
@@ -353,7 +358,11 @@ export function Chapters({
               <span className="kys-chapter-track" />
               <span className="kys-chapter-label" aria-hidden="true">
                 <span className="kys-chapter-area">
-                  <span className="kys-chapter-num">{i + 1}</span>
+                  <span className="kys-chapter-num">
+                    <span className="kys-chapter-digit">{i + 1}</span>
+                    {/* In the frame a step that is done has a tick for its number. */}
+                    <Check className="kys-chapter-tick" size={14} strokeWidth={3} />
+                  </span>
                   <span className="kys-chapter-module">{m.label}</span>
                 </span>
                 <span className="kys-chapter-name">{s.title}</span>
@@ -372,7 +381,8 @@ export function Chapters({
           <span className="kys-chapter-track" />
           <span className="kys-chapter-label" aria-hidden="true">
             <span className="kys-chapter-area">
-              <Check size={12} strokeWidth={3} />
+              <Check size={12} strokeWidth={3} className="kys-chapter-done" />
+              <Flag size={12} strokeWidth={2.5} className="kys-chapter-flag" />
               <span className="kys-chapter-module">Finished</span>
             </span>
             <span className="kys-chapter-name">How it works</span>

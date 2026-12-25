@@ -8,7 +8,8 @@
  *
  * `panelFit` is the one answer to "how big". `useFitPanel` asks it whenever the room changes: the window, a tray of the
  * deck opening, a drawer or a lesson taking a side of the stage. Whatever takes room only has to take it, by its own
- * place in the stage or the deck (or padding on the stage); nothing has to work out the panel's size again.
+ * place in the stage or the deck (or padding on the stage); nothing has to work out the panel's size again. The lesson card
+ * takes it by a margin on the room, on the side it is docked.
  */
 
 import { useLayoutEffect, useRef, type RefObject } from 'react';
@@ -61,7 +62,25 @@ export const FRAME = {
   side: 16,
   over: 12,
   under: 40,
+  /** Under it with the lesson's strip open: the tab is in the strip then. */
+  underLesson: 14,
 } as const;
+
+/** The lesson's strip at the top of the deck, in px, in a window over 820 px high; under that it is less. */
+export const LESSON_STRIP = 104;
+/** The lesson card (`lesson-card.tsx`) docked beside the panel: a share of the window's width, between two widths in px,
+ * and its gap from the panel. */
+export const CARD = { w: 356, least: 288, share: 0.247, gap: 20 } as const;
+
+/**
+ * How far in from the sides of its room a panel drawn `drawn` px wide stands, in the middle of it. A card docked beside
+ * the panel stands on the room's edge, moved in by this, so it is a gap off the panel and not off the window: a tall
+ * panel, which leaves room at its sides, keeps its size and the two stand together. None once the panel fills its room or
+ * is zoomed past it.
+ */
+export function panelInset(room: number, drawn: number): number {
+  return Math.max(0, Math.floor((room - drawn) / 2));
+}
 
 /** The room a window leaves the panel, with a deck of a height under it and nothing at the panel's sides. */
 export function roomIn(window: Size, deck: number, sides = 0): Size {
@@ -71,16 +90,68 @@ export function roomIn(window: Size, deck: number, sides = 0): Size {
   };
 }
 
+/** The lesson card's width in a window, as `--kys-card-w` in `player-frame.css` has it. */
+export const cardWidth = (window: number): number =>
+  Math.min(CARD.w, Math.max(CARD.least, window * CARD.share));
+
+export interface Box extends Size {
+  x: number;
+  y: number;
+}
+
+/**
+ * Where the panel (its strips included), the lesson card and the lesson's strip stand with a lesson open, in a window
+ * with a deck of a height under the strip: what `player-frame.css` lays out, from the same numbers.
+ */
+export function lessonPlaces(
+  window: Size,
+  deck: number,
+  panel: Size,
+  min: number = MIN_PANEL,
+  side: 'left' | 'right' = 'right'
+): { panel: Box; card: Box; strip: Box } {
+  const card = cardWidth(window.w);
+  const strip = { x: 0, y: window.h - deck - LESSON_STRIP, w: window.w, h: LESSON_STRIP };
+  const top = FRAME.header + FRAME.over;
+  const room = {
+    w: window.w - 2 * FRAME.side - card - CARD.gap,
+    h: strip.y - FRAME.underLesson - top,
+  };
+  const { width } = panelFit(room, panel, min);
+  // The room gives up its margin on the card's side; the panel stands in the middle of what is left.
+  const from = FRAME.side + (side === 'left' ? card + CARD.gap : 0);
+  const inset = panelInset(room.w, width);
+  const height = Math.min(room.h, (width * panel.h) / panel.w + 2 * STRIP_H);
+  return {
+    panel: {
+      x: from + inset,
+      y: top + (room.h - height) / 2,
+      w: Math.min(width, room.w),
+      h: height,
+    },
+    card: {
+      x: side === 'right' ? from + room.w - inset + CARD.gap : from + inset - CARD.gap - card,
+      y: top,
+      w: card,
+      h: room.h,
+    },
+    strip,
+  };
+}
+
 /**
  * The ref of the room the panel stands in, which keeps `--kys-panel-w` on it at the size that fits. Written on the
  * element, not in state, so a drawer opening or the window being dragged does not render the page. `on` is false where
  * there is no frame (under 1024 px), which clears it. `mount` changes when the room is put on the page again.
+ *
+ * It also keeps `--kys-panel-inset` there (`panelInset`), for what is docked beside the panel; `scale` is the zoom.
  */
 export function useFitPanel(
   panel: Size | null,
   min: number,
   on: boolean,
-  mount?: unknown
+  mount?: unknown,
+  scale = 1
 ): RefObject<HTMLDivElement | null> {
   const ref = useRef<HTMLDivElement>(null);
   const w = panel?.w ?? 0;
@@ -100,6 +171,10 @@ export function useFitPanel(
       const next = `${width}px`;
       if (next !== last) room.style.setProperty('--kys-panel-w', next);
       last = next;
+      room.style.setProperty(
+        '--kys-panel-inset',
+        `${panelInset(room.clientWidth, width * scale)}px`
+      );
       room.toggleAttribute('data-overflows', !whole);
     };
     fit();
@@ -109,8 +184,9 @@ export function useFitPanel(
     return () => {
       ro.disconnect();
       room.style.removeProperty('--kys-panel-w');
+      room.style.removeProperty('--kys-panel-inset');
       room.removeAttribute('data-overflows');
     };
-  }, [w, h, min, on, mount]);
+  }, [w, h, min, on, mount, scale]);
   return ref;
 }

@@ -3,8 +3,8 @@
 // Layers drawn over the faceplate: the Areas view, the search spotlight and the magnifier.
 //
 // Transliterated from the prototype file `prototype/src/panel/layers.jsx` (decision D3): same layers, same order, same drawing.
-import { useEffect, useRef } from 'react';
-import type { PointerEvent, FocusEvent, MouseEvent } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { PointerEvent, FocusEvent, MouseEvent, RefObject } from 'react';
 import {
   badgeStore,
   moveStore,
@@ -17,11 +17,11 @@ import {
   spotStore,
   useStore,
 } from '@/components/app/synth/stores';
-import type { Focus, ItemFocus, MapCellState } from '@/components/app/synth/stores';
+import type { ItemFocus, MapCellState } from '@/components/app/synth/stores';
 import { panelCells } from '@/lib/app/synths/lib/cells';
 import { moduleOf } from '@/lib/app/synths/lib/modules';
 import { LAMP_INK, MARK, MARK_INK } from '@/lib/app/synths/lib/palette';
-import { areaMap, areaOf, areaPath, rectsPath } from '@/lib/app/synths/lib/areas';
+import { areaMap, areaPath, rectsPath } from '@/lib/app/synths/lib/areas';
 import {
   controlMap,
   controlReach,
@@ -32,7 +32,16 @@ import {
   jackReach,
 } from '@/lib/app/synths/lib/patch';
 import { WHEEL } from '@/lib/app/synths/lib/soundmap';
-import { MarkCircle, knobRim, polar, valueAngle } from '@/components/app/panel/parts';
+import {
+  PAPER_VEIL,
+  VEIL,
+  markBox,
+  panelPrint,
+  placeBadges,
+  printBoxes,
+  veilDepth,
+} from '@/components/app/panel/lesson-focus';
+import { INK, MarkCircle, PAPER, knobRim, polar, valueAngle } from '@/components/app/panel/parts';
 import type {
   Area,
   Control,
@@ -185,106 +194,148 @@ export function AreaLayer({ def }: { def: SynthDef }) {
   );
 }
 
+/** The sections the open lesson step is about, as the panel has them. */
+function useLessonAreas(def: SynthDef): Area[] {
+  const ids = useStore(lessonAreaStore, (a) => a.join('|'));
+  const amap = areaMap(def);
+  return ids ? ids.split('|').flatMap((id) => amap[id] ?? []) : [];
+}
+
+/**
+ * Whether the open lesson step dims the panel round its sections (`f-lesson-beside` t-458): it has some, so it moves
+ * something, and nothing else is lighting the panel, the tutor's walkthrough or the search. `on` is false while a view
+ * marks the panel for a reason of its own.
+ */
+export function useLessonDims(on: boolean): boolean {
+  const some = useStore(lessonAreaStore, (a) => a.length > 0);
+  const guided = useStore(guideStore, (g) => !!g);
+  const found = useStore(spotStore, (t) => !!t);
+  return on && some && !guided && !found;
+}
+
 /**
  * The sections the open lesson step is about, washed with the app's blue-green and outlined in it, under the controls
- * so they stay crisp. Nothing here takes the pointer. The lesson card stands beside them (`data-lesson-area`).
- * `quiet` while Explain sections tints every section: drawn unseen, so the card still has them to stand beside. Unseen
- * too while the tutor's walkthrough is lighting the panel.
+ * so they stay crisp. Nothing here takes the pointer. Nothing shows while the rest of the panel is dimmed round them
+ * (`LessonDim`), while Explain sections tints every section, or while the tutor's walkthrough is lighting the panel.
  */
 export function LessonAreaLayer({ def, quiet: asked = false }: { def: SynthDef; quiet?: boolean }) {
-  const ids = useStore(lessonAreaStore, (a) => a.join('|'));
+  const areas = useLessonAreas(def);
   const quiet = useStore(guideStore, (g) => !!g) || asked;
-  if (!ids) return null;
-  const amap = areaMap(def);
-  const areas = ids.split('|').flatMap((id) => {
-    const a = amap[id];
-    return a ? [a] : [];
-  });
+  if (!areas.length) return null;
   return (
     <g pointerEvents="none" data-testid="lesson-areas">
-      {areas.map((a) => {
-        return (
-          <g key={a.id}>
-            {a.rects.map((r, i) => (
-              <rect
-                key={i}
-                data-lesson-area={a.id}
-                x={r.x}
-                y={r.y}
-                width={r.w}
-                height={r.h}
-                rx={a.rects.length > 1 ? 0 : 8}
-                fill={MARK}
-                fillOpacity={quiet ? 0 : 0.1}
-              />
-            ))}
-            {!quiet && (
-              <AreaOutline
-                rects={a.rects}
-                color={MARK}
-                rim
-                view={def.view}
-                id={`kysLessonEdge-${a.id}`}
-              />
-            )}
-          </g>
-        );
-      })}
-    </g>
-  );
-}
-
-/** Half the side of the box taken for a control or jack outside every section, in panel units: about a knob's reach. */
-const ITEM_HALF = 32;
-
-/**
- * Where on the panel is what is being inspected, in panel units: the section a control, jack or cable's jacks are in,
- * or a box around one outside every section; a section, its own rects; a mark, its rect. The section rather than the
- * item, because the item is read in its section's company: the card keeps off the part of the panel being looked at
- * (t-369).
- */
-export function inspectRects(def: SynthDef, f: Focus | null): ViewRect[] {
-  if (!f) return [];
-  if (f.kind === 'area') return areaMap(def)[f.id]?.rects ?? [];
-  if (f.kind === 'mark') {
-    const m = def.marks?.find((k) => k.id === f.id);
-    return m ? [m.rect] : [];
-  }
-  const cm = controlMap(def);
-  const jm = jackMap(def);
-  const ats =
-    f.kind === 'cable' ? [jm[f.from], jm[f.to]] : [f.kind === 'control' ? cm[f.id] : jm[f.id]];
-  const seen = new Set<string>();
-  const out: ViewRect[] = [];
-  for (const at of ats) {
-    if (!at) continue;
-    const a = areaOf(def, at);
-    if (!a) {
-      out.push({ x: at.x - ITEM_HALF, y: at.y - ITEM_HALF, w: 2 * ITEM_HALF, h: 2 * ITEM_HALF });
-    } else if (!seen.has(a.id)) {
-      seen.add(a.id);
-      out.push(...a.rects);
-    }
-  }
-  return out;
-}
-
-/**
- * What the Inspector is explaining, drawn unseen (`data-inspect-target`), so the card over the panel can measure where
- * it is on screen and keep off it (t-369). Nothing here takes the pointer or shows.
- */
-export function InspectTargetLayer({ def }: { def: SynthDef }) {
-  const f = useStore(focusStore);
-  const rects = inspectRects(def, f);
-  if (rects.length === 0) return null;
-  return (
-    <g pointerEvents="none" data-testid="inspect-target">
-      {rects.map((r, i) => (
-        <rect key={i} data-inspect-target="" x={r.x} y={r.y} width={r.w} height={r.h} fill="none" />
+      {areas.map((a) => (
+        <g key={a.id}>
+          {a.rects.map((r, i) => (
+            <rect
+              key={i}
+              data-lesson-area={a.id}
+              x={r.x}
+              y={r.y}
+              width={r.w}
+              height={r.h}
+              rx={a.rects.length > 1 ? 0 : 8}
+              fill={MARK}
+              fillOpacity={quiet ? 0 : 0.1}
+            />
+          ))}
+          {!quiet && (
+            <AreaOutline
+              rects={a.rects}
+              color={MARK}
+              rim
+              view={def.view}
+              id={`kysLessonEdge-${a.id}`}
+            />
+          )}
+        </g>
       ))}
     </g>
   );
 }
+
+const veilDepths = new WeakMap<SynthDef, number>();
+/** How deep a panel's veil is (`veilDepth`), kept: it is the same for as long as the panel is. */
+function depthOf(def: SynthDef): number {
+  const kept = veilDepths.get(def);
+  if (kept !== undefined) return kept;
+  const depth = veilDepth(panelPrint(def));
+  veilDepths.set(def, depth);
+  return depth;
+}
+const OUTLINE_DEPTH = veilDepth([[INK, PAPER]], PAPER_VEIL);
+
+/**
+ * The open lesson step's sections left bright and outlined, and the rest of the panel dimmed (t-458): over the controls,
+ * under the cables. A marked part that reaches past its section's edge is left bright too. The veil is as deep as the
+ * print on this panel can take and still be read. Kept while a knob is turned: nothing in it follows the values.
+ */
+export const LessonDim = memo(function LessonDim({
+  def,
+  outline,
+}: {
+  def: SynthDef;
+  outline: boolean;
+}) {
+  const areas = useLessonAreas(def);
+  const marked = useStore(badgeStore);
+  const { view } = def;
+  const cm = controlMap(def);
+  const jm = jackMap(def);
+  const boxes = marked.flatMap((id) => {
+    const at = cm[id] ?? jm[id];
+    return at ? [markBox(at)] : [];
+  });
+  return (
+    <g pointerEvents="none" className="kys-fade" data-testid="lesson-dim">
+      <mask
+        id="kysLessonHoles"
+        maskUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width={view.w}
+        height={view.h}
+      >
+        <rect x="0" y="0" width={view.w} height={view.h} fill="#fff" />
+        {areas.flatMap((a) =>
+          a.rects.map((r, i) => (
+            <rect key={`${a.id}${i}`} x={r.x} y={r.y} width={r.w} height={r.h} fill="#000" />
+          ))
+        )}
+        {boxes.map((b, i) => (
+          <rect
+            key={i}
+            x={b.x - b.hw - 5}
+            y={b.y - b.hh - 5}
+            width={2 * b.hw + 10}
+            height={2 * b.hh + 10}
+            rx={b.round ? b.hw + 5 : 12}
+            fill="#000"
+          />
+        ))}
+      </mask>
+      <rect
+        x="0"
+        y="0"
+        width={view.w}
+        height={view.h}
+        fill={outline ? PAPER_VEIL : VEIL}
+        fillOpacity={outline ? OUTLINE_DEPTH : depthOf(def)}
+        mask="url(#kysLessonHoles)"
+      />
+      {areas.map((a) => (
+        <AreaOutline
+          key={a.id}
+          rects={a.rects}
+          color={MARK}
+          rim
+          view={view}
+          id={`kysLessonLit-${a.id}`}
+        />
+      ))}
+    </g>
+  );
+});
 
 /**
  * Spotlight: dims the panel except for the thing the search — or the orientation tour — is pointing at, and
@@ -602,50 +653,104 @@ export function HeatRanks({
   );
 }
 
+/** A number's size on the panel, on the screen in px: its radius and its digits; smaller where a step has many. */
+const BADGE = { r: 11.5, text: 13 };
+const SMALL_BADGE = { r: 9, text: 11.5 };
+const MANY = 8;
+
+/**
+ * How many panel units a px of the screen is, from how wide the panel is drawn, so a number is as big on a large panel
+ * as on a small one. `null` until it is drawn (and in a test's page, which lays nothing out).
+ */
+function useUnitsPerPx(ref: RefObject<SVGGElement | null>, face: number): number | null {
+  const [units, setUnits] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    const svg = ref.current?.ownerSVGElement;
+    if (!svg || typeof ResizeObserver === 'undefined') return undefined;
+    const measure = () => {
+      const { width } = svg.getBoundingClientRect();
+      if (width) setUnits(face / width);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(svg);
+    return () => ro.disconnect();
+  }, [ref, face]);
+  return units;
+}
+
 /**
  * The open lesson card's numbers on the panel: ① on the first control or jack it lists, ② on the second, so the card
  * and the panel can be read together. A cable is numbered at its input. Controls the panel is not showing are skipped,
- * as the heat ranks skip them, but keep their number so the card and the panel still agree.
+ * as the heat ranks skip them, but keep their number so the card and the panel still agree. Each stands on the edge of
+ * its part's ring, clear of the others (`placeBadges`), and is the same size on the screen on every panel.
  */
 export function LessonBadges({ def, values }: { def: SynthDef; values: ControlValues }) {
   const ids = useStore(badgeStore);
+  return ids.length ? <Badges def={def} values={values} ids={ids} /> : null;
+}
+
+function Badges({ def, values, ids }: { def: SynthDef; values: ControlValues; ids: string[] }) {
   // The move being made (`f-step-moves`): its badge is ringed while it is lit and turned.
   const moving = useStore(moveStore, (m) => m?.id ?? null);
-  if (!ids.length) return null;
-  const cm = controlMap(def);
-  const jm = jackMap(def);
+  const ref = useRef<SVGGElement>(null);
+  const face = useMemo(() => faceView(def), [def]);
+  const units = useUnitsPerPx(ref, face.w) ?? 1.2;
+  const { r, text } = ids.length > MANY ? SMALL_BADGE : BADGE;
+  // Placed again only when what is on the panel changes, not for each value a turning knob passes.
+  const hidden = def.controls
+    .filter((c) => !isShown(c, values))
+    .map((c) => c.id)
+    .join('|');
+  const print = useMemo(() => printBoxes(def), [def]);
+  const { shown, spots } = useMemo(() => {
+    const away = new Set(hidden.split('|'));
+    const cm = controlMap(def);
+    const jm = jackMap(def);
+    const marked = ids.flatMap((id, i) => {
+      const at = cm[id] ?? jm[id];
+      return at && !away.has(id) ? [{ id, n: i + 1, box: markBox(at) }] : [];
+    });
+    const others = def.controls.flatMap((c) =>
+      ids.includes(c.id) || away.has(c.id) ? [] : [markBox(c)]
+    );
+    const boxes = marked.map((m) => m.box);
+    return { shown: marked, spots: placeBadges(boxes, r * units, face, others, print) };
+  }, [def, ids, hidden, face, r, units, print]);
   return (
-    <g pointerEvents="none" className="kys-fade" data-testid="lesson-badges">
-      {ids.map((id, i) => {
-        const c = cm[id];
-        const j = c ? null : jm[id];
-        let x: number;
-        let y: number;
-        if (c) {
-          if (!isShown(c, values)) return null;
-          const off = c.type === 'knob' ? c.r * 1.05 : 20;
-          x = c.x - off;
-          y = c.type === 'fader' && c.orient !== 'h' ? c.y - (c.len || 200) / 2 - 6 : c.y - off;
-        } else if (j) {
-          x = j.x - 16;
-          y = j.y - 16;
-        } else return null;
+    <g ref={ref} pointerEvents="none" className="kys-fade" data-testid="lesson-badges">
+      {shown.map(({ id, n }, i) => {
+        const { x, y } = spots[i];
         return (
-          <g key={id} data-now={moving === id || undefined}>
+          <g key={id} data-badge={id} data-now={moving === id || undefined}>
             {moving === id && (
-              <circle cx={x} cy={y} r="20" fill="none" stroke={MARK} strokeWidth="3" />
+              <circle
+                cx={x}
+                cy={y}
+                r={(r + 5) * units}
+                fill="none"
+                stroke={MARK}
+                strokeWidth={2.5 * units}
+              />
             )}
-            <circle cx={x} cy={y} r="14" fill={MARK} stroke={MARK_INK} strokeWidth="2.5" />
+            <circle
+              cx={x}
+              cy={y}
+              r={r * units}
+              fill={MARK}
+              stroke={MARK_INK}
+              strokeWidth={2 * units}
+            />
             <text
               x={x}
-              y={y + 6}
+              y={y + text * 0.36 * units}
               textAnchor="middle"
-              fontSize="17"
+              fontSize={text * units}
               fontWeight="700"
               fontFamily="'JetBrains Mono', ui-monospace, monospace"
               fill={MARK_INK}
             >
-              {i + 1}
+              {n}
             </text>
           </g>
         );

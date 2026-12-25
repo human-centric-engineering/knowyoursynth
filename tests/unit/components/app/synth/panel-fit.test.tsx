@@ -7,16 +7,23 @@
  * @see components/app/synth/panel-fit.ts
  */
 
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
 import {
+  CARD,
+  FRAME,
   MIN_PANEL,
   MIN_SMALL_PANEL,
   STRIP_H,
+  lessonPlaces,
   panelFit,
+  panelInset,
   roomIn,
   smallestPanel,
   useFitPanel,
+  type Box,
   type Size,
 } from '@/components/app/synth/panel-fit';
 import { SYNTH_DEFS, getSynthDef } from '@/lib/app/synths/defs';
@@ -102,6 +109,58 @@ describe('smallestPanel', () => {
       const free = panelFit(roomIn({ w: 1440, h: 900 }, 241), panel, 0);
       expect(free.width, synth.id).toBeGreaterThanOrEqual(MIN_SMALL_PANEL - 5);
     }
+  });
+});
+
+describe('lessonPlaces (t-457)', () => {
+  const faceOf = (id: string): Size => {
+    const synth = getSynthDef(id);
+    const face = synth && faceView(layoutDef(synth));
+    if (!face) throw new Error(`${id} has no face to measure`);
+    return face;
+  };
+  const apart = (a: Box, b: Box) =>
+    a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
+
+  // A wide panel, two tall ones and a modular one, and how wide each was measured to be in a browser.
+  it.each([
+    ['model-d', 1032],
+    ['crave', 736],
+    ['buchla-easel', 712],
+    ['system-55', MIN_PANEL],
+  ] as const)('covers no part of the %s at 1440 by 900, on either side', (id, width) => {
+    for (const side of ['right', 'left'] as const) {
+      // The deck without its top line, which goes while the strip is up.
+      const at = lessonPlaces({ w: 1440, h: 900 }, 240, faceOf(id), MIN_PANEL, side);
+      expect(apart(at.panel, at.card)).toBe(true);
+      expect(apart(at.panel, at.strip)).toBe(true);
+      expect(apart(at.card, at.strip)).toBe(true);
+      expect(Math.abs(at.panel.w - width)).toBeLessThanOrEqual(2);
+      // A gap from the panel, whatever is spare at the sides, and the two in the middle of the window together.
+      const gap =
+        side === 'right' ? at.card.x - at.panel.x - at.panel.w : at.panel.x - at.card.x - at.card.w;
+      expect(Math.abs(gap - CARD.gap)).toBeLessThanOrEqual(2);
+      const from = Math.min(at.card.x, at.panel.x);
+      const to = Math.max(at.card.x + at.card.w, at.panel.x + at.panel.w);
+      expect(Math.abs(from - (1440 - to))).toBeLessThanOrEqual(2);
+      expect(from).toBeGreaterThanOrEqual(FRAME.side);
+    }
+  });
+
+  it('moves in from the sides by what the panel leaves, and by nothing once it fills its room or is zoomed past it', () => {
+    expect(panelInset(1032, 736)).toBe(148);
+    expect(panelInset(1032, 1032)).toBe(0);
+    expect(panelInset(1032, 2064)).toBe(0);
+  });
+
+  it('works from the numbers the stylesheet has', () => {
+    const css = readFileSync(join(process.cwd(), 'components/app/synth/player-frame.css'), 'utf8');
+    expect(css).toContain(
+      `--kys-card-w: clamp(${CARD.least}px, ${(CARD.share * 100).toFixed(1)}vw, ${CARD.w}px);`
+    );
+    expect(css).toContain(`--kys-card-gap: ${CARD.gap}px;`);
+    expect(css).toContain(`padding-bottom: ${FRAME.underLesson}px;`);
+    expect(css).toContain(`padding: ${FRAME.over}px ${FRAME.side}px ${FRAME.under}px;`);
   });
 });
 

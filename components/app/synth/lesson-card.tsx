@@ -1,37 +1,46 @@
 'use client';
 
 /**
- * The lesson card (`f-player` t-74): one section of the lesson floating over the panel from `lg` up, opened from the
- * Sound Design strip's chapters. The finished sound's chapter opens the overview: how the sound works and the ways
- * to make it yours. It does not block the panel, because the card tells you to turn knobs, and the knobs are
- * under it. What a step moves is listed as ①②③, and the panel carries the same numbers (`badgeStore`, drawn by
- * `LessonBadges`), so the card and the panel can be read together. The inspector opens in the same place from the
- * head strip, so there is one card at a time.
+ * The lesson card (`f-player` t-74): one section of the lesson beside the panel from `lg` up, opened from the Sound
+ * Design strip's chapters. The finished sound's chapter opens the overview: how the sound works and the ways to make it
+ * yours. What a step moves is listed as 1, 2, 3, and the panel carries the same numbers (`badgeStore`, drawn by
+ * `LessonBadges`), so the card and the panel are read together. The inspector opens in the same place from the head
+ * strip, so there is one card at a time.
  *
- * The card can be dragged by its header to anywhere on the screen, so it can be put over whatever part of the panel is
- * not in use; moved, it floats over the dock too (t-202). The ⇆ button docks it again, on the other side. Its grip at
- * the bottom right sizes it, by pointer or by the arrow keys (t-203), and the size is kept when it is docked again.
+ * Docked, it stands in a column of its own at one side of the panel (`f-lesson-beside` t-457), and the panel's room gives
+ * it the width (`.kys-room` in `player-frame.css`), so it covers no part of the panel. The swap button sends it to the
+ * other side. It can be dragged off by its header to anywhere on the screen (t-202), and sized by the grip at its bottom
+ * right, by pointer or by the arrow keys (t-203), which lifts it off too; the panel takes the room back, and the card
+ * floats over everything until its button docks it again. A width it was given is kept when it is docked, as far as the
+ * panel can spare it.
  *
- * A step's sections are lit on the panel (`lessonAreaStore`, drawn by `LessonAreaLayer`) and the card stands beside
- * them rather than over them, at the height it docks at, moving along as the steps go (t-297, on every synth since
- * t-298). Dragged, or docked with ⇆, it stays where it is put until it is closed.
+ * The step's sections are lit on the panel (`lessonAreaStore`) and the rest of it dimmed, with each control the step
+ * moves ringed and numbered.
  *
  * The lesson hangs from a strip of the faceplate (`face`, t-201): its header is the panel's colour and silkscreen
  * ink, as the rails along the panel's head and foot are, so the card reads as part of the instrument; its body is the
- * stage's, so the text stands off any faceplate the card is over. The inspector is the stage's
- * throughout.
+ * stage's, so the text stands off any faceplate. The inspector is the stage's throughout.
  *
  * Below `lg` the lesson stays in its bottom sheet (`lesson.tsx`), and this is not drawn.
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type {
   CSSProperties,
   KeyboardEvent as ReactKeyboardEvent,
   PointerEvent as ReactPointerEvent,
   ReactNode,
 } from 'react';
-import { ArrowLeftRight, Check, ChevronLeft, ChevronRight, RotateCcw, X } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  PanelLeft,
+  PanelRight,
+  Repeat2,
+  X,
+} from 'lucide-react';
 import { stepBadges } from '@/lib/app/synths/lib/history';
 import { areaOf } from '@/lib/app/synths/lib/areas';
 import { moduleOf } from '@/lib/app/synths/lib/modules';
@@ -43,12 +52,15 @@ import {
   presetState,
 } from '@/lib/app/synths/lib/patch';
 import type { Preset, PresetStep, SynthDef } from '@/lib/app/synths/contract';
+import { stepNotes } from '@/lib/app/synths/lib/step-notes';
 import { START_STEP, hasStartStep, startStep } from '@/lib/app/synths/default-patch';
+import { ModuleMark } from '@/components/app/synth/module-mark';
 import {
   badgeStore,
   focusStore,
   highlightStore,
   lessonAreaStore,
+  lessonCablesStore,
   moveStore,
   useStore,
 } from '@/components/app/synth/stores';
@@ -65,47 +77,12 @@ export type CardId = 'build' | 'inspector';
 /** The controls a sound's tweaks are about, once each, in their order. */
 const tweakBadges = (p: Preset): string[] => [...new Set(p.tweaks.map((t) => t.id))];
 
-/** How far the card stands off the sections it is beside, in px. */
-const GAP = 16;
-
-/**
- * How long the Inspector's subject has to stay the same before the card moves off it, in ms: long enough that a pointer
- * crossing the panel, on its way to the card or elsewhere, does not send it across the screen (t-369).
- */
-export const INSPECT_DWELL_MS = 350;
-
-/** A box on screen, as `getBoundingClientRect` gives one. */
-export interface ScreenBox {
-  left: number;
-  top: number;
-  right: number;
-  bottom: number;
-}
-
-/** How much of the targets lies within `GAP` of the card, in square px. */
-const covered = (card: ScreenBox, targets: readonly ScreenBox[]) =>
-  targets.reduce((sum, t) => {
-    const w = Math.min(card.right + GAP, t.right) - Math.max(card.left - GAP, t.left);
-    const h = Math.min(card.bottom + GAP, t.bottom) - Math.max(card.top - GAP, t.top);
-    return w > 0 && h > 0 ? sum + w * h : sum;
-  }, 0);
-
-/**
- * Whether the docked Inspector card should cross to the other side of a screen `vw` wide to keep off what it explains
- * (`targets`): only when it is over some of it, and the same card docked on the other side, its mirror image, would be
- * over less. Otherwise it stays where it is, so it does not follow the pointer around (t-369).
- */
-export function crossesOver(card: ScreenBox, targets: readonly ScreenBox[], vw: number): boolean {
-  const here = covered(card, targets);
-  if (here === 0) return false;
-  const there = { ...card, left: vw - card.right, right: vw - card.left };
-  return covered(there, targets) < here;
-}
-
 /** How close a dragged card may come to the screen's edges, in px. */
 const EDGE = 8;
 /** How much of a dragged card stays on screen at the bottom: the header and a little of the body, in px. */
 const KEEP = 120;
+/** How far the pointer goes before a docked card is lifted off, in px: a press on its header that slips leaves it. */
+const LIFT = 4;
 /** The smallest the card can be sized to, in px: room for the header's title and a few lines of the lesson. */
 const MIN_W = 280;
 const MIN_H = 180;
@@ -156,11 +133,11 @@ export interface LessonCardProps {
   onStep: (k: number | null, how?: StepHow) => void;
   section: CardId;
   onClose: () => void;
-  /** Which side of the panel the card floats on. */
+  /** Which side of the panel the card is docked at. */
   side: 'left' | 'right';
-  /** The tutor's drawer is over the right of the panel, and over a card docked there: the card docks on the left meanwhile. */
-  rightTaken?: boolean;
   onSide: () => void;
+  /** A line of the card is pointed at or focused: the page brings what it is about into view on the panel. */
+  onShow?: (ids: string[]) => void;
   /** The inspector, kept by the page so it keeps its state while the card shows the lesson. */
   inspector: ReactNode;
   /** The panel is not what the lesson builds: a patch the tutor designed, changed since (`f-tutor-guide` t-442). */
@@ -174,9 +151,33 @@ export interface LessonCardProps {
   face?: CSSProperties;
 }
 
-/** A module's colour, kept as far off the face as the face's roles allow (`--kys-module-mix`; all of it on the stage). */
-const moduleInk = (colour: string) =>
-  `color-mix(in srgb, ${colour} var(--kys-module-mix, 100%), var(--kys-text))`;
+/** One thing the step moves: its number, what it is, what it is set to, and what the lesson says of it. */
+function Move({
+  n,
+  now,
+  name,
+  value,
+  note,
+}: {
+  n: number;
+  now: boolean;
+  name: string;
+  value: string;
+  note?: string;
+}) {
+  return (
+    <>
+      <Num n={n} now={now} />
+      <span className="kys-card-said">
+        <span className="kys-card-what">
+          <span className="kys-card-name">{name}</span>
+          <span className="kys-card-value">{value}</span>
+        </span>
+        {note && <span className="kys-card-note">{note}</span>}
+      </span>
+    </>
+  );
+}
 
 export function LessonCard({
   def,
@@ -186,8 +187,8 @@ export function LessonCard({
   section,
   onClose,
   side,
-  rightTaken = false,
   onSide,
+  onShow,
   inspector,
   moved = false,
   mark = null,
@@ -198,7 +199,13 @@ export function LessonCard({
   const ref = useRef<HTMLElement | null>(null);
   // Where the card has been dragged to, or `null` while it is docked at its side.
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
-  const drag = useRef<{ id: number; dx: number; dy: number; w: number } | null>(null);
+  const drag = useRef<{
+    id: number;
+    dx: number;
+    dy: number;
+    w: number;
+    from: { x: number; y: number } | null;
+  } | null>(null);
   // The size the card has been given by its grip, or `null` for the stylesheet's.
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   const sizing = useRef<{
@@ -210,16 +217,6 @@ export function LessonCard({
     x: number;
     y: number;
   } | null>(null);
-  // Docked with ⇆: the card keeps to its side rather than standing beside the step's sections.
-  const [pinned, setPinned] = useState(false);
-  // Where the card stands beside the step's sections, and the side ⇆ would dock it on; `null` while docked.
-  const [beside, setBeside] = useState<{ x: number; dock: 'left' | 'right' } | null>(null);
-  // As the Inspector, crossed to the other side of the panel to keep off what it explains (t-369).
-  const [away, setAway] = useState(false);
-  // The pointer is on the card: it is being read or used, so it stays put.
-  const pointerIn = useRef(false);
-  // The Inspector's pending check, run again when the pointer leaves the card (a check is skipped while it is on it).
-  const recheck = useRef<(() => void) | null>(null);
   const n = preset?.steps.length ?? 0;
   const starting = !!preset && step === START_STEP;
   const current = preset && step != null && !starting ? preset.steps[step] : undefined;
@@ -232,6 +229,39 @@ export function LessonCard({
     () => (step != null && step >= 0 ? presetState(def, preset, step).values : undefined),
     [def, preset, step]
   );
+
+  // What the text says of each move goes under it in the list, rather than being said twice.
+  const said = useMemo(
+    () => (current ? stepNotes(def, current, stepValues ?? {}) : null),
+    [def, current, stepValues]
+  );
+
+  // The text is often longer than the card: its foot fades while there is more under it, and it can then be reached and
+  // scrolled from the keyboard. A new step starts from its top.
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+  const textRef = useRef<HTMLDivElement | null>(null);
+  const [scrolls, setScrolls] = useState(false);
+  const [more, setMore] = useState(false);
+  const measure = useCallback(() => {
+    const el = bodyRef.current;
+    if (!el) return;
+    const hidden = el.scrollHeight - el.clientHeight;
+    setScrolls(hidden > 1);
+    setMore(hidden - el.scrollTop > 1);
+  }, []);
+  useLayoutEffect(() => {
+    measure();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(measure);
+    if (bodyRef.current) ro.observe(bodyRef.current);
+    if (textRef.current) ro.observe(textRef.current);
+    return () => ro.disconnect();
+  }, [measure]);
+  const presetId = preset?.id;
+  useLayoutEffect(() => {
+    if (bodyRef.current) bodyRef.current.scrollTop = 0;
+    measure();
+  }, [measure, section, presetId, step]);
 
   // The panel's numbers follow the card: the step's moves, or, with the finished sound on, the tweaks' controls. Step 0
   // sets the whole patch, so it has no moves to number.
@@ -264,136 +294,24 @@ export function LessonCard({
     lessonAreaStore.set(areaKey ? areaKey.split('|') : []);
   }, [areaKey]);
   useEffect(() => () => lessonAreaStore.set([]), []);
-
-  // Beside the lit sections, on the side with more room, at the height the card docks at. With no room either side it
-  // keeps to the far edge, over as little of them as it can. Measured from the panel as drawn, after the sections
-  // are, and again as the window, the panel or the card moves. Only the pieces in the card's own height count: a modular
-  // or compact layout splits a section across rows, and a piece above or below the card is not one it could cover; with
-  // none level with it, it docks.
-  const placing = !!areaKey && !pinned && pos == null;
-  const sizeW = size?.w;
+  const cableKey =
+    section === 'build' ? (current?.cables ?? []).map(([a, b]) => `${a}>${b}`).join('|') : '';
   useEffect(() => {
-    if (!placing) return undefined;
-    let frame = 0;
-    const place = () => {
-      const el = ref.current;
-      // Not while the panel is turned away for the routing view: its sections are still laid out, unseen.
-      const all = [...document.querySelectorAll('[data-lesson-area]')]
-        .filter((r) => !r.closest('.is-away'))
-        .map((r) => r.getBoundingClientRect());
-      if (!el || all.length === 0) return setBeside(null);
-      const band = el.getBoundingClientRect();
-      const level = all.filter((r) => r.bottom > band.top && r.top < band.bottom);
-      if (level.length === 0) return setBeside(null);
-      const left = Math.min(...level.map((r) => r.left));
-      const right = Math.max(...level.map((r) => r.right));
-      const w = el.offsetWidth;
-      const vw = window.innerWidth;
-      const roomR = vw - EDGE - right;
-      const roomL = left - EDGE;
-      const onRight = roomR >= roomL;
-      const fits = (onRight ? roomR : roomL) >= w + GAP;
-      const at = onRight
-        ? fits
-          ? right + GAP
-          : vw - w - 2 * EDGE
-        : fits
-          ? left - GAP - w
-          : 2 * EDGE;
-      // Kept on screen when the panel is scrolled or zoomed past the sections.
-      const x = Math.round(Math.min(Math.max(at, EDGE), Math.max(EDGE, vw - w - EDGE)));
-      // ⇆ docks it on the half of the screen the sections are not on.
-      const dock = (left + right) / 2 < vw / 2 ? 'right' : 'left';
-      setBeside((b) => (b && b.x === x && b.dock === dock ? b : { x, dock }));
-    };
-    const later = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(place);
-    };
-    // Scrolling the card's own text moves nothing it stands beside.
-    const onScroll = (e: Event) => {
-      if (e.target instanceof Node && ref.current?.contains(e.target)) return;
-      later();
-    };
-    later();
-    // The panel changes size without the window when it is zoomed or its layout changes; the scroller around it, when
-    // a drawer or column beside it does, which can move the panel without resizing it. The card grows with a longer
-    // step, which changes the rows it is level with; and it stands on the dock and the Sound Design drawer, so it
-    // rises and falls, unresized, as the page writes their heights (`--kys-dock-h`) on its root.
-    const seen = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(later) : null;
-    if (ref.current) seen?.observe(ref.current);
-    const lifted = typeof MutationObserver !== 'undefined' ? new MutationObserver(later) : null;
-    const root = ref.current?.closest('.kys-synth');
-    if (root) lifted?.observe(root, { attributes: true, attributeFilter: ['style'] });
-    for (const sel of ['[data-testid="panel-frame"]', '.kys-panel-scroller']) {
-      const el = document.querySelector(sel);
-      if (el) seen?.observe(el);
-    }
-    window.addEventListener('resize', later);
-    window.addEventListener('scroll', onScroll, true);
+    lessonCablesStore.set(cableKey ? cableKey.split('|') : []);
+  }, [cableKey]);
+  useEffect(() => () => lessonCablesStore.set([]), []);
+
+  // A width the card has been given is the column's when it is docked: the room is told, and gives it as far as the
+  // panel can spare it (`--kys-card-w` in `player-frame.css`).
+  const given = size?.w;
+  useLayoutEffect(() => {
+    const room = ref.current?.closest<HTMLElement>('.kys-room');
+    if (!room || given === undefined) return undefined;
+    room.style.setProperty('--kys-card-set', `${given}px`);
     return () => {
-      cancelAnimationFrame(frame);
-      seen?.disconnect();
-      lifted?.disconnect();
-      window.removeEventListener('resize', later);
-      window.removeEventListener('scroll', onScroll, true);
+      room.style.removeProperty('--kys-card-set');
     };
-  }, [placing, areaKey, sizeW]);
-  const besideX = placing ? (beside?.x ?? null) : null;
-
-  // As the Inspector, docked and left to place itself, the card keeps off what it explains: when the section being
-  // looked at (`data-inspect-target`, drawn by `InspectTargetLayer`) is under it, it crosses to the other side, if it
-  // would be over less of it there. Otherwise it stays where it is, rather than following the pointer about. Measured
-  // once the subject has stayed the same a moment, and not while the pointer is on the card (t-369).
-  const inspecting = section === 'inspector' && !pinned && pos == null && !rightTaken;
-  // Not a cable being dragged: the jack it is over changes as it goes, and the card would cross over where it is headed.
-  const subject = useStore(focusStore, (f) =>
-    f && !(f.kind === 'cable' && f.prospect) ? `${f.kind}:${f.id}` : ''
-  );
-  // Back on its own side once it is not the Inspector placing itself, so another section or a later look starts there.
-  useEffect(() => {
-    if (!inspecting) setAway(false);
-  }, [inspecting]);
-  useEffect(() => {
-    if (!inspecting || !subject) return undefined;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const check = () => {
-      const el = ref.current;
-      if (!el || pointerIn.current) return;
-      // Not while the panel is turned away for the routing view: what it draws is still laid out, unseen.
-      const targets = [...document.querySelectorAll('[data-inspect-target]')]
-        .filter((r) => !r.closest('.is-away'))
-        .map((r) => r.getBoundingClientRect());
-      if (crossesOver(el.getBoundingClientRect(), targets, window.innerWidth)) setAway((a) => !a);
-    };
-    const later = () => {
-      clearTimeout(timer);
-      timer = setTimeout(check, INSPECT_DWELL_MS);
-    };
-    // Scrolling the card's own text moves nothing it keeps off.
-    const onScroll = (e: Event) => {
-      if (e.target instanceof Node && ref.current?.contains(e.target)) return;
-      later();
-    };
-    later();
-    recheck.current = later;
-    window.addEventListener('resize', later);
-    window.addEventListener('scroll', onScroll, true);
-    return () => {
-      clearTimeout(timer);
-      recheck.current = null;
-      window.removeEventListener('resize', later);
-      window.removeEventListener('scroll', onScroll, true);
-    };
-  }, [inspecting, subject]);
-  const ownSide = inspecting && away ? (side === 'right' ? 'left' : 'right') : side;
-  const shownSide = rightTaken ? 'left' : ownSide;
-
-  // Where ⇆ sends the card: beside the sections, the side away from them; docked, the other side.
-  const sideTo = besideX != null && beside ? beside.dock : shownSide === 'right' ? 'left' : 'right';
-  const dockTo = rightTaken ? 'left' : sideTo;
-  // Docked on the left with the right taken, there is nowhere to send it.
-  const stuck = rightTaken && pos == null && besideX == null;
+  }, [given]);
 
   // Closed from inside (Escape or ×), focus goes back to what opened the card rather than dropping to the page. The
   // opener is whatever focus last came into the card from, so a section switched from the bar is the one returned to.
@@ -447,32 +365,32 @@ export function LessonCard({
     const el = ref.current;
     if (!el || e.button !== 0 || (e.target as Element).closest('button')) return;
     const r = el.getBoundingClientRect();
-    drag.current = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width };
+    drag.current = {
+      id: e.pointerId,
+      dx: e.clientX - r.left,
+      dy: e.clientY - r.top,
+      w: r.width,
+      from: pos ? null : { x: e.clientX, y: e.clientY },
+    };
     e.currentTarget.setPointerCapture?.(e.pointerId);
     e.preventDefault();
   };
   const onDragMove = (e: ReactPointerEvent<HTMLElement>) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
+    if (d.from && Math.hypot(e.clientX - d.from.x, e.clientY - d.from.y) < LIFT) return;
+    d.from = null;
     setPos(clampPos(e.clientX - d.dx, e.clientY - d.dy, d.w));
   };
   const onDragEnd = (e: ReactPointerEvent<HTMLElement>) => {
     if (drag.current?.id === e.pointerId) drag.current = null;
   };
 
-  // Sized by the grip at its bottom right, its top-left corner staying put. A docked card stands on the dock by its
-  // foot, so it is first lifted out where it is, or its top would move instead of its foot.
-  const fromHere = () => {
-    const el = ref.current;
-    if (!el) return null;
-    const r = el.getBoundingClientRect();
-    if (!pos) setPos({ x: r.left, y: r.top });
-    return r;
-  };
+  // Sized by the grip at its bottom right, its top-left corner staying put. A docked card is lifted out where it is as
+  // the grip first moves, so a press on the grip alone leaves it docked.
   const onSizeStart = (e: ReactPointerEvent<HTMLElement>) => {
-    if (e.button !== 0) return;
-    const r = fromHere();
-    if (!r) return;
+    const r = ref.current?.getBoundingClientRect();
+    if (e.button !== 0 || !r) return;
     sizing.current = {
       id: e.pointerId,
       x0: e.clientX,
@@ -485,10 +403,14 @@ export function LessonCard({
     e.currentTarget.setPointerCapture?.(e.pointerId);
     e.preventDefault();
   };
+  const sizeAt = (w: number, h: number, x: number, y: number) => {
+    setPos((p) => p ?? { x, y });
+    setSize(clampSize(w, h, x, y));
+  };
   const onSizeMove = (e: ReactPointerEvent<HTMLElement>) => {
     const z = sizing.current;
     if (!z || z.id !== e.pointerId) return;
-    setSize(clampSize(z.w + e.clientX - z.x0, z.h + e.clientY - z.y0, z.x, z.y));
+    sizeAt(z.w + e.clientX - z.x0, z.h + e.clientY - z.y0, z.x, z.y);
   };
   const onSizeEnd = (e: ReactPointerEvent<HTMLElement>) => {
     if (sizing.current?.id === e.pointerId) sizing.current = null;
@@ -504,14 +426,16 @@ export function LessonCard({
     const d = by[e.key];
     if (!d) return;
     e.preventDefault();
-    const r = fromHere();
-    if (!r) return;
-    setSize(clampSize(r.width + d[0], r.height + d[1], r.left, r.top));
+    const r = ref.current?.getBoundingClientRect();
+    if (r) sizeAt(r.width + d[0], r.height + d[1], r.left, r.top);
   };
 
   const lit = starting ? stepIds(startStep(def)) : current ? stepIds(current) : [];
-  const point = (ids: string[]) => () => highlightStore.set(ids);
-  const back = point(lit);
+  const point = (ids: string[]) => () => {
+    highlightStore.set(ids);
+    onShow?.(ids);
+  };
+  const back = () => highlightStore.set(lit);
 
   // A lesson the tutor wrote says so wherever it is read, as the lesson panel's header does: it is checked by ear only.
   const aiMark = preset?.ai ? (
@@ -532,7 +456,7 @@ export function LessonCard({
     title = 'What is under the pointer';
     body = inspector;
   } else if (!preset) {
-    eyebrow = <span className="text-(--kys-guide-text)">Lesson</span>;
+    eyebrow = 'Lesson';
     title = 'No lesson for this patch';
     body = (
       <p className="text-(--kys-muted)">
@@ -542,7 +466,7 @@ export function LessonCard({
   } else if (starting) {
     // Step 0: the Default patch on the user's own synth, before step 1. The panel shows it, to copy a control at a time.
     const s = startStep(def);
-    eyebrow = <span className="text-(--kys-guide-text)">Step 0 of {n} · Start</span>;
+    eyebrow = `Step 0 of ${n} · Start`;
     title = `Set your synth to the ${s.title}`;
     body = (
       <>
@@ -554,9 +478,14 @@ export function LessonCard({
     );
     foot = (
       <>
-        <button type="button" className="kys-step-btn" aria-label="Previous lesson step" disabled>
+        <button
+          type="button"
+          className="kys-step-btn"
+          aria-label="Back to the previous lesson step"
+          disabled
+        >
           <ChevronLeft size={18} aria-hidden="true" />
-          Previous
+          Back
         </button>
         <button
           type="button"
@@ -569,104 +498,75 @@ export function LessonCard({
         </button>
       </>
     );
-  } else if (current && step != null) {
+  } else if (current && said && step != null) {
     const m = moduleOf(current.module);
     const cm = controlMap(def);
     const jm = jackMap(def);
     const moves = stepBadges(current);
     const values = stepValues;
+    const cable = ([a, b]: readonly [string, string], verb: 'Unplug' | 'Cable') => {
+      const from = jm[a];
+      const to = jm[b];
+      if (!from || !to) return null;
+      return (
+        <li key={`${verb}${a}>${b}`}>
+          <span className="kys-card-move" onPointerEnter={point([a, b])} onPointerLeave={back}>
+            <Move
+              n={moves.indexOf(b) + 1}
+              now={moving === b}
+              name={verb}
+              value={`${from.label} out → ${to.label} in`}
+            />
+          </span>
+        </li>
+      );
+    };
     eyebrow = (
-      <span style={{ color: moduleInk(m.text) }}>
+      <>
+        <ModuleMark module={current.module} />
         Step {step + 1} of {n} · {m.label}
-      </span>
+      </>
     );
     title = current.title;
     body = (
       <>
         {aiMark}
-        <StepText text={current.why} className="text-[14.5px]" />
+        {said.text && <StepText text={said.text} className="text-[15px]" />}
         {moves.length > 0 && (
-          <>
-            <div className="mt-4 mb-1.5 flex items-center justify-between gap-2">
-              <h3 className="kys-label text-(--kys-muted)">On the panel</h3>
-              {step > begin && (
-                <button
-                  type="button"
-                  className="kys-card-replay"
-                  onClick={() => onStep(step, 'replay')}
-                  title="Put the panel back to the step before and make this step's moves again"
-                >
-                  <RotateCcw size={13} aria-hidden="true" />
-                  Replay changes
-                </button>
-              )}
-            </div>
-            <ol className="flex flex-col gap-1" aria-label="What this step sets">
-              {Object.entries(current.set || {}).map(([id, v]) => {
-                const c = cm[id];
-                if (!c) return null;
-                return (
-                  <li key={id}>
-                    <button
-                      type="button"
-                      className="kys-card-move"
-                      onPointerEnter={point([id])}
-                      onPointerLeave={back}
-                      onFocus={point([id])}
-                      onBlur={back}
-                      onClick={() =>
-                        focusStore.set({ kind: 'control', id, x: 0, y: 0, tip: false })
-                      }
-                    >
-                      <Num n={moves.indexOf(id) + 1} now={moving === id} />
-                      <span className="kys-label text-(--kys-muted)">{displayName(def, c)}</span>
-                      <span className="ml-auto font-mono">{formatValue(c, v, values)}</span>
-                    </button>
-                  </li>
-                );
-              })}
-              {(current.unplug || []).map(([a, b]) => {
-                const from = jm[a];
-                const to = jm[b];
-                if (!from || !to) return null;
-                return (
-                  <li key={`-${a}>${b}`}>
-                    <span
-                      className="kys-card-move"
-                      onPointerEnter={point([a, b])}
-                      onPointerLeave={back}
-                    >
-                      <Num n={moves.indexOf(b) + 1} now={moving === b} />
-                      <span className="kys-label text-(--kys-muted)">Unplug</span>
-                      <span className="ml-auto font-mono">
-                        {from.label} out → {to.label} in
-                      </span>
-                    </span>
-                  </li>
-                );
-              })}
-              {(current.cables || []).map(([a, b]) => {
-                const from = jm[a];
-                const to = jm[b];
-                if (!from || !to) return null;
-                return (
-                  <li key={`${a}>${b}`}>
-                    <span
-                      className="kys-card-move"
-                      onPointerEnter={point([a, b])}
-                      onPointerLeave={back}
-                    >
-                      <Num n={moves.indexOf(b) + 1} now={moving === b} />
-                      <span className="kys-label text-(--kys-muted)">Cable</span>
-                      <span className="ml-auto font-mono">
-                        {from.label} out → {to.label} in
-                      </span>
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
-          </>
+          <ol className="kys-card-moves" aria-label="What this step sets">
+            {Object.entries(current.set || {}).map(([id, v]) => {
+              const c = cm[id];
+              if (!c) return null;
+              return (
+                <li key={id}>
+                  <button
+                    type="button"
+                    className="kys-card-move"
+                    onPointerEnter={point([id])}
+                    onPointerLeave={back}
+                    onFocus={point([id])}
+                    onBlur={back}
+                    onClick={() => focusStore.set({ kind: 'control', id, x: 0, y: 0, tip: false })}
+                  >
+                    <Move
+                      n={moves.indexOf(id) + 1}
+                      now={moving === id}
+                      name={displayName(def, c)}
+                      value={formatValue(c, v, values)}
+                      note={said.notes[id]}
+                    />
+                  </button>
+                </li>
+              );
+            })}
+            {(current.unplug || []).map((p) => cable(p, 'Unplug'))}
+            {(current.cables || []).map((p) => cable(p, 'Cable'))}
+          </ol>
+        )}
+        {said.listen && (
+          <p className="kys-card-listen">
+            <b>Listen for</b> {said.listen}
+          </p>
         )}
       </>
     );
@@ -675,13 +575,24 @@ export function LessonCard({
         <button
           type="button"
           className="kys-step-btn"
-          aria-label="Previous lesson step"
+          aria-label="Back to the previous lesson step"
           disabled={step <= begin}
           onClick={() => onStep(step - 1)}
         >
           <ChevronLeft size={18} aria-hidden="true" />
-          Previous
+          Back
         </button>
+        {step > begin && moves.length > 0 && (
+          <button
+            type="button"
+            className="kys-card-replay"
+            aria-label="Replay changes"
+            onClick={() => onStep(step, 'replay')}
+            title="Replay changes: put the panel back to the step before and make this step's moves again"
+          >
+            <Repeat2 size={18} aria-hidden="true" />
+          </button>
+        )}
         <button
           type="button"
           className="kys-step-btn is-primary"
@@ -702,9 +613,9 @@ export function LessonCard({
     const cm = controlMap(def);
     const order = tweakBadges(preset);
     eyebrow = (
-      <span className="flex items-center gap-1.5 text-(--kys-guide-text)">
-        <Check size={12} strokeWidth={3} aria-hidden="true" /> The finished patch
-      </span>
+      <>
+        <Check size={14} strokeWidth={3} aria-hidden="true" /> The finished patch
+      </>
     );
     title = preset.name;
     body = (
@@ -813,38 +724,32 @@ export function LessonCard({
   }
 
   const lesson = section === 'build' ? face : undefined;
+  const across = side === 'right' ? 'left' : 'right';
   return (
     <aside
       ref={ref}
       className={`kys-card ${lesson ? 'is-faced' : ''}`}
-      data-side={shownSide}
+      data-side={side}
       data-detached={pos ? '' : undefined}
-      data-beside={besideX != null ? '' : undefined}
-      style={{
-        ...(size && { width: size.w, height: size.h }),
-        ...(besideX != null && { left: besideX, right: 'auto' }),
-        ...(pos && {
-          left: pos.x,
-          top: pos.y,
-          right: 'auto',
-          bottom: 'auto',
-          maxHeight: `calc(100vh - ${pos.y + EDGE}px)`,
-        }),
-      }}
+      style={
+        pos
+          ? {
+              ...(size && { width: size.w, height: size.h }),
+              left: pos.x,
+              top: pos.y,
+              right: 'auto',
+              bottom: 'auto',
+              maxHeight: `calc(100vh - ${pos.y + EDGE}px)`,
+            }
+          : undefined
+      }
       aria-labelledby="kys-card-h"
       data-testid="lesson-card"
-      onPointerEnter={() => {
-        pointerIn.current = true;
-      }}
-      onPointerLeave={() => {
-        pointerIn.current = false;
-        recheck.current?.();
-      }}
     >
       <header
         className={`kys-card-head ${lesson ? 'kys-face' : ''}`}
         style={lesson}
-        title="Drag to move the card"
+        title={pos ? 'Drag to move the card' : 'Drag to lift the card off'}
         onPointerDown={onDragStart}
         onPointerMove={onDragMove}
         onPointerUp={onDragEnd}
@@ -857,26 +762,31 @@ export function LessonCard({
           </h2>
         </div>
         <div className="flex shrink-0 items-center">
-          <button
-            type="button"
-            className="kys-pbtn"
-            aria-label={`Move the card to the ${dockTo}`}
-            aria-disabled={stuck}
-            title={
-              stuck
-                ? 'The tutor is over the right of the panel'
-                : `Move the card to the ${dockTo} of the panel`
-            }
-            onClick={() => {
-              if (stuck) return;
-              setPos(null);
-              setPinned(true);
-              // The side kept for later is the visitor's own: with the right taken, left is not their choice.
-              if (!rightTaken && dockTo !== side) onSide();
-            }}
-          >
-            <ArrowLeftRight size={16} aria-hidden="true" />
-          </button>
+          {pos ? (
+            <button
+              type="button"
+              className="kys-pbtn"
+              aria-label="Put the card back beside the panel"
+              title="Put the card back beside the panel"
+              onClick={() => setPos(null)}
+            >
+              {side === 'right' ? (
+                <PanelRight size={16} aria-hidden="true" />
+              ) : (
+                <PanelLeft size={16} aria-hidden="true" />
+              )}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="kys-pbtn"
+              aria-label={`Move the card to the ${across}`}
+              title={`Move the card to the ${across} of the panel`}
+              onClick={onSide}
+            >
+              <ArrowLeftRight size={16} aria-hidden="true" />
+            </button>
+          )}
           <button type="button" className="kys-pbtn" aria-label="Close the card" onClick={close}>
             <X size={17} aria-hidden="true" />
           </button>
@@ -885,10 +795,14 @@ export function LessonCard({
       {/* The lesson is announced as it moves on; the inspector changes on every hover and drag, and
       is not. */}
       <div
+        ref={bodyRef}
         className="kys-card-body kys-scroll"
+        data-more={more || undefined}
         aria-live={section === 'build' ? 'polite' : undefined}
+        {...(scrolls && { tabIndex: 0, role: 'group', 'aria-labelledby': 'kys-card-h' })}
+        onScroll={measure}
       >
-        {body}
+        <div ref={textRef}>{body}</div>
       </div>
       {foot && <footer className="kys-card-foot">{foot}</footer>}
       <button

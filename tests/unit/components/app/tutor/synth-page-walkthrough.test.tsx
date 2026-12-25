@@ -303,19 +303,20 @@ describe('a walkthrough', () => {
     expect(litStore.get()).toEqual(['filter.cutoff']);
   });
 
-  it('opens the Inspector on the left, clear of the tutor, without changing the side the visitor keeps it on', async () => {
+  it('opens the Inspector beside the panel, on the side the visitor keeps it on, with the tutor open (t-457)', async () => {
     page();
     await ask();
     press('Next');
     press('CUTOFF FREQUENCY');
+    // The panel gives it a column of its own next to the tutor's drawer, so there is no need to move it out of the way.
     const inspector = screen.getByTestId('lesson-card');
-    expect(inspector).toHaveAttribute('data-side', 'left');
-    // There is nowhere else to send it, so the button that moves it does nothing.
+    expect(inspector.closest('.kys-room')).not.toBeNull();
+    expect(inspector).toHaveAttribute('data-side', 'right');
     fireEvent.click(within(inspector).getByRole('button', { name: 'Move the card to the left' }));
     expect(inspector).toHaveAttribute('data-side', 'left');
 
     fireEvent.click(screen.getByRole('button', { name: 'Close the Tutor drawer' }));
-    expect(inspector).toHaveAttribute('data-side', 'right');
+    expect(inspector).toHaveAttribute('data-side', 'left');
   });
 
   it('starting again on the first stop lights it afresh', async () => {

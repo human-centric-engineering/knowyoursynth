@@ -427,6 +427,11 @@ svg .kys-hit:focus-visible {
   letter-spacing: 0;
   box-shadow: inset 0 0 0 1px currentColor;
 }
+/* The tick for a step that is done, and the last one's flag, are the frame's (`player-frame.css`). */
+.kys-chapter-tick,
+.kys-chapter-flag {
+  display: none;
+}
 .kys-chapter-module {
   overflow: hidden;
   white-space: nowrap;
@@ -1247,7 +1252,6 @@ svg .kys-hit:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kys-card,
   .kys-sounds-pop,
   .kys-tip,
   .kys-play.is-playing {
@@ -1316,17 +1320,13 @@ svg .kys-hit:focus-visible {
   display: none;
 }
 
-/* The lesson card: over one side of the panel, above the dock. It does not block
-   the panel, so the controls it numbers can be turned while it is open. */
+/* The lesson card, drawn from 1024 px up. Where it is docked, and the room it is given, are the player's frame's
+   (`player-frame.css`); here, how it looks. */
 .kys-card {
   position: fixed;
-  z-index: 35;
-  right: 40px;
-  bottom: calc(var(--kys-dock-h, 0px) + 16px);
+  z-index: 3;
   display: flex;
   flex-direction: column;
-  width: min(400px, 34vw);
-  max-height: calc(100vh - var(--kys-dock-h, 0px) - 120px);
   border-radius: 12px;
   color: var(--kys-text);
   background: var(--kys-surface);
@@ -1335,27 +1335,16 @@ svg .kys-hit:focus-visible {
     var(--kys-float);
   animation: kys-fade 0.18s ease-out;
 }
-.kys-card[data-side='left'] {
-  right: auto;
-  left: 40px;
+/* After the rule above, which would win over it from any earlier place. */
+@media (prefers-reduced-motion: reduce) {
+  .kys-card {
+    animation: none;
+  }
 }
-/* With no foot (the inspector, the effects), the body stops short of the sizing grip, so the grip is not over the
-   foot of its scrollbar. */
+/* With no foot (the inspector), the body stops short of the sizing grip, so the grip is not over the foot of its
+   scrollbar. */
 .kys-card:not(:has(> .kys-card-foot)) .kys-card-body {
   margin-bottom: 20px;
-}
-/* Docked, a card sized by its grip while it was moved stays inside the screen's sides (t-203). */
-.kys-card:not([data-detached]) {
-  max-width: calc(100vw - 80px);
-}
-/* Beside a lesson step's sections, the card glides along to the next step's. */
-.kys-card[data-beside] {
-  transition: left 0.25s ease;
-}
-@media (prefers-reduced-motion: reduce) {
-  .kys-card[data-beside] {
-    transition: none;
-  }
 }
 /* Moved, the card can go anywhere on the screen, so it floats over the dock and the tutor's drawer (t-202), still
    under the sounds and the player's menus and tips. */
@@ -1390,7 +1379,7 @@ svg .kys-hit:focus-visible {
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
-  padding: 12px 6px 10px 16px;
+  padding: 13px 8px 12px 18px;
   border-bottom: 1px solid rgb(var(--kys-wash) / 0.07);
   /* The handle the card is dragged by. */
   cursor: grab;
@@ -1400,25 +1389,11 @@ svg .kys-hit:focus-visible {
 .kys-card-head:active {
   cursor: grabbing;
 }
-/* The lesson card, over a panel its header shares a colour with: set in a bezel of the desk, the player's darkest
-   (by day its palest) tone, with a hard edge and a deep shadow, so it lifts off the faceplate whatever its colour.
-   Opaque, so the panel's print does not show through the lesson. */
-.kys-card.is-faced {
-  border: 3px solid var(--kys-desk);
-  background: var(--kys-surface);
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 0.5),
-    0 28px 56px -16px rgb(0 0 0 / 0.7),
-    0 10px 20px -8px rgb(0 0 0 / 0.45);
-}
-.kys-card.is-faced .kys-card-head.kys-face {
-  border-radius: 13px 13px 0 0;
-}
 /* The lesson's header: a strip of the faceplate the card hangs from (t-201), lit from above and lipped below as the
    rail along the panel's head is, its eyebrow in the panel's silkscreen lettering. The body under it is the stage's,
    so the lesson reads as part of the instrument without its text sitting on the faceplate. */
 .kys-card-head.kys-face {
-  border-radius: 16px 16px 0 0;
+  border-radius: 12px 12px 0 0;
   border-bottom: 0;
   color: var(--kys-text);
   background: linear-gradient(
@@ -1433,33 +1408,47 @@ svg .kys-hit:focus-visible {
 }
 .kys-card-head.kys-face .kys-card-eyebrow {
   font-family: var(--kys-face-print);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
 }
 .kys-card-head button {
   cursor: pointer;
 }
 .kys-card-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0;
   font-size: 12px;
   font-weight: 700;
+  line-height: 1.2;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 .kys-card-title {
-  margin: 2px 0 0;
-  font-size: 17px;
+  margin: 5px 0 0;
+  font-family: var(--kys-face-heading);
+  font-size: 20px;
+  font-stretch: 108%;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.2;
   text-wrap: balance;
 }
 .kys-card-body {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding: 12px 16px 14px;
+  padding: 14px 18px 16px;
   font-size: 14.5px;
+}
+/* There is more of the text under the card's foot: it fades out there, rather than being cut through a line. */
+.kys-card-body[data-more] {
+  mask-image: linear-gradient(#000 calc(100% - 44px), transparent);
+}
+.kys-card-body:focus-visible {
+  outline: 2px solid var(--kys-guide-text);
+  outline-offset: -2px;
 }
 .kys-card-foot {
   display: flex;
@@ -1467,41 +1456,90 @@ svg .kys-hit:focus-visible {
   justify-content: space-between;
   gap: 8px;
   /* Clear of the sizing grip in the card's corner (t-203), so a press on Next's corner is Next's. */
-  padding: 10px 24px 10px 12px;
-  border-top: 1px solid rgb(var(--kys-wash) / 0.07);
+  padding: 11px 24px 11px 18px;
+  border-top: 1px solid var(--kys-line);
 }
 .kys-card-foot .kys-step-btn {
-  height: 38px;
+  height: 40px;
+  border-radius: 7px;
 }
-/* A move's number: the same amber disc as the badge on the panel. */
+/* The way on stands at the right, the way back and the replay at the left. */
+.kys-card-foot .kys-step-btn.is-primary {
+  margin-left: auto;
+}
+/* A move's number: the same disc as the badge on the panel. */
 .kys-card-num {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 999px;
   font-family: var(--kys-face-value);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--kys-guide-ink);
   background: var(--kys-guide);
   /* The dark rim it has on the panel, so the two are seen to be the same number. */
   box-shadow: 0 0 0 1.5px var(--kys-guide-ink);
 }
+/* What the step moves: the number, what it is and what it is set to on one line, and what the lesson says of it. */
+.kys-card-moves {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.kys-card-moves > li + li {
+  border-top: 1px solid var(--kys-line);
+}
 .kys-card-move {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 6px 8px;
+  align-items: flex-start;
+  gap: 13px;
+  width: calc(100% + 16px);
+  margin-inline: -8px;
+  padding: 10px 8px;
   border-radius: 8px;
   text-align: left;
-  font-size: 13.5px;
 }
 .kys-card-move:hover {
   background: rgb(var(--kys-wash) / 0.05);
+}
+.kys-card-said {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.kys-card-what {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+.kys-card-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.kys-card-value {
+  margin-left: auto;
+  font-family: var(--kys-face-value);
+  font-size: 13.5px;
+  text-align: right;
+  color: var(--kys-guide-text);
+}
+.kys-card-note {
+  display: block;
+  margin-top: 1px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--kys-muted);
+}
+.kys-card-listen {
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
 }
 /* The move being made on the panel (`f-step-moves`): its number rings while it is lit and turned. */
 .kys-card-num[data-now] {
@@ -1510,16 +1548,17 @@ svg .kys-hit:focus-visible {
     0 0 0 5px var(--kys-guide-rim);
 }
 .kys-card-replay {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 2px 6px;
-  border-radius: 6px;
-  font-size: 12.5px;
-  color: var(--kys-guide-text);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 7px;
+  color: var(--kys-muted);
 }
 .kys-card-replay:hover {
-  background: rgb(var(--kys-wash) / 0.05);
+  color: var(--kys-text);
+  background: rgb(var(--kys-wash) / 0.08);
 }
 
 /* The tutor's drawer: slides in at the right, down to the dock. */
