@@ -8,12 +8,15 @@ import { ChevronDown } from 'lucide-react';
  */
 export function PickOne<T extends string>({
   label,
+  name,
   options,
   value,
   onChange,
 }: {
   /** What is being picked, for a screen reader. The option on show says it to everyone else. */
   label: string;
+  /** In a form that is sent: the field it fills. */
+  name?: string;
   options: readonly { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
@@ -22,6 +25,7 @@ export function PickOne<T extends string>({
     <span className="kys-pick">
       <select
         aria-label={label}
+        name={name}
         value={value}
         onChange={(e) => {
           const next = options.find((o) => o.value === e.target.value);

@@ -205,3 +205,61 @@
     padding-inline: 16px;
   }
 }
+
+/* A page of things to choose from: its heading, a bar to narrow them, then the things. */
+.kys-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 30px 60px;
+}
+.kys-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.kys-page-head p,
+.kys-page-words {
+  max-width: 68ch;
+  margin-top: 8px;
+  color: var(--kys-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.kys-page-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.kys-page-pick .kys-pick select {
+  min-height: 42px;
+  padding: 0 34px 0 14px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+.kys-page-pages {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  color: var(--kys-muted);
+  font-size: 14px;
+}
+.kys-page-pages > :last-child {
+  justify-self: end;
+}
+.kys-page-pages > :first-child {
+  justify-self: start;
+}
+@media (max-width: 767px) {
+  .kys-page {
+    gap: 20px;
+    padding-block: 24px 44px;
+  }
+  .kys-page-pick .kys-pick select {
+    min-height: 44px;
+  }
+}

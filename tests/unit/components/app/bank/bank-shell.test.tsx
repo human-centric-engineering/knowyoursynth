@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 
 /**
- * The databank's frame: tabs, search, era filter, the list beside the page, and "‹ Back".
+ * The databank's frame: tabs, search, decade filter, the list or the open row's page, and "‹ Back".
  *
  * @see components/app/bank/bank-shell.tsx
  */
@@ -9,7 +9,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { BankShell } from '@/components/app/bank/bank-shell';
-import { browseLists } from '@/components/app/bank/lists';
+import { browseLists, rowInDecade, rowMatches } from '@/components/app/bank/lists';
 import { loadBankData } from '@/prisma/seeds/app-knowyoursynth/bank-data';
 
 const nav = vi.hoisted(() => ({
@@ -89,7 +89,7 @@ describe('BankShell', () => {
     fireEvent.change(find(), { target: { value: 'KRAFTWERK' } });
     const rows = within(listNav()).getAllByRole('link');
     expect(rows.map((r) => r.getAttribute('href'))).toContain('/bank/artists/kraftwerk');
-    const expected = lists.songs.filter((r) => r.words.includes('kraftwerk')).length;
+    const expected = lists.songs.filter((r) => rowMatches(r, 'kraftwerk')).length;
     expect(expected).toBeGreaterThan(0);
     expect(tabLink(/^Records/).textContent).toBe(`Records${expected}`);
   });
@@ -110,24 +110,59 @@ describe('BankShell', () => {
     expect((find() as HTMLInputElement).value).toBe('moog');
   });
 
-  it('narrows the artists to one era, filed under it', () => {
+  it('narrows the artists to one decade, filed under it', () => {
     setup();
-    const eras = within(screen.getByRole('group', { name: 'Era' })).getAllByRole('button');
-    expect(eras[0].textContent).toBe('All');
-    expect(eras[0].getAttribute('aria-pressed')).toBe('true');
-    const era = eras[1].textContent ?? '';
-    fireEvent.click(eras[1]);
-    expect(eras[1].getAttribute('aria-pressed')).toBe('true');
-    const expected = lists.artists.filter((a) => a.eras?.includes(era));
+    const decade = screen.getByRole('combobox', { name: 'Decade' });
+    expect(within(decade).getAllByRole('option')[0].textContent).toBe('Any decade');
+    fireEvent.change(decade, { target: { value: '1980s' } });
+    const expected = lists.artists.filter((r) => rowInDecade(r, '1980s'));
+    expect(expected.some((r) => r.group !== '1980s')).toBe(true); // some began earlier
     expect(within(listNav()).getAllByRole('link')).toHaveLength(expected.length);
-    expect(within(listNav()).getAllByText(era)).toHaveLength(2); // the button and the one heading
+    expect(
+      within(listNav())
+        .getAllByRole('heading')
+        .map((h) => h.textContent)
+    ).toEqual(['1980s']);
   });
 
-  it('marks the open row, and hides the list below the wide layout', () => {
-    setup('/bank/artists/kraftwerk');
-    const row = within(listNav()).getByRole('link', { name: /^Kraftwerk/ });
+  it('narrows records and instruments by decade too, and has none to pick on a tab with no decades', () => {
+    const { goTo } = setup('/bank/instruments');
+    fireEvent.change(screen.getByRole('combobox', { name: 'Decade' }), {
+      target: { value: '1970s' },
+    });
+    expect(within(listNav()).getAllByRole('link')).toHaveLength(
+      lists.instruments.filter((r) => r.group === '1970s').length
+    );
+    goTo('/bank/makers');
+    expect(screen.queryByRole('combobox')).toBeNull();
+    expect(within(listNav()).getAllByRole('link')).toHaveLength(bank.makers.length);
+  });
+
+  it('gives an open row the whole page, and lists what a search there finds in its place', () => {
+    const { goTo } = setup('/bank/artists/kraftwerk');
+    expect(screen.queryByRole('navigation', { name: / list$/ })).toBeNull();
+    expect(screen.getByText('the page')).toBeVisible();
+
+    fireEvent.change(find(), { target: { value: 'kraftwerk' } });
+    const row = within(listNav()).getByRole('link', { name: 'Kraftwerk' });
     expect(row.getAttribute('aria-current')).toBe('page');
-    expect(listNav().className).toContain('hidden');
+    expect(screen.getByText('the page')).not.toBeVisible();
+
+    // the row already open: pressing it shows it again
+    fireEvent.click(row);
+    expect(screen.getByText('the page')).toBeVisible();
+
+    fireEvent.change(find(), { target: { value: 'moog' } });
+    goTo('/bank/makers/robert-moog');
+    expect(screen.getByText('the page')).toBeVisible();
+    expect((find() as HTMLInputElement).value).toBe('moog');
+  });
+
+  it('brings the open row back when the search is cleared', () => {
+    setup('/bank/artists/kraftwerk');
+    fireEvent.change(find(), { target: { value: 'moog' } });
+    fireEvent.change(find(), { target: { value: '' } });
+    expect(screen.getByText('the page')).toBeVisible();
   });
 
   it('goes back through the databank pages visited, else to the tab', () => {

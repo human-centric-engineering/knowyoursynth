@@ -309,7 +309,12 @@ read `listPublishedSounds`: published sounds on synths the catalogue serves, 24 
   (`sourceUserSoundId`), then newest. The row id breaks ties, so pages do not overlap.
 - **A card** (`PublishedSoundCard`): slug, synth and its name, name, tags, `publishedAt`, `author`,
   `authorProfile` and `saves`. Never the row's id or the owner's.
-- The filters are a plain GET form, so the page needs no script.
+- **The page** (`f-site-look` t-468) and the patterns' (`/explore/patterns`) are the same parts: `ExploreTabs`,
+  `ExploreFilters`, `MadeCard` and `ExplorePages` (`components/app/sharing/`). The card is the `/synths` page's
+  (`choose.css`): a patch shows the panel it was made on, a pattern is drawn from its notes (`notes`, on
+  `PublishedPatternCard`, so the list is still one read). A card has no Play: it opens the patch or pattern.
+- **The filters** are the fields of a GET form, sent as each is picked, so every view is a link. With no script the form
+  has a **Show** button.
 
 A profile (`/u/<username>`, `GET /api/v1/profiles/:username`) lists the user's published sounds
 the same way (`publishedSoundsOf`), never their link shares ([`profiles.md`](./profiles.md)).

@@ -1,11 +1,13 @@
-import '@/components/app/synth/synth.css';
-
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { ExploreFilters } from '@/components/app/sharing/explore-filters';
+import { ExplorePages } from '@/components/app/sharing/explore-pages';
+import { SORT_OPTIONS } from '@/components/app/sharing/explore-sort';
 import { ExploreTabs } from '@/components/app/sharing/explore-tabs';
 import { PatternCards } from '@/components/app/sharing/pattern-cards';
-import { EXPLORE_PAGE_SIZE, type ExploreSort } from '@/lib/app/sounds/data';
+import { Empty } from '@/components/app/ui/empty';
+import { EXPLORE_PAGE_SIZE } from '@/lib/app/sounds/data';
 import { PatternExploreQuerySchema, type PatternExploreQuery } from '@/lib/app/patterns/data';
 import { listPublishedPatterns } from '@/lib/app/patterns/public';
 import { getCatalogueScope } from '@/lib/app/catalogue/scope';
@@ -26,8 +28,6 @@ export const metadata: Metadata = {
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
-const SORT_LABELS: Record<ExploreSort, string> = { newest: 'Newest', saves: 'Most saved' };
-
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 /** This page with `query`, leaving out what is the default. */
@@ -45,101 +45,49 @@ export default async function ExplorePatternsRoute({ searchParams }: Props) {
   const { patterns, total } = await listPublishedPatterns(query, await getCatalogueScope());
   const pages = Math.max(1, Math.ceil(total / EXPLORE_PAGE_SIZE));
 
-  const select =
-    'h-9 rounded-md border border-(--kys-line) bg-(--kys-surface) px-2 text-sm text-(--kys-text)';
   return (
-    <article className="mx-auto w-full max-w-[960px] px-4 py-8 text-(--kys-text) sm:px-6">
-      <header className="border-b border-(--kys-line) pb-5">
-        <p className="kys-label text-(--kys-muted)">Explore</p>
-        <h1 className="kys-page-title mt-1">Published patterns</h1>
-        <p className="mt-2 text-[15px] text-(--kys-muted)">
-          Riffs and sequences people made in the sequencer. Open one to play it on the synth it was
-          made on, or any other; signed in, you can save a copy to change.
-        </p>
+    <article className="kys-wide kys-page">
+      <header className="kys-page-head">
+        <div>
+          <h1 className="kys-page-title">Published patterns</h1>
+          <p>
+            Riffs and sequences people made in the sequencer. Open one to play it on the synth it
+            was made on, or any other; signed in, you can save a copy to change.
+          </p>
+        </div>
         <ExploreTabs current="patterns" />
       </header>
 
-      {/* form-method-ignore: a search box; its query belongs in the URL */}
-      <form
-        noValidate
-        method="get"
+      <ExploreFilters
         action="/explore/patterns"
-        className="mt-5 flex flex-wrap items-end gap-3"
-      >
-        <label className="flex flex-col gap-1">
-          <span className="kys-label text-(--kys-muted)">Sort</span>
-          <select name="sort" defaultValue={query.sort} className={select}>
-            {Object.entries(SORT_LABELS).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button
-          type="submit"
-          className="h-9 rounded-md border border-(--kys-guide-rim) px-3 text-sm font-semibold text-(--kys-guide-text) hover:bg-(--kys-guide) hover:text-(--kys-guide-ink)"
-        >
-          Show
-        </button>
-      </form>
+        filters={[{ name: 'sort', label: 'Sort', options: SORT_OPTIONS, value: query.sort }]}
+      />
 
-      <section className="mt-6" aria-label="Patterns">
-        {patterns.length === 0 ? (
-          <p className="text-[15px] text-(--kys-muted)">
-            {query.page > pages ? (
-              <>
-                There aren&apos;t that many pages.{' '}
-                <Link
-                  href={patternsHref({ ...query, page: 1 })}
-                  className="underline hover:text-(--kys-guide-text)"
-                >
-                  Back to the first page
-                </Link>
-                .
-              </>
-            ) : (
-              <>
-                Nobody has published a pattern yet. Open a{' '}
-                <Link href="/synths" className="underline hover:text-(--kys-guide-text)">
-                  synth
-                </Link>
-                , open its sequencer, save a pattern to My patterns, and publish it from there.
-              </>
-            )}
-          </p>
-        ) : (
+      <section aria-label="Patterns">
+        {patterns.length > 0 ? (
           <PatternCards patterns={patterns} />
+        ) : query.page > pages ? (
+          <Empty title="There aren’t that many pages">
+            <Link href={patternsHref({ ...query, page: 1 })} className="kys-site-link">
+              Back to the first page
+            </Link>
+          </Empty>
+        ) : (
+          <Empty title="Nobody has published a pattern yet">
+            Open a{' '}
+            <Link href="/synths" className="kys-site-link">
+              synth
+            </Link>
+            , open its sequencer, save a pattern to My patterns, and publish it from there.
+          </Empty>
         )}
       </section>
 
-      {pages > 1 && (
-        <nav className="mt-6 flex items-center justify-between text-sm" aria-label="Pages">
-          {query.page > 1 ? (
-            <Link
-              href={patternsHref({ ...query, page: Math.min(query.page - 1, pages) })}
-              className="hover:text-(--kys-guide-text)"
-            >
-              ← Previous
-            </Link>
-          ) : (
-            <span />
-          )}
-          <span className="text-(--kys-muted)">
-            Page {Math.min(query.page, pages)} of {pages}
-          </span>
-          {query.page < pages ? (
-            <Link
-              href={patternsHref({ ...query, page: query.page + 1 })}
-              className="hover:text-(--kys-guide-text)"
-            >
-              Next →
-            </Link>
-          ) : (
-            <span />
-          )}
-        </nav>
-      )}
+      <ExplorePages
+        page={query.page}
+        pages={pages}
+        hrefOf={(page) => patternsHref({ ...query, page })}
+      />
     </article>
   );
 }

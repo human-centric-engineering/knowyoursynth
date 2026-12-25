@@ -15,6 +15,8 @@ export interface Choice<T extends string = string> {
   /** Said on hover, when the label is short for something. */
   title?: string;
   href?: string;
+  /** How many it holds, after its label. */
+  count?: number;
   disabled?: boolean;
 }
 
@@ -43,6 +45,7 @@ export function Choices<T extends string>({
     <>
       {lamp && <Lamp state={on ? lamp : 'off'} />}
       {o.label}
+      {o.count !== undefined && <span className="kys-choice-count">{o.count}</span>}
     </>
   );
   const links = options.length > 0 && options.every((o) => o.href);

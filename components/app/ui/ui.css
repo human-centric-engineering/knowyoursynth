@@ -427,6 +427,11 @@
     inset 0 1px 0 var(--kys-hi),
     0 1px 2px var(--kys-lo);
 }
+.kys-choice-count {
+  font-family: var(--kys-face-value);
+  font-size: 12px;
+  font-weight: 400;
+}
 .kys-choice:disabled {
   color: var(--kys-faint);
   cursor: default;

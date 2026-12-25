@@ -21,7 +21,7 @@ import {
   type ComingSoonSynth,
 } from '@/lib/app/catalogue/read';
 import { getCatalogueScope } from '@/lib/app/catalogue/scope';
-import { panelSize } from '@/lib/app/picker/read';
+import { panelSize } from '@/lib/app/synths/panel-size';
 import { BRAND } from '@/lib/brand';
 
 /**

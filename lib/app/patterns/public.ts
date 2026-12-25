@@ -25,6 +25,7 @@ import type {
   PublishedPatternCard,
 } from '@/lib/app/patterns/data';
 import { patternOf } from '@/lib/app/patterns/store';
+import type { Pattern } from '@/lib/app/sequencer/pattern';
 
 /** What a published pattern's every read needs: published, with an address, and not unlisted. */
 const PUBLISHED = {
@@ -88,6 +89,15 @@ const CARD_SELECT = {
   _count: { select: { copies: true } },
 } as const satisfies Prisma.UserPatternSelect;
 
+/** Where the notes of a pattern's first part fall, as its card draws them. */
+function notesOf(pattern: Pattern): PublishedPatternCard['notes'] {
+  return pattern.parts[0].steps.flatMap((step, i) =>
+    step.on
+      ? step.notes.map((n): [number, number, number] => [i + (n.nudge ?? 0), n.gate, n.note])
+      : []
+  );
+}
+
 /** Published rows as cards. One whose owner has no username is left out: it has no byline to give. */
 async function toCards(
   rows: Prisma.UserPatternGetPayload<{ select: typeof CARD_SELECT }>[],
@@ -111,6 +121,7 @@ async function toCards(
         synthName,
         steps: pattern ? pattern.parts[0].steps.length : 0,
         parts: pattern ? pattern.parts.length : 0,
+        notes: pattern ? notesOf(pattern) : [],
         publishedAt: r.publishedAt.toISOString(),
         author: owner.username,
         authorProfile: owner.public,

@@ -134,6 +134,8 @@ export interface PublishedPatternCard {
   synthName: string | null;
   steps: number;
   parts: number;
+  /** Its first part's notes, for a drawing of it: the step each starts in, how many steps it lasts, and its pitch. */
+  notes: [start: number, length: number, note: number][];
   publishedAt: string;
   author: string;
   authorProfile: boolean;

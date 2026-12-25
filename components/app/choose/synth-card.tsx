@@ -75,14 +75,15 @@ function Standing({ synth, preview }: { synth: CardSynth; preview: boolean }) {
   ) : null;
 }
 
-function Bench({
+/** A synth's panel on the bench, for a card about it or about something made on it. */
+export function Bench({
   id,
   size,
-  first,
+  first = false,
 }: {
   id: string;
   size: { width: number; height: number };
-  first: boolean;
+  first?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   // One asked for at once can fail before the page wakes, when nobody is listening for its error.

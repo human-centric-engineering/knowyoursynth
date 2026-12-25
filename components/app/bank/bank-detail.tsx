@@ -7,31 +7,33 @@
  *
  * One addition the prototype did not have: an instrument says which original it recreates, and lists its recreations
  * (owner ruling at claim, `f-databank`: a recreation is an instrument of its own, linked to the original it models).
+ *
+ * Redrawn in `f-site-look` t-468: what it is on the stage, with an instrument's panel beside it when the app has one,
+ * then its records in rows, and beside those the people and instruments it leads to.
  */
 
+import '@/components/app/bank/bank.css';
+
+import { Fragment } from 'react';
 import Link from 'next/link';
 import type { Bank, BankPart, BankSong } from '@/lib/app/bank/data';
 import type {
   ArtistDetail,
   BankKind,
   InstrumentDetail,
-  InstrumentRef,
   MakerDetail,
   SongDetail,
 } from '@/lib/app/bank/read';
 import type { LinkSummary } from '@/lib/app/links/read';
+import { SONG_KIND } from '@/components/app/bank/lists';
 import { bankHref } from '@/components/app/bank/routes';
 import { SuggestForm } from '@/components/app/bank/suggest-form';
 import { LinksSection } from '@/components/app/links/links-section';
-import { soundHref, synthHref } from '@/components/app/synth/routes';
-
-const KIND: Record<BankSong['kind'], string> = {
-  song: 'Song',
-  album: 'Album',
-  score: 'Score',
-  body: 'Body of work',
-  performance: 'Performance',
-};
+import { soundHref, synthHref, synthThumbnailHref } from '@/components/app/synth/routes';
+import { Tag } from '@/components/app/ui/tag';
+import { Button } from '@/components/ui/button';
+import { kindLabel } from '@/lib/app/picker/list';
+import { panelSize } from '@/lib/app/synths/panel-size';
 
 /** The names a page prints for the ids it links to. */
 export interface BankNames {
@@ -93,128 +95,154 @@ export function Welcome({ tab, names }: { tab: BankKind; names: BankNames }) {
     return name ? [{ id, name }] : [];
   });
   return (
-    <div className="max-w-[68ch]">
-      <p className="text-[15px] leading-relaxed text-(--kys-text)/90">{WELCOME[tab]}</p>
+    <div className="kys-page-words">
+      <p>{WELCOME[tab]}</p>
       {picks.length > 0 && (
-        <>
-          <p className="kys-label mt-5 text-(--kys-muted)">Start with</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {picks.map((p) => (
-              <Chip key={p.id} href={bankHref(tab, p.id)}>
-                {p.name}
-              </Chip>
-            ))}
-          </div>
-        </>
+        <p className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          Start with
+          {picks.map((p) => (
+            <Link key={p.id} href={bankHref(tab, p.id)} className="kys-site-link">
+              {p.name}
+            </Link>
+          ))}
+        </p>
       )}
       {tab === 'instruments' && <SuggestForm />}
     </div>
   );
 }
 
-function Chip({ children, href, tone }: { children: React.ReactNode; href: string; tone?: 'app' }) {
+/** What it is, on the stage: its kind and years, its name, a line about it, and what to do with it. */
+function Head({
+  over,
+  name,
+  line,
+  synth,
+  children,
+}: {
+  over?: string;
+  name: string;
+  line?: string;
+  /** The app's own synth that models it, for its panel's picture. */
+  synth?: string;
+  children?: React.ReactNode;
+}) {
+  const size = synth ? panelSize(synth) : null;
   return (
-    <Link
-      href={href}
-      className={`rounded-md border px-2.5 py-1 text-left text-sm ${tone === 'app' ? 'border-(--kys-guide-rim) text-(--kys-guide-text) hover:bg-(--kys-guide) hover:text-(--kys-guide-ink)' : 'border-(--kys-line) text-(--kys-text) hover:border-(--kys-muted)'}`}
-    >
-      {children}
-    </Link>
+    <div className="kys-band">
+      <header className="kys-wide kys-bank-head">
+        <div>
+          {over && <p className="kys-bank-head-over">{over}</p>}
+          <h1 className="kys-page-title mt-1">{name}</h1>
+          {line && <p className="kys-bank-head-line">{line}</p>}
+          {children}
+        </div>
+        {synth && size && (
+          // A picture of a page, from the app's own route: next/image would only re-encode it.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={synthThumbnailHref(synth, 'card')}
+            alt=""
+            width={size.width}
+            height={size.height}
+            style={{ aspectRatio: `${size.width} / ${size.height}` }}
+          />
+        )}
+      </header>
+    </div>
+  );
+}
+
+/** The records and words in the wide column; what it leads to beside them, when it leads to anything. */
+function Body({ children, aside }: { children: React.ReactNode; aside: React.ReactNode[] }) {
+  const beside = aside.some(Boolean);
+  return (
+    <div className="kys-wide kys-bank-body" data-one={beside ? undefined : ''}>
+      <div className="kys-bank-main">{children}</div>
+      {beside && <div className="kys-bank-aside">{aside}</div>}
+    </div>
   );
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-6">
-      <h3 className="kys-label mb-2 text-(--kys-muted)">{title}</h3>
+    <section className="kys-bank-section">
+      <h2 className="kys-title">{title}</h2>
       {children}
     </section>
-  );
-}
-
-function Head({ over, name, line }: { over?: string; name: string; line?: string }) {
-  return (
-    <>
-      {over && <p className="kys-label text-(--kys-muted)">{over}</p>}
-      <h2 className="kys-section-title mt-1">{name}</h2>
-      {line && <p className="mt-2 max-w-[70ch] text-[16px] leading-relaxed">{line}</p>}
-    </>
   );
 }
 
 const line = (parts: (string | null | undefined | false)[]) => parts.filter(Boolean).join(' · ');
 
 /** Links that open a synth's panel in this app, one per listed app synth modelling the instrument. */
-function AppLinks({ synths, names }: { synths: string[]; names: BankNames }) {
-  return synths.flatMap((sid) => {
-    const s = names.synths.get(sid);
-    return s
-      ? [
-          <Chip key={sid} tone="app" href={synthHref(sid)}>
-            Open the {s.maker} {s.name} panel
-          </Chip>,
-        ]
-      : [];
-  });
-}
-
-function InstrumentChips({ items }: { items: InstrumentRef[] }) {
-  return (
-    <div className="flex flex-wrap gap-2">
-      {items.map((i) => (
-        <Chip key={i.id} href={bankHref('instruments', i.id)}>
-          {i.name}
-        </Chip>
-      ))}
-    </div>
-  );
-}
-
-function PeopleChips({
-  tab,
-  people,
+function AppLinks({
+  synths,
+  names,
+  lead = false,
 }: {
-  tab: 'artists' | 'makers';
-  people: { id: string; name: string }[];
+  synths: string[];
+  names: BankNames;
+  /** What the page is for: the first is its one lit button. */
+  lead?: boolean;
 }) {
+  const listed = synths.flatMap((id) => {
+    const s = names.synths.get(id);
+    return s ? [{ id, ...s }] : [];
+  });
+  if (!listed.length) return null;
   return (
-    <div className="flex flex-wrap gap-2">
-      {people.map((p) => (
-        <Chip key={p.id} href={bankHref(tab, p.id)}>
-          {p.name}
-        </Chip>
+    <div className="kys-bank-row-of">
+      {listed.map((s, k) => (
+        <Button
+          key={s.id}
+          asChild
+          size={lead ? 'default' : 'sm'}
+          variant={!lead ? 'outline' : k ? 'secondary' : 'default'}
+        >
+          <Link href={synthHref(s.id)}>
+            Open the {s.maker} {s.name} panel
+          </Link>
+        </Button>
       ))}
     </div>
   );
 }
 
-function Innovations({ title, items }: { title: string; items: string[] }) {
-  if (!items.length) return null;
+/** Other pages of the databank, by name. */
+function Others({ tab, items }: { tab: BankKind; items: { id: string; name: string }[] }) {
   return (
-    <Section title={title}>
-      <ul className="flex max-w-[70ch] list-disc flex-col gap-1.5 pl-5 text-[15px] leading-relaxed">
-        {items.map((t) => (
-          <li key={t}>{t}</li>
-        ))}
-      </ul>
-    </Section>
+    <ul className="flex flex-wrap gap-x-5 gap-y-1.5">
+      {items.map((i) => (
+        <li key={i.id}>
+          <Link href={bankHref(tab, i.id)} className="kys-site-link">
+            {i.name}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Points({ items }: { items: string[] }) {
+  return (
+    <ul className="kys-bank-points">
+      {items.map((t) => (
+        <li key={t}>{t}</li>
+      ))}
+    </ul>
   );
 }
 
 /** A work's artists, each a link to their page when the databank has one. */
-function Credits({ ids, names, strong }: { ids: string[]; names: BankNames; strong?: boolean }) {
+function Credits({ ids, names }: { ids: string[]; names: BankNames }) {
   return ids.map((id, k) => {
     const name = names.artists.get(id);
     return (
       <span key={id}>
         {k > 0 && ' · '}
         {name ? (
-          <Link
-            href={bankHref('artists', id)}
-            className={
-              strong ? 'font-semibold text-(--kys-guide-text) hover:underline' : 'hover:underline'
-            }
-          >
+          <Link href={bankHref('artists', id)} className="kys-site-link">
             {name}
           </Link>
         ) : (
@@ -225,79 +253,71 @@ function Credits({ ids, names, strong }: { ids: string[]; names: BankNames; stro
   });
 }
 
-/** A work as a card: its credit, the instruments, what they play, and a sound in that style on each synth that has one. */
-function SongCard({
-  s,
-  names,
-  hideArtist,
-}: {
-  s: BankSong;
-  names: BankNames;
-  hideArtist?: boolean;
-}) {
+/** A work as a row: its year and credit, the instruments, what they play, and a patch in that style on each synth that has one. */
+function Work({ s, names, hideArtist }: { s: BankSong; names: BankNames; hideArtist?: boolean }) {
   return (
-    <li className="flex flex-col rounded-xl border border-(--kys-line) bg-(--kys-ground) p-3.5">
-      <div className="flex items-baseline justify-between gap-3">
-        <Link
-          href={bankHref('songs', s.id)}
-          className="min-w-0 text-left leading-snug font-semibold hover:underline"
-        >
+    <li className="kys-bank-work">
+      <span className="kys-bank-when">{s.year}</span>
+      <div>
+        <Link href={bankHref('songs', s.id)} className="kys-site-link kys-bank-work-name">
           {s.title}
         </Link>
-        <span className="shrink-0 font-mono text-xs text-(--kys-faint)">{s.year}</span>
+        {!hideArtist && (
+          <p className="kys-bank-credit">
+            <Credits ids={s.artists} names={names} />
+          </p>
+        )}
       </div>
-      {!hideArtist && (
-        <p className="text-[14px] leading-snug text-(--kys-text)/90">
-          <Credits ids={s.artists} names={names} />
-        </p>
-      )}
-      {s.parts.map((p, k) => (
-        <Part key={k} p={p} names={names} />
-      ))}
+      <div>
+        {s.parts.map((p, k) => (
+          <Part key={k} p={p} names={names} />
+        ))}
+      </div>
     </li>
   );
 }
 
 function Part({ p, names }: { p: BankPart; names: BankNames }) {
+  const played = p.instruments.flatMap((id) => {
+    const name = names.instruments.get(id);
+    return name ? [{ id, name }] : [];
+  });
+  const patches = Object.entries(p.sounds ?? {}).flatMap(([sid, soundId]) => {
+    const synth = names.synths.get(sid);
+    const sound = names.sounds[sid]?.[soundId];
+    return synth && sound ? [{ sid, soundId, synth: synth.name, sound }] : [];
+  });
   return (
-    <div className="mt-1.5">
-      <p className="kys-label text-(--kys-muted)">
-        Played on: <span className="text-(--kys-text)">{p.on}</span>
+    <div className="kys-bank-part">
+      <p>{p.text}</p>
+      <p className="kys-bank-on">
+        Played on: <span>{p.on}</span>
       </p>
-      <p className="mt-1 text-[14px] leading-relaxed text-(--kys-muted)">{p.text}</p>
-      <div className="mt-2 flex flex-wrap gap-1.5">
-        {p.instruments.flatMap((id) => {
-          const name = names.instruments.get(id);
-          return name
-            ? [
-                <Link
-                  key={id}
-                  href={bankHref('instruments', id)}
-                  className="rounded border border-(--kys-line) px-1.5 py-0.5 text-xs text-(--kys-muted) hover:border-(--kys-muted) hover:text-(--kys-text)"
-                >
-                  {name}
-                </Link>,
-              ]
-            : [];
-        })}
-      </div>
-      {Object.entries(p.sounds ?? {}).map(([sid, soundId]) => {
-        const synth = names.synths.get(sid);
-        const sound = names.sounds[sid]?.[soundId];
-        return (
-          synth &&
-          sound && (
-            <Link
-              key={sid}
-              href={soundHref(sid, soundId)}
-              className="mt-2 block rounded-md border border-(--kys-line) px-2.5 py-1 text-left text-sm text-(--kys-muted) hover:border-(--kys-muted) hover:text-(--kys-text)"
-            >
-              Load a patch in this style on the {synth.name}:{' '}
-              <span className="text-(--kys-text)">{sound}</span>
-            </Link>
-          )
-        );
-      })}
+      {played.length > 0 && (
+        <p className="kys-bank-on">
+          {played.map((i, k) => (
+            <Fragment key={i.id}>
+              {k > 0 && ' · '}
+              <Link href={bankHref('instruments', i.id)} className="kys-site-link">
+                {i.name}
+              </Link>
+            </Fragment>
+          ))}
+        </p>
+      )}
+      {patches.length > 0 && (
+        <div className="kys-bank-row-of">
+          {patches.map((x) => (
+            <Button key={x.sid} asChild variant="outline" size="sm">
+              <Link href={soundHref(x.sid, x.soundId)}>
+                <span>
+                  Load a patch in this style on the {x.synth}: {x.sound}
+                </span>
+              </Link>
+            </Button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -316,67 +336,61 @@ export function ArtistPage({
   const over = line([a.kind === 'group' ? 'Group' : a.roles.join(', '), a.country, a.active]);
   return (
     <article>
-      <Head over={over} name={a.name} line={a.summary} />
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        {d.eras.map((e) => (
-          <span
-            key={e}
-            className="rounded bg-(--kys-guide-wash) px-1.5 py-0.5 font-mono text-xs text-(--kys-guide-text)"
-          >
-            {e}
-          </span>
-        ))}
-        {a.genres.map((g) => (
-          <span
-            key={g}
-            className="rounded border border-(--kys-line) px-1.5 py-0.5 text-xs text-(--kys-muted)"
-          >
-            {g}
-          </span>
-        ))}
-      </div>
-      <p className="mt-4 max-w-[70ch] text-[15px] leading-relaxed text-(--kys-text)/90">
-        {a.story}
-      </p>
-      <LinksSection
-        target="artist"
-        id={a.id}
-        summary={links}
-        suggest={[{ kind: 'artist', id: a.id, name: a.name }]}
-        className="mt-6"
-      />
-      <Innovations title="What they did differently" items={a.innovations} />
-      {/* The prototype put both under one heading, which mislabels a group that is also in a group. */}
-      {d.members.length > 0 && (
-        <Section title="Members in the databank">
-          <PeopleChips tab="artists" people={d.members} />
-        </Section>
-      )}
-      {d.groups.length > 0 && (
-        <Section title="Member of">
-          <PeopleChips tab="artists" people={d.groups} />
-        </Section>
-      )}
-      {d.songs.length > 0 && (
-        <Section title={`Records (${d.songs.length})`}>
-          <ul className="grid gap-2 xl:grid-cols-2">
-            {d.songs.map((s) => (
-              <SongCard
-                key={s.id}
-                s={s}
-                names={names}
-                // Their own record needs no credit; one they only played a part on does.
-                hideArtist={s.artists.length === 1 && s.artists[0] === a.id}
-              />
-            ))}
-          </ul>
-        </Section>
-      )}
-      {d.instruments.length > 0 && (
-        <Section title="Synths">
-          <InstrumentChips items={d.instruments} />
-        </Section>
-      )}
+      <Head over={over} name={a.name} line={a.summary}>
+        <div className="kys-bank-row-of">
+          {[...d.eras, ...a.genres].map((t) => (
+            <Tag key={t}>{t}</Tag>
+          ))}
+        </div>
+      </Head>
+      <Body
+        aside={[
+          a.innovations.length > 0 && (
+            <Section key="did" title="What they did differently">
+              <Points items={a.innovations} />
+            </Section>
+          ),
+          // The prototype put both under one heading, which mislabels a group that is also in a group.
+          d.members.length > 0 && (
+            <Section key="members" title="Members in the databank">
+              <Others tab="artists" items={d.members} />
+            </Section>
+          ),
+          d.groups.length > 0 && (
+            <Section key="groups" title="Member of">
+              <Others tab="artists" items={d.groups} />
+            </Section>
+          ),
+          d.instruments.length > 0 && (
+            <Section key="synths" title="Synths">
+              <Others tab="instruments" items={d.instruments} />
+            </Section>
+          ),
+        ]}
+      >
+        <p>{a.story}</p>
+        <LinksSection
+          target="artist"
+          id={a.id}
+          summary={links}
+          suggest={[{ kind: 'artist', id: a.id, name: a.name }]}
+        />
+        {d.songs.length > 0 && (
+          <Section title={`Records (${d.songs.length})`}>
+            <ul>
+              {d.songs.map((s) => (
+                <Work
+                  key={s.id}
+                  s={s}
+                  names={names}
+                  // Their own record needs no credit; one they only played a part on does.
+                  hideArtist={s.artists.length === 1 && s.artists[0] === a.id}
+                />
+              ))}
+            </ul>
+          </Section>
+        )}
+      </Body>
     </article>
   );
 }
@@ -396,45 +410,45 @@ export function MakerPage({
   return (
     <article>
       <Head over={over} name={m.name} line={m.summary} />
-      <p className="mt-4 max-w-[70ch] text-[15px] leading-relaxed text-(--kys-text)/90">
-        {m.story}
-      </p>
-      <Innovations title="What they introduced" items={m.innovations} />
-      {d.instruments.length > 0 && (
-        <Section title="Instruments">
-          <ul className="grid gap-2 xl:grid-cols-2">
-            {d.instruments.map((ref) => {
-              const i = full.get(ref.id);
-              return (
-                <li
-                  key={ref.id}
-                  className="rounded-xl border border-(--kys-line) bg-(--kys-ground) p-3.5"
-                >
-                  <div className="flex items-baseline justify-between gap-3">
-                    <Link
-                      href={bankHref('instruments', ref.id)}
-                      className="text-left leading-snug font-semibold hover:underline"
-                    >
-                      {ref.name}
-                    </Link>
-                    <span className="shrink-0 font-mono text-xs text-(--kys-faint)">
-                      {ref.year}
-                    </span>
-                  </div>
-                  {i && (
-                    <p className="mt-1 text-[14px] leading-relaxed text-(--kys-muted)">{i.text}</p>
-                  )}
-                  {i?.app?.some((sid) => names.synths.has(sid)) && (
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      <AppLinks synths={i.app} names={names} />
+      <Body
+        aside={[
+          m.innovations.length > 0 && (
+            <Section key="did" title="What they introduced">
+              <Points items={m.innovations} />
+            </Section>
+          ),
+        ]}
+      >
+        <p>{m.story}</p>
+        {d.instruments.length > 0 && (
+          <Section title="Instruments">
+            <ul>
+              {d.instruments.map((ref) => {
+                const i = full.get(ref.id);
+                return (
+                  <li key={ref.id} className="kys-bank-work">
+                    <span className="kys-bank-when">{ref.year}</span>
+                    <div>
+                      <Link
+                        href={bankHref('instruments', ref.id)}
+                        className="kys-site-link kys-bank-work-name"
+                      >
+                        {ref.name}
+                      </Link>
                     </div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </Section>
-      )}
+                    {i && (
+                      <div className="kys-bank-part">
+                        <p>{i.text}</p>
+                        <AppLinks synths={i.app ?? []} names={names} />
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </Section>
+        )}
+      </Body>
     </article>
   );
 }
@@ -452,23 +466,25 @@ export function SongPage({
   const s = d.song;
   return (
     <article>
-      <Head over={line([KIND[s.kind], s.year, s.album])} name={s.title} />
-      <p className="mt-2 text-[16px]">
-        {s.credit && <span className="text-(--kys-muted)">{s.credit} — </span>}
-        <Credits ids={s.artists} names={names} strong />
-      </p>
-      <LinksSection
-        target="song"
-        id={s.id}
-        summary={links}
-        suggest={[{ kind: 'song', id: s.id, name: s.title }]}
-        className="mt-6"
-      />
-      <div className="mt-4 max-w-[70ch]">
-        {s.parts.map((p, k) => (
-          <Part key={k} p={p} names={names} />
-        ))}
-      </div>
+      <Head over={line([SONG_KIND[s.kind], s.year, s.album])} name={s.title}>
+        <p className="kys-bank-head-line">
+          {s.credit && `${s.credit} — `}
+          <Credits ids={s.artists} names={names} />
+        </p>
+      </Head>
+      <Body aside={[]}>
+        <div className="max-w-[70ch]">
+          {s.parts.map((p, k) => (
+            <Part key={k} p={p} names={names} />
+          ))}
+        </div>
+        <LinksSection
+          target="song"
+          id={s.id}
+          summary={links}
+          suggest={[{ kind: 'song', id: s.id, name: s.title }]}
+        />
+      </Body>
     </article>
   );
 }
@@ -486,70 +502,71 @@ export function InstrumentPage({
   const i = d.instrument;
   return (
     <article>
-      <Head over={line([i.maker, i.year, i.kind])} name={i.name} line={i.text} />
-      {d.recreationOf && (
-        <p className="mt-3 text-[15px]">
-          A recreation of the{' '}
-          <Link
-            href={bankHref('instruments', d.recreationOf.id)}
-            className="font-semibold text-(--kys-guide-text) hover:underline"
-          >
-            {d.recreationOf.name}
-          </Link>{' '}
-          <span className="text-(--kys-muted)">
+      <Head
+        over={line([i.maker, i.year, kindLabel(i.kind)])}
+        name={i.name}
+        line={i.text}
+        synth={d.synths.find((id) => names.synths.has(id))}
+      >
+        {d.recreationOf && (
+          <p className="mt-3 text-[15px]">
+            A recreation of the{' '}
+            <Link href={bankHref('instruments', d.recreationOf.id)} className="kys-site-link">
+              {d.recreationOf.name}
+            </Link>{' '}
             ({line([d.recreationOf.maker, d.recreationOf.year])})
-          </span>
-        </p>
-      )}
-      {d.synths.some((sid) => names.synths.has(sid)) && (
-        <div className="mt-3 flex flex-wrap gap-2">
-          <AppLinks synths={d.synths} names={names} />
-        </div>
-      )}
-      <LinksSection
-        target="instrument"
-        id={i.id}
-        summary={links}
-        suggest={[{ kind: 'instrument', id: i.id, name: i.name }]}
-        className="mt-6"
-      />
-      {d.people.length > 0 && (
-        <Section title="The people behind it">
-          <PeopleChips tab="makers" people={d.people} />
-        </Section>
-      )}
-      {d.songs.length > 0 && (
-        <Section title={`Heard on (${d.songs.length})`}>
-          <ul className="grid gap-2 xl:grid-cols-2">
-            {d.songs.map((s) => (
-              <SongCard key={s.id} s={s} names={names} />
-            ))}
-          </ul>
-        </Section>
-      )}
-      {d.artists.length > 0 && (
-        <Section title="Artists who used one">
-          <PeopleChips tab="artists" people={d.artists} />
-        </Section>
-      )}
-      {d.recreations.length > 0 && (
-        <Section title="Recreations">
-          <InstrumentChips items={d.recreations} />
-        </Section>
-      )}
-      {i.source && (
-        <p className="mt-6 text-[13px] text-(--kys-muted)">
-          Source:{' '}
-          <a
-            href={i.source}
-            target="_blank"
-            rel="noopener noreferrer nofollow"
-            className="underline hover:text-(--kys-guide-text)"
-          >
-            {new URL(i.source).hostname.replace(/^www\./, '')}
-          </a>
-        </p>
-      )}
+          </p>
+        )}
+        <AppLinks synths={d.synths} names={names} lead />
+      </Head>
+      <Body
+        aside={[
+          d.people.length > 0 && (
+            <Section key="people" title="The people behind it">
+              <Others tab="makers" items={d.people} />
+            </Section>
+          ),
+          d.artists.length > 0 && (
+            <Section key="artists" title="Artists who used one">
+              <Others tab="artists" items={d.artists} />
+            </Section>
+          ),
+          d.recreations.length > 0 && (
+            <Section key="recreations" title="Recreations">
+              <Others tab="instruments" items={d.recreations} />
+            </Section>
+          ),
+          i.source && (
+            <p key="source" className="kys-bank-source">
+              Source:{' '}
+              <a
+                href={i.source}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="kys-site-link"
+              >
+                {new URL(i.source).hostname.replace(/^www\./, '')}
+              </a>
+            </p>
+          ),
+        ]}
+      >
+        <LinksSection
+          target="instrument"
+          id={i.id}
+          summary={links}
+          suggest={[{ kind: 'instrument', id: i.id, name: i.name }]}
+        />
+        {d.songs.length > 0 && (
+          <Section title={`Heard on (${d.songs.length})`}>
+            <ul>
+              {d.songs.map((s) => (
+                <Work key={s.id} s={s} names={names} />
+              ))}
+            </ul>
+          </Section>
+        )}
+      </Body>
     </article>
   );
 }

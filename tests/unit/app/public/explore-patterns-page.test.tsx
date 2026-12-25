@@ -27,6 +27,10 @@ const card = (over: Partial<PublishedPatternCard> = {}): PublishedPatternCard =>
   synthName: 'Model D',
   steps: 16,
   parts: 2,
+  notes: [
+    [0, 1, 48],
+    [4, 2, 55],
+  ],
   publishedAt: '2026-10-22T10:00:00.000Z',
   author: 'patchwork',
   authorProfile: true,
@@ -71,6 +75,9 @@ describe('/explore/patterns', () => {
     expect(list.getByText('3 saves')).toBeInTheDocument();
     expect(list.getByRole('link', { name: '@patchwork' })).toHaveAttribute('href', '/u/patchwork');
     expect(list.getByText('@moog_fan').closest('a')).toBeNull();
+    // drawn from its notes
+    const drawing = list.getByRole('link', { name: 'Acid walk' }).closest('li')?.querySelector('svg');
+    expect(drawing?.querySelectorAll('rect')).toHaveLength(2);
     // the tabs between Explore's two lists
     expect(screen.getByRole('link', { name: 'Patterns' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('link', { name: 'Patches' })).toHaveAttribute('href', '/explore');
