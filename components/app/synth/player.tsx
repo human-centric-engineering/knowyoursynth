@@ -111,11 +111,14 @@ export function SoundPicker({
  */
 export function SoundsDrawer({
   open,
+  title = 'Patches',
   onClose,
   pickRef,
   children,
 }: {
   open: boolean;
+  /** Across the top: "Patches on the Model D". */
+  title?: string;
   onClose: () => void;
   /** The patch picker that opens it. */
   pickRef: RefObject<HTMLButtonElement | null>;
@@ -161,7 +164,7 @@ export function SoundsDrawer({
   return (
     <div ref={pop} className="kys-sounds-pop" role="dialog" aria-label="Patches" hidden={!open}>
       <div className="kys-drawer-head">
-        <p className="kys-drawer-title">Patches</p>
+        <p className="kys-drawer-title">{title}</p>
         {/* The drawer covers the picker, so it carries its own way out. */}
         <button
           type="button"
@@ -175,7 +178,7 @@ export function SoundsDrawer({
           <X size={17} aria-hidden="true" />
         </button>
       </div>
-      <div className="kys-sounds-pop-body kys-scroll">{children}</div>
+      <div className="kys-sounds-pop-body">{children}</div>
     </div>
   );
 }
@@ -406,12 +409,15 @@ export function PlayButton({
   waiting = false,
   onClick,
   position,
+  help = 'The pattern named beside it, played through the panel: the patch’s riff, unless another is chosen there or in the sequencer.',
 }: {
   playing: boolean;
   /** A start waiting for a patch to load: a spinner in place of Stop's square, and pressing it cancels the start. */
   waiting?: boolean;
   onClick: () => void;
   position?: () => SeqPosition | null;
+  /** What it plays, where that is not the pattern beside it. */
+  help?: string;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
   const stepped = playing && !!position;
@@ -431,7 +437,7 @@ export function PlayButton({
           ? 'Waiting for the patch to load before it plays. Press to cancel.'
           : playing
             ? undefined
-            : 'The pattern named beside it, played through the panel: the patch’s riff, unless another is chosen there or in the sequencer.'
+            : help
       }
     >
       <button

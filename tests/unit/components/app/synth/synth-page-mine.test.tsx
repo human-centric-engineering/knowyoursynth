@@ -31,6 +31,7 @@ import {
   reducedMotion,
   stepShown,
   tallScreen,
+  showPatches,
 } from '@/tests/helpers/synth-side';
 import { expectRiff, patternsSent } from '@/tests/helpers/riff-sent';
 
@@ -208,6 +209,7 @@ const button = (name: string | RegExp) => screen.getByRole('button', { name });
 /** The library, opening its drawer at `lg` and up (t-70). */
 const soundLibrary = () => {
   openSide('Sounds');
+  showPatches('Library');
   return screen.getByRole('region', { name: 'Patch library' });
 };
 /** The header's Save and Share, each opening what it does under it (`f-player-frame` t-453). */
@@ -218,6 +220,7 @@ const cutoff = () =>
   screen.getAllByRole('slider', { name: /CUTOFF/ })[0].getAttribute('aria-valuenow');
 const mySounds = () => {
   openSide('Sounds');
+  showPatches('Mine');
   return screen.getByRole('region', { name: 'My patches' });
 };
 

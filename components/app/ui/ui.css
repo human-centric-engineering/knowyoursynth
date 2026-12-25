@@ -163,7 +163,8 @@
   color: var(--kys-guide-text);
   box-shadow: none;
 }
-[data-surface='consumer'] .ui-btn:is(:disabled, [aria-disabled='true']) {
+[data-surface='consumer'] .ui-btn:is(:disabled, [aria-disabled='true']),
+[data-surface='consumer'] .ui-btn.ui-btn-default[aria-disabled='true']:hover {
   background: transparent;
   color: var(--kys-faint);
   box-shadow: inset 0 0 0 1px var(--kys-line);
@@ -266,11 +267,54 @@
   background: transparent;
   color: inherit;
   font-size: 15px;
+}
+.kys-search input,
+.kys-search input:focus-visible {
   outline: none;
 }
 .kys-search input::placeholder {
   color: var(--kys-faint);
   opacity: 1;
+}
+/* The browser's own cross to clear it, in the words' grey in place of its blue. */
+.kys-search input::-webkit-search-cancel-button {
+  filter: grayscale(1);
+}
+
+/* One of many, from the browser's own list: outlined, as it narrows what is under it. */
+.kys-pick {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+}
+.kys-pick select {
+  min-height: 32px;
+  max-width: 100%;
+  padding: 0 30px 0 11px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--kys-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  box-shadow: inset 0 0 0 1px var(--kys-edge);
+  appearance: none;
+  cursor: pointer;
+}
+.kys-pick select:hover {
+  background: var(--kys-raised);
+}
+/* The list is the system's, and takes these where it can. */
+.kys-pick option {
+  background: var(--kys-surface);
+  color: var(--kys-text);
+}
+.kys-pick > svg {
+  position: absolute;
+  top: calc(50% - 8px);
+  right: 9px;
+  pointer-events: none;
 }
 
 /* A slider: what is set is filled. */
@@ -657,6 +701,19 @@
 .kys-row:has(> * > .kys-row-press[aria-current]) {
   box-shadow: inset 3px 0 0 var(--kys-guide-text);
 }
+/* Beside the title: a lamp, and where the current one is. */
+.kys-row-words:has(> .kys-row-mark) > .kys-row-title {
+  display: inline;
+}
+.kys-row-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 10px;
+  color: var(--kys-guide-text);
+  font-size: 13px;
+  white-space: nowrap;
+}
 .kys-row:has(> * > .kys-row-press[aria-busy]) {
   opacity: 0.6;
 }
@@ -826,6 +883,7 @@
   [data-surface='consumer'] .ui-menu-item,
   [data-surface='consumer'] .ui-tab,
   .kys-choice,
+  .kys-pick select,
   .kys-search {
     min-height: 44px;
   }

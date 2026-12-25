@@ -50,6 +50,7 @@ import {
   HeatRanks,
   Lens,
   LaneLayer,
+  OfferLayer,
   LessonBadges,
   LessonDim,
   Locator,
@@ -67,6 +68,7 @@ import {
   lessonCablesStore,
   mapStore,
   pendingStore,
+  tutorMarksStore,
   useStore,
 } from '@/components/app/synth/stores';
 import type { CableFocus } from '@/components/app/synth/stores';
@@ -367,6 +369,7 @@ export function SynthPanel({
   const mapState = useStore(mapStore, (m) => m.state);
   // A lesson step in the player's frame: the rest of the panel dimmed, and the cables it plugs picked out.
   const lessonCables = useStore(lessonCablesStore);
+  const tutored = useStore(tutorMarksStore);
   const lessonDims = useLessonDims(!dimOn && !heatOn && !areasOn);
   useEffect(() => {
     if (!pending) return undefined;
@@ -716,7 +719,7 @@ export function SynthPanel({
                 color={cb.color}
                 scale={scale}
                 active={focusedCable === id || !!guidedCables?.includes(id) || !!lifted}
-                marked={!areasOn && lessonCables.includes(id)}
+                marked={!areasOn && !tutored && lessonCables.includes(id)}
                 faded={
                   !lifted &&
                   ((dimOn && !areasOn && !!mapState && mapState[id] === 'dead') ||
@@ -768,6 +771,7 @@ export function SynthPanel({
         </g>
         {/* Over the cables, so a number is never under one. */}
         {!areasOn && <LaneLayer def={shown} values={values} />}
+        {!areasOn && <OfferLayer def={shown} values={values} />}
         {!areasOn && <LessonBadges def={shown} values={values} />}
       </g>
       {dimOn && !areasOn && <DoorRings def={def} values={values} />}

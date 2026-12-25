@@ -27,14 +27,16 @@ import type {
   Preset,
   SynthDef,
 } from '@/lib/app/synths/contract';
+import { ModuleName } from '@/components/app/synth/module-mark';
 import { MapNote } from '@/components/app/synth/sound-map';
 import { findStore, focusStore, pendingStore, useStore } from '@/components/app/synth/stores';
 import type { CableFocus, Focus } from '@/components/app/synth/stores';
-
-const PATCH = moduleOf('patch');
+import { Button } from '@/components/ui/button';
+import { Dial } from '@/components/app/ui/dial';
+import { Lamp } from '@/components/app/ui/lamp';
 
 /** The sound's own words, from the preset: just what the inspector needs of it. */
-type PresetContext = Pick<Preset, 'context'> | null;
+type PresetContext = (Pick<Preset, 'context'> & Partial<Pick<Preset, 'tweaks'>>) | null;
 
 interface Focused {
   f: Focus | null;
@@ -72,6 +74,59 @@ function place(f: { x: number; y: number }, w: number): CSSProperties {
     style.maxHeight = Math.max(160, vh - f.y - 30);
   }
   return style;
+}
+
+/** How far round a control stands, for its dial: null for one that is not turned (a switch, a selector). */
+function turnOf(c: Control, v: ControlValue | undefined): number | null {
+  return c.kind === 'cont' && typeof v === 'number' && c.max > c.min
+    ? (v - c.min) / (c.max - c.min)
+    : null;
+}
+
+/**
+ * A control's name, what it is set to and the part of the synth it is in, as the `PlayerParts` board draws them. The
+ * setting is a readout of the instrument, so it and the dial are amber.
+ */
+function ControlHead({
+  def,
+  c,
+  values,
+  full,
+}: {
+  def: SynthDef;
+  c: Control;
+  values: ControlValues;
+  full?: boolean;
+}) {
+  const v = values[c.id];
+  const turn = turnOf(c, v);
+  const Part = full ? 'h2' : 'span';
+  return (
+    <div className="kys-ctl-head kys-lit">
+      {turn != null && <Dial value={turn} size={50} />}
+      <div className="kys-ctl-said">
+        <p className="kys-ctl-name">{displayName(def, c)}</p>
+        <p className="kys-ctl-value">
+          {c.kind === 'bool' && <Lamp state={v ? 'on' : 'off'} />}
+          <span>{formatValue(c, v, values)}</span>
+        </p>
+      </div>
+      <Part className="kys-ctl-part">
+        <ModuleName module={c.module} />
+      </Part>
+    </div>
+  );
+}
+
+/** Something to do with this control next, from the patch's own suggestions. */
+function TryIt({ c, preset, className }: { c: Control; preset: PresetContext; className: string }) {
+  const tweak = preset?.tweaks?.find((t) => t.id === c.id);
+  if (!tweak) return null;
+  return (
+    <p className={className}>
+      <b>Try:</b> <span>{tweak.try}</span> <span className="text-(--kys-muted)">{tweak.hear}</span>
+    </p>
+  );
 }
 
 /** How this synth differs from common practice for the focused control, jack or section. `full` = the inspector's roomier version. */
@@ -123,7 +178,7 @@ function StoryRow({
   return (
     <div className={full ? 'mt-3' : 'mt-2'}>
       <p className="kys-label flex items-baseline gap-1.5">
-        <span style={{ color: PATCH.text }}>{tag}</span>
+        <span className="text-(--kys-text)">{tag}</span>
         {label && <span className="truncate text-(--kys-muted)">{label}</span>}
       </p>
       <div className={`mt-0.5 ${full ? 'text-[14.5px] leading-relaxed' : 'leading-snug'}`}>
@@ -175,8 +230,7 @@ function membersLine(def: SynthDef, area: Area): string {
   return parts.join(' · ');
 }
 
-const cardClass =
-  'pointer-events-none fixed z-50 overflow-hidden rounded-xl border border-(--kys-line) bg-(--kys-raised) p-3.5 shadow-2xl';
+const cardClass = 'kys-ctl-card';
 
 export interface TooltipProps {
   /** Info cards on. Off, only the card that guides a cable being plugged in still appears. */
@@ -231,28 +285,22 @@ export function Tooltip({
   if (!enabled && !patching && !(areas && area)) return null;
 
   if (mark) {
-    const mod = moduleOf(mark.module);
     return (
-      <div role="tooltip" className={`${cardClass} text-[13.5px]`} style={place(f, 320)}>
-        <p className="kys-label" style={{ color: mod.text }}>
-          {mod.label}
-        </p>
-        <p className="kys-title mt-0.5">{mark.name}</p>
-        <p className="mt-1.5 leading-snug text-(--kys-text)/90">{mark.help}</p>
+      <div role="tooltip" className={cardClass} style={place(f, 330)}>
+        <ModuleName module={mark.module} />
+        <p className="kys-ctl-name">{mark.name}</p>
+        <p>{mark.help}</p>
       </div>
     );
   }
 
   if (area) {
-    const mod = moduleOf(area.module);
     const here = membersLine(def, area);
     return (
-      <div role="tooltip" className={`${cardClass} text-[13.5px]`} style={place(f, 340)}>
-        <p className="kys-label" style={{ color: mod.text }}>
-          Section · <span className="text-(--kys-muted)">{mod.label}</span>
-        </p>
-        <p className="kys-title mt-0.5">{area.label}</p>
-        <p className="mt-1.5 leading-snug text-(--kys-text)/90">{area.help}</p>
+      <div role="tooltip" className={cardClass} style={place(f, 340)}>
+        <ModuleName module={area.module}>Section · {moduleOf(area.module).label}</ModuleName>
+        <p className="kys-ctl-name">{area.label}</p>
+        <p>{area.help}</p>
         <Unusual def={def} text={area.unusual} />
         {here && (
           <p className="mt-2 border-t border-(--kys-line) pt-2 text-xs leading-snug text-(--kys-muted)">
@@ -289,11 +337,11 @@ export function Tooltip({
           ? 'Patch cable'
           : 'If you plug it in here';
     return (
-      <div role="tooltip" className={`${cardClass} text-[13px]`} style={place(f, 380)}>
-        <p className="kys-label" style={{ color: PATCH.text }}>
-          {heading} · <span className="text-(--kys-muted)">{x.kind}</span>
-        </p>
-        <p className="kys-title mt-0.5">{x.title}</p>
+      <div role="tooltip" className={cardClass} style={place(f, 380)}>
+        <ModuleName module="patch">
+          {heading} · {x.kind}
+        </ModuleName>
+        <p className="kys-ctl-name">{x.title}</p>
         <Warnings list={x.warnings} className="mt-2" />
         <CableStory x={x} />
         {foot && (
@@ -308,44 +356,39 @@ export function Tooltip({
   const item = c || j;
   if (!item) return null;
   const ctxLine = c && preset && preset.context ? preset.context[c.id] : null;
-  const mod = c ? moduleOf(c.module) : PATCH;
   const here = j
     ? cables.filter((cb) => (cb.from === j.id || cb.to === j.id) && jm[cb.from] && jm[cb.to])
     : [];
   return (
-    <div role="tooltip" className={`${cardClass} text-[13.5px]`} style={place(f, 320)}>
-      <div className="flex items-baseline justify-between gap-3">
-        <span className="kys-label" style={{ color: mod.text }}>
-          {c
-            ? displayName(def, c)
-            : j && `${jackName(j)} · ${j.dir === 'out' ? 'output' : 'input'}`}
-        </span>
-        {c && (
-          <span className="font-mono text-(--kys-text)">
-            {formatValue(c, values[c.id], values)}
-          </span>
-        )}
-      </div>
-      <p className="mt-1.5 leading-snug text-(--kys-text)/90">{item.help}</p>
-      <Unusual def={def} text={item.unusual} />
-      {c && (
-        <MapNote
-          def={def}
-          c={c}
-          values={values}
-          className="mt-2 border-t border-(--kys-line) pt-2"
-        />
+    <div role="tooltip" className={cardClass} style={place(f, 330)}>
+      {/* What it is, what it does in this patch, then what to try. */}
+      {c ? (
+        <ControlHead def={def} c={c} values={values} />
+      ) : (
+        j && (
+          <div className="kys-ctl-head">
+            <p className="kys-ctl-said kys-ctl-name">
+              {jackName(j)} · {j.dir === 'out' ? 'output' : 'input'}
+            </p>
+            <span className="kys-ctl-part">
+              <ModuleName module="patch" />
+            </span>
+          </div>
+        )
       )}
+      <p>{item.help}</p>
+      <Unusual def={def} text={item.unusual} />
       {ctxLine && (
-        <p className="mt-2 border-t border-(--kys-line) pt-2 leading-snug">
-          <span className="font-semibold text-(--kys-text)">In this patch: </span>
-          {ctxLine}
+        <p>
+          <b>In this patch:</b> <span>{ctxLine}</span>
         </p>
       )}
       {c && target && target[c.id] !== values[c.id] && (
-        <p className="mt-2 font-mono text-xs text-(--kys-accent-text)">
-          Patch setting: {formatValue(c, target[c.id], target)}
-        </p>
+        <p className="kys-ctl-was">Patch setting: {formatValue(c, target[c.id], target)}</p>
+      )}
+      {c && <TryIt c={c} preset={preset} className="" />}
+      {c && (
+        <MapNote def={def} c={c} values={values} className="border-t border-(--kys-line) pt-2" />
       )}
       {here.length > 0 && (
         <ul className="mt-2 flex flex-col gap-1 border-t border-(--kys-line) pt-2">
@@ -511,11 +554,10 @@ export function Inspector({
       <>
         <section aria-live="polite" className={sectionClass}>
           <div className="flex items-center justify-between gap-2">
-            <h2 className="kys-label flex items-center gap-1.5" style={{ color: PATCH.text }}>
-              <span className="h-2 w-2 rounded-full" style={{ background: PATCH.tone }} />
-              Patch cable · <span className="text-(--kys-muted)">{x.kind}</span>
+            <h2>
+              <ModuleName module="patch">Patch cable · {x.kind}</ModuleName>
             </h2>
-            <span className="kys-label text-(--kys-faint)">
+            <span className="text-[13px] text-(--kys-muted)">
               {x.plugged ? 'plugged in' : 'not plugged in'}
             </span>
           </div>
@@ -529,21 +571,13 @@ export function Inspector({
                 : 'This is what the cable would do with the panel as it is now.'}
             </span>
             {x.plugged ? (
-              <button
-                type="button"
-                onClick={() => onUnplug(x.from, x.to)}
-                className="shrink-0 rounded-md border border-(--kys-line) px-2.5 py-1 text-(--kys-muted) hover:text-(--kys-text)"
-              >
+              <Button variant="secondary" size="sm" onClick={() => onUnplug(x.from, x.to)}>
                 Unplug
-              </button>
+              </Button>
             ) : (
-              <button
-                type="button"
-                onClick={() => onConnect(x.from, x.to)}
-                className="shrink-0 rounded-md border border-(--kys-line) px-2.5 py-1 text-(--kys-muted) hover:text-(--kys-text)"
-              >
+              <Button variant="secondary" size="sm" onClick={() => onConnect(x.from, x.to)}>
                 Plug it in
-              </button>
+              </Button>
             )}
           </div>
         </section>
@@ -553,13 +587,11 @@ export function Inspector({
   }
 
   if (mark) {
-    const mod = moduleOf(mark.module);
     return (
       <>
         <section aria-live="polite" className={sectionClass}>
-          <h2 className="kys-label flex items-center gap-1.5" style={{ color: mod.text }}>
-            <span className="h-2 w-2 rounded-full" style={{ background: mod.tone }} />
-            {mod.label}
+          <h2>
+            <ModuleName module={mark.module} />
           </h2>
           <p className="kys-title mt-1">{mark.name}</p>
           <p className="mt-2 text-[14.5px] leading-relaxed">{mark.help}</p>
@@ -570,7 +602,6 @@ export function Inspector({
   }
 
   if (area) {
-    const mod = moduleOf(area.module);
     const members = areaMembers(def, area);
     // Parameters deep in a menu tree (the DeepMind's effects) are listed only while they are on the screen.
     const controls = members.controls.filter((k) => !k.deep || isShown(k, values));
@@ -582,9 +613,8 @@ export function Inspector({
     return (
       <>
         <section aria-live="polite" className={sectionClass}>
-          <h2 className="kys-label flex items-center gap-1.5" style={{ color: mod.text }}>
-            <span className="h-2 w-2 rounded-full" style={{ background: mod.tone }} />
-            Section · <span className="text-(--kys-muted)">{mod.label}</span>
+          <h2>
+            <ModuleName module={area.module}>Section · {moduleOf(area.module).label}</ModuleName>
           </h2>
           <p className="kys-title mt-1">{area.label}</p>
           <p className="mt-2 text-[14.5px] leading-relaxed">{area.help}</p>
@@ -595,24 +625,16 @@ export function Inspector({
               <ul className="mt-1.5 flex flex-wrap gap-1.5">
                 {controls.map((k) => (
                   <li key={k.id}>
-                    <button
-                      type="button"
-                      onClick={() => show('control', k.id)}
-                      className="rounded-md border border-(--kys-line) px-2 py-1 text-[13px] text-(--kys-muted) hover:border-(--kys-muted) hover:text-(--kys-text)"
-                    >
+                    <Button variant="outline" size="sm" onClick={() => show('control', k.id)}>
                       {displayName(def, k)}
-                    </button>
+                    </Button>
                   </li>
                 ))}
                 {jacks.map((k) => (
                   <li key={k.id}>
-                    <button
-                      type="button"
-                      onClick={() => show('jack', k.id)}
-                      className="rounded-md border border-dashed border-(--kys-line) px-2 py-1 font-mono text-xs text-(--kys-muted) hover:border-(--kys-muted) hover:text-(--kys-text)"
-                    >
+                    <Button variant="outline" size="sm" onClick={() => show('jack', k.id)}>
                       {jackName(k)} {k.dir}
-                    </button>
+                    </Button>
                   </li>
                 ))}
               </ul>
@@ -638,29 +660,30 @@ export function Inspector({
       </>
     );
   }
-  const mod = c ? moduleOf(c.module) : PATCH;
   const ctxLine = c && preset && preset.context ? preset.context[c.id] : null;
   const differs = c && target && target[c.id] !== values[c.id];
   return (
     <>
       <section aria-live="polite" className={sectionClass}>
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="kys-label flex items-center gap-1.5" style={{ color: mod.text }}>
-            <span className="h-2 w-2 rounded-full" style={{ background: mod.tone }} />
-            {mod.label}
-          </h2>
-          {c && <span className="font-mono text-sm">{formatValue(c, values[c.id], values)}</span>}
-        </div>
-        <p className="kys-title mt-1">
-          {c ? displayName(def, c) : j && `${jackName(j)} ${j.dir === 'out' ? 'output' : 'input'}`}
-        </p>
-        <p className="mt-2 text-[14.5px] leading-relaxed">{item.help}</p>
+        {c ? (
+          <ControlHead def={def} c={c} values={values} full />
+        ) : (
+          j && (
+            <div className="kys-ctl-head">
+              <p className="kys-ctl-said kys-ctl-name">
+                {`${jackName(j)} ${j.dir === 'out' ? 'output' : 'input'}`}
+              </p>
+              <h2 className="kys-ctl-part">
+                <ModuleName module="patch" />
+              </h2>
+            </div>
+          )
+        )}
+        <p className="mt-3 text-[14.5px] leading-relaxed">{item.help}</p>
         <Unusual def={def} text={item.unusual} full />
-        {c && <MapNote def={def} c={c} values={values} link className="mt-3 text-[14.5px]" />}
         {ctxLine && (
-          <p className="mt-3 rounded-lg bg-(--kys-ground) p-3 text-[14.5px] leading-relaxed">
-            <span className="font-semibold text-(--kys-text)">In this patch: </span>
-            {ctxLine}
+          <p className="mt-3 text-[14.5px] leading-relaxed">
+            <b>In this patch:</b> <span>{ctxLine}</span>
           </p>
         )}
         {differs && (
@@ -671,15 +694,13 @@ export function Inspector({
                 {formatValue(c, target[c.id], target)}
               </span>
             </span>
-            <button
-              type="button"
-              onClick={() => onChange(c.id, null)}
-              className="rounded-md border border-(--kys-line) px-2.5 py-1 text-(--kys-muted) hover:text-(--kys-text)"
-            >
+            <Button variant="secondary" size="sm" onClick={() => onChange(c.id, null)}>
               Put it back
-            </button>
+            </Button>
           </div>
         )}
+        {c && <TryIt c={c} preset={preset} className="mt-3 text-[14.5px] leading-relaxed" />}
+        {c && <MapNote def={def} c={c} values={values} link className="mt-3 text-[14.5px]" />}
         {j && (
           <p className="mt-3 text-sm text-(--kys-muted)">
             To patch: click this jack on the panel, then hover over{' '}

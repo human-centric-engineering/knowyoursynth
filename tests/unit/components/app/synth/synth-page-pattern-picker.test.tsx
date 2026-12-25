@@ -14,7 +14,7 @@
 import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { comeBackTo, storeSound } from '@/tests/helpers/synth-session';
-import { tallScreen } from '@/tests/helpers/synth-side';
+import { showPatches, tallScreen } from '@/tests/helpers/synth-side';
 import { SynthPage } from '@/components/app/synth/synth-page';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { loadSynthDef } from '@/lib/app/synths/defs/load';
@@ -565,6 +565,7 @@ describe('one of the user’s sounds that plays a pattern', () => {
     page();
     fireEvent.click(button(/^Choose a patch/));
     const patches = screen.getByRole('dialog', { name: 'Patches' });
+    showPatches('Mine');
     fireEvent.click(await within(patches).findByRole('button', { name: /Night bass/ }));
     sequencer();
     await waitFor(() =>

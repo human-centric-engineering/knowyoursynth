@@ -5,6 +5,7 @@
 
 import type { ReactNode } from 'react';
 import type { SynthModule } from '@/lib/app/synths/contract';
+import { moduleOf } from '@/lib/app/synths/lib/modules';
 
 const WAVE = <path d="M3 17 11 7v10l8-10v10" />;
 const SLOPE = <path d="M3 9h8c2.5 0 2-4 3.5-4S17 19 21 19" />;
@@ -29,7 +30,7 @@ const FADERS = (
 );
 
 /** Modules of one colour share a sign, as they do a colour (`lib/app/synths/lib/modules.ts`). */
-const MARKS: Record<SynthModule, ReactNode> = {
+export const MODULE_MARKS: Record<SynthModule, ReactNode> = {
   osc: WAVE,
   filter: SLOPE,
   env: CONTOUR,
@@ -59,7 +60,27 @@ export function ModuleMark({ module, size = 16 }: { module: SynthModule; size?: 
       aria-hidden="true"
       className="shrink-0"
     >
-      {MARKS[module]}
+      {MODULE_MARKS[module]}
     </svg>
+  );
+}
+
+/** A part by name, its sign in the part's one colour (`moduleOf`): on the control card, the inspector and the scope. */
+export function ModuleName({
+  module,
+  children,
+}: {
+  module: SynthModule;
+  /** What to call it, where that is not the part's own name. */
+  children?: ReactNode;
+}) {
+  const { label, tone } = moduleOf(module);
+  return (
+    <span className="kys-module-name" data-module={module}>
+      <span className="kys-module-sign" style={{ color: tone }}>
+        <ModuleMark module={module} size={18} />
+      </span>
+      {children ?? label}
+    </span>
   );
 }

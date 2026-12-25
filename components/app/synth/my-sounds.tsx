@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * The user's own sounds on the synth page (`f-my-sounds` s2): the list beside the library, and Save, Save as, Rename,
+ * The user's own sounds on the synth page (`f-my-sounds` s2): the list on the library's other side, and Save, Save as, Rename,
  * Links (`f-link-suggestions` t-187, `sound-links-form.tsx`), Delete and Save a copy over the panel. Every one goes through the sounds API (`/api/v1/sounds`, s1), which checks the
  * panel against the synth; this file only sends the panel and keeps the list in step with what each call returns.
  *
@@ -14,7 +14,15 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 
+import { Empty } from '@/components/app/ui/empty';
+import { Field } from '@/components/app/ui/field';
+import { List, ListRow } from '@/components/app/ui/list';
+import { Message } from '@/components/app/ui/message';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { FieldHelp } from '@/components/ui/field-help';
 import { APIClientError, apiClient } from '@/lib/api/client';
 import { StarButton } from '@/components/app/synth/favourites';
@@ -119,6 +127,9 @@ export interface MySoundsListProps {
   /** Whether a sound is starred (`f-my-sounds` s4); `null` when no star shows. */
   isStarred?: (id: string) => boolean | null;
   onStar?: (id: string) => void;
+  /** The library's search, which these are found by too: name, the patch it was copied from, tags. */
+  query?: string;
+  onClearQuery?: () => void;
 }
 
 export function MySoundsList({
@@ -131,89 +142,119 @@ export function MySoundsList({
   onOpen,
   isStarred,
   onStar,
+  query = '',
+  onClearQuery,
 }: MySoundsListProps) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = (sounds ?? []).filter((s) => {
+    const hay = `${s.name} ${s.source?.name ?? ''} ${s.tags.join(' ')}`.toLowerCase();
+    return words.every((w) => hay.includes(w));
+  });
   return (
-    <section aria-labelledby="mine-h" className="flex flex-col gap-2">
-      <div className="flex items-baseline justify-between">
-        <h2 id="mine-h" className="kys-label text-(--kys-muted)">
-          My patches
-        </h2>
-        {sounds && sounds.length > 0 && (
-          <span className="font-mono text-xs text-(--kys-faint)">{sounds.length}</span>
-        )}
-      </div>
-      {signedIn === null ? (
-        <p className="text-sm text-(--kys-faint)">Loading your patches…</p>
-      ) : !signedIn ? (
-        <p className="text-sm text-(--kys-muted)">
-          <Link href={signInHref} className="text-(--kys-guide-text) underline underline-offset-2">
-            Sign in
-          </Link>{' '}
-          to keep your own patches and copies of these.
+    <section aria-labelledby="mine-h">
+      <h2 id="mine-h" className="sr-only">
+        My patches
+      </h2>
+      {signedIn === false ? (
+        <div className="kys-patches-none">
+          <Empty
+            title="Keep patches of your own"
+            as="h3"
+            framed={false}
+            actions={
+              <Button asChild size="sm">
+                <Link href={signInHref}>Sign in</Link>
+              </Button>
+            }
+          >
+            Sign in to save what you make here, and copies of the library&apos;s.
+          </Empty>
+        </div>
+      ) : signedIn && failed ? (
+        <div className="kys-patches-none">
+          <Message tone="failed" lead="Your patches could not be loaded.">
+            Reload the page to try again. The panel stays as it is.
+          </Message>
+        </div>
+      ) : !signedIn || !sounds ? (
+        <p role="status" className="kys-patches-none text-sm text-(--kys-muted)">
+          Loading your patches…
         </p>
-      ) : failed ? (
-        <p role="alert" className="text-sm text-(--kys-warn)">
-          Your patches could not be loaded. Reload the page to try again.
-        </p>
-      ) : !sounds ? (
-        <p className="text-sm text-(--kys-faint)">Loading your patches…</p>
       ) : !sounds.length ? (
-        <p className="text-sm text-(--kys-muted)">
-          You haven&apos;t saved a patch on the {synthName} yet. Save the panel as it is, or save a
-          copy of a library patch below.
-        </p>
+        <div className="kys-patches-none">
+          <Empty title="Nothing saved yet" as="h3" framed={false}>
+            You haven&apos;t saved a patch on the {synthName} yet. Press Save, at the top, to keep
+            the panel as it is, or a copy of a library patch.
+          </Empty>
+        </div>
+      ) : !shown.length ? (
+        <div className="kys-patches-none">
+          <Empty
+            title="None of your patches match that"
+            as="h3"
+            framed={false}
+            actions={
+              onClearQuery && (
+                <Button variant="secondary" size="sm" onClick={onClearQuery}>
+                  Clear the search
+                </Button>
+              )
+            }
+          >
+            Try fewer words, or look in the library.
+          </Empty>
+        </div>
       ) : (
-        <ul className="kys-scroll -mr-1 flex max-h-[240px] flex-col gap-1.5 overflow-y-auto pr-1">
-          {sounds.map((s) => {
+        <List>
+          {shown.map((s) => {
             const on = s.id === currentId;
             const starred = isStarred?.(s.id) ?? null;
             return (
-              <li key={s.id} className="flex items-start gap-1">
-                <button
-                  type="button"
-                  onClick={() => onOpen(s.id)}
-                  aria-current={on}
-                  className={`min-w-0 flex-1 rounded-lg border px-3 py-2 text-left transition-colors ${on ? 'border-(--kys-guide-rim) bg-(--kys-guide-wash)' : 'border-transparent bg-(--kys-surface) hover:border-(--kys-line)'}`}
-                >
-                  <span className="block leading-tight font-semibold">{s.name}</span>
-                  {s.source && (
-                    <span className="mt-0.5 block text-[13px] leading-snug text-(--kys-muted)">
-                      Copied from {s.source.name}
+              <ListRow
+                key={s.id}
+                title={s.name}
+                current={on}
+                mark={on ? 'On the panel' : undefined}
+                onPress={() => onOpen(s.id)}
+                sub={
+                  <>
+                    {s.source && <span className="block">Copied from {s.source.name}</span>}
+                    {!s.playable && (
+                      <span className="block text-(--kys-warn)">
+                        Opens with what still fits this synth
+                      </span>
+                    )}
+                    <span className={`block ${s.unlisted ? 'text-(--kys-warn)' : ''}`}>
+                      {soundStateLabel(s)}
                     </span>
-                  )}
-                  {!s.playable && (
-                    <span className="mt-0.5 block text-[13px] leading-snug text-(--kys-warn)">
-                      Opens with what still fits this synth
-                    </span>
-                  )}
-                  <span
-                    className={`mt-0.5 block text-[12px] leading-snug ${s.unlisted ? 'text-(--kys-warn)' : 'text-(--kys-faint)'}`}
-                  >
-                    {soundStateLabel(s)}
-                  </span>
-                </button>
-                {s.visibility !== 'private' && s.slug && !s.unlisted && (
-                  <Link
-                    href={sharedSoundHref(s.synthId, s.slug)}
-                    aria-label={`${s.name}: its shared page`}
-                    title="Its shared page"
-                    className="mt-1 rounded-md px-1.5 py-1 text-(--kys-muted) hover:text-(--kys-guide-text)"
-                  >
-                    ↗
-                  </Link>
-                )}
-                {starred !== null && onStar && (
-                  <StarButton
-                    on={starred}
-                    name={s.name}
-                    onToggle={() => onStar(s.id)}
-                    className="mt-1"
-                  />
-                )}
-              </li>
+                  </>
+                }
+                trail={
+                  <>
+                    {s.visibility !== 'private' && s.slug && !s.unlisted && (
+                      <Link
+                        href={sharedSoundHref(s.synthId, s.slug)}
+                        aria-label={`${s.name}: its shared page`}
+                        title="Its shared page"
+                        className="kys-star rounded-md p-1.5 text-(--kys-muted) hover:text-(--kys-guide-text)"
+                      >
+                        <ArrowUpRight size={18} aria-hidden="true" />
+                      </Link>
+                    )}
+                    {starred !== null && onStar && (
+                      <StarButton
+                        on={starred}
+                        name={s.name}
+                        size={18}
+                        onToggle={() => onStar(s.id)}
+                      />
+                    )}
+                  </>
+                }
+              />
             );
           })}
-        </ul>
+        </List>
       )}
     </section>
   );
@@ -461,8 +502,9 @@ export function SoundActions({
             >
               Links…
             </button>
-            <button
-              type="button"
+            <Button
+              variant="destructive"
+              size="sm"
               aria-expanded={confirmDelete}
               onClick={() => {
                 setForm(null);
@@ -470,10 +512,9 @@ export function SoundActions({
                 setStatus(null);
                 setConfirmDelete((c) => !c);
               }}
-              className={buttonClass}
             >
               Delete…
-            </button>
+            </Button>
           </>
         ) : startOpen && form === 'new' ? null : (
           <PlayerTip name={newLabel} help={newHelp}>
@@ -495,14 +536,9 @@ export function SoundActions({
           className="flex flex-wrap items-center gap-2"
         >
           <span>Delete {open.name} from My patches? The panel stays as it is.</span>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => void remove()}
-            className={buttonClass}
-          >
+          <Button variant="destructive" size="sm" disabled={busy} onClick={() => void remove()}>
             Delete it
-          </button>
+          </Button>
           <button type="button" onClick={() => setConfirmDelete(false)} className={buttonClass}>
             Keep it
           </button>
@@ -574,9 +610,6 @@ interface SoundFormProps {
   buttonClass: string;
 }
 
-const inputClass =
-  'w-full rounded-md border border-(--kys-line) bg-(--kys-surface) px-2.5 py-1.5 text-sm text-(--kys-text) focus:border-(--kys-muted) focus:outline-none';
-
 /** Name and notes, for a new sound or a rename. Checked with the API's own schemas before anything is sent. */
 function SoundForm({
   mode,
@@ -627,9 +660,9 @@ function SoundForm({
       onSubmit={submit}
       noValidate
       aria-labelledby="sound-form-h"
-      className="w-full max-w-md space-y-3 rounded-lg border border-(--kys-line) bg-(--kys-ground) p-3 text-left"
+      className="w-full max-w-md space-y-3 text-left"
     >
-      <h3 id="sound-form-h" className="kys-label text-(--kys-muted)">
+      <h3 id="sound-form-h" className="text-sm font-semibold text-(--kys-text)">
         {heading}
       </h3>
       {mode !== 'rename' && credit && (
@@ -650,55 +683,51 @@ function SoundForm({
           {design.name}.
         </p>
       )}
-      <div className="space-y-1">
-        <label htmlFor="sound-name" className="text-sm text-(--kys-text)">
-          Name{' '}
-          <FieldHelp title="Name">
-            <p>What My patches lists it as, here and on your dashboard. Up to 120 characters.</p>
-          </FieldHelp>
-        </label>
-        <input
-          id="sound-name"
-          value={name}
-          maxLength={120}
-          onChange={(e) => setName(e.target.value)}
-          aria-invalid={!!problems.name}
-          aria-describedby={problems.name ? 'sound-name-problem' : undefined}
-          className={inputClass}
-        />
-        {problems.name && (
-          <p id="sound-name-problem" className="text-sm text-(--kys-warn)">
-            {problems.name}
-          </p>
+      <Field
+        error={problems.name}
+        label={
+          <>
+            Name{' '}
+            <FieldHelp title="Name">
+              <p>What My patches lists it as, here and on your dashboard. Up to 120 characters.</p>
+            </FieldHelp>
+          </>
+        }
+      >
+        {(box) => (
+          <Input {...box} value={name} maxLength={120} onChange={(e) => setName(e.target.value)} />
         )}
-      </div>
-      <div className="space-y-1">
-        <label htmlFor="sound-notes" className="text-sm text-(--kys-text)">
-          Notes <span className="text-(--kys-muted)">(optional)</span>{' '}
-          <FieldHelp title="Notes">
-            <p>
-              Anything you want to remember about it: what it is for, what you changed, how to play
-              it. Only you see them, until you share the patch: then they go with it. Up to 2,000
-              characters.
-            </p>
-          </FieldHelp>
-        </label>
-        <textarea
-          id="sound-notes"
-          value={notes}
-          rows={2}
-          maxLength={2000}
-          onChange={(e) => setNotes(e.target.value)}
-          aria-invalid={!!problems.notes}
-          className={inputClass}
-        />
-        {problems.notes && <p className="text-sm text-(--kys-warn)">{problems.notes}</p>}
-      </div>
+      </Field>
+      <Field
+        error={problems.notes}
+        label={
+          <>
+            Notes <span className="font-normal text-(--kys-muted)">(optional)</span>{' '}
+            <FieldHelp title="Notes">
+              <p>
+                Anything you want to remember about it: what it is for, what you changed, how to
+                play it. Only you see them, until you share the patch: then they go with it. Up to
+                2,000 characters.
+              </p>
+            </FieldHelp>
+          </>
+        }
+      >
+        {(box) => (
+          <Textarea
+            {...box}
+            value={notes}
+            rows={2}
+            maxLength={2000}
+            onChange={(e) => setNotes(e.target.value)}
+          />
+        )}
+      </Field>
       <div className="flex justify-end gap-2">
         <button type="button" onClick={onCancel} className={buttonClass}>
           Cancel
         </button>
-        <button type="submit" disabled={busy} className={buttonClass}>
+        <Button type="submit" size="sm" disabled={busy}>
           {busy
             ? 'Saving…'
             : mode === 'rename'
@@ -706,7 +735,7 @@ function SoundForm({
               : mode === 'saveAs'
                 ? 'Save as new'
                 : 'Save'}
-        </button>
+        </Button>
       </div>
     </form>
   );

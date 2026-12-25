@@ -19,7 +19,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { MutableRefObject, ReactNode } from 'react';
-import { Maximize2 } from 'lucide-react';
+import { Maximize2, X } from 'lucide-react';
 import { moduleOf } from '@/lib/app/synths/lib/modules';
 import { PALETTE } from '@/lib/app/synths/lib/palette';
 import { PREDICT_NOTE } from '@/lib/app/synths/lib/predict';
@@ -31,9 +31,14 @@ import type { StoryEntry, WaveStory } from '@/lib/app/synths/lib/wavestory';
 import type { ControlValues, PatchCable, Phrase, SynthDef } from '@/lib/app/synths/contract';
 import { Keyboard } from '@/components/app/synth/keyboard';
 import type { KeyboardProps } from '@/components/app/synth/keyboard';
+import { ModuleMark, ModuleName } from '@/components/app/synth/module-mark';
+import { PlayButton } from '@/components/app/synth/player';
 import { createStore, findStore, notesStore, useStore } from '@/components/app/synth/stores';
 import type { Store } from '@/components/app/synth/stores';
 import { useDialog } from '@/components/app/synth/use-dialog';
+import { Button } from '@/components/ui/button';
+import { Choices, type Choice } from '@/components/app/ui/choices';
+import { Lamp } from '@/components/app/ui/lamp';
 
 const TRACE_N = 512; // points drawn per trace: enough for a 4096-sample window, cheap enough to keep 10 of them
 const TRAILS = 10;
@@ -868,38 +873,29 @@ export function HarmonicsStrip({
       <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <p className="kys-label text-(--kys-muted)">The sound this patch makes</p>
-          <span
-            className={`flex items-center gap-1.5 rounded-full border px-2 py-0.5 ${live ? 'border-(--kys-accent) text-(--kys-accent-text)' : 'border-(--kys-line) text-(--kys-faint)'}`}
-          >
-            <span
-              aria-hidden="true"
-              className={`h-2 w-2 rounded-full ${live ? 'bg-(--kys-accent)' : 'bg-(--kys-faint)'}`}
-            />
-            <span className="kys-label">{live ? 'Playing' : `Predicted · ${PREDICT_NOTE}`}</span>
+          <span className="flex items-center gap-1.5 text-[13px] text-(--kys-muted)">
+            <Lamp state={live ? 'on' : 'off'} />
+            <span>{live ? 'Playing' : `Predicted · ${PREDICT_NOTE}`}</span>
           </span>
         </div>
         <div className="flex items-center gap-2">
           {!live && pred && pred.freq > 0 && (
-            <span className="kys-label text-(--kys-faint)">Sounds at {khz(pred.freq)}</span>
+            <span className="kys-label text-(--kys-muted)">Sounds at {khz(pred.freq)}</span>
           )}
           {cutoff != null && (
             <>
-              <span className="kys-label text-(--kys-faint)">Cutoff</span>
+              <span className="kys-label text-(--kys-muted)">Cutoff</span>
               <span className="font-mono text-[13px] text-(--kys-warn)">{khz(cutoff)}</span>
             </>
           )}
-          <button
-            type="button"
-            onClick={onExpand}
-            className="kys-label text-(--kys-guide-text) underline-offset-2 hover:underline"
-          >
-            Big view ›
-          </button>
+          <Button variant="link" size="sm" onClick={onExpand}>
+            Big view
+          </Button>
         </div>
       </div>
       <div className="grid gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
         <div>
-          <p className="kys-label mb-1 text-(--kys-faint)">The wave</p>
+          <p className="kys-label mb-1 text-(--kys-muted)">The wave</p>
           <StripTraceCanvas
             pred={pred}
             live={sounding}
@@ -908,7 +904,7 @@ export function HarmonicsStrip({
           />
         </div>
         <div>
-          <p className="kys-label mb-1 text-(--kys-faint)">Harmonics · pitch across, loudness up</p>
+          <p className="kys-label mb-1 text-(--kys-muted)">Harmonics · pitch across, loudness up</p>
           <HarmonicsCanvas
             pred={pred}
             cutoff={cutoff}
@@ -921,7 +917,7 @@ export function HarmonicsStrip({
         </div>
       </div>
       <p className={deck ? 'sr-only' : 'mt-1.5 text-xs text-(--kys-muted)'}>
-        Orange is the sound itself while you play. Grey is the synth model’s answer for the panel as
+        Amber is the sound itself while you play. Grey is the synth model’s answer for the panel as
         it stands, from a {PREDICT_NOTE} played through it. Turn a knob and both graphs redraw, with
         the shape from before your move behind them.
       </p>
@@ -932,19 +928,10 @@ export function HarmonicsStrip({
 // ── the big view ────────────────────────────────────────────────────────────
 
 const dB = (x: number) => (x > 1e-5 ? `${(20 * Math.log10(x)).toFixed(1)} dB` : '—');
-const CYCLES: [number, string][] = [
-  [1, '1'],
-  [2, '2'],
-  [4, '4'],
-  [8, '8'],
-];
-const GAINS: [number, string][] = [
-  [1, '×1'],
-  [2, '×2'],
-  [4, '×4'],
-  [8, '×8'],
-];
+const CYCLES: readonly Choice[] = ['1', '2', '4', '8'].map((v) => ({ value: v, label: v }));
+const GAINS: readonly Choice[] = ['1', '2', '4', '8'].map((v) => ({ value: v, label: `×${v}` }));
 
+/** One of a few settings of the picture, with its name beside it. */
 function Seg({
   label,
   options,
@@ -952,34 +939,26 @@ function Seg({
   onChange,
 }: {
   label: string;
-  options: [number, string][];
+  options: readonly Choice[];
   value: number;
   onChange: (v: number) => void;
 }) {
   return (
-    <div className="flex items-center gap-1.5">
-      <span className="kys-label text-(--kys-faint)">{label}</span>
-      <div
-        className="flex rounded-md border border-(--kys-line) bg-(--kys-surface) p-0.5"
-        role="group"
-        aria-label={label}
-      >
-        {options.map(([v, l]) => (
-          <button
-            key={l}
-            type="button"
-            aria-pressed={value === v}
-            onClick={() => onChange(v)}
-            className={`rounded px-1.5 py-0.5 text-xs font-semibold ${value === v ? 'bg-(--kys-text) text-(--kys-ground)' : 'text-(--kys-muted) hover:text-(--kys-text)'}`}
-          >
-            {l}
-          </button>
-        ))}
-      </div>
+    <div className="flex items-center gap-2">
+      <span className="text-[13px] text-(--kys-muted)" aria-hidden="true">
+        {label}
+      </span>
+      <Choices
+        label={label}
+        options={options}
+        value={String(value)}
+        onChange={(v) => onChange(Number(v))}
+      />
     </div>
   );
 }
 
+/** A switch of the instrument's: a lamp, lit while it is on. */
 function Toggle({
   on,
   onClick,
@@ -992,15 +971,10 @@ function Toggle({
   title: string;
 }) {
   return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      title={title}
-      className={`rounded-md border px-2 py-1 text-xs font-semibold ${on ? 'border-(--kys-accent) bg-(--kys-accent) text-(--kys-accent-ink)' : 'border-(--kys-line) bg-(--kys-surface) text-(--kys-muted) hover:text-(--kys-text)'}`}
-    >
+    <Button variant="secondary" size="sm" aria-pressed={on} onClick={onClick} title={title}>
+      <Lamp state={on ? 'on' : 'off'} />
       {children}
-    </button>
+    </Button>
   );
 }
 
@@ -1013,7 +987,7 @@ function Help({ label, open, onClick }: { label: string; open: boolean; onClick:
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[12px] leading-none font-semibold ${open ? 'border-(--kys-guide-rim) bg-(--kys-guide) text-(--kys-guide-ink)' : 'border-(--kys-line) bg-(--kys-surface) text-(--kys-faint) hover:text-(--kys-text)'}`}
+      className="kys-scope-help"
     >
       ?
     </button>
@@ -1023,10 +997,10 @@ function Help({ label, open, onClick }: { label: string; open: boolean; onClick:
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="flex min-w-0 items-baseline gap-1.5">
-      <span className="kys-label shrink-0 whitespace-nowrap text-(--kys-faint)">{label}</span>
-      <span className="min-w-0 truncate font-mono text-[13px] text-(--kys-text)">
+      <span className="shrink-0 text-[13px] whitespace-nowrap text-(--kys-muted)">{label}</span>
+      <span className="min-w-0 truncate font-mono text-[13px] text-(--kys-accent-text)">
         {value}
-        {sub && <span className="ml-1 text-(--kys-faint)">{sub}</span>}
+        {sub && <span className="ml-1 text-(--kys-muted)">{sub}</span>}
       </span>
     </div>
   );
@@ -1047,7 +1021,7 @@ function Readouts({ measureStore, running }: { measureStore: Store<Measure>; run
     <div
       role="group"
       aria-label="Readings"
-      className="mt-2 grid grid-cols-2 items-baseline gap-x-4 gap-y-1 rounded-md border border-(--kys-line) bg-(--kys-ground) px-2.5 py-1.5 sm:grid-cols-3 xl:grid-cols-5"
+      className="mt-2 grid grid-cols-2 items-baseline gap-x-4 gap-y-1 rounded-md bg-(--kys-desk) px-3 py-2 sm:grid-cols-3 xl:grid-cols-5"
     >
       <Stat
         label="Pitch"
@@ -1086,15 +1060,14 @@ function Chip({ entry, onFind }: { entry: StoryEntry; onFind: (e: StoryEntry) =>
       type="button"
       onClick={() => onFind(entry)}
       title={entry.kind === 'control' ? 'Show this control on the panel' : 'What this is'}
-      className="flex items-center gap-1.5 rounded-full border border-(--kys-line) bg-(--kys-ground) py-0.5 pr-2.5 pl-1.5 text-xs font-semibold text-(--kys-text) hover:border-(--kys-muted)"
+      className="kys-scope-chip"
+      data-module={entry.module}
     >
-      <span
-        aria-hidden="true"
-        className="h-2 w-2 shrink-0 rounded-full"
-        style={{ background: moduleOf(entry.module).tone }}
-      />
-      {entry.name}
-      <span className="font-mono text-[12px] text-(--kys-faint)">{entry.value}</span>
+      <span className="kys-module-sign" style={{ color: moduleOf(entry.module).tone }}>
+        <ModuleMark module={entry.module} />
+      </span>
+      <span className="min-w-0">{entry.name}</span>
+      <span className="font-mono text-[12px] font-normal text-(--kys-muted)">{entry.value}</span>
     </button>
   );
 }
@@ -1198,6 +1171,15 @@ export function ScopeDialog({
     close();
   };
   // What moves the dashed cutoff line, worked out the same way the rest of the list is — not written per synth.
+  const storyRef = useRef<HTMLDivElement>(null);
+  // Each part of the synth the story has something on, once, in the signal's order: a tab brings its first section up.
+  const stages = story?.stages ?? [];
+  const parts = stages.filter((s, i) => stages.findIndex((x) => x.module === s.module) === i);
+  const showPart = (id: string) => {
+    const el = storyRef.current?.querySelector<HTMLElement>(`[data-stage="${id}"]`);
+    el?.scrollIntoView?.({ block: 'start' });
+    el?.focus({ preventScroll: true });
+  };
   const filterStage = story && !story.error ? story.stages.find((s) => s.id === 'filter') : null;
 
   return (
@@ -1206,7 +1188,7 @@ export function ScopeDialog({
       aria-labelledby="scope-h"
       onClose={onClose}
       data-plays=""
-      className="m-auto h-[min(940px,calc(100vh-24px))] w-[min(1400px,calc(100vw-24px))] overflow-hidden rounded-2xl border border-(--kys-line) bg-(--kys-surface) p-0 text-(--kys-text) shadow-2xl backdrop:bg-black/60"
+      className="kys-lit m-auto h-[min(940px,calc(100vh-24px))] w-[min(1400px,calc(100vw-24px))] overflow-hidden rounded-xl border border-(--kys-line) bg-(--kys-surface) p-0 text-(--kys-text) shadow-(--kys-float) backdrop:bg-black/60"
     >
       {open && (
         <div className="flex h-full flex-col">
@@ -1227,14 +1209,9 @@ export function ScopeDialog({
                   />
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={close}
-                aria-label="Close"
-                className="-mr-1 px-1 text-2xl leading-none text-(--kys-muted) hover:text-(--kys-text)"
-              >
-                ×
-              </button>
+              <Button variant="ghost" size="icon" onClick={close} aria-label="Close">
+                <X size={18} aria-hidden="true" />
+              </Button>
             </div>
             {help.trace && (
               <p className="mt-2 max-w-[92ch] text-[13.5px] leading-relaxed text-(--kys-muted)">
@@ -1288,13 +1265,11 @@ export function ScopeDialog({
                   {freeze ? 'Frozen' : 'Freeze'}
                 </Toggle>
                 {phrase && (
-                  <button
-                    type="button"
+                  <PlayButton
+                    playing={playing}
                     onClick={() => (playing ? onStop() : onPlay(phrase))}
-                    className={`rounded-md border px-2.5 py-1 text-xs font-semibold ${playing ? 'border-(--kys-play-rim) bg-(--kys-play) text-(--kys-play-ink)' : 'border-(--kys-line) bg-(--kys-surface) text-(--kys-text) hover:border-(--kys-muted)'}`}
-                  >
-                    {playing ? '■ Stop' : '▶ Play'}
-                  </button>
+                    help="The patch’s riff, played through the panel, to put something on screen."
+                  />
                 )}
               </div>
               <Readouts measureStore={measureStore} running={running} />
@@ -1318,13 +1293,14 @@ export function ScopeDialog({
                         onClick={() => toggleHelp('harm')}
                       />
                     </div>
-                    <Toggle
-                      on={false}
+                    <Button
+                      variant="ghost"
+                      size="sm"
                       onClick={() => setHarmonics(false)}
                       title="Hide the harmonics graph"
                     >
                       Hide
-                    </Toggle>
+                    </Button>
                   </div>
                   {help.harm && (
                     <p className="mb-1.5 max-w-[92ch] text-xs leading-relaxed text-(--kys-muted)">
@@ -1348,16 +1324,16 @@ export function ScopeDialog({
                   />
                   {filterStage && story && story.cutoff != null && (
                     <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1.5">
-                      <span className="kys-label text-(--kys-faint)">Cutoff</span>
+                      <span className="kys-label text-(--kys-muted)">Cutoff</span>
                       <span className="font-mono text-[13px] text-(--kys-warn)">
                         {khz(story.cutoff)}
                       </span>
-                      <span className="text-xs text-(--kys-muted)">
-                        — harmonics to the right of the line are being turned down.
+                      <span className="text-[13px] text-(--kys-muted)">
+                        Harmonics to the right of the line are being turned down.
                       </span>
                       {filterStage.on.length > 0 && (
                         <div className="flex basis-full flex-wrap items-center gap-1.5">
-                          <span className="kys-label mr-0.5 text-(--kys-faint)">Moved by</span>
+                          <span className="kys-label mr-0.5 text-(--kys-muted)">Moved by</span>
                           {filterStage.on.map((e) => (
                             <Chip key={e.key} entry={e} onFind={find} />
                           ))}
@@ -1368,13 +1344,14 @@ export function ScopeDialog({
                 </section>
               ) : (
                 <div className="mt-3">
-                  <Toggle
-                    on={false}
+                  <Button
+                    variant="secondary"
+                    size="sm"
                     onClick={() => setHarmonics(true)}
                     title="Show the harmonics graph"
                   >
                     Show harmonics graph
-                  </Toggle>
+                  </Button>
                 </div>
               )}
             </div>
@@ -1382,7 +1359,7 @@ export function ScopeDialog({
             <aside className="flex flex-col border-t border-(--kys-line) bg-(--kys-surface) lg:min-h-0 lg:w-[430px] lg:shrink-0 lg:border-t-0 lg:border-l">
               <div className="shrink-0 border-b border-(--kys-line) px-4 py-2.5 sm:px-6">
                 <div className="flex items-center gap-2">
-                  <h3 className="kys-label text-(--kys-muted)">What is making this shape</h3>
+                  <h3 className="text-[15px] font-semibold">What is making this shape</h3>
                   <Help
                     label="What this list is and how it is worked out"
                     open={!!help.story}
@@ -1395,8 +1372,20 @@ export function ScopeDialog({
                     as the panel stands. Click one to find it on the panel. {HOW}
                   </p>
                 )}
+                {parts.length > 1 && (
+                  <nav aria-label="Parts of the synth" className="mt-2.5 flex flex-wrap gap-1.5">
+                    {parts.map((s) => (
+                      <Button key={s.id} variant="outline" size="sm" onClick={() => showPart(s.id)}>
+                        <ModuleName module={s.module} />
+                      </Button>
+                    ))}
+                  </nav>
+                )}
               </div>
-              <div className="kys-scroll min-h-0 flex-1 overflow-y-auto px-4 py-3 sm:px-6">
+              <div
+                ref={storyRef}
+                className="kys-scroll min-h-0 flex-1 overflow-y-auto px-4 py-3 sm:px-6"
+              >
                 {!story && (
                   <p role="status" className="text-sm text-(--kys-muted)">
                     Reading the panel…
@@ -1413,9 +1402,13 @@ export function ScopeDialog({
                       <section
                         key={s.id}
                         aria-label={s.title}
-                        className="rounded-xl border border-(--kys-line) bg-(--kys-ground) p-3.5"
+                        data-stage={s.id}
+                        tabIndex={-1}
+                        className="scroll-mt-1 rounded-lg border border-(--kys-line) bg-(--kys-ground) p-3.5"
                       >
-                        <h4 className="leading-snug font-semibold">{s.title}</h4>
+                        <h4 className="text-[15px] leading-snug">
+                          <ModuleName module={s.module}>{s.title}</ModuleName>
+                        </h4>
                         {s.text && (
                           <p className="mt-1 text-[14px] leading-relaxed text-(--kys-muted)">
                             {s.text}
@@ -1429,7 +1422,7 @@ export function ScopeDialog({
                           </div>
                         )}
                         {s.zero.length > 0 && (
-                          <p className="mt-2 text-xs leading-snug text-(--kys-faint)">
+                          <p className="mt-2 text-[13px] leading-snug text-(--kys-muted)">
                             Set to nothing at the moment, so not in the picture yet:{' '}
                             {s.zero
                               .slice(0, 8)
@@ -1464,7 +1457,7 @@ export function ScopeDialog({
             {/* The ? stays put on the right whether the hint is open or shut; on the left it read as the mod wheel's label. */}
             <div className="mt-1 flex items-center justify-end gap-2">
               {help.keys && (
-                <p className="mr-auto text-xs text-(--kys-faint)">
+                <p className="mr-auto text-[13px] text-(--kys-muted)">
                   A W S E D F T G Y H U J K play notes here too. Hold turns a note into a drone,
                   which is the easiest way to read a trace.
                 </p>

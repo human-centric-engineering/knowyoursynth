@@ -11,11 +11,13 @@ import {
   focusStore,
   guideStore,
   laneStore,
+  offerStore,
   lensStore,
   lessonAreaStore,
   litStore,
   mapStore,
   spotStore,
+  tutorMarksStore,
   useStore,
 } from '@/components/app/synth/stores';
 import type { ItemFocus, MapCellState } from '@/components/app/synth/stores';
@@ -48,6 +50,7 @@ import type {
   Control,
   ControlValue,
   ControlValues,
+  Jack,
   PatchCable,
   SynthDef,
   ViewRect,
@@ -204,24 +207,24 @@ function useLessonAreas(def: SynthDef): Area[] {
 
 /**
  * Whether the open lesson step dims the panel round its sections (`f-lesson-beside` t-458): it has some, so it moves
- * something, and nothing else is lighting the panel, the tutor's walkthrough or the search. `on` is false while a view
+ * something, and nothing else is marking the panel, the tutor or the search. `on` is false while a view
  * marks the panel for a reason of its own.
  */
 export function useLessonDims(on: boolean): boolean {
   const some = useStore(lessonAreaStore, (a) => a.length > 0);
-  const guided = useStore(guideStore, (g) => !!g);
+  const tutored = useStore(tutorMarksStore);
   const found = useStore(spotStore, (t) => !!t);
-  return on && some && !guided && !found;
+  return on && some && !tutored && !found;
 }
 
 /**
  * The sections the open lesson step is about, washed with the app's blue-green and outlined in it, under the controls
  * so they stay crisp. Nothing here takes the pointer. Nothing shows while the rest of the panel is dimmed round them
- * (`LessonDim`), while Explain sections tints every section, or while the tutor's walkthrough is lighting the panel.
+ * (`LessonDim`), while Explain sections tints every section, or while the tutor is marking the panel.
  */
 export function LessonAreaLayer({ def, quiet: asked = false }: { def: SynthDef; quiet?: boolean }) {
   const areas = useLessonAreas(def);
-  const quiet = useStore(guideStore, (g) => !!g) || asked;
+  const quiet = useStore(tutorMarksStore) || asked;
   if (!areas.length) return null;
   return (
     <g pointerEvents="none" data-testid="lesson-areas">
@@ -688,7 +691,9 @@ function useUnitsPerPx(ref: RefObject<SVGGElement | null>, face: number): number
  */
 export function LessonBadges({ def, values }: { def: SynthDef; values: ControlValues }) {
   const ids = useStore(badgeStore);
-  return ids.length ? <Badges def={def} values={values} ids={ids} /> : null;
+  // The rings they stand on are gone while the tutor marks the panel.
+  const tutored = useStore(tutorMarksStore);
+  return ids.length && !tutored ? <Badges def={def} values={values} ids={ids} /> : null;
 }
 
 function Badges({ def, values, ids }: { def: SynthDef; values: ControlValues; ids: string[] }) {
@@ -887,6 +892,72 @@ export function DoorRings({ def, values }: { def: SynthDef; values: ControlValue
   );
 }
 
+/** A steady ring round one part of the panel and, on a knob, a tick at a value it is not at. */
+function SteadyRing({ at, value, px }: { at: Control | Jack; value?: ControlValue; px: number }) {
+  const b = markBox(at);
+  const a =
+    'type' in at && at.type === 'knob' && at.kind === 'cont' && value !== undefined
+      ? valueAngle(at, value)
+      : null;
+  const [x1, y1] = a === null ? [0, 0] : polar(b.x, b.y, b.hw - 5 * px, a);
+  const [x2, y2] = a === null ? [0, 0] : polar(b.x, b.y, b.hw + 5 * px, a);
+  const draw = (stroke: string, w: number) =>
+    b.round ? (
+      <circle cx={b.x} cy={b.y} r={b.hw} fill="none" stroke={stroke} strokeWidth={w * px} />
+    ) : (
+      <rect
+        x={b.x - b.hw}
+        y={b.y - b.hh}
+        width={b.hw * 2}
+        height={b.hh * 2}
+        rx={8}
+        fill="none"
+        stroke={stroke}
+        strokeWidth={w * px}
+      />
+    );
+  return (
+    <>
+      {draw(MARK_INK, 5)}
+      {draw(MARK, 2.5)}
+      {a !== null && (
+        <g strokeLinecap="round" data-mark-value={String(value)}>
+          <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={MARK_INK} strokeWidth={7 * px} />
+          <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={MARK} strokeWidth={4 * px} />
+        </g>
+      )}
+    </>
+  );
+}
+
+/**
+ * What the tutor's open offer would change (`f-player-drawers` t-463): each control and jack ringed, and on a knob a
+ * tick at the value it would be set to, so the offer in the drawer can be read off the panel before it is applied. A
+ * control on a menu page that is not showing is left out, as its place holds another. Nothing here takes the pointer.
+ */
+export function OfferLayer({ def, values }: { def: SynthDef; values: ControlValues }) {
+  const marks = useStore(offerStore);
+  const ref = useRef<SVGGElement>(null);
+  const face = useMemo(() => faceView(def), [def]);
+  const px = useUnitsPerPx(ref, face.w) ?? 1.2;
+  if (!marks.length) return null;
+  const cm = controlMap(def);
+  const jm = jackMap(def);
+  return (
+    <g ref={ref} pointerEvents="none" data-testid="offer-marks">
+      {marks.map(({ id, value }) => {
+        const c = cm[id];
+        const at = c ? isShown(c, values) && c : jm[id];
+        return at ? (
+          <g key={id} data-offer={id}>
+            <SteadyRing at={at} value={value} px={px} />
+          </g>
+        ) : null;
+      })}
+    </g>
+  );
+}
+
 /**
  * The control the sequencer's open mod lane moves (`f-sequencer-tray`): a steady ring round it, so the lane and the knob
  * read as one, with a tag naming the step being read or drawn and, on a knob, a tick at what that step sets.
@@ -899,37 +970,15 @@ export function LaneLayer({ def, values }: { def: SynthDef; values: ControlValue
   const c = lane ? controlMap(def)[lane.id] : undefined;
   if (!lane || !c || !isShown(c, values)) return null;
   const b = markBox(c);
-  const ring = b.round
-    ? { cx: b.x, cy: b.y, r: b.hw }
-    : { x: b.x - b.hw, y: b.y - b.hh, width: b.hw * 2, height: b.hh * 2, rx: 8 };
-  const a =
-    c.type === 'knob' && c.kind === 'cont' && lane.value !== undefined
-      ? valueAngle(c, lane.value)
-      : null;
-  const [x1, y1] = a === null ? [0, 0] : polar(b.x, b.y, b.hw - 5 * px, a);
-  const [x2, y2] = a === null ? [0, 0] : polar(b.x, b.y, b.hw + 5 * px, a);
   const tag = `STEP ${lane.step + 1}`;
   const [tw, th] = [(tag.length * 7.3 + 10) * px, 17 * px];
   // Under the ring, or over it at the foot of the face; never off its sides.
   const under = b.y + b.hh + th + 4 * px <= face.h;
   const ty = under ? b.y + b.hh + 2 * px : b.y - b.hh - th - 2 * px;
   const tx = Math.min(face.x + face.w - tw, Math.max(face.x, b.x - tw / 2));
-  const draw = (stroke: string, w: number) =>
-    b.round ? (
-      <circle {...ring} fill="none" stroke={stroke} strokeWidth={w * px} />
-    ) : (
-      <rect {...ring} fill="none" stroke={stroke} strokeWidth={w * px} />
-    );
   return (
     <g ref={ref} pointerEvents="none" data-testid="lane-mark" data-lane={lane.id}>
-      {draw(MARK_INK, 5)}
-      {draw(MARK, 2.5)}
-      {a !== null && (
-        <g strokeLinecap="round" data-lane-value={String(lane.value)}>
-          <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={MARK_INK} strokeWidth={7 * px} />
-          <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={MARK} strokeWidth={4 * px} />
-        </g>
-      )}
+      <SteadyRing at={c} value={lane.value} px={px} />
       <rect
         x={tx}
         y={ty}

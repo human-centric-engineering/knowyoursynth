@@ -147,7 +147,7 @@ export function RoutingCard({
   };
 
   return (
-    <div className="kys-routing-card-body" style={{ color: moduleOf(block.module).color }}>
+    <div className="kys-routing-card-body" style={{ color: moduleOf(block.module).tone }}>
       <p className="kys-routing-card-head">
         <span className="kys-routing-card-lamp" aria-hidden="true" />
         <span className="kys-routing-card-tag">{tag}</span>
@@ -172,7 +172,11 @@ export function RoutingCard({
           role="img"
           aria-label={`Where the ${block.name} sits on the panel, its controls and jacks lit`}
           className="kys-routing-card-panel"
-          style={{ maxWidth: `${(CROP_PX_H * cropsW) / cropsH}px` }}
+          // Its rings are on the faceplate, which is the same by day and by night.
+          style={{
+            maxWidth: `${(CROP_PX_H * cropsW) / cropsH}px`,
+            color: moduleOf(block.module).color,
+          }}
         >
           {crops.map((k) => (
             <Crop key={`${k.x},${k.y}`} crop={k} />

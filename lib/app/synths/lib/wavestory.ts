@@ -2221,9 +2221,25 @@ function attribute(
 
 const byName = (a: StoryEntry, b: StoryEntry) => a.name.localeCompare(b.name);
 
+/** The part of the synth each stage is about. */
+const STAGE_MODULES: Record<StageId, SynthModule> = {
+  shape: 'osc',
+  pitch: 'osc',
+  width: 'osc',
+  mix: 'mixer',
+  filter: 'filter',
+  amp: 'env',
+  move: 'mod',
+  dirt: 'fx',
+  level: 'amp',
+  other: 'util',
+};
+
 /** One stage of the story: what this part of the picture is, and who is shaping it. */
 export interface StoryStage {
   id: StageId;
+  /** The part of the synth it is about, whose colour and sign it has in the scope. */
+  module: SynthModule;
   title: string;
   text: string;
   on: StoryEntry[];
@@ -2258,7 +2274,7 @@ export function waveStory(
     const text = stageText(id, def, base);
     const onList = (on[id] || []).sort(byName);
     const zeroList = (zero[id] || []).sort(byName);
-    return { id, title, text, on: onList, zero: zeroList };
+    return { id, module: STAGE_MODULES[id], title, text, on: onList, zero: zeroList };
   }).filter((s) => s.text);
   // the first voice heard, on a synth of several
   const shown = [base, ...(base.chans ?? [])].find((_, i) => voiceOn(base, i)) ?? base;

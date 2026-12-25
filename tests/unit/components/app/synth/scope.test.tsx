@@ -17,7 +17,12 @@ import {
   createMeasureStore,
 } from '@/components/app/synth/scope';
 import type { ScopeDialogProps, ScopeSource } from '@/components/app/synth/scope';
-import { findStore, notesStore } from '@/components/app/synth/stores';
+import { Tooltip } from '@/components/app/synth/inspector';
+import { SoundDesign } from '@/components/app/synth/player';
+import { RoutingView } from '@/components/app/synth/routing-view';
+import { findStore, focusStore, notesStore } from '@/components/app/synth/stores';
+import { moduleOf } from '@/lib/app/synths/lib/modules';
+import { routing } from '@/lib/app/synths/routing/model-d';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { PALETTE } from '@/lib/app/synths/lib/palette';
 import { predict } from '@/lib/app/synths/lib/predict';
@@ -382,14 +387,79 @@ describe('ScopeDialog (the big view)', () => {
     }
   });
 
+  it('has a tab for each part of the synth it has something on, in its colour, that brings its words up', async () => {
+    vi.useFakeTimers();
+    try {
+      render(<ScopeDialog {...props()} />);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(60);
+      });
+      const tabs = within(screen.getByRole('navigation', { name: 'Parts of the synth' }));
+      const names = tabs.getAllByRole('button').map((b) => b.textContent);
+      expect(names).toEqual(expect.arrayContaining(['Oscillators', 'Filter', 'Envelopes']));
+      expect(new Set(names).size).toBe(names.length);
+      fireEvent.click(tabs.getByRole('button', { name: 'Filter' }));
+      expect(document.activeElement?.getAttribute('data-stage')).toBe('filter');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('gives a part of the synth the one colour here, on its card, in the diagram and in a lesson', async () => {
+    vi.useFakeTimers();
+    try {
+      render(<ScopeDialog {...props()} />);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(60);
+      });
+      const signs = (el: Element | null, module: string) =>
+        [...(el?.querySelectorAll<HTMLElement>(`[data-module="${module}"]`) ?? [])].map(
+          (n) => n.querySelector<HTMLElement>('.kys-module-sign')?.style.color
+        );
+      const scope = screen.getByRole('navigation', { name: 'Parts of the synth' });
+      render(
+        <Tooltip def={def} values={def.init} target={null} preset={null} cables={[]} enabled />
+      );
+      render(<RoutingView def={def} routing={routing} values={def.init} cables={[]} wheel={0} />);
+      const control = { osc: 'osc1.wave', filter: 'filter.cutoff', env: 'aenv.decay' } as const;
+      const block = { osc: 'osc1', filter: 'filter', env: 'loudness_contour' } as const;
+      const modules = ['osc', 'filter', 'env'] as const;
+      render(
+        <SoundDesign
+          steps={modules.map((module) => ({ title: module, module, why: '', set: {} }))}
+          step={0}
+          onStep={vi.fn()}
+          hasLesson
+          open
+        />
+      );
+      const seen = new Set<string>();
+      for (const m of modules) {
+        const colour = moduleOf(m).tone;
+        expect(signs(scope, m), `the scope's ${m} tab`).toEqual([colour]);
+        act(() => focusStore.set({ kind: 'control', id: control[m], x: 10, y: 10, tip: true }));
+        expect(signs(screen.getByRole('tooltip'), m), `${m}'s card`).toEqual([colour]);
+        const drawn = document.querySelector<SVGElement>(`[data-block="${block[m]}"]`);
+        expect(drawn?.style.color, `${m} in the diagram`).toBe(colour);
+        const step = screen.getByRole('button', { name: new RegExp(`Lesson step \\d+: ${m}$`) });
+        expect(step.style.getPropertyValue('--chapter'), `${m}'s lesson step`).toBe(colour);
+        seen.add(colour);
+      }
+      expect(seen.size).toBe(modules.length);
+    } finally {
+      act(() => focusStore.set(null));
+      vi.useRealTimers();
+    }
+  });
+
   it('plays and stops the riff, and freezes the trace', () => {
     const onPlay = vi.fn();
     const { rerender } = render(<ScopeDialog {...props({ onPlay })} />);
-    fireEvent.click(screen.getByRole('button', { name: '▶ Play' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
     expect(onPlay).toHaveBeenCalledWith(phrase);
     const onStop = vi.fn();
     rerender(<ScopeDialog {...props({ playing: true, onStop })} />);
-    fireEvent.click(screen.getByRole('button', { name: '■ Stop' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
     expect(onStop).toHaveBeenCalledTimes(1);
 
     step(8);
@@ -406,7 +476,7 @@ describe('ScopeDialog (the big view)', () => {
 
   it('has no Play button for a synth with no sounds', () => {
     render(<ScopeDialog {...props({ phrase: null })} />);
-    expect(screen.queryByRole('button', { name: '▶ Play' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Play' })).toBeNull();
   });
 
   it('carries its own keyboard, and lets the page’s computer keys play (data-plays)', () => {

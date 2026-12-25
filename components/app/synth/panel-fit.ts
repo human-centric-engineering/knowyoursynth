@@ -12,7 +12,7 @@
  * takes it by a margin on the room, on the side it is docked.
  */
 
-import { useLayoutEffect, useRef, type RefObject } from 'react';
+import { useLayoutEffect, useRef, useSyncExternalStore, type RefObject } from 'react';
 
 /** A width and a height, in px. */
 export interface Size {
@@ -95,6 +95,58 @@ export function roomIn(window: Size, deck: number, sides = 0): Size {
 /** The lesson card's width in a window, as `--kys-card-w` in `player-frame.css` has it. */
 export const cardWidth = (window: number): number =>
   Math.min(CARD.w, Math.max(CARD.least, window * CARD.share));
+
+/** The tutor's drawer in a window, and the stage's margins round it: a share of the width, between two, as
+ * `player-frame.css` has it. */
+export const DRAWER = { w: 440, least: 340, share: 0.3, margins: 32 } as const;
+
+/** The width the tutor's drawer takes of a window, its margins included. */
+export const drawerTakes = (window: number): number =>
+  Math.min(DRAWER.w, Math.max(DRAWER.least, window * DRAWER.share)) + DRAWER.margins;
+
+/** What is left for the panel, across, with the tutor's drawer and a card docked beside it both up. */
+export const roomBesideBoth = (window: number): number =>
+  window - FRAME.side - drawerTakes(window) - cardWidth(window) - CARD.gap;
+
+/** How much of its size a panel keeps, at the least, for the tutor and the lesson's card to stand beside it together. */
+export const KEPT_BESIDE_BOTH = 0.9;
+
+/** The deck with the keys in its tray, in px: what it nearly always holds with a lesson or the tutor up. */
+export const keysDeck = (window: number): number => (window > 820 ? 241 : 193);
+
+/**
+ * Whether the tutor and the lesson's card both stand beside a panel in a window, or share a place, one in front
+ * (`f-player-drawers` t-462). Both do where the panel is drawn about as big as it is beside one of them, and no smaller than
+ * its smallest: a wider window is not to give a smaller panel. So it goes by the height too, and by the panel's shape: a
+ * squarish panel, or a wide one in a low window, leaves room at its sides, which the second takes. `strip` is whether the
+ * lesson's strip is up.
+ */
+export function roomForBoth(
+  window: Size,
+  panel: Size | null,
+  min: number,
+  strip: boolean
+): boolean {
+  const beside = roomBesideBoth(window.w);
+  if (beside < min) return false;
+  const under = strip ? FRAME.underLesson + LESSON_STRIP : FRAME.under;
+  const h = window.h - FRAME.header - FRAME.over - under - keysDeck(window.h);
+  const drawn = (w: number) => panelFit({ w, h }, panel, min).width;
+  return drawn(beside) >= KEPT_BESIDE_BOTH * drawn(window.w - FRAME.side - drawerTakes(window.w));
+}
+
+const onResize = (change: () => void) => {
+  window.addEventListener('resize', change);
+  return () => window.removeEventListener('resize', change);
+};
+
+/** `roomForBoth` for the window as it is, kept up to date. False on the server. */
+export const useRoomForBoth = (panel: Size | null, min: number, strip: boolean): boolean =>
+  useSyncExternalStore(
+    onResize,
+    () => roomForBoth({ w: window.innerWidth, h: window.innerHeight }, panel, min, strip),
+    () => false
+  );
 
 /** Whether a panel `drawn` px wide, in the middle of its room, ends short of the lesson's tab at the stage's right. */
 function clearOfTab(room: HTMLElement, drawn: number): boolean {

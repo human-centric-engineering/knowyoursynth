@@ -145,19 +145,20 @@ password's room for its eye (`pr-10`) and the round avatar button (`rounded-full
 
 **Ours, in `components/app/ui/`.**
 
-| Part                                 | For                                                                                                                                                                             |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Choices` (`choices.tsx`)            | One of a few, side by side: versions, ranges. With `href` on each it is navigation. `lamp` optional.                                                                            |
-| `Tag`, `Key` (`tag.tsx`)             | A fact to read, ticked when it is about you. A key on the keyboard.                                                                                                             |
-| `Lamp` (`lamp.tsx`)                  | Off, `guide` (chosen), `on` (amber, the instrument), `recording`. Always beside words.                                                                                          |
-| `Dial` (`dial.tsx`)                  | Zero to one as eleven ticks: a value, a lesson's steps, the tutor's allowance.                                                                                                  |
-| `Field`, `SearchField` (`field.tsx`) | A label, a box, then a note or what is wrong. A search box.                                                                                                                     |
-| `Readout` (`readout.tsx`)            | What is chosen, in a window that opens its list.                                                                                                                                |
-| `List`, `ListRow` (`list.tsx`)       | Rows. `Thumb` and `Year` go at the head of one. The title is the link and the whole row presses; `current` marks the one open now, `busy` one on its way. `dense` in a popover. |
-| `Message` (`message.tsx`)            | One line about what happened. A failure is announced at once.                                                                                                                   |
-| `Empty` (`empty.tsx`)                | A place with nothing in it, or that needs an account.                                                                                                                           |
-| `Waiting` (`waiting.tsx`)            | Something on its way, where it will stand.                                                                                                                                      |
-| `Drawer` (`drawer.tsx`)              | Slides over the player from either side, from `lg` up. Below that, `BottomSheet`.                                                                                               |
+| Part                                 | For                                                                                                                                                                                                                    |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Choices` (`choices.tsx`)            | One of a few, side by side: versions, ranges. With `href` on each it is navigation. `lamp` optional.                                                                                                                   |
+| `PickOne` (`pick-one.tsx`)           | One of many from the browser's own list, to narrow what is under it: "All kinds". For a form, Sunrise's `Select` in a `Field`.                                                                                         |
+| `Tag`, `Key` (`tag.tsx`)             | A fact to read, ticked when it is about you. A key on the keyboard.                                                                                                                                                    |
+| `Lamp` (`lamp.tsx`)                  | Off, `guide` (chosen), `on` (amber, the instrument), `recording`. Always beside words.                                                                                                                                 |
+| `Dial` (`dial.tsx`)                  | Zero to one as eleven ticks: a value, a lesson's steps, the tutor's allowance.                                                                                                                                         |
+| `Field`, `SearchField` (`field.tsx`) | A label, a box, then a note or what is wrong. A search box.                                                                                                                                                            |
+| `Readout` (`readout.tsx`)            | What is chosen, in a window that opens its list.                                                                                                                                                                       |
+| `List`, `ListRow` (`list.tsx`)       | Rows. `Thumb` and `Year` go at the head of one. The title is the link and the whole row presses; `current` marks the one open now (`mark` says where it is, with a lamp), `busy` one on its way. `dense` in a popover. |
+| `Message` (`message.tsx`)            | One line about what happened. A failure is announced at once.                                                                                                                                                          |
+| `Empty` (`empty.tsx`)                | A place with nothing in it, or that needs an account.                                                                                                                                                                  |
+| `Waiting` (`waiting.tsx`)            | Something on its way, where it will stand.                                                                                                                                                                             |
+| `Drawer` (`drawer.tsx`)              | Stands at either side of the player, from `lg` up. Below that, `BottomSheet`. `lead`: a row under its head.                                                                                                            |
 
 A plain card is Sunrise's `Card`, or the class `kys-box`. `kys-card` is the card floating over the panel, not this.
 

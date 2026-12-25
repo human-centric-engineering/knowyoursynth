@@ -179,7 +179,7 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
   },
   {
     what: 'The scope’s big view',
-    names: [/^Oscilloscope and harmonics of the sound\./, 'Big view ›'],
+    names: [/^Oscilloscope and harmonics of the sound\./, 'Big view'],
     action: 'open',
     view: 'scope',
   },
@@ -196,13 +196,21 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
   { what: 'Restore', names: ['Restore patch'], action: 'restore_patch' },
   {
     what: 'The Default patch, first in the library',
-    names: [/^Default (Saw|patch) /],
+    names: [/^Default (Saw|patch)$/],
     action: 'default_patch',
   },
   { what: 'Unplug everything', names: ['Unplug all cables', 'Remove all pins'], tool: CHANGE },
   {
     what: 'The library',
-    names: [/^Choose a patch /, 'Close the patches', 'Library', 'Search the patch library', 'all'],
+    names: [
+      /^Choose a patch /,
+      'Close the patches',
+      'Library',
+      'Mine',
+      'Search the patch library',
+      'Kind',
+      'Level',
+    ],
     user: LIBRARY,
   },
   {
@@ -393,6 +401,11 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
   },
   { what: 'Full screen', names: [/full screen/i], user: LOOK },
   { what: 'The keys’ and the scope’s trays', names: ['Keys', 'Scope'], user: LOOK },
+  {
+    what: 'The parts of the synth in the scope’s big view, each going to what it does there',
+    names: ['Oscillators', 'Mixer', 'Filter', 'Envelopes', 'Modulation', 'Amplifier', 'Utilities'],
+    user: PLACE,
+  },
   { what: 'The harmonics strip', names: ['Show harmonics', 'Hide'], user: LOOK },
   { what: 'The menu of views, on a phone', names: ['Look at the panel'], user: PLACE },
   {

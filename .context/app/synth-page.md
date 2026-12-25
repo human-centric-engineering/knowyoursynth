@@ -27,7 +27,7 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
 | `components/app/synth/face-roles.ts`      | The player's colour roles in a faceplate's colours, for the strip and the lesson card's header                |
 | `components/app/synth/player-tools.tsx`   | The panel settings on the foot strip, the strips' menus, and the small screen's bar toggles                   |
 | `components/app/synth/pattern-picker.tsx` | The sequencer's pattern picker (its Pattern readout), and `use-ranked-patterns.ts`, the library ranked for it |
-| `components/app/synth/drawers.tsx`        | The tutor's drawer, sliding over the panel from `lg` up                                                       |
+| `components/app/synth/drawers.tsx`        | The library's and the tutor's drawers, and the switch the tutor shares with the lesson card                   |
 | `components/app/synth/lesson-card.tsx`    | The card beside the panel from `lg` up: lesson or inspector                                                   |
 | `components/app/synth/routing-view.tsx`   | The back of the panel: how the synth's parts are wired, the live path lit                                     |
 | `components/app/synth/engine.ts`          | One audio engine for the visit                                                                                |
@@ -35,7 +35,7 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
 | `components/app/synth/routes.ts`          | `?view=`, `?sound=` and the prototype's hash links                                                            |
 | `components/app/synth/my-sounds.tsx`      | My patches, and Save / Save as / Rename / Delete / Save a copy                                                |
 | `components/app/synth/with-notes.ts`      | Puts the API's "Unusual on…" notes back on the definition                                                     |
-| `components/app/synth/library.tsx`        | The sound library: search, categories, the loaded sound                                                       |
+| `components/app/synth/library.tsx`        | The patch library, and Mine: search, kind, level, lesson dials, stars, the loaded patch                       |
 | `components/app/tutor/tutor-panel.tsx`    | The tutor, in its drawer ([`tutor.md`](./tutor.md#the-panel))                                                 |
 | `components/app/synth/lesson.tsx`         | The lesson: how it works, build it step by step, make it yours                                                |
 | `components/app/synth/tour.tsx`           | The orientation tour, docked under the panel                                                                  |
@@ -124,6 +124,15 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
   search that throws is filed as `'failed'`, not `[]` (which means no one or two controls bring
   it in), and is asked again once the control is pointed at after something else. The panel's dim,
   glow and ring layers read it from `mapStore`.
+- **The control card and the inspector say the same things in the same order** (`inspector.tsx`, t-462, the
+  `PlayerParts` board): what the control is (its dial, its name, its setting in amber, the part it is in), what it does
+  in this patch, then what to try: the patch's own tweak for that control (`preset.tweaks`), then the sound map's line.
+  The card takes no pointer and stands beside or under the one there is, so it does not cover what it is about.
+- **A part of the synth has one colour and one sign everywhere**: `moduleOf()` and `ModuleMark` / `ModuleName`
+  (`module-mark.tsx`), on the card, the diagram, the scope and the lesson. `scope.test.tsx` holds the four together.
+  On a faceplate use `moduleOf().color`, or `.tone` inside `faceRoles()`; on the page, `.tone`. Never write one by hand.
+- **The big scope's list has a tab for each part it has something on** (t-462). A tab scrolls its words up and takes
+  focus there; nothing is hidden behind the others.
 - **The scope reads the synth's own output**, before the effects rack. The harmonics strip shows
   the live sound while a key is down or the riff plays, and otherwise a note rendered offline
   through the model (`predict`). The big view's "What is making this shape" is `waveStory`, run
@@ -137,8 +146,7 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
   panel reads `litStore` and `spotStore`, never `highlightStore` and `findStore` ([the tutor](./tutor.md#walkthroughs)).
 - **The tutor uses the page's own buttons** (t-438) through `useTutorPage`: views, playing, tempo, effects and lesson
   steps. A control added to the page needs a row in `PAGE_CONTROLS`, or `page-controls.test.tsx` fails
-  ([the tutor](./tutor.md#using-the-page)). While its drawer is open the signal diagram keeps clear of it
-  (`--routing-covered`).
+  ([the tutor](./tutor.md#using-the-page)).
 - **The tutor changes it through the page too.** It hands the page a change the learner applies,
   or a sound it designed, and the page puts it on the panel and hands back what undoes it. A
   designed sound is `designed` in the page: its lesson shows as an open sound's does, until
@@ -146,6 +154,12 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
   ([`tutor.md`](./tutor.md#the-panel)).
 - **A search the library has nothing for** offers the tutor, which puts the request in its
   composer.
+- **The library is one list with two sides, Library and Mine** (`f-player-drawers` t-461, the `Patches` board). It opens
+  on the side that has the patch on the panel; a pick of the other lasts until one of the user's own patches opens or
+  closes. A row is the app's `ListRow`: a dial for how far through the lesson the user is, full only once it is finished;
+  the name; the patch's reference; its kind and its level as dots; a star. The one loaded says "On the panel". Kind and
+  level narrow it (`PickOne`), and each empty state says what to do next: clear the search, show every kind and level,
+  ask the tutor, sign in, save, or reload.
 
 ## The player
 
@@ -424,25 +438,33 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   [`synths.md`](./synths.md#signal-routing)); a synth without one has no such view. In the frame its back fills the
   stage and scrolls in it. Its back is a diagram of the
   synth's blocks, laid out by `layoutRouting()`
-  (`lib/app/synths/lib/routing-layout.ts`): left to right, the audio band (sources, mixer, filter, amplifier,
-  output) on a straight line, and pitch, modulation and contours in the band beneath, each a column left of what
-  it feeds. A link that skips a column runs along the channel between the bands, so it never passes behind a
-  block; a link against the flow (the output fed back, Oscillator 3 into the mod bus) goes round the top or the
-  bottom. Hand-rolled rather than a layout library: a routing is a dozen or two blocks in a known shape, and a
-  pure layout is the same every time and testable. **Drawn as a manual's flow diagram** (t-146): on the
-  faceplate in its silkscreen ink, between the rails and at their width (the page wraps it in `railStyle`, so
-  `--rail-face` / `--rail-print` are the panel's colours in Hardware and paper and ink in Outline). From
-  `lg` up it is the panel's own width and height, scrolling in itself where it needs more, so turning the panel over moves
-  nothing. Under `lg` it is the whole width, for the view and the rails alike (t-223): the diagram is not the panel's
-  shape, so a tall, narrow panel's fitted width would squeeze it. Each block is
-  a square box with its schematic symbol and designator (VCO, VCF, EG) in a cell at the left, picked by module or
-  by the block's own `symbol`; the module's colour is kept to the lamp in its corner. The synth's routes are ink
-  lines with arrowheads, audio heavier, CV light, gate dotted; the player's cables are drawn over them cased, in
-  their colours, with a jack at each end, and the key names all four. Two layers of "in use": what
+  (`lib/app/synths/lib/routing-layout.ts`) in two bands over the same columns: the audio (sources, mixer, filter,
+  amplifier, output) left to right on a straight line, and under it pitch, modulation and contours, each **under the
+  first part it feeds**, so a contour's line runs straight up. Lines run along and up and down, in lanes of their own:
+  one that skips a column goes by a channel (over the top, between the bands or under the foot), so none passes behind a
+  block (`routing-layout.test.ts` holds that for every synth). What nothing joins stands in a grid beneath.
+  Hand-rolled rather than a layout library: a routing is a dozen or two blocks in a known shape, and a
+  pure layout is the same every time and testable. **Drawn as the `Signal` board** (t-462): on
+  the faceplate in its silkscreen ink, between the rails and at their width (the page wraps it in `railStyle`, so
+  `--rail-face` / `--rail-print` are the panel's colours in Hardware and paper and ink in Outline). From `lg` up it is
+  the panel's own width and height, so turning the panel over moves nothing. Under `lg` it is the whole width, for the
+  view and the rails alike (t-223): the diagram is not the panel's shape, so a tall, narrow panel's fitted width would
+  squeeze it.
+  **It is laid out for its room and drawn at its own size, never scaled**, so its print is 12 and 13 px on every synth:
+  blocks are 120 to 176 px wide and close up in a short room, and past that it scrolls, with the key still in view. The
+  CRAVE and the Model D are whole at 1440 × 900; the biggest (the PERfourMER, the Matriarch) scroll sideways. A block
+  is the part's sign (`ModuleMark`'s, or its own `symbol`'s), its name, what it is set to (`blockReading()`,
+  `routing-reading.ts`: an oscillator's range and wave, a filter's cutoff, a contour's decay) or "Not used", and a lamp in
+  its module's colour. The sign's colour is the shared one (`moduleOf().tone`) as it stands off that face
+  (`faceRoles()`); the lamp is the plain one (`moduleOf().color`) in a dark seat, so it is seen on any face.
+  **Lines are told apart by how they are drawn, not by colour alone**: audio thick, in the colour of what makes the
+  sound all the way to the output (`soundOf()`), control thin and in ink, gate dotted, not used thin, faint and dashed.
+  The player's cables are drawn over them cased, in
+  their colours, with a jack at each end, and the key names each. Two layers of "in use": what
   `routingState()` says the patch routes is solid and the rest faint, its boxes dashed (structural: a filter closed
-  right down is still solid, which the key says). Over that, what is going through it now
+  right down is still solid). Over that, what is going through it now
   (`routingActivity()`, `lib/app/synths/lib/routing-activity.ts`) lights the lamps, tints the boxes and runs in
-  the source's colour along the lines, and fades as the sound does. A block follows its `meter`: the gate, a
+  the source's colour along a control line and in ink along a sound's, and fades as the sound does. A block follows its `meter`: the gate, a
   contour's envelope, or a wave. The LFO and an oscillator slow enough to see (Oscillator 3 at LO) pulse with the
   wave itself, dark at its trough and full at its peak, eased quickly both ways so the trough is drawn; the meter
   comes 25 times a second, so from 3 to 6 Hz the pulse blends into a steady glow rather than alias into a false
@@ -465,8 +487,7 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   on: a find (a new one too), a lesson step, the tour, another view or the Inspector (its card, or its sheet
   under `lg`). Turning one off does not, nor does Undo, which the view follows. The flip is a view transition (transition type `routing-flip`,
   `.kys-panel-flip`, nested in the instrument's): only the snapshots turn, so nothing that holds the panel takes
-  a transform; with reduced motion, or no view transitions, it swaps. Under `lg` the diagram keeps a readable
-  size (`min-width: 900px`) and scrolls sideways in its own scroller.
+  a transform; with reduced motion, or no view transitions, it swaps.
   Each block is a button for its card (`routing-card.tsx`, t-143): what it is (its designator and name), whether
   the patch uses it now, its description and specs, and the controls and jacks that set it. Hover or keyboard
   focus shows it while the pointer or focus stays (crossing into the card keeps it); a click, a tap, Enter or
@@ -549,7 +570,20 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   the tutor's drawer (t-202) while the panel takes the room back. Its grip at the bottom right sizes it, by pointer or
   the arrow keys, down to 280×180, lifting it off (t-203). "Put the card back beside the panel" docks it on the side it
   was (`kys.cardSide`), with the width it was given kept (`--kys-card-set`) as far as the panel keeps its 700 px. Docked,
-  ⇆ sends it to the other side. With the tutor's drawer open it stands between the panel and the drawer.
+  ⇆ sends it to the other side. With the tutor's drawer open it stands between the panel and the drawer, where there is
+  room for both (below).
+- **The card and the tutor share one place in a window with no room for both** (`f-player-drawers` t-462). Both
+  stand beside the panel only where it keeps nine tenths of the size it has beside one of them, and no less than its
+  smallest (`roomForBoth` in `panel-fit.ts`), so a wider window never gives a much smaller panel. That goes by the
+  window's height and the panel's shape as well as the width: with a lesson up, the Model D shares at 1600 by 900 and at
+  1920 by 1080, and the CRAVE, which is squarer, does not. Where they share, the one asked for last is in front and the other is kept behind it, `hidden`: a lesson keeps its step, the tutor its conversation
+  and what was being typed. A switch at the head of each (`BesideSwitch`, "Lesson" or "Inspector", and "Tutor") turns
+  one over to the other, and focus goes with it. Ask the tutor and a walkthrough bring the tutor forward; a chapter, a
+  step and Inspect bring the card; closing one shows the other. A lesson the tutor opens itself leaves the tutor in
+  front, as its answer is still being read. The rings of the lesson's step stay on the panel behind the tutor,
+  until the tutor marks the panel itself. A card
+  lifted off the panel shares nothing. The room is the same whichever is in front (`data-shares`), so the panel does
+  not change size as they turn.
 - **What a step asks for is always in view.** Where the panel is at its smallest, or zoomed, and scrolls in its own
   space, `revealInScroller` brings the step's controls into it as the lesson opens, on each step, as each move is made
   (`moveStore`), and when their line in the card is pointed at or focused.
@@ -567,8 +601,9 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   step plugs is outlined (`lessonCablesStore`) and the others fade; a pin has its hole ringed. `LessonDim` veils the
   panel outside the step's sections (`lessonAreaStore`), cut round any marked part that reaches past them. The veil is
   half dark at most, and less where some of the panel's print would fall under 3:1 (`veilDepth`: the CRAVE's is 0.38).
-  Nothing is dimmed for step 0, the finished patch or a step that moves nothing, nor while a view, the search or the
-  tutor's walkthrough is marking the panel (`useLessonDims`). The rings hold still while the strip is up, and with
+  Nothing is dimmed for step 0, the finished patch or a step that moves nothing, nor while a view, the search or
+  the tutor is marking the panel (`useLessonDims`; the tutor by its walkthrough or its offer, `tutorMarksStore`, which
+  puts the rings and numbers away too). The rings hold still while the strip is up, and with
   reduced motion nothing here moves.
 - Turning the panel over to the Diagram closes the card, whatever it shows (t-205). Showing the lesson, its header is a
   strip of the faceplate (the face roles above, t-201). The inspector (Inspect) opens in the same card, so there is one

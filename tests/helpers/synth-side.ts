@@ -7,7 +7,7 @@
  */
 
 import { vi } from 'vitest';
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 
 export type SideTab = 'Sounds' | 'Lesson' | 'Inspect' | 'Tutor';
 
@@ -28,7 +28,14 @@ export function openSide(tab: SideTab): void {
     return;
   }
   if (tab === 'Lesson') {
-    if (screen.queryByTestId('lesson-card')) return;
+    const card = screen.queryByTestId('lesson-card');
+    // Kept, but not shown, while the tutor shares its place and is in front: the switch brings it back as it is. Its
+    // chapter would too, but puts the panel to that step.
+    if (card?.hidden) {
+      const beside = screen.getByRole('group', { name: 'Beside the panel' });
+      fireEvent.click(within(beside).getByRole('button', { name: 'Lesson' }));
+    }
+    if (card) return;
     const chapters = screen.queryByRole('list', { name: 'Lesson steps' });
     const b = chapters?.querySelector<HTMLElement>('button[aria-current="step"]');
     if (b) fireEvent.click(b);
@@ -36,6 +43,15 @@ export function openSide(tab: SideTab): void {
   }
   const b = screen.getByRole('button', { name: tab === 'Inspect' ? 'Inspector' : 'Ask the tutor' });
   if (!pressed(b, 'aria-pressed')) fireEvent.click(b);
+}
+
+/**
+ * Turns the open library to one of its two sides: the synth's patches, or the user's own (`f-player-drawers` t-461).
+ * It opens on the side that has the patch on the panel.
+ */
+export function showPatches(side: 'Library' | 'Mine'): void {
+  const whose = screen.getByRole('group', { name: 'Whose patches' });
+  fireEvent.click(within(whose).getByRole('button', { name: side }));
 }
 
 /**
@@ -60,12 +76,14 @@ export function stepShown(): string | null {
  * away by default; happy-dom's own window is 768px tall.
  */
 export function tallScreen(height = 1000): void {
-  (
-    window as unknown as { happyDOM: { setViewport(v: { height: number }): void } }
-  ).happyDOM.setViewport({
-    height,
-  });
+  viewport({ width: 1024, height });
 }
+
+/** A window wide enough for the tutor and the lesson card to stand beside the panel together (`roomForBoth`). */
+export const wideScreen = (width = 2600): void => viewport({ width });
+
+const viewport = (v: { width?: number; height?: number }) =>
+  (window as unknown as { happyDOM: { setViewport(v: object): void } }).happyDOM.setViewport(v);
 
 /**
  * The visitor prefers reduced motion: loads, undos and a lesson step's moves (`f-step-moves`) are set at once. For page

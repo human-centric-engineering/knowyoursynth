@@ -486,7 +486,7 @@ describe('the harmonics strip and the big view', () => {
     fireEvent.click(within(dialog() ?? document.body).getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('heading', { name: 'The wave this patch is making' })).toBeNull();
     fireEvent.click(button('Scope'));
-    fireEvent.click(button('Big view ›'));
+    fireEvent.click(button('Big view'));
     expect(dialog()?.open).toBe(true);
     await settle(100);
     expect(screen.getByRole('region', { name: 'The shape itself' })).toBeTruthy();

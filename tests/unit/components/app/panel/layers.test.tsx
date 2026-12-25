@@ -19,6 +19,7 @@ import {
   Lens,
   LessonAreaLayer,
   LessonBadges,
+  OfferLayer,
   Locator,
   WheelLayer,
   heatColor,
@@ -28,11 +29,14 @@ import {
   badgeStore,
   findStore,
   focusStore,
+  guideStore,
   highlightStore,
   lensStore,
   lessonAreaStore,
+  litStore,
   mapStore,
   moveStore,
+  offerStore,
 } from '@/components/app/synth/stores';
 import type { SoundMap } from '@/components/app/synth/stores';
 import { WHEEL } from '@/lib/app/synths/lib/soundmap';
@@ -325,6 +329,49 @@ describe('LessonBadges', () => {
     expect(badges()[1]).toHaveAttribute('data-now');
     expect(badges()[1].querySelectorAll('circle')).toHaveLength(2);
     expect(badges()[0]).not.toHaveAttribute('data-now');
+  });
+
+  it('puts the numbers away while the tutor’s walkthrough has the light, as the rings they stand on are gone', () => {
+    const [a] = modelD.controls.filter((c) => c.type === 'knob');
+    act(() => badgeStore.set([a.id]));
+    const { queryByTestId } = inSvg(<LessonBadges def={modelD} values={modelD.init} />);
+    expect(queryByTestId('lesson-badges')).not.toBeNull();
+    act(() => guideStore.set({ key: 'w:1:0', ids: [], cables: [], spot: null }));
+    expect(queryByTestId('lesson-badges')).toBeNull();
+    act(() => guideStore.set(null));
+    expect(queryByTestId('lesson-badges')).not.toBeNull();
+  });
+
+  it('leaves the panel to the tutor’s offer while it is ringed: one thing marks the panel at a time', () => {
+    const [a, b] = modelD.controls.filter((c) => c.type === 'knob');
+    act(() => {
+      badgeStore.set([a.id]);
+      highlightStore.set([a.id]);
+    });
+    const { queryByTestId } = inSvg(<LessonBadges def={modelD} values={modelD.init} />);
+    act(() => offerStore.set([{ id: b.id, value: 2 }]));
+    expect(queryByTestId('lesson-badges')).toBeNull();
+    expect(litStore.get()).toEqual([]);
+    act(() => offerStore.set([]));
+    expect(queryByTestId('lesson-badges')).not.toBeNull();
+    expect(litStore.get()).toEqual([a.id]);
+  });
+});
+
+describe('OfferLayer (f-player-drawers t-463)', () => {
+  it('rings each control and jack of the offer, with a tick on a knob at the value it would be set to', () => {
+    const knob = modelD.controls.find((c) => c.type === 'knob' && c.kind === 'cont');
+    const jack = modelD.jacks[0];
+    if (!knob) throw new Error('no knob');
+    const { container, queryByTestId } = inSvg(<OfferLayer def={modelD} values={modelD.init} />);
+    expect(queryByTestId('offer-marks')).toBeNull();
+    act(() => offerStore.set([{ id: knob.id, value: 2 }, { id: jack.id }, { id: 'nothing' }]));
+    const marks = [...container.querySelectorAll('[data-offer]')];
+    expect(marks.map((m) => m.getAttribute('data-offer'))).toEqual([knob.id, jack.id]);
+    expect(marks[0].querySelector('[data-mark-value="2"]')).not.toBeNull();
+    expect(marks[1].querySelector('[data-mark-value]')).toBeNull();
+    act(() => offerStore.set([]));
+    expect(queryByTestId('offer-marks')).toBeNull();
   });
 });
 

@@ -129,8 +129,8 @@ const OPENERS = '[aria-haspopup], [aria-expanded="false"]';
 /** The panel's drawing, on the page and on a phone, the diagram's blocks, the controls the scope lists, and the tutor. */
 const NOT_THE_PAGE =
   '[data-testid="panel-frame"], [title="Show this control on the panel"], .kys-hit, .kys-tray-name, .kys-route-block, #tutor, [aria-label="Tutor"]';
-/** What the fixture puts in the page's lists: its patches, a tag, the author of the shared one, and the synth. */
-const DATA = [/^Model D Behringer/, /^Open bass Beginner/, /^Night bass/, /^bass$/, /^@patchwork$/];
+/** What the fixture puts in the page's lists: its patches, the author of the shared one, and the synth. */
+const DATA = [/^Model D Behringer/, /^Open bass$/, /^Night bass$/, /^@patchwork$/];
 
 /** Every control on the page now, as `[where, name]`. */
 const controls = (): [string, string][] =>
@@ -285,7 +285,7 @@ async function walkThePage() {
   press('Play');
   await settle();
   look();
-  press('Big view ›');
+  press('Big view');
   press('Keys');
   fromMenu('About', 'Videos and links');
   fromMenu('About', 'What is not modelled');
@@ -296,6 +296,8 @@ async function walkThePage() {
   auth.signedIn = true;
   await open();
   press(/^Choose a patch/);
+  press('Mine');
+  await settle();
   press(/^Night bass/);
   await settle();
   look();

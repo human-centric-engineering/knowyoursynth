@@ -8,7 +8,8 @@
 
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { Library, LevelDots } from '@/components/app/synth/library';
+import { Library, LevelDots, type LibraryMine } from '@/components/app/synth/library';
+import type { UserSoundSummary } from '@/lib/app/sounds/data';
 import { getSynthDetail } from '@/lib/app/catalogue/read';
 import type { CatalogueSound } from '@/lib/app/catalogue/read';
 import { defaultPatchSound } from '@/lib/app/synths/default-patch';
@@ -48,6 +49,14 @@ beforeAll(async () => {
 
 const list = () => screen.getByRole('list', { name: '' });
 const rows = () => within(list()).getAllByRole('button');
+const names = () => rows().map((r) => r.textContent);
+const pick = (label: 'Kind' | 'Level') => screen.getByRole('combobox', { name: label });
+const choose = (label: 'Kind' | 'Level', option: string) => {
+  const o = within(pick(label)).getByRole('option', { name: option });
+  fireEvent.change(pick(label), { target: { value: (o as HTMLOptionElement).value } });
+};
+/** A kind as the menu says it. */
+const said = (tag: string) => tag.charAt(0).toUpperCase() + tag.slice(1);
 const search = () => screen.getByRole('searchbox', { name: 'Search the patch library' });
 
 function setup(currentId: string | null = null) {
@@ -60,9 +69,7 @@ describe('Library', () => {
   it('lists all 240 sounds in catalogue order, with the count', () => {
     setup();
     expect(sounds).toHaveLength(240);
-    expect(rows().map((r) => r.querySelector('.font-semibold')?.textContent)).toEqual(
-      sounds.map((s) => s.name)
-    );
+    expect(names()).toEqual(sounds.map((s) => s.name));
     expect(screen.getByText('240 of 240')).toBeTruthy();
   });
 
@@ -79,22 +86,68 @@ describe('Library', () => {
     expect(onSelect.mock.calls.map((c) => c[0])).toEqual(sounds.map((s) => s.id));
   });
 
-  it('offers one filter per category, from each sound’s first tag, and filters by it', () => {
+  it('offers one kind per category, from each sound’s first tag, and filters by it', () => {
     setup();
     const cats = [...new Set(sounds.map((s) => s.tags[0]))];
     expect(cats.length).toBeGreaterThan(1);
-    const filters = screen.getAllByRole('button', { pressed: false });
-    for (const c of cats) expect(filters.some((b) => b.textContent === c)).toBe(true);
+    expect(
+      within(pick('Kind'))
+        .getAllByRole('option')
+        .map((o) => o.textContent)
+    ).toEqual(['All kinds', ...cats.map(said)]);
 
     const cat = cats[1];
-    fireEvent.click(screen.getByRole('button', { name: cat, pressed: false }));
+    choose('Kind', said(cat));
     const expected = sounds.filter((s) => s.tags[0] === cat);
-    expect(rows()).toHaveLength(expected.length);
+    expect(names()).toEqual(expected.map((s) => s.name));
     expect(screen.getByText(`${expected.length} of 240`)).toBeTruthy();
-    expect(screen.getByRole('button', { name: cat, pressed: true })).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: 'all' }));
+    choose('Kind', 'All kinds');
     expect(rows()).toHaveLength(240);
+  });
+
+  it('filters by level, alone and with a kind', () => {
+    setup();
+    choose('Level', 'Advanced');
+    const hard = sounds.filter((s) => s.level === 3);
+    expect(hard.length).toBeGreaterThan(0);
+    expect(names()).toEqual(hard.map((s) => s.name));
+
+    const cat = hard[0].tags[0];
+    choose('Kind', said(cat));
+    expect(names()).toEqual(hard.filter((s) => s.tags[0] === cat).map((s) => s.name));
+  });
+
+  it('says beside its name which one is on the panel', () => {
+    setup(sounds[5].id);
+    const said = screen.getAllByText('On the panel');
+    expect(said).toHaveLength(1);
+    expect(said[0].closest('li')?.textContent).toContain(sounds[5].name);
+  });
+
+  it('shows how far through each lesson the user is on its dial, full only once it is finished', () => {
+    const steps = sounds[0].steps.length;
+    render(
+      <Library
+        presets={sounds.slice(0, 3)}
+        currentId={null}
+        onSelect={vi.fn()}
+        marks={
+          new Map([
+            [sounds[0].id, { furthestStep: steps - 1, completed: false }],
+            [sounds[1].id, { furthestStep: 0, completed: true }],
+          ])
+        }
+      />
+    );
+    const lit = rows().map(
+      (r) => r.closest('li')?.querySelectorAll('.kys-dial-tick[data-lit]').length ?? -1
+    );
+    expect(lit[0]).toBeGreaterThan(0);
+    expect(lit[0]).toBeLessThan(11);
+    expect(lit.slice(1)).toEqual([11, 0]);
+    expect(screen.getByText(`Reached step ${steps} of ${steps}`)).toBeInTheDocument();
+    expect(screen.getByText('Finished')).toBeInTheDocument();
   });
 
   it('searches name, reference, artist, tags and blurb, every word having to match', () => {
@@ -110,17 +163,36 @@ describe('Library', () => {
     });
     expect(expected.length).toBeGreaterThan(0);
     expect(expected.length).toBeLessThan(240);
-    expect(rows().map((r) => r.querySelector('.font-semibold')?.textContent)).toEqual(
-      expected.map((s) => s.name)
-    );
+    expect(names()).toEqual(expected.map((s) => s.name));
   });
 
-  it('says so when nothing matches, without pointing at a tutor that is not there', () => {
+  it('says so when nothing matches, with a way back, and without pointing at a tutor that is not there', () => {
     setup();
     fireEvent.change(search(), { target: { value: 'zzzz-no-such-sound' } });
     expect(screen.getByText('0 of 240')).toBeTruthy();
-    const empty = screen.getByText(/No library patch matches that/);
-    expect(empty.textContent).not.toMatch(/tutor/i);
+    expect(screen.getByText(/No library patch matches that/)).toBeInTheDocument();
+    expect(screen.queryByText(/tutor/i)).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Clear the search' }));
+    expect(rows()).toHaveLength(240);
+  });
+
+  it('offers the kinds and levels back when they are what hides it', () => {
+    setup();
+    const target = sounds.find((s) => s.level === 1);
+    if (!target) throw new Error('no beginner patch');
+    choose('Level', 'Advanced');
+    fireEvent.change(search(), { target: { value: target.name } });
+    expect(screen.queryByRole('list')).toBeNull();
+    expect(screen.getByText('There is one of another kind or level.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Show every kind and level' }));
+    expect(names()).toContain(target.name);
+  });
+
+  it('says how an empty library fills', () => {
+    render(<Library presets={[]} currentId={null} onSelect={vi.fn()} />);
+    expect(screen.getByText('No library patches yet')).toBeInTheDocument();
+    expect(screen.getByText(/Start from the Default patch and save/)).toBeInTheDocument();
   });
 });
 
@@ -128,7 +200,6 @@ describe('Library with the Default patch', () => {
   const def = getSynthDef('model-d');
   if (!def) throw new Error('model-d is not registered');
   const start = defaultPatchSound(def);
-  const names = () => rows().map((r) => r.querySelector('.font-semibold')?.textContent);
 
   function setupWithStart(currentId: string | null = null) {
     const onSelect = vi.fn();
@@ -145,7 +216,7 @@ describe('Library with the Default patch', () => {
   it('keeps it first whatever the category or search', () => {
     setupWithStart();
     const cat = [...new Set(sounds.map((s) => s.tags[0]))][1];
-    fireEvent.click(screen.getByRole('button', { name: cat, pressed: false }));
+    choose('Kind', said(cat));
     expect(names()[0]).toBe('Default Saw');
     expect(names().slice(1)).toEqual(sounds.filter((s) => s.tags[0] === cat).map((s) => s.name));
 
@@ -163,12 +234,88 @@ describe('Library with the Default patch', () => {
   });
 });
 
+describe('Library and Mine', () => {
+  const own = (id: string, name: string, from: string | null = null): UserSoundSummary => ({
+    id,
+    synthId: 'model-d',
+    name,
+    notes: null,
+    definitionVersion: 1,
+    source: from ? { soundId: 's1', slug: 'x', name: from, ref: '' } : null,
+    basedOn: null,
+    fromTutor: false,
+    lesson: null,
+    visibility: 'private',
+    slug: null,
+    publishedAt: null,
+    tags: [],
+    unlisted: false,
+    patternId: null,
+    links: [],
+    playable: true,
+    createdAt: '2026-10-01T10:00:00.000Z',
+    updatedAt: '2026-10-01T10:00:00.000Z',
+  });
+  const mine = (over: Partial<LibraryMine> = {}): LibraryMine => ({
+    signedIn: true,
+    synthName: 'Model D',
+    signInHref: '/login',
+    sounds: [own('a', 'Night bass', 'Rubber Funk Bass'), own('b', 'Two in the morning')],
+    failed: false,
+    currentId: null,
+    onOpen: vi.fn(),
+    ...over,
+  });
+  const show = (over: Partial<LibraryMine> = {}) => {
+    const all = (m: LibraryMine) => (
+      <Library presets={sounds.slice(0, 5)} mine={m} currentId={null} onSelect={vi.fn()} />
+    );
+    const view = render(all(mine(over)));
+    return (next: Partial<LibraryMine>) => view.rerender(all(mine(next)));
+  };
+  const side = () => screen.getByRole('button', { pressed: true }).textContent;
+
+  it('opens on the side the patch on the panel is on, and stays on the one picked', () => {
+    const again = show();
+    expect(side()).toBe('Library');
+    fireEvent.click(screen.getByRole('button', { name: 'Mine' }));
+    expect(names()).toEqual(['Night bass', 'Two in the morning']);
+    again({});
+    expect(side()).toBe('Mine');
+    // One of theirs opens: that is the side to be on.
+    fireEvent.click(screen.getByRole('button', { name: 'Library' }));
+    again({ currentId: 'b' });
+    expect(side()).toBe('Mine');
+    expect(rows()[1]).toHaveAttribute('aria-current', 'true');
+  });
+
+  it('finds their own patches by name and by what they were copied from, and says when none match', () => {
+    show({ currentId: 'a' });
+    fireEvent.change(search(), { target: { value: 'rubber' } });
+    expect(names()).toEqual(['Night bass']);
+    fireEvent.change(search(), { target: { value: 'zzzz' } });
+    expect(screen.getByText('None of your patches match that')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Clear the search' }));
+    expect(rows()).toHaveLength(2);
+  });
+
+  it.each([
+    ['signed out', { signedIn: false, sounds: null }, /Sign in to save what you make/],
+    ['with none saved', { sounds: [] }, /Press Save, at the top/],
+    ['when they cannot be read', { sounds: null, failed: true }, /Reload the page to try again/],
+  ])('says what to do next %s', (_, over, words) => {
+    show(over);
+    fireEvent.click(screen.getByRole('button', { name: 'Mine' }));
+    expect(screen.getByText(words)).toBeInTheDocument();
+  });
+});
+
 describe('LevelDots', () => {
   it('lights as many dots as the level and names it', () => {
     const { container } = render(<LevelDots level={2} />);
     const dots = container.querySelectorAll('span > span');
     expect(dots).toHaveLength(3);
-    expect([...dots].map((d) => d.className.includes('kys-accent'))).toEqual([true, true, false]);
+    expect([...dots].map((d) => d.hasAttribute('data-on'))).toEqual([true, true, false]);
     expect(screen.getByLabelText('Intermediate')).toBeTruthy();
   });
 });
@@ -205,7 +352,7 @@ describe('Library: a family sibling’s sounds (t-322)', () => {
     setupSiblings();
 
     expect(screen.getByRole('heading', { name: 'From other versions' })).toBeInTheDocument();
-    const items = within(siblingList()).getAllByRole('button');
+    const items = within(siblingList()).getAllByRole('listitem');
     expect(items.map((b) => b.textContent)).toEqual([
       expect.stringContaining('Squelch From Elsewhere'),
       expect.stringContaining('Rubber Line'),
@@ -220,7 +367,7 @@ describe('Library: a family sibling’s sounds (t-322)', () => {
 
     const [first, second] = within(siblingList()).getAllByRole('button');
     expect(second).toHaveAttribute('aria-current', 'true');
-    expect(first).toHaveAttribute('aria-current', 'false');
+    expect(first).not.toHaveAttribute('aria-current');
     fireEvent.click(first);
     expect(onSelectSibling).toHaveBeenCalledWith('td-3/sib-0');
     expect(onSelect).not.toHaveBeenCalled();
@@ -240,7 +387,7 @@ describe('Library: a family sibling’s sounds (t-322)', () => {
     render(<Library presets={sounds} siblings={only} currentId={null} onSelect={vi.fn()} />);
 
     expect(screen.queryByRole('heading', { name: 'From other versions' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Nowhere else' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'Nowhere else' })).not.toBeInTheDocument();
   });
 
   it('offers a category only its siblings have, which shows them', () => {
@@ -255,7 +402,7 @@ describe('Library: a family sibling’s sounds (t-322)', () => {
       />
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'Nowhere else' }));
+    choose('Kind', 'Nowhere else');
     expect(within(siblingList()).getAllByRole('button')).toHaveLength(1);
   });
 });

@@ -78,8 +78,9 @@ through `eraseUser()`, and the export.
 `components/app/synth/my-sounds.tsx`, wired into `synth-page.tsx`; tested in
 `tests/unit/components/app/synth/synth-page-mine.test.tsx`.
 
-- **My patches sits above the library**: this synth's sounds, from one `GET ?synthId=`, kept in step
-  with what each save returns rather than re-read.
+- **My patches is the other side of the library** (Library or Mine, `f-player-drawers` t-461): this synth's sounds,
+  from one `GET ?synthId=`, kept in step with what each save returns rather than re-read. The library's search box
+  finds in them by name, tag, or the patch one was copied from.
 - **Which buttons show depends on what is on the panel.** One of the user's sounds: Save (`PATCH`
   the panel), Save as… (a new sound), Rename… (name and notes, panel untouched) and Delete… (asks
   first; the panel stays). A library sound: Save a copy…, which `POST`s the panel as it is now with

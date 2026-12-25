@@ -8,29 +8,38 @@
  * of the accessibility tree. It is not modal: the panel beside it still plays.
  */
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode, type Ref } from 'react';
 import { X } from 'lucide-react';
 
 export interface DrawerProps {
   id: string;
   /** Across the top. Not a heading: what is inside carries its own. */
   title: string;
+  /** What its close button and the drawer itself are called, where that is not the title. */
+  name?: string;
+  /** Room at the end of the head, for what is inside to say something there. */
+  headRef?: Ref<HTMLDivElement>;
   open: boolean;
   /** Closes the drawer. The page puts focus back on the button that opened it. */
   onClose: () => void;
   side?: 'left' | 'right';
   /** The body scrolls, as a list does. Off, what is inside fills it and scrolls itself, as the tutor does. */
   scrolls?: boolean;
+  /** A line of its own under the title, over the body: a switch to what shares the drawer's place. */
+  lead?: ReactNode;
   children: ReactNode;
 }
 
 export function Drawer({
   id,
   title,
+  name = title,
+  headRef,
   open,
   onClose,
   side = 'right',
   scrolls = true,
+  lead,
   children,
 }: DrawerProps) {
   const ref = useRef<HTMLElement | null>(null);
@@ -51,20 +60,22 @@ export function Drawer({
       id={id}
       className="kys-drawer"
       data-side={side}
-      aria-label={`${title} drawer`}
+      aria-label={`${name} drawer`}
       hidden={!open}
     >
       <div className="kys-drawer-head">
         <p className="kys-drawer-title">{title}</p>
+        {headRef && <div ref={headRef} className="ml-auto" />}
         <button
           type="button"
           className="kys-pbtn"
-          aria-label={`Close the ${title} drawer`}
+          aria-label={`Close the ${name} drawer`}
           onClick={onClose}
         >
           <X size={17} aria-hidden="true" />
         </button>
       </div>
+      {lead}
       <div className={`kys-drawer-body ${scrolls ? 'is-scroll' : 'is-fill'}`}>{children}</div>
     </aside>
   );
