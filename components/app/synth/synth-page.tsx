@@ -3072,9 +3072,7 @@ function Synth({
   }, [small, onLesson, laneOf, showOnPanel]);
 
   // Each stop of the tutor's walkthrough is brought into the part of the panel the tutor leaves clear: above its docked
-  // sheet below `lg`; from `lg` up, left of its drawer and above the dock. A panel that fits the page has nothing to
-  // scroll, so it is lent as much room on its right (`guideRoomRef`) as the drawer covers.
-  const guideRoomRef = useRef<HTMLDivElement>(null);
+  // sheet below `lg`; from `lg` up, left of its drawer and above the dock.
   useEffect(() => {
     if (!guide || (small && dockSnap !== 'half')) return undefined;
     const t = requestAnimationFrame(() => {
@@ -3086,10 +3084,6 @@ function Synth({
       const right = drawerEl
         ? document.documentElement.clientWidth - drawerEl.offsetWidth - TUTOR_DRAWER_EDGE
         : undefined;
-      if (right !== undefined && scroller && guideRoomRef.current) {
-        const covered = Math.max(0, scroller.getBoundingClientRect().right - right);
-        guideRoomRef.current.style.width = `${covered}px`;
-      }
       revealOnPanel({
         svg,
         scroller,
@@ -3104,27 +3098,6 @@ function Synth({
     });
     return () => cancelAnimationFrame(t);
   }, [guide, small, dockSnap, def, scrollerRef]);
-
-  // The signal diagram keeps clear of the tutor's drawer, which floats over its right-hand side (t-438): it is drawn in
-  // what is left, and scrolls in it where that is narrow.
-  const routingBackRef = useRef<HTMLDivElement>(null);
-  const besideTutor = routingOn && tutorOpen && !small;
-  useLayoutEffect(() => {
-    const back = routingBackRef.current;
-    if (!back || !besideTutor) return undefined;
-    const measure = () => {
-      const width = document.getElementById(TUTOR_DRAWER_ID)?.offsetWidth ?? 0;
-      const left = document.documentElement.clientWidth - width - TUTOR_DRAWER_EDGE;
-      const covered = Math.max(0, back.getBoundingClientRect().right - left);
-      back.style.setProperty('--routing-covered', `${covered}px`);
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    return () => {
-      window.removeEventListener('resize', measure);
-      back.style.removeProperty('--routing-covered');
-    };
-  }, [besideTutor]);
 
   // On a small touch screen a tap on the panel opens the Inspector on what was tapped, in place of the floating card.
   // Not while another sheet is up, and not on the first tap of a cable being plugged in, which the second tap needs.
@@ -4297,18 +4270,11 @@ function Synth({
                                   design={detail.synth.design}
                                   boxRings={!small}
                                 />
-                                {guide && !small && (
-                                  <div
-                                    ref={guideRoomRef}
-                                    aria-hidden="true"
-                                    className="absolute top-0 left-full h-px"
-                                  />
-                                )}
                               </div>
                             </div>
                             {routingOn && routing && (
                               // The back of the faceplate, between its rails: their width (the whole width), colour and ink.
-                              <div ref={routingBackRef} className="kys-routing-back px-2">
+                              <div className="kys-routing-back px-2">
                                 <div className="mx-auto" style={railStyle}>
                                   <RoutingView
                                     def={synthDef}
@@ -4319,6 +4285,7 @@ function Synth({
                                     source={engine}
                                     onShow={showFromRouting}
                                     panel={def}
+                                    face={face}
                                   />
                                 </div>
                               </div>

@@ -29,7 +29,7 @@ const FADERS = (
 );
 
 /** Modules of one colour share a sign, as they do a colour (`lib/app/synths/lib/modules.ts`). */
-const MARKS: Record<SynthModule, ReactNode> = {
+export const MODULE_MARKS: Record<SynthModule, ReactNode> = {
   osc: WAVE,
   filter: SLOPE,
   env: CONTOUR,
@@ -59,7 +59,7 @@ export function ModuleMark({ module, size = 16 }: { module: SynthModule; size?: 
       aria-hidden="true"
       className="shrink-0"
     >
-      {MARKS[module]}
+      {MODULE_MARKS[module]}
     </svg>
   );
 }

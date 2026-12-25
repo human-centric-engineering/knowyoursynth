@@ -3960,76 +3960,54 @@ svg .kys-hit:focus-visible {
   pointer-events: none;
 }
 /*
- * The back of the panel (t-146): the faceplate in its silkscreen ink, as the rails are, so it is the panel's colours in
- * Hardware and ink on paper in Outline. `--rail-face` / `--rail-print` come from the page. A faint grid, as a manual's
- * figure is drawn on.
+ * The back of the panel (t-146, as the `Signal` board since t-462): the faceplate in its silkscreen ink, as the rails
+ * are, so it is the panel's colours in Hardware and ink on paper in Outline. `--rail-face` / `--rail-print` come from the
+ * page, and what is drawn on it takes the faceplate's own roles (`faceRoles()`), so a module's colour stands off it.
  */
 .kys-routing {
   --rt-face: var(--rail-face, #16181e);
   --rt-ink: var(--rail-print, #ece9e2);
-  --rt-dim: color-mix(in srgb, var(--rt-ink) 55%, var(--rt-face));
-  --rt-faint: color-mix(in srgb, var(--rt-ink) 8%, transparent);
   display: flex;
   flex-direction: column;
-  gap: 6px;
   margin-inline: auto;
-  padding: 10px 12px 10px;
   color: var(--rt-ink);
   background-color: var(--rt-face);
-  background-image:
-    linear-gradient(var(--rt-faint) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rt-faint) 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: -1px -1px;
   box-shadow:
     inset 0 1px 0 rgb(0 0 0 / 0.3),
     inset 0 -1px 0 rgb(0 0 0 / 0.3);
 }
-.kys-routing-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding-inline: 4px;
-  font-family: var(--kys-face-mark);
-  font-size: 12px;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--rt-dim);
-}
-/* On a narrow screen the diagram keeps a readable size and scrolls sideways in its own scroller. */
-/* `--routing-covered` is what the tutor's drawer covers of it, while both are open. */
+/* Drawn at its own size, so its print is as big as it says, and laid out for the room there is. What does not fit
+   scrolls here, with the key still in view under it. */
 .kys-routing-scroll {
+  display: flex;
   min-width: 0;
-  margin-right: var(--routing-covered, 0px);
-  overflow-x: auto;
+  overflow: auto;
 }
-/* Never drawn bigger than its own size (a small routing is not blown up), nor, on a narrow screen, smaller than a
-   readable 900px. */
 .kys-routing-svg {
   display: block;
-  width: 100%;
-  min-width: min(900px, var(--routing-w));
-  max-width: var(--routing-w);
-  height: auto;
-  margin-inline: auto;
+  flex: none;
+  margin: auto;
   overflow: visible;
 }
 
-/* A block: a square box in ink, its symbol and designator in a cell at the left, its name in the silkscreen face. The
-   module's colour is the lamp, and the glow `--a` (0..1, written each frame) of the signal going through it now. */
+/* A block: a box in ink, its sign in a cell at the left, its name and what it is set to, and a lamp in its module's
+   colour. The glow `--a` (0..1, written each frame) is the signal going through it now. */
 .kys-route-block {
   --a: 0;
+  --rt-tone: color-mix(in srgb, currentColor var(--kys-module-mix, 100%), var(--rt-ink));
+  cursor: pointer;
+  outline: none;
 }
 .kys-route-box {
   fill: color-mix(in srgb, currentColor calc(var(--a) * 26%), var(--rt-face));
   stroke: var(--rt-ink);
-  stroke-width: 1.3;
+  stroke-width: 1.2;
 }
 /* The glow round a live block: a soft ring whose opacity follows `--a`. Opacity, not an animated filter, so a frame's
    change repaints a stroke rather than re-rasterising a blur. */
 .kys-route-halo {
   fill: none;
-  stroke: currentColor;
+  stroke: var(--rt-tone);
   stroke-width: 5;
   stroke-opacity: 0.35;
   opacity: 0;
@@ -4039,81 +4017,118 @@ svg .kys-hit:focus-visible {
 }
 .kys-route-rule {
   stroke: var(--rt-ink);
-  stroke-width: 0.8;
-  opacity: 0.6;
+  stroke-width: 1;
+  opacity: 0.75;
 }
+/* The shared signs are drawn in the colour of what holds them. */
 .kys-route-glyph {
+  color: var(--rt-ink);
   fill: none;
-  stroke: var(--rt-ink);
-  stroke-width: 1.4;
+  stroke: currentColor;
+  stroke-width: 2;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-.kys-route-glyph .is-solid {
-  fill: var(--rt-ink);
-  stroke: none;
-}
-.kys-route-tag {
-  fill: var(--rt-dim);
-  font-family: var(--kys-face-value);
-  font-size: 12px;
-  letter-spacing: -0.02em;
+.kys-route-glyph .is-heavy {
+  stroke-width: 4;
+  stroke-linecap: butt;
 }
 .kys-route-name {
   fill: var(--rt-ink);
-  font-family: var(--kys-face-print);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
+}
+.kys-route-value {
+  fill: var(--kys-muted, var(--rt-ink));
+  font-family: var(--kys-face-value);
+  font-size: 12px;
 }
 .kys-route-lamp {
-  fill: color-mix(in srgb, currentColor calc(25% + var(--a) * 75%), var(--rt-face));
-  stroke: color-mix(in srgb, var(--rt-ink) 45%, transparent);
-  stroke-width: 0.6;
+  fill: var(--rt-tone);
+  stroke: color-mix(in srgb, var(--rt-ink) 35%, var(--rt-face));
+  stroke-width: 0.8;
 }
-.kys-route-block:not(.is-live) {
-  opacity: 0.32;
-}
+/* Not used: there, but quiet. Its words are still words, so they keep the contrast of the face's quiet text. */
 .kys-route-block:not(.is-live) .kys-route-box {
+  stroke: var(--kys-edge, var(--rt-ink));
   stroke-dasharray: 3 3;
 }
+.kys-route-block:not(.is-live) .kys-route-rule {
+  stroke: var(--kys-edge, var(--rt-ink));
+  stroke-dasharray: 3 3;
+  opacity: 1;
+}
+.kys-route-block:not(.is-live) :is(.kys-route-glyph, .kys-route-name) {
+  color: var(--kys-muted, var(--rt-ink));
+  fill: var(--kys-muted, var(--rt-ink));
+}
+.kys-route-block:not(.is-live) .kys-route-glyph {
+  fill: none;
+}
+/* A block is a button for its card (t-143): a pointer over it, and a ring while it has the keyboard or its card is
+   open. */
+.kys-route-block:is(:focus-visible, [aria-expanded='true']) .kys-route-halo {
+  opacity: 1;
+  stroke: var(--rt-ink);
+  stroke-opacity: 0.75;
+  stroke-width: 2.5;
+}
 
-/* The synth's own routes: fine ink lines with arrowheads. Audio heavier, control voltage light, gate dotted. */
+/* The synth's own routes, told apart by how they are drawn as well as by colour: audio thick, in the colour of what
+   makes the sound; control thin and in ink; gate dotted; what the patch does not use thin, faint and dashed. */
 .kys-route-edge {
   --a: 0;
+  --rt-tone: color-mix(in srgb, currentColor var(--kys-module-mix, 100%), var(--rt-ink));
 }
-.kys-route-edge path {
+.kys-route-edge .kys-route-line,
+.kys-route-edge .kys-route-flow,
+.kys-route-edge .kys-route-casing {
   fill: none;
-  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .kys-route-edge .kys-route-line {
   stroke: var(--rt-ink);
+  stroke-width: 1.4;
 }
 .kys-route-arrow {
   fill: var(--rt-ink);
 }
-.kys-route-edge:not(.is-live) {
-  opacity: 0.18;
-}
 .kys-route-edge.is-audio .kys-route-line {
-  stroke-width: 1.9;
+  stroke: var(--rt-tone);
+  stroke-width: 3.6;
 }
-.kys-route-edge.is-cv .kys-route-line {
-  stroke-width: 0.9;
+.kys-route-edge.is-audio .kys-route-arrow {
+  fill: var(--rt-tone);
 }
 .kys-route-edge.is-gate .kys-route-line {
-  stroke-width: 1.1;
-  stroke-dasharray: 1 3.5;
+  stroke-width: 2.4;
+  stroke-dasharray: 0.1 5;
+  stroke-linecap: round;
 }
-/* The signal running along a lit line, in its direction and its source's colour, as bright as what is going
-   through it now: nothing while it is quiet. */
+.kys-route-edge:not(.is-live, .is-cable) .kys-route-line {
+  stroke: var(--kys-edge, var(--rt-ink));
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+  stroke-linecap: butt;
+  opacity: 0.7;
+}
+.kys-route-edge:not(.is-live, .is-cable) .kys-route-arrow {
+  fill: var(--kys-edge, var(--rt-ink));
+  opacity: 0.7;
+}
+/* The signal running along a lit line, in its direction, as bright as what is going through it now: nothing while it is
+   quiet. In its source's colour along a control line; along a sound's own colour, in ink. */
 .kys-route-flow {
-  stroke: currentColor;
-  stroke-width: 2.6;
+  stroke: var(--rt-tone);
+  stroke-width: 2.8;
   stroke-dasharray: 4 14;
   opacity: var(--a);
   animation: kys-route-flow 900ms linear infinite;
+}
+.kys-route-edge.is-audio .kys-route-flow {
+  stroke: var(--rt-ink);
+  stroke-width: 1.6;
 }
 @keyframes kys-route-flow {
   to {
@@ -4125,7 +4140,6 @@ svg .kys-hit:focus-visible {
   .kys-route-flow {
     animation: none;
     stroke-dasharray: none;
-    stroke-width: 2;
     opacity: calc(var(--a) * 0.7);
   }
 }
@@ -4156,36 +4170,16 @@ svg .kys-hit:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 4px 18px;
-  padding-inline: 4px;
-  font-family: var(--kys-face-value);
-  font-size: 12px;
-  color: var(--rt-dim);
+  padding: 6px 16px 10px;
+  font-size: 13px;
+  color: var(--kys-muted, var(--rt-ink));
 }
 .kys-routing-key li {
   display: flex;
   align-items: center;
-  gap: 6px;
-}
-.kys-routing-key .kys-routing-note {
-  flex-basis: 100%;
-}
-
-/* A block is a button for its card (t-143): a pointer over it, and a ring in ink while it has the keyboard or its
-   card is open. */
-.kys-route-block {
-  cursor: pointer;
-  outline: none;
-}
-.kys-route-block:focus-visible .kys-route-halo,
-.kys-route-block[aria-expanded='true'] .kys-route-halo {
-  opacity: 1;
-  stroke: var(--rt-ink);
-  stroke-opacity: 0.55;
-  stroke-width: 2;
-}
-.kys-route-block:not(.is-live):is(:focus-visible, [aria-expanded='true']) {
-  opacity: 0.7;
+  gap: 8px;
 }
 
 /* The block's card, in the page's raised surface as the player's tips are, the block's colour on its lamp. */
@@ -4957,7 +4951,7 @@ a.kys-link-shot:hover .kys-link-title {
 
 /* The mod wheel's way through the routing while it is up: lit, as thick as the wheel is pushed. */
 .kys-route-edge.is-wheel .kys-route-line {
-  stroke: currentColor;
+  stroke: var(--rt-tone);
   stroke-width: calc(1 + var(--wheel, 0) * 3);
 }
 

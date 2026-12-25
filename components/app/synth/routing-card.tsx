@@ -147,7 +147,7 @@ export function RoutingCard({
   };
 
   return (
-    <div className="kys-routing-card-body" style={{ color: moduleOf(block.module).color }}>
+    <div className="kys-routing-card-body" style={{ color: moduleOf(block.module).tone }}>
       <p className="kys-routing-card-head">
         <span className="kys-routing-card-lamp" aria-hidden="true" />
         <span className="kys-routing-card-tag">{tag}</span>

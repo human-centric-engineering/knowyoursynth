@@ -137,8 +137,7 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
   panel reads `litStore` and `spotStore`, never `highlightStore` and `findStore` ([the tutor](./tutor.md#walkthroughs)).
 - **The tutor uses the page's own buttons** (t-438) through `useTutorPage`: views, playing, tempo, effects and lesson
   steps. A control added to the page needs a row in `PAGE_CONTROLS`, or `page-controls.test.tsx` fails
-  ([the tutor](./tutor.md#using-the-page)). While its drawer is open the signal diagram keeps clear of it
-  (`--routing-covered`).
+  ([the tutor](./tutor.md#using-the-page)).
 - **The tutor changes it through the page too.** It hands the page a change the learner applies,
   or a sound it designed, and the page puts it on the panel and hands back what undoes it. A
   designed sound is `designed` in the page: its lesson shows as an open sound's does, until
@@ -430,25 +429,32 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   [`synths.md`](./synths.md#signal-routing)); a synth without one has no such view. In the frame its back fills the
   stage and scrolls in it. Its back is a diagram of the
   synth's blocks, laid out by `layoutRouting()`
-  (`lib/app/synths/lib/routing-layout.ts`): left to right, the audio band (sources, mixer, filter, amplifier,
-  output) on a straight line, and pitch, modulation and contours in the band beneath, each a column left of what
-  it feeds. A link that skips a column runs along the channel between the bands, so it never passes behind a
-  block; a link against the flow (the output fed back, Oscillator 3 into the mod bus) goes round the top or the
-  bottom. Hand-rolled rather than a layout library: a routing is a dozen or two blocks in a known shape, and a
-  pure layout is the same every time and testable. **Drawn as a manual's flow diagram** (t-146): on the
-  faceplate in its silkscreen ink, between the rails and at their width (the page wraps it in `railStyle`, so
-  `--rail-face` / `--rail-print` are the panel's colours in Hardware and paper and ink in Outline). From
-  `lg` up it is the panel's own width and height, scrolling in itself where it needs more, so turning the panel over moves
-  nothing. Under `lg` it is the whole width, for the view and the rails alike (t-223): the diagram is not the panel's
-  shape, so a tall, narrow panel's fitted width would squeeze it. Each block is
-  a square box with its schematic symbol and designator (VCO, VCF, EG) in a cell at the left, picked by module or
-  by the block's own `symbol`; the module's colour is kept to the lamp in its corner. The synth's routes are ink
-  lines with arrowheads, audio heavier, CV light, gate dotted; the player's cables are drawn over them cased, in
-  their colours, with a jack at each end, and the key names all four. Two layers of "in use": what
+  (`lib/app/synths/lib/routing-layout.ts`) in two bands over the same columns: the audio (sources, mixer, filter,
+  amplifier, output) left to right on a straight line, and under it pitch, modulation and contours, each **under the
+  first part it feeds**, so a contour's line runs straight up. Lines run along and up and down, in lanes of their own:
+  one that skips a column goes by a channel (over the top, between the bands or under the foot), so none passes behind a
+  block (`routing-layout.test.ts` holds that for every synth). What nothing joins stands in a grid beneath.
+  Hand-rolled rather than a layout library: a routing is a dozen or two blocks in a known shape, and a
+  pure layout is the same every time and testable. **Drawn as the `Signal` board** (t-462): on
+  the faceplate in its silkscreen ink, between the rails and at their width (the page wraps it in `railStyle`, so
+  `--rail-face` / `--rail-print` are the panel's colours in Hardware and paper and ink in Outline). From `lg` up it is
+  the panel's own width and height, so turning the panel over moves nothing. Under `lg` it is the whole width, for the
+  view and the rails alike (t-223): the diagram is not the panel's shape, so a tall, narrow panel's fitted width would
+  squeeze it.
+  **It is laid out for its room and drawn at its own size, never scaled**, so its print is 12 and 13 px on every synth:
+  blocks are 120 to 176 px wide and close up in a short room, and past that it scrolls, with the key still in view. The
+  CRAVE and the Model D are whole at 1440 × 900; the biggest (the PERfourMER, the Matriarch) scroll sideways. A block
+  is the part's sign (`ModuleMark`'s, or its own `symbol`'s), its name, what it is set to (`blockReading()`,
+  `routing-reading.ts`: an oscillator's range and wave, a filter's cutoff, a contour's decay) or "Not used", and a lamp in
+  its module's colour. The colour is the shared one (`moduleOf().tone`) as it stands off that face (`faceRoles()`).
+  **Lines are told apart by how they are drawn, not by colour alone**: audio thick, in the colour of what makes the
+  sound all the way to the output (`soundOf()`), control thin and in ink, gate dotted, not used thin, faint and dashed.
+  The player's cables are drawn over them cased, in
+  their colours, with a jack at each end, and the key names each. Two layers of "in use": what
   `routingState()` says the patch routes is solid and the rest faint, its boxes dashed (structural: a filter closed
-  right down is still solid, which the key says). Over that, what is going through it now
+  right down is still solid). Over that, what is going through it now
   (`routingActivity()`, `lib/app/synths/lib/routing-activity.ts`) lights the lamps, tints the boxes and runs in
-  the source's colour along the lines, and fades as the sound does. A block follows its `meter`: the gate, a
+  the source's colour along a control line and in ink along a sound's, and fades as the sound does. A block follows its `meter`: the gate, a
   contour's envelope, or a wave. The LFO and an oscillator slow enough to see (Oscillator 3 at LO) pulse with the
   wave itself, dark at its trough and full at its peak, eased quickly both ways so the trough is drawn; the meter
   comes 25 times a second, so from 3 to 6 Hz the pulse blends into a steady glow rather than alias into a false
@@ -471,8 +477,7 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   on: a find (a new one too), a lesson step, the tour, another view or the Inspector (its card, or its sheet
   under `lg`). Turning one off does not, nor does Undo, which the view follows. The flip is a view transition (transition type `routing-flip`,
   `.kys-panel-flip`, nested in the instrument's): only the snapshots turn, so nothing that holds the panel takes
-  a transform; with reduced motion, or no view transitions, it swaps. Under `lg` the diagram keeps a readable
-  size (`min-width: 900px`) and scrolls sideways in its own scroller.
+  a transform; with reduced motion, or no view transitions, it swaps.
   Each block is a button for its card (`routing-card.tsx`, t-143): what it is (its designator and name), whether
   the patch uses it now, its description and specs, and the controls and jacks that set it. Hover or keyboard
   focus shows it while the pointer or focus stays (crossing into the card keeps it); a click, a tap, Enter or

@@ -394,23 +394,18 @@
     height: calc(var(--kys-panel-w) * var(--kys-panel-scale, 1) / var(--kys-panel-shape, 3));
     min-height: 0;
     padding: 0;
-    overflow: hidden auto;
+    overflow: hidden;
   }
-  /* A short diagram is backed down to the foot strip, and stands in the middle. */
-  .kys-framed .kys-routing-back > div {
-    display: flex;
-    flex-direction: column;
-    min-height: 100%;
-  }
+  /* The drawing has what is left over the key, and stands in the middle of it. */
+  .kys-framed .kys-routing-back > div,
   .kys-framed .kys-routing-back .kys-routing {
-    flex: 1 0 auto;
+    height: 100%;
+    min-height: 0;
     width: 100%;
   }
   .kys-framed .kys-routing-scroll {
-    margin-block: auto;
-  }
-  .kys-framed .kys-routing-svg {
-    min-width: min(800px, var(--routing-w));
+    flex: 1 1 0;
+    min-height: 0;
   }
   /* What the view that is on marks the panel with, in the foot of the stage beside the lesson's tab. Two lines, and all
      of it while it is pointed at or focus is in it, over the panel's foot. It takes no room from the panel. */
