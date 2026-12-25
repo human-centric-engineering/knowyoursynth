@@ -358,6 +358,66 @@ describe('one synth, two views', () => {
   });
 });
 
+describe('turning the phone', () => {
+  /** A phone that can be turned: it answers for the side it is on, and tells who listens when that changes. */
+  function turnable() {
+    let upright = true;
+    const heard = new Set<() => void>();
+    vi.spyOn(window, 'matchMedia').mockImplementation(
+      (query: string) =>
+        ({
+          get matches() {
+            if (query === '(max-width: 639px)') return upright;
+            return query === PHONE_PLAYER_QUERY || query === '(max-width: 1023px)';
+          },
+          media: query,
+          addEventListener: (_: string, tell: () => void) => heard.add(tell),
+          removeEventListener: (_: string, tell: () => void) => heard.delete(tell),
+        }) as unknown as MediaQueryList
+    );
+    return () =>
+      act(() => {
+        upright = !upright;
+        heard.forEach((tell) => tell());
+        window.dispatchEvent(new Event('resize'));
+      });
+  }
+
+  it('keeps the patch, Hold, the lesson’s step in the tray and the open sheet, there and back', () => {
+    const turn = turnable();
+    page();
+    const bar = within(screen.getByRole('navigation', { name: 'Beside the panel' }));
+    fireEvent.click(bar.getByRole('button', { name: 'Lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Build it step by step' }));
+    fireEvent.click(
+      within(screen.getByRole('region', { name: 'Lesson step' })).getByRole('button', {
+        name: 'Next step',
+      })
+    );
+    fireEvent.keyDown(trayCutoff(), { key: 'ArrowUp' });
+    fireEvent.click(screen.getByRole('button', { name: /^Hold notes/ }));
+    const before = {
+      player: player(),
+      cutoff: trayCutoff().getAttribute('aria-valuenow'),
+      hold: screen.getByRole('button', { name: /^Hold notes/ }).getAttribute('aria-pressed'),
+    };
+    expect(before.hold).toBe('true');
+
+    for (let side = 0; side < 2; side++) {
+      turn();
+      // The very same player: nothing in it is put up again.
+      expect(player()).toBe(before.player);
+      expect(trayCutoff().getAttribute('aria-valuenow')).toBe(before.cutoff);
+      expect(tray().textContent).toContain('Step 1 · what it sets');
+      expect(screen.getByRole('button', { name: /^Hold notes/ }).getAttribute('aria-pressed')).toBe(
+        'true'
+      );
+      expect(screen.getByRole('dialog', { name: 'Lesson' })).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Choose a patch (now: Fat bass)' })).toBeTruthy();
+    }
+  });
+});
+
 describe('the lesson and Make it yours', () => {
   it('shows the patch’s moves as chips, and a chip for a control that is not a main one adds a cell for it', () => {
     phone();

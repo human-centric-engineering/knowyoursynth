@@ -116,6 +116,9 @@ shows one. Once the client has read both, the page mounts the chosen view alone 
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
+.kys-phone-header[data-long] .kys-head-synth {
+  font-size: 12.5px;
+}
 .kys-phone-header .kys-star {
   display: grid;
   width: 44px;
@@ -178,10 +181,21 @@ shows one. Once the client has read both, the page mounts the chosen view alone 
   }
 }
 /* Little room: the word gives way to its sign, then the mark to the synth's name (Home is in the menu). */
-@media (max-width: 359px) {
+@media (max-width: 374px) {
   .kys-phone-mark {
     display: none;
   }
+  [data-surface='consumer'] .kys-phone-header:has(.kys-star) ~ * .ui-btn.ui-btn.kys-phone-full {
+    padding: 0;
+  }
+  [data-surface='consumer'] .kys-phone-header:has(.kys-star) ~ * .ui-btn.ui-btn.kys-phone-full svg {
+    display: block;
+  }
+  .kys-phone-header:has(.kys-star) ~ * .kys-phone-full > span {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
   [data-surface='consumer'] .kys-phone .ui-btn.kys-phone-full {
     padding: 0;
   }
@@ -630,6 +644,27 @@ shows one. Once the client has read both, the page mounts the chosen view alone 
   outline-offset: -3px;
 }
 
+/* What the keyboard's focus reaches comes to rest over the keys, not behind them. */
+@media (max-width: 639px) and (min-height: 480px) {
+  .kys-phone > :not(.kys-phone-keys) :is(button, a, select, [role='slider']) {
+    scroll-margin-bottom: 310px;
+  }
+}
+/* A short window: shorter keys, for the tray's sake, and at the height of a page zoomed in they no longer stay put. */
+@media (max-width: 639px) and (max-height: 700px) {
+  .kys-phone-keys .kys-deck-keys {
+    --kys-keys-h: 92px;
+  }
+  .kys-phone-wheels [role='slider'] {
+    height: 98px;
+  }
+}
+@media (max-width: 639px) and (max-height: 479px) {
+  .kys-phone-keys {
+    position: static;
+  }
+}
+
 .kys-phone-skel-block {
   width: 100%;
   border-radius: 10px;
@@ -695,8 +730,11 @@ sideways; the keys under them; and the bar down the left. All of it is on screen
     padding-left: 78px;
   }
   .kys-phone {
+    --phone-head: 176px;
     min-height: calc(100dvh - var(--kys-safe-t));
-    grid-template-columns: 176px clamp(0px, calc(25vw - 176px), 36px) minmax(0, 1fr) auto;
+    grid-template-columns:
+      var(--phone-head) clamp(0px, calc(25vw - var(--phone-head)), 36px)
+      minmax(0, 1fr) auto;
     grid-template-rows: auto auto minmax(142px, 1fr) auto auto;
     grid-template-areas:
       'head trans trans tools'
@@ -705,9 +743,14 @@ sideways; the keys under them; and the bar down the left. All of it is on screen
       'strips strips strips strips'
       'yours yours yours yours';
   }
+  .kys-phone:has(> .kys-phone-header[data-long]) {
+    --phone-head: 210px;
+  }
   /* A step wants reading room: it stands beside the controls and the keys both. */
   .kys-phone[data-step] {
-    grid-template-columns: 176px clamp(94px, calc(38vw - 176px), 154px) minmax(0, 1fr) auto;
+    grid-template-columns:
+      var(--phone-head) clamp(64px, calc(38vw - var(--phone-head)), 154px)
+      minmax(0, 1fr) auto;
     grid-template-areas:
       'head trans trans tools'
       'pic pic tray tray'
@@ -721,6 +764,9 @@ sideways; the keys under them; and the bar down the left. All of it is on screen
   }
   .kys-phone-header .kys-head-synth {
     font-size: 14px;
+  }
+  .kys-phone-header:has(.kys-star) .kys-phone-mark {
+    display: none;
   }
   .kys-phone-transport {
     gap: 8px;
@@ -918,9 +964,6 @@ sideways; the keys under them; and the bar down the left. All of it is on screen
     display: block;
   }
   .kys-phone-full > span {
-    display: none;
-  }
-  .kys-phone-header:has(.kys-star) .kys-phone-mark {
     display: none;
   }
 }

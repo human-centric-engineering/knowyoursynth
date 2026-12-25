@@ -7,6 +7,10 @@
 
 import { describe, expect, it } from 'vitest';
 import { cssRules, declared, px } from '@/tests/helpers/css-rules';
+import { PICTURE_MAX_H } from '@/components/app/phone-player/phone-player';
+import { getSynthDef } from '@/lib/app/synths/defs';
+import { layoutDef } from '@/lib/app/synths/lib/layout';
+import { faceView } from '@/lib/app/synths/lib/patch';
 import { PHONE_PLAYER_QUERY } from '@/components/app/synth/rotate-prompt';
 
 const sheet = cssRules('components/app/phone-player/phone.css');
@@ -30,21 +34,24 @@ describe('upright', () => {
   });
 
   it.each([360, 320])('has room for a synth’s name in a header %i px wide, with a star', (w) => {
-    const rules =
-      w < 360 ? at('(max-width: 429px)', '(max-width: 359px)') : at('(max-width: 429px)');
+    const rules = at('(max-width: 374px)', '(max-width: 429px)', '(max-width: 359px)');
+    const starred = '.kys-phone-header:has(.kys-star)';
+    // The mark goes, and Full panel is its sign alone.
+    expect(declared(rules, `${starred} .kys-phone-mark`, 'display')).toBe('none');
+    expect(declared(rules, `${starred} ~ * .kys-phone-full > span`, 'display')).toBe('none');
     const tools =
-      px(rules, '.kys-phone-tools', 'gap') * 2 + px(rules, '.kys-phone-tools', 'padding-right');
-    // "Full panel" measured in a browser: 87 px with its padding; its sign alone under 360.
-    const full = w < 360 ? px(rules, BTN, 'min-width') : 87;
-    const taken =
-      px(rules, BTN, 'min-width') + full + px(rules, '.kys-phone .kys-head-you', 'width') + tools;
-    const star = px(rules, '.kys-phone-header .kys-star', 'width');
-    expect(declared(rules, '.kys-phone-header:has(.kys-star) .kys-phone-mark', 'display')).toBe(
-      'none'
-    );
-    // The name takes two lines where it must; it wants 90 px for a word of it.
-    expect(w - taken - star - px(rules, '.kys-phone-header', 'padding-left')).toBeGreaterThan(90);
-    // It gives way, not the page.
+      2 * px(rules, BTN, 'min-width') +
+      px(rules, '.kys-phone .kys-head-you', 'width') +
+      2 * px(rules, '.kys-phone-tools', 'gap') +
+      px(rules, '.kys-phone-tools', 'padding-right');
+    const name =
+      w -
+      tools -
+      px(rules, '.kys-phone-header .kys-star', 'width') -
+      px(rules, '.kys-phone-header', 'padding-left');
+    // The longest word of a name, "Subharmonicon", is about 123 px, and its caret and padding 32.
+    expect(name).toBeGreaterThan(w === 360 ? 155 : 120);
+    // The name gives way, not the page.
     expect(px(rules, '.kys-phone-header .kys-head-name', 'min-width')).toBe(0);
     expect(declared(rules, '.kys-phone', 'grid-template-columns')).toBe('minmax(0, 1fr) auto');
   });
@@ -63,6 +70,74 @@ describe('upright', () => {
     const each = (320 - 2 * px(all, bar, 'padding', 1) - 3 * px(all, bar, 'gap')) / 4;
     expect(each).toBeGreaterThanOrEqual(44);
     expect(px(all, `${bar} > button`, 'min-height')).toBeGreaterThanOrEqual(44);
+  });
+});
+
+describe('on its side, 740 by 360', () => {
+  const W = 740;
+  const H = 360;
+  const rules = at('(min-width: 640px) and (max-width: 1023px) and (max-height: 479px)');
+
+  const header = px(rules, '.kys-phone-header', 'min-height');
+  const keys = 142;
+  /** The tray, by what is drawn in its tallest cell: its name, the drawing, its value, and the padding round them. */
+  const tray = (drawn: number) =>
+    px(rules, '.kys-tray-name', 'min-height') +
+    drawn +
+    Math.ceil(px(rules, '.kys-tray-value', 'font-size') * 1.5) +
+    px(rules, '.kys-tray-cell', 'padding-bottom') +
+    px(rules, '.kys-tray', 'padding', 0) +
+    px(rules, '.kys-tray', 'padding', 2);
+
+  it('has the patch’s name and Play in the header’s row, beside the synth’s name', () => {
+    const areas = declared(rules, '.kys-phone', 'grid-template-areas');
+    expect(areas).toContain("'head trans trans tools'");
+    for (const one of [
+      '.kys-phone-transport .kys-title-pick.is-compact',
+      '.kys-phone-transport .kys-play',
+    ])
+      expect(px(rules, one, 'height')).toBeLessThan(header);
+    const tools = 3 * 44 + 2 * 2 + 6;
+    const rail = px(rules, '.kys-synth:has(> .kys-phone, > .kys-view-skeleton)', 'padding-left');
+    const row = W - rail - px(rules, '.kys-phone', '--phone-head') - tools;
+    // Play is 119 px in a browser; the patch's name has the rest.
+    expect(row - 119).toBeGreaterThan(200);
+  });
+
+  it.each([
+    ['a wide panel', 'model-d'],
+    ['a tall one', 'dark-energy'],
+    ['the tallest', 'pearl-syncussion'],
+  ])('has %s, the tray and the keys under that row, with nothing below the window', (_, id) => {
+    const def = getSynthDef(id);
+    if (!def) throw new Error(`${id} is not registered`);
+    const face = faceView(layoutDef(def));
+    const pad = px(rules, '.kys-phone-picture', 'padding');
+    // As the grid's first two columns have it: a quarter of the window, or the head's width where that is more.
+    const column = Math.max(px(rules, '.kys-phone', '--phone-head'), W / 4);
+    const width = Math.min(column - 2 * pad, (PICTURE_MAX_H * face.w) / face.h);
+    const picture = (width * face.h) / face.w;
+    expect(declared(rules, '.kys-phone-picture', 'display')).not.toBe('none');
+    expect(picture).toBeGreaterThan(60);
+    // A pair of switch positions, one over the other, is the tallest thing a cell draws.
+    const segments =
+      2 * px(rules, '.kys-tray-segments > button', 'min-height') +
+      px(rules, '.kys-tray-segments', 'gap');
+    const row = Math.max(picture + 2 * pad, tray(segments));
+    expect(declared(rules, '.kys-phone', 'grid-template-rows')).toContain(`minmax(${keys}px, 1fr)`);
+    expect(header + row + keys).toBeLessThanOrEqual(H);
+  });
+
+  it('keeps a step no taller than the tray and the keys beside it, its words scrolling', () => {
+    expect(declared(rules, '.kys-phone-step', 'height')).toBe('0');
+    expect(declared(rules, '.kys-phone-step-body', 'overflow-y')).toBe('auto');
+  });
+
+  it('has the four sheets down the left, over one another in the window’s height', () => {
+    const bar = '.kys-sheet-bar[data-phone]';
+    expect(declared(rules, bar, 'position')).toBe('fixed');
+    const each = px(rules, '.kys-sheet-bar > button', 'min-height');
+    expect(4 * each + 3 * px(rules, bar, 'gap') + 12).toBeLessThan(H);
   });
 });
 

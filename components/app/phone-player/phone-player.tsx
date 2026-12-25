@@ -321,7 +321,11 @@ export function PhonePlayer({
       {/* One grid, laid out by `phone.css`: in portrait from the top, header, picture, patch and Play, the tray, Make it
       yours and the keys; in landscape the patch and Play join the header's row, and the picture stands beside the
       tray, the keys under both. */}
-      <header className="kys-phone-header">
+      {/* A long word in the name (Subharmonicon) is set smaller, so it is not broken in the middle. */}
+      <header
+        className="kys-phone-header"
+        data-long={def.name.split(/[\s-]/).some((word) => word.length > 9) || undefined}
+      >
         <Link href="/" className="kys-phone-mark" aria-label={`${BRAND.name}, home`}>
           <KnobMark className="h-[28px] w-[28px]" />
         </Link>
