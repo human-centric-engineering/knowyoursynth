@@ -16,12 +16,13 @@
  * @see components/app/marketing/home-hero.tsx
  * @see components/app/play/use-instrument.ts
  */
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { resetFirstNote } from '@/components/app/analytics/use-synth-events';
 import { HomeHero, type HeroSynth } from '@/components/app/marketing/home-hero';
+import { RING_MS } from '@/components/app/play/use-instrument';
 import { takeClaimed } from '@/lib/app/synths/audio/claim';
 
 const { api, voice, loadSynthDef, loaded, events, auth } = vi.hoisted(() => ({
@@ -32,6 +33,7 @@ const { api, voice, loadSynthDef, loaded, events, auth } = vi.hoisted(() => ({
     setEffects: vi.fn(),
     playTune: vi.fn(),
     silence: vi.fn(),
+    hush: vi.fn(),
     turnPanel: vi.fn(),
     pressKey: vi.fn(),
     shortPhrase: vi.fn(),
@@ -276,6 +278,52 @@ describe('the keys', () => {
       [52, false],
     ]);
     expect(voice.playTune).not.toHaveBeenCalled();
+  });
+
+  describe('let go, with nothing playing', () => {
+    const tap = (name: string) => {
+      fireEvent.pointerDown(key(name), { pointerId: 1 });
+      fireEvent.pointerUp(window, { pointerId: 1 });
+    };
+    beforeEach(async () => {
+      await ready();
+      // The brief note that opened it lets go, on the real clock.
+      await waitFor(() => expect(pressed()).toEqual([[48, false]]));
+      vi.useFakeTimers();
+    });
+    afterEach(() => vi.useRealTimers());
+
+    it('ring on, then go quiet: a patch that drones by itself would never stop', () => {
+      tap('E 3');
+      vi.advanceTimersByTime(RING_MS - 1);
+      expect(voice.hush).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(1);
+      expect(voice.hush).toHaveBeenCalledTimes(1);
+      expect(voice.hush).toHaveBeenCalledWith(
+        { id: 'model-d' },
+        { values: { from: 'fat-bass' }, cables: [] }
+      );
+    });
+
+    it('are not cut off by it while another key is held, or once Play is pressed', async () => {
+      tap('E 3');
+      fireEvent.pointerDown(key('G 3'), { pointerId: 2 });
+      vi.advanceTimersByTime(RING_MS * 2);
+      expect(voice.hush).not.toHaveBeenCalled();
+      fireEvent.pointerUp(window, { pointerId: 2 });
+      fireEvent.click(play());
+      await act(async () => {});
+      expect(play()).toHaveTextContent('Stop');
+      vi.advanceTimersByTime(RING_MS * 2);
+      expect(voice.hush).not.toHaveBeenCalled();
+    });
+
+    it('leave nothing to go off after the page is left', () => {
+      tap('E 3');
+      cleanup();
+      vi.advanceTimersByTime(RING_MS * 2);
+      expect(voice.hush).not.toHaveBeenCalled();
+    });
   });
 
   it('sound a key let go before it could, briefly', async () => {

@@ -23,6 +23,11 @@ import { dropClaimed } from '@/lib/app/synths/audio/claim';
 
 /** How long a key let go before it could sound is heard. */
 const TAP_MS = 350;
+/**
+ * How long the sound has to die away once the last key is let go with nothing playing. A key wakes a patch that drones by
+ * itself, and it would then sound for ever with Play, not Stop, on the button. Long enough for a slow release or an echo.
+ */
+export const RING_MS = 8000;
 
 export type InstrumentStatus = 'off' | 'loading' | 'ready' | 'playing' | 'failed';
 
@@ -75,6 +80,27 @@ export function useInstrument(patch: PatchRef | null): Instrument {
   const early = useRef(new Map<number, boolean>());
   /** The brief notes still to be let go. */
   const taps = useRef(new Map<number, ReturnType<typeof setTimeout>>());
+  /** The keys sounding, and the wait for the last of them to die away. */
+  const held = useRef(new Set<number>());
+  const ring = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  const sound = useCallback((ready: Live, n: number, down: boolean) => {
+    // A brief note of a patch since replaced, which was silenced as it went.
+    if (live.current !== ready) return;
+    clearTimeout(ring.current);
+    ready.voice.pressKey(n, down);
+    if (down) held.current.add(n);
+    else held.current.delete(n);
+    if (held.current.size > 0) return;
+    ring.current = setTimeout(() => {
+      if (live.current !== ready || now.current.status !== 'ready') return;
+      try {
+        ready.voice.hush(ready.def, ready.panel);
+      } catch {
+        // The voice can't take the panel as it was turned; it is at rest all the same.
+      }
+    }, RING_MS);
+  }, []);
 
   const start = useCallback(
     ({ voice, def, panel, tune }: Live) => {
@@ -95,6 +121,7 @@ export function useInstrument(patch: PatchRef | null): Instrument {
       const wanted = () => load.current === mine;
       live.current?.voice.silence();
       live.current = null;
+      held.current.clear();
       setProblem('');
       setStatus('loading');
       try {
@@ -105,18 +132,19 @@ export function useInstrument(patch: PatchRef | null): Instrument {
         voice.silence();
         voice.setEffects(loaded.fx);
         voice.turnPanel(loaded.def, loaded.panel, null);
-        live.current = { ...loaded, voice };
+        const ready: Live = { ...loaded, voice };
+        live.current = ready;
         setOn(loaded);
         setAsLoaded(loaded.panel);
         setStatus('ready');
-        if (now.current.waiting) start(live.current);
+        if (now.current.waiting) start(ready);
         setWaiting(false);
         for (const [n, down] of early.current) {
-          voice.pressKey(n, true);
+          sound(ready, n, true);
           if (!down)
             taps.current.set(
               n,
-              setTimeout(() => voice.pressKey(n, false), TAP_MS)
+              setTimeout(() => sound(ready, n, false), TAP_MS)
             );
         }
         if (early.current.size > 0) setNotes((c) => c + early.current.size);
@@ -132,7 +160,7 @@ export function useInstrument(patch: PatchRef | null): Instrument {
         setStatus('failed');
       }
     },
-    [setStatus, setWaiting, start]
+    [sound, setStatus, setWaiting, start]
   );
 
   // Another patch chosen: put on if this has been opened, else it is still a picture and stays one.
@@ -164,6 +192,7 @@ export function useInstrument(patch: PatchRef | null): Instrument {
     return () => {
       load.current += 1;
       brief.forEach((t) => clearTimeout(t));
+      clearTimeout(ring.current);
       if (now.current.status === 'off') return;
       dropClaimed();
       live.current?.voice.silence();
@@ -207,7 +236,7 @@ export function useInstrument(patch: PatchRef | null): Instrument {
           void ready.voice.startSound().catch(() => undefined);
           setNotes((c) => c + 1);
         }
-        ready.voice.pressKey(n, down);
+        sound(ready, n, down);
         return;
       }
       if (!down) {
@@ -220,7 +249,7 @@ export function useInstrument(patch: PatchRef | null): Instrument {
       early.current.set(n, true);
       if (now.current.status !== 'loading') void open(chosen.current.patch);
     },
-    [open]
+    [sound, open]
   );
 
   const turn = useCallback((change: (panel: Voice.Panel) => Voice.Panel) => {

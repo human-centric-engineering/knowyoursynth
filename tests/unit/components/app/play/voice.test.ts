@@ -8,6 +8,7 @@
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  hush,
   panelParams,
   playTune,
   setEffects,
@@ -96,6 +97,12 @@ it('turnPanel moves the voice under what is playing, without starting it again',
 it('a panel put on after silence stays silent until it is played', () => {
   silence(engine);
   turnPanel(def, panel, null, engine);
+  expect(kinds()).toEqual(['panic', 'params', 'panic']);
+  expect(engine.resting).toBe(true);
+});
+
+it('hush leaves nothing heard, with the panel’s settings ready for the next note, which wakes it', () => {
+  hush(def, panel, engine);
   expect(kinds()).toEqual(['panic', 'params', 'panic']);
   expect(engine.resting).toBe(true);
 });

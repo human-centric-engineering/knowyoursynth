@@ -61,6 +61,16 @@ export async function startSound(engine: Engine = getEngine()): Promise<void> {
   meterStore.set((m) => (m.power ? m : { ...m, power: true }));
 }
 
+/**
+ * Nothing is heard until something is played, a patch that drones by itself too. What is lit on the panel stays: someone
+ * may be at a knob.
+ */
+export function hush(def: AppSynthDef, panel: Panel, engine: Engine = getEngine()): void {
+  engine.rest();
+  // Its settings again, which a synth that drones by itself needs before its next note.
+  turnPanel(def, panel, null, engine);
+}
+
 /** Everything sounding stops, a patch that drones by itself too, and what it lit goes out. */
 export function silence(engine: Engine = getEngine()): void {
   engine.rest();
