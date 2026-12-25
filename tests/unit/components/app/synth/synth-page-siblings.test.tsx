@@ -230,9 +230,10 @@ describe("a family sibling's sound", () => {
     openSide('Sounds');
     const library = screen.getByRole('region', { name: 'Patch library' });
     const list = within(library).getByRole('list', { name: 'From other versions' });
-    expect(within(list).getByRole('button', { name: /Gritty Acid/ }).textContent).toContain(
-      'Made on the TD-3'
-    );
+    const row = within(list)
+      .getByRole('button', { name: /Gritty Acid/ })
+      .closest('li');
+    expect(row?.textContent).toContain('Made on the TD-3');
   });
 
   it('loads onto the TB-303 as it came across, and says what did not', async () => {
@@ -283,7 +284,7 @@ describe("a family sibling's sound", () => {
     loadGrit();
     await waitFor(() => expect(loadedName()).toBe('Gritty Acid'));
 
-    fireEvent.click(screen.getByRole('button', { name: 'Save a copy…' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save this patch' }));
     expect(screen.getByText(/Gritty Acid stays in the TD-3's library/)).toBeTruthy();
     expect(screen.getByRole('textbox', { name: /^Name/ })).toHaveProperty('value', 'Gritty Acid');
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));

@@ -183,6 +183,9 @@ developer work. The rules, tested in `tests/unit/lib/app/catalogue/upload.test.t
   sound count. For a guest while try-me is on ([`try-me.md`](./try-me.md)), a synth they may not
   play yet is in the list as `{ …, comingSoon: true }`, with no `definitionVersion` or
   `soundCount` (`CatalogueEntry`), and a live one's count is of its ticked sounds.
+- `GET /api/v1/synths/:id/sounds/:slug`: one library patch as it is played, a few KB: its panel, riff, whole default
+  pattern where that plays more than the riff, and effects. Through the viewer's scope (`patch-to-play.ts`,
+  `f-play-anywhere`). For playing one away from its synth's page.
 - `GET /api/v1/synths/:id`: one synth with its sounds, lineage and notes. The lineage carries the
   synth's "Heard on" list, joined from the databank (`getHeardOn`). A 404 for an id that is not a
   listed synth the registry can play, and, for a guest in try-me, for a Coming Soon one; a live
@@ -190,8 +193,10 @@ developer work. The rules, tested in `tests/unit/lib/app/catalogue/upload.test.t
   `siblingSounds` are that family's other members' sounds, carried onto it
   ([`synth-families.md`](./synth-families.md)).
 - `GET /api/v1/synths/families`: every family with its members, modelled and unmodelled.
+- `GET /api/v1/synths/list`: the page at `/synths` in one answer: a card for every synth with what the caller owns and
+  wants marked, and how the site lists them ([`synth-picker.md`](./synth-picker.md#the-page)).
 
-All three are public, inherit the section rate limit, and carry an ETag.
+All four are public, inherit the section rate limit, and carry an ETag.
 
 - `GET /api/v1/synths/sounds/search?q=&category=&level=&synth=&near=&limit=`: library patches that match what someone
   asks for, best first, each with why (`lib/app/catalogue/search.ts`, t-440). At least one of the first four. `near` is the

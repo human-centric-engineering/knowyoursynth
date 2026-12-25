@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useMemo, useState, type ReactNode } from 'react';
 
+import { lessMovement } from '@/components/app/ui/less-movement';
 import { LivePanel } from '@/components/app/learn/live-panel';
 import { vars } from '@/components/app/learn/lesson-controls';
 import { LESSON_PARTS, partHref } from '@/components/app/learn/lesson-parts';
@@ -11,6 +12,7 @@ import { PartOne } from '@/components/app/learn/part-one';
 import { PartTwo } from '@/components/app/learn/part-two';
 import { useLessonEngine } from '@/components/app/learn/use-lesson-engine';
 import { useLessonSynth } from '@/components/app/learn/use-lesson-synth';
+import { PickOne } from '@/components/app/ui/pick-one';
 import { highlightStore } from '@/components/app/synth/stores';
 import type {
   ChecklistStep,
@@ -182,9 +184,7 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
     const target = PART_ONE_CROPS.find((c) => cropIds(c).includes(ids[0]));
     if (target)
       document.getElementById(`crop-${target}`)?.scrollIntoView({
-        behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-          ? 'auto'
-          : 'smooth',
+        behavior: lessMovement() ? 'auto' : 'smooth',
         block: 'center',
       });
     highlightStore.set(ids);
@@ -212,14 +212,14 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
 
   return (
     <div className="kys-learn">
-      <section className="band">
+      <section className="band top">
         <div className="wrap">
           <p className="crumb">
             <Link href="/sound-design-intro">Sound Design Intro</Link> / Approaching sound design
           </p>
           <div className="head">
             <div>
-              <h1 className="kys-display">How to approach sound design</h1>
+              <h1 className="kys-page-title">How to approach sound design</h1>
               <p className="lede">
                 Most synths are the same three stages in a different coat.{' '}
                 <strong>
@@ -229,16 +229,15 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
               </p>
             </div>
             <div className="pick">
-              <label className="kys-label" htmlFor="lesson-synth">
+              <span className="kys-label" aria-hidden="true">
                 Show me on
-              </label>
-              <select id="lesson-synth" value={synth.id} onChange={(e) => onPick(e.target.value)}>
-                {synths.map((o) => (
-                  <option key={o.id} value={o.id}>
-                    {o.maker} {o.name}
-                  </option>
-                ))}
-              </select>
+              </span>
+              <PickOne
+                label="Show me on"
+                options={synths.map((o) => ({ value: o.id, label: `${o.maker} ${o.name}` }))}
+                value={synth.id}
+                onChange={onPick}
+              />
               <small>
                 Every drawing and every maker&apos;s word on this page follows the synth you pick.
               </small>
@@ -269,10 +268,8 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
               href={chapter('ch-osc')}
               style={vars({ gridArea: 's0', '--c': 'var(--osc)' })}
             >
-              <span className="kys-label" style={{ color: 'var(--osc)' }}>
-                O
-              </span>
-              <span className="kys-display">Oscillator</span>
+              <span className="kys-label">O</span>
+              <span className="kys-title">Oscillator</span>
               <svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
                 <path
                   d="M2 34 L32 6 L32 34 L62 6 L62 34 L92 6 L92 34 L118 10"
@@ -291,10 +288,8 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
               href={chapter('ch-filter')}
               style={vars({ gridArea: 's1', '--c': 'var(--filter)' })}
             >
-              <span className="kys-label" style={{ color: 'var(--filter)' }}>
-                F
-              </span>
-              <span className="kys-display">Filter</span>
+              <span className="kys-label">F</span>
+              <span className="kys-title">Filter</span>
               <svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
                 <path
                   d="M2 22 H62 Q74 22 78 10 Q82 4 86 18 Q96 40 118 38"
@@ -313,10 +308,8 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
               href={chapter('ch-amp')}
               style={vars({ gridArea: 's2', '--c': 'var(--amp)' })}
             >
-              <span className="kys-label" style={{ color: 'var(--amp)' }}>
-                A
-              </span>
-              <span className="kys-display">Amplifier</span>
+              <span className="kys-label">A</span>
+              <span className="kys-title">Amplifier</span>
               <svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
                 <path
                   d="M2 38 L14 4 Q26 16 42 16 H86 Q96 36 118 38"
@@ -334,7 +327,7 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
               <span className="kys-label" style={{ color: 'var(--kys-muted)' }}>
                 Out
               </span>
-              <span className="kys-display">Your ears</span>
+              <span className="kys-title">Your ears</span>
               <svg viewBox="0 0 120 40" aria-hidden="true">
                 <path d="M40 14 h10 l14 -10 v32 l-14 -10 h-10z" fill="var(--kys-muted)" />
                 <path

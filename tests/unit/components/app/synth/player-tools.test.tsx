@@ -122,15 +122,15 @@ describe('LayerToggle', () => {
     const onClick = vi.fn();
     render(
       <LayerToggle
-        label="Dim unused parts"
-        short="Dim"
+        label="Show harmonics"
+        short="Harmonics"
         title="t"
         icon={null}
         on
         onClick={onClick}
       />
     );
-    const b = screen.getByRole('button', { name: 'Dim unused parts' });
+    const b = screen.getByRole('button', { name: 'Show harmonics' });
     expect(b.getAttribute('aria-pressed')).toBe('true');
     fireEvent.click(b);
     expect(onClick).toHaveBeenCalledTimes(1);

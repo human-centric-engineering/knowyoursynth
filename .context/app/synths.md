@@ -68,6 +68,10 @@ push into `controls`, `decor` and `jacks`; `init` is built from each control's `
   no definition, however many are registered. A client component must not import
   `defs/index.ts`: that bundles all of them.
 
+A registered synth is seen once the catalogue lists it: it is then in the player's list and has a card on the page at
+`/synths`, with a picture drawn from its definition ([`synth-picker.md`](./synth-picker.md#the-page)). Neither needs
+anything of its own.
+
 `registry.test.ts` fails when the two lists disagree, and `load-chunks.test.ts` fails when a
 definition reaches the page's up-front bundle.
 

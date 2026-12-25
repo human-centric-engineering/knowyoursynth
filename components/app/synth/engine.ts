@@ -11,9 +11,11 @@
  * listener ({@link listen}) for what only it cares about.
  */
 
+import { GESTURES } from '@/lib/app/synths/audio/claim';
 import { Engine } from '@/lib/app/synths/audio/engine';
 import type { SynthEvent } from '@/lib/app/synths/audio/dsp-core';
 import { meterStore, notesStore } from '@/components/app/synth/stores';
+import { followVolume } from '@/components/app/synth/volume';
 
 /** Meters and held notes into the stores, so fast-changing things never re-render the page. */
 export function toStores(e: SynthEvent): void {
@@ -53,14 +55,10 @@ export function toStores(e: SynthEvent): void {
   else if (e.type === 'allOff') notesStore.set([]);
 }
 
+export { GESTURES };
+
 let engine: Engine | null = null;
 let listener: ((e: SynthEvent) => void) | null = null;
-
-/**
- * The events a browser counts as a gesture that may start sound. On a touch screen that is the finger lifting, not
- * landing: iOS refuses a resume() from a tap's pointerdown, so the key's own start can fail and the lift recovers it.
- */
-export const GESTURES = ['pointerup', 'touchend', 'click', 'keydown'] as const;
 
 /** The engine, made on first use. Browser only: it is never called while rendering on the server. */
 export function getEngine(): Engine {
@@ -70,6 +68,8 @@ export function getEngine(): Engine {
       listener?.(e);
     });
     engine = made;
+    // As loud as this browser was left, on every page that plays.
+    followVolume((level) => made.setVolume(level));
     // On any gesture, in the capture phase: before the handlers on the page's elements, and the window's own key handler
     // (which bubbles). A context iOS interrupted (a call, a backgrounded tab) runs again.
     GESTURES.forEach((type) =>

@@ -8,6 +8,7 @@ import '@/components/app/synth/synth.css';
 import { ComingSoon } from '@/components/app/synth/coming-soon';
 import { SynthPage } from '@/components/app/synth/synth-page';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
+import { readTeaser } from '@/lib/app/picker/teaser';
 import { sharedSoundHref } from '@/components/app/synth/routes';
 import { guestWaitlist, teaserWaitlist } from '@/components/app/try-me/guest-waitlist';
 import { isInviteOnly } from '@/lib/auth/signup-mode';
@@ -53,7 +54,7 @@ const readShared = cache(async (id: string, slug: string) => {
   const comingSoon = catalogue.filter((s): s is ComingSoonSynth => !isPlayable(s));
   if (sound && sound.synthId === id && synths.some((s) => s.id === id))
     return { kind: 'shown' as const, sound, synths, comingSoon, scope };
-  return readTeaser(id, slug);
+  return readSoundTeaser(id, slug);
 });
 
 /**
@@ -61,7 +62,7 @@ const readShared = cache(async (id: string, slug: string) => {
  * which would not be true (`f-try-me` t-401). Every other miss (unknown, private, unlisted, another synth's, a synth
  * not served) is the same 404 as before.
  */
-async function readTeaser(id: string, slug: string) {
+async function readSoundTeaser(id: string, slug: string) {
   const teaser = await getComingSoonSynth(id, await getCatalogueScope());
   if (!teaser) return null;
   const sound = await getSharedSound(slug, FULL_CATALOGUE);
@@ -99,6 +100,7 @@ export default async function SharedSoundRoute({ params, searchParams }: Props) 
     return (
       <ComingSoon
         synth={shared.teaser}
+        teaser={await readTeaser(shared.teaser, await getCatalogueScope())}
         waitlist={await teaserWaitlist(shared.teaser.id)}
         inviteOnly={isInviteOnly()}
       />

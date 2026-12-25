@@ -107,17 +107,58 @@ Tested in `tests/unit/app/api/v1/me/profile/route.test.ts`, `tests/unit/app/api/
 `npm run smoke:profile` proves what no unit test can: the real unique index and hold, the
 instrument key and its cascade from the databank, the export, and the erasure cascades.
 
-## The settings section
+## The settings page
+
+`/settings` (`f-account-look` t-472) is a list of its parts (`settings-nav.tsx`) beside the parts
+(`settings-parts.tsx`). Each part has an `#id`, all in `settings-list.ts`: `look`, `panel`, `playing`,
+`synth-profile`, `synth-lists`, `account`, `privacy`. The frame, the parts and the rows are for any
+setting added later: a `SettingsPart` for a part, a `SettingRow` for a setting, which must have a help note.
+
+- **A preference has one store, the player's.** Settings reads and writes the same one, so there is nothing to
+  keep in step. Another tab's change shows at once, on either page. MIDI is the exception: a tab opens it only when asked to
+  there, or when it was opened with the choice on, so one keyboard does not play two players.
+
+| Setting                         | Store                                           | Kept in     |
+| ------------------------------- | ----------------------------------------------- | ----------- |
+| Dark, light, Match my device    | `hooks/use-theme.tsx` (`theme`)                 | The browser |
+| Hover help                      | `useSettings().tips` (`kys.tips`)               | The account |
+| Draw panels as an outline       | `useStoredPref` on `kys.view`                   | The browser |
+| Magnifier                       | `useStoredPref` on `kys.zoom`                   | The browser |
+| Less movement                   | `useSettings().lessMovement`                    | The account |
+| Play from the computer keyboard | `useSettings().computerKeys`                    | The account |
+| MIDI keyboard                   | `useMidi` with `midiPref` (`kys.midi`)          | The browser |
+| Clock                           | `useClockMode` (`kys.midiClock`, `kys.midiOut`) | The browser |
+
+- **`PlayerParts`** draws Panel and Playing and reads `useSettings` once for both.
+- **Less movement** (`f-look-new-things` t-478) does what `prefers-reduced-motion` does, whatever the device says
+  (`components/app/ui/less-movement.ts`). Anything new that moves asks `lessMovement()`, or `useLessMovement()` where it
+  goes on moving, never `matchMedia` itself. The stylesheets read `data-less-movement` on `<html>`, and one rule in
+  `ui.css` takes every animation to its last frame, so a new one needs nothing more unless that frame is wrong.
+- **Clock** is the sequencer's two choices as one of three (`components/app/sequencer/midi-choices.ts`): Off, Follow an
+  input, or Send to the output chosen in the sequencer. Choosing one ends the others. Follow needs a device plugged
+  in, and Send an output chosen in the sequencer; what is missing is said beside it.
+
+- **Match my device is no choice at all**: `clearTheme()` removes the stored one. The header's sun and moon always
+  pick dark or light, so pressing it ends the matching, and Settings shows that.
+- **What a browser keeps, the page says it keeps** ("This browser only."). On a second machine hover help, less
+  movement and the computer keyboard are the same, once that page is next opened.
+- **Account** is Sunrise's own tabs (profile, password, emails, language, deletion), unchanged.
+  **Privacy and data** links to Sunrise's export and to the Account tab, where deletion is confirmed.
+
+Tested in `tests/unit/components/app/account/settings-sections.test.tsx`; that Settings and the player agree, in
+`tests/unit/components/app/synth/synth-page-account.test.tsx`.
+
+### The synth profile and your synths
 
 `components/app/account/synth-profile-section.tsx`, registered in `lib/app/account-sections.ts`
 on **settings only**: `/profile` is Sunrise's account card, whose name field is the private
 account name the username exists to keep apart. The seam-defaults test is re-pinned to it.
 
-The card is `#synth-profile`. Publishing a sound with no username sends the user there with
+The part is `#synth-profile`. Publishing a sound with no username sends the user there with
 `?back=<the synth page>`, and once a username is saved the form offers **Back to your
 sound**. Only that shape of address is taken ([`sharing.md`](./sharing.md), "On the synth page").
 
-Below it, **Your synths** (`components/app/account/synth-lists-section.tsx`, order 20): a search
+Beside it, **Your synths** (`components/app/account/synth-lists-section.tsx`, order 20): a search
 of the databank, then the two lists to reorder, move between and remove from. The search reads
 `GET /api/v1/bank/instruments` once, the first time it is used, and filters it in the browser:
 about 940 instruments, some 126 KB of JSON before compression, too small for a search parameter on
@@ -130,7 +171,9 @@ synth** (`components/app/bank/suggest-form.tsx`) sits beside the search for one 
 surface with nothing added to `classifySurface`. It reads the same `getPublicProfile()` the API
 serves, in-process, as the databank's pages read theirs, once per request for the page and its
 metadata. `components/app/profile/public-profile.tsx` shows the username, the links (opened in a
-new tab, `nofollow`), their published sounds, and owned and wishlist where shown, each synth opening its databank page.
+new tab, `nofollow`), **Copy the link**, owned and wishlist where shown, each synth opening its
+databank page, then their published patches and patterns on the cards Explore uses. A private or
+unknown name is the site's not-found page (`app/(public)/not-found.tsx`).
 A shown list that is empty says so. The title is the username, and the description says which
 lists it carries. Tested in `tests/unit/app/public/profile-page.test.tsx`, over the same fake
 tables as the route (`tests/helpers/public-profile-db.ts`), which can join the user's row so a

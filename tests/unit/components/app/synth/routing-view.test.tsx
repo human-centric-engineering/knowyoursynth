@@ -16,6 +16,7 @@ import { getSynthDef } from '@/lib/app/synths/defs';
 import { routing } from '@/lib/app/synths/routing/model-d';
 import { getSynthRouting } from '@/lib/app/synths/routing';
 import { meterStore } from '@/components/app/synth/stores';
+import { moduleOf } from '@/lib/app/synths/lib/modules';
 import { controlMap, displayName } from '@/lib/app/synths/lib/patch';
 import type { ControlValues, SynthRouting } from '@/lib/app/synths/contract';
 
@@ -119,13 +120,28 @@ describe('RoutingView', () => {
   it('keys the cables as well as audio, control voltage and gate', () => {
     view();
     const key = screen.getByRole('list', { name: 'Key' });
-    expect(key.textContent).toMatch(/Audio.*Control voltage.*Gate.*Patch cable/);
+    expect(key.textContent).toMatch(/Audio.*Control.*Gate.*Not used.*Patch cable/);
   });
 
-  it('is never drawn bigger than its own size', () => {
+  it('leaves the cables out of the key on a synth with no jacks', () => {
+    render(
+      <RoutingView
+        def={def}
+        routing={{ ...routing, jacks: {} }}
+        values={def.init}
+        cables={[]}
+        wheel={0}
+      />
+    );
+    expect(screen.getByRole('list', { name: 'Key' }).textContent).not.toMatch(/Patch cable/);
+  });
+
+  it('is drawn at its own size, so its print is the size it says it is', () => {
     view();
     const svg = screen.getByRole('group', { name: 'Model D signal routing' });
-    expect(svg.getAttribute('style')).toContain(`--routing-w: ${svg.getAttribute('width')}px`);
+    expect(svg.getAttribute('viewBox')).toBe(
+      `0 0 ${svg.getAttribute('width')} ${svg.getAttribute('height')}`
+    );
   });
 
   it('draws nothing for a cable to a jack whose block is missing, rather than failing', () => {
@@ -178,25 +194,19 @@ describe('RoutingView', () => {
     expect(wheelAt('c30')?.hasAttribute('data-wheel')).toBe(false);
   });
 
-  it('draws every block as a box with its schematic symbol and designator', () => {
-    view();
-    const want: Record<string, string> = {
-      osc1: 'VCO',
-      noise: 'NOISE',
-      ext_in: 'EXT',
-      mixer: 'MIX',
-      filter: 'VCF',
-      filter_contour: 'EG',
-      vca: 'VCA',
-      lfo: 'LFO',
-      midi: 'MIDI',
-      output: 'OUT',
-    };
+  it('draws every block as a box with its schematic symbol, and what it is set to', () => {
+    const v = view();
+    const says = (id: string) =>
+      document.querySelector(`[data-block="${id}"] .kys-route-value`)?.textContent;
+    expect(says('osc1')).toBe("8' sawtooth");
+    expect(says('filter')).toBe('1.3 kHz');
+    // Not what a part the patch leaves out is set to, but that it is left out.
+    expect(says('osc2')).toBe('Not used');
+    v.rerender({ 'osc1.wave': 'tri' });
+    expect(says('osc1')).toBe("8' triangle");
     for (const b of routing.blocks) {
       const g = document.querySelector(`[data-block="${b.id}"]`);
       expect(g?.querySelector('.kys-route-glyph')?.childElementCount, b.id).toBeGreaterThan(0);
-      if (want[b.id])
-        expect(g?.querySelector('.kys-route-tag')?.textContent, b.id).toBe(want[b.id]);
     }
     // A block that names its own symbol keeps it over its module's: noise is in the mixer module.
     expect(document.querySelector('[data-block="noise"]')).toHaveAttribute('data-symbol', 'noise');
@@ -206,14 +216,29 @@ describe('RoutingView', () => {
   it('draws the synth’s own routes as ink lines with arrowheads, and cables as cased cables with jacks', () => {
     view({}, [{ from: 'j.lfoTri', to: 'j.cutCv', color: '#38c6ff' }]);
     const route = document.querySelector('[data-edge="c40"]');
-    expect(route?.querySelector('.kys-route-line')?.getAttribute('marker-end')).toMatch(/^url\(#/);
+    expect(route?.querySelector('.kys-route-arrow')).not.toBeNull();
     expect(route?.querySelector('.kys-route-casing')).toBeNull();
     expect(route?.querySelectorAll('.kys-route-jack')).toHaveLength(0);
     const cable = document.querySelector('[data-cable="j.lfoTri>j.cutCv"]');
     expect(cable).toHaveClass('is-cable');
     expect(cable?.querySelector('.kys-route-casing')).not.toBeNull();
-    expect(cable?.querySelector('.kys-route-line')?.getAttribute('marker-end')).toBeNull();
+    expect(cable?.querySelector('.kys-route-arrow')).toBeNull();
     expect(cable?.querySelectorAll('.kys-route-jack')).toHaveLength(2);
+  });
+
+  it('draws a line of sound in the colour of what makes it, all the way to the output', () => {
+    view();
+    const colour = (sel: string) => document.querySelector<SVGElement>(sel)?.style.color;
+    const osc = moduleOf('osc').tone;
+    // Oscillator 1 into the mixer, then the mixer on, the filter on and the amplifier on: one sound.
+    const way = routing.edges.filter(
+      (e) => e.signal === 'audio' && ['osc1', 'mixer', 'filter', 'vca'].includes(e.from)
+    );
+    expect(way.length).toBeGreaterThan(3);
+    for (const e of way) expect(colour(`[data-edge="${e.id}"]`), e.id).toBe(osc);
+    // A control line is told by what sends it.
+    const env = routing.edges.find((e) => e.from === 'loudness_contour');
+    expect(colour(`[data-edge="${env?.id}"]`)).toBe(moduleOf('env').tone);
   });
 
   it('keeps each cable’s element (and so its glow) with it when an earlier cable comes out', () => {

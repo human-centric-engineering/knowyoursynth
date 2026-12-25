@@ -413,16 +413,12 @@ const SEAM_DEFAULTS: SeamDefault[] = [
     // still fails. The legal list stays null.
     assert: () => {
       expect(publicNavItems?.map(({ href, label }) => ({ href, label }))).toEqual([
-        { href: '/', label: 'Home' },
+        { href: '/synths', label: 'Synths' },
+        { href: '/sound-design-intro', label: 'Learn' },
+        { href: '/bank', label: 'Databank' },
         { href: '/explore', label: 'Explore' },
-        { href: '/sound-design-intro', label: 'Sound Design Intro' },
-        { href: '/pricing', label: 'Pricing' },
-        { href: '/apps', label: 'Apps' },
-        { href: '/about', label: 'About' },
-        { href: '/contact', label: 'Contact' },
       ]);
       expect(footerNavItems).toEqual([
-        { href: '/', label: 'Home' },
         { href: '/pricing', label: 'Pricing' },
         { href: '/apps', label: 'Apps' },
         { href: '/about', label: 'About' },
@@ -434,14 +430,16 @@ const SEAM_DEFAULTS: SeamDefault[] = [
   {
     seam: 'lib/app/protected-nav.ts',
     risk: 'a stray non-null list would silently REPLACE the authenticated nav',
-    // Know Your Synth fills this seam: pinned to its six links, so a stray change still fails.
+    // Know Your Synth fills this seam: pinned to its links, so a stray change still fails.
     assert: () =>
       expect(
         protectedNavItems?.map(({ href, label, adminOnly }) => ({ href, label, adminOnly }))
       ).toEqual([
         { href: '/dashboard', label: 'My synths', adminOnly: undefined },
+        { href: '/synths', label: 'Synths', adminOnly: undefined },
+        { href: '/sound-design-intro', label: 'Learn', adminOnly: undefined },
+        { href: '/bank', label: 'Databank', adminOnly: undefined },
         { href: '/explore', label: 'Explore', adminOnly: undefined },
-        { href: '/sound-design-intro', label: 'Sound Design Intro', adminOnly: undefined },
         { href: '/profile', label: 'Profile', adminOnly: undefined },
         { href: '/settings', label: 'Settings', adminOnly: undefined },
         { href: '/admin', label: 'Admin', adminOnly: true },
@@ -513,7 +511,7 @@ const SEAM_DEFAULTS: SeamDefault[] = [
       // Know Your Synth fills this seam: the preview's waitlist, with the next-synth and owned-synths questions
       // (`f-try-me` t-404). Its own tests are tests/unit/lib/app/waitlist-config*.test.ts.
       expect(seam.waitlistConfig).toMatchObject({
-        consentVersion: '22 December 2026',
+        consentVersion: '25 December 2026',
         fields: [
           { key: 'nextSynth', kind: 'select' },
           { key: 'ownedSynths', kind: 'text' },

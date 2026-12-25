@@ -2,7 +2,7 @@
  * The social card's layout (`f-sharing` h2, t-50), rendered as `next/og` would be handed it:
  *
  * - with a panel, the picture is drawn at the size it was rasterised, under the synth, the brand, the sound's name
- *   and the byline, in the synth's own colours;
+ *   and the byline, on the app's stage;
  * - a long name gives way, with an ellipsis, and the byline never does;
  * - without a panel, the text card: no picture at all.
  *
@@ -15,9 +15,8 @@ import { describe, expect, it } from 'vitest';
 
 import { SocialCard } from '@/components/app/sharing/social-card';
 import type { SocialCardInput } from '@/components/app/sharing/social-card';
-import { getSynthDef } from '@/lib/app/synths/defs';
+import { PALETTE } from '@/lib/app/synths/lib/palette';
 
-const theme = getSynthDef('model-d')!.theme;
 const panel = { src: 'data:image/png;base64,UE5H', width: 1104, height: 395 };
 
 const card = (over: Partial<SocialCardInput> = {}) =>
@@ -27,7 +26,6 @@ const card = (over: Partial<SocialCardInput> = {}) =>
       synthName="Model D"
       maker="Behringer"
       author="patchwork"
-      theme={theme}
       brand="Know Your Synth"
       panel={panel}
       {...over}
@@ -45,21 +43,15 @@ describe('SocialCard with a panel', () => {
     expect(out.indexOf('Glass pluck')).toBeLessThan(out.indexOf('<img'));
   });
 
-  it('is in the synth’s own colours', () => {
-    const out = card();
-    expect(out).toContain(theme.panel);
-    expect(out).toContain(theme.panel2);
-    expect(out).toContain(theme.ink);
-  });
-
-  it('letters a case of another colour from its plates in the case ink, with a panel and without', () => {
-    const cased = { ...theme, caseInk: '#dcdcd6' };
+  it('is on the app’s stage, whichever synth it is of', () => {
     for (const p of [panel, null]) {
-      const out = card({ theme: cased, panel: p });
-      expect(out).toContain('color:#dcdcd6');
-      expect(out).not.toContain(`color:${theme.ink}`);
+      const out = card({ panel: p });
+      expect(out).toContain(`background:${PALETTE.dark.stage}`);
+      expect(out).toContain(`color:${PALETTE.dark.text}`);
+      // no colour is left to a stylesheet, which the picture has none of
+      expect(out).not.toContain('var(--');
+      expect(out).not.toContain('currentColor');
     }
-    expect(card({ theme: cased, panel: null })).toContain('2px solid #dcdcd6');
   });
 
   it('lets a long name give way, with an ellipsis, and never the byline', () => {
@@ -82,5 +74,11 @@ describe('SocialCard without a panel', () => {
       expect(out).toContain('Glass pluck');
       expect(out).toContain('@patchwork');
     }
+  });
+
+  it('breaks a name with no spaces, and stops at the lines there is room for', () => {
+    const out = card({ panel: null, name: 'W'.repeat(80) });
+    expect(out).toContain('word-break:break-word');
+    expect(out).toMatch(/line-clamp:4/);
   });
 });

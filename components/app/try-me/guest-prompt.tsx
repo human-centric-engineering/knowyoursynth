@@ -42,12 +42,15 @@ export const GUEST_PROMPTS = {
     // True while the panel store keeps a guest's panel across reloads (`components/app/synth/storage.ts`).
     note: 'The panel is kept in this browser in the meantime.',
   },
+  share: {
+    lead: 'Sharing a patch needs an account. Accounts are by invitation while the site is in preview.',
+  },
   tutor: {
     lead: 'The tutor explains the patch on the panel, suggests changes you can apply and undo, and designs new patches with a lesson. It needs an account, and accounts are by invitation while the site is in preview.',
   },
 } as const satisfies Record<string, GuestPromptCopy>;
 
-const linkClass = 'text-(--kys-accent) underline underline-offset-2 hover:opacity-80';
+const linkClass = 'text-(--kys-guide-text) underline underline-offset-2 hover:opacity-80';
 
 /** The waitlist form in a modal dialog. Closing it (Escape, ×, the backdrop) puts focus on `returnTo`. */
 function WaitlistDialog({
@@ -95,7 +98,7 @@ function WaitlistDialog({
     >
       <div className="flex flex-col gap-2 p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
-          <h2 id={headingId} className="kys-display text-[19px] leading-tight">
+          <h2 id={headingId} className="kys-title">
             Join the waitlist
           </h2>
           <button
@@ -136,7 +139,7 @@ function PromptBody({
           ref={joinRef}
           type="button"
           onClick={onJoin}
-          className="font-semibold text-(--kys-accent) underline underline-offset-2 hover:opacity-80"
+          className="font-semibold text-(--kys-guide-text) underline underline-offset-2 hover:opacity-80"
         >
           Join the waitlist
         </button>
@@ -186,12 +189,15 @@ export function GuestPrompt({
  */
 export function GuestPromptButton({
   label,
+  icon,
   className,
   copy,
   signInHref,
   waitlist,
 }: {
   label: string;
+  /** Drawn before its word. */
+  icon?: ReactNode;
   className: string;
   copy: GuestPromptCopy;
   signInHref: string;
@@ -204,6 +210,7 @@ export function GuestPromptButton({
     <>
       <Popover.Root open={open} onOpenChange={setOpen}>
         <Popover.Trigger ref={button} type="button" className={className}>
+          {icon}
           {label}
         </Popover.Trigger>
         <Popover.Content

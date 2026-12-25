@@ -79,7 +79,7 @@
       },
       {
         "title": "Printed parts",
-        "text": "MIDI IN, the rear-panel sockets, the PHONES level and the MIDI channel switches are not modelled. Play from the on-screen keyboard or a MIDI keyboard connected through the header."
+        "text": "MIDI IN, the rear-panel sockets, the PHONES level and the MIDI channel switches are not modelled. Play from the on-screen keyboard or a MIDI keyboard connected through MIDI in the player’s bar."
       }
     ]
   }

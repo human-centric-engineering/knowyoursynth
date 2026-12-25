@@ -36,6 +36,8 @@ export interface LinksSectionProps {
   summary: LinkSummary;
   /** What a link suggested here is about: the target itself, or a synth's databank instruments. */
   suggest?: readonly SuggestTarget[];
+  /** Open, and without the head that opens it: in a dialog that names it already. */
+  bare?: boolean;
   className?: string;
 }
 
@@ -46,9 +48,10 @@ export function LinksSection({
   id,
   summary,
   suggest = [],
+  bare = false,
   className = '',
 }: LinksSectionProps) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(bare);
   const [load, setLoad] = useState<Load>({ state: 'loading' });
   const bodyId = useId();
   const none = summary.count === 0;
@@ -80,23 +83,25 @@ export function LinksSection({
 
   return (
     <section aria-label="Videos and links" className={`kys-links ${className}`}>
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={bodyId}
-        onClick={() => setOpen(!open)}
-        className="kys-links-bar"
-      >
-        <span className={`kys-led shrink-0 ${open ? 'is-lit' : ''}`} aria-hidden="true" />
-        <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-4 gap-y-0.5">
-          <span className="kys-links-name">Videos and links</span>
-          {kinds && <span className="kys-links-kinds min-w-0 truncate">{kinds}</span>}
-        </span>
-        <span className="kys-links-readout">{summary.count}</span>
-        <span className="kys-links-chev" aria-hidden="true">
-          <ChevronDown size={16} />
-        </span>
-      </button>
+      {!bare && (
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={bodyId}
+          onClick={() => setOpen(!open)}
+          className="kys-links-bar"
+        >
+          <span className={`kys-led shrink-0 ${open ? 'is-lit' : ''}`} aria-hidden="true" />
+          <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-4 gap-y-0.5">
+            <span className="kys-links-name">Videos and links</span>
+            {kinds && <span className="kys-links-kinds min-w-0 truncate">{kinds}</span>}
+          </span>
+          <span className="kys-links-readout">{summary.count}</span>
+          <span className="kys-links-chev" aria-hidden="true">
+            <ChevronDown size={16} />
+          </span>
+        </button>
+      )}
       {/* Closed, a click on what shows through opens it, as the head does (the head is the way in from the keys). */}
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events */}
       <div
@@ -118,7 +123,7 @@ export function LinksSection({
               <button
                 type="button"
                 onClick={() => void read()}
-                className="font-semibold underline hover:text-(--kys-accent)"
+                className="font-semibold underline hover:text-(--kys-guide-text)"
               >
                 Try again
               </button>

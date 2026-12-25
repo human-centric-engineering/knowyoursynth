@@ -6,7 +6,9 @@ teaches how any synth works by its three stages (oscillator, filter, amplifier) 
 envelopes, on the live panel of a real synth the reader picks. Its Part 2, "Going further"
 (`…/approaching-sound-design/going-further`), adds the mixer, movement (the LFO and glide) and the
 filter's own voice. Every page is public. The copy is
-the approved mock-up's (Hub document `learn-approaching-sound-design-mock-up`).
+the approved mock-up's (Hub document `learn-approaching-sound-design-mock-up`). The look is the site's (`f-site-look`
+t-470): the live panel is on the stage, one of a few is chosen in a well as `Choices` is, a switch has a lamp, and only
+what plays is green. The colour of a stage of the voice (`--c`) marks its chapter, its drawings and its controls.
 
 ## Where things are
 
@@ -31,6 +33,9 @@ the approved mock-up's (Hub document `learn-approaching-sound-design-mock-up`).
 | Each maker's words                       | `lib/app/learn/maker-words.ts`                                    |
 | The lesson on the other synths, tested   | `tests/unit/components/app/learn/other-synths.test.tsx`           |
 | Its styles, scoped to `.kys-learn`       | `components/app/learn/learn.css`                                  |
+
+What the lesson's sound shares with a patch played from its card is in `components/app/play/voice.ts`
+([`sharing.md`](./sharing.md#hearing-a-patch-from-its-card)).
 
 ## Two parts, one page around them
 

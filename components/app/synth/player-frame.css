@@ -1,0 +1,1360 @@
+/* ==========================================================================
+ * The player's frame (`f-player-frame`)
+ * ==========================================================================
+ * From 1024 px up the synth page is a frame as tall as the window, which does
+ * not scroll: a header, the stage with the panel on it, and the Play deck. The
+ * site's own header and footer are not drawn; the player's header holds the way
+ * to all they carry. Under 1024 px nothing here applies: the page is as it was,
+ * under the site's header, and scrolls.
+ *
+ * The panel's size comes from the room between the header and the deck
+ * (`--kys-panel-w`, `panel-fit.ts`). What wants room beside or over the panel
+ * takes it from the stage (its padding) or the deck (its height), and the panel
+ * refits; nothing here sets the panel's size.
+ *
+ * No `transform`, `filter` or `backdrop-filter`, and no container queries, on
+ * anything that holds the panel: its tooltips and lens are positioned `fixed`.
+ */
+
+.kys-framed {
+  /* Each of the panel's two strips. The same as `STRIP_H` in `panel-fit.ts`. */
+  --kys-strip: 42px;
+}
+
+@media (min-width: 1024px) {
+  .kys-frame:has(.kys-framed) > :is(header, footer) {
+    display: none;
+  }
+
+  .kys-synth.kys-framed {
+    height: 100dvh;
+    max-width: none;
+    padding: 0;
+    gap: 0;
+  }
+  .kys-framed .kys-view,
+  .kys-framed .kys-view > div,
+  .kys-framed .kys-view > div > div {
+    display: contents;
+  }
+  .kys-framed .kys-player {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--kys-ground);
+  }
+  .kys-framed .kys-player:fullscreen {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* -- The header ---------------------------------------------------------- */
+
+  .kys-head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 14px;
+    min-height: 58px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--kys-line);
+    background: var(--kys-ground);
+    white-space: nowrap;
+  }
+  .kys-head-mark {
+    flex: none;
+    padding: 6px;
+    border-radius: 8px;
+    color: var(--kys-text);
+  }
+  .kys-head-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    border-radius: 6px;
+    color: var(--kys-text);
+  }
+  .kys-head-name:hover {
+    color: var(--kys-guide-text);
+  }
+  .kys-head-synth {
+    font-size: 19px;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+  }
+  .kys-head-maker {
+    margin-left: -4px;
+    font-size: 14px;
+    color: var(--kys-muted);
+  }
+  .kys-head[data-tight~='maker'] .kys-head-maker {
+    display: none;
+  }
+  .kys-head-end {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .kys-head-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 15px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--kys-muted);
+  }
+  .kys-head-btn:hover:enabled,
+  a.kys-head-btn:hover {
+    color: var(--kys-text);
+    background: var(--kys-raised);
+  }
+  .kys-head-btn:is([data-state='open'], [aria-pressed='true']) {
+    color: var(--kys-text);
+    background: var(--kys-desk);
+    box-shadow:
+      var(--kys-sink),
+      inset 0 0 0 1px var(--kys-line);
+  }
+  .kys-head-btn:disabled {
+    color: var(--kys-faint);
+  }
+  .kys-head[data-tight~='close'] {
+    gap: 8px;
+    padding: 0 12px;
+  }
+  .kys-head[data-tight~='close'] .kys-head-btn {
+    padding: 0 10px;
+  }
+  .kys-head[data-tight~='close'] .kys-head-end {
+    gap: 2px;
+  }
+  /* The word is still there, past the button's edge. */
+  .kys-head[data-tight~='icons'] .kys-head-end .kys-head-btn:not(.is-cap) {
+    justify-content: flex-start;
+    gap: 24px;
+    width: 40px;
+    padding: 0 11px;
+    overflow: hidden;
+  }
+  .kys-head-btn.is-cap {
+    color: var(--kys-text);
+    background: var(--kys-raised);
+    box-shadow:
+      inset 0 1px 0 var(--kys-hi),
+      inset 0 0 0 1px var(--kys-line),
+      0 1px 0 var(--kys-lo);
+  }
+  .kys-head-btn.is-cap:hover {
+    box-shadow:
+      inset 0 1px 0 var(--kys-hi),
+      inset 0 0 0 1px var(--kys-edge),
+      0 1px 0 var(--kys-lo);
+  }
+  .kys-head-btn.is-cap[aria-pressed='true'] {
+    background: var(--kys-ground);
+    box-shadow:
+      var(--kys-sink),
+      inset 0 0 0 1px var(--kys-edge);
+  }
+  .kys-head-you {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--kys-text);
+    box-shadow: inset 0 0 0 1px var(--kys-line);
+  }
+  .kys-head-you:is(:hover, [data-state='open']) {
+    background: var(--kys-raised);
+    box-shadow: inset 0 0 0 1px var(--kys-edge);
+  }
+  .kys-head :is(a, button):focus-visible {
+    outline: 2px solid var(--kys-guide-text);
+    outline-offset: 1px;
+  }
+}
+
+/* The header's menus: the About menu is at every width. */
+.kys-head-menu {
+  min-width: 220px;
+}
+.kys-head-themes {
+  display: flex;
+}
+.kys-head-pages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.kys-head-legal {
+  display: flex;
+  flex-wrap: wrap;
+}
+[data-surface='consumer'] .kys-head-legal .ui-menu-item {
+  min-height: 32px;
+  font-size: 13px;
+  color: var(--kys-muted);
+}
+.kys-head-menu > p {
+  padding: 6px 12px 8px;
+  font-size: 12px;
+  color: var(--kys-faint);
+}
+.kys-head-pop {
+  white-space: normal;
+  width: min(400px, calc(100vw - 32px));
+  max-height: var(--radix-popover-content-available-height);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--kys-line);
+  border-radius: 10px;
+  background: var(--kys-surface);
+  color: var(--kys-text);
+  box-shadow: var(--kys-float);
+}
+.kys-head-pop-name {
+  margin: 0 0 12px;
+  font-family: var(--kys-face-heading);
+  font-stretch: 108%;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+@media (min-width: 1024px) {
+  /* -- The stage: the panel, and what stands beside it --------------------- */
+
+  /* What the page was sent with (a shared patch or pattern), between the header and the stage. */
+  .kys-frame-strips {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 34dvh;
+    overflow-y: auto;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--kys-line);
+  }
+  .kys-framed .kys-player-stage {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    padding: 12px 16px 40px;
+    border-radius: 0;
+  }
+  /* The room: it is as big as the frame leaves it, never as big as what is in it, which is what lets the panel be
+     fitted to it. Until the page has measured it, the same sum done here, for the first paint. */
+  .kys-framed .kys-room {
+    --kys-panel-w: max(
+      var(--kys-panel-min, 700px),
+      min(
+        100vw - 32px,
+        (100dvh - 58px - 12px - 40px - 243px - 2 * var(--kys-strip)) * var(--kys-panel-shape, 3)
+      )
+    );
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+  /* The lesson card (or the inspector) docked beside the panel (`f-lesson-beside` t-457): the room gives up a margin on
+     its side, so the panel is fitted to what is left, and the card stands a gap off the panel's edge, wherever that is
+     (`--kys-panel-inset`), as tall as the room. Its width is the window's share, or the one its grip gave it as long as
+     the panel keeps its 700 px. Lifted off, it takes no room. */
+  .kys-framed {
+    --kys-card-w: clamp(288px, 24.7vw, 356px);
+    --kys-card-gap: 20px;
+  }
+  .kys-framed .kys-room {
+    --kys-card-col: min(
+      var(--kys-card-set, var(--kys-card-w)),
+      max(var(--kys-card-w), 100vw - 732px - var(--kys-card-gap))
+    );
+  }
+  .kys-framed .kys-player-stage:is([data-left], [data-right]) .kys-room {
+    --kys-card-col: min(var(--kys-card-set, var(--kys-card-w)), var(--kys-card-w));
+  }
+  /* Sharing its place with the tutor (`roomForBoth`), the card takes as much room as the drawer does, so the panel stays as
+     it is as one gives way to the other. */
+  .kys-framed .kys-player-stage[data-shares] .kys-room {
+    --kys-card-col: calc(clamp(340px, 30vw, 440px) + 16px - var(--kys-card-gap));
+  }
+  .kys-framed .kys-room:has(> .kys-card[data-side='right']:not([data-detached], [hidden])) {
+    margin-right: calc(var(--kys-card-col) + var(--kys-card-gap));
+  }
+  .kys-framed .kys-room:has(> .kys-card[data-side='left']:not([data-detached], [hidden])) {
+    margin-left: calc(var(--kys-card-col) + var(--kys-card-gap));
+  }
+  .kys-framed .kys-card {
+    width: var(--kys-card-col);
+  }
+  .kys-framed .kys-card:not([data-detached]) {
+    --kys-card-off: calc(100% + var(--kys-card-gap) - var(--kys-panel-inset, 0px));
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--kys-card-off);
+  }
+  .kys-framed .kys-card[data-side='left']:not([data-detached]) {
+    right: var(--kys-card-off);
+    left: auto;
+  }
+  /* Lifted off, it floats over the deck too: the stage does not keep it in while it does, and is painted itself. */
+  .kys-framed .kys-player-stage:has(.kys-card[data-detached]) {
+    isolation: auto;
+    background: var(--kys-stage);
+  }
+  .kys-framed .kys-player-stage:has(.kys-card[data-detached])::before {
+    display: none;
+  }
+  /* With the lesson's strip up, its tab is in the strip: the stage's foot is only a margin. */
+  .kys-framed .kys-player-stage[data-lesson] {
+    padding-bottom: 14px;
+  }
+  .kys-framed .kys-player-stage[data-lesson] .kys-stage-notes {
+    margin-right: 0;
+  }
+  /* A panel that scrolls for want of height, and stands clear of the lesson's tab (`useFitPanel`), has the foot of the
+     stage too, unless something hangs in it: a drawer's edge, the unplug key, a view's legend, a note, a lesson's card. */
+  .kys-framed:not([data-tour])
+    .kys-player-stage:not([data-lesson], [data-left], [data-right]):has(
+      > .kys-room[data-spare]
+    ):not(
+      :has(
+        .kys-panel-key,
+        .kys-stage-legend > *,
+        .kys-stage-notes > *,
+        .kys-card:not([data-detached])
+      )
+    ) {
+    padding-bottom: 10px;
+  }
+  /* The ring round what a step moves is as wide on the screen whatever size the panel is drawn at. Not the thin ones,
+     round a matrix's holes. */
+  .kys-framed .kys-pulse:not([data-thin]) > :is(.kys-mark-rim, .kys-mark-line) {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 3px;
+  }
+  .kys-framed .kys-pulse:not([data-thin]) > .kys-mark-rim {
+    stroke-width: 6px;
+  }
+  /* A lesson's rings stay for as long as the step does, so they hold still. */
+  .kys-framed .kys-player-stage[data-lesson] .kys-pulse[data-mark] {
+    animation: none;
+  }
+  .kys-framed .kys-instrument {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    margin-block: auto;
+  }
+  .kys-framed .kys-instrument > * {
+    flex: none;
+    padding: 0;
+  }
+  .kys-framed .kys-instrument > .kys-flip {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .kys-framed .kys-panel-scroller {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: 0;
+  }
+  .kys-framed .kys-rail {
+    height: var(--kys-strip);
+    min-height: 0;
+  }
+  /* The unplug key hangs in the foot of the stage, at the panel's left: the lesson's tab is at the right. */
+  .kys-framed .kys-panel-key {
+    top: 5px;
+    right: auto;
+    left: 0;
+  }
+  /* The panel's back is the size of its front, so turning it over moves nothing. What does not fit scrolls in it. */
+  .kys-framed .kys-routing-back {
+    flex: 0 1 auto;
+    height: calc(var(--kys-panel-w) * var(--kys-panel-scale, 1) / var(--kys-panel-shape, 3));
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  /* The drawing has what is left over the key, and stands in the middle of it. */
+  .kys-framed .kys-routing-back > div,
+  .kys-framed .kys-routing-back .kys-routing {
+    height: 100%;
+    min-height: 0;
+    width: 100%;
+  }
+  .kys-framed .kys-routing-scroll {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  /* What the view that is on marks the panel with, in the foot of the stage beside the lesson's tab. Two lines, and all
+     of it while it is pointed at or focus is in it, over the panel's foot. It takes no room from the panel. */
+  .kys-framed .kys-room {
+    position: relative;
+  }
+  .kys-framed .kys-stage-legend {
+    position: absolute;
+    z-index: 2;
+    bottom: -38px;
+    left: 0;
+    right: 280px;
+  }
+  .kys-framed .kys-player-stage[data-right] .kys-stage-legend {
+    right: 0;
+  }
+  /* The tour stands where it would be. */
+  .kys-framed[data-tour] .kys-stage-legend {
+    display: none;
+  }
+  /* Clear of the unplug key, which hangs at the panel's left. */
+  .kys-framed .kys-room:has(.kys-panel-key) .kys-stage-legend {
+    left: calc(max(0px, (100% - var(--kys-panel-w) * var(--kys-panel-scale, 1)) / 2) + 170px);
+  }
+  .kys-framed .kys-map-legend {
+    display: grid;
+    grid-template-columns: minmax(0, auto) auto auto;
+    justify-content: start;
+    gap: 0 18px;
+    width: fit-content;
+    max-width: 100%;
+    max-height: 36px;
+    margin: 0;
+    padding: 1px 9px;
+    overflow: hidden;
+    line-height: 16px;
+  }
+  .kys-framed .kys-map-legend > :is(ul, div) {
+    flex-wrap: nowrap;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .kys-framed .kys-map-legend > :is(ul, div) ~ span {
+    grid-area: 1 / 3;
+  }
+  .kys-framed .kys-map-legend > p {
+    grid-column: 1 / -1;
+    overflow: hidden;
+    line-height: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kys-framed .kys-map-legend > details {
+    grid-area: 1 / 2;
+    white-space: nowrap;
+  }
+  .kys-framed .kys-map-legend:is(:hover, :focus-within, :has(details[open])) {
+    max-height: none;
+    box-shadow: var(--kys-float);
+  }
+  .kys-framed .kys-map-legend:is(:hover, :focus-within, :has(details[open])) > :is(ul, div, p) {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+  .kys-framed .kys-map-legend > details[open] {
+    grid-area: auto / 1 / auto / -1;
+    white-space: normal;
+  }
+
+  /* Notes on what is on the panel. Their room is the panel's, so they are never over it. */
+  .kys-framed .kys-stage-notes:not(:empty) {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 20px;
+    max-height: 30%;
+    margin-right: 280px;
+    padding: 12px 0 0;
+    overflow-y: auto;
+  }
+
+  /* The tour stands over the deck, above its bar, so Play is in reach to hear a stop by. The panel gives it the rest of
+     its height, so what a stop lights is never under it. */
+  .kys-framed {
+    --kys-tour-lift: 62px;
+    --kys-tour-body: max(160px, min(38vh, var(--kys-dock-h, 241px) - var(--kys-tour-lift) - 28px));
+  }
+  .kys-framed[data-tour] .kys-player-stage {
+    padding-bottom: calc(
+      118px + var(--kys-tour-lift) + var(--kys-tour-body) - var(--kys-dock-h, 241px)
+    );
+  }
+  .kys-framed .kys-tour {
+    bottom: var(--kys-tour-lift);
+  }
+  .kys-framed .kys-tour-body {
+    max-height: var(--kys-tour-body);
+  }
+
+  /* The drawers stand at the sides of the stage, and the stage gives them their room. */
+  .kys-framed .kys-player-stage[data-right] {
+    padding-right: calc(clamp(340px, 30vw, 440px) + 32px);
+  }
+  .kys-framed .kys-player-stage[data-left] {
+    padding-left: calc(clamp(360px, 34vw, 560px) + 32px);
+  }
+  .kys-framed .kys-player-stage > :is(.kys-drawer, .kys-sounds-pop) {
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+  }
+  /* On the right it stands clear of the lesson's tab, which hangs in the stage's foot there. */
+  .kys-framed .kys-player-stage > .kys-drawer:not([data-side='left']) {
+    bottom: 44px;
+  }
+  .kys-framed .kys-player-stage[data-lesson] > .kys-drawer:not([data-side='left']) {
+    bottom: 14px;
+  }
+
+  /* -- The deck: the tray, and the bar under it ----------------------------- */
+
+  .kys-framed .kys-dock {
+    position: relative;
+    z-index: 30;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    /* However tall what is in the tray, some of the panel shows over it; the tray scrolls. */
+    max-height: calc(100dvh - 320px);
+    border-top: 1px solid var(--kys-line);
+    background: var(--kys-ground);
+  }
+  .kys-deck-tray {
+    flex: 0 1 auto;
+    min-height: 0;
+    padding: 12px 16px;
+    overflow-y: auto;
+  }
+  .kys-deck-tray[hidden],
+  .kys-deck-tray-keys[hidden] {
+    display: none;
+  }
+  /* The rack has its own ears and its own space round it. */
+  .kys-deck-tray[data-tray='sequencer'] {
+    padding: 0;
+  }
+  .kys-deck-tray-keys,
+  .kys-deck-row {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: stretch;
+    gap: 14px;
+    min-width: 0;
+  }
+  .kys-deck-box {
+    border: 1px solid var(--kys-line);
+    border-radius: 10px;
+    background: var(--kys-surface);
+  }
+  .kys-deck-name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--kys-text);
+  }
+}
+.kys-deck-value {
+  font-family: var(--kys-face-value);
+  font-size: 13px;
+  color: var(--kys-accent-text);
+}
+@media (min-width: 1024px) {
+  .kys-deck-octave {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    width: 196px;
+    padding: 10px 12px;
+  }
+  .kys-deck-octave .kys-deck-value {
+    min-width: 28px;
+    text-align: center;
+  }
+}
+
+/* The deck's caps, their lamp and the keys are the phone player's too (`f-phone-look`), so they are at every width. */
+.kys-deck-cap,
+.kys-tray-switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--kys-text);
+  background: var(--kys-raised);
+  box-shadow:
+    inset 0 1px 0 var(--kys-hi),
+    inset 0 0 0 1px var(--kys-line),
+    0 1px 0 var(--kys-lo);
+}
+.kys-deck-cap {
+  min-height: 34px;
+}
+.kys-deck-cap.is-square {
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+}
+:is(.kys-deck-cap, .kys-tray-switch):hover:enabled {
+  box-shadow:
+    inset 0 1px 0 var(--kys-hi),
+    inset 0 0 0 1px var(--kys-edge),
+    0 1px 0 var(--kys-lo);
+}
+:is(.kys-deck-cap, .kys-tray-switch)[aria-pressed='true'] {
+  background: var(--kys-desk);
+  box-shadow:
+    var(--kys-sink),
+    inset 0 0 0 1px var(--kys-edge);
+}
+.kys-deck-cap:disabled {
+  color: var(--kys-faint);
+}
+
+@media (min-width: 1024px) {
+  .kys-dock :is(a, button, input, [role='slider']):focus-visible {
+    outline: 2px solid var(--kys-guide-text);
+    outline-offset: 1px;
+  }
+  /* The search in the sequencer's pattern picker shows its focus round its whole box. */
+  .kys-dock .kys-patpick-search input:focus-visible {
+    outline: none;
+  }
+}
+
+.kys-deck-led {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1a1510;
+  box-shadow:
+    inset 0 1px 1px rgb(0 0 0 / 0.7),
+    0 0 0 1px rgb(0 0 0 / 0.35);
+}
+[aria-pressed='true'] > .kys-deck-led {
+  background: radial-gradient(circle at 40% 35%, #fff0cf, var(--kys-lamp) 60%);
+  box-shadow:
+    0 0 0 1px rgb(120 60 0 / 0.55),
+    0 0 8px color-mix(in srgb, var(--kys-lamp) 85%, transparent);
+}
+
+@media (min-width: 1024px) {
+  .kys-deck-hint {
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--kys-muted);
+  }
+  .kys-deck-wheels {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 14px;
+  }
+  /* Its wheels: a well, and a handle with a lit line across it. */
+  .kys-deck-wheels [role='slider'] {
+    width: 32px;
+    border-radius: 6px;
+  }
+  .kys-deck-wheels .kys-wheel-handle {
+    inset-inline: 3px;
+    height: 22px;
+    border-radius: 4px;
+    background: linear-gradient(
+      var(--kys-raised) calc(50% - 1px),
+      var(--kys-lamp) 0 calc(50% + 1px),
+      var(--kys-raised) 0
+    );
+    box-shadow:
+      inset 0 0 0 1px var(--kys-edge),
+      0 1px 3px rgb(0 0 0 / 0.5);
+  }
+  .kys-deck-wheels .kys-label {
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--kys-text);
+  }
+}
+
+.kys-deck-keys {
+  position: relative;
+  display: flex;
+  height: var(--kys-keys-h, 156px);
+  overflow: hidden;
+  border-radius: 3px 3px 6px 6px;
+  touch-action: none;
+  user-select: none;
+}
+.kys-deck-white,
+.kys-deck-black {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  font-family: var(--kys-face-value);
+  font-size: 12px;
+}
+.kys-deck-white {
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding-bottom: 8px;
+  border-right: 1px solid #8b9197;
+  border-radius: 0 0 4px 4px;
+  color: #4a5057;
+  background: #dfe3e6;
+}
+:root:not(.dark) .kys-deck-white {
+  border-color: #b6bbc0;
+  background: #fff;
+}
+.kys-deck-black {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  right: 0;
+  width: 62%;
+  height: 62%;
+  padding-bottom: 6px;
+  border-radius: 0 0 4px 4px;
+  color: #b9bec4;
+  background: #1a1d20;
+  box-shadow:
+    inset 0 -4px 0 #2b2f33,
+    0 2px 3px rgb(0 0 0 / 0.4);
+  translate: 50% 0;
+}
+
+@media (min-width: 1024px) {
+  .kys-framed .kys-dock :is(.kys-deck-white, .kys-deck-black).is-down {
+    color: var(--kys-accent-ink);
+    background: var(--kys-accent);
+    box-shadow: none;
+  }
+
+  .kys-deck-scope {
+    display: flex;
+    flex: 0 1 268px;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 180px;
+    padding: 10px 12px 12px;
+    text-align: left;
+  }
+  .kys-deck-scope:hover {
+    border-color: var(--kys-edge);
+  }
+  .kys-deck-screen {
+    position: relative;
+    display: block;
+    flex: 1 1 auto;
+    min-height: 60px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--kys-desk);
+    box-shadow: var(--kys-sink);
+  }
+  .kys-deck-grow {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    color: var(--kys-muted);
+  }
+  .kys-deck-harmonics {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 10px 12px 12px;
+  }
+
+  .kys-deck-fx-head {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    width: 200px;
+    padding: 10px 12px 12px;
+  }
+  .kys-deck-fx-units {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .kys-deck-bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    min-height: 60px;
+    padding: 7px 16px;
+    border-top: 1px solid var(--kys-line);
+    background: var(--kys-surface);
+    white-space: nowrap;
+  }
+  .kys-deck-patch {
+    position: relative;
+    flex: 0 1 268px;
+    min-width: 150px;
+  }
+  .kys-deck-patch .kys-title-pick.is-compact {
+    width: 100%;
+    height: 44px;
+    border-radius: 7px;
+    background: var(--kys-raised);
+  }
+  .kys-deck-patch .kys-title-pick.is-compact .kys-sound-title {
+    font-size: 15px;
+  }
+  /* What is said of the patch stands in the box under its name, which moves up for it. It is over the button, not in
+     it, so the button is named by the patch alone. */
+  .kys-deck-patch[data-marked] .kys-sound-title {
+    padding-bottom: 15px;
+  }
+  .kys-deck-marks {
+    position: absolute;
+    bottom: 5px;
+    left: 12px;
+    display: flex;
+    gap: 0;
+    max-width: calc(100% - 58px);
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--kys-muted);
+    pointer-events: none;
+  }
+  .kys-deck-marks > span + span::before {
+    content: '·';
+    margin: 0 5px;
+  }
+  .kys-tempo {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-family: var(--kys-face-value);
+    font-size: 15px;
+    color: var(--kys-accent-text);
+    background: var(--kys-desk);
+    box-shadow:
+      var(--kys-sink),
+      inset 0 0 0 1px var(--kys-line);
+  }
+  .kys-tempo:focus-within {
+    outline: 2px solid var(--kys-guide-text);
+    outline-offset: 1px;
+  }
+  .kys-tempo input {
+    width: 3ch;
+    text-align: right;
+    color: inherit;
+    background: none;
+    outline: none;
+  }
+  .kys-dock .kys-tempo input:focus-visible {
+    outline: none;
+  }
+  .kys-tempo > span {
+    font-size: 12px;
+  }
+  .kys-tempo[data-held] {
+    color: var(--kys-muted);
+  }
+  .kys-deck-switches,
+  .kys-deck-end {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .kys-deck-switches {
+    margin-left: 8px;
+  }
+  .kys-deck-end {
+    flex: 1 0 auto;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+  .kys-tray-switch {
+    gap: 9px;
+  }
+  .kys-deck-end .kys-layer {
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 7px;
+  }
+
+  /* The sound: the speaker, and the volume beside it. */
+  .kys-deck-mute {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: none;
+    height: 40px;
+    min-width: 36px;
+    padding: 0 8px;
+    border-radius: 7px;
+    color: var(--kys-muted);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .kys-deck-mute:hover {
+    background: var(--kys-raised);
+    color: var(--kys-text);
+  }
+  .kys-deck-mute[data-audio='error'] {
+    color: var(--kys-warn);
+  }
+  .kys-deck-end .kys-volume {
+    width: 100px;
+    margin-right: 10px;
+  }
+
+  /* -- The lesson's tab and strip ------------------------------------------- */
+
+  /* The tab stands on the deck's top edge, in the foot of the stage, in the panel's own colours with the lesson card's
+     bezel. Open, the strip it opens is the top of the deck, and the panel gives it its room. */
+  .kys-framed .kys-dock .kys-design {
+    flex: none;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .kys-framed .kys-dock .kys-design::before {
+    display: none;
+  }
+  .kys-framed .kys-dock .kys-design-tab {
+    position: absolute;
+    right: 26px;
+    bottom: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    height: 34px;
+    padding: 0 14px;
+    border: 3px solid var(--kys-desk);
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    font-family: var(--kys-face-mark);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--kys-text);
+    background: var(--kys-stage-hi);
+    box-shadow: 0 -8px 18px -10px var(--kys-shadow);
+  }
+  /* In the narrowest windows it stands at the deck's edge, clear of a panel at its smallest. */
+  @media (max-width: 1320px) {
+    .kys-framed .kys-dock .kys-design:not([data-open]) .kys-design-tab {
+      right: 10px;
+    }
+  }
+  /* The pointer near: it rises a little, as a drawer's handle invites a pull. Its foot stays on the deck. */
+  .kys-dock[data-near] .kys-design:not([data-open]) .kys-design-tab {
+    height: 38px;
+  }
+  .kys-framed .kys-dock .kys-design-body {
+    display: none;
+    padding: 9px 16px 10px;
+    border-top: 3px solid var(--kys-desk);
+    border-radius: 12px 12px 0 0;
+    background: linear-gradient(var(--kys-stage-hi), var(--kys-stage));
+  }
+  .kys-framed .kys-dock .kys-design[data-open] .kys-design-body {
+    display: block;
+  }
+  .kys-framed .kys-dock:has(> .kys-design[data-open]) {
+    border-top: 0;
+    background: linear-gradient(var(--kys-stage) 24px, transparent 24px), var(--kys-ground);
+  }
+  /* Up, the tab is the cross at the right of the strip's head. */
+  .kys-framed .kys-dock .kys-design[data-open] .kys-design-tab {
+    z-index: 2;
+    top: 8px;
+    right: 14px;
+    bottom: auto;
+    justify-content: center;
+    width: 34px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    box-shadow: none;
+  }
+  .kys-framed .kys-dock .kys-design[data-open] .kys-design-tab:hover {
+    background: rgb(var(--kys-wash) / 0.13);
+  }
+  .kys-framed .kys-dock .kys-design[data-open] .kys-design-tab-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  /* The strip's head on one line: its name, and what the area is for as far as there is room to say it. */
+  .kys-framed .kys-dock .kys-design-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 18px;
+  }
+  .kys-framed .kys-dock .kys-design-head {
+    min-height: 26px;
+    margin: 0 0 7px;
+    cursor: pointer;
+  }
+  .kys-framed .kys-dock .kys-design-aim {
+    margin: 0 44px 7px 0;
+    overflow: hidden;
+    font-size: 13px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--kys-text);
+  }
+  .kys-framed .kys-dock:has(.kys-panel-key) .kys-design-aim {
+    margin-right: 220px;
+  }
+  .kys-framed .kys-dock:has(> .kys-strip-tools[data-legend]) .kys-design-aim {
+    visibility: hidden;
+  }
+  .kys-framed .kys-dock .kys-design-row {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  /* What hangs in the stage's foot when the strip is down: the unplug key, and what the view that is on marks the panel
+     with. In the head, whose height it never changes. */
+  .kys-strip-tools {
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    right: 58px;
+    left: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    height: 28px;
+    pointer-events: none;
+  }
+  .kys-strip-tools > * {
+    pointer-events: auto;
+  }
+  .kys-strip-legend:empty {
+    display: none;
+  }
+  .kys-strip-legend {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .kys-framed .kys-strip-tools .kys-panel-under {
+    flex: none;
+    width: auto;
+    height: 24px;
+    margin: 0;
+  }
+  /* Low and with little shadow, so it stands clear of the steps' bars under it. */
+  .kys-framed .kys-strip-tools .kys-panel-under .kys-panel-key {
+    display: block;
+    position: static;
+    height: 24px;
+    border-radius: 6px;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent),
+      0 1px 2px rgb(0 0 0 / 0.25);
+  }
+  .kys-framed .kys-strip-legend > p {
+    overflow: hidden;
+    padding: 5px 10px;
+    border-radius: 7px;
+    line-height: 18px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background: var(--kys-surface);
+  }
+  .kys-framed .kys-strip-legend .kys-map-legend {
+    max-height: 28px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    background: var(--kys-surface);
+  }
+
+  /* The steps, in the panel's own print: filled as far as the panel has got, and outlined past it. */
+  .kys-framed .kys-dock .kys-chapters {
+    gap: 6px;
+  }
+  .kys-framed .kys-dock .kys-chapter {
+    flex: 1.5 1 0;
+  }
+  .kys-framed .kys-dock :is(.kys-chapter-start, .kys-chapter-end) {
+    flex: 0.7 1 0;
+    min-width: 116px;
+  }
+  .kys-framed .kys-dock .kys-chapter > button {
+    gap: 0;
+    padding: 0;
+    border-radius: 3px 3px 6px 6px;
+  }
+  .kys-framed .kys-dock .kys-chapter > button:hover {
+    background: rgb(var(--kys-wash) / 0.07);
+  }
+  .kys-framed .kys-dock .kys-chapter[data-state='now'] > button {
+    background: rgb(var(--kys-wash) / 0.13);
+  }
+  .kys-framed .kys-dock .kys-chapter > button:focus-visible {
+    outline-color: var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter .kys-chapter-track {
+    height: 5px;
+    border-radius: 3px;
+    background: var(--kys-text);
+    box-shadow: none;
+  }
+  .kys-framed .kys-dock .kys-chapter[data-state='todo'] .kys-chapter-track {
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter > button:is(:hover, :focus-visible) .kys-chapter-track {
+    background: var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter-label {
+    display: grid;
+    grid-template: 'num area' auto 'num name' auto / 24px minmax(0, 1fr);
+    align-items: center;
+    gap: 0 9px;
+    padding: 6px 8px 5px;
+    color: var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter-area {
+    display: contents;
+  }
+  .kys-framed .kys-dock .kys-chapter-num {
+    grid-area: num;
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+    font-weight: 700;
+    /* Quiet ink, 4.5:1 on every face: a module's colour, and the faint ink, are held to 3:1. */
+    color: var(--kys-muted);
+    background: none;
+    box-shadow: inset 0 0 0 1.5px var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter[data-state='now'] .kys-chapter-num {
+    color: var(--kys-stage-hi);
+    background: var(--kys-text);
+  }
+  .kys-framed
+    .kys-dock
+    .kys-chapter[data-state='done']
+    .kys-chapter-digit:has(+ .kys-chapter-tick) {
+    display: none;
+  }
+  .kys-framed .kys-dock .kys-chapter[data-state='done'] .kys-chapter-tick {
+    display: block;
+    color: var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter-done {
+    display: none;
+  }
+  .kys-framed .kys-dock .kys-chapter-flag {
+    display: block;
+    grid-area: num;
+    width: 24px;
+    height: 24px;
+    padding: 5px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1.5px var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter[data-state='now'] .kys-chapter-flag {
+    color: var(--kys-stage-hi);
+    background: var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter-module {
+    grid-area: area;
+    font-family: var(--kys-face-print);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter .kys-chapter-name {
+    grid-area: name;
+    font-size: 13px;
+    line-height: 17px;
+    color: var(--kys-text);
+  }
+  .kys-framed .kys-dock .kys-chapter[data-state='now'] .kys-chapter-name {
+    font-weight: 600;
+  }
+  @media (max-width: 1759px) {
+    .kys-framed .kys-dock .kys-design-more {
+      display: none;
+    }
+  }
+
+  /* -- Less room ------------------------------------------------------------- */
+
+  @media (max-height: 820px) {
+    .kys-framed .kys-dock .kys-design-body {
+      padding-block: 6px 7px;
+    }
+    .kys-framed .kys-dock .kys-design[data-open] .kys-design-tab {
+      top: 4px;
+    }
+    .kys-strip-tools {
+      top: 6px;
+    }
+    .kys-framed .kys-dock :is(.kys-design-head, .kys-design-aim) {
+      margin-bottom: 4px;
+    }
+    .kys-framed .kys-dock .kys-chapter-label {
+      padding-block: 4px 3px;
+    }
+    .kys-card-head {
+      padding-block: 9px 8px;
+    }
+    .kys-card-title {
+      margin-top: 3px;
+      font-size: 17px;
+      text-wrap: wrap;
+    }
+    .kys-card-body {
+      padding-block: 10px 12px;
+    }
+    .kys-card-foot {
+      padding-block: 7px;
+    }
+    .kys-framed {
+      --kys-keys-h: 116px;
+      --kys-tour-lift: 58px;
+    }
+    .kys-deck-tray {
+      padding-block: 10px;
+    }
+    .kys-deck-octave,
+    .kys-deck-wheels {
+      padding-block: 7px;
+    }
+    .kys-deck-octave {
+      gap: 4px;
+    }
+    .kys-deck-hint {
+      display: none;
+    }
+    .kys-deck-wheels [role='slider'] {
+      height: 72px;
+    }
+    .kys-deck-bar {
+      min-height: 56px;
+      padding-block: 5px;
+    }
+  }
+  @media (max-width: 1320px) {
+    .kys-deck-bar {
+      gap: 8px;
+    }
+    .kys-deck-end .kys-layer {
+      padding: 0 9px;
+    }
+    .kys-deck-end .kys-volume {
+      width: 76px;
+    }
+    .kys-tray-switch {
+      gap: 7px;
+      padding: 0 11px;
+    }
+  }
+  @media (max-width: 1180px) {
+    .kys-framed {
+      --kys-card-gap: 12px;
+    }
+    .kys-framed
+      .kys-player-stage:not([data-left], [data-right]):has(.kys-card:not([data-detached])) {
+      padding-inline: 12px;
+    }
+    .kys-deck-bar {
+      gap: 6px;
+      padding-inline: 10px;
+    }
+    .kys-deck-switches {
+      gap: 5px;
+      margin-left: 2px;
+    }
+    /* Its arrow alone, with its name in its tip: the bar has no room for the words beside the volume. */
+    .kys-deck-end .kys-restore > span {
+      display: none;
+    }
+    .kys-deck-end .kys-volume {
+      width: 60px;
+    }
+    .kys-tray-switch {
+      padding: 0 8px;
+      font-size: 13px;
+    }
+    .kys-deck-tray,
+    .kys-deck-tray-keys,
+    .kys-deck-row {
+      gap: 10px;
+    }
+    .kys-deck-tray {
+      padding-inline: 10px;
+    }
+    .kys-deck-octave {
+      width: 168px;
+      padding-inline: 9px;
+    }
+    .kys-deck-wheels {
+      padding-inline: 9px;
+    }
+    .kys-deck-scope {
+      flex-basis: 200px;
+    }
+  }
+}

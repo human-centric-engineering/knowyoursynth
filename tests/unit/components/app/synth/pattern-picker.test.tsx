@@ -166,8 +166,11 @@ const sectionNames = () =>
     .map((r) => r.getAttribute('aria-label'));
 const names = (section: string) =>
   within(within(dialog()).getByRole('list', { name: section }))
-    .getAllByRole('button')
-    .map((b) => b.querySelector('.kys-patpick-row-name')?.textContent);
+    .getAllByRole('listitem')
+    .map(
+      (li) =>
+        `${within(li).getByRole('button').textContent}${within(li).queryByText('Default') ? ' (Default)' : ''}`
+    );
 const search = (text: string) =>
   fireEvent.change(screen.getByRole('searchbox', { name: 'Search the patterns' }), {
     target: { value: text },
@@ -223,7 +226,7 @@ describe('the pattern picker (the sequencer’s Pattern readout)', () => {
     render(<Picker />);
     // an empty section is not drawn
     expect(sectionNames()).toEqual(['Fat bass’s patterns', 'Lead line', 'Held', 'Chord stabs']);
-    expect(names('Fat bass’s patterns')).toEqual(['Fat riffDefault', 'Octave walk']);
+    expect(names('Fat bass’s patterns')).toEqual(['Fat riff (Default)', 'Octave walk']);
     expect(within(dialog()).getByText(/Heard: bright, fast attack → lead line/)).toBeTruthy();
     // a pattern that needs more voices than the patch says so, and a row's reason is its tooltip
     expect(within(dialog()).getByText(/needs more voices/)).toBeTruthy();
@@ -373,7 +376,7 @@ describe('the pattern picker (the sequencer’s Pattern readout)', () => {
     );
     // The sound's own are real and listed; under them, placeholders where the sections will be.
     expect(sectionNames()).toEqual(['Fat bass’s patterns']);
-    expect(names('Fat bass’s patterns')).toEqual(['Fat riffDefault', 'Octave walk']);
+    expect(names('Fat bass’s patterns')).toEqual(['Fat riff (Default)', 'Octave walk']);
     const placeholder = dialog().querySelector('.kys-patfind');
     expect(placeholder).not.toBeNull();
     expect(placeholder?.querySelectorAll('.kys-patfind-row').length).toBeGreaterThan(0);

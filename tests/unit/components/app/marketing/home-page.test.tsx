@@ -1,35 +1,34 @@
 // @vitest-environment happy-dom
 
 /**
- * `/`: the home page (`f-front-door` t-63). The catalogue read is a fake, and so is the panel drawing: what the page
- * makes of them (the first synth's play link and panel, the synth list, the fallbacks) is the subject. The route file
+ * `/`: the home page (`f-front-door` t-63, redrawn in `f-site-look` t-467). The catalogue read is a fake: what the page
+ * makes of it (the synths and patches to choose from, the row of panels, the fallbacks) is the subject. The route file
  * is a shim, so it is imported here to prove it serves this module.
  *
  * A guest while try-me is on gets §7's version (`f-try-me` t-405): the cases under "try-me" give the scope
  * `GUEST_PREVIEW` and check what the page passes to the hero and which sections it shows.
  *
- * @see components/app/marketing/home-page.tsx · components/app/marketing/hero-panel.tsx
+ * @see components/app/marketing/home-page.tsx · components/app/marketing/home-hero.tsx
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 
 // Hoisted, so the same fakes survive the module reset before each case.
-const { listSynths, listCatalogue, listServedPatches, panelSvg, waitlistOn, siteWaitlistForm } =
-  vi.hoisted(() => ({
+const { listSynths, listCatalogue, listServedPatches, waitlistOn, siteWaitlistForm } = vi.hoisted(
+  () => ({
     listSynths: vi.fn(),
     listCatalogue: vi.fn(),
     listServedPatches: vi.fn(),
-    panelSvg: vi.fn(),
     waitlistOn: vi.fn(),
     siteWaitlistForm: vi.fn(),
-  }));
+  })
+);
 vi.mock('@/lib/app/catalogue/read', () => ({
   listSynths,
   listCatalogue,
   listServedPatches,
   isPlayable: (entry: object) => !('comingSoon' in entry),
 }));
-vi.mock('@/components/app/sharing/panel-svg', () => ({ panelSvg }));
 // The form reads the database: a stand-in marks where it is mounted, and null is no form to show (none, the list
 // unreadable or closed: `siteWaitlistForm`'s own tests). It names the synth it was asked to choose.
 vi.mock('@/components/app/marketing/site-waitlist', () => ({ siteWaitlistForm }));
@@ -60,12 +59,12 @@ const synth = (over: Partial<CatalogueSynth>): CatalogueSynth => ({
 beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(getCatalogueScope).mockReset().mockResolvedValue({ preview: false });
+  // happy-dom loads no image and calls every one complete: still loading, as a browser has it on first paint
+  vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false);
   waitlistOn.mockReturnValue(true);
   siteWaitlistForm.mockImplementation(async (next?: string) =>
     waitlistOn() ? <form aria-label="Waitlist form" data-next={next ?? ''} /> : null
   );
-  // `drawHeroPanel` keeps what it drew for the life of the module: a fresh module per case, so no case sees another's.
-  vi.resetModules();
   listSynths.mockResolvedValue([
     synth({}),
     synth({
@@ -76,16 +75,17 @@ beforeEach(() => {
       heritage: 'Roland, 1978',
     }),
   ]);
-  panelSvg.mockReturnValue({
-    svg: '<svg data-testid="panel-svg"></svg>',
-    width: 1200,
-    height: 400,
+  listServedPatches.mockResolvedValue({
+    'model-d': Array.from({ length: 10 }, (_, i) => ({
+      slug: `patch-${i}`,
+      name: `Patch ${i}`,
+      category: 'bass',
+    })),
   });
 });
 
 async function renderPage(searchParams: Record<string, string | string[] | undefined> = {}) {
-  const { default: Page } = await import('@/components/app/marketing/home-page');
-  return render(await Page({ searchParams: Promise.resolve(searchParams) }));
+  return render(await HomePage({ searchParams: Promise.resolve(searchParams) }));
 }
 
 describe('home page', () => {
@@ -101,46 +101,63 @@ describe('home page', () => {
     expect(metadata.openGraph?.description).toBe(metadata.description);
   });
 
-  it('leads with the heading and a play link to the first listed synth', async () => {
+  it('leads with the heading, and offers every synth with the first of its patches', async () => {
     await renderPage();
     expect(
       screen.getByRole('heading', { level: 1, name: 'Get to know your synth.' })
     ).toBeInTheDocument();
-    const play = screen.getAllByRole('link', { name: 'Play the Model D' });
-    // the hero's and the closing section's
-    expect(play).toHaveLength(2);
-    for (const link of play) expect(link).toHaveAttribute('href', '/synths/model-d');
-    expect(screen.getByRole('link', { name: 'See all the synths' })).toHaveAttribute(
+    expect(screen.getByRole('combobox', { name: 'Synth' })).toHaveTextContent('Model D');
+    const rack = within(screen.getByRole('list', { name: 'Patches on the Model D' }));
+    // a few, not the whole library, which the synth's own page has
+    expect(rack.getAllByRole('button').map((b) => b.textContent)).toEqual(
+      Array.from({ length: 8 }, (_, i) => `Patch ${i}`)
+    );
+    await userEvent.setup().click(rack.getByRole('button', { name: 'Patch 3' }));
+    expect(screen.getByRole('link', { name: 'Open the Model D' })).toHaveAttribute(
       'href',
-      '#synths'
+      '/synths/model-d?sound=patch-3'
+    );
+    // the closing section's
+    expect(screen.getByRole('link', { name: 'Play the Model D' })).toHaveAttribute(
+      'href',
+      '/synths/model-d'
     );
   });
 
-  it("draws the first synth's panel in its catalogue design", async () => {
-    listSynths.mockResolvedValue([synth({ design: 'faithful' })]);
-    await renderPage();
-    expect(panelSvg).toHaveBeenCalledWith(
-      expect.objectContaining({
-        def: expect.objectContaining({ id: 'model-d' }),
-        design: 'faithful',
-      })
-    );
-    expect(screen.getByRole('img', { name: 'The Model D panel' })).toBeInTheDocument();
-    expect(screen.getByTestId('panel-svg')).toBeInTheDocument();
+  it('asks for the panel’s picture first and the row’s only as they are scrolled to, each holding its place', async () => {
+    const { container } = await renderPage();
+    const pictures = [...container.querySelectorAll('img')];
+    expect(pictures[0]).toHaveAttribute('src', '/synths/model-d/panel.png?sound=patch-0');
+    expect(pictures[0]).toHaveAttribute('fetchpriority', 'high');
+    expect(pictures[0]).not.toHaveAttribute('loading', 'lazy');
+    expect(pictures.length).toBe(3);
+    for (const picture of pictures.slice(1)) expect(picture).toHaveAttribute('loading', 'lazy');
+    for (const picture of pictures) {
+      expect(Number(picture.getAttribute('width'))).toBeGreaterThan(0);
+      expect(Number(picture.getAttribute('height'))).toBeGreaterThan(0);
+    }
   });
 
-  it('lists every synth from the catalogue with its maker, year and heritage, each linking to its page', async () => {
+  it('shows the first dozen synths, each with its maker and year and leading to its page, and the way to the rest', async () => {
+    listSynths.mockResolvedValue([
+      synth({}),
+      synth({ id: 'jupiter-4', name: 'Jupiter-4', maker: 'Roland', year: 1978 }),
+      ...Array.from({ length: 20 }, (_, i) => synth({ id: `more-${i}`, name: `More ${i}` })),
+    ]);
     await renderPage();
-    const list = within(
-      screen.getByRole('heading', { name: 'The synths, panel by panel' }).parentElement!
+    const section = within(
+      screen.getByRole('heading', { name: 'The synths, panel by panel' }).closest('section')!
     );
-    const rows = list.getAllByRole('listitem');
-    expect(rows).toHaveLength(2);
+    const rows = section.getAllByRole('listitem');
+    expect(rows).toHaveLength(12);
     expect(within(rows[1]).getByRole('link')).toHaveAttribute('href', '/synths/jupiter-4');
     expect(rows[1]).toHaveTextContent('Jupiter-4');
-    expect(rows[1]).toHaveTextContent('Roland');
-    expect(rows[1]).toHaveTextContent('1978');
-    expect(rows[0]).toHaveTextContent('Modelled on the 1970 Minimoog Model D');
+    expect(rows[1]).toHaveTextContent('Roland, 1978');
+    expect(section.queryByText('Coming soon')).not.toBeInTheDocument();
+    expect(section.getByRole('link', { name: 'See every synth' })).toHaveAttribute(
+      'href',
+      '/synths'
+    );
   });
 
   it('falls back to opening the synths, with no panel, when nothing is listed', async () => {
@@ -153,32 +170,12 @@ describe('home page', () => {
     expect(screen.queryByRole('link', { name: /^Play the/ })).not.toBeInTheDocument();
   });
 
-  it('shows the page without the picture when the panel cannot be drawn', async () => {
-    listSynths.mockResolvedValue([synth({})]);
-    panelSvg.mockImplementation(() => {
-      throw new Error('renderer missing');
-    });
-    await renderPage();
-    expect(screen.queryByRole('img')).not.toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: 'Play the Model D' })[0]).toBeInTheDocument();
-  });
-
   it('quotes no counts', async () => {
     const { container } = await renderPage();
-    // Outside the catalogue's own rows (names such as Jupiter-4, and years), the page has no figures at all.
-    container.querySelectorAll('li').forEach((row) => row.remove());
+    // Outside the catalogue's own rows (names such as Jupiter-4, and years) and the names of the keys (C3), the page has
+    // no figures at all.
+    container.querySelectorAll('li, [role="combobox"], .kys-piano').forEach((row) => row.remove());
     expect(container.textContent).not.toMatch(/\d/);
-  });
-
-  it('tries the drawing again on the next visit after one fails', async () => {
-    listSynths.mockResolvedValue([synth({})]);
-    panelSvg.mockImplementationOnce(() => {
-      throw new Error('renderer missing');
-    });
-    await renderPage();
-    expect(screen.queryByRole('img')).not.toBeInTheDocument();
-    await renderPage();
-    expect(screen.getByRole('img', { name: 'The Model D panel' })).toBeInTheDocument();
   });
 });
 
@@ -238,8 +235,8 @@ describe('home page, try-me (a guest while try-me is on)', () => {
       within(rack)
         .getAllByRole('button')
         .map((b) => b.textContent)
-    ).toEqual(['Fat bassbass']);
-    expect(screen.getByRole('link', { name: 'Play this patch' })).toHaveAttribute(
+    ).toEqual(['Fat bass']);
+    expect(screen.getByRole('link', { name: 'Open the Model D' })).toHaveAttribute(
       'href',
       '/synths/model-d?sound=fat-bass'
     );
@@ -321,11 +318,22 @@ describe('home page, try-me (a guest while try-me is on)', () => {
     expect(screen.queryByText(ask)).not.toBeInTheDocument();
   });
 
+  it('marks the synths that are coming soon in the row, after the live ones', async () => {
+    await renderPage();
+    const section = within(
+      screen.getByRole('heading', { name: /^Live now, and what/ }).closest('section')!
+    );
+    expect(section.getAllByRole('listitem').map((li) => li.textContent)).toEqual([
+      'Model DBehringer, 2018',
+      'Poly DBehringer, 2019',
+      'Jupiter-4Coming soonBehringer, 1978',
+    ]);
+  });
+
   it('serves today’s page when try-me is off or the viewer is signed in', async () => {
     vi.mocked(getCatalogueScope).mockResolvedValue({ preview: false });
     await renderPage();
     expect(screen.getByRole('heading', { name: 'The synths, panel by panel' })).toBeInTheDocument();
-    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
     expect(listCatalogue).not.toHaveBeenCalled();
     // the waitlist form, where `joinPath` sends the login page, About and Contact, for every reader
     expect(screen.getByRole('heading', { name: 'Join the waitlist' })).toHaveAttribute(

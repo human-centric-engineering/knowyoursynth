@@ -2,7 +2,8 @@
 
 /**
  * The synth page's settings (`f-my-sounds` s3): hover help (`kys.tips`), the sound map's two toggles (`dim`, `heat`),
- * the harmonics strip (`harm`), the effects rack (`fx`) and how the synth picker lists synths (`picker`, t-329).
+ * the harmonics strip (`harm`), the effects rack (`fx`), how the synth picker lists synths (`picker`, t-329), less
+ * movement (`lessMovement`) and playing from the computer keyboard (`computerKeys`, both t-478).
  * From browser storage, as always, and signed in, from the account as well (`/api/v1/me/settings`). How the two
  * agree, and how often the account is written, is in `account-storage.ts`.
  */
@@ -21,10 +22,12 @@ import {
 } from '@/lib/app/sounds/preference-data';
 import {
   STORAGE_KEYS,
+  followStored,
   readStored,
   useStoredPref,
   writeStored,
 } from '@/components/app/synth/storage';
+import { useMarkLessMovement } from '@/components/app/ui/less-movement';
 import {
   settingsPath,
   skewOf,
@@ -42,6 +45,8 @@ const SCHEMAS = {
   harm: BoolSchema,
   fx: FxSchema,
   picker: StoredPickerPrefsSchema,
+  lessMovement: BoolSchema,
+  computerKeys: BoolSchema,
 } satisfies Record<SettingKey, z.ZodType>;
 const SettingsBySchema = z.string().nullable();
 const SettingsAtSchema = z.number();
@@ -65,6 +70,8 @@ const DEFAULTS: { [K in SettingKey]: SettingValue<K> } = {
   fx: normalizeFx(null),
   // The site's choices, untouched.
   picker: {},
+  lessMovement: false,
+  computerKeys: true,
 };
 
 /** A setting the browser has stored, or `undefined` when it has none (a default is not a value to fill with). */
@@ -83,6 +90,15 @@ function patchOf<K extends SettingKey>(key: K, value: SettingValue<K>): Settings
   return Object.assign({}, { [key]: value });
 }
 
+/** The settings a change in another tab is taken from. */
+const FOLLOWED = SETTING_KEYS.filter((key) => key !== 'fx');
+
+function without(patch: SettingsPatch, key: SettingKey): SettingsPatch {
+  const left = { ...patch };
+  delete left[key];
+  return left;
+}
+
 /**
  * The page's settings: from browser storage, as always, and signed in (`userId`), from the account once it answers.
  * Each setter writes the browser as before and, signed in, queues the change for the account.
@@ -96,6 +112,16 @@ export function useSettings(userId: string | null): PageSettings {
     harm: useStoredPref(STORAGE_KEYS.harm, SCHEMAS.harm, DEFAULTS.harm),
     fx: useStoredPref<RackFx>(STORAGE_KEYS.fx, SCHEMAS.fx, DEFAULTS.fx),
     picker: useStoredPref<PickerPrefs>(STORAGE_KEYS.picker, SCHEMAS.picker, DEFAULTS.picker),
+    lessMovement: useStoredPref(
+      STORAGE_KEYS.lessMovement,
+      SCHEMAS.lessMovement,
+      DEFAULTS.lessMovement
+    ),
+    computerKeys: useStoredPref(
+      STORAGE_KEYS.computerKeys,
+      SCHEMAS.computerKeys,
+      DEFAULTS.computerKeys
+    ),
   };
   // The browser's stored settings are read in an effect after mount (declared above this one, so read before it runs).
   const [hydrated, setHydrated] = useState(false);
@@ -127,7 +153,7 @@ export function useSettings(userId: string | null): PageSettings {
         .catch((err: unknown) => warnAccount('keep the settings in the account', err));
     }
   );
-  const { queue } = writer;
+  const { queue, amend } = writer;
 
   useEffect(() => {
     setAccount(null);
@@ -189,6 +215,30 @@ export function useSettings(userId: string | null): PageSettings {
     };
   }, [userId, queue]);
 
+  // Changed in another tab (the settings page's, or another player's): signed in, the account's copy here is what shows,
+  // so it takes the change as well. That tab sends it to the account, so one of this tab's own still waiting to go is
+  // dropped: it is the older of the two. Not the effects rack, which each patch turns as it is chosen: a patch opened in
+  // one tab is not the other's business.
+  useEffect(() => {
+    if (!userId) return undefined;
+    const undo = FOLLOWED.map((key) =>
+      followStored(STORAGE_KEYS[key], () => {
+        const by = SettingsBySchema.safeParse(readStored(STORAGE_KEYS.settingsBy));
+        // someone else has signed in there: theirs
+        if (by.success && by.data !== null && by.data !== userId) return;
+        const value = storedSetting(key);
+        if (value === undefined) return;
+        setAccount((a) => a && Object.assign({}, a, { [key]: value }));
+        early.current = without(early.current, key);
+        amend((w) => {
+          const left = without(w, key);
+          return Object.keys(left).length > 0 ? left : null;
+        });
+      })
+    );
+    return () => undo.forEach((u) => u());
+  }, [userId, amend]);
+
   // Signed in, a change is the account's too. The browser's settings are marked as this user's only once the account
   // has answered: until then they can still be another user's, which that answer has to see.
   const toAccount = useCallback(
@@ -218,6 +268,8 @@ export function useSettings(userId: string | null): PageSettings {
       harm: (v) => change('harm', v),
       fx: (v) => change('fx', v),
       picker: (v) => change('picker', v),
+      lessMovement: (v) => change('lessMovement', v),
+      computerKeys: (v) => change('computerKeys', v),
     }),
     [change]
   );
@@ -228,6 +280,8 @@ export function useSettings(userId: string | null): PageSettings {
     acct?.[key] ?? browser[key][0],
     setters[key],
   ];
+  const lessMovement = setting('lessMovement');
+  useMarkLessMovement(lessMovement[0], hydrated);
   return {
     tips: setting('tips'),
     dim: setting('dim'),
@@ -235,6 +289,8 @@ export function useSettings(userId: string | null): PageSettings {
     harm: setting('harm'),
     fx: setting('fx'),
     picker: setting('picker'),
+    lessMovement,
+    computerKeys: setting('computerKeys'),
     settled: hydrated && (!signedIn || readFor === userId),
   };
 }

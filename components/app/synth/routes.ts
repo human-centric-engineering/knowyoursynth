@@ -59,14 +59,17 @@ export function synthAboutHref(instrumentId: string): string {
   return `/synths/about/${encodeURIComponent(instrumentId)}`;
 }
 
-/** A synth's panel as a small picture, for its row in the synth picker (`f-synth-picker` t-328). */
-export function synthThumbnailHref(id: string): string {
-  return `/synths/${encodeURIComponent(id)}/thumbnail.png`;
+/**
+ * A synth's panel as a small picture: for its row in the synth picker (`f-synth-picker` t-328), or for its card at
+ * `/synths` (`card`, `f-choose-a-synth` t-464).
+ */
+export function synthThumbnailHref(id: string, size: 'row' | 'card' = 'row'): string {
+  return `/synths/${encodeURIComponent(id)}/thumbnail.png${size === 'card' ? '?size=card' : ''}`;
 }
 
 /**
  * A synth's panel as a large picture (`f-try-me` t-405): at its starting values, or at one of its library sounds the
- * viewer is served. The try-me home page's hero.
+ * viewer is served. The home page's hero.
  */
 export function synthPanelPictureHref(id: string, sound?: string): string {
   const q = sound ? `?sound=${encodeURIComponent(sound)}` : '';

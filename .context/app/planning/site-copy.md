@@ -81,8 +81,10 @@ through its sounds one step at a time. Free to use.
 
 - `{first synth}` is the first listed synth by name (the Model D today), linking to
   `/synths/{id}`. A signed-out visitor can play it, so the hero goes straight there, not to sign-up.
-- "See all the synths" jumps to the synth list on the same page (below).
-- Beside or under the hero: that synth's panel, drawn by the app itself (`panel-image.ts`, the
+- **Since `f-site-look` t-467** the hero is §7's for everyone: a synth and a patch are chosen under the panel, then
+  **Play this patch** or **Open the {name}**. "Play the {first synth}" stays in the closing section, and "See all the
+  synths" is the button **See every synth**, to `/synths`.
+- Under the heading: that synth's panel, drawn by the app itself (`panel-image.ts`, the
   social card's renderer), in its catalogue design. No stock photo, no illustration of a keyboard.
 
 ### The synths
@@ -93,9 +95,9 @@ through its sounds one step at a time. Free to use.
 > still in the shops. Each one is laid out like the hardware, with the same controls in the same
 > places. More are added as they are ready.
 
-Then the list: every listed synth's name, maker and year, each linking to its page, in the
-catalogue's order. The heritage line from the catalogue goes under each name ("Modelled on the 1970
-Minimoog Model D"). Nothing is written by hand here; it is the `Synth` table.
+Then a row of the first dozen: each synth's panel, name, maker and year, linking to its page, in the
+catalogue's order. The rest, with the heritage lines, are at `/synths` (`f-site-look` t-467). Nothing is
+written by hand here; it is the `Synth` table.
 
 > Don't see yours? [Tell us which one](/contact).
 
@@ -332,7 +334,7 @@ meets the house style and t-63 leaves it alone.
 
 | File                                                    | Current text                                                                                                                                                                                                        | New text                                                                                                                                                                                                                          |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `components/app/synth/reopen-synth.tsx:37`              | No synths are listed yet.                                                                                                                                                                                           | No synths are listed at the moment.                                                                                                                                                                                               |
+| `components/app/choose/choose-synth.tsx` (`/synths`)    | No synths are listed yet.                                                                                                                                                                                           | No synths are listed at the moment.                                                                                                                                                                                               |
 | `components/app/synth/synth-page.tsx:1428`              | This synth has no sounds yet.                                                                                                                                                                                       | There are no library sounds for the {name} yet, so there's no lesson to show. The panel still plays.                                                                                                                              |
 | `components/app/synth/library.tsx:171`                  | No sounds match. Clear the search[, pick another category], or ask the tutor to design one.                                                                                                                         | No library sound matches that. Clear the search[, pick another category], or ask the tutor to design one.                                                                                                                         |
 | `components/app/synth/library.tsx:183`                  | No sounds match. Clear the search or pick another category.                                                                                                                                                         | No library sound matches that. Clear the search or pick another category.                                                                                                                                                         |
@@ -342,9 +344,9 @@ meets the house style and t-63 leaves it alone.
 | `components/app/synth/sound-map.tsx:284`                | No one or two controls bring it in. It may need a patch cable, or several things changed at once.                                                                                                                   | Keep.                                                                                                                                                                                                                             |
 | `components/app/tutor/tutor-panel.tsx:74` (signed out)  | The tutor explains the sound on the panel, suggests changes you can apply and undo, and designs new sounds with a lesson. Sign in to ask it.                                                                        | The tutor explains the sound on the panel, suggests changes you can apply and undo, and designs new sounds with a lesson. [Sign in] to ask it. It's free, with a daily allowance.                                                 |
 | `components/app/tutor/tutor-panel.tsx:163` (no turns)   | Ask about the sound on the panel, or describe a sound and the tutor builds it on the {name} with a step-by-step lesson. Every change can be undone. Treat what it suggests as a starting point and trust your ears. | Ask about the sound on the panel, or describe one and the tutor builds it on the {name} with a step-by-step lesson. You choose whether to apply each change, and every change can be undone. It can be wrong, so trust your ears. |
-| `components/app/dashboard/my-sounds-card.tsx:37`        | None yet. Open a synth from Synths and press Save, or Save a copy of a library sound.                                                                                                                               | You haven't saved a sound yet. Open a [synth], get it sounding the way you like and press **Save**. Or save a copy of a library sound and change it from there.                                                                   |
-| `components/app/dashboard/lessons-card.tsx:63`          | None yet. Open a sound in a synth's library and press Build it step by step.                                                                                                                                        | No lessons started yet. Open a sound in a synth's library and press **Build it step by step**. How far you got is kept here.                                                                                                      |
-| `components/app/dashboard/favourites-card.tsx:41`       | None yet. Press the star beside a synth's name, or beside a sound in its library.                                                                                                                                   | No favourites yet. Press the star beside a synth's name, or beside a sound in its library, and it will show up here.                                                                                                              |
+| `components/app/dashboard/my-synths.tsx` (patches)      | None yet. Open a synth from Synths and press Save, or Save a copy of a library sound.                                                                                                                               | You haven't saved a sound yet. Open a [synth], get it sounding the way you like and press **Save**. Or save a copy of a library sound and change it from there.                                                                   |
+| `components/app/dashboard/my-synths.tsx` (lessons)      | None yet. Open a sound in a synth's library and press Build it step by step.                                                                                                                                        | No lessons started yet. Open a sound in a synth's library and press **Build it step by step**. How far you got is kept here.                                                                                                      |
+| `components/app/dashboard/my-synths.tsx` (favourites)   | None yet. Press the star beside a synth's name, or beside a sound in its library.                                                                                                                                   | No favourites yet. Press the star beside a synth's name, or beside a sound in its library, and it will show up here.                                                                                                              |
 | `components/app/account/synth-lists.tsx:21` (owned)     | None yet. Search above and choose “I own it”.                                                                                                                                                                       | Keep.                                                                                                                                                                                                                             |
 | `components/app/account/synth-lists.tsx:22` (wishlist)  | None yet. Search above and choose “I want it”.                                                                                                                                                                      | Keep.                                                                                                                                                                                                                             |
 | `components/app/account/instrument-picker.tsx:122`      | No synth in the databank matches that.                                                                                                                                                                              | No synth in the databank matches that. Try the maker's name, or part of the model name.                                                                                                                                           |
@@ -372,15 +374,11 @@ inventing a second look for the marketing pages.
 - **The instrument is the image.** The home hero shows a real panel, rendered by the app, in the
   synth's catalogue design. Nothing else on the marketing pages is a picture: no stock photography,
   no illustrated keyboards, no gradient blobs.
-- **Type from the frame.** Michroma for the wordmark only, Instrument Sans for text, JetBrains Mono
-  for figures (years, values). Section labels in the panel's `kys-label` style, so headings read
-  like the legends printed on a faceplate. The marketing pages import the `(panel)` faces' CSS
-  (`frame.md`, "The faces").
+- **Type from the frame** (`frame.md`, "The faces"): Archivo for headings, Instrument Sans for text, Michroma for the
+  wordmark.
 - **Colour from `--kys-*`.** The ground and surface roles, with the accent kept for links and the
   one primary button per screen. Light and dark both, through Sunrise's toggle.
-- **The synth list reads like a rack**, not a grid of cards: one line per synth, name, maker, year
-  and heritage, with the year in the mono face, so the whole list scans as a
-  reference, however long it grows.
+- **The synths are a row of panels** (`f-site-look` t-467), a dozen of them, with `/synths` for the rest.
 - **Motion is minimal.** At most a single staggered reveal on the home page, off under
   `prefers-reduced-motion`. Nothing animates on scroll.
 - **One primary action per screen**: play a synth. Sign-up is a link, not a banner.
@@ -467,22 +465,26 @@ Its anchor is `#waitlist`, so the guest prompts and other pages can link to it.
 
 ## 8. A Coming Soon synth's page — `/synths/{id}`
 
-What a guest sees at a Coming Soon synth's address (`components/app/synth/coming-soon.tsx`). The
-page exists without the form today. t-404 adds the form.
+What a guest sees at a Coming Soon synth's address (`components/app/synth/coming-soon.tsx`, redrawn in
+`f-choose-a-synth` t-465).
 
 **Meta title:** {name} — coming soon
 **Meta description:** The {maker} {name} isn't live on Know Your Synth yet. Join the waitlist to hear
 when it is.
 
-> _Coming soon_
+> # {name}
 >
-> # {maker} {name}
->
-> {year}
+> {maker}, {year} · _Coming soon_
 >
 > [its panel picture]
 >
+> ## What to expect
+>
 > {summary}
+>
+> [What it is, Kind, Controls, Patching, Sequencer: those it has]
+>
+> [Read about it in the databank]
 >
 > ## Want to play it before it goes live?
 >
@@ -492,7 +494,9 @@ when it is.
 >
 > [the waitlist form, §15, with this synth chosen as the next synth]
 >
-> [Play a synth that's live now](/synths)
+> ## Play one now
+>
+> [up to four synths that play now] · [See every synth](/synths)
 
 Without a form (no waitlist config), the section is replaced by "A new synth family goes live every
 few days." as today.
@@ -756,7 +760,7 @@ These follow §6 and `frame.md`. The preview adds pages, in the same look.
   Pricing, Apps and a Coming Soon page. On the home page the primary action stays **Play this
   patch**, and the form's button uses the secondary style.
 - **Pricing has no price table.** No tier cards, no greyed-out prices, no "$—". It is a short text
-  column at About's width, with the form.
+  beside the form, in the layout About has.
 - **Apps has no device mockups and no store badges.** The page shows nothing that suggests the apps
   are out.
   The App Store and Google Play badges come with their owners' rules, and wait until the apps are

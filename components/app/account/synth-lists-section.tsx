@@ -1,5 +1,5 @@
 import { SynthLists } from '@/components/app/account/synth-lists';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { SettingsPart } from '@/components/app/account/settings-parts';
 import type { AccountSectionProps } from '@/lib/account-sections/registry';
 import { listInstruments } from '@/lib/app/profile/instruments';
 
@@ -13,17 +13,11 @@ import { listInstruments } from '@/lib/app/profile/instruments';
 export async function SynthListsSection({ userId }: AccountSectionProps) {
   const lists = await listInstruments(userId);
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Your synths</CardTitle>
-        <CardDescription>
-          The synths you own and the ones you&apos;re after. Your public page shows each list only
-          if you switch it on in your synth profile.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <SynthLists initial={lists} />
-      </CardContent>
-    </Card>
+    <SettingsPart
+      id="synth-lists"
+      lead="The synths you own and the ones you're after. Your public page shows each list only if you switch it on in your synth profile."
+    >
+      <SynthLists initial={lists} />
+    </SettingsPart>
   );
 }

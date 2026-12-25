@@ -155,14 +155,14 @@ export function initAppSubjectSources(): void {
         section: PANELS_SECTION,
         disposition: 'export',
         description:
-          'The panel you last left on each synth: the library patch and lesson step, your patch if one was open, and the settings and cables.',
+          'The panel you last left on each synth: the library patch and lesson step, your patch if one was open, the settings and cables, and when you last played it.',
       },
       {
         model: 'UserPreference',
         section: SETTINGS_SECTION,
         disposition: 'export',
         description:
-          'Your synth page settings: hover help, the sound map toggles, the harmonics strip, the effects rack and how the synth picker lists synths.',
+          'Your synth page settings: hover help, the sound map toggles, the harmonics strip, the effects rack, how the synth picker lists synths, less movement and playing from the computer keyboard.',
       },
       {
         model: 'LessonProgress',
@@ -530,6 +530,7 @@ function collectPanels(userId: string) {
       soundId: true,
       values: true,
       cables: true,
+      lastPlayedAt: true,
       updatedAt: true,
     },
   });
@@ -546,6 +547,8 @@ function collectSettings(userId: string) {
       harm: true,
       fx: true,
       picker: true,
+      lessMovement: true,
+      computerKeys: true,
       updatedAt: true,
     },
   });

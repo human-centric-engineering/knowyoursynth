@@ -1,0 +1,289 @@
+/* The page for choosing a synth (`/synths`) and the card it is made of. Colours are the palette's, type the site's. */
+
+.kys-choose {
+  display: flex;
+  width: 100%;
+  max-width: 1720px;
+  flex: 1;
+  flex-direction: column;
+  gap: 22px;
+  margin: 0 auto;
+  padding: 28px 32px 56px;
+  color: var(--kys-text);
+}
+.kys-choose-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.kys-choose-title {
+  font-size: clamp(30px, 14px + 2vw, 38px);
+}
+.kys-choose-head form {
+  width: 340px;
+  max-width: 100%;
+}
+/* The way back to the last synth goes here once the page knows it, so the line has a button's height from the start. */
+.kys-choose-start {
+  display: flex;
+  min-height: 44px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 8px;
+}
+.kys-choose-start p {
+  color: var(--kys-muted);
+  font-size: 15px;
+}
+
+.kys-choose-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.kys-choose-sort {
+  display: inline-flex;
+  margin-left: auto;
+}
+.kys-choose-sort .kys-pick select {
+  min-height: 40px;
+  padding: 0 34px 0 14px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.kys-choose-part {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.kys-choose-part + .kys-choose-part {
+  margin-top: 20px;
+}
+.kys-choose-part-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+}
+.kys-choose-part-head p {
+  color: var(--kys-muted);
+  font-size: 14px;
+}
+
+.kys-synth-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+  gap: 26px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kys-synth-card {
+  position: relative;
+  min-width: 0;
+}
+/* With no picture of its own: a rule in its place. */
+.kys-synth-card[data-plain] {
+  padding-top: 14px;
+  border-top: 1px solid var(--kys-line);
+}
+/* The bench a panel stands on. Its height is fixed, so the page is as long before its pictures as after. */
+.kys-bench {
+  display: grid;
+  height: 168px;
+  margin-bottom: 12px;
+  place-items: center;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--kys-stage);
+}
+.kys-bench img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 136px;
+  border-radius: 5px;
+  box-shadow: var(--kys-float);
+}
+.kys-bench[data-blank] {
+  border: 1px dashed var(--kys-edge);
+  background: transparent;
+  color: var(--kys-muted);
+  font-size: 13px;
+}
+.kys-synth-card-head {
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.kys-synth-card-head > :last-child:not(:first-child) {
+  flex: none;
+}
+.kys-synth-card-name {
+  min-width: 0;
+  font-family: var(--kys-face-heading);
+  font-stretch: 108%;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.006em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.kys-synth-card-made,
+.kys-synth-card-text {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.kys-synth-card-made {
+  color: var(--kys-muted);
+}
+/* One line about it in the board. A few say far more, most of them of synths nobody has modelled: cut, so a row's cards
+   stay about one height. The whole of it is on the synth's own page. */
+.kys-synth-card-text {
+  display: -webkit-box;
+  margin-top: 3px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.kys-synth-card-plays {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+/* On a card for a patch or a pattern (`components/app/sharing/`): who made it is a link of its own, over the card's. */
+.kys-synth-card-made a {
+  position: relative;
+  z-index: 1;
+}
+.kys-synth-card-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 8px;
+  color: var(--kys-muted);
+  font-size: 13px;
+}
+.kys-notes {
+  display: block;
+  width: 100%;
+  height: 132px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background: var(--kys-desk);
+  box-shadow: var(--kys-sink);
+}
+.kys-notes rect {
+  fill: var(--kys-guide-text);
+}
+.kys-notes line {
+  stroke: var(--kys-line);
+  vector-effect: non-scaling-stroke;
+}
+
+/* The name is the link, and the whole card is where it can be pressed. */
+.kys-synth-card-press::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  content: '';
+}
+.kys-synth-card:hover .kys-synth-card-press {
+  color: var(--kys-guide-text);
+}
+.kys-synth-card:hover .kys-bench:not([data-blank]) {
+  box-shadow: inset 0 0 0 1px var(--kys-edge);
+}
+.kys-synth-card .kys-synth-card-press:focus-visible {
+  outline: none;
+}
+.kys-synth-card-press:focus-visible::after {
+  outline: 2px solid var(--kys-guide-text);
+  outline-offset: 5px;
+}
+
+@media (max-width: 699px) {
+  .kys-choose {
+    gap: 16px;
+    padding: 22px 16px 44px;
+  }
+  .kys-choose-head form {
+    width: 100%;
+  }
+  /* The kinds run off the side in one line, and are pushed along with a finger. */
+  .kys-choose-kinds {
+    max-width: calc(100% + 32px);
+    flex-wrap: nowrap;
+    margin: 0 -16px;
+    overflow-x: auto;
+    border-radius: 0;
+    padding-inline: 16px;
+    scrollbar-width: none;
+  }
+  .kys-choose-kinds .kys-choice {
+    flex: none;
+  }
+  .kys-choose-sort {
+    flex: 1;
+    min-width: 140px;
+  }
+  .kys-choose-sort .kys-pick,
+  .kys-choose-sort .kys-pick select {
+    width: 100%;
+  }
+  .kys-choose-sort .kys-pick select {
+    min-height: 44px;
+  }
+  /* Whose they are and their order share a line, over the kinds. */
+  .kys-choose-show ~ .kys-choose-kinds {
+    order: 1;
+  }
+  .kys-choose-start:has(a) p {
+    display: none;
+  }
+
+  /* Two to a row: the list is long, and one to a row is a mile of it. */
+  .kys-synth-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+  .kys-bench {
+    height: 112px;
+    margin-bottom: 9px;
+    padding: 10px;
+  }
+  .kys-bench img {
+    max-height: 92px;
+  }
+  .kys-notes {
+    height: 92px;
+    margin-bottom: 9px;
+  }
+  .kys-synth-card-head {
+    min-height: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+  .kys-synth-card-name {
+    font-size: 16px;
+  }
+  .kys-synth-card-made,
+  .kys-synth-card-text {
+    font-size: 13px;
+  }
+  .kys-synth-card-made {
+    margin-top: 4px;
+  }
+}

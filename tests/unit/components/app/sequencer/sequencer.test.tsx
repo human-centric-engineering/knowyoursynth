@@ -12,10 +12,12 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { Sequencer } from '@/components/app/sequencer/sequencer';
+import userEvent from '@testing-library/user-event';
+import { Sequencer, lineOfMarks } from '@/components/app/sequencer/sequencer';
 import { useSequencer, type Sequencer as SeqState } from '@/components/app/sequencer/use-sequencer';
 import type { Phrase } from '@/lib/app/synths/contract';
 import { importPhrase } from '@/lib/app/sequencer/import';
+import type { Step } from '@/lib/app/sequencer/pattern';
 import type { SynthMessage } from '@/lib/app/synths/audio/dsp-core';
 import type { LoopEvent, PatternLoop } from '@/lib/app/synths/audio/pattern-player';
 import { logger } from '@/lib/logging';
@@ -536,13 +538,13 @@ describe('from the keyboard', () => {
     const note = inspector.getByRole('slider', { name: 'Note' });
     fireEvent.keyDown(note, { key: 'PageDown' });
     expect(note.getAttribute('aria-valuetext')).toBe('G2');
-    fireEvent.keyDown(inspector.getByRole('slider', { name: 'Ratchet' }), { key: 'End' });
+    fireEvent.keyDown(inspector.getByRole('slider', { name: 'Repeats' }), { key: 'End' });
     fireEvent.keyDown(inspector.getByRole('slider', { name: 'Chance' }), { key: 'PageDown' });
     fireEvent.keyDown(inspector.getByRole('slider', { name: 'Nudge' }), { key: 'ArrowRight' });
     fireEvent.click(inspector.getByRole('button', { name: 'Accent' }));
     fireEvent.click(inspector.getByRole('button', { name: 'Slide' }));
     pick(inspector, 'Condition', 'Loop 1 of 2');
-    expect(labels()[4]).toBe('Step 5: G2, on, accent, slide, ratchet 4, 75% chance, 1:2');
+    expect(labels()[4]).toBe('Step 5: G2, on, accent, slide, repeats 4, 75% chance, 1:2');
     fireEvent.click(inspector.getByRole('button', { name: 'On' }));
     expect(labels()[4]).toMatch(/^Step 5: G2, off/);
   });
@@ -865,14 +867,14 @@ describe('the help', () => {
     expect(button('How the sequencer works')).toBeTruthy();
   });
 
-  it('leaves its help to the rack’s faceplate when it is in the rack (t-282)', () => {
+  it('puts its help on the rack’s faceplate, and only there, when it is in the rack (t-282, t-459)', () => {
     function InRack() {
       const seq = useSequencer({ engine, ensureAudio: async () => true, riff: RIFF });
       return <Sequencer seq={seq} playing={false} onPlay={() => {}} onStop={() => {}} rack />;
     }
     render(<InRack />);
-    expect(screen.queryByRole('button', { name: 'How the sequencer works' })).toBeNull();
-    expect(button('Undo')).toBeTruthy();
+    expect(button('How the sequencer works').closest('.kys-rack-plate')).not.toBeNull();
+    expect(button('Undo').closest('.kys-rack-plate')).toBeNull();
   });
 });
 
@@ -968,5 +970,146 @@ describe('MIDI out (f-midi-out t-88)', () => {
     expect(sentOf('patternMute')).toHaveLength(1);
     await start();
     expect(lastOf('pattern')?.muted).toBe(true);
+  });
+});
+
+describe('the step keys’ states (`f-sequencer-tray` t-460)', () => {
+  const marks = (n: number) =>
+    [...key(n).querySelectorAll('[data-mark]')].map((m) => m.getAttribute('data-mark'));
+  const inspector = () => within(screen.getByRole('region', { name: /^Step \d+/ }));
+
+  it('tells off from on by its lamp, and says it', () => {
+    open();
+    expect(marks(1)).toEqual(['on']);
+    expect(labels()[0]).toBe('Step 1: C3, on');
+    fireEvent.click(key(1)); // chosen already: off, its note kept
+    expect(marks(1)).toEqual(['off']);
+    expect(labels()[0]).toBe('Step 1: C3, off');
+    expect(marks(2)).toEqual(['off']);
+    expect(labels()[1]).toBe('Step 2: rest');
+  });
+
+  it.each([
+    [
+      'accent',
+      () => fireEvent.click(inspector().getByRole('button', { name: 'Accent' })),
+      '',
+      'accent',
+    ],
+    [
+      'slide',
+      () => fireEvent.click(inspector().getByRole('button', { name: 'Slide' })),
+      '›',
+      'slide',
+    ],
+    [
+      'ratchet',
+      () => {
+        for (const _ of [1, 2])
+          fireEvent.keyDown(inspector().getByRole('slider', { name: 'Repeats' }), {
+            key: 'ArrowUp',
+          });
+      },
+      '×3',
+      'repeats 3',
+    ],
+    [
+      'chance',
+      () => {
+        for (let k = 0; k < 8; k++)
+          fireEvent.keyDown(inspector().getByRole('slider', { name: 'Chance' }), {
+            key: 'ArrowDown',
+          });
+      },
+      '60%',
+      '60% chance',
+    ],
+  ])('marks %s on its key, and says it', (mark, set, drawn, said) => {
+    open();
+    set();
+    expect(marks(1).sort()).toEqual(['on', mark].sort());
+    expect(key(1).querySelector(`[data-mark="${mark}"]`)?.textContent).toBe(drawn);
+    expect(labels()[0]).toBe(`Step 1: C3, on, ${said}`);
+  });
+
+  it('draws each mark whole, and says there is more where the key has no room for the rest', () => {
+    const notes = [{ note: 48, gate: 1 }];
+    const line = (s: Partial<Step>) => {
+      const { marks, more, tight } = lineOfMarks({ on: true, notes, ...s });
+      return [marks.map(([, text]) => text).join(' ') + (more ? ' +' : ''), tight];
+    };
+    const every2nd = { t: 'ab', a: 1, b: 2 } as const;
+    expect(line({})).toEqual(['', false]);
+    expect(line({ condition: { t: 'notFill' } })).toEqual(['!Fill', false]);
+    expect(line({ ratchet: 4, probability: 0.5 })).toEqual(['×4 50%', true]);
+    expect(line({ ratchet: 4, probability: 0.5, condition: every2nd })).toEqual(['×4 +', false]);
+    expect(line({ probability: 0.5, condition: every2nd })).toEqual(['50% +', false]);
+    // A slide stands by the note, but gives a chord's count that place.
+    expect(line({ slide: true, ratchet: 4 })).toEqual(['×4', false]);
+    const chord = [...notes, { note: 52, gate: 1 }];
+    expect(line({ slide: true, ratchet: 4, notes: chord })).toEqual(['› ×4', false]);
+  });
+
+  it('points at the step playing now, on or off, says it, and takes both away at Stop', async () => {
+    open();
+    await play();
+    fire(loopEvent());
+    const aFrame = () => act(async () => void (await new Promise(requestAnimationFrame)));
+    await aFrame();
+    expect(marks(1)).toEqual(['now', 'on']);
+    expect(labels()[0]).toBe('Step 1: C3, on, playing now');
+    engine.frame = 0.375 * 48000; // step 4, a rest
+    await aFrame();
+    expect(marks(1)).toEqual(['on']);
+    expect(marks(4)).toEqual(['now', 'off']);
+    expect(labels()[3]).toBe('Step 4: rest, playing now');
+    fireEvent.click(button('Stop'));
+    await aFrame();
+    expect(document.querySelector('[data-mark="now"]')).toBeNull();
+  });
+});
+
+describe('the rack from the keyboard alone (`f-sequencer-tray` t-460)', () => {
+  function Racked() {
+    const seq = useSequencer({ engine, ensureAudio: async () => true, riff: RIFF });
+    state = seq;
+    return (
+      <Sequencer
+        seq={seq}
+        playing={seq.playing}
+        onPlay={() => void seq.play()}
+        onStop={seq.stop}
+        rack
+      />
+    );
+  }
+
+  it('chooses a step, changes it, and moves to the next', async () => {
+    const user = userEvent.setup();
+    render(<Racked />);
+    const focused = () => document.activeElement;
+    const tabTo = async (el: () => Element) => {
+      for (let k = 0; k < 60 && focused() !== el(); k++) await user.tab();
+      expect(focused()).toBe(el());
+    };
+    await tabTo(() => key(1));
+    await user.keyboard('{ArrowRight}{ArrowRight}');
+    expect(focused()).toBe(key(3));
+    expect(key(3).getAttribute('aria-current')).toBe('true');
+    // Its note, from the key itself; then its accent and its chance, in the inspector.
+    await user.keyboard('{ArrowUp}');
+    expect(labels()[2]).toBe('Step 3: E3, on');
+    await tabTo(() => button('Accent'));
+    await user.keyboard('{Enter}');
+    await tabTo(() => slider('Chance'));
+    await user.keyboard('{PageDown}');
+    expect(labels()[2]).toBe('Step 3: E3, on, accent, 75% chance');
+    // Back to the steps: Tab returns to the chosen one, and on to the next.
+    for (let k = 0; k < 60 && focused() !== key(3); k++) await user.tab({ shift: true });
+    expect(focused()).toBe(key(3));
+    await user.keyboard('{ArrowRight}{Enter}');
+    expect(focused()).toBe(key(4));
+    expect(labels()[3]).toBe('Step 4: E3, on');
+    expect(screen.getByRole('region', { name: /^Step 4/ })).toBeTruthy();
   });
 });

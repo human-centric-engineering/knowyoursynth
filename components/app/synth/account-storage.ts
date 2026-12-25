@@ -28,6 +28,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { apiClient } from '@/lib/api/client';
 import { logger } from '@/lib/logging';
 import {
+  PLAYED_EVERY_MS,
   PanelPrefReadSchema,
   type PanelPrefInput,
   type PanelPrefReadData,
@@ -68,7 +69,12 @@ export function useAccountWriter<T>(
   owner: string | null,
   ready: boolean,
   send: (value: T, keepalive: boolean) => void
-): { queue: (update: (waiting: T | null) => T) => void; flush: (keepalive: boolean) => void } {
+): {
+  queue: (update: (waiting: T | null) => T) => void;
+  /** Change what is waiting, if anything is; `null` leaves nothing to send. Sends nothing sooner, or by itself. */
+  amend: (update: (waiting: T) => T | null) => void;
+  flush: (keepalive: boolean) => void;
+} {
   const waiting = useRef<T | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const firstAt = useRef(0);
@@ -106,6 +112,10 @@ export function useAccountWriter<T>(
     [schedule]
   );
 
+  const amend = useCallback((update: (waiting: T) => T | null) => {
+    if (waiting.current !== null) waiting.current = update(waiting.current);
+  }, []);
+
   // Signed out, or someone else signed in: what waited is the last user's, so it goes nowhere.
   const ownerRef = useRef(owner);
   useEffect(() => {
@@ -130,7 +140,7 @@ export function useAccountWriter<T>(
     };
   }, [flush]);
 
-  return useMemo(() => ({ queue, flush }), [queue, flush]);
+  return useMemo(() => ({ queue, amend, flush }), [queue, amend, flush]);
 }
 
 // ── the last panel ──────────────────────────────────────────────────────────
@@ -224,4 +234,46 @@ export function useAccountPanel(
   useEffect(() => () => writer.flush(true), [synthId, writer]);
 
   return keep;
+}
+
+// ── when it was last played ─────────────────────────────────────────────────
+
+/** When each synth was last said to be played, by user and synth, for as long as the page is open. */
+const playedAt = new Map<string, number>();
+
+/** For tests: as if nothing had been said yet. */
+export const forgetPlayed = (): void => playedAt.clear();
+
+/**
+ * Tells the account a synth has been played (`f-look-new-things` t-477), the moment it is heard (`heard` turns true)
+ * and at most every {@link PLAYED_EVERY_MS} after that, however many notes there are. Signed out it does nothing. One that
+ * does not land is not tried again until the next is due: it is only a date on My synths.
+ */
+export function usePlayed(
+  synthId: string,
+  userId: string | null,
+  heard: boolean,
+  left: () => PanelPrefInput
+): void {
+  const leftRef = useRef(left);
+  useEffect(() => {
+    leftRef.current = left;
+  });
+  useEffect(() => {
+    if (!heard || userId === null) return undefined;
+    const key = `${userId}/${synthId}`;
+    const say = () => {
+      const last = playedAt.get(key);
+      const now = Date.now();
+      if (last !== undefined && now - last < PLAYED_EVERY_MS) return;
+      playedAt.set(key, now);
+      apiClient
+        .patch(panelPath(synthId), { body: { played: true, left: leftRef.current() } })
+        .catch((err: unknown) => warnAccount('say in the account that the synth was played', err));
+    };
+    say();
+    // A pattern left running is still being played.
+    const t = setInterval(say, PLAYED_EVERY_MS);
+    return () => clearInterval(t);
+  }, [heard, synthId, userId]);
 }

@@ -115,7 +115,7 @@ const library = () => {
 const soundRows = () =>
   within(library())
     .getAllByRole('button')
-    .filter((b) => b.querySelector('.font-semibold'));
+    .filter((b) => b.matches('.kys-row-title'));
 it('lists more than Model D, so the cases below are not one synth', () => {
   expect(LISTED.length).toBeGreaterThan(1);
 });
@@ -170,7 +170,7 @@ describe.each(LISTED)('the %s page', (id) => {
     expect(
       screen.getByRole('heading', { name: `About this ${def.name}`, hidden: true })
     ).toBeTruthy();
-    expect(soundRows().map((r) => r.querySelector('.font-semibold')?.textContent)).toEqual([
+    expect(soundRows().map((r) => r.textContent)).toEqual([
       defaultPatchName(def),
       ...detail.sounds.map((s) => s.name),
     ]);
@@ -248,9 +248,7 @@ describe.each(LISTED)('the %s page', (id) => {
     page();
     expect(lastParams(engine.send)).toEqual(expectedParams(def, defaultPatchSound(def)));
     const last = detail.sounds[detail.sounds.length - 1];
-    const row = soundRows().find(
-      (b) => b.querySelector('.font-semibold')?.textContent === last.name
-    );
+    const row = soundRows().find((b) => b.textContent === last.name);
     if (!row) throw new Error(`${last.name} is not in the library`);
     fireEvent.click(row);
     expect(lastParams(engine.send)).toEqual(expectedParams(def, last));

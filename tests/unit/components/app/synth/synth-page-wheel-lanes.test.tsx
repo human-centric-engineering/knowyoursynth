@@ -179,7 +179,9 @@ const page = (shown: ControlValues | null) => {
   return render(<SynthPage detail={detail} synths={[MODEL_D]} viewParam={null} />);
 };
 const press = (name: string) => {
-  const b = document.querySelector<HTMLButtonElement>(`button[aria-label="${name}"]`);
+  const b = [...document.querySelectorAll('button')].find(
+    (el) => (el.getAttribute('aria-label') ?? el.textContent) === name
+  );
   if (!b) throw new Error(`no ${name} button on the page`);
   fireEvent.click(b);
 };
@@ -209,14 +211,14 @@ afterEach(() => {
 describe('the panel as the lanes play it (t-314)', () => {
   it('lights the filter path in the routing view on a step where a lane sets FILTER MODULATION on', () => {
     page(LANE);
-    press('Signal diagram');
+    press('Signal');
     expect(filterMod()?.getAttribute('data-live')).toBe('true');
     expect(filterMod()?.getAttribute('data-wheel')).toBe('true');
   });
 
   it('leaves it dark with no lane setting it, as the panel has it', () => {
     page(null);
-    press('Signal diagram');
+    press('Signal');
     expect(filterMod()?.getAttribute('data-live')).toBe('false');
   });
 
@@ -234,14 +236,14 @@ describe('the panel as the lanes play it (t-314)', () => {
       return ctx?.wheel === 1 ? { ...p, filter: { ...p.filter, cutoff: 1234 } } : p;
     });
     page({ '@wheel': 1 });
-    press('Show harmonics');
+    press('Scope');
     expect(screen.getByTestId('harmonics')).toHaveAttribute('data-cutoff', '1234');
   });
 
   it('draws it where a lane sets the cutoff knob', () => {
     const drawn = (cutoff: number) => {
       const { unmount } = page({ 'filter.cutoff': cutoff });
-      press('Show harmonics');
+      press('Scope');
       const hz = Number(screen.getByTestId('harmonics').getAttribute('data-cutoff'));
       unmount();
       return hz;

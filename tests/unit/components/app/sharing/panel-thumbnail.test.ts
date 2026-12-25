@@ -44,7 +44,7 @@ describe('panelThumbnail', () => {
       values: {},
       cables: [],
       design: 'faithful',
-      box: thumbnail.THUMBNAIL_BOX,
+      box: thumbnail.THUMBNAIL_BOXES.row,
     });
   });
 
@@ -55,6 +55,16 @@ describe('panelThumbnail', () => {
     await thumbnail.panelThumbnail(modelD, 'faithful');
     await thumbnail.panelThumbnail(tb303, 'neutral');
     expect(panelPng).toHaveBeenCalledTimes(3);
+  });
+
+  it("draws a card's picture larger, and keeps it apart from the row's", async () => {
+    await thumbnail.panelThumbnail(modelD, 'neutral', 'card');
+    expect(panelPng).toHaveBeenLastCalledWith(
+      expect.objectContaining({ box: thumbnail.THUMBNAIL_BOXES.card })
+    );
+    await thumbnail.panelThumbnail(modelD, 'neutral');
+    await thumbnail.panelThumbnail(modelD, 'neutral', 'card');
+    expect(panelPng).toHaveBeenCalledTimes(2);
   });
 
   it('shares one drawing between requests for the same thumbnail at the same moment', async () => {
@@ -98,11 +108,12 @@ describe('panelThumbnail', () => {
 });
 
 describe('thumbnailKey', () => {
-  it('changes with the synth, its definition version and its design', () => {
+  it('changes with the synth, its definition version, its design and its size', () => {
     const key = thumbnail.thumbnailKey(modelD, 'neutral');
     expect(thumbnail.thumbnailKey(modelD, 'neutral')).toBe(key);
     expect(thumbnail.thumbnailKey(modelD, 'faithful')).not.toBe(key);
     expect(thumbnail.thumbnailKey(tb303, 'neutral')).not.toBe(key);
+    expect(thumbnail.thumbnailKey(modelD, 'neutral', 'card')).not.toBe(key);
     expect(thumbnail.thumbnailKey({ ...modelD, version: modelD.version + 1 }, 'neutral')).not.toBe(
       key
     );

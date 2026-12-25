@@ -12,29 +12,36 @@
  * a button of their own.
  *
  * The list (`f-synth-picker` t-328, `.context/app/synth-picker.md`): grouped under each maker's brand, every row
- * leading with the synth's name and maker, then its year, kind, whether it plays and its description, with a thumbnail
- * of the panel for a synth that plays. Each member of a synth family is a row of its own; one nobody has modelled opens
- * as its family's blank panel (`onSelectMember`). The box finds a synth by name, maker, brand or family.
+ * with its panel on the bench, the synth's name, whether it plays, its maker, year, kind and description (board `Lists`,
+ * `f-choose-a-synth` t-465). Each member of a synth family is a row of its own; one nobody has modelled opens as its
+ * family's blank panel (`onSelectMember`). The box finds a synth by name, maker, brand or family. At the foot, a link
+ * to the page with all of them, `/synths`.
  *
  * For a guest in try-me (`f-try-me` t-403), the synths they cannot play yet follow the live ones under Coming soon;
  * one chosen goes to its address through `onSelect`, where the page shows its teaser.
  */
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import type { KeyboardEvent } from 'react';
+import { ChevronRight } from 'lucide-react';
 import type { SynthFamily } from '@/lib/app/families/read';
 import { StarButton, StarIcon } from '@/components/app/synth/favourites';
 import { synthThumbnailHref } from '@/components/app/synth/routes';
 import { PickerAdvanced } from '@/components/app/synth/picker-advanced';
 import { useBankInstruments } from '@/components/app/synth/bank-instruments';
+import { Lamp } from '@/components/app/ui/lamp';
+import { Thumb } from '@/components/app/ui/list';
+import { Tag } from '@/components/app/ui/tag';
 import {
   familyOpens,
   pickerGroups,
   type PickerListRow,
   type PickerRow,
   type PickerSynth,
-} from '@/components/app/synth/picker-entries';
+} from '@/lib/app/picker/entries';
+import { kindLabel } from '@/lib/app/picker/list';
 import {
   changedChoices,
   FACTORY_PICKER,
@@ -80,8 +87,11 @@ export interface SynthPickerProps {
   /** Whether a synth is starred; `null` when no star shows (signed out, or still loading). */
   isStarred?: (id: string) => boolean | null;
   onStar?: (id: string) => void;
-  /** `caption`: the player's caption, where the synth's name is the title over the panel and opens the list. */
-  variant?: 'button' | 'caption';
+  /**
+   * `caption`: the player's caption under 1024 px and on a phone, where the synth's name is the title over the panel and
+   * opens the list. `title`: the same on the player's one-line header (`player-header.tsx`), the maker after the name.
+   */
+  variant?: 'button' | 'caption' | 'title';
   /** The site's settings (`GET /api/v1/synths/picker-settings`, t-329); the defaults when not given. */
   site?: SitePickerSettings;
   /** The visitor's own changes to them (`picker` of `/api/v1/me/settings`, or the browser's). */
@@ -123,6 +133,7 @@ export function SynthPicker({
   const search = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const pop = useRef<HTMLDivElement>(null);
+  const every = useRef<HTMLAnchorElement>(null);
   const current = synths.find((s) => s.id === synthId) || synths[0];
   const listsMembers = !!onSelectMember;
   // Every synth ever made, only where the page can show one nobody has modelled.
@@ -177,7 +188,7 @@ export function SynthPicker({
       if (e.key === 'Tab' && everything && pop.current) {
         const stops = [
           ...pop.current.querySelectorAll<HTMLElement>(
-            'button:not([disabled]), input, [tabindex]:not([tabindex="-1"])'
+            'button:not([disabled]), input, a[href], [tabindex]:not([tabindex="-1"])'
           ),
         ];
         const [first, last] = [stops[0], stops[stops.length - 1]];
@@ -298,6 +309,11 @@ export function SynthPicker({
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       step(e.currentTarget, -1);
+    } else if (e.key === 'Tab' && !e.shiftKey) {
+      // The arrows move through the list, so Tab goes on past it: seventy synths are not between it and the link.
+      e.preventDefault();
+      e.stopPropagation();
+      every.current?.focus();
     } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && e.key !== ' ') {
       // Typing on the list finds: the letter goes into the box, and the cursor with it.
       e.preventDefault();
@@ -316,8 +332,8 @@ export function SynthPicker({
         : {})}
       className={
         everything
-          ? 'fixed inset-x-4 top-[max(24px,env(safe-area-inset-top))] bottom-6 z-50 mx-auto flex max-w-[1100px] flex-col gap-1 rounded-xl border border-(--kys-line) bg-(--kys-raised) p-2 shadow-2xl'
-          : 'absolute top-[calc(100%+6px)] left-0 z-40 flex w-[min(460px,calc(100vw-64px))] flex-col gap-1 rounded-xl border border-(--kys-line) bg-(--kys-raised) p-1 shadow-2xl'
+          ? 'fixed top-[max(24px,var(--kys-safe-t,0px))] right-[max(16px,var(--kys-safe-r,0px))] bottom-[max(24px,var(--kys-safe-b,0px))] left-[max(16px,var(--kys-safe-l,0px))] z-50 mx-auto flex max-w-[1100px] flex-col gap-1 rounded-xl border border-(--kys-line) bg-(--kys-raised) p-2 shadow-2xl'
+          : 'absolute top-[calc(100%+6px)] left-0 z-40 flex w-[min(460px,calc(100vw-64px))] flex-col gap-1 rounded-xl border border-(--kys-line) bg-(--kys-raised) p-2 whitespace-normal shadow-2xl'
       }
     >
       <div className="flex items-center gap-1">
@@ -338,11 +354,11 @@ export function SynthPicker({
             aria-expanded={advanced}
             aria-controls={advancedId}
             onClick={() => setAdvanced((a) => !a)}
-            className={`kys-label flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] ${advanced ? 'border-(--kys-text) bg-(--kys-text) text-(--kys-raised)' : 'border-(--kys-line) text-(--kys-muted) hover:border-(--kys-muted)'}`}
+            className={`kys-label flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 ${advanced ? 'border-(--kys-text) bg-(--kys-text) text-(--kys-raised)' : 'border-(--kys-line) text-(--kys-muted) hover:border-(--kys-muted)'}`}
           >
             Advanced
             {changed > 0 && (
-              <span className="rounded-full bg-(--kys-accent) px-1.5 text-(--kys-accent-ink)">
+              <span className="rounded-full bg-(--kys-guide) px-1.5 text-(--kys-guide-ink)">
                 {changed}
                 <span className="sr-only"> changed</span>
               </span>
@@ -377,7 +393,7 @@ export function SynthPicker({
             {g.label && (
               <div
                 aria-hidden="true"
-                className="kys-label sticky top-0 z-10 bg-(--kys-raised) px-2.5 pt-2.5 pb-1 text-(--kys-accent)"
+                className="kys-label sticky top-0 z-10 bg-(--kys-raised) px-2.5 pt-2.5 pb-1 text-(--kys-muted)"
               >
                 {g.label}
               </div>
@@ -406,6 +422,15 @@ export function SynthPicker({
       {rows.length === 0 && (
         <p className="px-2.5 py-2 text-[13px] text-(--kys-muted)">No synth matches that.</p>
       )}
+      {/* Outside the listbox, whose entries are options. */}
+      <Link
+        ref={every}
+        href="/synths"
+        className="flex min-h-10 shrink-0 items-center justify-between gap-3 rounded-b-lg border-t border-(--kys-line) px-2.5 text-sm font-semibold hover:bg-(--kys-surface)"
+      >
+        See every synth
+        <ChevronRight size={16} aria-hidden="true" className="text-(--kys-muted)" />
+      </Link>
     </div>
   );
   // On an instrument's page, the caption names it, and there is no synth to star.
@@ -421,19 +446,26 @@ export function SynthPicker({
         className={
           variant === 'caption'
             ? 'group flex items-end gap-2.5 rounded-lg text-left'
-            : 'flex items-center gap-2.5 rounded-lg border border-(--kys-line) bg-(--kys-surface) py-1.5 pr-2.5 pl-3 text-left hover:border-(--kys-muted)'
+            : variant === 'title'
+              ? 'kys-head-name'
+              : 'flex items-center gap-2.5 rounded-lg border border-(--kys-line) bg-(--kys-surface) py-1.5 pr-2.5 pl-3 text-left hover:border-(--kys-muted)'
         }
       >
         {variant === 'caption' ? (
           <span className="flex flex-col">
             {/* The maker is the page heading's; the button keeps the name it has as a plain button. */}
-            <span aria-hidden="true" className="kys-label text-(--kys-faint)">
+            <span aria-hidden="true" className="kys-label text-(--kys-muted)">
               {shown.maker}
             </span>
-            <span className="kys-display text-[clamp(20px,1.8vw,26px)] leading-[1.05] whitespace-nowrap text-(--kys-text) group-hover:text-(--kys-accent)">
+            <span className="kys-name text-[clamp(20px,1.8vw,26px)] leading-[1.05] whitespace-nowrap text-(--kys-text) group-hover:text-(--kys-guide-text)">
               <span className="sr-only">{caption ? 'Instrument ' : 'Synth '}</span>
               {shown.name}
             </span>
+          </span>
+        ) : variant === 'title' ? (
+          <span className="kys-name kys-head-synth">
+            <span className="sr-only">{caption ? 'Instrument ' : 'Synth '}</span>
+            {shown.name}
           </span>
         ) : (
           <>
@@ -502,7 +534,9 @@ function PickerOption({
   const plays = synthId !== null;
   // A thumbnail that will not load (the route's 404 when a panel will not draw) gives way to the empty box.
   const [noPicture, setNoPicture] = useState(false);
-  const made = [row.year, row.kind].filter(Boolean).join(' · ');
+  const made = [[row.maker, row.year].filter(Boolean).join(', '), row.kind && kindLabel(row.kind)]
+    .filter(Boolean)
+    .join(' · ');
   return (
     <button
       type="button"
@@ -511,62 +545,58 @@ function PickerOption({
       onClick={onChoose}
       onKeyDown={onKeyDown}
       // An original listed only to show where its member sits (lineage) is muted: the box or a kind did not find it.
-      className={`flex w-full items-start gap-2.5 rounded-lg py-2 pr-2.5 text-left ${row.depth ? 'pl-8' : 'pl-2.5'} ${row.context ? 'opacity-60' : ''} ${on ? 'bg-(--kys-accent)/12' : 'hover:bg-(--kys-surface)'}`}
+      className={`flex w-full items-start gap-3 rounded-lg py-2 pr-2.5 text-left focus-visible:-outline-offset-2! ${row.depth ? 'pl-8' : 'pl-2.5'} ${row.context ? 'opacity-60' : ''} ${on ? 'bg-(--kys-guide-wash) shadow-[inset_3px_0_0_var(--kys-guide-text)]' : 'hover:bg-(--kys-surface)'}`}
     >
-      <span
-        className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${on ? 'bg-(--kys-accent)' : 'bg-transparent'}`}
-      />
-      {!thumbs ? null : synthId !== null && !noPicture ? (
-        // A picture of a page, from the app's own route: next/image would only re-encode it.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={synthThumbnailHref(synthId)}
-          alt=""
-          width={92}
-          height={38}
-          loading="lazy"
-          decoding="async"
-          onError={() => setNoPicture(true)}
-          className="mt-0.5 h-[38px] w-[92px] shrink-0 rounded bg-(--kys-desk) object-contain object-left"
-        />
-      ) : (
-        <span
-          aria-hidden="true"
-          className="kys-label mt-0.5 grid h-[38px] w-[92px] shrink-0 place-items-center rounded border border-dashed border-(--kys-line) text-[9px] text-(--kys-faint)"
-        >
-          No panel
+      {thumbs && (
+        <span className="shrink-0">
+          {synthId !== null && !noPicture ? (
+            <Thumb>
+              {/* A picture of a page, from the app's own route: next/image would only re-encode it. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={synthThumbnailHref(synthId)}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                onError={() => setNoPicture(true)}
+              />
+            </Thumb>
+          ) : (
+            // What it says of a synth is said in words beside it.
+            <Thumb kind="blank" />
+          )}
         </span>
       )}
-      <span className="flex min-w-0 flex-col gap-0.5">
-        <span className="flex flex-wrap items-baseline gap-x-2">
-          {row.relation && (
-            <span className="kys-label text-[10px] text-(--kys-faint)">{row.relation}</span>
-          )}
-          <span className={`text-sm font-semibold ${plays ? '' : 'text-(--kys-muted)'}`}>
-            {row.name}
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="flex items-start justify-between gap-2.5">
+          <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+            {row.relation && <span className="kys-label text-(--kys-muted)">{row.relation}</span>}
+            <span className="text-[15px] font-semibold">{row.name}</span>
+            {starred && (
+              <span className="self-center text-(--kys-guide-text)" title="In your favourites">
+                <StarIcon filled />
+                <span className="sr-only">(in your favourites)</span>
+              </span>
+            )}
           </span>
-          <span className="text-sm text-(--kys-muted)">{row.maker}</span>
-          {starred && (
-            <span className="self-center text-(--kys-accent)" title="In your favourites">
-              <StarIcon filled />
-              <span className="sr-only">(in your favourites)</span>
-            </span>
-          )}
+          <span className="flex shrink-0 items-center gap-2 pt-0.5 text-[13px]">
+            {row.comingSoon ? (
+              <Tag>Coming soon</Tag>
+            ) : plays ? (
+              <>
+                <Lamp state="on" />
+                Plays
+              </>
+            ) : (
+              <span className="flex items-center gap-2 text-(--kys-muted)">
+                <Lamp />
+                Not modelled
+              </span>
+            )}
+          </span>
         </span>
-        <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-          {made && <span className="kys-label text-(--kys-faint)">{made}</span>}
-          {row.comingSoon ? (
-            // No colour: it is a real instrument that is not live yet (site copy §16).
-            <span className="kys-label text-[11px] text-(--kys-muted)">Coming soon</span>
-          ) : (
-            <span
-              className={`kys-label rounded px-1.5 text-[11px] ${plays ? 'border border-(--kys-good)/55 text-(--kys-good)' : 'border border-dashed border-(--kys-line) text-(--kys-faint)'}`}
-            >
-              {plays ? 'Plays' : 'Not modelled'}
-            </span>
-          )}
-        </span>
-        <span className="line-clamp-2 text-[13px] leading-snug text-(--kys-muted)">{row.text}</span>
+        <span className="text-[13px] text-(--kys-muted)">{made}</span>
+        <span className="line-clamp-2 text-[13px] leading-snug">{row.text}</span>
       </span>
     </button>
   );

@@ -17,6 +17,9 @@
  *   a cell, so the control plays the panel's value there. A stroke is one Undo.
  * - **From the keyboard** a lane is one Tab stop. Left and Right move along it, Up and Down change the value (Page Up
  *   and Page Down by more), Home and End go to either end, and Delete clears the cell.
+ * - **In the rack** (`chosen`, `f-sequencer-tray`) the open lane's control is ringed on the panel, with the value the
+ *   chosen step sets marked on it (`laneStore`), its column in the lane is marked, and the readout reads it.
+ * - A lane is in the colour of the module its control belongs to (`moduleOf`), as its tab's dot is (`t-460`).
  * - A dashed line marks the panel's value, which a cell with nothing set plays.
  * - A lane for a control this synth does not have stays with the pattern, silent, and says so.
  * - **CC.** While MIDI out sends to an output, each lane can be given a CC number (`f-midi-out` t-90), and its values
@@ -27,8 +30,8 @@
  * The values are the pattern's (`Step.mod`), so rotate, reverse, copy and paste carry them with their steps.
  */
 
-import { useCallback, useId, useMemo, useRef, useState } from 'react';
-import type { KeyboardEvent, PointerEvent, ReactNode } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import type { CSSProperties, KeyboardEvent, PointerEvent, ReactNode } from 'react';
 import { ChevronDown, Eraser, Rows3, X } from 'lucide-react';
 import { MAX_LANES, type Pattern } from '@/lib/app/sequencer/pattern';
 import {
@@ -45,6 +48,7 @@ import {
   retargetLane,
   setLaneStep,
 } from '@/lib/app/sequencer/tools';
+import { moduleOf } from '@/lib/app/synths/lib/modules';
 import { displayName, formatValue } from '@/lib/app/synths/lib/patch';
 import type { Control, ControlValue, ControlValues, SynthDef } from '@/lib/app/synths/contract';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
@@ -53,6 +57,7 @@ import type { SeqPosition } from '@/components/app/sequencer/use-sequencer';
 import { LANE_CCS, type LaneCcs } from '@/lib/app/midi/cc';
 import { performanceInputs, PITCH_BEND } from '@/lib/app/synths/lib/performance';
 import { PlayerTip } from '@/components/app/synth/player-tip';
+import { laneStore } from '@/components/app/synth/stores';
 
 /** The CCs a lane can be sent as, while MIDI out sends (t-90): lane control id → CC, and a change to one. */
 export interface LaneCcChoice {
@@ -70,6 +75,11 @@ const ccOptionsFor = (def: SynthDef): [string, string][] => {
   const taken = new Set(performanceInputs(def).map((p) => String(p.cc)));
   return taken.size ? CC_OPTIONS.filter(([v]) => !taken.has(v)) : CC_OPTIONS;
 };
+
+/** The module a lane's control belongs to, as the colour its tab and its values are drawn in. */
+const laneTone = (c: Control | null): CSSProperties & Record<'--lane-tone', string> => ({
+  '--lane-tone': c ? moduleOf(c.module).tone : 'var(--kys-faint)',
+});
 
 /** How far Up and Down move a value along its lane, and Page Up and Page Down. */
 const NUDGE = 1 / 50;
@@ -129,6 +139,7 @@ export function ModLanes({
   onEdit,
   onDrawing,
   cc = null,
+  chosen,
 }: {
   pattern: Pattern;
   /** The synth on the panel: the controls a lane can move, and what they take. */
@@ -146,6 +157,8 @@ export function ModLanes({
   onDrawing?: (on: boolean) => void;
   /** While MIDI out sends to an output: the CCs the lanes are sent as. */
   cc?: LaneCcChoice | null;
+  /** In the rack: the step chosen above, from 0. The open lane then points at its control on the panel. */
+  chosen?: number;
 }) {
   const lanes = useMemo(() => pattern.lanes ?? [], [pattern.lanes]);
   const names = useMemo(() => controlNames(def), [def]);
@@ -178,6 +191,7 @@ export function ModLanes({
       onEdit={onEdit}
       onDrawing={onDrawing}
       cc={cc}
+      chosen={tabbed ? chosen : undefined}
     />
   );
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -231,6 +245,8 @@ export function ModLanes({
                     tabIndex={on ? 0 : -1}
                     title={on ? `${label}: press again to move the lane to another control` : label}
                     data-missing={!laneControl(def, id) || undefined}
+                    data-module={laneControl(def, id)?.module}
+                    style={laneTone(laneControl(def, id))}
                     className={`kys-seq-part kys-seq-lane-tab ${on ? 'is-on' : ''}`}
                     onClick={() => {
                       if (on) setPicking((was) => !was);
@@ -241,6 +257,7 @@ export function ModLanes({
                     }}
                     onKeyDown={(e) => onTabKey(e, k)}
                   >
+                    <span className="kys-seq-lane-dot" aria-hidden="true" />
                     <span className="kys-seq-lane-tab-name">{label}</span>
                     {on && <ChevronDown size={11} aria-hidden="true" />}
                   </button>
@@ -364,6 +381,7 @@ function Lane({
   onEdit,
   onDrawing,
   cc,
+  chosen,
 }: {
   /**
    * In the module, the lane is the tab panel of the tabs, which take the head's lead in place of its select (a lane
@@ -385,6 +403,7 @@ function Lane({
   onEdit: (fn: (p: Pattern) => Pattern, group?: string) => void;
   onDrawing?: (on: boolean) => void;
   cc: LaneCcChoice | null;
+  chosen?: number;
 }) {
   const steps = pattern.parts[part].steps;
   const [cursor, setCursor] = useState(0);
@@ -463,15 +482,34 @@ function Lane({
     e.stopPropagation();
   };
 
-  const shownValue = shownAt !== null ? valueOf(shownAt) : undefined;
+  // What the readout reads: the cell under the pointer or with focus, else (in the rack) the step chosen above. A cell
+  // that went as the page turned is not under the pointer any more.
+  const pointed = shownAt !== null && shownAt >= first && shownAt < first + count ? shownAt : null;
+  const readAt = pointed ?? chosen ?? null;
+  const shownValue = readAt !== null ? valueOf(readAt) : undefined;
   const readout =
-    shownAt === null || !c
+    readAt === null || !c
       ? null
-      : `Step ${shownAt + 1}: ${shownValue === undefined ? (own ? `your hand's (${formatValue(c, restValue, panelAt(shownAt))})` : `panel (${formatValue(c, restValue, panelAt(shownAt))})`) : formatValue(c, shownValue, panelAt(shownAt))}`;
+      : `Step ${readAt + 1}: ${shownValue === undefined ? (own ? `your hand's (${formatValue(c, restValue, panelAt(readAt))})` : `panel (${formatValue(c, restValue, panelAt(readAt))})`) : formatValue(c, shownValue, panelAt(readAt))}`;
+  // The panel rings the control the lane moves, and marks on it what that step sets.
+  const marks = chosen !== undefined && !!c && !own;
+  useEffect(() => {
+    if (marks && readAt !== null) laneStore.set({ id, step: readAt, value: shownValue });
+  }, [marks, id, readAt, shownValue]);
+  // Taken away only as the lane goes: the page reads whose lane it is, and a gap between two steps would render it.
+  useEffect(() => {
+    if (!marks) return undefined;
+    return () => laneStore.set((now) => (now?.id === id ? null : now));
+  }, [marks, id]);
   const restPos = c && restValue !== undefined ? lanePos(c, restValue) : null;
 
   return (
-    <div className="kys-seq-lane" data-missing={!c || undefined}>
+    <div
+      className="kys-seq-lane"
+      data-missing={!c || undefined}
+      data-module={c?.module}
+      style={laneTone(c)}
+    >
       <div className="kys-seq-lane-head">
         {tabbed ? (
           tabbed.lead
@@ -572,6 +610,10 @@ function Lane({
         onPointerLeave={() => {
           if (!drawing.current) setShownAt(null);
         }}
+        onBlur={(e) => {
+          // In the rack, focus gone from the lane, its readout goes back to the step chosen above.
+          if (chosen !== undefined && !e.currentTarget.contains(e.relatedTarget)) setShownAt(null);
+        }}
       >
         {Array.from({ length: count }, (_, k) => {
           const i = first + k;
@@ -602,6 +644,7 @@ function Lane({
               data-beat={i % 4 === 0 || undefined}
               data-set={v !== undefined || undefined}
               data-here={here || undefined}
+              data-chosen={i === chosen || undefined}
               className="kys-seq-lane-cell"
               onFocus={() => {
                 setCursor(k);

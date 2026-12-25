@@ -11,6 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { useMidi } from '@/components/app/synth/use-midi';
 import type { MidiHandlers } from '@/components/app/synth/use-midi';
+import { midiPref } from '@/components/app/synth/midi-pref';
 
 interface FakeInput {
   id?: string;
@@ -605,5 +606,38 @@ describe('useMidi', () => {
       drums.onmidimessage?.({ data: [0xf8], timeStamp: 20 });
       expect(heard).toHaveLength(5);
     });
+  });
+});
+
+describe('turned on or off in another tab', () => {
+  /** What the browser does here when another tab writes the choice. */
+  const elsewhere = (on: boolean) =>
+    act(async () => {
+      window.localStorage.setItem('kys.midi', String(on));
+      window.dispatchEvent(
+        new StorageEvent('storage', {
+          key: 'kys.midi',
+          newValue: String(on),
+          storageArea: window.localStorage,
+        })
+      );
+    });
+
+  it('stays as it is, so one keyboard does not play two pages', async () => {
+    window.localStorage.setItem('kys.midi', 'false');
+    const request = vi.fn().mockResolvedValue(access);
+    setNav(request);
+    const h = handlers({ ...midiPref });
+    const { result } = renderHook(() => useMidi(h));
+
+    await elsewhere(true);
+    expect(request).not.toHaveBeenCalled();
+    expect(result.current.status).toBe('off');
+
+    // Asked for here, it connects; stopped elsewhere, it goes on here.
+    await act(async () => void (await result.current.connect()));
+    await elsewhere(false);
+    expect(result.current.status).toBe('on');
+    window.localStorage.clear();
   });
 });

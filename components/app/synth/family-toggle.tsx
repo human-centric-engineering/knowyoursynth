@@ -12,6 +12,7 @@
  */
 
 import { useEffect, useState } from 'react';
+import { Choices } from '@/components/app/ui/choices';
 import { apiClient } from '@/lib/api/client';
 import type { SynthFamily } from '@/lib/app/families/read';
 import { OwnedListsSchema } from '@/lib/app/profile/instruments-data';
@@ -91,33 +92,25 @@ export function FamilyToggle({
     ...(onBlank ? family.members.filter((m) => !m.synthId) : []),
   ];
   if (members.length < 2) return null;
+  const open = members.find((m) =>
+    m.synthId ? !blank && m.synthId === synthId : m.slug === blank
+  );
   return (
     <div className={className}>
-      <div
-        role="group"
-        aria-label={`${family.name} versions`}
-        className="inline-flex w-fit rounded-lg border border-(--kys-line) bg-(--kys-surface) p-0.5"
-      >
-        {members.map((m) => {
-          const on = m.synthId ? !blank && m.synthId === synthId : m.slug === blank;
-          return (
-            <button
-              key={m.slug}
-              type="button"
-              aria-pressed={on}
-              title={`${m.instrument.maker} ${m.instrument.name}, ${m.instrument.year}${m.synthId ? '' : ': not modelled yet'}`}
-              onClick={() => {
-                if (on) return;
-                if (m.synthId) onSwitch(m.synthId);
-                else onBlank?.(m.slug);
-              }}
-              className={`rounded-md px-2.5 py-1 text-xs font-semibold whitespace-nowrap ${on ? 'bg-(--kys-accent) text-(--kys-accent-ink)' : 'text-(--kys-muted) hover:text-(--kys-text)'}`}
-            >
-              {m.label}
-            </button>
-          );
-        })}
-      </div>
+      <Choices
+        label={`${family.name} versions`}
+        value={open?.slug ?? null}
+        onChange={(slug) => {
+          const to = members.find((m) => m.slug === slug);
+          if (to?.synthId) onSwitch(to.synthId);
+          else if (to) onBlank?.(to.slug);
+        }}
+        options={members.map((m) => ({
+          value: m.slug,
+          label: m.label,
+          title: `${m.instrument.maker} ${m.instrument.name}, ${m.instrument.year}${m.synthId ? '' : ': not modelled yet'}`,
+        }))}
+      />
     </div>
   );
 }

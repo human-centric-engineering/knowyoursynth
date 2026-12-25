@@ -10,8 +10,10 @@
 
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { BottomSheet, snapAfterDrag, type SheetSnap } from '@/components/app/ui/bottom-sheet';
+import { KeptSlot, useKeptNode } from '@/components/app/ui/kept';
 
 beforeAll(() => {
   Object.assign(HTMLElement.prototype, {
@@ -204,6 +206,34 @@ describe('a modal sheet', () => {
     fireEvent.click(overlay as Element);
     expect(onOpenChange).toHaveBeenLastCalledWith(false);
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('stays open on a press on what it holds, a kept node included, wherever the page is mounted', async () => {
+    const onOpenChange = vi.fn();
+    function Kept() {
+      const node = useKeptNode();
+      const [shown, setShown] = useState(false);
+      return (
+        <>
+          {node && createPortal(<button type="button">Kept</button>, node)}
+          <button type="button" onClick={() => setShown(true)}>
+            Open
+          </button>
+          <BottomSheet title="Lesson" open={shown} onOpenChange={onOpenChange}>
+            <KeptSlot node={node} />
+          </BottomSheet>
+        </>
+      );
+    }
+    // On the body, where React hands Radix no press from a kept node.
+    render(<Kept />, { container: document.body });
+    open();
+    await tick();
+    const kept = screen.getByRole('button', { name: 'Kept' });
+    fireEvent.pointerDown(kept);
+    fireEvent.click(kept);
+    kept.focus();
+    expect(onOpenChange).not.toHaveBeenCalled();
   });
 
   it('closes when its handle is dragged down, and not on a short drag', () => {

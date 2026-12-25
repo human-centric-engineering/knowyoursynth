@@ -17,7 +17,7 @@ export const PHONE_QUERY = '(max-width: 639px)';
  * Where a synth opens in the phone player rather than the full panel (`f-phone-player`): a phone held upright (under
  * 640 px wide), or one on its side (under 1024 px wide and under 480 px tall, where the full panel fits only as a
  * strip). By the window's size, never by pointer or touch, so a narrow or short desktop window behaves as a phone does.
- * `synth.css` repeats it for the first paint (`.kys-view-full`, `.kys-view-skeleton`): keep the two the same.
+ * `phone-player/phone.css` repeats it for the first paint (`.kys-view-full`, `.kys-view-skeleton`): keep the two the same.
  */
 export const PHONE_PLAYER_QUERY = '(max-width: 639px), (max-width: 1023px) and (max-height: 479px)';
 /**

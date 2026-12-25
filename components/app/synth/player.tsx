@@ -22,6 +22,7 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  Flag,
   Loader2,
   Maximize,
   Minimize,
@@ -34,6 +35,7 @@ import { START_STEP } from '@/lib/app/synths/default-patch';
 import type { PresetStep } from '@/lib/app/synths/contract';
 import { stepIds } from '@/components/app/synth/lesson';
 import { highlightStore } from '@/components/app/synth/stores';
+import { afterPress } from '@/components/app/synth/after-press';
 import { PlayerTip } from '@/components/app/synth/player-tip';
 import { logger } from '@/lib/logging';
 import type { SeqPosition } from '@/components/app/sequencer/use-sequencer';
@@ -103,18 +105,21 @@ export function SoundPicker({
 }
 
 /**
- * The library's drawer down the left of the screen, opened by the patch picker. In the player, outside its stage, so it
- * stacks over the Play deck and still shows with the player full screen. It closes on a press outside it (not on the
- * picker, which toggles it), on Escape inside it, and when focus leaves it for anything but the picker, by Tab or moved
- * by script.
+ * The library's drawer down the left of the stage, opened by the patch picker. In the player, so it still shows with the
+ * player full screen. It closes once a press outside it ends (not on the picker, which toggles it), on Escape inside
+ * it, and when focus leaves it for anything but the picker, by Tab or moved by script. A modal question about what was
+ * chosen in it ("Keep your changes?", t-476) leaves it open behind, to go back to.
  */
 export function SoundsDrawer({
   open,
+  title = 'Patches',
   onClose,
   pickRef,
   children,
 }: {
   open: boolean;
+  /** Across the top: "Patches on the Model D". */
+  title?: string;
   onClose: () => void;
   /** The patch picker that opens it. */
   pickRef: RefObject<HTMLButtonElement | null>;
@@ -124,11 +129,15 @@ export function SoundsDrawer({
   const pop = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     if (!open) return undefined;
+    const inDialog = (t: Node) => t instanceof Element && !!t.closest('dialog');
+    // A press outside, under way: the drawer goes as it ends, since the panel moves into the room it leaves.
+    let pressing: (() => void) | null = null;
     const onDown = (e: PointerEvent) => {
       const t = e.target;
       if (!(t instanceof Node)) return;
-      if (pop.current?.contains(t) || pickRef.current?.contains(t)) return;
-      onClose();
+      if (pop.current?.contains(t) || pickRef.current?.contains(t) || inDialog(t)) return;
+      pressing?.();
+      pressing = afterPress(onClose);
     };
     // Focus goes back to the picker without scrolling to it: it is under the panel, which may be well off screen.
     const onKey = (e: KeyboardEvent) => {
@@ -139,8 +148,8 @@ export function SoundsDrawer({
     // Only for focus that lands somewhere else: a press on the drawer's own padding leaves focus nowhere.
     const onFocusOut = (e: FocusEvent) => {
       const t = e.relatedTarget;
-      if (!(t instanceof Node)) return;
-      if (pop.current?.contains(t) || pickRef.current?.contains(t)) return;
+      if (!(t instanceof Node) || pressing) return;
+      if (pop.current?.contains(t) || pickRef.current?.contains(t) || inDialog(t)) return;
       onClose();
     };
     const el = pop.current;
@@ -148,6 +157,7 @@ export function SoundsDrawer({
     el?.addEventListener('keydown', onKey);
     el?.addEventListener('focusout', onFocusOut);
     return () => {
+      pressing?.();
       document.removeEventListener('pointerdown', onDown);
       el?.removeEventListener('keydown', onKey);
       el?.removeEventListener('focusout', onFocusOut);
@@ -156,7 +166,7 @@ export function SoundsDrawer({
   return (
     <div ref={pop} className="kys-sounds-pop" role="dialog" aria-label="Patches" hidden={!open}>
       <div className="kys-drawer-head">
-        <p className="kys-drawer-title">Patches</p>
+        <p className="kys-drawer-title">{title}</p>
         {/* The drawer covers the picker, so it carries its own way out. */}
         <button
           type="button"
@@ -170,7 +180,7 @@ export function SoundsDrawer({
           <X size={17} aria-hidden="true" />
         </button>
       </div>
-      <div className="kys-sounds-pop-body kys-scroll">{children}</div>
+      <div className="kys-sounds-pop-body">{children}</div>
     </div>
   );
 }
@@ -179,11 +189,9 @@ export function SoundsDrawer({
  * The Sound Design strip (t-74): the lesson as a video's chapters, over the player bar. Each step is in its module's
  * colour (filled up to the step the panel is at), then the finished sound. Choosing one moves the panel to it and
  * opens it in the lesson card. The finished sound's card is the overview: how the sound works and the ways to make it
- * yours. From `lg` up, with a pointer, it is a drawer over the foot of the panel: its tab always shows at the right
- * of the dock's top, lifting a little as the pointer comes near (`data-near` on the dock, set by the page), and a
- * press on it slides the strip up, the tab settling into the strip's head with an × that closes it again. The
- * wordmark is at the head's left. Below that, the tab is not drawn and the strip is in
- * the dock's flow. It is drawn in the faceplate's colours (`face`, t-201), as part of the instrument.
+ * yours. From `lg` up its tab stands on the deck's top edge at the right, lifting a little as the pointer comes near
+ * (`data-near` on the dock, set by the page), and a press on it opens the strip at the top of the deck, the panel
+ * giving it the room; another closes it. Below that, the tab is not drawn and the strip is always in the dock's flow. It is drawn in the faceplate's colours (`face`, t-201), as part of the instrument.
  */
 export function SoundDesign({
   steps,
@@ -209,7 +217,7 @@ export function SoundDesign({
   mark?: ReactNode;
   /** The controls the page has lit for the step the panel is at, put back when a hovered step is left. */
   lit?: readonly string[];
-  /** Whether the drawer is up (from `lg` up, with a pointer). */
+  /** Whether the drawer is up (from `lg` up). */
   open?: boolean;
   onToggle?: () => void;
   /** The player's colour roles in the faceplate's colours (`faceRoles`); the stage's without it. */
@@ -231,10 +239,10 @@ export function SoundDesign({
         aria-controls={bodyId}
         onClick={onToggle}
       >
-        Learn sound design
+        <span className="kys-design-tab-word">Learn sound design</span>
         {/* Closed, a caret inviting the pull; open, the tab is in the strip's head and closes it. */}
         {open ? (
-          <X size={13} strokeWidth={2.5} className="kys-design-tab-icon" aria-hidden="true" />
+          <X size={18} strokeWidth={2} className="kys-design-tab-icon" aria-hidden="true" />
         ) : (
           <ChevronUp
             size={13}
@@ -263,9 +271,13 @@ export function SoundDesign({
           {/* What the area is for, met on entering it (t-227): a patch with a walkthrough to follow. */}
           {hasLesson && (
             <p className="kys-design-aim">
-              Follow along on your own synth and experiment. Analog never sounds exactly the same
-              twice, so the aim isn&apos;t to copy a sound note for note: it&apos;s to discover new
-              sounds, and what your synth can do.
+              Follow along on your own synth and experiment.
+              {/* In the frame the line has the strip's head to share, and this shows where there is room for it. */}
+              <span className="kys-design-more">
+                {' '}
+                Analog never sounds exactly the same twice, so the aim isn&apos;t to copy a sound
+                note for note: it&apos;s to discover new sounds, and what your synth can do.
+              </span>
             </p>
           )}
           <div className="kys-design-row">
@@ -336,7 +348,7 @@ export function Chapters({
         const m = moduleOf(s.module);
         const state = !walking || i < step ? 'done' : i === step ? 'now' : 'todo';
         // The step's module colour, for the stylesheet's fill and glow.
-        const colour: CSSProperties & Record<'--chapter', string> = { '--chapter': m.color };
+        const colour: CSSProperties & Record<'--chapter', string> = { '--chapter': m.tone };
         return (
           <li key={i} className="kys-chapter" data-state={state}>
             <button
@@ -351,7 +363,11 @@ export function Chapters({
               <span className="kys-chapter-track" />
               <span className="kys-chapter-label" aria-hidden="true">
                 <span className="kys-chapter-area">
-                  <span className="kys-chapter-num">{i + 1}</span>
+                  <span className="kys-chapter-num">
+                    <span className="kys-chapter-digit">{i + 1}</span>
+                    {/* In the frame a step that is done has a tick for its number. */}
+                    <Check className="kys-chapter-tick" size={14} strokeWidth={3} />
+                  </span>
                   <span className="kys-chapter-module">{m.label}</span>
                 </span>
                 <span className="kys-chapter-name">{s.title}</span>
@@ -370,7 +386,8 @@ export function Chapters({
           <span className="kys-chapter-track" />
           <span className="kys-chapter-label" aria-hidden="true">
             <span className="kys-chapter-area">
-              <Check size={12} strokeWidth={3} />
+              <Check size={12} strokeWidth={3} className="kys-chapter-done" />
+              <Flag size={12} strokeWidth={2.5} className="kys-chapter-flag" />
               <span className="kys-chapter-module">Finished</span>
             </span>
             <span className="kys-chapter-name">How it works</span>
@@ -394,12 +411,15 @@ export function PlayButton({
   waiting = false,
   onClick,
   position,
+  help = 'The pattern named beside it, played through the panel: the patch’s riff, unless another is chosen there or in the sequencer.',
 }: {
   playing: boolean;
   /** A start waiting for a patch to load: a spinner in place of Stop's square, and pressing it cancels the start. */
   waiting?: boolean;
   onClick: () => void;
   position?: () => SeqPosition | null;
+  /** What it plays, where that is not the pattern beside it. */
+  help?: string;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
   const stepped = playing && !!position;
@@ -419,7 +439,7 @@ export function PlayButton({
           ? 'Waiting for the patch to load before it plays. Press to cancel.'
           : playing
             ? undefined
-            : 'The pattern named beside it, played through the panel: the patch’s riff, unless another is chosen there or in the sequencer.'
+            : help
       }
     >
       <button

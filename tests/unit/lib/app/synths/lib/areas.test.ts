@@ -70,7 +70,7 @@ describe('buildIndex', () => {
       name: 'Oscillator bank',
       type: 'Section',
       where: '',
-      color: MODULES.osc.color,
+      color: MODULES.osc.tone,
       unusual: 'The oscillators are called the oscillator bank on this panel.',
     });
     expect(area?._extra).toContain('vco tone oscillators');

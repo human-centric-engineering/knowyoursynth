@@ -13,9 +13,11 @@
 import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
+import { cssRules } from '@/tests/helpers/css-rules';
 import { storeSound } from '@/tests/helpers/synth-session';
 import { SynthPage } from '@/components/app/synth/synth-page';
 import type { SynthPageProps } from '@/components/app/synth/synth-page';
+import { PhonePlayer } from '@/components/app/phone-player/phone-player';
 import { focusStore, findStore, notesStore, pendingStore } from '@/components/app/synth/stores';
 import { PHONE_PLAYER_QUERY } from '@/components/app/synth/rotate-prompt';
 import { STORAGE_KEYS } from '@/components/app/synth/storage';
@@ -232,6 +234,103 @@ describe('choosing the view', () => {
   });
 });
 
+/** Every plain rule of the sheets the phone player is drawn by. */
+const rules = [
+  'components/app/phone-player/phone.css',
+  'components/app/synth/synth.css',
+  'components/app/synth/player-frame.css',
+].flatMap((f) => cssRules(f).get('') ?? []);
+
+/** Other drawn parts (`::before`, a scrollbar, a view transition) are never what is pressed. */
+const matches = (el: Element, selector: string) => !selector.includes('::') && el.matches(selector);
+
+/**
+ * The tallest or widest a rule makes an element at least, in px: its own size, the least it may be, or that of what it
+ * draws after itself, which is pressed with it.
+ */
+function atLeast(el: Element, side: 'height' | 'width'): number {
+  const size = new RegExp(`(?:^|[;\\s])(?:min-)?${side}:\\s*([\\d.]+)px`, 'g');
+  return Math.max(
+    0,
+    ...rules
+      .filter((r) => r.selectors.some((s) => matches(el, s.replace(/::after$/, ''))))
+      .flatMap((r) => [...r.body.matchAll(size)].map((m) => Number(m[1])))
+  );
+}
+
+/** What a finger presses, less the piano's keys and what is drawn in a panel. */
+const pressed = () =>
+  [
+    ...player()!.querySelectorAll('button, a[href], select, [role="slider"]'),
+    ...screen.getByRole('navigation', { name: 'Beside the panel' }).querySelectorAll('button'),
+  ].filter(
+    (el) => !el.closest('svg, .kys-deck-keys, .sr-only') && !el.matches('.kys-phone-picture')
+  );
+
+describe('what a finger presses', () => {
+  beforeEach(() => {
+    document.documentElement.setAttribute('data-surface', 'consumer');
+  });
+  afterEach(() => {
+    document.documentElement.removeAttribute('data-surface');
+  });
+
+  /** A name for the message, and its height, where that is under 44 px. */
+  const small = () =>
+    pressed()
+      .filter((el) => atLeast(el, 'height') < 44)
+      .map((el) => `${el.getAttribute('aria-label') ?? el.textContent} ${atLeast(el, 'height')}`);
+
+  it('is 44 px high at least, with the main controls and with a lesson’s step', () => {
+    phone();
+    page();
+    expect(pressed().length).toBeGreaterThan(15);
+    expect(small()).toEqual([]);
+
+    const bar = within(screen.getByRole('navigation', { name: 'Beside the panel' }));
+    fireEvent.click(bar.getByRole('button', { name: 'Lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Build it step by step' }));
+    fireEvent.keyDown(document, { key: 'Escape' });
+    fireEvent.click(
+      within(screen.getByRole('region', { name: 'Lesson step' })).getByRole('button', {
+        name: 'Next step',
+      })
+    );
+    expect(small()).toEqual([]);
+  });
+
+  it('is 44 px wide at least where it holds a sign and no word', () => {
+    phone();
+    page();
+    const signs = pressed().filter((el) => !el.textContent?.trim());
+    expect(signs.length).toBeGreaterThan(3);
+    expect(
+      signs.filter((el) => atLeast(el, 'width') < 44).map((el) => el.getAttribute('aria-label'))
+    ).toEqual([]);
+  });
+});
+
+describe('the frame', () => {
+  it('has the panel’s gradients where they are drawn, so a knob keeps its silver cap', () => {
+    phone();
+    page();
+    // A gradient is found by the first element with its id: in a hidden one it paints nothing.
+    const ids = [...document.querySelectorAll('radialGradient[id], linearGradient[id]')];
+    const first = new Map(ids.reverse().map((g) => [g.id, g]));
+    expect(first.size).toBeGreaterThan(0);
+    for (const g of first.values()) {
+      expect(g.closest('.kys-phone-defs, .kys-phone-picture')).not.toBeNull();
+    }
+    expect(player()!.firstElementChild?.matches('svg.kys-phone-defs')).toBe(true);
+  });
+
+  it('names the synth once as the page’s heading', () => {
+    phone();
+    page();
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  });
+});
+
 describe('one synth, two views', () => {
   it('turns the same control as the panel, and the patch is kept across the switch and back', () => {
     phone();
@@ -257,6 +356,105 @@ describe('one synth, two views', () => {
     expect(sends('noteOn')).toHaveLength(1);
     fireEvent.click(screen.getByRole('button', { name: 'Full panel' }));
     expect(sends('noteOff')).toHaveLength(1);
+  });
+});
+
+describe('turning the phone', () => {
+  /** A phone that can be turned: it answers for the side it is on, and tells who listens when that changes. */
+  function turnable() {
+    let upright = true;
+    const heard = new Set<() => void>();
+    vi.spyOn(window, 'matchMedia').mockImplementation(
+      (query: string) =>
+        ({
+          get matches() {
+            if (query === '(max-width: 639px)') return upright;
+            return query === PHONE_PLAYER_QUERY || query === '(max-width: 1023px)';
+          },
+          media: query,
+          addEventListener: (_: string, tell: () => void) => heard.add(tell),
+          removeEventListener: (_: string, tell: () => void) => heard.delete(tell),
+        }) as unknown as MediaQueryList
+    );
+    return () =>
+      act(() => {
+        upright = !upright;
+        heard.forEach((tell) => tell());
+        window.dispatchEvent(new Event('resize'));
+      });
+  }
+
+  it('keeps the patch, Hold, the lesson’s step in the tray and the open sheet, there and back', () => {
+    const turn = turnable();
+    page();
+    const bar = within(screen.getByRole('navigation', { name: 'Beside the panel' }));
+    fireEvent.click(bar.getByRole('button', { name: 'Lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Build it step by step' }));
+    fireEvent.click(
+      within(screen.getByRole('region', { name: 'Lesson step' })).getByRole('button', {
+        name: 'Next step',
+      })
+    );
+    fireEvent.keyDown(trayCutoff(), { key: 'ArrowUp' });
+    fireEvent.click(screen.getByRole('button', { name: /^Hold notes/ }));
+    const before = {
+      player: player(),
+      cutoff: trayCutoff().getAttribute('aria-valuenow'),
+      hold: screen.getByRole('button', { name: /^Hold notes/ }).getAttribute('aria-pressed'),
+    };
+    expect(before.hold).toBe('true');
+
+    for (let side = 0; side < 2; side++) {
+      turn();
+      // The very same player: nothing in it is put up again.
+      expect(player()).toBe(before.player);
+      expect(trayCutoff().getAttribute('aria-valuenow')).toBe(before.cutoff);
+      expect(tray().textContent).toContain('Step 1 · what it sets');
+      expect(screen.getByRole('button', { name: /^Hold notes/ }).getAttribute('aria-pressed')).toBe(
+        'true'
+      );
+      expect(screen.getByRole('dialog', { name: 'Lesson' })).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Choose a patch (now: Fat bass)' })).toBeTruthy();
+    }
+  });
+
+  it('has a shared strip before the tray upright and after it on its side, for Tab as for the eye', () => {
+    const turn = turnable();
+    const nothing = () => undefined;
+    render(
+      <PhonePlayer
+        def={def}
+        values={def.init}
+        target={null}
+        cables={[]}
+        onChange={nothing}
+        heading="Model D"
+        picker={null}
+        site={null}
+        strips={<input aria-label="In the strip" />}
+        onAbout={nothing}
+        onFullPanel={nothing}
+        transport={null}
+        keyboard={null}
+        undo={nothing}
+        canUndo={false}
+        onInspect={nothing}
+        lesson={null}
+        tweaks={[]}
+      />
+    );
+    const strip = screen.getByLabelText('In the strip');
+    const stripFirst = () =>
+      (strip.compareDocumentPosition(tray()) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+    const cutoff = trayCutoff();
+    expect(stripFirst()).toBe(true);
+    turn();
+    expect(stripFirst()).toBe(false);
+    turn();
+    expect(stripFirst()).toBe(true);
+    // Moved, not put up again.
+    expect(screen.getByLabelText('In the strip')).toBe(strip);
+    expect(trayCutoff()).toBe(cutoff);
   });
 });
 

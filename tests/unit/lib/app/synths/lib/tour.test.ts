@@ -61,7 +61,7 @@ describe('buildTour', () => {
     const stops = buildTour(makeMiniD(), {});
     const mixer = byKind(stops, 'module').find((s) => s.module === 'mixer');
 
-    expect(mixer).toMatchObject({ title: 'Mixer', color: MODULES.mixer.color, areaIds: ['mixer'] });
+    expect(mixer).toMatchObject({ title: 'Mixer', color: MODULES.mixer.text, areaIds: ['mixer'] });
     expect(mixer?.controls.map((c) => c.id)).toEqual(['mix.osc1', 'mix.osc2', 'mix.noise']);
     expect(byKind(stops, 'module').find((s) => s.module === 'patch')?.jacks).toHaveLength(
       makeMiniD().jacks.length

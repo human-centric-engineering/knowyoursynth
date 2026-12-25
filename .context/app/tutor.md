@@ -139,8 +139,8 @@ turn costs. `npm run tutor:cost` prints these tables. It calls no model and writ
 
 | Sent on every step | Before t-443: characters | Tokens | Now: characters | Tokens | Limit |
 | ------------------ | ------------------------ | ------ | --------------- | ------ | ----- |
-| Instructions       | 11,608                   | 2,657  | 9,011           | 2,063  | 2,150 |
-| Tool definitions   | 24,779                   | 6,101  | 24,485          | 6,038  | 6,100 |
+| Instructions       | 11,608                   | 2,657  | 9,010           | 2,062  | 2,150 |
+| Tool definitions   | 24,779                   | 6,101  | 24,580          | 6,058  | 6,100 |
 
 The largest definitions are `propose_pattern` (1,479 tokens), `design_sound` (896) and `use_page` (837).
 **`size.test.ts` fails when either passes its limit** (`TUTOR_TOKEN_LIMITS`), and when this table is out of date. There
@@ -594,7 +594,7 @@ an edit to it, which the learner applies or not, as a panel change.
   `entityContext.pattern`. A pattern names no synth, so there is nothing else to check it against. A turn with no
   pattern sends none, and `get_pattern` says so.
 - **`get_pattern` is a summary, not the JSON.** Its settings and effects, then one line per step that holds notes: MIDI
-  note, `g` gate in steps, `v` velocity, `n` nudge, `+` between a chord's notes, then `acc`, `slide`, `r` ratchet, `p`
+  note, `g` gate in steps, `v` velocity, `n` nudge, `+` between a chord's notes, then `acc`, `slide`, `r` repeats, `p`
   chance, the condition, and `off` for a muted step. A rest is left out, and a part B that plays what A does is
   `same as A`. Each mod lane is one line, its values by step with equal neighbours as a run: `filter.cutoff A 1:-3 2-4:0`.
   One this synth has no control for is marked silent.
@@ -604,7 +604,7 @@ an edit to it, which the learner applies or not, as a panel change.
 - **`propose_pattern` is an edit.** It starts from the open pattern (`start: 'open'`) or 16 steps of rests (`'blank'`).
   It can write every field of a pattern but `version`, which is the app's own: `LEFT_OUT` in `pattern-edit.ts` holds
   that list, and `pattern-fields.test.ts` fails when `PatternSchema` gains a field that is in neither.
-- **A step listed with notes is replaced**: on, notes, accent, slide, ratchet and chance. Its condition and lane values
+- **A step listed with notes is replaced**: on, notes, accent, slide, repeats and chance. Its condition and lane values
   stay unless the edit writes them. Listed without notes, only what is named changes.
 - **Shortcuts are the module's own tools** (`tools.ts`), over a run of steps or a whole part: `euclid`, `rotate`,
   `reverse`, `octave`, `degree` (along the pattern's scale) and `copy`. A note shifted past the end of MIDI folds back
@@ -633,7 +633,7 @@ an edit to it, which the learner applies or not, as a panel change.
   pattern does not move. `get_pattern` adds `rack` (`off`, or what is on) where the two differ, and an edit that asks only
   for effects the pattern already has is refused with a pointer to `use_page`'s `set_effects`. Rejected: an Apply that
   sets the rack and changes no pattern, a second way to do what `set_effects` does.
-- **A mark on a rest is refused**, naming the step: an accent, slide, ratchet, chance, condition or mute there is never
+- **A mark on a rest is refused**, naming the step: an accent, slide, repeats, chance, condition or mute there is never
   heard. One on a rest that a shortcut in the same edit fills is kept.
 - **Without a panel.** Only a lane needs the synth, so `start: 'blank'` works on a turn with no `entityContext`, as an
   eval run is, and a lane there is refused.
@@ -926,7 +926,16 @@ as it arrives, and a designed sound opens as it arrives, as the prototype's did.
   cable is suggested only where one can go from an output jack to an input the app models; elsewhere the question is why
   the patch sounds as it does. A pad and chords only on a synth that plays three notes or more as it first opens, a
   bass and a bassline on the rest, and drums on the drum synths (`DRUM_SYNTHS`: add a new one to it).
-- **The meter** reads the allowance when the panel opens and after every turn. At zero, or on a 429
+- **How it is drawn** (`f-player-drawers` t-463, the boards `Tutor` and `TutorParts`): the learner's words in a bubble at
+  the right, the answer as plain text, and what came with it as cards under it (`.kys-offer`). The question goes in one
+  box (`.kys-tutor-ask`) which grows to five lines, with Ask, or Stop, in it. What the tutor points at or offers is
+  blue-green; a part of the synth has its own colour (`moduleOf`); amber stays with lamps and readouts.
+- **A screen reader hears an answer once, whole** (`Announcer`, `wholeAnswer`). The text arrives a few letters at a time,
+  so the log itself is `aria-live="off"` and the finished answer is put in a live region beside it, with what it offers,
+  the patch it opened, what it did on the page and that it found patches.
+  A conversation carried on is not read out. An error is an alert of its own.
+- **The meter** reads the allowance when the panel opens and after every turn: a dial and "26 questions left today", in
+  the drawer's head (`head`, a portal) or, in a sheet, a line of its own. At zero, or on a 429
   `TUTOR_ALLOWANCE_SPENT` (whose `details` it takes), the composer closes.
 - **The library's empty search** offers "ask the tutor to design one", which scrolls to the panel and
   puts "Design a patch: _the search_" in the composer, cut to the 4,000 characters the route takes.
@@ -970,11 +979,20 @@ above the number of synths.
   first, and the instructions ask for one, so a second is a correction. Rejected: combining every
   proposal of the turn, which would keep a control a correction meant to drop; and offering each as
   its own chip, where applying one makes the others stale.
-- **The chip** lists the change one line per control and cable, as the panel reads them
-  ("CUTOFF FREQUENCY: 1 · 1.3 kHz → −3 · 80 Hz"), and offers "Apply 3 changes + 1 cable". Apply
-  waits for the turn to end, since a later step may still replace the proposal, and is then offered
-  only while the panel is still the one the turn sent. Otherwise the proposal is dropped and the chip
+- **The offer** is a card headed with how much it changes ("3 changes + 1 cable") and the part of the synth, where it is
+  one. It lists each control with what it reads now and what it would (`offered()`: "CUTOFF FREQUENCY 1 · 1.3 kHz ›
+  −3 · 80 Hz"), then each cable; past six, a button shows the rest. **Apply to the panel** makes the change. It waits for the turn to end, since a later step may still replace the proposal, and is then offered
+  only while the panel is still the one the turn sent. Otherwise the proposal is dropped and the card
   says the panel changed since, and to ask again.
+- **The last offer is ringed on the panel while it can be taken** (`offerStore`, drawn by `OfferLayer`): each control
+  and jack, with a tick on a knob at the value it would be set to. The rings go when it is applied, the panel moves on,
+  or the tutor is put away, and give way to a walkthrough of something else. Undo brings them back with the offer. While
+  they are up the lesson's own marks wait (`tutorMarksStore`), as they do under a walkthrough: one thing marks the panel
+  at a time.
+- **Show me first** goes through the offer as a walkthrough (`offerWalkthrough`): a stop for each control and cable, with
+  what it reads now and what it would, and only that one's ring. It changes nothing, and closes for good if the offer is
+  applied or no longer fits. A stop named after its one control has the button "What it does", for the Inspector, in
+  place of the name again.
 - **Apply** snapshots the panel, then sets the controls, takes the cables out and plugs the new ones
   in, as turning the controls would: the sound and the lesson step stay. **Undo** puts the snapshot
   back, and is enabled only while the panel still shows the change: BeatBuddy's chip rule. After
@@ -1022,8 +1040,9 @@ an earlier visit does not bring its walkthroughs back.
   Memory cover, in its compact one) is not lit, and the card says so. A matrix point's amount (the MicroFreak's) is ringed
   with its point shown as picked, one point at a time. A control on a menu page that is not showing (most of the DeepMind's) lights its section instead. A cable
   taken out since still has its two jacks ringed.
-- **Names can be pressed**, and open in the Inspector. From `lg` up the card docks on the
-  left while the tutor is open, whatever side it is kept on. Below `lg` the Inspector's sheet takes the tutor's place, and
+- **Names can be pressed**, and open in the Inspector. From `lg` up the card
+  stands beside the panel on the side it is kept, or in front of the tutor where the two share a place, the walkthrough
+  keeping its light behind it. Below `lg` the Inspector's sheet takes the tutor's place, and
   the walkthrough is at the same stop when the tutor is opened again.
 
 **Who owns the light.** The lesson, tour, search and panel Undo write `highlightStore` and `findStore`. The walkthrough
@@ -1035,17 +1054,19 @@ are the walkthrough's light while there is one and those two stores otherwise. S
   `highlightStore` and restoring it, as `use-panel-history.ts` does. An Undo running as the walkthrough closed would
   have saved the walkthrough's light and put it back for good.
 - **The latest thing the learner asks for has the panel.** A lesson step, a lesson step's moves, a find, the tour or a
-  stop of it, or Explain sections coming on closes the walkthrough. The page counts the asking in `pointed`, not a
+  stop of it, or Sections coming on closes the walkthrough. The page counts the asking in `pointed`, not a
   change in what is shown, so asking for the step or the find already there closes it too. The tour's own sections in
   `findStore` are not counted: it puts them back by itself when the panel is pressed.
-- Putting the tutor away puts the light out, and opening it again lights the same stop.
+- Putting the tutor away puts the light out, and opening it again lights the same stop. Turning its place over to the
+  lesson card (`synth-page.md`, f-player-drawers t-462) does the same, and a walkthrough that arrives while the card is
+  in front brings the tutor forward.
 
 Code that lights the panel writes to `highlightStore` or `findStore`; code that draws it reads `litStore` or
 `spotStore`. Don't read the first two to draw, or it will not follow the walkthrough.
 
 **Keeping it in view.** The page scrolls each stop into the part of the panel the tutor leaves clear. From `lg` up that
-is left of the drawer and above the dock; a fitted panel has nothing to scroll, so it is lent room on its right as wide
-as the drawer covers, taken back on closing. Below `lg` the tutor's sheet is docked at half height while a walkthrough
+is the stage beside the drawer: the panel refits to it (t-456), and one at its smallest is scrolled to the stop.
+Below `lg` the tutor's sheet is docked at half height while a walkthrough
 is open, showing the stop alone; pulled taller it shows the conversation and composer too. On a phone the full panel
 stands in for the phone player until it closes, without touching the learner's own choice of view.
 
@@ -1062,16 +1083,16 @@ t-438. `use_page` does what the learner's own buttons do. The page sends what it
 metronome and count-in, and the effects. The page also sends `reading`, how the patch sounds, when its pattern pickers have
 already worked that out; it is for `find_patterns` to rank by, and `get_panel` leaves it out. The name of a patch of the learner's own, or of someone else's, is never sent.
 
-| Action                           | What it does                                                                                                                                                         | When                                    |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `open`, `close`                  | a view: `routing`, `scope`, `sound_map` (Sensitive), `unused_parts` (Dim unused), `live_signal`, `sections`, `tour`, `history`, `limits` (not modelled), `sequencer` | at once                                 |
-| `play`, `stop`                   | the page's Play and Stop                                                                                                                                             | at once; a button when the sound is off |
-| `play_notes`                     | a note or chord, let go after `seconds` (at most 4)                                                                                                                  | at once; a button when the sound is off |
-| `set_hold`, `set_octave`         | the piano's Hold and octave                                                                                                                                          | at once                                 |
-| `set_tempo`                      | the pattern's tempo; the sequencer's Undo takes it back                                                                                                              | at once                                 |
-| `set_effects`                    | the rack, its four units and their levels                                                                                                                            | at once                                 |
-| `go_to_step`, `finish_lesson`    | a lesson step, its moves shown one at a time as Next shows them                                                                                                      | a button, with one Undo                 |
-| `default_patch`, `restore_patch` | the Default patch, or the open patch as it came                                                                                                                      | a button, with one Undo                 |
+| Action                           | What it does                                                                                                                                                     | When                                    |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| `open`, `close`                  | a view: `routing`, `scope`, `sound_map` (Sensitive), `unused_parts` (In use), `live_signal`, `sections`, `tour`, `history`, `limits` (not modelled), `sequencer` | at once                                 |
+| `play`, `stop`                   | the page's Play and Stop                                                                                                                                         | at once; a button when the sound is off |
+| `play_notes`                     | a note or chord, let go after `seconds` (at most 4)                                                                                                              | at once; a button when the sound is off |
+| `set_hold`, `set_octave`         | the piano's Hold and octave                                                                                                                                      | at once                                 |
+| `set_tempo`                      | the pattern's tempo; the sequencer's Undo takes it back                                                                                                          | at once                                 |
+| `set_effects`                    | the rack, its four units and their levels                                                                                                                        | at once                                 |
+| `go_to_step`, `finish_lesson`    | a lesson step, its moves shown one at a time as Next shows them                                                                                                  | a button, with one Undo                 |
+| `default_patch`, `restore_patch` | the Default patch, or the open patch as it came                                                                                                                  | a button, with one Undo                 |
 
 **Left to the learner**, each with its reason in `PAGE_CONTROLS`: saving, sharing, publishing, renaming, deleting and
 reporting; signing in; the sound's switch and MIDI, which a browser gives only to a person's press; choosing a library
@@ -1098,11 +1119,12 @@ screen, the piano, the harmonics, the magnifier, help).
   away and a hidden tab do not. Only an action arriving or a press turns the sound on, never the next note in the line. While a patch loads or a step's moves are made, they wait for the panel to
   be set. They go straight to the synth, not through the page's keys, which can write a note onto a sequencer step.
 - **With a walkthrough in the same answer**, the walkthrough has the panel, whichever came first. A view that would cover
-  it (the signal diagram, Explain sections, the tour, the dialogs, and the sequencer below `lg`) becomes a button. In a
+  it (the signal diagram, Sections, the tour, the dialogs, and the sequencer below `lg`) becomes a button. In a
   later answer the view opens, and those that take the panel close the walkthrough.
 - **Nothing opens behind the tutor.** Below `lg` a view on the panel puts the tutor's sheet away, and the sequencer's sheet
   takes its place. When the same answer left
-  something to press or read, the view is a button instead. From `lg` up the signal diagram is drawn clear of the drawer. The phone player has no panel to show a
+  something to press or read, the view is a button instead. From `lg` up the panel and its views are drawn beside the drawer. The panel shows one view at a time, so
+  opening one closes the last; `live_signal` is apart from them. The phone player has no panel to show a
   view on, so the learner is told to press Full panel. Rejected: switching the view for them, which is a choice the page
   remembers.
 

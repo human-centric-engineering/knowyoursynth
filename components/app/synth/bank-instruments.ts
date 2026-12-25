@@ -10,10 +10,7 @@ import { useEffect, useState } from 'react';
 import { z } from 'zod';
 import { apiClient } from '@/lib/api/client';
 import { logger } from '@/lib/logging';
-import {
-  PickerInstrumentSchema,
-  type PickerInstrument,
-} from '@/components/app/synth/picker-entries';
+import { PickerInstrumentSchema, type PickerInstrument } from '@/lib/app/picker/entries';
 
 const ListSchema = z.array(PickerInstrumentSchema);
 

@@ -14,8 +14,9 @@ import {
   useStore,
 } from '@/components/app/synth/stores';
 import type { ItemFocus } from '@/components/app/synth/stores';
+import { lessMovement } from '@/components/app/ui/less-movement';
 import { MotorDisc } from '@/components/app/panel/motor-disc';
-import { moduleOf } from '@/lib/app/synths/lib/modules';
+import { LAMP as ACCENT, MARK, MARK_INK } from '@/lib/app/synths/lib/palette';
 import { matrixClick } from '@/lib/app/synths/lib/matrix-points';
 import { formatValue, luminance } from '@/lib/app/synths/lib/patch';
 import type {
@@ -54,7 +55,6 @@ import { maxAtBottom } from '@/lib/app/synths/contract';
 
 export const PAPER = '#f3f4ef';
 export const INK = '#1c2530';
-const ACCENT = '#f6a63a';
 
 // ── Types the parts share ───────────────────────────────────────────────────
 
@@ -69,9 +69,12 @@ export interface PanelCtx {
   panelFill: string;
   /** The panel switched to English: every printed string goes through it (`SynthDef.translation`). */
   tr?: (printed: string) => string;
+  /** A lit rocker, slide switch or button is ringed close, in a box, as the player's frame has it; else in a circle. */
+  boxRings?: boolean;
   /**
    * Drawn alone in the phone player's tray (`f-phone-player`), which scrolls with the page: a swipe over a control
-   * must scroll, not turn it. A knob then turns by a sideways drag only, and a fader from its cap only.
+   * must scroll, not turn it. A knob then turns by a sideways drag only, and a fader from its cap only. Its printed
+   * name is left out, as the tray has it over the control.
    */
   tray?: boolean;
 }
@@ -1094,6 +1097,70 @@ function Screen({ d, ctx, values }: { d: LcdDecor; ctx: PanelCtx; values: Contro
   );
 }
 
+/**
+ * The ring the app draws round a part it is pointing at (a lesson's step, the search, the tutor): blue-green with a
+ * dark rim either side, so it reads on a red, an orange and a cream face as it does on a black one.
+ */
+export function MarkCircle({
+  cx,
+  cy,
+  r,
+  w = 4,
+  of,
+}: {
+  cx: number;
+  cy: number;
+  r: number;
+  w?: number;
+  /** The id of the control or jack it is round (`data-mark`). */
+  of?: string;
+}) {
+  return (
+    <g className="kys-pulse" data-mark={of} data-thin={w < 4 || undefined} pointerEvents="none">
+      <circle
+        className="kys-mark-rim"
+        cx={cx}
+        cy={cy}
+        r={r}
+        fill="none"
+        stroke={MARK_INK}
+        strokeWidth={w + 4}
+      />
+      <circle
+        className="kys-mark-line"
+        cx={cx}
+        cy={cy}
+        r={r}
+        fill="none"
+        stroke={MARK}
+        strokeWidth={w}
+      />
+    </g>
+  );
+}
+
+/** The same mark round a part that is not round. */
+export function MarkRect({
+  w = 4,
+  of,
+  ...box
+}: {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  rx: string;
+  w?: number;
+  of?: string;
+}) {
+  return (
+    <g className="kys-pulse" data-mark={of} data-thin={w < 4 || undefined} pointerEvents="none">
+      <rect className="kys-mark-rim" {...box} fill="none" stroke={MARK_INK} strokeWidth={w + 4} />
+      <rect className="kys-mark-line" {...box} fill="none" stroke={MARK} strokeWidth={w} />
+    </g>
+  );
+}
+
 /** What every control part takes. */
 export interface ControlPartProps<C extends Control> {
   c: C;
@@ -1131,17 +1198,13 @@ export const MenuRow = memo(function MenuRow({
   return (
     <g>
       {hl && (
-        <rect
-          className="kys-pulse"
+        <MarkRect
+          of={c.id}
           x={left - 3}
           y={c.y - c.h / 2 - 2}
           width={c.w + 6}
           height={c.h + 4}
           rx="4"
-          fill="none"
-          stroke={moduleOf(c.module).color}
-          strokeWidth="4"
-          pointerEvents="none"
         />
       )}
       <text
@@ -1176,8 +1239,8 @@ export const MenuRow = memo(function MenuRow({
         <path
           transform={`translate(${right - vw - 12} ${c.y})`}
           d="M5 0 L-6 -6 L-6 6 Z"
-          fill={ACCENT}
-          stroke="#0008"
+          fill={MARK}
+          stroke={MARK_INK}
           strokeWidth="1"
           pointerEvents="none"
         />
@@ -1451,7 +1514,6 @@ export const Select = memo(function Select({
     },
     [c.id]
   );
-  const col = moduleOf(c.module).color;
   // a matrix without the panel's values would read every point as off: drawn as plain buttons instead
   if (c.matrix && values)
     return (
@@ -1463,7 +1525,7 @@ export const Select = memo(function Select({
         onChange={onChange}
         values={values}
         hover={hover}
-        hl={hl ? col : null}
+        hl={hl}
       />
     );
   return (
@@ -1487,17 +1549,13 @@ export const Select = memo(function Select({
               />
             )}
             {hl && (
-              <rect
-                className="kys-pulse"
+              <MarkRect
+                of={c.id}
                 x={ox - c.w / 2 - 8}
                 y={oy - c.h / 2 - 8}
                 width={c.w + 16}
                 height={c.h + 16}
                 rx="9"
-                fill="none"
-                stroke={col}
-                strokeWidth="4"
-                pointerEvents="none"
               />
             )}
             {cap ? (
@@ -1530,8 +1588,8 @@ export const Select = memo(function Select({
                 cx={ox + c.w / 2 + 5}
                 cy={oy - c.h / 2 - 5}
                 r="6"
-                fill={ACCENT}
-                stroke="#0008"
+                fill={MARK}
+                stroke={MARK_INK}
                 pointerEvents="none"
               />
             )}
@@ -1576,14 +1634,7 @@ export const Select = memo(function Select({
         );
       })}
       {c.lever && (
-        <SprungLever
-          c={c}
-          value={value}
-          ctx={ctx}
-          onChange={onChange}
-          hover={hover}
-          hl={hl ? col : null}
-        />
+        <SprungLever c={c} value={value} ctx={ctx} onChange={onChange} hover={hover} hl={hl} />
       )}
     </g>
   );
@@ -1606,7 +1657,7 @@ function MatrixPoints({
 }: ControlPartProps<SelectControl> & {
   values: ControlValues;
   hover: HoverHandlers;
-  hl: string | null;
+  hl: boolean;
 }) {
   const r = c.w / 2;
   // decided on the pick the panel draws (a lane's, while one plays it)
@@ -1624,18 +1675,7 @@ function MatrixPoints({
         const on = typeof amount === 'number' && amount !== 0;
         return (
           <g key={String(o.v)}>
-            {hl && (
-              <circle
-                className="kys-pulse"
-                cx={ox}
-                cy={oy}
-                r={r + 6}
-                fill="none"
-                stroke={hl}
-                strokeWidth="3"
-                pointerEvents="none"
-              />
-            )}
+            {hl && <MarkCircle of={c.id} cx={ox} cy={oy} r={r + 6} w={3} />}
             {chosen && (
               <circle
                 className="kys-blink"
@@ -1653,8 +1693,8 @@ function MatrixPoints({
                 cx={ox + r}
                 cy={oy - r}
                 r="5"
-                fill={ACCENT}
-                stroke="#0008"
+                fill={MARK}
+                stroke={MARK_INK}
                 pointerEvents="none"
               />
             )}
@@ -1718,7 +1758,7 @@ function SprungLever({
 }: Pick<ControlPartProps<SelectControl>, 'c' | 'value' | 'ctx' | 'onChange'> & {
   hover: ReturnType<typeof useHover>;
   /** The highlight's colour while the control is highlighted: the lever pulses with its lamps. */
-  hl: string | null;
+  hl: boolean;
 }) {
   const [push, setPush] = useState<-1 | 0 | 1>(0);
   if (!c.lever) return null;
@@ -1796,17 +1836,13 @@ function SprungLever({
   return (
     <g>
       {hl && (
-        <rect
-          className="kys-pulse"
+        <MarkRect
+          of={c.id}
           x={h ? x - len - r - 8 : x - r - 8}
           y={h ? y - r - 8 : y - len - r - 8}
           width={h ? 2 * (len + r + 8) : 2 * (r + 8)}
           height={h ? 2 * (r + 8) : 2 * (len + r + 8)}
           rx="9"
-          fill="none"
-          stroke={hl}
-          strokeWidth="4"
-          pointerEvents="none"
         />
       )}
       {body}
@@ -2060,19 +2096,10 @@ function useKnobDrag(
 function Highlight({ c, r }: { c: Control; r: number }) {
   const on = useStore(litStore, (ids) => ids.includes(c.id));
   if (!on) return null;
-  const col = moduleOf(c.module).color;
   return (
     <g pointerEvents="none">
-      <circle cx={c.x} cy={c.y} r={r} fill={col} opacity="0.16" />
-      <circle
-        className="kys-pulse"
-        cx={c.x}
-        cy={c.y}
-        r={r}
-        fill="none"
-        stroke={col}
-        strokeWidth="4"
-      />
+      <circle cx={c.x} cy={c.y} r={r} fill={MARK} opacity="0.16" />
+      <MarkCircle of={c.id} cx={c.x} cy={c.y} r={r} />
     </g>
   );
 }
@@ -2088,7 +2115,7 @@ function ControlLabel({
   extentTop: number;
   extentBottom: number;
 }) {
-  if (!c.label || c.labelPos === 'none' || !c.labelPos) return null;
+  if (ctx.tray || !c.label || c.labelPos === 'none' || !c.labelPos) return null;
   const size = c.labelSize || (c.type === 'knob' ? 17 : 12);
   const lines = printed(ctx, c.label).split('\n').length;
   const gap = c.labelGap || 0;
@@ -2922,8 +2949,8 @@ export const Knob = memo(function Knob({
       <path
         transform={`translate(${gx} ${gy}) rotate(${ta})`}
         d="M0 5 L7 -8 L-7 -8 Z"
-        fill={ACCENT}
-        stroke="#0008"
+        fill={MARK}
+        stroke={MARK_INK}
         strokeWidth="1"
         pointerEvents="none"
       />
@@ -3392,8 +3419,8 @@ export const Switch = memo(function Switch({
         cx={vert ? x + w / 2 + 9 : x + f * w}
         cy={vert ? y + f * h : y - h / 2 - 9}
         r="5"
-        fill={ACCENT}
-        stroke="#0008"
+        fill={MARK}
+        stroke={MARK_INK}
         pointerEvents="none"
       />
     );
@@ -3403,8 +3430,8 @@ export const Switch = memo(function Switch({
         cx={x + w / 2 + 6}
         cy={y - h / 2 - 6}
         r="5"
-        fill={ACCENT}
-        stroke="#0008"
+        fill={MARK}
+        stroke={MARK_INK}
         pointerEvents="none"
       />
     );
@@ -3417,7 +3444,18 @@ export const Switch = memo(function Switch({
         extentTop={h / 2 + 9}
         extentBottom={c.labelPos === 'bottom' ? h / 2 + 4 : w / 2 + 8}
       />
-      <Highlight c={c} r={Math.max(Math.max(w, h) * 0.78, reach + 6)} />
+      {c.type === 'toggle' || !ctx.boxRings ? (
+        <Highlight c={c} r={Math.max(Math.max(w, h) * 0.78, reach + 6)} />
+      ) : (
+        <BoxHighlight
+          id={c.id}
+          x={x - w / 2 - 9}
+          y={y - h / 2 - 9}
+          width={w + 18}
+          height={h + 18}
+          rx="11"
+        />
+      )}
       {body}
       {ghost}
       <rect
@@ -3541,6 +3579,9 @@ function useFaderDrag(c: FaderControl, value: number, onChange: ControlChange): 
   };
 }
 
+/** The reach of a fader's cap in the phone player's tray, in view units: 44 px at the size the tray draws a fader. */
+export const TRAY_CAP = 79;
+
 export const Fader = memo(function Fader({
   c,
   value: raw,
@@ -3595,8 +3636,8 @@ export const Fader = memo(function Fader({
       <path
         transform={`translate(${c.x - 20} ${gy})`}
         d="M5 0 L-8 -7 L-8 7 Z"
-        fill={ACCENT}
-        stroke="#0008"
+        fill={MARK}
+        stroke={MARK_INK}
         strokeWidth="1"
         pointerEvents="none"
       />
@@ -3604,8 +3645,8 @@ export const Fader = memo(function Fader({
       <path
         transform={`translate(${gx} ${c.y + 20})`}
         d="M0 -5 L-7 8 L7 8 Z"
-        fill={ACCENT}
-        stroke="#0008"
+        fill={MARK}
+        stroke={MARK_INK}
         strokeWidth="1"
         pointerEvents="none"
       />
@@ -3620,7 +3661,7 @@ export const Fader = memo(function Fader({
         extentTop={vert ? len / 2 + 16 : 18}
         extentBottom={vert ? len / 2 + 14 : 18}
       />
-      <FaderHighlight c={c} r={hl} />
+      <BoxHighlight id={c.id} {...hl} rx="16" />
       <g stroke={ctx.ink} strokeWidth="2.2" strokeLinecap="round" opacity={ctx.outline ? 0.8 : 0.9}>
         {ticks}
       </g>
@@ -3747,7 +3788,7 @@ export const Fader = memo(function Fader({
       over the slot scrolls. On the panel, the whole slot. */}
       <rect
         {...(ctx.tray
-          ? { x: cx - capW / 2 - 10, y: cy - capH / 2 - 10, width: capW + 20, height: capH + 20 }
+          ? { x: cx - TRAY_CAP / 2, y: cy - TRAY_CAP / 2, width: TRAY_CAP, height: TRAY_CAP }
           : {
               x: Math.min(slot.x, cx - capW / 2) - 6,
               y: Math.min(slot.y, cy - capH / 2) - 6,
@@ -3775,20 +3816,23 @@ export const Fader = memo(function Fader({
   );
 });
 
-function FaderHighlight({
-  c,
-  r,
+function BoxHighlight({
+  id,
+  ...box
 }: {
-  c: FaderControl;
-  r: { x: number; y: number; width: number; height: number };
+  id: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  rx: string;
 }) {
-  const on = useStore(litStore, (ids) => ids.includes(c.id));
+  const on = useStore(litStore, (ids) => ids.includes(id));
   if (!on) return null;
-  const col = moduleOf(c.module).color;
   return (
     <g pointerEvents="none">
-      <rect {...r} rx="16" fill={col} opacity="0.16" />
-      <rect {...r} rx="16" className="kys-pulse" fill="none" stroke={col} strokeWidth="4" />
+      <rect {...box} fill={MARK} opacity="0.16" />
+      <MarkRect of={id} {...box} />
     </g>
   );
 }
@@ -3858,18 +3902,7 @@ export const Jack = memo(function Jack({
           ctx={ctx}
         />
       )}
-      {hl && (
-        <circle
-          className="kys-pulse"
-          cx={j.x}
-          cy={j.y}
-          r={r * 1.7}
-          fill="none"
-          stroke="#ff5d8f"
-          strokeWidth="4"
-          pointerEvents="none"
-        />
-      )}
+      {hl && <MarkCircle of={j.id} cx={j.x} cy={j.y} r={r * 1.7} />}
       {ctx.outline ? (
         <g stroke={INK} fill={PAPER} strokeWidth="1.8">
           <polygon points={hex} />
@@ -3919,18 +3952,7 @@ export const Jack = memo(function Jack({
           <circle cx={j.x} cy={j.y} r={r * 0.46} fill="#050505" />
         </g>
       )}
-      {pending && (
-        <circle
-          className="kys-pulse"
-          cx={j.x}
-          cy={j.y}
-          r={r * 1.45}
-          fill="none"
-          stroke="#fff"
-          strokeWidth="3"
-          pointerEvents="none"
-        />
-      )}
+      {pending && <MarkCircle cx={j.x} cy={j.y} r={r * 1.45} w={3} />}
       <circle
         cx={j.x}
         cy={j.y}
@@ -3978,6 +4000,8 @@ export interface CableProps {
   onRemove?: (e: MouseEvent<SVGElement>) => void;
   ghost?: boolean;
   active?: boolean;
+  /** The open lesson step plugs it: outlined as a ring is (`MarkCircle`). */
+  marked?: boolean;
   faded?: boolean;
   hover?: CableHandlers | null;
   plugs?: [CableHandlers, CableHandlers] | null;
@@ -4020,12 +4044,6 @@ export function swingStep(s: Swing, rx: number, ry: number, len: number, dt: num
   return { px: s.px + vx * dt, py: s.py + vy * dt, vx, vy };
 }
 
-/** Whether the visitor asks for less motion: the panel's animations are then done at once. */
-export const reducedMotion = () =>
-  typeof window !== 'undefined' &&
-  typeof window.matchMedia === 'function' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 /**
  * How far a cable's belly is from where it hangs, while it swings: (0, 0) at rest, which is all a static render (a
  * shared image, a test) ever sees. It runs a frame loop only while there is a swing.
@@ -4060,7 +4078,7 @@ function useSwing(rx: number, ry: number, len: number, sag: number, drop: boolea
   const frame = useRef(0);
 
   useEffect(() => {
-    if (reducedMotion()) return;
+    if (lessMovement()) return;
     if (!body.current) {
       // A cable just plugged in carries on the swing of the one it replaces, jolted a little as its plug seats, or
       // with none to carry on, falls into place; one already there hangs still.
@@ -4132,6 +4150,7 @@ export function Cable({
   onRemove,
   ghost,
   active,
+  marked,
   faded,
   hover,
   plugs,
@@ -4157,6 +4176,12 @@ export function Cable({
       onClick={onRemove}
       {...(hover || {})}
     >
+      {marked && (
+        <g data-cable-mark="" fill="none" strokeLinecap="round">
+          <path d={d} stroke={MARK_INK} strokeWidth={22 * scale} />
+          <path d={d} stroke={MARK} strokeWidth={17 * scale} />
+        </g>
+      )}
       {active && (
         <path
           d={d}
@@ -4228,7 +4253,7 @@ export function FallingCable({
     done.current = onDone;
   });
   useEffect(() => {
-    if (reducedMotion()) {
+    if (lessMovement()) {
       done.current();
       return undefined;
     }
@@ -4432,8 +4457,8 @@ export const Joystick = memo(function Joystick({
         cx={c.x + num(target) * reach}
         cy={c.y - y * reach}
         r="6"
-        fill={ACCENT}
-        stroke="#0008"
+        fill={MARK}
+        stroke={MARK_INK}
         pointerEvents="none"
       />
     ) : null;
@@ -4707,15 +4732,13 @@ export function Matrix({
     m.cols.forEach((cId, j) => {
       if (lit.includes(cId))
         rings.push(
-          <circle
+          <MarkCircle
             key={`h${i},${j}`}
-            className="kys-pulse"
+            of={`${r}>${cId}`}
             cx={hx(j)}
             cy={hy(i)}
             r={P * 0.55}
-            fill="none"
-            stroke="#ff5d8f"
-            strokeWidth="3.5"
+            w={3.5}
           />
         );
     });
@@ -4798,17 +4821,14 @@ function MatrixLegend({ j, w, h, on }: { j: JackDef; w: number; h: number; on: b
   return (
     <g>
       {on && (
-        <rect
-          className="kys-pulse"
+        <MarkRect
+          of={j.id}
           x={j.x - w / 2 - 3}
           y={j.y - h / 2 - 3}
           width={w + 6}
           height={h + 6}
           rx="5"
-          fill="none"
-          stroke="#ff5d8f"
-          strokeWidth="3"
-          pointerEvents="none"
+          w={3}
         />
       )}
       <rect

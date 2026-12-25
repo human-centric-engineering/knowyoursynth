@@ -25,7 +25,14 @@ import type { CatalogueSound, CatalogueSynth, SynthDetail } from '@/lib/app/cata
 import type { UserSoundDetail, UserSoundSummary } from '@/lib/app/sounds/data';
 import type { SoundLesson } from '@/lib/app/sounds/lesson';
 import { newPattern } from '@/lib/app/sequencer/pattern';
-import { openSide, reducedMotion, stepShown, tallScreen } from '@/tests/helpers/synth-side';
+import {
+  openSide,
+  pickFromMenu,
+  reducedMotion,
+  stepShown,
+  tallScreen,
+  showPatches,
+} from '@/tests/helpers/synth-side';
 import { expectRiff, patternsSent } from '@/tests/helpers/riff-sent';
 
 const { router, engine, auth, api } = vi.hoisted(() => ({
@@ -202,13 +209,18 @@ const button = (name: string | RegExp) => screen.getByRole('button', { name });
 /** The library, opening its drawer at `lg` and up (t-70). */
 const soundLibrary = () => {
   openSide('Sounds');
+  showPatches('Library');
   return screen.getByRole('region', { name: 'Patch library' });
 };
+/** The header's Save and Share, each opening what it does under it (`f-player-frame` t-453). */
+const openSave = () => fireEvent.click(button('Save this patch'));
+const openShare = () => fireEvent.click(button('Share this patch'));
 const loadedName = () => screen.getByText('Patch:').nextElementSibling?.textContent;
 const cutoff = () =>
   screen.getAllByRole('slider', { name: /CUTOFF/ })[0].getAttribute('aria-valuenow');
 const mySounds = () => {
   openSide('Sounds');
+  showPatches('Mine');
   return screen.getByRole('region', { name: 'My patches' });
 };
 
@@ -246,11 +258,14 @@ afterEach(() => {
 // ── signed out ──────────────────────────────────────────────────────────────
 
 describe('signed out', () => {
-  it('offers Save a copy as sign-in that comes back to this synth, and asks nothing of the API', () => {
+  it('offers Save and Share as sign-in that comes back to this synth, and asks nothing of the API', () => {
     page();
-    const save = screen.getByRole('link', { name: 'Save a copy…' });
+    const save = screen.getByRole('link', { name: 'Save' });
     expect(save.getAttribute('href')).toBe(
       `/login?callbackUrl=${encodeURIComponent('/synths/model-d')}`
+    );
+    expect(screen.getByRole('link', { name: 'Share' }).getAttribute('href')).toBe(
+      save.getAttribute('href')
     );
     const signIn = within(mySounds()).getByRole('link', { name: 'Sign in' });
     expect(signIn.getAttribute('href')).toBe(save.getAttribute('href'));
@@ -259,7 +274,7 @@ describe('signed out', () => {
 
   it('keeps the view in the address it comes back to', () => {
     page({ viewParam: 'outline' });
-    expect(screen.getByRole('link', { name: 'Save a copy…' }).getAttribute('href')).toBe(
+    expect(screen.getByRole('link', { name: 'Save' }).getAttribute('href')).toBe(
       `/login?callbackUrl=${encodeURIComponent('/synths/model-d?view=outline')}`
     );
   });
@@ -291,8 +306,8 @@ describe('signed out', () => {
     page({ guestWaitlist: <form aria-label="The waitlist form" /> });
 
     // A button that opens the prompt, not a link to sign-in.
-    expect(screen.queryByRole('link', { name: 'Save a copy…' })).toBeNull();
-    fireEvent.click(button('Save a copy…'));
+    expect(screen.queryByRole('link', { name: 'Save' })).toBeNull();
+    fireEvent.click(button('Save'));
     expect(screen.getByText(/^Saving a patch needs an account\./)).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Sign in' }).getAttribute('href')).toBe(
       `/login?callbackUrl=${encodeURIComponent('/synths/model-d')}`
@@ -300,11 +315,19 @@ describe('signed out', () => {
     expect(api.get).not.toHaveBeenCalled();
   });
 
-  it('shows neither the buttons nor sign-in while the session is still being read', () => {
+  it('opens the waitlist prompt from Share too, in its own words', () => {
+    page({ guestWaitlist: <form aria-label="The waitlist form" /> });
+    fireEvent.click(button('Share'));
+    expect(screen.getByText(/^Sharing a patch needs an account\./)).toBeTruthy();
+    expect(screen.queryByText(/^Saving a patch needs/)).toBeNull();
+  });
+
+  it('offers neither saving nor sign-in while the session is still being read', () => {
     auth.pending = true;
     page();
-    expect(screen.queryByRole('link', { name: 'Save a copy…' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Save a copy…' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Save' })).toBeNull();
+    expect(button('Save this patch')).toBeDisabled();
+    expect(button('Share this patch')).toBeDisabled();
     expect(within(mySounds()).getByText('Loading your patches…')).toBeTruthy();
   });
 });
@@ -324,7 +347,7 @@ describe('My patches', () => {
         within(mySounds()).getByText(/^You haven't saved a patch on the Model D yet\./)
       ).toBeTruthy()
     );
-    fireEvent.click(button('Save a copy…'));
+    openSave();
     expect(screen.queryByText(/needs an account/)).toBeNull();
     expect(screen.getByRole('textbox', { name: /Name/ })).toBeTruthy();
   });
@@ -403,6 +426,7 @@ describe('My patches', () => {
         .getAttribute('aria-current')
     ).toBe('true');
     // Its own buttons replace Save a copy.
+    openSave();
     for (const name of ['Save', 'Save as…', 'Rename…', 'Delete…'])
       expect(button(name)).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Save a copy…' })).toBeNull();
@@ -540,8 +564,10 @@ describe('My patches', () => {
     expect(screen.queryByText('mine')).toBeNull();
     expect(stepShown()).toBe('step 0 of 1');
     // Save no longer writes to Night bass: it makes a new copy of the library sound.
-    expect(button('Save a copy…')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Save' })).toBeNull();
+    openSave();
+    expect(screen.getByRole('form', { name: /^Save a copy of/ })).toBeTruthy();
+    expect(screen.getByRole('textbox', { name: /^Name/ })).toHaveFocus();
+    expect(screen.queryByRole('button', { name: 'Rename…' })).toBeNull();
   });
 
   it('credits no library sound for one that is not a copy, whatever was on the panel before', async () => {
@@ -572,6 +598,17 @@ describe('saving', () => {
     auth.signedIn = true;
   });
 
+  it('offers a patch that is not saved yet as something to save first, from Share', async () => {
+    serve([]);
+    page();
+    await waitFor(() => expect(button('Share this patch')).toBeEnabled());
+    openShare();
+    expect(screen.queryByRole('button', { name: 'Share with a link' })).toBeNull();
+    fireEvent.click(button('Save it first'));
+    expect(screen.getByRole('textbox', { name: /^Name/ })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Save it first' })).toBeNull();
+  });
+
   it('saves a copy of the library sound with credit and the panel as it is now', async () => {
     serve([]);
     api.post.mockImplementation(async (_path: string, { body }: { body: { name: string } }) => ({
@@ -583,7 +620,7 @@ describe('saving', () => {
     }));
     page();
     fireEvent.click(button('A-440'));
-    fireEvent.click(button('Save a copy…'));
+    openSave();
     expect(screen.getByText(/keeps the credit to Fat bass/)).toBeTruthy();
     const name = screen.getByRole('textbox', { name: /^Name/ });
     expect(name).toHaveProperty('value', 'Fat bass');
@@ -613,7 +650,7 @@ describe('saving', () => {
 
   it('refuses an empty name before sending anything', () => {
     page();
-    fireEvent.click(button('Save a copy…'));
+    openSave();
     fireEvent.change(screen.getByRole('textbox', { name: /^Name/ }), { target: { value: '   ' } });
     fireEvent.click(button('Save'));
     expect(screen.getByText('Name the patch')).toBeTruthy();
@@ -624,7 +661,7 @@ describe('saving', () => {
     const { APIClientError } = await import('@/lib/api/client');
     api.post.mockRejectedValue(new APIClientError('Synth not found', 'NOT_FOUND', 404));
     page();
-    fireEvent.click(button('Save a copy…'));
+    openSave();
     fireEvent.click(button('Save'));
     expect((await screen.findByRole('alert')).textContent).toBe('Synth not found');
   });
@@ -639,7 +676,7 @@ describe('saving', () => {
     );
     api.post.mockResolvedValue({ ...NIGHT_BASS, id: 'cmnew1', name: 'Fat bass' });
     page();
-    fireEvent.click(button('Save a copy…'));
+    openSave();
     fireEvent.click(button('Save'));
     await waitFor(() => expect(loadedName()).toBe('Fat bass'));
     await waitFor(() => expect(screen.getByText('mine')).toBeTruthy());
@@ -658,7 +695,7 @@ describe('saving', () => {
     const { APIClientError } = await import('@/lib/api/client');
     api.post.mockRejectedValue(new APIClientError('Too many requests', 'RATE_LIMITED', 429));
     page();
-    fireEvent.click(button('Save a copy…'));
+    openSave();
     fireEvent.click(button('Save'));
     expect(await screen.findByRole('alert')).toBeTruthy();
     expect(screen.getByRole('alert').textContent).toMatch(/Too many changes at once/);
@@ -673,6 +710,7 @@ describe('saving', () => {
     fireEvent.click(await within(mySounds()).findByRole('button', { name: /Night bass/ }));
     await waitFor(() => expect(cutoff()).toBe('4'));
     fireEvent.click(button('A-440'));
+    openSave();
     fireEvent.click(button('Save'));
 
     await waitFor(() => expect(api.patch).toHaveBeenCalledTimes(1));
@@ -697,6 +735,7 @@ describe('saving', () => {
     page();
     fireEvent.click(await within(mySounds()).findByRole('button', { name: /Night bass/ }));
     await waitFor(() => expect(cutoff()).toBe('4'));
+    openSave();
     fireEvent.click(button('Save as…'));
     expect(screen.getByRole('textbox', { name: /^Name/ })).toHaveProperty(
       'value',
@@ -719,6 +758,7 @@ describe('saving', () => {
     fireEvent.click(await within(mySounds()).findByRole('button', { name: /Night bass/ }));
     await waitFor(() => expect(cutoff()).toBe('4'));
     fireEvent.click(button('A-440'));
+    openSave();
     fireEvent.click(button('Rename…'));
     expect(screen.getByRole('textbox', { name: /^Notes/ })).toHaveProperty('value', 'old');
     fireEvent.change(screen.getByRole('textbox', { name: /^Name/ }), {
@@ -742,16 +782,17 @@ describe('saving', () => {
     fireEvent.click(await within(mySounds()).findByRole('button', { name: /Night bass/ }));
     await waitFor(() => expect(cutoff()).toBe('4'));
     fireEvent.click(button('A-440'));
+    openShare();
     fireEvent.click(button('Share with a link'));
 
-    await waitFor(() => expect(within(mySounds()).getByText('Shared by link')).toBeTruthy());
+    await waitFor(() => expect(button('Copy link')).toBeTruthy());
+    expect(within(mySounds()).getByText('Shared by link')).toBeTruthy();
     expect(api.patch).toHaveBeenCalledExactlyOnceWith('/api/v1/sounds/cmmine1', {
       body: { visibility: 'link' },
     });
     // still theirs, open, and the move made before sharing is still a move: sharing saved no panel
     expect(loadedName()).toBe('Night bass');
     expect(screen.getByText('1 control moved')).toBeTruthy();
-    expect(button('Copy link')).toBeTruthy();
   });
 
   it('deletes the open sound after asking, and the panel stays as it is', async () => {
@@ -760,6 +801,7 @@ describe('saving', () => {
     page();
     fireEvent.click(await within(mySounds()).findByRole('button', { name: /Night bass/ }));
     await waitFor(() => expect(cutoff()).toBe('4'));
+    openSave();
     fireEvent.click(button('Delete…'));
     expect(api.delete).not.toHaveBeenCalled();
     fireEvent.click(button('Delete it'));
@@ -790,7 +832,9 @@ describe('saving', () => {
       })
     );
     expect(loadedName()).toBe('Wobble lead');
-    expect(button('Save a copy…')).toBeTruthy();
+    openSave();
+    expect(screen.getByRole('form', { name: /^Save a copy of/ })).toBeTruthy();
+    expect(screen.getByRole('textbox', { name: /^Name/ })).toHaveFocus();
   });
 });
 
@@ -858,7 +902,7 @@ describe('a reload with one of theirs open', () => {
     reload();
     page();
     await waitFor(() => expect(within(mySounds()).getByText('Loading your patches…')).toBeTruthy());
-    expect(screen.queryByRole('button', { name: /^Save/ })).toBeNull();
+    expect(button('Save this patch')).toBeDisabled();
   });
 
   it('counts no moves while the sound as saved is still being fetched', async () => {
@@ -878,7 +922,7 @@ describe('a reload with one of theirs open', () => {
     reload();
     page();
     await waitFor(() => expect(within(mySounds()).getByRole('alert')).toBeTruthy());
-    expect(screen.queryByRole('button', { name: /^Save/ })).toBeNull();
+    expect(button('Save this patch')).toBeDisabled();
   });
 
   it('counts moves from the sound as saved', async () => {
@@ -971,10 +1015,11 @@ describe('a sound saved with its lesson', () => {
     expect(within(lesson).getByRole('list', { name: 'Ways to make it yours' })).toBeTruthy();
     expect(within(lesson).getByRole('button', { name: /Build it step by step/ })).toBeTruthy();
     expect(within(lesson).queryByText('Fat bass')).toBeNull();
-    // Its blurb is under its name beside the panel, as the library's are.
-    expect(
-      within(screen.getByRole('region', { name: 'About the patch' })).getByText(LESSON.blurb)
-    ).toBeTruthy();
+    // Its blurb is behind About this patch, as the library's are.
+    pickFromMenu('About', 'About this patch');
+    const about = screen.getByRole('dialog', { name: 'Tutor bass' });
+    expect(within(about).getByText(LESSON.blurb)).toBeTruthy();
+    fireEvent.click(within(about).getByRole('button', { name: 'Close' }));
     // No library sound is the one on show.
     const library = soundLibrary();
     expect(within(library).queryAllByRole('button', { current: true })).toHaveLength(0);
@@ -1000,6 +1045,7 @@ describe('a sound saved with its lesson', () => {
     expect(loadedName()).toBe('Tutor bass');
     expect(screen.getByText('mine')).toBeTruthy();
     expect(cutoff()).toBe('-1');
+    openSave();
     // Still the open sound's buttons, since its lesson is its own, but Save waits for the lesson to finish: the panel is
     // a step of it, not the sound.
     expect(button('Save')).toBeDisabled();
@@ -1023,6 +1069,7 @@ describe('a sound saved with its lesson', () => {
     api.post.mockResolvedValue({ ...TUTOR_BASS, id: 'cmnew3', name: 'Tutor bass (copy)' });
     await openIt();
     fireEvent.click(button('A-440'));
+    openSave();
     fireEvent.click(button('Save'));
     await waitFor(() => expect(api.patch).toHaveBeenCalledTimes(1));
     // Only the panel: the lesson stays with the sound as it was designed.
@@ -1047,6 +1094,7 @@ describe('a sound saved with its lesson', () => {
     if (!next) throw new Error('no Next step');
     fireEvent.click(next);
     expect(stepShown()).toBe('step 1 of 2');
+    openSave();
     fireEvent.click(button('Delete…'));
     fireEvent.click(button('Delete it'));
     await waitFor(() => expect(api.delete).toHaveBeenCalledTimes(1));
@@ -1124,6 +1172,11 @@ describe('a sound that plays a pattern by default (f-step-sequencer t-81)', () =
     });
   }
   const strip = () => within(screen.getByRole('toolbar', { name: 'Patterns' }));
+  /** What the sequencer holds, by name: a readout of the rack's (`f-sequencer-tray`), not of the patterns' tools. */
+  const held = () =>
+    within(screen.getByRole('region', { name: 'Sequencer' })).getByText(/./, {
+      selector: '.kys-seq-lib-value',
+    }).textContent;
   const askedFor = (path: string) => api.get.mock.calls.some(([p]) => p === path);
 
   it('opens the sequencer on that pattern, read from the API, when the sound opens', async () => {
@@ -1133,7 +1186,7 @@ describe('a sound that plays a pattern by default (f-step-sequencer t-81)', () =
     await waitFor(() => expect(askedFor('/api/v1/patterns/cmpat1')).toBe(true));
 
     fireEvent.click(button('Sequencer'));
-    await waitFor(() => expect(strip().getByText('Rolling bass')).toBeTruthy());
+    await waitFor(() => expect(held()).toBe('Rolling bass'));
     expect(screen.getByRole('slider', { name: 'Tempo' }).getAttribute('aria-valuenow')).toBe('140');
     expect(
       strip().getByRole('button', { name: 'Play with Night bass' }).getAttribute('aria-pressed')
@@ -1148,8 +1201,7 @@ describe('a sound that plays a pattern by default (f-step-sequencer t-81)', () =
     fireEvent.click(button('Sequencer'));
     // With no lesson of its own it plays the library patch's riff under it, named for the sound on the panel, not
     // for that stand-in (t-224).
-    expect(strip().getByText('Night bass', { selector: '.kys-seq-lib-value' })).toBeTruthy();
-    expect(strip().queryByText('Default patch')).toBeNull();
+    expect(held()).toBe('Night bass');
     expect(askedFor('/api/v1/sounds')).toBe(true);
     expect(api.get.mock.calls.some(([p]) => String(p).startsWith('/api/v1/patterns'))).toBe(false);
   });
@@ -1187,11 +1239,11 @@ describe('a sound that plays a pattern by default (f-step-sequencer t-81)', () =
     page();
     fireEvent.click(await within(mySounds()).findByRole('button', { name: /Night bass/ }));
     fireEvent.click(button('Sequencer'));
-    await waitFor(() => expect(strip().getByText('Rolling bass')).toBeTruthy());
+    await waitFor(() => expect(held()).toBe('Rolling bass'));
 
     fireEvent.click(within(mySounds()).getByRole('button', { name: /Tutor bass/ }));
     await waitFor(() => expect(patternReads()).toHaveLength(2));
-    await waitFor(() => expect(strip().getByText('Rolling bass')).toBeTruthy());
+    await waitFor(() => expect(held()).toBe('Rolling bass'));
   });
 
   it('clears it through the sounds API, and the sound plays its riff from then on', async () => {
@@ -1200,7 +1252,7 @@ describe('a sound that plays a pattern by default (f-step-sequencer t-81)', () =
     page();
     fireEvent.click(await within(mySounds()).findByRole('button', { name: /Night bass/ }));
     fireEvent.click(button('Sequencer'));
-    await waitFor(() => expect(strip().getByText('Rolling bass')).toBeTruthy());
+    await waitFor(() => expect(held()).toBe('Rolling bass'));
 
     await act(async () => {
       fireEvent.click(strip().getByRole('button', { name: 'Play with Night bass' }));

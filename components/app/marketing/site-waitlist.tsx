@@ -28,7 +28,7 @@ export const siteWaitlistCopy: Partial<WaitlistFormCopy> = {
     <>
       We&apos;ll email you to confirm your address, then about invitations, new synths and the apps.
       You can leave at any time.{' '}
-      <Link href="/privacy" className="text-(--kys-accent) underline-offset-4 hover:underline">
+      <Link href="/privacy" className="kys-site-link">
         Privacy
       </Link>
     </>
@@ -48,7 +48,7 @@ export function siteWaitlistProps(nextSynth?: string): TryMeWaitlistProps {
   return {
     copy: siteWaitlistCopy,
     nextSynth,
-    className: 'mt-5 rounded-lg border border-(--kys-line) bg-(--kys-surface) p-5',
+    className: 'kys-box',
   };
 }
 

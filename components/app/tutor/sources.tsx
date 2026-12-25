@@ -19,33 +19,23 @@ export const OWN_KNOWLEDGE = "From the tutor's own knowledge.";
 const siteOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
 export function TutorSources({ sources }: { sources: TutorSource[] }) {
-  if (!sources.length)
-    return <p className="mt-2 text-[12.5px] text-(--kys-faint)">{OWN_KNOWLEDGE}</p>;
+  if (!sources.length) return <p className="text-[12.5px] text-(--kys-faint)">{OWN_KNOWLEDGE}</p>;
   return (
-    <div className="mt-2 border-t border-(--kys-line) pt-2">
-      <p className="kys-label text-(--kys-faint)">Sources</p>
-      <ul aria-label="Sources" className="mt-1 flex flex-col gap-1 text-[13px]">
+    <div className="kys-sources">
+      <p aria-hidden="true">From</p>
+      <ul aria-label="Sources">
         {sources.map((s) =>
           s.type === 'databank' ? (
             <li key={s.href}>
-              <Link href={s.href} className="text-(--kys-accent) underline underline-offset-2">
-                {s.name}
-              </Link>{' '}
-              <span className="text-(--kys-faint)">
-                · databank, {tabLabel(s.kind).toLowerCase()}
-              </span>
+              <Link href={s.href}>{s.name}</Link>
+              <span>databank, {tabLabel(s.kind).toLowerCase()}</span>
             </li>
           ) : (
             <li key={s.url}>
-              <a
-                href={s.url}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                className="text-(--kys-accent) underline underline-offset-2"
-              >
+              <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">
                 {s.title}
-              </a>{' '}
-              <span className="text-(--kys-faint)">· {siteOf(s.url)}</span>
+              </a>
+              <span>{siteOf(s.url)}</span>
             </li>
           )
         )}

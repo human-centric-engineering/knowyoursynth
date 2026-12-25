@@ -1,26 +1,23 @@
 'use client';
 
 /**
- * The player's tools (`f-player` t-72): the learning layers as toggles over the panel, as a video player carries its
- * captions button, and how the panel is drawn, as switches under it.
+ * The player's tools (`f-player` t-72), beside the switches in `panel-strips.tsx`.
  *
- * - `LayerToggle`: one layer or tool over the panel (Signal diagram, Dim unused, Live signal, Sections, Sensitive,
- *   Inspect over it, Ask AI at its far right; Piano,
- *   Harmonics, Effects on the bar). An icon, with its word from `xl` up and below `lg` (a phone has no tooltips to name it); the full name is the
- *   accessible name and the tooltip at every width.
- * - `PlayerSettings`: on the panel's rail (the strip along its foot, by the search). Hardware or Outline, Modular or
- *   Long, the magnifier and the hover help, each named in the panel's lettering with an LED by each choice, lit
- *   for the one in use, as a hardware selector shows its position. What each does is on hover.
- *
- * - `RailMenu` and `PlayerSettings`' `menu`: on a phone each rail's toggles or settings are one dropdown (t-286).
+ * - `LayerToggle`: a toggle on the bar under 1024 px (the sequencer, the harmonics): its icon and its word.
+ * - `PlayerSettings`: on the panel's foot strip, by the search. Hardware or Outline, Modular or Long, the magnifier and
+ *   the hover help, each named in the panel's lettering with a lamp by each choice, lit for the one in use, as a
+ *   hardware selector shows its position. What each does is on hover. On a narrower strip the last two are a switch
+ *   each, and on a narrower one still they are all in one Display menu (`mode`).
+ * - `RailMenu`: the head strip's views as one dropdown, on a phone (t-286).
  *
  * The page owns every state these show; each is told what is true and calls back to change it.
  */
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useState } from 'react';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
-import type { CSSProperties, ReactNode, Ref } from 'react';
-import { ChevronDown, SlidersHorizontal, X } from 'lucide-react';
+import type { ReactNode, Ref } from 'react';
+import { ChevronDown, X } from 'lucide-react';
+import { StripKey } from '@/components/app/synth/panel-strips';
 import { PlayerTip } from '@/components/app/synth/player-tip';
 import {
   DropdownMenu,
@@ -38,28 +35,18 @@ export function LayerToggle({
   title,
   icon,
   on,
-  filled = false,
-  keepShort = false,
-  hoverFill = false,
   onClick,
   ref,
   children,
 }: {
   /** The accessible name, which the page's tests and a screen reader use. */
   label: string;
-  /** Its word on the bar. On the panel's head rail the rail's fit (`useTopFit`, `data-fit`) says whether it shows. */
+  /** Its word on the bar. */
   short: string;
   /** What it does, in its tooltip. */
   title: string;
   icon: ReactNode;
   on: boolean;
-  /** What it controls is switched on (the effects, say), whether or not it is open: the button is filled. */
-  filled?: boolean;
-  /** No breakpoint hides its word (elsewhere it goes between `lg` and `xl`). The head rail's toggles all pass it: their
-   * words go by the rail's own fit (`.kys-layer-word`), not the screen's width. */
-  keepShort?: boolean;
-  /** Filled with the accent on hover, as a filled button is: for a button that invites a click (Ask AI). */
-  hoverFill?: boolean;
   onClick: () => void;
   /** For a toggle that something else hands focus back to when it closes. */
   ref?: Ref<HTMLButtonElement>;
@@ -74,10 +61,10 @@ export function LayerToggle({
         aria-pressed={on}
         aria-label={label}
         onClick={onClick}
-        className={`kys-layer ${on ? 'is-on' : ''} ${filled ? 'is-filled' : ''} ${hoverFill ? 'is-hover-fill' : ''}`}
+        className={`kys-layer ${on ? 'is-on' : ''}`}
       >
         {icon}
-        <span className={`kys-layer-word ${keepShort ? '' : 'lg:max-xl:hidden'}`}>{short}</span>
+        <span className="kys-layer-word lg:max-xl:hidden">{short}</span>
         {children}
         {/* Open, it says a press closes it. */}
         {on && <X size={13} strokeWidth={2.5} aria-hidden="true" className="kys-layer-x" />}
@@ -108,10 +95,7 @@ const LAYOUT_SETTING = {
 /** A setting's value: one of its choices. */
 type Choice = string | number | boolean;
 interface SettingSpec {
-  at: number;
   name: string;
-  short?: string;
-  drop?: boolean;
   help: string;
   /** The choices' accessible group name. */
   label: string;
@@ -131,7 +115,7 @@ export function PlayerSettings({
   language,
   english = false,
   onEnglish,
-  menu = false,
+  mode = 'full',
 }: {
   view: PanelView;
   onView: (v: PanelView) => void;
@@ -145,14 +129,12 @@ export function PlayerSettings({
   onZoom: (z: 0 | 2 | 3) => void;
   tipsOn: boolean;
   onTips: (on: boolean) => void;
-  /** All in one dropdown, as on a phone (t-286), not a line of LEDs. */
-  menu?: boolean;
+  /** How much of a line the strip has for them (`useStripFit`): every choice, a switch for those with an Off, or one menu. */
+  mode?: 'full' | 'keys' | 'menu';
 }) {
   const settings: SettingSpec[] = [
     {
-      at: 0,
       name: 'Drawn as',
-      drop: true,
       help: 'Hardware is the faceplate; Outline is a plain diagram, easier to read.',
       label: 'Panel view',
       options: [
@@ -165,9 +147,7 @@ export function PlayerSettings({
   ];
   if (language && onEnglish)
     settings.push({
-      at: 1,
       name: 'Labels',
-      drop: true,
       help: `The panel is printed in ${language}. English reprints every label on it in English; the names in the cards and the search are English either way.`,
       label: 'Panel labels',
       options: [
@@ -179,9 +159,7 @@ export function PlayerSettings({
     });
   if (layout)
     settings.push({
-      at: 1,
       name: 'Layout',
-      drop: true,
       help: LAYOUT_SETTING[layout].help,
       label: 'Panel layout',
       options: [
@@ -193,9 +171,7 @@ export function PlayerSettings({
     });
   settings.push(
     {
-      at: 2,
       name: 'Magnifier',
-      short: 'Lens',
       help: 'A lens that follows the pointer over the panel.',
       label: 'Magnifier',
       options: [
@@ -207,9 +183,7 @@ export function PlayerSettings({
       onChange: (z) => onZoom(z === 2 || z === 3 ? z : 0),
     },
     {
-      at: 3,
       name: 'Hover help',
-      short: 'Tips',
       help: 'The card that pops up when you point at a knob, switch, jack or cable. The Inspector always explains it.',
       label: 'Hover help',
       options: [
@@ -220,35 +194,48 @@ export function PlayerSettings({
       onChange: (on) => onTips(on === true),
     }
   );
-  if (menu) return <SettingsMenu settings={settings} />;
+  if (mode === 'menu') return <SettingsMenu settings={settings} />;
+  const keys = mode === 'keys';
   return (
     <div role="group" aria-label="Panel settings" className="kys-settings">
-      {settings.map((st) => (
-        <Setting
-          key={st.label}
-          at={st.at}
-          name={st.name}
-          short={st.short}
-          drop={st.drop}
-          help={st.help}
-        >
-          {(d) => (
-            <LedSelect
-              describedBy={d}
-              label={st.label}
-              options={st.options}
-              value={st.value}
-              onChange={st.onChange}
-            />
-          )}
-        </Setting>
-      ))}
+      {settings
+        .filter((st) => !keys || (st.name !== 'Magnifier' && st.name !== 'Hover help'))
+        .map((st) => (
+          <Setting key={st.label} name={st.name} named={!keys} help={st.help}>
+            {(d) => (
+              <LampSelect
+                describedBy={d}
+                label={st.label}
+                options={st.options}
+                value={st.value}
+                onChange={st.onChange}
+              />
+            )}
+          </Setting>
+        ))}
+      {keys && (
+        <>
+          {/* Each press takes it to the next: 2×, 3×, then off. */}
+          <StripKey
+            word={zoom ? `Magnifier ${zoom}×` : 'Magnifier'}
+            help="A lens that follows the pointer over the panel. Press again for a stronger one, and again to put it away."
+            on={zoom > 0}
+            onClick={() => onZoom(zoom === 0 ? 2 : zoom === 2 ? 3 : 0)}
+          />
+          <StripKey
+            word="Hover help"
+            help="The card that pops up when you point at a knob, switch, jack or cable. The Inspector always explains it."
+            on={tipsOn}
+            onClick={() => onTips(!tipsOn)}
+          />
+        </>
+      )}
     </div>
   );
 }
 
 /**
- * The foot's settings as one dropdown, on a phone (t-286): each setting a named group of choices, the one in use
+ * The foot's settings as one dropdown, on a narrow strip or a phone (t-286): each setting a named group of choices, the one in use
  * marked. A choice is picked by its place in the setting's list, so a choice's value can be any of a string, a number
  * or a flag.
  */
@@ -258,12 +245,7 @@ function SettingsMenu({ settings }: { settings: SettingSpec[] }) {
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          className="kys-layer kys-rail-menu-trigger is-plain"
-          aria-label="Display settings"
-        >
-          <SlidersHorizontal size={16} aria-hidden="true" />
+        <button type="button" className="kys-strip-key is-menu" aria-label="Display settings">
           <span>Display</span>
           <ChevronDown size={14} aria-hidden="true" />
         </button>
@@ -328,40 +310,41 @@ function MenuContent({ children }: { children: ReactNode }) {
   );
 }
 
-/** One layer in the head's dropdown (`RailMenu`). */
+/** One view or switch in the head's dropdown (`RailMenu`). */
 export interface RailMenuItem {
   label: string;
-  icon: ReactNode;
   on: boolean;
   onClick: () => void;
   /** What it does, under its name: what the toggle's tooltip says on a wider screen. */
   help: string;
-  /** Picking it closes the menu, for one that changes the whole view under it (Signal diagram). */
+  /** Picking it closes the menu, for one that changes the whole view under it (Signal). */
   closes?: boolean;
+  /** One of its group's choices, where picking it puts the last one off; else a switch of its own. */
+  choice?: boolean;
 }
 
 /**
- * The head's layers as one dropdown, on a phone (t-286): a key with its LED lit while any of them is on, opening onto
- * each layer by its full name, ticked while it is over the panel. Groups are ruled off from each other; an empty
- * group (Signal, on a synth with no routing) is left out.
+ * The head's views as one dropdown, on a phone (t-286): a key with its lamp lit while the panel shows any but itself,
+ * opening onto each by name, the one shown marked. Groups are ruled off from each other; an empty group is left out.
  */
 export function RailMenu({
   label,
   short,
-  icon,
+  lit,
   groups,
   ref,
 }: {
   /** The accessible name, which starts with the visible word (`short`), so a voice command can name it. */
   label: string;
   short: string;
-  icon: ReactNode;
+  /** Whether its lamp is lit; left out, while anything in it is on. */
+  lit?: boolean;
   groups: RailMenuItem[][];
   /** The key, where focus goes back to once the routing view it opened closes. */
   ref?: Ref<HTMLButtonElement>;
 }) {
   const shown = groups.filter((g) => g.length > 0);
-  const anyOn = shown.some((g) => g.some((item) => item.on));
+  const anyOn = lit ?? shown.some((g) => g.some((item) => item.on));
   const [open, setOpen] = useState(false);
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
@@ -369,10 +352,10 @@ export function RailMenu({
         <button
           ref={ref}
           type="button"
-          className={`kys-layer kys-rail-menu-trigger ${anyOn ? 'is-on' : ''}`}
+          className={`kys-strip-key is-menu ${anyOn ? 'is-on' : ''}`}
           aria-label={label}
         >
-          {icon}
+          <span className="kys-strip-lamp" aria-hidden="true" />
           <span>{short}</span>
           <ChevronDown size={14} aria-hidden="true" />
         </button>
@@ -392,13 +375,14 @@ export function RailMenu({
 }
 
 /**
- * One layer in the View menu: its icon and name, and under them what it does, which is its description, not part of
+ * One entry in the View menu: its name, and under it what it does, which is its description, not part of
  * its name. It stays open when picked, for the next.
  */
 function RailMenuEntry({ item }: { item: RailMenuItem }) {
   const helpId = useId();
   return (
     <DropdownMenuCheckboxItem
+      {...(item.choice ? { role: 'menuitemradio' } : {})}
       checked={item.on}
       onCheckedChange={item.onClick}
       onSelect={(e) => {
@@ -407,7 +391,6 @@ function RailMenuEntry({ item }: { item: RailMenuItem }) {
       aria-describedby={helpId}
       className="items-start"
     >
-      <span className="mt-0.5 mr-2 inline-flex">{item.icon}</span>
       <span className="flex flex-col">
         {item.label}
         <span id={helpId} aria-hidden="true" className="kys-rail-menu-help">
@@ -419,50 +402,27 @@ function RailMenuEntry({ item }: { item: RailMenuItem }) {
 }
 
 /**
- * One setting: its name, which explains it on hover, beside its LEDs. The name cannot take focus, so what it says is
- * also the choice's description (`describedBy`), for a keyboard or screen reader. `at` is its place on the rail, which
- * times its LEDs in the sweep they light in when the panel is first shown.
- *
- * On a rail too narrow for the whole name (t-226, `useFootFit`), `short` is the shorter word it takes, and `drop` says
- * the name goes, the choices saying what the setting is by themselves (Hardware / Outline). A dropped name's tip hangs
- * from the whole setting, so it is still there to point at.
+ * One setting: its name, which explains it on hover, beside its choices. The name cannot take focus, so what it says is
+ * also the choice's description (`describedBy`), for a keyboard or screen reader. On a narrower strip the name goes
+ * (`named`), the choices saying what the setting is by themselves (Hardware / Outline), and its tip hangs from them.
  */
 function Setting({
-  at,
   name,
-  short,
-  drop = false,
+  named,
   help,
   children,
 }: {
-  at: number;
   name: string;
-  short?: string;
-  drop?: boolean;
+  named: boolean;
   help: string;
   children: (describedBy: string) => ReactNode;
 }) {
   const id = useId();
-  const place: CSSProperties & Record<'--at', number> = { '--at': at };
-  const label = (
-    <span className={`kys-setting-name ${drop ? 'is-droppable' : ''}`}>
-      {short ? (
-        <>
-          <span className="kys-name-long">{name}</span>
-          <span className="kys-name-short">{short}</span>
-        </>
-      ) : (
-        name
-      )}
-    </span>
-  );
   const setting = (
-    <div className="kys-setting" style={place}>
-      {drop ? (
-        label
-      ) : (
+    <div className="kys-setting">
+      {named && (
         <PlayerTip name={name} help={help}>
-          {label}
+          <span className="kys-strip-name">{name}</span>
         </PlayerTip>
       )}
       <span id={id} className="sr-only">
@@ -471,116 +431,17 @@ function Setting({
       {children(id)}
     </div>
   );
-  return drop ? (
+  return named ? (
+    setting
+  ) : (
     <PlayerTip name={name} help={help}>
       {setting}
     </PlayerTip>
-  ) : (
-    setting
   );
 }
 
-/**
- * How close the panel's foot rail packs (t-226), from its own width: it is as wide as the panel is fitted, often
- * narrower than the screen. Written as `data-fit` on the rail, which `synth.css` reads: `close` (the settings closer
- * together), then `short` (their short names, and no name where the choices say it), then `narrow` (no name for Zoom,
- * the settings closer still, a narrower search). Each step includes the ones before it. With a Layout setting the rail
- * has four settings, not three, so each step comes at a wider rail. Measured rather than a container query: a query
- * container contains its layout, which makes it the containing block of the rail's tooltips, positioned fixed.
- */
-export function useFootFit(fourSettings: boolean, mount?: unknown) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    const rail = ref.current;
-    if (!rail || typeof ResizeObserver === 'undefined') return undefined;
-    const [close, short, narrow] = fourSettings ? [1399, 1299, 1009] : [1149, 1059, 869];
-    const measure = () => {
-      const w = rail.offsetWidth;
-      const fit = [w <= close && 'close', w <= short && 'short', w <= narrow && 'narrow']
-        .filter(Boolean)
-        .join(' ');
-      if (fit) rail.dataset.fit = fit;
-      else delete rail.dataset.fit;
-    };
-    measure();
-    // Set on the element, not in state, so a resize does not render the page. Its width does not depend on what it
-    // writes (the rail is as wide as the panel), but its height does: a closer fit unwraps it (t-268). Written in the
-    // observer's callback, that height change was a notification the browser could not deliver that frame, which it
-    // reports as a ResizeObserver loop error. So it is written on the next frame, outside the observer's delivery.
-    let frame = 0;
-    const ro = new ResizeObserver(() => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(measure);
-    });
-    ro.observe(rail);
-    return () => {
-      cancelAnimationFrame(frame);
-      ro.disconnect();
-    };
-  }, [fourSettings, mount]);
-  return ref;
-}
-
-/**
- * How close the panel's top rail packs, from what fits on one line of it: like the foot rail it is as wide as the
- * panel, not the screen, so a breakpoint cannot say. Each step is tried in turn until every button sits on one line:
- * `short` (the rail closer together, the tour's short name), then `icons` (the toggles' icons and LEDs without their
- * words; each keeps its name in its tooltip). If it still does not fit, it wraps. Written as `data-fit`, as the foot's.
- * The rail and its parts are observed, so a part coming or going (the inspector, Signal) measures it again.
- */
-export function useTopFit(mount?: unknown) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    const rail = ref.current;
-    if (!rail || typeof ResizeObserver === 'undefined') return undefined;
-    const oneLine = () => {
-      // A button not drawn (`display: none`) has no box, and would read as sitting at the top.
-      const mids = Array.from(rail.querySelectorAll('button'), (b) => b.getBoundingClientRect())
-        .filter((r) => r.width > 0 && r.height > 0)
-        .map((r) => r.top + r.height / 2);
-      return mids.length === 0 || Math.max(...mids) - Math.min(...mids) < 8;
-    };
-    const measure = () => {
-      delete rail.dataset.fit;
-      for (const fit of ['short', 'short icons']) {
-        if (oneLine()) return;
-        rail.dataset.fit = fit;
-      }
-    };
-    measure();
-    // On the next frame, as the foot's: its height changes with what it writes (see `useFootFit`).
-    let frame = 0;
-    const ro = new ResizeObserver(() => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(measure);
-    });
-    const observeParts = () => {
-      for (const part of Array.from(rail.children)) ro.observe(part);
-    };
-    ro.observe(rail);
-    observeParts();
-    // A part that comes later (the phone's menu once the page knows it is on a phone, the inspector as the screen
-    // widens) is observed too, and the rail measured again with it.
-    const mo = new MutationObserver((records) => {
-      for (const r of records)
-        for (const gone of Array.from(r.removedNodes))
-          if (gone instanceof Element) ro.unobserve(gone);
-      observeParts();
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(measure);
-    });
-    mo.observe(rail, { childList: true, subtree: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      ro.disconnect();
-      mo.disconnect();
-    };
-  }, [mount]);
-  return ref;
-}
-
-/** A setting's choices: each a word with an LED before it, lit for the one in use. */
-function LedSelect<T extends string | number | boolean>({
+/** A setting's choices: each a word with a lamp before it, lit for the one in use. */
+function LampSelect<T extends string | number | boolean>({
   label,
   options,
   value,
@@ -594,16 +455,16 @@ function LedSelect<T extends string | number | boolean>({
   describedBy: string;
 }) {
   return (
-    <div className="kys-leds" role="group" aria-label={label} aria-describedby={describedBy}>
+    <div className="kys-strip-group" role="group" aria-label={label} aria-describedby={describedBy}>
       {options.map(([v, l]) => (
         <button
           key={l}
           type="button"
           aria-pressed={value === v}
           onClick={() => onChange(v)}
-          className="kys-led-opt"
+          className={`kys-strip-key ${value === v ? 'is-on' : ''}`}
         >
-          <span className="kys-led-dot" aria-hidden="true" />
+          <span className="kys-strip-lamp" aria-hidden="true" />
           {l}
         </button>
       ))}

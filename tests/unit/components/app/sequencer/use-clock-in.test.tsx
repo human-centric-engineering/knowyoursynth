@@ -17,6 +17,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { useMidi, type MidiHandlers } from '@/components/app/synth/use-midi';
 import { CHECK_MS, useClockIn, type ClockIn } from '@/components/app/sequencer/use-clock-in';
+import { useClockMode } from '@/components/app/sequencer/midi-choices';
 import { useMidiOut } from '@/components/app/sequencer/use-midi-out';
 import { useSequencer } from '@/components/app/sequencer/use-sequencer';
 import { Sequencer } from '@/components/app/sequencer/sequencer';
@@ -108,7 +109,8 @@ async function page() {
       out: out.out,
       clock: clockIn.clock,
     });
-    return { midi, clockIn, out, seq };
+    const mode = useClockMode(midi.inputs);
+    return { midi, clockIn, out, seq, mode };
   });
   await act(async () => {
     await hook.result.current.midi.connect();
@@ -172,6 +174,29 @@ describe('the clock source', () => {
     expect(result.current.clockIn.clock.bpm).toBeNull();
     await pulses(tr8, PPQN * 2);
     expect(result.current.clockIn.clock.bpm).toBeCloseTo(120, 3);
+  });
+});
+
+describe('chosen on the settings page (f-look-new-things t-478)', () => {
+  it('is what the sequencer follows or sends, straight away', async () => {
+    const { result } = await page();
+    act(() => result.current.out.setOutput('td3'));
+    act(() => result.current.mode.setMode('follow'));
+    expect(result.current.clockIn.clock.following).toBe(true);
+    expect(result.current.clockIn.source?.name).toBe('TR-8');
+    expect(result.current.out.clock).toBe(false);
+
+    act(() => result.current.mode.setMode('send'));
+    expect(result.current.clockIn.clock.following).toBe(false);
+    expect(result.current.out.clock).toBe(true);
+
+    act(() => result.current.mode.setMode('off'));
+    expect(result.current.out.clock).toBe(false);
+    // and the sequencer's own switch shows there
+    act(() => result.current.out.setClock(true));
+    expect(result.current.mode.mode).toBe('send');
+    act(() => result.current.clockIn.setSource('keys'));
+    expect(result.current.mode.mode).toBe('follow');
   });
 });
 

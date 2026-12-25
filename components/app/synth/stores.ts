@@ -186,35 +186,72 @@ export interface SoundMap {
   key?: string;
 }
 
+/** The mod lane open in the rack, and the step being read or drawn on it: what the panel rings. */
+export interface LaneFocus {
+  /** The control the lane moves. */
+  id: string;
+  /** Which step, from 0. */
+  step: number;
+  /** What the lane sets the control to there, or nothing where the step leaves it alone. */
+  value?: ControlValue;
+}
+
+/** A control or jack in the tutor's offer, and the value it would set, where it is a control. */
+export interface OfferMark {
+  id: string;
+  value?: ControlValue;
+}
+
 export const meterStore = createStore<Meters>({ gate: false, lfo: 0, overload: 0, power: false });
 export const notesStore = createStore<number[]>([]); // midi notes currently sounding
 export const focusStore = createStore<Focus | null>(null); // { kind: 'control' | 'jack', id, x, y, tip } or { kind: 'cable', id: 'from>to', from, to, at?, x, y, tip }
 export const highlightStore = createStore<string[]>([]); // control / jack ids the lesson is pointing at
 export const badgeStore = createStore<string[]>([]); // control / jack ids the open lesson card numbers, in its order: the first is ①
-export const lessonAreaStore = createStore<string[]>([]); // area ids the open lesson card's step is about, lit on the panel and stood beside
+export const lessonAreaStore = createStore<string[]>([]); // area ids the open lesson card's step is about, lit on the panel, the rest dimmed
+export const lessonCablesStore = createStore<string[]>([]); // the cables the open lesson card's step plugs, as `from>to`: picked out of the others
 export const moveStore = createStore<{ id: string; ids: string[] } | null>(null); // the lesson step's move being made (`f-step-moves`): its number's id, and what it lights
+export const laneStore = createStore<LaneFocus | null>(null); // the sequencer's open mod lane (`f-sequencer-tray`): the control it moves is ringed on the panel
+/** What the tutor's open offer would change (`f-player-drawers`), ringed on the panel until it is applied or put away. */
+export const offerStore = createStore<OfferMark[]>([]);
 export const pendingStore = createStore<string | null>(null); // jack id of a cable the player has started but not yet plugged in
 export const lensStore = createStore<PanelPoint | null>(null); // { x, y } in panel units while the magnifier is over the faceplate
 export const findStore = createStore<FindTarget | null>(null); // { kind: 'control' | 'jack' | 'area', id } the search is pointing at
 /** What the tutor's walkthrough is lighting; `null` with none open. Only the walkthrough writes it. */
 export const guideStore = createStore<GuideLight | null>(null);
+/** Calls `f` when any of `stores` changes, until what it gives back is called. */
+const onAny = (stores: readonly ReadStore<unknown>[], f: () => void): (() => void) => {
+  const offs = stores.map((s) => s.subscribe(f));
+  return () => offs.forEach((off) => off());
+};
+/**
+ * The tutor has the panel: its walkthrough is lighting it, or its offer is ringed on it. A lesson step's own marks
+ * (the dimming, the numbers, the rings and the cable it plugs) wait until it is done, so one thing marks the panel at a
+ * time.
+ */
+export const tutorMarksStore: ReadStore<boolean> = {
+  get: () => guideStore.get() !== null || offerStore.get().length > 0,
+  subscribe: (f) => onAny([guideStore, offerStore], f),
+};
 /** `base` with the walkthrough's own in its place while one is open. */
 const underGuide = <T>(base: Store<T>, pick: (g: GuideLight) => T): ReadStore<T> => ({
   get: () => {
     const g = guideStore.get();
     return g ? pick(g) : base.get();
   },
-  subscribe: (f) => {
-    const offs = [base.subscribe(f), guideStore.subscribe(f)];
-    return () => offs.forEach((off) => off());
-  },
+  subscribe: (f) => onAny([base, guideStore], f),
 });
+const NOTHING_LIT: string[] = [];
 /**
  * What the panel draws lit, and what it spotlights: the walkthrough's while one is open, else `highlightStore` and
  * `findStore`. The lesson, tour, search and Undo go on writing those two underneath, never seeing the walkthrough, so
  * closing it shows what they have lit by then with nothing to put back. Write to those two; draw from these.
+ * Nothing is lit under the tutor's offer either, whose own rings mark the panel.
  */
-export const litStore = underGuide(highlightStore, (g) => g.ids);
+export const litStore: ReadStore<string[]> = {
+  get: () =>
+    guideStore.get()?.ids ?? (offerStore.get().length ? NOTHING_LIT : highlightStore.get()),
+  subscribe: (f) => onAny([highlightStore, guideStore, offerStore], f),
+};
 export const spotStore = underGuide(findStore, (g) => g.spot);
 /** The panel button being held down now (pointer or key), as the control and the value it picks: the split gesture reads it. */
 export const heldButtonStore = createStore<{ id: string; v: string } | null>(null);

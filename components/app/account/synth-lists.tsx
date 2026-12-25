@@ -134,7 +134,7 @@ export function SynthLists({ initial }: { initial: OwnedLists }) {
                   key={entry.instrumentId}
                   className="flex flex-wrap items-center justify-between gap-2 p-2"
                 >
-                  <span className="text-sm">
+                  <span className="min-w-0 flex-[1_1_9rem] text-sm">
                     {entry.name}{' '}
                     <span className="text-muted-foreground">
                       · {entry.maker} · {entry.year}

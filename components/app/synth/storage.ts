@@ -10,6 +10,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { z } from 'zod';
+import { COMPUTER_KEYS_KEY } from '@/components/app/play/computer-keys';
+import { LESS_MOVEMENT_KEY } from '@/components/app/ui/less-movement';
 import { useLocalStorage } from '@/lib/hooks/use-local-storage';
 import { logger } from '@/lib/logging';
 import { CABLE_COLORS } from '@/lib/app/synths/lib/modules';
@@ -21,7 +23,7 @@ import { useAccountPanel } from '@/components/app/synth/account-storage';
 import { MAX_STEP, START_STEP, type PanelPrefInput } from '@/lib/app/sounds/preference-data';
 
 export const STORAGE_KEYS = {
-  /** The last synth opened: `/synths` reopens it. */
+  /** The last synth opened: `/synths` has Carry on with it. */
   synth: 'kys.synth',
   /** The last panel view chosen, for a URL that does not say. Its `long` is not read back: `layouts` holds that. */
   view: 'kys.view',
@@ -32,6 +34,16 @@ export const STORAGE_KEYS = {
   layouts: 'kys.layouts',
   /** Info cards on hover. */
   tips: 'kys.tips',
+  /**
+   * The magnifier over the panel: off (0), or how many times bigger. Not one of the account's settings: it is about this
+   * screen, so it is kept in this browser only (`f-account-look` t-472).
+   */
+  zoom: 'kys.zoom',
+  /**
+   * How loud everything is, 0 to 100 (`volume.ts`). It is about this device, so it is kept in this browser only, never
+   * stamped or kept in the account (`f-look-new-things` t-475).
+   */
+  volume: 'kys.volume',
   /** The effects rack's settings. */
   fx: 'kys.fx',
   /** The effects rack is unfolded. */
@@ -46,6 +58,10 @@ export const STORAGE_KEYS = {
   harm: 'kys.harm',
   /** How the synth picker lists synths: only the choices changed from the site's (`PickerPrefs`, t-329). */
   picker: 'kys.picker',
+  /** Things change at once rather than move, whatever the device asks (t-478). */
+  lessMovement: LESS_MOVEMENT_KEY,
+  /** The letters on the computer's keyboard play notes: on unless switched off (t-478). */
+  computerKeys: COMPUTER_KEYS_KEY,
   /** Who was signed in when the settings above were last changed: no one's (`null`) or a user id. */
   settingsBy: 'kys.settingsBy',
   /** When the settings above were last changed (ms since the epoch), to weigh against the account's copy. */
@@ -55,8 +71,13 @@ export const STORAGE_KEYS = {
    * above: it is kept in this browser only, never stamped or kept in the account.
    */
   rotateSeen: 'kys.rotateSeen',
-  /** Whether the piano and the scope are shown in the dock from `lg` up (t-74). Kept in this browser only. */
+  /**
+   * Whether the piano was shown in the dock from `lg` up (t-74). Read for a browser that has no `tray` yet, never
+   * written: the tray took its place (`f-player-frame` t-455).
+   */
   deck: 'kys.deck',
+  /** What the Play deck's tray holds from `lg` up: one of `TRAYS`, or `none`. Kept in this browser only. */
+  tray: 'kys.tray',
   /** Which side of the panel the lesson card floats on from `lg` up (t-74). Kept in this browser only. */
   cardSide: 'kys.cardSide',
   /**
@@ -130,6 +151,18 @@ export function writeStored(key: string, value: unknown): void {
 }
 
 /**
+ * Hear another tab write a key: what it wrote, or `null` when it cleared it. For a value this tab keeps in state of its
+ * own; {@link useStoredPref} does it already. Returns the undo.
+ */
+export function followStored(key: string, onChange: (value: unknown) => void): () => void {
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === key && e.storageArea === window.localStorage) onChange(readStored(key));
+  };
+  window.addEventListener('storage', onStorage);
+  return () => window.removeEventListener('storage', onStorage);
+}
+
+/**
  * A stored preference, checked by `schema`. Starts at `fallback` on the server and the first client render, so the
  * page hydrates cleanly, then picks up the stored value.
  */
@@ -150,6 +183,11 @@ export const PanelViewSchema: z.ZodType<PanelView> = z.object({
   outline: z.boolean(),
   long: z.boolean(),
 });
+
+/** The magnifier's settings: off, twice the size, three times. */
+export type Zoom = 0 | 2 | 3;
+/** `STORAGE_KEYS.zoom`. */
+export const ZoomSchema: z.ZodType<Zoom> = z.union([z.literal(0), z.literal(2), z.literal(3)]);
 
 /** `STORAGE_KEYS.layouts`: Long / Full chosen (`true`) or not, for each kind of layout a synth can open in. */
 export const LayoutLongSchema = z.object({

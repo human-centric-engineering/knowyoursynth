@@ -15,6 +15,7 @@
  */
 import { useEffect, useId, useRef } from 'react';
 
+import { useLessMovement } from '@/components/app/ui/less-movement';
 import { meterStore } from '@/components/app/synth/stores';
 import type { MotorDecor } from '@/lib/app/synths/contract';
 
@@ -65,9 +66,9 @@ export function MotorDisc({ d, outline }: { d: MotorDecor; outline: boolean }) {
   // one gradient per disc on the page, so two panels' discs never share a glow colour
   const gid = `kysMotorGlow${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
+  const still = useLessMovement();
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     let raf = 0,
       angle = 0,
       speed = 0,
@@ -91,7 +92,7 @@ export function MotorDisc({ d, outline }: { d: MotorDecor; outline: boolean }) {
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [d.motor]);
+  }, [d.motor, still]);
 
   const ink = outline ? '#111' : PRINT;
   return (

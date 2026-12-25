@@ -26,7 +26,7 @@ import { routingActivity, settle } from '@/lib/app/synths/lib/routing-activity';
 import type { RoutingState } from '@/lib/app/synths/lib/routing';
 import { createMeterReader, type LiveSource } from '@/components/app/synth/live-meters';
 import { meterStore } from '@/components/app/synth/stores';
-import { reducedMotion } from '@/components/app/panel/parts';
+import { useLessMovement } from '@/components/app/ui/less-movement';
 import { LiveFlow, RUN_PER_S, RUN_PERIOD } from '@/components/app/panel/live-flow';
 import type { ControlValues, PatchCable, SynthDef, SynthRouting } from '@/lib/app/synths/contract';
 
@@ -79,13 +79,13 @@ export function LiveLayer({
     liveRef.current = live;
     flowRef.current = lines;
   });
+  const steady = useLessMovement();
   useEffect(() => {
     // Each part's eased level and what was last written to it, as on the routing view: a write is skipped when it
     // would not show, but the easing carries on from the exact level.
     const shown = new Map<string, number>();
     const written = new WeakMap<Element, number>();
     const read = createMeterReader();
-    const steady = reducedMotion();
     let last = performance.now();
     let dt = 0;
     // How far the flow's dashes have run: they stand still for a visitor who asks for less motion.
@@ -142,7 +142,7 @@ export function LiveLayer({
       frame = requestAnimationFrame(tick);
     });
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [steady]);
 
   return (
     <g ref={gRef} pointerEvents="none" data-testid="live-layer">

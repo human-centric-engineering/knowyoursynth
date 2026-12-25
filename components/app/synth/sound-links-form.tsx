@@ -12,7 +12,9 @@
 import { useState } from 'react';
 import { z } from 'zod';
 
+import { Button } from '@/components/ui/button';
 import { FieldHelp } from '@/components/ui/field-help';
+import { Input } from '@/components/ui/input';
 import { APIClientError, apiClient } from '@/lib/api/client';
 import {
   MAX_SOUND_LINKS,
@@ -22,9 +24,6 @@ import {
 } from '@/lib/app/sounds/data';
 
 const soundPath = (id: string) => `/api/v1/sounds/${encodeURIComponent(id)}`;
-
-const inputClass =
-  'w-full rounded-md border border-(--kys-line) bg-(--kys-surface) px-2.5 py-1.5 text-sm text-(--kys-text) focus:border-(--kys-muted) focus:outline-none';
 
 /** A validation refusal's details, as far as this reads them: `links.<row>.<field>`. */
 const ProblemsSchema = z.object({
@@ -128,9 +127,9 @@ export function SoundLinksForm({ sound, onSaved, onCancel, buttonClass }: SoundL
       onSubmit={(e) => void submit(e)}
       noValidate
       aria-labelledby="sound-links-h"
-      className="w-full max-w-md space-y-3 rounded-lg border border-(--kys-line) bg-(--kys-ground) p-3 text-left"
+      className="w-full max-w-md space-y-3 text-left"
     >
-      <h3 id="sound-links-h" className="kys-label text-(--kys-muted)">
+      <h3 id="sound-links-h" className="text-sm font-semibold text-(--kys-text)">
         Videos and recordings{' '}
         <FieldHelp title="Videos and recordings">
           <p>
@@ -157,7 +156,7 @@ export function SoundLinksForm({ sound, onSaved, onCancel, buttonClass }: SoundL
               </p>
             </FieldHelp>
           </label>
-          <input
+          <Input
             id={`sound-link-url-${i}`}
             value={r.url}
             inputMode="url"
@@ -165,7 +164,6 @@ export function SoundLinksForm({ sound, onSaved, onCancel, buttonClass }: SoundL
             placeholder="https://www.youtube.com/watch?v=…"
             onChange={(e) => setRow(i, { url: e.target.value })}
             aria-invalid={!!problems[i]?.url}
-            className={inputClass}
           />
           {problems[i]?.url && <p className="text-sm text-(--kys-warn)">{problems[i].url}</p>}
           <label htmlFor={`sound-link-title-${i}`} className="text-sm text-(--kys-text)">
@@ -177,13 +175,12 @@ export function SoundLinksForm({ sound, onSaved, onCancel, buttonClass }: SoundL
               </p>
             </FieldHelp>
           </label>
-          <input
+          <Input
             id={`sound-link-title-${i}`}
             value={r.title}
             maxLength={200}
             onChange={(e) => setRow(i, { title: e.target.value })}
             aria-invalid={!!problems[i]?.title}
-            className={inputClass}
           />
           {problems[i]?.title && <p className="text-sm text-(--kys-warn)">{problems[i].title}</p>}
           <div className="flex flex-wrap gap-2">
@@ -221,9 +218,9 @@ export function SoundLinksForm({ sound, onSaved, onCancel, buttonClass }: SoundL
         <button type="button" onClick={onCancel} className={buttonClass}>
           Cancel
         </button>
-        <button type="submit" disabled={busy} className={buttonClass}>
+        <Button type="submit" size="sm" disabled={busy}>
           {busy ? 'Saving…' : 'Save links'}
-        </button>
+        </Button>
       </div>
     </form>
   );

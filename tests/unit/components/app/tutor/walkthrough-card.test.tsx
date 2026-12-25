@@ -27,6 +27,7 @@ const card = (long: boolean) => (
       messageId: 'm',
       at: 0,
       opened: 1,
+      offer: false,
       walkthrough: { synthId: cs80.id, version: cs80.version, stops },
     }}
     lit

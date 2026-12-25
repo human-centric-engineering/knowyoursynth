@@ -2,7 +2,7 @@
  * App sitemap entries.
  *
  * **Fork-owned scaffold**, filled by Know Your Synth: Pricing and Apps (`f-prelaunch-site` t-398), the databank's
- * pages, Explore with every published sound, Sound Design Intro's pages, and every synth's page, appended after
+ * pages, Explore with every published sound, Sound Design Intro's pages, `/synths` and every synth's page, appended after
  * Sunrise's own. The databank, sharing and synth lists are read from the tables per request, as a guest is served
  * them: a crawler is a guest, so while try-me is on that is the live and Coming Soon synths and only the published
  * sounds on live ones (`f-try-me` t-401). `app/sitemap.ts` carries `force-dynamic` so the reads happen per request

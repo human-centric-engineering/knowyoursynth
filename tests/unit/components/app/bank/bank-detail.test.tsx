@@ -61,7 +61,7 @@ describe('ArtistPage', () => {
 
   it('heads the page with the name, and lists every record', () => {
     render(<ArtistPage d={d} names={names} links={NO_LINKS} />);
-    expect(screen.getByRole('heading', { level: 2, name: 'Wendy Carlos' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Wendy Carlos' })).toBeTruthy();
     expect(d.songs.length).toBeGreaterThan(1);
     const records = screen.getByRole('heading', { name: `Records (${d.songs.length})` });
     const cards = within(records.parentElement as HTMLElement).getAllByRole('listitem');
@@ -140,7 +140,7 @@ describe('InstrumentPage', () => {
 
   it('opens the panels that model it, the people behind it, and the records it is heard on', () => {
     render(<InstrumentPage d={d} names={names} links={NO_LINKS} />);
-    expect(screen.getByRole('heading', { level: 2, name: d.instrument.name })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: d.instrument.name })).toBeTruthy();
     expect(href('Open the Behringer Model D panel')).toBe('/synths/model-d');
     expect(d.people.length).toBeGreaterThan(0);
     for (const p of d.people) expect(hrefsOf(p.name)).toEqual([`/bank/makers/${p.id}`]);
@@ -150,8 +150,18 @@ describe('InstrumentPage', () => {
     expect(d.artists.length).toBeGreaterThan(0);
   });
 
-  it('opens no panel for a synth that is not listed', () => {
-    render(<InstrumentPage d={d} names={namesFrom(bank, [], {})} links={NO_LINKS} />);
+  it('shows the panel of the synth that models it, holding its place', () => {
+    const { container } = render(<InstrumentPage d={d} names={names} links={NO_LINKS} />);
+    const picture = container.querySelector('img');
+    expect(picture?.getAttribute('src')).toMatch(/^\/synths\/model-d\/thumb/);
+    expect(Number(picture?.getAttribute('width'))).toBeGreaterThan(0);
+  });
+
+  it('opens no panel, and shows none, for a synth that is not listed', () => {
+    const { container } = render(
+      <InstrumentPage d={d} names={namesFrom(bank, [], {})} links={NO_LINKS} />
+    );
+    expect(container.querySelector('img')).toBeNull();
     expect(screen.queryAllByRole('link', { name: /^Open the/ })).toEqual([]);
   });
 
@@ -206,7 +216,7 @@ describe('MakerPage', () => {
   it('lists what they had a hand in, each with what is said about it', () => {
     const d = must(detailFrom(bank, 'makers', 'robert-moog'));
     render(<MakerPage d={d} bank={bank} names={names} />);
-    expect(screen.getByRole('heading', { level: 2, name: d.maker.name })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: d.maker.name })).toBeTruthy();
     const cards = within(
       screen.getByRole('heading', { name: 'Instruments' }).parentElement as HTMLElement
     ).getAllByRole('listitem');
@@ -223,7 +233,7 @@ describe('SongPage', () => {
   it("names the work's kind and year, links its artists, and every instrument its parts name", () => {
     const d = must(detailFrom(bank, 'songs', 'donna-summer-i-feel-love'));
     render(<SongPage d={d} names={names} links={NO_LINKS} />);
-    expect(screen.getByRole('heading', { level: 2, name: d.song.title })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: d.song.title })).toBeTruthy();
     expect(d.artists.length).toBeGreaterThan(0);
     for (const a of d.artists) expect(hrefsOf(a.name)).toEqual([`/bank/artists/${a.id}`]);
     expect(d.instruments.length).toBeGreaterThan(0);

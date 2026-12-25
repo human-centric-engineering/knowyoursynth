@@ -1,5 +1,5 @@
 import { SynthProfileForm } from '@/components/app/account/synth-profile-form';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { SettingsPart } from '@/components/app/account/settings-parts';
 import type { AccountSectionProps } from '@/lib/account-sections/registry';
 import { getProfile } from '@/lib/app/profile/profile';
 
@@ -15,17 +15,11 @@ export async function SynthProfileSection({ userId }: AccountSectionProps) {
   const profile = await getProfile(userId);
   return (
     // `#synth-profile`: where Publish sends someone with no username yet (`chooseUsernameHref`).
-    <Card id="synth-profile" className="scroll-mt-20">
-      <CardHeader>
-        <CardTitle>Synth profile</CardTitle>
-        <CardDescription>
-          Your username, where your music is, and who can see your page. Your account name and email
-          are never public.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <SynthProfileForm profile={profile} />
-      </CardContent>
-    </Card>
+    <SettingsPart
+      id="synth-profile"
+      lead="Your username, where your music is, and who can see your page. Your account name and email are never public."
+    >
+      <SynthProfileForm profile={profile} />
+    </SettingsPart>
   );
 }

@@ -27,20 +27,30 @@
  *
  * Full guide: CUSTOMIZATION.md §4 · lib/protected-nav/types.ts
  */
-import { Compass, GraduationCap, LayoutDashboard, Settings, Shield, User } from 'lucide-react';
+import {
+  Compass,
+  GraduationCap,
+  LayoutDashboard,
+  LibraryBig,
+  Piano,
+  Settings,
+  Shield,
+  User,
+} from 'lucide-react';
 
 import type { ProtectedNavItem } from '@/lib/protected-nav/types';
 
 /** Authenticated header nav. `null` = platform default; a non-null array replaces it. */
-// Know Your Synth: Sunrise's four links, with the dashboard called what it is here
-// (plan §4, route map). Retyped rather than spread, because spreading pins the
-// default anyway and only the first label changes. Explore (`f-sharing` h2) after
-// it, then Sound Design Intro (`f-learn`). Links to /synths and /bank join when they are wanted here; a link to a 404
-// is worse than none.
+// Know Your Synth: every layout has the app's own header (`components/app/shell/site-header.tsx`, `f-site-look` t-466).
+// It shows the public menu to everyone, and from this list only the page people land on, by the name given here. The
+// profile, the settings and the admin link are in the account button's menu. The rest of the list keeps
+// `ProtectedNav` right for anything that still renders it.
 export const protectedNavItems: ProtectedNavItem[] | null = [
   { href: '/dashboard', label: 'My synths', icon: LayoutDashboard },
+  { href: '/synths', label: 'Synths', icon: Piano },
+  { href: '/sound-design-intro', label: 'Learn', icon: GraduationCap },
+  { href: '/bank', label: 'Databank', icon: LibraryBig },
   { href: '/explore', label: 'Explore', icon: Compass },
-  { href: '/sound-design-intro', label: 'Sound Design Intro', icon: GraduationCap },
   { href: '/profile', label: 'Profile', icon: User },
   { href: '/settings', label: 'Settings', icon: Settings },
   { href: '/admin', label: 'Admin', icon: Shield, adminOnly: true },

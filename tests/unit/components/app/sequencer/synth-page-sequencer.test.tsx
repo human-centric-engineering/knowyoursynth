@@ -188,22 +188,27 @@ describe('the sequencer on the synth page', () => {
     expect(screen.queryByRole('region', { name: 'Sequencer' })).toBeNull();
   });
 
-  it('takes the Learn sound design strip’s place in the dock while it is open', () => {
+  it('puts the open Learn sound design strip away, as the two are too tall together', async () => {
     page();
-    expect(screen.getByRole('heading', { name: 'Learn sound design' })).toBeTruthy();
-    fireEvent.click(button('Sequencer'));
-    expect(screen.queryByRole('heading', { name: 'Learn sound design' })).toBeNull();
-    fireEvent.click(button('Sequencer'));
-    expect(screen.getByRole('heading', { name: 'Learn sound design' })).toBeTruthy();
+    const strip = () => screen.getByRole('button', { name: 'Learn sound design' });
+    await press('Learn sound design');
+    expect(strip().getAttribute('aria-expanded')).toBe('true');
+    await press('Sequencer');
+    expect(strip().getAttribute('aria-expanded')).toBe('false');
+    // And opening the strip puts the keys back in the tray.
+    await press('Learn sound design');
+    expect(strip().getAttribute('aria-expanded')).toBe('true');
+    expect(screen.queryByRole('region', { name: 'Sequencer' })).toBeNull();
   });
 
-  it('sits under the panel as a rack module, out of the pinned dock, which its power switch puts away (t-281)', async () => {
+  it('sits in the Play deck’s tray as a rack module, which its power switch puts away (t-281, t-455)', async () => {
     page();
     fireEvent.click(button('Sequencer'));
     const rack = sequencer().closest('.kys-rack');
     expect(rack).not.toBeNull();
-    expect(rack?.closest('.kys-dock')).toBeNull();
-    expect(rack?.previousElementSibling?.classList.contains('kys-player-stage')).toBe(true);
+    expect(rack?.closest('.kys-deck-tray')?.getAttribute('data-tray')).toBe('sequencer');
+    // In the keys' place, with keys of its own on its last line (t-459).
+    expect(button('Note 48').closest('.kys-rack')).toBe(rack);
     // Its help is on the faceplate (t-282), and only there.
     const help = screen.getAllByRole('button', { name: 'How the sequencer works' });
     expect(help).toHaveLength(1);
@@ -215,6 +220,7 @@ describe('the sequencer on the synth page', () => {
     await press('Stop');
     fireEvent.click(button('Put the sequencer away'));
     expect(screen.queryByRole('region', { name: 'Sequencer' })).toBeNull();
+    expect(button('Note 48').closest('.kys-rack')).toBeNull();
     expect(button('Sequencer').getAttribute('aria-pressed')).toBe('false');
     // Focus goes back to the bar's button, which brings the module back, rather than to the top of the page.
     expect(document.activeElement).toBe(button('Sequencer'));
@@ -222,7 +228,7 @@ describe('the sequencer on the synth page', () => {
     expect(sequencer()).toBeTruthy();
   });
 
-  it('brings the rack into view under the panel when the bar opens it, on the next frame (t-281)', async () => {
+  it('scrolls nothing when the bar opens it: the frame has it in view, and the panel gives it the room (t-456)', async () => {
     const scrolled = vi.fn();
     Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
       configurable: true,
@@ -234,15 +240,8 @@ describe('the sequencer on the synth page', () => {
       await act(async () => {
         await new Promise((r) => requestAnimationFrame(() => r(undefined)));
       });
-      expect(scrolled).toHaveBeenCalledTimes(1);
-      expect(scrolled.mock.contexts[0]).toBe(sequencer().closest('.kys-rack'));
-      expect(scrolled.mock.calls[0][0]).toMatchObject({ block: 'nearest' });
-      // Put away by its own switch, it is not scrolled to.
-      fireEvent.click(button('Put the sequencer away'));
-      await act(async () => {
-        await new Promise((r) => requestAnimationFrame(() => r(undefined)));
-      });
-      expect(scrolled).toHaveBeenCalledTimes(1);
+      expect(sequencer()).toBeTruthy();
+      expect(scrolled).not.toHaveBeenCalled();
     } finally {
       Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView');
     }
@@ -405,6 +404,97 @@ describe('the sequencer on the synth page', () => {
     expect(first()).toBe('Step 1: C3, on');
   });
 
+  it('can be written with a mouse alone: a key on the rack goes on the chosen step, and sounds (t-459)', () => {
+    page();
+    fireEvent.click(button('Sequencer'));
+    const steps = () => within(sequencer()).getAllByRole('button', { name: /^Step \d+:/ });
+    const step = (n: number) => steps()[n - 1].getAttribute('aria-label');
+    engine.send.mockClear();
+    fireEvent.pointerDown(within(sequencer()).getByRole('button', { name: 'Note 52' }));
+    expect(lastSent('noteOn')).toMatchObject({ n: 52 });
+    fireEvent.pointerUp(window);
+    expect(step(1)).toBe('Step 1: E3, on');
+
+    // Step record: each key goes on the next step.
+    fireEvent.click(within(sequencer()).getByRole('combobox', { name: 'Keys' }));
+    fireEvent.click(screen.getByRole('option', { name: 'Step record' }));
+    for (const n of [48, 50]) {
+      fireEvent.pointerDown(within(sequencer()).getByRole('button', { name: `Note ${n}` }));
+      fireEvent.pointerUp(window);
+    }
+    expect([1, 2].map(step)).toEqual(['Step 1: C3, on', 'Step 2: D3, on']);
+  });
+
+  it('records the wheels on the rack over the loop, live (t-459)', async () => {
+    page();
+    fireEvent.click(button('Sequencer'));
+    fireEvent.click(within(sequencer()).getByRole('combobox', { name: 'Keys' }));
+    fireEvent.click(screen.getByRole('option', { name: 'Live record' }));
+    await press('Play');
+    act(() =>
+      events.fn?.({ type: 'loop', index: 0, start: true, beat: 0, beats: 2, bpm: 90, frame: 0 } as {
+        type: string;
+      })
+    );
+    engine.send.mockClear();
+    fireEvent.keyDown(within(sequencer()).getByRole('slider', { name: 'Mod wheel' }), {
+      key: 'ArrowRight',
+    });
+    await act(() => new Promise((r) => setTimeout(r, 80)));
+    const edit = lastSent('patternEdit') as unknown as { loop: { mods?: unknown[] } };
+    expect(edit.loop.mods?.[0]).toEqual([0, { '@wheel': 0.05 }]);
+  });
+
+  it('rings the open lane’s control on the panel, with the chosen step and what it sets there (t-459)', () => {
+    page();
+    fireEvent.click(button('Sequencer'));
+    expect(screen.queryByTestId('lane-mark')).toBeNull();
+    const add = (name: string) => {
+      fireEvent.click(within(sequencer()).getByRole('combobox', { name: 'Mod lane' }));
+      fireEvent.click(screen.getByRole('option', { name }));
+    };
+    add('CUTOFF FREQUENCY');
+    const mark = () => screen.getByTestId('lane-mark');
+    expect(mark().getAttribute('data-lane')).toBe('filter.cutoff');
+    expect(mark().textContent).toBe('STEP 1');
+    // Nothing set there yet, so nothing is marked on the knob.
+    expect(mark().querySelector('[data-mark-value]')).toBeNull();
+    const cell = within(sequencer()).getByRole('slider', { name: 'CUTOFF FREQUENCY, step 1' });
+    fireEvent.keyDown(cell, { key: 'PageUp' });
+    expect(mark().querySelector('[data-mark-value]')).not.toBeNull();
+    // Another step chosen: the mark, the readout and the lane's column go with it.
+    fireEvent.click(within(sequencer()).getByRole('button', { name: /^Step 5:/ }));
+    expect(mark().textContent).toBe('STEP 5');
+    expect(sequencer().querySelector('.kys-seq-lane-readout')?.textContent).toMatch(
+      /^Step 5: panel/
+    );
+    expect(
+      sequencer().querySelector('.kys-seq-lane-cell[data-chosen]')?.getAttribute('aria-label')
+    ).toBe('CUTOFF FREQUENCY, step 5');
+    // Another lane opened: the ring moves to its control.
+    add('EMPHASIS');
+    expect(mark().getAttribute('data-lane')).toBe('filter.emphasis');
+    // Put away, the panel is left as it was.
+    fireEvent.click(button('Put the sequencer away'));
+    expect(screen.queryByTestId('lane-mark')).toBeNull();
+  });
+
+  it('opens the pattern library over the rack, and puts it away by Escape or a press elsewhere (t-459)', async () => {
+    page();
+    fireEvent.click(button('Sequencer'));
+    const library = () => within(sequencer()).getByRole('button', { name: 'Library' });
+    const pop = () => sequencer().querySelector('.kys-seq-lib-pop[data-shown]');
+    fireEvent.click(library());
+    expect(pop()).not.toBeNull();
+    library().focus();
+    fireEvent.keyDown(library(), { key: 'Escape' });
+    expect(pop()).toBeNull();
+    expect(document.activeElement).toBe(library());
+    fireEvent.click(library());
+    fireEvent.pointerDown(button('Play'));
+    expect(pop()).toBeNull();
+  });
+
   it('in arp mode, plays a key through the pattern instead of sounding it, and lets it go there', async () => {
     page();
     fireEvent.click(button('Sequencer'));
@@ -433,6 +523,8 @@ describe('the sequencer on the synth page', () => {
   });
 
   it('in arp mode, keeps a note playing while another input still holds it', async () => {
+    // Under `lg`, where the piano is on the page beside the sequencer's sheet. Above it the two share a tray (t-455).
+    phone();
     page();
     fireEvent.click(button('Sequencer'));
     fireEvent.click(within(sequencer()).getByRole('combobox', { name: 'Keys' }));
@@ -453,6 +545,8 @@ describe('the sequencer on the synth page', () => {
   });
 
   it('sends the note-off for a key the page sounds after an arp key whose release never came', async () => {
+    // Under `lg`, where the piano is on the page beside the sequencer's sheet. Above it the two share a tray (t-455).
+    phone();
     page();
     fireEvent.click(button('Sequencer'));
     const keysTo = (mode: string) => {
@@ -472,11 +566,16 @@ describe('the sequencer on the synth page', () => {
   });
 
   it('in live record, writes the mod wheel and the pitch wheel moved on screen into their lanes (t-310)', async () => {
+    // Under `lg`, where the piano is on the page beside the sequencer's sheet. Above it the two share a tray (t-455).
+    phone();
     page();
     fireEvent.click(button('Sequencer'));
     fireEvent.click(within(sequencer()).getByRole('combobox', { name: 'Keys' }));
     fireEvent.click(screen.getByRole('option', { name: 'Live record' }));
-    await press('Play');
+    // The sheet's own Play, as it can cover the bar's.
+    await act(async () => {
+      fireEvent.click(within(sequencer()).getByRole('button', { name: 'Play' }));
+    });
     act(() =>
       events.fn?.({ type: 'loop', index: 0, start: true, beat: 0, beats: 2, bpm: 90, frame: 0 } as {
         type: string;

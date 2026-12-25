@@ -1,6 +1,7 @@
 import { LRUCache } from 'lru-cache';
 import { ImageResponse } from 'next/og';
 
+import type { LetterFont } from '@/components/app/sharing/card-fonts';
 import { drawSlot, loadDrawingCode } from '@/components/app/sharing/drawing';
 import type { PanelImageInput } from '@/components/app/sharing/panel-image';
 import {
@@ -18,7 +19,7 @@ import { logger } from '@/lib/logging';
 
 /**
  * A shared sound's social card as a PNG (`f-sharing` h2, t-50): its panel with this sound on it, in the synth's
- * `Synth.design`, under the sound's name and byline, in the synth's own colours (`SocialCard`).
+ * `Synth.design`, under the sound's name and byline, on the app's stage (`SocialCard`).
  *
  * A sound with nothing that fits the synth any more, or a panel that fails to draw, gets the text card instead: a link
  * preview is not worth an error. Server only.
@@ -69,6 +70,20 @@ async function cardPanel(
   return panel ?? null;
 }
 
+/**
+ * The card's own lettering; without it (logged) the card is in the renderer's face, and still a card. Loaded on first
+ * use, as the drawing code is: the module finds its font files as it loads, which must not be able to fail the route.
+ */
+async function lettering(): Promise<{ fonts?: LetterFont[] }> {
+  try {
+    const { cardLetterFonts } = await import('@/components/app/sharing/card-fonts');
+    return { fonts: cardLetterFonts() };
+  } catch (err) {
+    logger.error('Sound card: its lettering could not be read', err);
+    return {};
+  }
+}
+
 /** The card for `sound` on `def`, drawn in `design`. */
 export async function soundCard(
   def: SynthDef,
@@ -76,16 +91,16 @@ export async function soundCard(
   design: SynthDesign
 ): Promise<ImageResponse> {
   const panel = await cardPanel(def, sound, design);
+  const letters = await lettering();
   return new ImageResponse(
     <SocialCard
       name={sound.name}
       synthName={def.name}
       maker={def.maker}
       author={sound.author}
-      theme={def.theme}
       brand={BRAND.name}
       panel={panel}
     />,
-    SOCIAL_CARD_SIZE
+    { ...SOCIAL_CARD_SIZE, ...letters }
   );
 }

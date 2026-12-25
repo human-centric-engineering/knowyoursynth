@@ -54,7 +54,7 @@ export class GetPatternCapability extends BaseCapability<Args, PatternData> {
   readonly functionDefinition: CapabilityFunctionDefinition = {
     name: 'get_pattern',
     description:
-      'Read the pattern open in the sequencer: its settings and effects, the chain of its parts, and each step that holds notes as one line, "step: MIDI note, g gate in steps, v velocity, n nudge" with "+" between the notes of a chord, then acc (accent), slide, r ratchet, p chance, if 1:4 (loop 1 of every 4) or another condition, off (muted). A step not listed is a rest. Each mod lane is a line: the control, then each part and its values by step. voices is how many notes the patch plays at once. rack, when given, is the effects heard now, which are not the fx of the pattern; use_page set_effects changes them. Call it before editing the pattern. Read-only.',
+      'Read the pattern open in the sequencer: its settings and effects, the chain of its parts, and each step that holds notes as one line, "step: MIDI note, g gate in steps, v velocity, n nudge" with "+" between the notes of a chord, then acc (accent), slide, r repeats, p chance, if 1:4 (loop 1 of every 4) or another condition, off (muted). A step not listed is a rest. Each mod lane is a line: the control, then each part and its values by step. voices is how many notes the patch plays at once. rack, when given, is the effects heard now, which are not the fx of the pattern; use_page set_effects changes them. Call it before editing the pattern. Read-only.',
     parameters: { type: 'object', additionalProperties: false, properties: {} },
   };
 

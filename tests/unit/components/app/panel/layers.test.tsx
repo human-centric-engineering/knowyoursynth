@@ -16,33 +16,33 @@ import {
   DoorRings,
   HeatLayer,
   HeatRanks,
-  InspectTargetLayer,
   Lens,
   LessonAreaLayer,
   LessonBadges,
+  OfferLayer,
   Locator,
   WheelLayer,
   heatColor,
-  inspectRects,
 } from '@/components/app/panel/layers';
 import {
   MAP_OFF,
   badgeStore,
   findStore,
   focusStore,
+  guideStore,
   highlightStore,
   lensStore,
   lessonAreaStore,
+  litStore,
   mapStore,
   moveStore,
+  offerStore,
 } from '@/components/app/synth/stores';
 import type { SoundMap } from '@/components/app/synth/stores';
 import { WHEEL } from '@/lib/app/synths/lib/soundmap';
 import { allPartsDef as def } from '@/tests/fixtures/synths/all-parts';
 import { modelD } from '@/tests/fixtures/synths/model-d';
 import type { ControlValues, PatchCable } from '@/lib/app/synths/contract';
-import { getSynthDef } from '@/lib/app/synths/defs';
-import { areaOf } from '@/lib/app/synths/lib/areas';
 
 afterEach(() => {
   focusStore.set(null);
@@ -69,7 +69,7 @@ describe('LessonAreaLayer (t-297)', () => {
     const lit = [...container.querySelectorAll('[data-lesson-area]')];
     expect(lit.length).toBeGreaterThan(0);
     expect(lit.every((r) => r.getAttribute('data-lesson-area') === 'right')).toBe(true);
-    expect(lit[0].getAttribute('fill-opacity')).toBe('0.2');
+    expect(lit[0].getAttribute('fill-opacity')).toBe('0.1');
     expect(container.querySelector('mask#kysLessonEdge-right')).not.toBeNull();
     expect(screen.getByTestId('lesson-areas').getAttribute('pointer-events')).toBe('none');
     expect(screen.queryAllByRole('button')).toHaveLength(0);
@@ -87,78 +87,6 @@ describe('LessonAreaLayer (t-297)', () => {
     expect(lit.every((r) => r.getAttribute('fill-opacity') === '0')).toBe(true);
     expect(container.querySelector('mask#kysLessonEdge-right')).toBeNull();
     act(() => lessonAreaStore.set([]));
-  });
-});
-
-describe('inspectRects and InspectTargetLayer (t-369)', () => {
-  const md = getSynthDef('model-d');
-  if (!md) throw new Error('model-d is not registered');
-  const cutoff = md.controls.find((c) => c.id === 'filter.cutoff');
-  if (!cutoff) throw new Error('no filter.cutoff');
-  const cutoffArea = areaOf(md, cutoff);
-  if (!cutoffArea) throw new Error('filter.cutoff is in no area');
-  const at = { x: 0, y: 0, tip: false };
-
-  it("takes a control's whole section, not just the control", () => {
-    expect(inspectRects(md, { kind: 'control', id: 'filter.cutoff', ...at })).toEqual(
-      cutoffArea.rects
-    );
-  });
-
-  it("takes a section's own rects, and nothing for no focus or an unknown id", () => {
-    expect(inspectRects(md, { kind: 'area', id: cutoffArea.id, ...at })).toEqual(cutoffArea.rects);
-    expect(inspectRects(md, null)).toEqual([]);
-    expect(inspectRects(md, { kind: 'control', id: 'nowhere', ...at })).toEqual([]);
-  });
-
-  it('takes a box around a control outside every section', () => {
-    const bare = { ...md, areas: [] };
-    expect(inspectRects(bare, { kind: 'control', id: 'filter.cutoff', ...at })).toEqual([
-      { x: cutoff.x - 32, y: cutoff.y - 32, w: 64, h: 64 },
-    ]);
-  });
-
-  it("takes both ends' sections for a cable, once when they share one", () => {
-    const left = { ...cutoffArea, id: 'L', rects: [{ x: 0, y: 0, w: 100, h: 100 }] };
-    const right = { ...cutoffArea, id: 'R', rects: [{ x: 200, y: 0, w: 100, h: 100 }] };
-    const [j] = def.jacks;
-    const patched = {
-      ...md,
-      areas: [left, right],
-      jacks: [
-        { ...j, id: 'a', x: 50, y: 50 },
-        { ...j, id: 'b', x: 250, y: 50 },
-        { ...j, id: 'c', x: 60, y: 60 },
-      ],
-    };
-    const cable = (from: string, to: string) =>
-      inspectRects(patched, { kind: 'cable', id: `${from}>${to}`, from, to, ...at });
-    expect(cable('a', 'b')).toEqual([...left.rects, ...right.rects]);
-    expect(cable('a', 'c')).toEqual(left.rects);
-  });
-
-  it("takes a mark's rect", () => {
-    const rect = { x: 10, y: 20, w: 30, h: 40 };
-    const marked = {
-      ...md,
-      marks: [{ id: 'clock', name: 'Clock', help: 'A clock.', module: cutoffArea.module, rect }],
-    };
-    expect(inspectRects(marked, { kind: 'mark', id: 'clock', ...at })).toEqual([rect]);
-  });
-
-  it('draws what is inspected unseen, following the focus, and takes no pointer', () => {
-    const { container } = inSvg(<InspectTargetLayer def={md} />);
-    expect(container.querySelector('[data-inspect-target]')).toBeNull();
-
-    act(() => focusStore.set({ kind: 'control', id: 'filter.cutoff', ...at }));
-    const drawn = [...container.querySelectorAll('[data-inspect-target]')];
-    expect(drawn).toHaveLength(cutoffArea.rects.length);
-    expect(drawn[0].getAttribute('x')).toBe(String(cutoffArea.rects[0].x));
-    expect(drawn.every((r) => r.getAttribute('fill') === 'none')).toBe(true);
-    expect(screen.getByTestId('inspect-target').getAttribute('pointer-events')).toBe('none');
-
-    act(() => focusStore.set(null));
-    expect(container.querySelector('[data-inspect-target]')).toBeNull();
   });
 });
 
@@ -231,7 +159,7 @@ describe('Locator', () => {
   ] as const)('rings a %s (%s) at the size it needs', (kind, id, r) => {
     const { container } = inSvg(<Locator def={def} />);
     act(() => findStore.set({ kind, id }));
-    const ring = container.querySelector('circle.kys-pulse');
+    const ring = container.querySelector('.kys-pulse > circle');
     expect(Number(ring?.getAttribute('r'))).toBeCloseTo(r);
   });
 });
@@ -401,6 +329,49 @@ describe('LessonBadges', () => {
     expect(badges()[1]).toHaveAttribute('data-now');
     expect(badges()[1].querySelectorAll('circle')).toHaveLength(2);
     expect(badges()[0]).not.toHaveAttribute('data-now');
+  });
+
+  it('puts the numbers away while the tutor’s walkthrough has the light, as the rings they stand on are gone', () => {
+    const [a] = modelD.controls.filter((c) => c.type === 'knob');
+    act(() => badgeStore.set([a.id]));
+    const { queryByTestId } = inSvg(<LessonBadges def={modelD} values={modelD.init} />);
+    expect(queryByTestId('lesson-badges')).not.toBeNull();
+    act(() => guideStore.set({ key: 'w:1:0', ids: [], cables: [], spot: null }));
+    expect(queryByTestId('lesson-badges')).toBeNull();
+    act(() => guideStore.set(null));
+    expect(queryByTestId('lesson-badges')).not.toBeNull();
+  });
+
+  it('leaves the panel to the tutor’s offer while it is ringed: one thing marks the panel at a time', () => {
+    const [a, b] = modelD.controls.filter((c) => c.type === 'knob');
+    act(() => {
+      badgeStore.set([a.id]);
+      highlightStore.set([a.id]);
+    });
+    const { queryByTestId } = inSvg(<LessonBadges def={modelD} values={modelD.init} />);
+    act(() => offerStore.set([{ id: b.id, value: 2 }]));
+    expect(queryByTestId('lesson-badges')).toBeNull();
+    expect(litStore.get()).toEqual([]);
+    act(() => offerStore.set([]));
+    expect(queryByTestId('lesson-badges')).not.toBeNull();
+    expect(litStore.get()).toEqual([a.id]);
+  });
+});
+
+describe('OfferLayer (f-player-drawers t-463)', () => {
+  it('rings each control and jack of the offer, with a tick on a knob at the value it would be set to', () => {
+    const knob = modelD.controls.find((c) => c.type === 'knob' && c.kind === 'cont');
+    const jack = modelD.jacks[0];
+    if (!knob) throw new Error('no knob');
+    const { container, queryByTestId } = inSvg(<OfferLayer def={modelD} values={modelD.init} />);
+    expect(queryByTestId('offer-marks')).toBeNull();
+    act(() => offerStore.set([{ id: knob.id, value: 2 }, { id: jack.id }, { id: 'nothing' }]));
+    const marks = [...container.querySelectorAll('[data-offer]')];
+    expect(marks.map((m) => m.getAttribute('data-offer'))).toEqual([knob.id, jack.id]);
+    expect(marks[0].querySelector('[data-mark-value="2"]')).not.toBeNull();
+    expect(marks[1].querySelector('[data-mark-value]')).toBeNull();
+    act(() => offerStore.set([]));
+    expect(queryByTestId('offer-marks')).toBeNull();
   });
 });
 

@@ -115,10 +115,12 @@ export interface StarButtonProps {
   name: string;
   onToggle: () => void;
   className?: string;
+  /** Across, in px. */
+  size?: number;
 }
 
 /** A star that adds or removes a favourite. */
-export function StarButton({ on, name, onToggle, className = '' }: StarButtonProps) {
+export function StarButton({ on, name, onToggle, className = '', size = 14 }: StarButtonProps) {
   return (
     <button
       type="button"
@@ -126,16 +128,16 @@ export function StarButton({ on, name, onToggle, className = '' }: StarButtonPro
       aria-pressed={on}
       aria-label={on ? `Remove ${name} from favourites` : `Add ${name} to favourites`}
       title={on ? 'In your favourites' : 'Add to favourites'}
-      className={`shrink-0 rounded-md p-1.5 ${on ? 'text-(--kys-accent)' : 'text-(--kys-faint) hover:text-(--kys-text)'} ${className}`}
+      className={`kys-star shrink-0 rounded-md p-1.5 ${on ? 'text-(--kys-guide-text)' : 'text-(--kys-faint) hover:text-(--kys-text)'} ${className}`}
     >
-      <StarIcon filled={on} />
+      <StarIcon filled={on} size={size} />
     </button>
   );
 }
 
-export function StarIcon({ filled }: { filled: boolean }) {
+export function StarIcon({ filled, size = 14 }: { filled: boolean; size?: number }) {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
       <path
         d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"
         fill={filled ? 'currentColor' : 'none'}

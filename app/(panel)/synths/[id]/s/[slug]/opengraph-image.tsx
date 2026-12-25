@@ -9,8 +9,8 @@ import { getSharedSound } from '@/lib/app/sounds/public';
 import { BRAND } from '@/lib/brand';
 
 /**
- * A shared sound's social card (`f-sharing` h2): the synth's panel with this sound on it (t-50), in the synth's own
- * colours and `Synth.design` (`soundCard`). The same read as the page, so a sound made private, or on a synth the
+ * A shared sound's social card (`f-sharing` h2): the synth's panel with this sound on it (t-50), in its
+ * `Synth.design` (`soundCard`). The same read as the page, so a sound made private, or on a synth the
  * catalogue stops serving (or Coming Soon to a guest in try-me, `f-try-me` t-401), stops having a card when it stops
  * having a page.
  */

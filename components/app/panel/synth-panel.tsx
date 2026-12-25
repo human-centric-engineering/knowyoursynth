@@ -12,7 +12,6 @@ import type { KeyboardEvent, MouseEvent, PointerEvent } from 'react';
 import {
   Cable,
   FallingCable,
-  reducedMotion,
   Fader,
   INK,
   Jack,
@@ -30,6 +29,7 @@ import {
   StaticDecor,
   Switch,
 } from '@/components/app/panel/parts';
+import { lessMovement } from '@/components/app/ui/less-movement';
 import type { NotePress } from '@/components/app/panel/parts';
 import { tweenCables } from '@/lib/app/synths/lib/history';
 import type {
@@ -43,16 +43,19 @@ import { controlMap, faceView, isShown } from '@/lib/app/synths/lib/patch';
 import { rebase } from '@/lib/app/sequencer/lanes';
 import {
   AreaLayer,
-  InspectTargetLayer,
   LessonAreaLayer,
   DimLayer,
   DoorRings,
   HeatLayer,
   HeatRanks,
   Lens,
+  LaneLayer,
+  OfferLayer,
   LessonBadges,
+  LessonDim,
   Locator,
   WheelLayer,
+  useLessonDims,
   type WheelUp,
 } from '@/components/app/panel/layers';
 import { LiveLayer, type LiveGlow } from '@/components/app/panel/live-layer';
@@ -62,8 +65,10 @@ import {
   focusStore,
   guideStore,
   lensStore,
+  lessonCablesStore,
   mapStore,
   pendingStore,
+  tutorMarksStore,
   useStore,
 } from '@/components/app/synth/stores';
 import type { CableFocus } from '@/components/app/synth/stores';
@@ -138,6 +143,8 @@ export interface SynthPanelProps {
   onPress?: (press: SynthPress) => void;
   /** D11. Default `neutral`: faithful needs a recorded approval. */
   design?: PanelDesign;
+  /** A lit rocker, slide switch or button is ringed in a box: the player's frame. Elsewhere it is a circle. */
+  boxRings?: boolean;
 }
 
 type PressEvent = MouseEvent<SVGElement> | KeyboardEvent<SVGElement> | PointerEvent<SVGElement>;
@@ -209,6 +216,7 @@ export function SynthPanel({
   onNote,
   onPress,
   design = 'neutral',
+  boxRings = false,
 }: SynthPanelProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const dragRef = useRef<PlugDrag | null>(null); // the plug being dragged: { i, end, x0, y0, moved, snap }
@@ -240,8 +248,9 @@ export function SynthPanel({
       panelFill: outline ? PAPER : theme.panel,
       // `Object.hasOwn`: a printed string is never taken for an inherited member of the table
       tr: table ? (s) => (Object.hasOwn(table, s) ? table[s] : s) : undefined,
+      boxRings,
     }),
-    [outline, theme, table]
+    [outline, theme, table, boxRings]
   );
   const jackById = useMemo(() => Object.fromEntries(def.jacks.map((j) => [j.id, j])), [def]);
   // A control the lanes hold is turned from the value it draws: the change goes to the panel's own value instead.
@@ -292,7 +301,7 @@ export function SynthPanel({
       from.filter((cb) => !has.has(cableKey(cb))).length +
       to.filter((cb) => !had.has(cableKey(cb))).length;
     const settling = performance.now() - openedAt.current < REPATCH_SETTLE_MS;
-    if (n <= 1 || !sameSynth || settling || reducedMotion()) {
+    if (n <= 1 || !sameSynth || settling || lessMovement()) {
       setDrawnCables(to);
       return undefined;
     }
@@ -358,6 +367,10 @@ export function SynthPanel({
   const focusedCable = useStore(focusStore, (f) => (f && f.kind === 'cable' ? f.id : null));
   const guidedCables = useStore(guideStore, (g) => g?.cables ?? null);
   const mapState = useStore(mapStore, (m) => m.state);
+  // A lesson step in the player's frame: the rest of the panel dimmed, and the cables it plugs picked out.
+  const lessonCables = useStore(lessonCablesStore);
+  const tutored = useStore(tutorMarksStore);
+  const lessonDims = useLessonDims(!dimOn && !heatOn && !areasOn);
   useEffect(() => {
     if (!pending) return undefined;
     const esc = (e: globalThis.KeyboardEvent) => {
@@ -578,8 +591,7 @@ export function SynthPanel({
         <StaticDecor decor={decor} ctx={ctx} />
         <Leds decor={decor} ctx={ctx} values={values} />
         {heatOn && !areasOn && <HeatLayer def={shown} values={values} outline={outline} />}
-        <LessonAreaLayer def={shown} quiet={areasOn} />
-        <InspectTargetLayer def={shown} />
+        <LessonAreaLayer def={shown} quiet={areasOn || lessonDims} />
         {/* under the controls, so a control inside a mark (the 960 CLOCK's rocker) keeps its own card */}
         {def.marks?.map((m) => (
           <Mark key={m.id} m={m} />
@@ -648,6 +660,7 @@ export function SynthPanel({
         {dimOn && !areasOn && (
           <DimLayer def={def} cables={cables} values={values} outline={outline} />
         )}
+        {lessonDims && <LessonDim def={shown} outline={outline} />}
         {liveGlow && !areasOn && (
           <LiveLayer def={def} live={liveGlow} cables={cables} values={values} />
         )}
@@ -656,7 +669,6 @@ export function SynthPanel({
           <WheelLayer def={def} up={wheelUp} values={moved ? { ...values, ...moved } : values} />
         )}
         {heatOn && !areasOn && <HeatRanks def={shown} values={values} outline={outline} />}
-        {!areasOn && <LessonBadges def={shown} values={values} />}
         {def.matrix && (
           <Matrix
             def={def}
@@ -707,7 +719,12 @@ export function SynthPanel({
                 color={cb.color}
                 scale={scale}
                 active={focusedCable === id || !!guidedCables?.includes(id) || !!lifted}
-                faded={dimOn && !areasOn && !lifted && !!mapState && mapState[id] === 'dead'}
+                marked={!areasOn && !tutored && lessonCables.includes(id)}
+                faded={
+                  !lifted &&
+                  ((dimOn && !areasOn && !!mapState && mapState[id] === 'dead') ||
+                    (lessonDims && !lessonCables.includes(id)))
+                }
                 hover={hover}
                 plugs={
                   pending || !onMoveCable || i < 0
@@ -752,6 +769,10 @@ export function SynthPanel({
             <Cable a={jackById[pending]} b={mouse} color="#ffffff" scale={scale} ghost />
           )}
         </g>
+        {/* Over the cables, so a number is never under one. */}
+        {!areasOn && <LaneLayer def={shown} values={values} />}
+        {!areasOn && <OfferLayer def={shown} values={values} />}
+        {!areasOn && <LessonBadges def={shown} values={values} />}
       </g>
       {dimOn && !areasOn && <DoorRings def={def} values={values} />}
       <Locator def={def} />

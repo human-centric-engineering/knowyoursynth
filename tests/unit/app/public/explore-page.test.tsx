@@ -8,7 +8,7 @@
  * @see app/(public)/explore/page.tsx
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 
 vi.mock('@/lib/app/catalogue/read', () => ({
   listSynths: vi.fn(async () => [
@@ -45,6 +45,8 @@ const card = (over: Partial<PublishedSoundCard>): PublishedSoundCard => ({
 
 beforeEach(() => {
   vi.clearAllMocks();
+  // happy-dom loads no image and calls every one complete: still loading, as a browser has it on first paint
+  vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false);
   vi.mocked(listPublishedSounds).mockImplementation(async (query) => ({
     sounds: [card({}), card({ slug: 'mnpqrstvwx', name: 'Quiet', author: 'moog_fan', authorProfile: false, saves: 0, tags: [] })],
     total: 2,
@@ -95,6 +97,32 @@ describe('/explore', () => {
     expect(screen.getByRole('link', { name: 'Clear filters' })).toHaveAttribute('href', '/explore');
   });
 
+  it('asks for the list again as a filter is picked, with the others kept', async () => {
+    await renderPage({ tag: 'bass' });
+    const form = screen.getByRole('combobox', { name: 'Synth' }).closest('form')!;
+    const sent: Record<string, FormDataEntryValue>[] = [];
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      sent.push(Object.fromEntries(new FormData(form)));
+    });
+    fireEvent.change(screen.getByRole('combobox', { name: 'Synth' }), { target: { value: 'pro-1' } });
+    expect(sent).toEqual([{ synth: 'pro-1', tag: 'bass', sort: 'newest' }]);
+    expect(form).toHaveAttribute('action', '/explore');
+  });
+
+  it('shows the synth each was made on, only the first few asked for at once', async () => {
+    vi.mocked(listPublishedSounds).mockImplementation(async (query) => ({
+      sounds: Array.from({ length: 6 }, (_, i) => card({ slug: `abcdefghj${i}` })),
+      total: 6,
+      applied: query,
+    }));
+    const { container } = await renderPage();
+    const pictures = [...container.querySelectorAll('img')];
+    expect(pictures).toHaveLength(6);
+    expect(pictures[0].getAttribute('src')).toMatch(/^\/synths\/model-d\/thumb/);
+    expect(pictures.map((p) => p.getAttribute('loading'))).toEqual(['eager', 'eager', 'eager', 'eager', 'lazy', 'lazy']);
+  });
+
   it('says when nothing matches', async () => {
     vi.mocked(listPublishedSounds).mockImplementation(async (query) => ({
       sounds: [],
@@ -102,7 +130,8 @@ describe('/explore', () => {
       applied: query,
     }));
     await renderPage({ tag: 'bass' });
-    expect(screen.getByText('No published patch matches these filters. Take one away, or try another synth.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'No published patch matches these filters' })).toBeInTheDocument();
+    expect(screen.getByText('Take one away, or try another synth.')).toBeInTheDocument();
   });
 
   it('says when nothing is published, and where to start', async () => {
@@ -112,7 +141,7 @@ describe('/explore', () => {
       applied: query,
     }));
     await renderPage();
-    expect(screen.getByText(/^Nobody has published a patch yet\./)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Nobody has published a patch yet' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'synth' })).toHaveAttribute('href', '/synths');
   });
 
@@ -123,7 +152,7 @@ describe('/explore', () => {
       applied: query,
     }));
     await renderPage({ tag: 'bass', page: '9' });
-    expect(screen.getByText(/^There aren't that many pages\./)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'There aren’t that many pages' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Back to the first page' })).toHaveAttribute(
       'href',
       '/explore?tag=bass'

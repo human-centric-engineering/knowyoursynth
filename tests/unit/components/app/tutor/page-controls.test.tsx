@@ -32,7 +32,9 @@ import * as PAGE from '@/lib/app/tutor/page-actions';
 import { OCTAVE_MAX, OCTAVE_MIN } from '@/components/app/synth/keyboard';
 import { TUTOR_TOOLS } from '@/lib/app/tutor/tools';
 import { storeSound } from '@/tests/helpers/synth-session';
-import { tallScreen } from '@/tests/helpers/synth-side';
+import { ThemeProvider } from '@/hooks/use-theme';
+import { ConsentProvider } from '@/lib/consent/consent-provider';
+import { openMenu, tallScreen } from '@/tests/helpers/synth-side';
 
 const { engine, auth, api } = vi.hoisted(() => ({
   auth: { signedIn: false },
@@ -127,8 +129,14 @@ const OPENERS = '[aria-haspopup], [aria-expanded="false"]';
 /** The panel's drawing, on the page and on a phone, the diagram's blocks, the controls the scope lists, and the tutor. */
 const NOT_THE_PAGE =
   '[data-testid="panel-frame"], [title="Show this control on the panel"], .kys-hit, .kys-tray-name, .kys-route-block, #tutor, [aria-label="Tutor"]';
-/** What the fixture puts in the page's lists: its patches, a tag, the author of the shared one, and the synth. */
-const DATA = [/^Model D Behringer/, /^Open bass Beginner/, /^Night bass/, /^bass$/, /^@patchwork$/];
+/** What the fixture puts in the page's lists: its patches, the author of the shared one, and the synth. */
+const DATA = [
+  /^Model D Plays Behringer/,
+  /^Open bass$/,
+  /^Shut bass/,
+  /^Night bass$/,
+  /^@patchwork$/,
+];
 
 /** Every control on the page now, as `[where, name]`. */
 const controls = (): [string, string][] =>
@@ -212,8 +220,21 @@ const press = (name: string | RegExp) => {
   fireEvent.click(screen.getAllByRole('button', { name })[0]);
   look();
 };
+/** Opens a menu, looks at it, and picks one of its items. */
+const fromMenu = (menu: string, item: string) => {
+  openMenu(menu);
+  look();
+  fireEvent.click(screen.getByRole('menuitem', { name: item }));
+  look();
+};
 const open = async (over: Partial<SynthPageProps> = {}) => {
-  render(<SynthPage detail={detail} synths={[SYNTH]} viewParam={null} {...over} />);
+  render(
+    <ConsentProvider>
+      <ThemeProvider>
+        <SynthPage detail={detail} synths={[SYNTH]} viewParam={null} {...over} />
+      </ThemeProvider>
+    </ConsentProvider>
+  );
   await settle();
   look();
 };
@@ -226,7 +247,10 @@ async function openEverything() {
     );
     if (!opener) return;
     tried.add(computeAccessibleName(opener));
-    fireEvent.click(opener);
+    // Radix opens a menu on a press or a key, not on the click alone.
+    if (opener.getAttribute('aria-haspopup') === 'menu')
+      fireEvent.keyDown(opener, { key: 'Enter' });
+    else fireEvent.click(opener);
     await settle();
     look();
     // A modal hides the other openers until it is closed.
@@ -252,43 +276,70 @@ async function walkThePage() {
 
   // Signed out, a library patch with a lesson, and each thing that opens from it.
   storeSound(def!, SOUND);
-  await open();
+  await open({ detail: { ...detail, links: { count: 1, kinds: ['demo'] } } });
   press('Sequencer');
   await settle();
   look();
   press('Inspector');
   press('Effects');
-  press('Show harmonics');
-  press('Explain sections');
+  press('Scope');
+  press('Sections');
   press('Orientation tour');
-  press('Signal diagram');
-  press('Signal diagram');
+  press('Signal');
+  press('Signal');
   press('A-440');
   press('Play');
   await settle();
   look();
-  press('Big view ›');
-  press('What is not modelled ›');
-  press('History ›');
+  press('Big view');
+  press('Keys');
+  fromMenu('About', 'Videos and links');
+  fromMenu('About', 'What is not modelled');
+  fromMenu('About', 'History');
 
   // Signed in, on a patch of their own, then on someone else's.
   await next();
   auth.signedIn = true;
   await open();
   press(/^Choose a patch/);
+  press('Mine');
+  await settle();
   press(/^Night bass/);
   await settle();
   look();
+  press('Share this patch');
   press('Publish…');
+
+  // A patch changed, then another opened: asked about signed in, and offered back signed out.
+  const two = { ...detail, sounds: [SOUND, { ...SOUND, id: 'shut-bass', name: 'Shut bass' }] };
+  const changeThenOpen = async () => {
+    await next();
+    storeSound(def!, SOUND);
+    await open({ detail: two });
+    fireEvent.click(screen.getByRole('button', { name: 'A-440' }));
+    press(/^Choose a patch/);
+    press(/^Shut bass/);
+    await settle();
+    look();
+  };
+  await changeThenOpen();
+  press('Load it anyway');
+  auth.signedIn = false;
+  await changeThenOpen();
+  auth.signedIn = true;
   await next();
   await open({ shared: SHARED });
   press(/^Report/);
 
   // On a small screen, then a phone.
   await next();
+  matching(SMALL_QUERY);
+  await open();
+  press('Show harmonics');
+  await next();
   matching(SMALL_QUERY, '(max-width: 639px)');
   await open();
-  press('View layers over the panel');
+  press('Look at the panel');
   press('Display settings');
   await next();
   matching(SMALL_QUERY, PHONE_PLAYER_QUERY, '(max-width: 639px)');

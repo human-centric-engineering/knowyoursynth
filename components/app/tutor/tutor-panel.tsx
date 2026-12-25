@@ -1,10 +1,14 @@
 'use client';
 
 /**
- * The tutor panel on the synth page (`f-tutor` t-56), under the Inspector where the prototype's sat
- * (`prototype/src/ui/Tutor.jsx`): the conversation, suggested questions to start from, a chip under each answer that
- * proposed a change, a pattern (t-84) or designed a sound, the walkthrough open on the panel (t-437), what an answer did with the page (t-438), the sources under each answer (`f-tutor-knowledge` t-60), and the day's
- * allowance.
+ * The tutor on the synth page (`f-tutor` t-56, drawn as `Tutor` and `TutorParts` by `f-player-drawers` t-463), in the
+ * drawer beside the panel or, on a small screen, a sheet: the conversation, suggested questions to start from, a card
+ * under each answer that offers a change, a pattern (t-84) or opened a sound it designed, the walkthrough open on the
+ * panel (t-437), what an answer did with the page (t-438), the sources under each answer (`f-tutor-knowledge` t-60),
+ * and the day's allowance.
+ *
+ * An answer arrives a few letters at a time, so the conversation itself is not announced: a finished one is read out
+ * once, whole (`Announcer`).
  *
  * The prototype had two modes, Ask and Design a sound, because each sent its own prompt. Here the tutor picks its tool
  * from the question, so there is one composer, and the suggestions (`suggestions.ts`) carry both kinds. Its Claude-account and permission
@@ -12,14 +16,18 @@
  * `useTutorChat`; this is only what is shown.
  */
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import { Check, Undo2 } from 'lucide-react';
 
 import {
+  offered,
   patternLabel,
   patternRows,
   proposalLabel,
-  proposalRows,
+  type OfferedCable,
+  type OfferedChange,
   type TutorDesign,
 } from '@/components/app/tutor/apply';
 import { ResultCards, RESULTS_GONE } from '@/components/app/tutor/result-cards';
@@ -27,7 +35,8 @@ import { TutorSources } from '@/components/app/tutor/sources';
 import { suggestionsFor } from '@/components/app/tutor/suggestions';
 import { WalkthroughCard } from '@/components/app/tutor/walkthrough-card';
 import { askLabel } from '@/components/app/tutor/page-actions';
-import type { Focus } from '@/components/app/synth/stores';
+import { ModuleMark, ModuleName } from '@/components/app/synth/module-mark';
+import { offerStore, type Focus } from '@/components/app/synth/stores';
 import { GUEST_PROMPTS, GuestPrompt } from '@/components/app/try-me/guest-prompt';
 import {
   useTutorChat,
@@ -42,13 +51,16 @@ import {
   type LibraryCards,
   type LibraryHost,
 } from '@/components/app/tutor/use-library-cards';
+import { Dial } from '@/components/app/ui/dial';
+import { Button } from '@/components/ui/button';
 import { FieldHelp } from '@/components/ui/field-help';
 import type { Pattern } from '@/lib/app/sequencer/pattern';
 import type { SynthDef } from '@/lib/app/synths/contract';
+import { moduleOf } from '@/lib/app/synths/lib/modules';
 import type { PanelState } from '@/lib/app/synths/lib/patch';
 import { MAX_TUTOR_MESSAGE_CHARS } from '@/lib/app/tutor/request';
 
-/** The most rows a chip lists before "and n more". */
+/** The most rows an offer lists before a button for the rest. */
 const MAX_ROWS = 6;
 
 export interface TutorPanelProps {
@@ -96,19 +108,16 @@ export interface TutorPanelProps {
   compact?: boolean;
   /** Open something the walkthrough names in the Inspector. */
   onInspect?: (focus: Focus) => void;
+  /** Where the drawer's head has room for the day's allowance. Without it (a sheet), it is a line of its own. */
+  head?: HTMLElement | null;
 }
-
-const panelClass =
-  'flex flex-col gap-3 rounded-xl border border-(--kys-line) bg-(--kys-surface) p-4';
-const smallBtn =
-  'rounded-md border border-(--kys-line) px-2.5 py-1 text-[13px] text-(--kys-muted) enabled:hover:text-(--kys-text) disabled:opacity-40';
 
 export function TutorPanel(props: TutorPanelProps) {
   const { signedIn, signInHref, waitlist } = props;
   if (signedIn !== true)
     return (
-      <section id="tutor" aria-labelledby="tutor-h" className={panelClass}>
-        <h2 id="tutor-h" className="kys-label text-(--kys-muted)">
+      <section id="tutor" aria-labelledby="tutor-h" className="kys-tutor">
+        <h2 id="tutor-h" className="sr-only">
           AI tutor
         </h2>
         {signedIn === null ? (
@@ -119,7 +128,10 @@ export function TutorPanel(props: TutorPanelProps) {
           <p className="text-sm text-(--kys-muted)">
             The tutor explains the patch on the panel, suggests changes you can apply and undo, and
             designs new patches with a lesson.{' '}
-            <Link href={signInHref} className="text-(--kys-accent) underline underline-offset-2">
+            <Link
+              href={signInHref}
+              className="text-(--kys-guide-text) underline underline-offset-2"
+            >
               Sign in
             </Link>{' '}
             to ask it. It&apos;s free, with a daily allowance.
@@ -149,6 +161,7 @@ function SignedInTutor({
   pointed = 0,
   compact = false,
   onInspect,
+  head = null,
 }: TutorPanelProps) {
   const chat = useTutorChat({
     def,
@@ -166,13 +179,13 @@ function SignedInTutor({
   const cards = useLibraryCards(library);
   const open = chat.walkthrough;
   const only = compact && !!open;
-  const openId = open?.messageId;
+  const openButton = open ? showButtonId(open.messageId, open.offer) : undefined;
   // Closed, the walkthrough's own buttons are gone: the focus goes to the one that opens it again.
   const closeWalkthrough = () => {
     chat.closeWalkthrough();
-    if (openId)
+    if (openButton)
       requestAnimationFrame(() =>
-        document.getElementById(walkthroughButtonId(openId))?.focus({ preventScroll: true })
+        document.getElementById(openButton)?.focus({ preventScroll: true })
       );
   };
   const [draft, setDraft] = useState('');
@@ -214,19 +227,41 @@ function SignedInTutor({
   // Only the conversation is scrolled, not the sheet or the page around it.
   const lastOpen = useRef<string | undefined>(undefined);
   useEffect(() => {
-    const id = openId ?? lastOpen.current;
-    lastOpen.current = openId;
+    const id = openButton ?? lastOpen.current;
+    lastOpen.current = openButton;
     if (!id || only) return undefined;
     const t = requestAnimationFrame(() => {
       const el = log.current;
-      const at = document.getElementById(walkthroughButtonId(id))?.getBoundingClientRect();
+      const at = document.getElementById(id)?.getBoundingClientRect();
       if (!el || !at) return;
       const box = el.getBoundingClientRect();
       if (at.top < box.top) el.scrollTop += at.top - box.top;
       else if (at.bottom > box.bottom) el.scrollTop += at.bottom - box.bottom;
     });
     return () => cancelAnimationFrame(t);
-  }, [openId, only]);
+  }, [openButton, only]);
+
+  // What the last offer would change is ringed on the panel for as long as it can be taken: not once it is applied, the
+  // panel has moved on, or the tutor is put away, nor under a walkthrough of something else. Shown first, it is ringed
+  // a stop at a time.
+  const offer = chat.messages.findLast((m) => m.proposal);
+  const ringed =
+    shown && offer?.proposal && chat.canApply(offer) && (!open || open.offer)
+      ? offer.proposal
+      : null;
+  const stop = open?.offer ? open.walkthrough.stops[open.at] : undefined;
+  useEffect(() => {
+    if (!ringed) return undefined;
+    const { set, addCables, removeCables } = ringed.change;
+    const at = stop && new Set([...stop.controls, ...stop.jacks, ...stop.cables.flat()]);
+    offerStore.set(
+      [
+        ...Object.entries(set).map(([id, value]) => ({ id, value })),
+        ...[...new Set([...addCables, ...removeCables].flat())].map((id) => ({ id })),
+      ].filter(({ id }) => !at || at.has(id))
+    );
+    return () => offerStore.set([]);
+  }, [ringed, stop]);
 
   const submit = () => {
     if (!draft.trim() || chat.busy || closed) return;
@@ -240,164 +275,222 @@ function SignedInTutor({
     }
   };
 
+  const left = chat.allowance && (
+    <Allowance remaining={chat.allowance.remaining} limit={chat.allowance.limit} />
+  );
   return (
-    <section
-      id="tutor"
-      aria-labelledby="tutor-h"
-      className={`${panelClass} ${fill ? 'h-full min-h-0' : ''}`}
-    >
-      <div className="flex items-baseline justify-between gap-2">
-        <h2 id="tutor-h" className="kys-label text-(--kys-muted)">
+    <>
+      <section
+        id="tutor"
+        aria-labelledby="tutor-h"
+        className="kys-tutor"
+        data-fill={fill || undefined}
+      >
+        <h2 id="tutor-h" className="sr-only">
           AI tutor
         </h2>
-        {chat.allowance && (
-          <span className="font-mono text-xs text-(--kys-faint)">
-            {chat.allowance.remaining} of {chat.allowance.limit} questions left today
-          </span>
-        )}
-      </div>
+        {head ? createPortal(left, head) : !only && left}
 
-      {(chat.messages.length > 0 || chat.busy) && (
-        <div
-          ref={log}
-          role="log"
-          aria-live="polite"
-          aria-label="Conversation with the tutor"
-          className={`kys-scroll flex-col gap-2.5 overflow-y-auto pr-1 ${only ? 'hidden' : 'flex'} ${fill ? 'min-h-0 flex-1' : 'max-h-[380px]'}`}
-        >
-          {chat.messages.map((m, i) => (
-            <Message
-              key={m.id}
-              message={m}
-              chat={chat}
-              cards={cards}
-              def={def}
-              closed={closed}
-              endsTurn={chat.messages[i + 1]?.role !== 'assistant'}
-            />
-          ))}
-          {chat.busy && (
-            <p className="text-[13px] text-(--kys-faint)">{chat.status ?? 'Thinking…'}</p>
-          )}
-        </div>
-      )}
-
-      {open && (
-        <WalkthroughCard
-          def={def}
-          drawn={drawn}
-          values={panel.values}
-          open={open}
-          lit={shown}
-          fill={only}
-          onGo={chat.goToStop}
-          onClose={closeWalkthrough}
-          onInspect={(focus) => onInspect?.(focus)}
-        />
-      )}
-
-      {chat.messages.length === 0 && !chat.busy && !chat.resuming && (
-        <>
-          <p className="text-[14px] text-(--kys-muted)">
-            Ask about the patch on the panel, or describe a sound and the tutor builds it on the{' '}
-            {def.name} with a step-by-step lesson. You choose whether to apply each change, and
-            every change can be undone. It can be wrong, so trust your ears.
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {suggestionsFor(def).map((s) => (
-              <button
-                key={s}
-                type="button"
-                onClick={() => {
-                  setDraft(s);
-                  input.current?.focus();
-                }}
-                className="rounded-full border border-(--kys-line) px-2.5 py-1 text-[12.5px] text-(--kys-muted) hover:text-(--kys-text)"
-              >
-                {s}
-              </button>
+        {(chat.messages.length > 0 || chat.busy) && (
+          <div
+            ref={log}
+            role="log"
+            // Said once it is whole, by the `Announcer`: read out as it arrives, it would be a letter or two at a time.
+            aria-live="off"
+            aria-label="Conversation with the tutor"
+            className={`kys-scroll kys-tutor-log flex-col ${only ? 'hidden' : 'flex'} ${fill ? 'min-h-0 flex-1' : 'max-h-[380px]'}`}
+          >
+            {chat.messages.map((m, i) => (
+              <Message
+                key={m.id}
+                message={m}
+                chat={chat}
+                cards={cards}
+                def={def}
+                closed={closed}
+                endsTurn={chat.messages[i + 1]?.role !== 'assistant'}
+              />
             ))}
+            {chat.busy && (
+              <p role="status" className="kys-tutor-busy">
+                <Dial value={0.6} size={26} />
+                <span>{chat.status ?? 'Thinking…'}</span>
+              </p>
+            )}
           </div>
-        </>
-      )}
+        )}
 
-      {spent && (
-        <p role="status" className="text-[13.5px] text-(--kys-muted)">
-          That&apos;s all of today&apos;s questions for the tutor. They come back at midnight UTC.
-          The synth and everything else on the page still work.
-        </p>
-      )}
+        {open && (
+          <WalkthroughCard
+            def={def}
+            drawn={drawn}
+            values={panel.values}
+            open={open}
+            lit={shown}
+            fill={only}
+            onGo={chat.goToStop}
+            onClose={closeWalkthrough}
+            onInspect={(focus) => onInspect?.(focus)}
+          />
+        )}
 
-      <form
-        method="post"
-        noValidate
-        onSubmit={(e) => {
-          e.preventDefault();
-          submit();
-        }}
-        className={`flex-col gap-2 ${only ? 'hidden' : 'flex'} ${fill ? 'mt-auto' : ''}`}
-      >
-        <div className="flex items-center gap-1">
-          <label htmlFor="tutor-input" className="text-sm text-(--kys-text)">
+        {chat.messages.length === 0 && !chat.busy && !chat.resuming && (
+          <div className="kys-scroll kys-tutor-log flex min-h-0 flex-col">
+            <p className="text-[14px] text-(--kys-muted)">
+              Ask about the patch on the panel, or describe a sound and the tutor builds it on the{' '}
+              {def.name} with a step-by-step lesson. You choose whether to apply each change, and
+              every change can be undone. It can be wrong, so trust your ears.
+            </p>
+            <div className="flex flex-col gap-2">
+              <h3 className="kys-tutor-h">Good first questions</h3>
+              <div className="flex flex-wrap gap-2">
+                {suggestionsFor(def).map((s) => (
+                  <Button
+                    key={s}
+                    variant="outline"
+                    size="sm"
+                    className="h-auto min-h-8 py-1.5 text-left whitespace-normal"
+                    onClick={() => {
+                      setDraft(s);
+                      input.current?.focus();
+                    }}
+                  >
+                    {s}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {spent && (
+          <p role="status" className="text-[13.5px] text-(--kys-muted)">
+            That&apos;s all of today&apos;s questions for the tutor. They come back at midnight UTC.
+            The synth and everything else on the page still work.
+          </p>
+        )}
+
+        <form
+          method="post"
+          noValidate
+          onSubmit={(e) => {
+            e.preventDefault();
+            submit();
+          }}
+          className={`kys-tutor-ask ${only ? 'hidden' : 'flex'} ${fill ? 'mt-auto' : ''}`}
+        >
+          <label htmlFor="tutor-input" className="sr-only">
             Ask the tutor
           </label>
-          <FieldHelp title="Asking the tutor">
-            <p>
-              Ask to be shown round the synth, or what a control does, and the tutor lights it on
-              the panel, which changes nothing. Ask why the patch sounds the way it does, how to
-              change it, or for a new patch (&ldquo;Design a warm pad&rdquo;). A change it suggests
-              waits for you to apply it, and a patch it designs opens on the panel with its lesson.
-              It can also open the page&apos;s views, such as the signal diagram and the scope, play
-              and stop, and take you to a lesson step. Either can be undone while the panel still
-              shows it.
-            </p>
-            <p className="mt-2">
-              Ask for a patch or a pattern to play (&ldquo;Find me a warm pad&rdquo;) and it
-              searches the app&apos;s library. What it finds is listed under the answer, and nothing
-              loads until you press Load, which has an Undo. It can also write a pattern for the
-              sequencer, or change the one you have (&ldquo;Make the second half busier&rdquo;),
-              which waits for you to apply it in the same way, and it can choose the drums.
-            </p>
-            <p className="mt-2">
-              Each question counts towards today&apos;s allowance, including one the tutor could not
-              answer. Messages go to an AI model provider.
-            </p>
-          </FieldHelp>
-        </div>
-        <textarea
-          id="tutor-input"
-          ref={input}
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={onKey}
-          rows={2}
-          maxLength={MAX_TUTOR_MESSAGE_CHARS}
-          disabled={closed}
-          placeholder={chat.resuming ? 'Loading the conversation…' : 'Ask about this patch…'}
-          className="min-w-0 resize-y rounded-md border border-(--kys-line) bg-(--kys-ground) px-3 py-2 text-sm text-(--kys-text) placeholder:text-(--kys-faint) disabled:opacity-60 pointer-coarse:resize-none"
-        />
-        <div className="flex justify-end">
-          {chat.busy ? (
-            <button
-              type="button"
-              onClick={chat.stop}
-              className="rounded-md border border-(--kys-line) px-3 py-2 text-sm text-(--kys-muted) hover:text-(--kys-text)"
-            >
-              Stop
-            </button>
-          ) : (
-            <button
-              type="submit"
-              disabled={!draft.trim() || closed}
-              className="rounded-md bg-(--kys-accent) px-3 py-2 text-sm font-semibold text-(--kys-accent-ink) disabled:opacity-40"
-            >
-              Ask
-            </button>
-          )}
-        </div>
-      </form>
-    </section>
+          <textarea
+            id="tutor-input"
+            ref={input}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={onKey}
+            rows={rowsFor(draft)}
+            maxLength={MAX_TUTOR_MESSAGE_CHARS}
+            disabled={closed}
+            placeholder={chat.resuming ? 'Loading the conversation…' : 'Ask about this patch…'}
+          />
+          <div className="kys-tutor-ask-end">
+            <FieldHelp title="Asking the tutor">
+              <p>
+                Ask to be shown round the synth, or what a control does, and the tutor lights it on
+                the panel, which changes nothing. Ask why the patch sounds the way it does, how to
+                change it, or for a new patch (&ldquo;Design a warm pad&rdquo;). A change it
+                suggests waits for you to apply it, and a patch it designs opens on the panel with
+                its lesson. It can also open the page&apos;s views, such as the signal diagram and
+                the scope, play and stop, and take you to a lesson step. Either can be undone while
+                the panel still shows it.
+              </p>
+              <p className="mt-2">
+                Ask for a patch or a pattern to play (&ldquo;Find me a warm pad&rdquo;) and it
+                searches the app&apos;s library. What it finds is listed under the answer, and
+                nothing loads until you press Load, which has an Undo. It can also write a pattern
+                for the sequencer, or change the one you have (&ldquo;Make the second half
+                busier&rdquo;), which waits for you to apply it in the same way, and it can choose
+                the drums.
+              </p>
+              <p className="mt-2">
+                Each question counts towards today&apos;s allowance, including one the tutor could
+                not answer. Messages go to an AI model provider.
+              </p>
+            </FieldHelp>
+            {chat.busy ? (
+              <Button variant="secondary" size="sm" onClick={chat.stop}>
+                Stop
+              </Button>
+            ) : (
+              <Button type="submit" size="sm" disabled={!draft.trim() || closed}>
+                Ask
+              </Button>
+            )}
+          </div>
+        </form>
+      </section>
+      <Announcer busy={chat.busy} messages={chat.messages} />
+    </>
   );
+}
+
+/** The box grows with the question, to five lines, then scrolls. */
+const rowsFor = (draft: string) =>
+  Math.min(
+    5,
+    draft.split('\n').reduce((n, line) => n + Math.max(1, Math.ceil(line.length / 36)), 0)
+  );
+
+/** The day's questions, as a dial and in words. */
+function Allowance({ remaining, limit }: { remaining: number; limit: number }) {
+  return (
+    <p className="kys-tutor-left">
+      <Dial value={limit ? remaining / limit : 0} size={24} />
+      <span>
+        {remaining
+          ? `${remaining} ${remaining === 1 ? 'question' : 'questions'} left today`
+          : 'None left today'}
+      </span>
+    </p>
+  );
+}
+
+/**
+ * Reads an answer out once, when it is whole. Outside the tutor's own section, so what it holds is not met a second
+ * time there; it lets go of the words as the next question goes. A conversation carried on was read at the time.
+ */
+function Announcer({ busy, messages }: { busy: boolean; messages: TutorMessage[] }) {
+  const [was, setWas] = useState(busy);
+  const [said, setSaid] = useState('');
+  if (was !== busy) {
+    setWas(busy);
+    setSaid(busy ? '' : wholeAnswer(messages));
+  }
+  return (
+    <div aria-live="polite" aria-atomic="true" data-testid="tutor-said" className="sr-only">
+      {said}
+    </div>
+  );
+}
+
+/** The answer to the last question, and what came with it that waits for the learner. An error is an alert already. */
+export function wholeAnswer(messages: readonly TutorMessage[]): string {
+  const asked = messages.findLastIndex((m) => m.role === 'user');
+  if (asked < 0) return '';
+  return messages
+    .slice(asked + 1)
+    .flatMap((m) => [
+      m.text,
+      m.proposal && !m.proposal.applied ? `It offers ${proposalLabel(m.proposal.change)}.` : '',
+      m.pattern && !m.pattern.applied ? 'It offers a pattern for the sequencer.' : '',
+      m.walkthrough ? 'It is showing you on the panel.' : '',
+      m.design && !m.design.undone ? `It opened ${m.design.design.name} on the panel.` : '',
+      m.found?.length ? 'What it found in the library is listed.' : '',
+      ...(m.page?.said.map((s) => s.text) ?? []),
+      ...(m.page?.asks.map((a) => (a.applied ? '' : `It offers: ${askLabel(a.actions)}.`)) ?? []),
+    ])
+    .filter(Boolean)
+    .join(' ');
 }
 
 function Message({
@@ -424,14 +517,9 @@ function Message({
   const ownKnowledge =
     endsTurn && !!m.text && !m.answering && !m.error && !m.found?.length && !m.hadFound;
   if (m.role === 'note') return <p className="text-[13px] text-(--kys-faint)">{m.text}</p>;
-  if (m.role === 'user')
-    return (
-      <p className="self-end rounded-lg bg-(--kys-raised) px-3 py-2 text-[14px] whitespace-pre-wrap">
-        {m.text}
-      </p>
-    );
+  if (m.role === 'user') return <p className="kys-tutor-mine">{m.text}</p>;
   return (
-    <div className="rounded-lg bg-(--kys-ground) px-3 py-2.5 text-[14px] leading-relaxed">
+    <div className="kys-tutor-answer">
       {m.text && <p className="whitespace-pre-wrap">{m.text}</p>}
       {m.walkthrough && <WalkthroughChip message={m} chat={chat} />}
       {m.page && <PageActions message={m} chat={chat} />}
@@ -441,10 +529,10 @@ function Message({
       {m.found && (
         <ResultCards messageId={m.id} found={m.found} cards={cards} waiting={!!m.answering} />
       )}
-      {m.hadFound && <p className="mt-2 text-[12.5px] text-(--kys-faint)">{RESULTS_GONE}</p>}
+      {m.hadFound && <p className="text-[12.5px] text-(--kys-faint)">{RESULTS_GONE}</p>}
       {(!!m.sources?.length || ownKnowledge) && <TutorSources sources={m.sources ?? []} />}
       {m.error && (
-        <p role={m.past ? undefined : 'alert'} className="mt-2 text-[13.5px] text-(--kys-warn)">
+        <p role={m.past ? undefined : 'alert'} className="text-[13.5px] text-(--kys-warn)">
           {m.error}
         </p>
       )}
@@ -452,26 +540,77 @@ function Message({
   );
 }
 
-const walkthroughButtonId = (messageId: string) => `kys-walkthrough-${messageId}`;
+/** The button that opens a walkthrough, or an offer to look at first: where the focus goes back to as it closes. */
+const showButtonId = (messageId: string, offer = false) =>
+  `kys-${offer ? 'offer' : 'walkthrough'}-${messageId}`;
+
+/** What an answer came with, as a card: what it is, where it stands now, and what can be done with it. */
+function Card({
+  title,
+  aside,
+  children,
+}: {
+  title: string;
+  aside?: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <div role="group" aria-label={title} className="kys-offer">
+      <div className="kys-offer-head">
+        <h3 className="kys-offer-title">{title}</h3>
+        {aside}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** Taken: it is on the panel, or in the sequencer. */
+const Done = ({ children }: { children: string }) => (
+  <span className="kys-offer-done">
+    <Check size={15} strokeWidth={2.4} aria-hidden="true" />
+    {children}
+  </span>
+);
+
+function UndoButton({
+  onPress,
+  disabled,
+  why,
+}: {
+  onPress: () => void;
+  disabled: boolean;
+  /** Why it is held back, when waiting will not make it ready. */
+  why?: string;
+}) {
+  return (
+    <Button variant="secondary" size="sm" onClick={onPress} disabled={disabled} title={why}>
+      <Undo2 aria-hidden="true" />
+      Undo
+    </Button>
+  );
+}
 
 /** An answer's walkthrough: what it goes through, and the way to open it again. */
 function WalkthroughChip({ message: m, chat }: { message: TutorMessage; chat: TutorChat }) {
   const stops = m.walkthrough?.stops;
   if (!stops) return null;
-  const isOpen = chat.walkthrough?.messageId === m.id;
+  const isOpen = chat.walkthrough?.messageId === m.id && !chat.walkthrough.offer;
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-2 rounded-md border border-(--kys-line) p-2 text-[13px]">
-      <span className="text-(--kys-muted)">{stops.map((s) => s.title).join(' → ')}</span>
+    <Card title="On the panel">
+      <p className="text-(--kys-muted)">{stops.map((s) => s.title).join(' → ')}</p>
       {/* Still pressable while open, when it goes back to the first stop. */}
-      <button
-        type="button"
-        id={walkthroughButtonId(m.id)}
-        onClick={() => chat.openWalkthrough(m)}
-        className={smallBtn}
-      >
-        {isOpen ? 'Start again' : 'Show on the panel'}
-      </button>
-    </div>
+      <div className="kys-offer-foot">
+        <Button
+          id={showButtonId(m.id)}
+          variant="outline"
+          size="sm"
+          onClick={() => chat.openWalkthrough(m)}
+        >
+          {isOpen ? 'Start again' : 'Show on the panel'}
+        </Button>
+      </div>
+    </Card>
   );
 }
 
@@ -480,7 +619,7 @@ function PageActions({ message: m, chat }: { message: TutorMessage; chat: TutorC
   const { said, asks } = m.page ?? { said: [], asks: [] };
   if (!said.length && !asks.length) return null;
   return (
-    <div className="mt-2 flex flex-col gap-1.5 rounded-md border border-(--kys-line) p-2 text-[13px]">
+    <div className="kys-offer">
       {said.length > 0 && (
         <ul aria-label="On the page">
           {said.map((s, i) => (
@@ -511,15 +650,11 @@ function PageAskRow({
     return (
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-(--kys-good)">Done: {askLabel(ask.actions.slice(0, 1))}</span>
-        <button
-          type="button"
-          onClick={() => chat.undoAsk(m, ask)}
+        <UndoButton
+          onPress={() => chat.undoAsk(m, ask)}
           disabled={!canUndo}
-          title={canUndo ? undefined : 'The panel has moved on since this was done'}
-          className={smallBtn}
-        >
-          Undo
-        </button>
+          why={canUndo ? undefined : 'The panel has moved on since this was done'}
+        />
       </div>
     );
   }
@@ -529,14 +664,15 @@ function PageAskRow({
   const waiting = ask.kind === 'replace' && !!m.answering;
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <button
-        type="button"
+      <Button
+        variant="outline"
+        size="sm"
+        className="h-auto min-h-8 py-1.5 text-left whitespace-normal"
         onClick={() => chat.pressAsk(m, ask)}
         disabled={waiting}
-        className="rounded-md border border-(--kys-accent) px-2.5 py-1 text-[13px] font-semibold text-(--kys-accent) enabled:hover:bg-(--kys-accent) enabled:hover:text-(--kys-accent-ink) disabled:opacity-40"
       >
         {askLabel(ask.actions)}
-      </button>
+      </Button>
       {waiting && <WaitingNote />}
     </div>
   );
@@ -553,59 +689,138 @@ function ProposalChip({
 }) {
   const p = m.proposal;
   if (!p) return null;
-  const rows = proposalRows(def, p.basis, p.change);
   const applied = !!p.applied;
   // A later step of the turn may still replace it, so it waits for the turn to finish.
   const waiting = !!m.answering;
   // Whether the panel is still the one it was made for, the turn aside: if not, it will not become ready.
   const fits = chat.canApply({ ...m, answering: false });
   const stale = !applied && !fits;
+  const shows = chat.walkthrough?.messageId === m.id && chat.walkthrough.offer;
   return (
-    <div className="mt-2 flex flex-col gap-1.5 rounded-md border border-(--kys-line) p-2">
-      <ul className="font-mono text-[12px] text-(--kys-muted)">
-        {rows.slice(0, MAX_ROWS).map((r) => (
-          <li key={r}>{r}</li>
-        ))}
-        {rows.length > MAX_ROWS && <li>and {rows.length - MAX_ROWS} more</li>}
-      </ul>
-      {stale ? (
-        <p className="text-[13px] text-(--kys-warn)">
-          The panel has changed since the tutor worked this out, so it was not applied. Ask again
-          and the tutor works from the panel as it is now.
-        </p>
-      ) : (
-        <div className="flex flex-wrap items-center gap-2">
-          {applied ? (
-            <span className="text-[13px] text-(--kys-good)">Applied</span>
-          ) : (
-            <button
-              type="button"
-              onClick={() => chat.apply(m)}
+    <Offer
+      def={def}
+      proposal={p}
+      done={applied}
+      foot={
+        stale ? (
+          <p className="text-[13px] text-(--kys-warn)">
+            The panel has changed since the tutor worked this out, so it was not applied. Ask again
+            and the tutor works from the panel as it is now.
+          </p>
+        ) : applied ? (
+          <UndoButton
+            onPress={() => chat.undoProposal(m)}
+            disabled={!chat.canUndoProposal(m)}
+            why={
+              chat.canUndoProposal(m) ? undefined : 'The panel has moved on since this was applied'
+            }
+          />
+        ) : (
+          <>
+            <Button size="sm" onClick={() => chat.apply(m)} disabled={waiting}>
+              Apply to the panel
+            </Button>
+            <Button
+              id={showButtonId(m.id, true)}
+              variant="outline"
+              size="sm"
+              onClick={() => chat.showOffer(m)}
               disabled={waiting}
-              className="rounded-md border border-(--kys-accent) px-2.5 py-1 text-[13px] font-semibold text-(--kys-accent) enabled:hover:bg-(--kys-accent) enabled:hover:text-(--kys-accent-ink) disabled:opacity-40"
             >
-              {proposalLabel(p.change)}
-            </button>
-          )}
-          {waiting && !applied && <WaitingNote />}
-          {applied && (
-            <button
-              type="button"
-              onClick={() => chat.undoProposal(m)}
-              disabled={!chat.canUndoProposal(m)}
-              title={
-                chat.canUndoProposal(m)
-                  ? undefined
-                  : 'The panel has moved on since this was applied'
-              }
-              className={smallBtn}
-            >
-              Undo
-            </button>
-          )}
-        </div>
+              {shows ? 'Start again' : 'Show me first'}
+            </Button>
+            {waiting && <WaitingNote />}
+          </>
+        )
+      }
+    />
+  );
+}
+
+/** An offer to change the panel: each control with what it reads now and what it would, then each cable. */
+function Offer({
+  def,
+  proposal: p,
+  done,
+  foot,
+}: {
+  def: SynthDef;
+  proposal: NonNullable<TutorMessage['proposal']>;
+  done: boolean;
+  foot: ReactNode;
+}) {
+  const [all, setAll] = useState(false);
+  const { changes, cables } = useMemo(
+    () => offered(def, p.basis, p.change),
+    [def, p.basis, p.change]
+  );
+  // One part of the synth is named at the head; with more, each row carries its own part's sign.
+  const parts = new Map(
+    changes.flatMap((c) => (c.module ? [[moduleOf(c.module).label, c.module]] : []))
+  );
+  const [only] = parts.size === 1 && !cables.length ? parts.values() : [];
+  const count = changes.length + cables.length;
+  const most = all ? count : MAX_ROWS;
+  return (
+    <Card
+      title={proposalLabel(p.change)}
+      aside={done ? <Done>On the panel</Done> : only && <ModuleName module={only} />}
+    >
+      <ul aria-label="What it would change" className="kys-offer-rows">
+        {changes.slice(0, most).map((c) => (
+          <ChangeRow key={c.id} change={c} signed={!only} />
+        ))}
+        {cables.slice(0, Math.max(0, most - changes.length)).map((c) => (
+          <CableRow key={`${c.plug}:${c.pair.join('>')}`} cable={c} />
+        ))}
+      </ul>
+      {count > most && (
+        <Button variant="link" size="sm" className="self-start" onClick={() => setAll(true)}>
+          Show all {count} changes
+        </Button>
       )}
-    </div>
+      <div className="kys-offer-foot">{foot}</div>
+    </Card>
+  );
+}
+
+function ChangeRow({ change: c, signed }: { change: OfferedChange; signed: boolean }) {
+  return (
+    <li>
+      <span className="kys-offer-name">
+        {signed && c.module && (
+          <span style={{ color: moduleOf(c.module).tone }}>
+            <ModuleMark module={c.module} />
+          </span>
+        )}
+        {c.name}
+      </span>
+      <span className="kys-offer-values">
+        <span className="sr-only">now </span>
+        {c.now}
+        <span aria-hidden="true" className="text-(--kys-faint)">
+          ›
+        </span>
+        <span className="sr-only">, after </span>
+        <strong>{c.after}</strong>
+      </span>
+    </li>
+  );
+}
+
+function CableRow({ cable: c }: { cable: OfferedCable }) {
+  return (
+    <li>
+      <span className="kys-offer-name">
+        <span style={{ color: moduleOf('patch').tone }}>
+          <ModuleMark module="patch" />
+        </span>
+        {c.plug ? 'Plug' : 'Unplug'}
+      </span>
+      <span className="kys-offer-values">
+        {c.from} → {c.to}
+      </span>
+    </li>
   );
 }
 
@@ -627,51 +842,40 @@ function PatternChip({
   const fits = chat.canApplyPattern({ ...m, answering: false });
   const stale = !applied && !fits;
   return (
-    <div className="mt-2 flex flex-col gap-1.5 rounded-md border border-(--kys-line) p-2">
-      <ul className="font-mono text-[12px] text-(--kys-muted)">
+    <Card
+      title={p.change.edit.start === 'blank' ? 'A new pattern' : 'A change to the pattern'}
+      aside={applied && <Done>In the sequencer</Done>}
+    >
+      <ul className="kys-offer-lines">
         {/* All of them: one a kind of change, and Apply sets the effects and drums among them. */}
         {rows.map((r) => (
           <li key={r}>{r}</li>
         ))}
       </ul>
-      {stale ? (
-        <p className="text-[13px] text-(--kys-warn)">
-          The pattern in the sequencer has changed since the tutor worked this out, so it was not
-          applied. Ask again and the tutor works from the pattern as it is now.
-        </p>
-      ) : (
-        <div className="flex flex-wrap items-center gap-2">
-          {applied ? (
-            <span className="text-[13px] text-(--kys-good)">In the sequencer</span>
-          ) : (
-            <button
-              type="button"
-              onClick={() => chat.applyPattern(m)}
-              disabled={waiting}
-              className="rounded-md border border-(--kys-accent) px-2.5 py-1 text-[13px] font-semibold text-(--kys-accent) enabled:hover:bg-(--kys-accent) enabled:hover:text-(--kys-accent-ink) disabled:opacity-40"
-            >
+      <div className="kys-offer-foot">
+        {stale ? (
+          <p className="text-[13px] text-(--kys-warn)">
+            The pattern in the sequencer has changed since the tutor worked this out, so it was not
+            applied. Ask again and the tutor works from the pattern as it is now.
+          </p>
+        ) : applied ? (
+          <UndoButton
+            onPress={() => chat.undoPattern(m)}
+            disabled={!chat.canUndoPattern(m)}
+            why={
+              chat.canUndoPattern(m) ? undefined : 'The pattern has moved on since this was applied'
+            }
+          />
+        ) : (
+          <>
+            <Button size="sm" onClick={() => chat.applyPattern(m)} disabled={waiting}>
               {patternLabel(p.change)}
-            </button>
-          )}
-          {waiting && !applied && <WaitingNote />}
-          {applied && (
-            <button
-              type="button"
-              onClick={() => chat.undoPattern(m)}
-              disabled={!chat.canUndoPattern(m)}
-              title={
-                chat.canUndoPattern(m)
-                  ? undefined
-                  : 'The pattern has moved on since this was applied'
-              }
-              className={smallBtn}
-            >
-              Undo
-            </button>
-          )}
-        </div>
-      )}
-    </div>
+            </Button>
+            {waiting && <WaitingNote />}
+          </>
+        )}
+      </div>
+    </Card>
   );
 }
 
@@ -699,45 +903,49 @@ function DesignChip({
   if (!d) return null;
   // Whether Undo would mean it, the turn aside: if not, waiting will not make it ready.
   const fits = chat.canUndoDesign({ ...m, answering: false });
+  const silent = chat.isSilentDesign(m);
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-2 rounded-md border border-(--kys-line) p-2 text-[13px]">
-      <span className={d.undone ? 'text-(--kys-muted)' : 'text-(--kys-good)'}>
-        {d.undone ? 'Undone: ' : 'Opened on the panel: '}
-        <strong>{d.design.name}</strong>
-        {d.count > 1 ? ` (the last of ${d.count})` : ''}
-      </span>
+    <Card
+      title={d.design.name}
+      aside={
+        d.undone ? (
+          <span className="text-[13px] text-(--kys-muted)">Undone</span>
+        ) : (
+          <Done>Opened on the panel</Done>
+        )
+      }
+    >
+      {d.count > 1 && <p className="text-(--kys-muted)">The last of {d.count}.</p>}
       {!d.undone && (
-        <button
-          type="button"
-          onClick={() => chat.undoDesign(m)}
-          disabled={!chat.canUndoDesign(m)}
-          title={fits ? undefined : 'The panel has moved on since it opened'}
-          className={smallBtn}
-        >
-          Undo
-        </button>
+        <div className="kys-offer-foot">
+          <UndoButton
+            onPress={() => chat.undoDesign(m)}
+            disabled={!chat.canUndoDesign(m)}
+            why={fits ? undefined : 'The panel has moved on since it opened'}
+          />
+          {m.answering && fits && <WaitingNote />}
+        </div>
       )}
-      {!d.undone && m.answering && fits && <WaitingNote />}
-      {chat.isSilentDesign(m) && (
-        <div className="flex basis-full flex-col items-start gap-1.5">
+      {silent && (
+        <div className="flex flex-col items-start gap-2">
           <p className="text-(--kys-warn)">
             This patch may be silent: a short test note on it made no sound. A very slow patch, or
             one that plays itself, can also read this way.
           </p>
           <div className="flex flex-wrap items-center gap-2">
             {/* Never asked for them: it is one of the day's questions. */}
-            <button
-              type="button"
+            <Button
+              variant="outline"
+              size="sm"
               onClick={() => void chat.send(FIX_SILENT)}
               disabled={chat.busy || closed}
-              className={smallBtn}
             >
               Ask the tutor to fix it
-            </button>
+            </Button>
             <span className="text-[12.5px] text-(--kys-faint)">Uses one question</span>
           </div>
         </div>
       )}
-    </div>
+    </Card>
   );
 }

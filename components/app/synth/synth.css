@@ -11,7 +11,6 @@
  */
 
 .kys-synth {
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -20,51 +19,35 @@
   cursor: pointer;
 }
 .kys-synth :focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: 2px;
 }
 svg .kys-hit:focus {
   outline: none;
 }
 svg .kys-hit:focus-visible {
-  stroke: var(--kys-accent);
-  stroke-width: 3;
+  stroke: var(--kys-mark);
+  stroke-width: 4;
+  /* The dark rim, so it reads on a pale face as well as a black one. */
+  filter: drop-shadow(0 0 1px var(--kys-mark-ink)) drop-shadow(0 0 1px var(--kys-mark-ink));
 }
 
-.kys-display {
-  font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
-}
-.kys-label {
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  font-size: 12px;
-}
-.kys-stage {
-  background:
-    radial-gradient(
-      120% 90% at 50% 0%,
-      color-mix(in oklab, var(--kys-accent) 9%, transparent),
-      transparent 60%
-    ),
-    linear-gradient(
-      180deg,
-      var(--kys-desk),
-      color-mix(in oklab, var(--kys-desk) 70%, var(--kys-ground))
-    );
-}
+/* What stands on the stage lifts off it: a shadow under it, none at its sides, where the panel's scroller would cut
+   it off. The rails above and below a panel cast their own. */
 .kys-synth-shadow {
-  filter: drop-shadow(0 28px 34px rgb(0 0 0 / 0.5)) drop-shadow(0 4px 6px rgb(0 0 0 / 0.4));
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.35),
+    0 34px 44px -28px rgb(0 0 0 / 0.6),
+    0 10px 18px -10px rgb(0 0 0 / 0.42);
 }
-/* The outline drawing is light on a light grid: the same lift, softer. */
-.kys-synth-shadow.is-outline {
-  filter: drop-shadow(0 20px 28px rgb(0 0 0 / 0.18)) drop-shadow(0 3px 5px rgb(0 0 0 / 0.14));
-}
-/* A light faceplate (cream, red, yellow) on the light stage: the outline's softer lift, a little deeper, since the
-   face is coloured. A black panel keeps the deep shadow, which it needs to stand off a pale floor. */
-:root:not(.dark) .kys-synth-shadow.is-light {
-  filter: drop-shadow(0 22px 30px rgb(20 28 40 / 0.22)) drop-shadow(0 3px 5px rgb(20 28 40 / 0.16));
+/* The outline drawing is light on a light grid, and a light faceplate (cream, red, yellow) stands on a pale floor by
+   day: the same lift, softer. */
+.kys-synth-shadow.is-outline,
+:root:not(.dark) .kys-synth-shadow {
+  box-shadow:
+    0 0 0 1px rgb(24 28 33 / 0.16),
+    0 34px 44px -28px rgb(24 28 33 / 0.42),
+    0 10px 18px -10px rgb(24 28 33 / 0.26);
 }
 .kys-scroll {
   scrollbar-width: thin;
@@ -114,12 +97,8 @@ svg .kys-hit:focus-visible {
 /* ==========================================================================
  * The player (`f-player`)
  * ==========================================================================
- * The panel on a stage: at night in the dark theme, by day in the light one. The
- * player redeclares the `--kys-*` roles for its subtree (the values in
- * `app/brand-theme.css`'s two blocks, with a darker desk), so every control inside
- * it, the bar's switches, the keyboard and the scope, reads them as it would
- * anywhere else.
- * BeatBreaker's player does the same with its own tokens.
+ * The panel on a stage: at night in the dark theme, by day in the light one. Its
+ * colours are the palette's, in `app/brand-theme.css`, as everywhere else.
  *
  * No `transform`, `filter` or `backdrop-filter` on the player or anything that holds
  * the panel: either makes an element the containing block of its fixed
@@ -127,25 +106,9 @@ svg .kys-hit:focus-visible {
  */
 
 .kys-player {
-  --kys-ground: #111318;
-  --kys-desk: #08090c;
-  --kys-surface: #171a21;
-  --kys-raised: #20242d;
-  --kys-line: #2c323e;
-  --kys-text: #ece9e2;
-  --kys-muted: #a2a8b5;
-  --kys-faint: #6d7688;
-  --kys-accent: #f6a63a;
-  --kys-accent-ink: #1b1204;
-  --kys-good: #7ed267;
-  --kys-warn: #ff7d54;
   /* The player's own: the tint its glass and hairlines are drawn in (white on the
-     dark stage, black on the light one), the stage's floor and the dock's top, the
-     vignette at the stage's edges and the shadow under what floats. */
+     dark stage, black on the light one) and the shadow under what floats. */
   --kys-wash: 255 255 255;
-  --kys-stage: #0b0c10;
-  --kys-stage-hi: #0d0e13;
-  --kys-vignette: rgb(0 0 0 / 0.55);
   --kys-shadow: rgb(0 0 0 / 0.85);
   position: relative;
   color: var(--kys-text);
@@ -155,26 +118,9 @@ svg .kys-hit:focus-visible {
     0 0 0 1px rgb(0 0 0 / 0.4),
     0 40px 80px -40px var(--kys-shadow);
 }
-/* In the light theme the stage is lit by day: the light palette (the values in
-   `app/brand-theme.css`'s light block), on a pale floor. The faceplate keeps its own
-   colours, as the hardware does. */
+/* In the light theme the stage is lit by day. The faceplate keeps its own colours, as the hardware does. */
 :root:not(.dark) .kys-player {
-  --kys-ground: #e8ebef;
-  --kys-desk: #dde2e8;
-  --kys-surface: #f4f6f8;
-  --kys-raised: #ffffff;
-  --kys-line: #b3bcc8;
-  --kys-text: #161b25;
-  --kys-muted: #535d6f;
-  --kys-faint: #7f8999;
-  --kys-accent: #b85f06;
-  --kys-accent-ink: #ffffff;
-  --kys-good: #2f8a1d;
-  --kys-warn: #c2451f;
   --kys-wash: 0 0 0;
-  --kys-stage: #e3e7ec;
-  --kys-stage-hi: #eef1f4;
-  --kys-vignette: rgb(0 0 0 / 0.06);
   --kys-shadow: rgb(20 28 40 / 0.22);
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.08),
@@ -196,8 +142,8 @@ svg .kys-hit:focus-visible {
   --kys-fit-max: 100vw;
 }
 
-/* The stage: a warm spotlight from above, falling off into the room, over a faint
-   floor grid. Painted on a layer under the content so nothing it holds is
+/* The stage: a plain grey, lighter than the page by night and near white by day, so a
+   black panel and a cream one both stand off it. Painted on a layer under the content so nothing it holds is
    re-rasterised when the light changes. */
 .kys-player-stage {
   position: relative;
@@ -214,13 +160,11 @@ svg .kys-hit:focus-visible {
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background:
-    radial-gradient(62% 58% at 50% 46%, rgb(246 166 58 / 0.11), transparent 70%),
-    radial-gradient(90% 70% at 50% 0%, rgb(var(--kys-wash) / 0.05), transparent 60%),
-    radial-gradient(120% 100% at 50% 50%, transparent 55%, var(--kys-vignette)),
-    linear-gradient(rgb(var(--kys-wash) / 0.025) 1px, transparent 1px) 0 0 / 100% 28px,
-    linear-gradient(90deg, rgb(var(--kys-wash) / 0.025) 1px, transparent 1px) 0 0 / 28px 100%,
-    var(--kys-stage);
+  background: var(--kys-stage);
+}
+/* A warning on the stage, which is too light by night for the red alone (3.3:1). */
+.kys-stage-warn {
+  color: color-mix(in srgb, var(--kys-warn) 55%, var(--kys-text));
 }
 
 /* The wordmark at the right of the strip's heading: a broadcast bug with an LED in it. */
@@ -229,11 +173,11 @@ svg .kys-hit:focus-visible {
   align-items: center;
   gap: 8px;
   margin: 0;
-  font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
-  font-size: 10.5px;
-  letter-spacing: 0.24em;
+  font-family: var(--kys-face-mark);
+  font-size: 12px;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--kys-accent);
+  color: var(--kys-text);
   white-space: nowrap;
 }
 /* The wordmark at the strip's heading only where there is room for both on one line. */
@@ -246,17 +190,17 @@ svg .kys-hit:focus-visible {
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: #3a2a14;
+  background: var(--kys-lamp-off);
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.5);
   transition:
     background-color 0.3s ease,
     box-shadow 0.3s ease;
 }
 .kys-led.is-lit {
-  background: #ffb547;
+  background: var(--kys-lamp);
   box-shadow:
-    0 0 6px 1px rgb(255 166 58 / 0.75),
-    0 0 14px 2px rgb(255 166 58 / 0.35);
+    0 0 6px 1px color-mix(in srgb, var(--kys-lamp) 75%, transparent),
+    0 0 14px 2px color-mix(in srgb, var(--kys-lamp) 35%, transparent);
 }
 /* A lesson under way (t-204): the wordmark's lamp lit yellow, apart from the sound's amber. */
 .kys-led.is-lesson {
@@ -267,21 +211,19 @@ svg .kys-hit:focus-visible {
 }
 
 /* The Sound Design strip: over the bar, where a video's chapters are. One row,
-   the lesson's steps. A hairline of the accent along its top. */
+   the lesson's steps. A hairline along its top. */
 .kys-design {
   position: relative;
   padding: 8px 12px;
   border-top: 1px solid rgb(var(--kys-wash) / 0.06);
-  background:
-    radial-gradient(70% 140% at 50% 0%, rgb(246 166 58 / 0.07), transparent 70%),
-    linear-gradient(var(--kys-stage-hi), var(--kys-stage));
+  background: linear-gradient(var(--kys-stage-hi), var(--kys-stage));
 }
 .kys-design::before {
   content: '';
   position: absolute;
   inset: -1px 18% auto;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(246 166 58 / 0.55), transparent);
+  background: linear-gradient(90deg, transparent, var(--kys-line), transparent);
 }
 .kys-design-head {
   display: flex;
@@ -294,12 +236,12 @@ svg .kys-hit:focus-visible {
   order: 1;
   margin: 0;
   white-space: nowrap;
-  font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
-  font-size: 10px;
+  font-family: var(--kys-face-mark);
+  font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--kys-accent);
+  color: var(--kys-text);
 }
 .kys-design-row {
   display: flex;
@@ -361,9 +303,9 @@ svg .kys-hit:focus-visible {
 .kys-title-pick:hover,
 .kys-title-pick:focus-visible,
 .kys-title-pick[aria-expanded='true'] {
-  background: color-mix(in srgb, var(--kys-surface) 92%, rgb(246 166 58));
+  background: color-mix(in srgb, var(--kys-surface) 92%, var(--kys-guide-text));
   box-shadow:
-    inset 0 0 0 1px rgb(246 166 58 / 0.6),
+    inset 0 0 0 1px color-mix(in srgb, var(--kys-guide-text) 60%, transparent),
     0 1px 2px rgb(0 0 0 / 0.12);
 }
 .kys-title-pick-caret {
@@ -378,7 +320,7 @@ svg .kys-hit:focus-visible {
 }
 .kys-title-pick:hover .kys-title-pick-caret,
 .kys-title-pick[aria-expanded='true'] .kys-title-pick-caret {
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 /* In the Play deck's bar, before Play (t-279): at Play's height, as wide as the bar can spare, its name at the bar's
    size. On a phone it takes the row's room beside Play. */
@@ -467,7 +409,7 @@ svg .kys-hit:focus-visible {
   align-items: center;
   gap: 6px;
   min-width: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -480,10 +422,15 @@ svg .kys-hit:focus-visible {
   width: 18px;
   height: 18px;
   border-radius: 999px;
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-  font-size: 10.5px;
+  font-family: var(--kys-face-value);
+  font-size: 12px;
   letter-spacing: 0;
   box-shadow: inset 0 0 0 1px currentColor;
+}
+/* The tick for a step that is done, and the last one's flag, are the frame's (`player-frame.css`). */
+.kys-chapter-tick,
+.kys-chapter-flag {
+  display: none;
 }
 .kys-chapter-module {
   overflow: hidden;
@@ -508,7 +455,7 @@ svg .kys-hit:focus-visible {
   color: var(--kys-text);
 }
 .kys-chapter[data-state='now'] .kys-chapter-num {
-  color: var(--kys-accent-ink);
+  color: var(--kys-module-ink);
   background: var(--chapter);
   box-shadow: none;
 }
@@ -533,7 +480,7 @@ svg .kys-hit:focus-visible {
 .kys-chapter-start {
   flex: 0 0 auto;
   min-width: 96px;
-  --chapter: var(--kys-accent);
+  --chapter: var(--kys-util);
 }
 @media (max-width: 639px) {
   .kys-chapter-start {
@@ -544,7 +491,7 @@ svg .kys-hit:focus-visible {
 .kys-chapter-end {
   flex: 0 0 auto;
   min-width: 110px;
-  --chapter: var(--kys-accent);
+  --chapter: var(--kys-util);
 }
 @media (max-width: 639px) {
   .kys-chapter-end {
@@ -562,12 +509,7 @@ svg .kys-hit:focus-visible {
   background: linear-gradient(var(--kys-stage-hi), var(--kys-stage));
 }
 .kys-design.kys-face::before {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, var(--kys-accent) 55%, transparent),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, var(--kys-line), transparent);
 }
 .kys-face .kys-chapter > button {
   --chapter-ink: color-mix(in srgb, var(--chapter) var(--kys-module-mix, 100%), var(--kys-text));
@@ -622,12 +564,14 @@ svg .kys-hit:focus-visible {
   opacity: 0.3;
 }
 .kys-step-btn.is-primary {
-  color: var(--kys-accent-ink);
-  background: var(--kys-accent);
-  box-shadow: 0 6px 18px -8px rgb(246 166 58 / 0.8);
+  color: var(--kys-guide-ink);
+  background: var(--kys-guide);
+  box-shadow:
+    inset 0 0 0 1px var(--kys-guide-rim),
+    var(--kys-glow);
 }
 .kys-step-btn.is-primary:hover {
-  background: #ffb547;
+  background: color-mix(in srgb, var(--kys-guide) 88%, #fff);
 }
 @media (max-width: 639px) {
   .kys-step-btn {
@@ -636,8 +580,8 @@ svg .kys-hit:focus-visible {
 }
 /* The bar under the picture. */
 .kys-player-bar {
-  border-top: 1px solid rgb(var(--kys-wash) / 0.06);
-  background: linear-gradient(var(--kys-stage-hi), var(--kys-stage));
+  border-top: 1px solid var(--kys-line);
+  background: var(--kys-surface);
 }
 .kys-pbtn {
   display: inline-flex;
@@ -661,13 +605,8 @@ svg .kys-hit:focus-visible {
    lip along its top and a dark rim), standing on a 2px skirt so it reads as a key to press, and sinking onto it when
    pressed. Its arrow is engraved in pale green-white, a groove parts it from the word, and the word is in the panel's
    silkscreen lettering. While it runs, the key glows from inside, slowly. The same on the night and the day stage;
-   the word is 4.5:1 on the key's middle. */
+   the word is over 4.5:1 on all of the key. */
 .kys-play {
-  --play-hi: #33b552;
-  --play-mid: #1d8236;
-  --play-lo: #136a2a;
-  --play-rim: #0c4a1c;
-  --play-ink: #effff2;
   position: relative;
   display: inline-flex;
   flex: none;
@@ -676,13 +615,18 @@ svg .kys-hit:focus-visible {
   margin-bottom: 2px;
   padding: 0 18px 0 0;
   border-radius: 10px;
-  color: var(--play-ink);
-  background: linear-gradient(180deg, var(--play-hi) 0%, var(--play-mid) 52%, var(--play-lo) 100%);
+  color: var(--kys-play-ink);
+  background: linear-gradient(
+    180deg,
+    var(--kys-play-hi) 0%,
+    var(--kys-play) 52%,
+    var(--kys-play-lo) 100%
+  );
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.38),
     inset 0 -1px 0 rgb(0 0 0 / 0.22),
-    0 0 0 1px var(--play-rim),
-    0 2px 0 1px var(--play-rim),
+    0 0 0 1px var(--kys-play-rim),
+    0 2px 0 1px var(--kys-play-rim),
     0 8px 16px -6px rgb(29 130 54 / 0.7);
   transition:
     translate 0.08s ease,
@@ -697,7 +641,7 @@ svg .kys-hit:focus-visible {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.25),
     inset 0 2px 6px rgb(0 0 0 / 0.25),
-    0 0 0 1px var(--play-rim),
+    0 0 0 1px var(--kys-play-rim),
     0 3px 8px -4px rgb(29 130 54 / 0.6);
 }
 .kys-play-dot {
@@ -707,7 +651,7 @@ svg .kys-hit:focus-visible {
   align-self: stretch;
   width: 44px;
   margin-right: 14px;
-  color: var(--play-ink);
+  color: var(--kys-play-ink);
   /* The groove between the arrow and the word: a dark line with a lit one beside it. */
   box-shadow:
     1px 0 0 rgb(0 0 0 / 0.22),
@@ -715,7 +659,7 @@ svg .kys-hit:focus-visible {
   filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.35));
 }
 .kys-play-word {
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
+  font-family: var(--kys-face-print);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -729,8 +673,8 @@ svg .kys-hit:focus-visible {
       inset 0 1px 0 rgb(255 255 255 / 0.38),
       inset 0 -1px 0 rgb(0 0 0 / 0.22),
       inset 0 0 14px rgb(170 255 190 / 0.55),
-      0 0 0 1px var(--play-rim),
-      0 2px 0 1px var(--play-rim),
+      0 0 0 1px var(--kys-play-rim),
+      0 2px 0 1px var(--kys-play-rim),
       0 8px 22px -4px rgb(47 191 74 / 0.85);
   }
 }
@@ -750,8 +694,8 @@ svg .kys-hit:focus-visible {
     inset 0 1px 0 rgb(255 255 255 / 0.38),
     inset 0 -1px 0 rgb(0 0 0 / 0.22),
     inset 0 0 10px rgb(170 255 190 / 0.35),
-    0 0 0 1px var(--play-rim),
-    0 2px 0 1px var(--play-rim),
+    0 0 0 1px var(--kys-play-rim),
+    0 2px 0 1px var(--kys-play-rim),
     0 8px 18px -5px rgb(47 191 74 / 0.75);
 }
 
@@ -773,14 +717,14 @@ svg .kys-hit:focus-visible {
   border-radius: 6px;
   text-align: left;
   background: var(--lcd);
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--kys-face-value);
   box-shadow: inset 0 0 0 1px transparent;
   transition: box-shadow 0.15s ease;
 }
 .kys-patpick-btn:hover,
 .kys-patpick-btn:focus-visible,
 .kys-patpick-btn[aria-expanded='true'] {
-  box-shadow: inset 0 0 0 1px rgb(246 166 58 / 0.6);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kys-guide-text) 60%, transparent);
 }
 .kys-patpick-caret {
   flex: none;
@@ -836,7 +780,7 @@ svg .kys-hit:focus-visible {
   box-shadow: inset 0 0 0 1px var(--kys-line);
 }
 .kys-patpick-search:focus-within {
-  box-shadow: inset 0 0 0 1px rgb(246 166 58 / 0.7);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kys-guide-text) 70%, transparent);
 }
 .kys-patpick-search input {
   flex: 1 1 auto;
@@ -865,7 +809,7 @@ svg .kys-hit:focus-visible {
 }
 .kys-patpick-h {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -881,66 +825,13 @@ svg .kys-hit:focus-visible {
   font-size: 12.5px;
   color: var(--kys-muted);
 }
-.kys-patpick-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.kys-patpick-item {
-  display: flex;
-  flex-direction: column;
-}
-.kys-patpick-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  padding: 7px 10px;
-  border-radius: 7px;
-  text-align: left;
-}
-.kys-patpick-row:hover,
-.kys-patpick-row:focus-visible {
-  background: rgb(var(--kys-wash) / 0.07);
-}
-.kys-patpick-row[aria-current='true'] {
-  box-shadow: inset 0 0 0 1px rgb(246 166 58 / 0.7);
-}
-.kys-patpick-row[aria-busy='true'] {
-  opacity: 0.6;
-}
-.kys-patpick-row-name {
-  min-width: 0;
-  font-size: 13.5px;
-  font-weight: 600;
-}
-.kys-patpick-default {
-  margin-left: 6px;
-  padding: 1px 5px;
-  border-radius: 4px;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--kys-accent);
-  background: rgb(var(--kys-wash) / 0.07);
-}
-.kys-patpick-row-meta {
-  flex: none;
-  font-size: 11.5px;
-  color: var(--kys-faint);
-}
 .kys-patpick-more {
   align-self: flex-start;
   padding: 4px 10px;
   border-radius: 6px;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-patpick-more:hover {
   background: rgb(var(--kys-wash) / 0.07);
@@ -1043,7 +934,7 @@ svg .kys-hit:focus-visible {
   border-radius: 6px;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-patfind-take:hover,
 .kys-patfind-take:focus-visible {
@@ -1138,23 +1029,15 @@ svg .kys-hit:focus-visible {
 }
 .kys-step-lamp-count {
   min-width: 6ch;
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
-  color: var(--kys-accent);
+  color: var(--kys-accent-text);
   text-align: left;
 }
 .kys-layer.is-on {
-  color: var(--kys-accent);
-  background: rgb(246 166 58 / 0.12);
-  box-shadow: inset 0 0 0 1px rgb(246 166 58 / 0.45);
-}
-/* What the button controls is switched on (the effects): filled with the accent. */
-.kys-layer.is-filled,
-.kys-layer.is-filled:hover,
-.kys-layer.is-hover-fill:hover {
-  color: var(--kys-accent-ink);
-  background: var(--kys-accent);
-  box-shadow: 0 0 12px -2px rgb(246 166 58 / 0.6);
+  color: var(--kys-accent-text);
+  background: color-mix(in srgb, var(--kys-accent) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kys-accent) 45%, transparent);
 }
 
 /* The player's tooltip: a button's name, and a line on what it does. */
@@ -1173,6 +1056,8 @@ svg .kys-hit:focus-visible {
     0 12px 32px -10px var(--kys-shadow);
   animation: kys-fade 0.12s ease-out;
   pointer-events: none;
+  /* It hangs inside the bar, whose own words stay on one line. */
+  white-space: normal;
 }
 .kys-tip-name {
   font-size: 12.5px;
@@ -1190,87 +1075,13 @@ svg .kys-hit:focus-visible {
 
 /* The sound's name, under the rail, set in the panel's label face, on one line. */
 .kys-sound-title {
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
+  font-family: var(--kys-face-heading);
+  font-stretch: 108%;
   font-weight: 600;
   font-size: clamp(18px, 1.5vw, 22px);
   line-height: 1.25;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.006em;
   white-space: nowrap;
-}
-
-/* The panel's rails: strips of the faceplate along its head and foot, as a
-   hardware panel's lip carries its smaller switches. The head carries the layers
-   over the panel, the inspector and the tour; the foot how the panel is drawn and
-   the search. They are the faceplate's own colour and print in its silkscreen ink
-   (`--rail-face`, `--rail-face2`, `--rail-print`, set by the page from the synth's
-   theme, or the outline drawing's paper and ink). Quiet until the pointer or
-   focus comes to them. Their tooltips are inside them, so they set their own
-   variables rather than the player's. */
-.kys-rail {
-  --rail-ink: color-mix(in srgb, var(--rail-print, #ece9e2) 58%, var(--rail-face, #16181e));
-  --rail-ink-hi: color-mix(in srgb, var(--rail-print, #ece9e2) 85%, var(--rail-face, #16181e));
-  --rail-on: var(--rail-print, #ece9e2);
-  --rail-rule: color-mix(in srgb, var(--rail-print, #ece9e2) 22%, transparent);
-  --rail-led: #ffb547;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 20px;
-  min-height: 36px;
-  padding: 3px 6px 3px 14px;
-  color: var(--rail-on);
-}
-/* Their shadows are the panel's, as box-shadows: a filter would make them the
-   containing block of their tooltips, which are positioned fixed. */
-.kys-rail.is-foot {
-  border-radius: 0 0 10px 10px;
-  background: linear-gradient(
-    180deg,
-    var(--rail-face2, #16181e),
-    color-mix(in srgb, var(--rail-face2, #16181e) 86%, #000)
-  );
-  box-shadow:
-    inset 0 2px 2px -1px rgb(0 0 0 / 0.35),
-    inset 0 -1px 0 rgb(0 0 0 / 0.35),
-    0 22px 30px -12px rgb(0 0 0 / 0.55),
-    0 4px 6px rgb(0 0 0 / 0.35);
-}
-.kys-rail.is-top {
-  border-radius: 10px 10px 0 0;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--rail-face, #16181e) 90%, #fff),
-    var(--rail-face, #16181e)
-  );
-  box-shadow:
-    inset 0 -2px 2px -1px rgb(0 0 0 / 0.3),
-    0 -2px 10px rgb(0 0 0 / 0.25);
-}
-.kys-rail.is-foot.is-outline {
-  box-shadow:
-    inset 0 2px 2px -1px rgb(0 0 0 / 0.12),
-    0 16px 24px -10px rgb(0 0 0 / 0.2),
-    0 3px 5px rgb(0 0 0 / 0.14);
-}
-.kys-rail.is-top.is-outline {
-  background: var(--rail-face);
-  box-shadow:
-    inset 0 -2px 2px -1px rgb(0 0 0 / 0.1),
-    0 -2px 8px rgb(0 0 0 / 0.08);
-}
-
-/* The rails of a light faceplate, by day: the same softer lift as the panel between them. */
-:root:not(.dark) .kys-rail.is-foot.is-light {
-  box-shadow:
-    inset 0 2px 2px -1px rgb(0 0 0 / 0.14),
-    inset 0 -1px 0 rgb(0 0 0 / 0.12),
-    0 18px 26px -12px rgb(20 28 40 / 0.24),
-    0 3px 5px rgb(20 28 40 / 0.16);
-}
-:root:not(.dark) .kys-rail.is-top.is-light {
-  box-shadow:
-    inset 0 -2px 2px -1px rgb(0 0 0 / 0.12),
-    0 -2px 8px rgb(20 28 40 / 0.1);
 }
 
 /* Under the rail, at its right end: a key in the faceplate's colours and print, lifted as the panel is, so it reads
@@ -1290,7 +1101,7 @@ svg .kys-hit:focus-visible {
   height: 30px;
   padding: 0 14px;
   border-radius: 8px;
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
+  font-family: var(--kys-face-print);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -1322,7 +1133,7 @@ svg .kys-hit:focus-visible {
     0 4px 8px -4px rgb(0 0 0 / 0.5);
 }
 .kys-panel-key:focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--rail-print, var(--kys-mark));
   outline-offset: 2px;
 }
 /* On a light faceplate (by day) or the outline drawing, the lift is softer, as the panel's is. */
@@ -1335,259 +1146,10 @@ svg .kys-hit:focus-visible {
     0 2px 4px rgb(20 28 40 / 0.14);
 }
 
-/* The foot: each setting is its name, then its choices, each with an LED. */
-.kys-settings {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 0;
-}
-.kys-setting {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-inline: 14px;
-}
-.kys-setting:first-child {
-  padding-left: 0;
-}
-/* A hairline between settings, as the panel rules its sections. */
-.kys-setting + .kys-setting {
-  border-left: 1px solid var(--rail-rule);
-}
-.kys-setting-name {
-  width: fit-content;
-  font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
-  font-size: 8.5px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--rail-ink);
-  cursor: help;
-  transition: color 0.2s ease;
-}
-.kys-leds {
-  display: flex;
-  align-items: center;
-}
-.kys-led-opt {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 28px;
-  padding: 0 6px;
-  border-radius: 4px;
-  white-space: nowrap;
-  color: var(--rail-ink);
-  transition: color 0.2s ease;
-}
-.kys-led-opt:hover {
-  color: var(--rail-ink-hi);
-}
-.kys-led-opt[aria-pressed='true'] {
-  color: var(--rail-on);
-}
-.kys-rail button:focus-visible {
-  outline: 1.5px solid var(--rail-on);
-  outline-offset: 1px;
-}
-/* An LED: dark in its socket, lit in amber. On the foot's choices and the head's
-   layers alike. */
-.kys-led-dot,
-.kys-rail .kys-layer::before {
-  width: 7px;
-  height: 7px;
-  flex: none;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--rail-face, #16181e) 55%, #000);
-  box-shadow:
-    inset 0 1px 1px rgb(0 0 0 / 0.7),
-    0 0 0 1px var(--rail-rule);
-  transition:
-    background 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.kys-led-opt[aria-pressed='true'] .kys-led-dot,
-.kys-rail .kys-layer.is-on::before {
-  background: radial-gradient(circle at 35% 35%, #ffe2a8, var(--rail-led) 60%);
-  box-shadow:
-    0 0 6px rgb(255 166 58 / 0.85),
-    0 0 0 1px rgb(120 60 0 / 0.5);
-}
-/* The rail wakes with the panel: its LEDs light one after another, then settle. */
-.kys-led-opt .kys-led-dot {
-  animation: kys-led-wake 0.5s ease-out both;
-  animation-delay: calc(250ms + var(--at, 0) * 150ms);
-}
-.kys-led-opt:nth-child(2) .kys-led-dot {
-  animation-delay: calc(300ms + var(--at, 0) * 150ms);
-}
-.kys-led-opt:nth-child(3) .kys-led-dot {
-  animation-delay: calc(350ms + var(--at, 0) * 150ms);
-}
-@keyframes kys-led-wake {
-  40% {
-    background: var(--rail-led);
-    box-shadow: 0 0 8px rgb(255 166 58 / 0.9);
-  }
-}
-/* Brighter while the pointer or focus is on the rail. */
-.kys-rail:hover .kys-setting-name,
-.kys-rail:focus-within .kys-setting-name {
-  color: var(--rail-ink-hi);
-}
-
-/* The head: Signal (its diagram, Dim unused and Live signal, t-279) and the
-   layers at the left; at the right Undo and Redo, the inspector and Explain
-   sections, then the tour and its help (t-276).
-   Each toggle is an icon (with its word where there is room) and an LED lit
-   while it is over the panel. */
-.kys-rail-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px;
-}
-.kys-rail-group + .kys-rail-group {
-  padding-left: 14px;
-  border-left: 1px solid var(--rail-rule);
-}
-.kys-rail .kys-layer {
-  height: 30px;
-  gap: 6px;
-  padding: 0 9px;
-  border-radius: 6px;
-  color: var(--rail-ink);
-}
-/* The words in the panel's silkscreen: condensed capitals, spaced, as the
-   section names on the faceplate are. */
-.kys-rail .kys-layer,
-.kys-led-opt {
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-/* The LED says it is on; a press turns it off, so it needs no close mark. */
-.kys-rail .kys-layer-x {
-  display: none;
-}
-.kys-rail .kys-layer::before {
-  content: '';
-}
-.kys-rail .kys-layer:hover {
-  color: var(--rail-ink-hi);
-  background: color-mix(in srgb, var(--rail-print, #ece9e2) 9%, transparent);
-}
-.kys-rail .kys-layer.is-on {
-  color: var(--rail-on);
-  background: color-mix(in srgb, var(--rail-print, #ece9e2) 10%, transparent);
-  box-shadow: none;
-}
-/* Undo and Redo: two quiet keys in the rail's print, ruled off from the inspector and Explain sections. */
-.kys-rail-history {
-  display: flex;
-  gap: 2px;
-  padding-right: 8px;
-  border-right: 1px solid var(--rail-rule);
-}
-.kys-rail .kys-rail-history .kys-layer {
-  padding: 0 7px;
-}
-.kys-rail .kys-layer:disabled {
-  opacity: 0.35;
-  cursor: default;
-  background: none;
-}
-/* Its LED lit while its undo or redo is shown on the panel, bright even if it has just run out of steps. */
-.kys-rail .kys-layer.is-lit::before {
-  background: radial-gradient(circle at 35% 35%, #ffe2a8, var(--rail-led) 60%);
-  box-shadow:
-    0 0 6px rgb(255 166 58 / 0.85),
-    0 0 0 1px rgb(120 60 0 / 0.5);
-}
-.kys-rail .kys-layer.is-lit:disabled {
-  opacity: 1;
-}
-.kys-rail-end {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 4px 8px;
-  margin-left: auto;
-}
-/* The inspector and Explain sections, ruled off from the tour as Undo and Redo are from them. */
-.kys-rail-end > .kys-rail-group {
-  padding-right: 8px;
-  border-right: 1px solid var(--rail-rule);
-}
-.kys-rail-end > button {
-  height: 28px;
-  border: 1px solid color-mix(in srgb, var(--rail-print, #ece9e2) 45%, transparent);
-  border-radius: 6px;
-  padding: 0 12px;
-  font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
-  font-size: 9.5px;
-  font-weight: 400;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--rail-on);
-  background: transparent;
-  transition:
-    background 0.15s ease,
-    color 0.15s ease;
-}
-.kys-rail-end > button:hover {
-  background: color-mix(in srgb, var(--rail-print, #ece9e2) 12%, transparent);
-}
-.kys-rail-end > button[aria-pressed='true'] {
-  color: var(--rail-face, #16181e);
-  background: var(--rail-on);
-}
-/* The help: a round ? at the end. */
-.kys-rail-end > button:last-child {
-  width: 28px;
-  padding: 0;
-  border-radius: 50%;
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-/* The head packs to what fits on one line of it (`useTopFit`): closer, then the toggles' icons without their words. */
-.kys-rail.is-top[data-fit~='short'] {
-  column-gap: 10px;
-}
-.kys-rail.is-top[data-fit~='short'] .kys-rail-group + .kys-rail-group {
-  padding-left: 8px;
-}
-.kys-rail.is-top[data-fit~='short'] .kys-rail-end > .kys-rail-group,
-.kys-rail.is-top[data-fit~='short'] .kys-rail-history {
-  padding-right: 6px;
-}
-.kys-rail.is-top[data-fit~='icons'] .kys-layer-word {
-  display: none;
-}
-.kys-rail.is-top[data-fit~='icons'] .kys-layer {
-  padding: 0 7px;
-}
-/* On a phone each rail's toggles or settings are one dropdown (t-286): a key in the rail's print with a chevron, and
-   the menu in the rail's lettering. The settings' key has no LED: it is never on, only open. */
-.kys-rail .kys-rail-menu-trigger svg:last-child {
-  opacity: 0.7;
-}
-.kys-rail .kys-layer.is-plain::before {
-  display: none;
-}
-.kys-rail .kys-rail-menu-trigger[data-state='open'] {
-  color: var(--rail-on);
-  background: color-mix(in srgb, var(--rail-print, #ece9e2) 10%, transparent);
-}
+/* The menus the strips' switches go into where there is no room for them, in the strips' lettering. */
 .kys-rail-menu {
   min-width: 13rem;
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
+  font-family: var(--kys-face-print);
   letter-spacing: 0.04em;
 }
 .kys-rail-menu-help {
@@ -1602,6 +1164,35 @@ svg .kys-hit:focus-visible {
   min-height: 40px;
   font-size: 15px;
 }
+/* The volume, in the bar at either width. `ui.css` draws its track and thumb. */
+.kys-volume {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  width: 110px;
+  height: 40px;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+.kys-volume.is-quiet {
+  --ui-on-text: var(--kys-muted);
+}
+.kys-volume .ui-slider-track {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.kys-volume .ui-slider-range {
+  position: absolute;
+  height: 100%;
+}
+.kys-volume .ui-slider-thumb {
+  display: block;
+  border-radius: 999px;
+}
 /* The bar's tools on a phone (t-287): one row, each an icon over a short caption, as a phone's tab bar, rather than
    rows of one or two. It scrolls sideways if a synth adds more than fit. */
 @media (max-width: 639px) {
@@ -1614,7 +1205,7 @@ svg .kys-hit:focus-visible {
   .kys-bar-tools > .flex-1 {
     display: none;
   }
-  .kys-bar-tools > .kys-autohide {
+  .kys-bar-tools > div {
     flex-wrap: nowrap;
     gap: 2px;
   }
@@ -1626,250 +1217,29 @@ svg .kys-hit:focus-visible {
     min-width: 52px;
     padding: 6px 6px 5px;
     border-radius: 10px;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.1;
     white-space: nowrap;
   }
 }
-/* A finger needs a bigger target than a pointer. */
-@media (pointer: coarse) {
-  .kys-rail .kys-layer,
-  .kys-rail-end > button,
-  .kys-led-opt {
-    min-height: 40px;
-  }
-  .kys-rail-end > button:last-child {
-    width: 40px;
-  }
-}
-
-/* The zoom on the foot rail (t-209): its name in the rail's print, − and + as the rail's keys, and between them a
-   readout in the find's recessed amber that fits the panel to the page again. A hairline parts it from the settings. */
-.kys-rail-zoom {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding-left: 14px;
-  border-left: 1px solid var(--rail-rule);
-}
-.kys-rail-zoom .kys-setting-name {
-  margin-right: 4px;
-}
-.kys-zoom-step {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 5px;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--rail-ink);
-  transition: color 0.2s ease;
-}
-.kys-zoom-step:hover:enabled {
-  color: var(--rail-on);
-}
-.kys-zoom-step:disabled {
-  opacity: 0.35;
-}
-.kys-zoom-read {
-  min-width: 52px;
-  height: 26px;
-  padding: 0 8px;
-  border-radius: 5px;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 12px;
-  text-align: center;
-  text-transform: uppercase;
-  color: #ffb547;
-  background:
-    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px), #0b0b0d;
-  box-shadow:
-    inset 0 1px 3px rgb(0 0 0 / 0.8),
-    inset 0 0 0 1px rgb(255 181 71 / 0.1);
-  transition: box-shadow 0.15s ease;
-}
-.kys-zoom-read:hover {
-  box-shadow:
-    inset 0 1px 3px rgb(0 0 0 / 0.8),
-    inset 0 0 0 1px rgb(255 181 71 / 0.28);
-}
-.kys-rail:hover .kys-rail-zoom .kys-zoom-step:enabled,
-.kys-rail:focus-within .kys-rail-zoom .kys-zoom-step:enabled {
-  color: var(--rail-ink-hi);
-}
-/* The key under the pointer lit, over the rail's brightening above, which a hover on it always sets too. */
-.kys-rail:hover .kys-rail-zoom .kys-zoom-step:hover:enabled {
-  color: var(--rail-on);
-}
-/* A finger needs a bigger target, as the rail's other keys get: after the keys' own sizes, so it wins. */
-@media (pointer: coarse) {
-  .kys-zoom-step,
-  .kys-zoom-read {
-    height: 40px;
-  }
-  .kys-zoom-step {
-    width: 40px;
-  }
-}
-
-/* The search: a recessed amber readout at the rail's right, as the sequencer's. */
-.kys-rail-find {
-  flex: 1 1 160px;
-  min-width: 150px;
-  max-width: 340px;
-  margin-left: auto;
-  transition: max-width 0.2s ease;
-}
-.kys-rail-find:focus-within {
-  max-width: 460px;
-}
-.kys-rail-find input {
-  height: 28px;
-  border: 0;
-  border-radius: 5px;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 12.5px;
-  color: #ffb547;
-  caret-color: #ffb547;
-  background:
-    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px), #0b0b0d;
-  box-shadow:
-    inset 0 1px 3px rgb(0 0 0 / 0.8),
-    inset 0 0 0 1px rgb(255 181 71 / 0.1);
-  transition: box-shadow 0.15s ease;
-}
-.kys-rail-find input::placeholder {
-  color: #9a7440;
-}
-.kys-rail-find input:hover {
-  box-shadow:
-    inset 0 1px 3px rgb(0 0 0 / 0.8),
-    inset 0 0 0 1px rgb(255 181 71 / 0.28);
-}
-.kys-rail-find input:focus-visible {
-  outline: none;
-  box-shadow:
-    inset 0 1px 3px rgb(0 0 0 / 0.8),
-    inset 0 0 0 1px #ffb547,
-    0 0 12px -2px rgb(255 166 58 / 0.55);
-}
-.kys-rail-find > svg {
-  color: #9a7440;
-}
-.kys-find-key {
-  position: absolute;
-  top: 50%;
-  right: 6px;
-  translate: 0 -50%;
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 4px;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 11px;
-  color: #9a7440;
-  background: #1a1b20;
-  box-shadow:
-    inset 0 -1px 0 rgb(0 0 0 / 0.6),
-    0 0 0 1px rgb(255 181 71 / 0.15);
-  pointer-events: none;
-}
-.kys-rail-find:focus-within .kys-find-key {
-  display: none;
-}
-/*
- * The foot on one row (t-226). It is as wide as the panel is fitted, which is often narrower than the screen (a tall
- * panel, a short window, zoomed out), so it goes by the rail's own width, not the screen's: `data-fit`, which
- * `useFootFit` in `player-tools.tsx` measures. As it narrows it closes up (`close`), then the settings take their short
- * names (`short`): Lens and Tips, and no name where the choices say it (Hardware / Outline, Modular / Long); then Zoom's
- * name goes beside its − Fit +, and the search gives up width, its placeholder cut short (`narrow`). The spacing and
- * the search's width are for a screen from 768px: on a phone's (`max-width: 767px` below) the search still takes a
- * line of its own.
- */
-.kys-rail.is-foot {
-  column-gap: 14px;
-}
-.kys-rail-find input:placeholder-shown {
-  text-overflow: ellipsis;
-}
-.kys-name-short {
-  display: none;
-}
-.kys-rail[data-fit~='short'] :is(.kys-name-long, .kys-setting-name.is-droppable),
-.kys-rail[data-fit~='narrow'] .kys-rail-zoom .is-droppable-narrow {
-  display: none;
-}
-.kys-rail[data-fit~='short'] .kys-name-short {
-  display: inline;
-}
-@media (min-width: 768px) {
-  .kys-rail[data-fit~='close'] .kys-setting {
-    padding-right: 10px;
-  }
-  .kys-rail[data-fit~='close'] .kys-setting + .kys-setting,
-  .kys-rail[data-fit~='close'] .kys-rail-zoom {
-    padding-left: 10px;
-  }
-  .kys-rail[data-fit~='close'] .kys-led-opt {
-    padding-inline: 4px;
-  }
-  .kys-rail[data-fit~='narrow'] .kys-setting {
-    padding-right: 8px;
-  }
-  .kys-rail[data-fit~='narrow'] .kys-setting + .kys-setting {
-    padding-left: 8px;
-  }
-  .kys-rail[data-fit~='narrow'] .kys-led-opt {
-    letter-spacing: 0.04em;
-  }
-  .kys-rail[data-fit~='narrow'] .kys-rail-find {
-    flex-basis: 100px;
-    min-width: 100px;
-  }
-}
-
-/* Narrow, the search takes a line of its own under the settings. */
-@media (max-width: 767px) {
-  .kys-rail {
-    padding: 4px 8px 8px;
-  }
-  .kys-settings {
-    width: 100%;
-  }
-  .kys-setting {
-    padding-inline: 10px;
-  }
-  .kys-rail-find {
-    flex-basis: 100%;
-    max-width: none;
-  }
-}
-
 /* The deck: the keyboard and the scope, under the bar. */
 .kys-player-deck {
   border-top: 1px solid rgb(var(--kys-wash) / 0.05);
   border-radius: 0 0 20px 20px;
-  background: linear-gradient(var(--kys-stage-hi), var(--kys-ground));
+  background: var(--kys-ground);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kys-card,
   .kys-sounds-pop,
-  .kys-led-dot,
   .kys-tip,
   .kys-play.is-playing {
     animation: none;
   }
   .kys-chapter-track,
   .kys-design-tab,
-  .kys-dock .kys-design-body,
   .kys-title-pick,
   .kys-play,
   .kys-step-btn,
-  .kys-autohide,
   .kys-layer,
   .kys-led {
     transition: none;
@@ -1877,14 +1247,12 @@ svg .kys-hit:focus-visible {
 }
 
 /* ==========================================================================
- * The dock and what floats over the panel (`f-player` t-74)
+ * What floats over the panel (`f-player` t-74)
  * ==========================================================================
- * From `lg` up the strip, the bar and the deck are pinned to the bottom of the
- * screen, as a video's controls are, and the page keeps room under it to scroll
- * past (`--kys-dock-h`, set by the page). What opens from it floats over the
- * panel rather than pushing anything: the lesson card, the sounds over the
- * strip, and the tutor's drawer. Below `lg` the dock is in the page's flow and
- * the regions are bottom sheets.
+ * The lesson card, the library's drawer and the tutor's. From `lg` up the
+ * player's frame says where they stand (`player-frame.css`); `--kys-dock-h`,
+ * set by the page, is the height of its Play deck. Below `lg` they are bottom
+ * sheets, and the deck is in the page's flow.
  */
 @media (min-width: 1024px) {
   .kys-synth {
@@ -1892,203 +1260,6 @@ svg .kys-hit:focus-visible {
   }
   .kys-player-stage {
     border-radius: 20px;
-  }
-  .kys-dock {
-    position: fixed;
-    z-index: 30;
-    bottom: 0;
-    left: 24px;
-    right: 24px;
-    max-width: 1672px;
-    margin-inline: auto;
-    border-radius: 18px 18px 0 0;
-    background: var(--kys-desk);
-    box-shadow:
-      0 0 0 1px rgb(var(--kys-wash) / 0.07),
-      0 -24px 48px -24px var(--kys-shadow);
-  }
-  .kys-dock .kys-design {
-    border-top: 0;
-    border-radius: 18px 18px 0 0;
-  }
-  .kys-dock .kys-player-bar {
-    border-top: 0;
-  }
-  .kys-dock .kys-player-deck {
-    border-radius: 0;
-  }
-  /* With the strip gone (the sequencer open), the bar is the dock's top. */
-  .kys-dock > .kys-player-bar:first-child {
-    border-radius: 18px 18px 0 0;
-  }
-}
-/* With a pointer, the strip is a drawer over the foot of the panel instead of
-   taking room in the dock. Its tab always shows on the dock's top, lifting a
-   little while the pointer is near (`data-near`, set by the page) to invite a
-   press; a press slides the strip up (`data-open`) by its own height, a grid row
-   going from 0fr to 1fr, and it stays up until the tab is pressed again. Closed,
-   the strip is `visibility: hidden` (after its slide), so Tab passes it by. */
-@media (hover: hover) and (min-width: 1024px) {
-  .kys-dock .kys-design {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    padding: 0;
-    background: none;
-    pointer-events: none;
-  }
-  .kys-dock .kys-design::before {
-    display: none;
-  }
-  .kys-dock .kys-design-tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    position: relative;
-    z-index: 1;
-    height: 28px;
-    margin-right: 22px;
-    padding: 0 11px 1px 14px;
-    border-radius: 10px 10px 0 0;
-    font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    color: var(--kys-accent);
-    background: var(--kys-stage-hi);
-    box-shadow:
-      inset 0 1px 0 rgb(var(--kys-wash) / 0.07),
-      0 -8px 18px -10px var(--kys-shadow);
-    pointer-events: auto;
-    transition:
-      height 0.2s ease,
-      translate 0.25s ease,
-      background-color 0.25s ease,
-      box-shadow 0.25s ease,
-      color 0.15s ease;
-  }
-  /* Open, the tab settles down into the strip's head (by its own height), its tab shape gone: the strip's title, at
-     its right, with the × that closes it. */
-  .kys-dock .kys-design[data-open] .kys-design-tab {
-    translate: 0 28px;
-    background: transparent;
-    box-shadow: none;
-  }
-  .kys-dock .kys-design-tab:hover {
-    color: var(--kys-text);
-  }
-  .kys-dock .kys-design-tab:focus-visible {
-    outline: 2px solid var(--kys-accent);
-    outline-offset: 2px;
-  }
-  /* The pointer near: the closed tab rises and glows, as a drawer's handle invites a pull. It grows upward rather than
-     moving, so its foot stays on the dock: the strip is anchored at its bottom, so a taller tab is a higher top. */
-  .kys-dock[data-near] .kys-design:not([data-open]) .kys-design-tab {
-    height: 33px;
-    box-shadow:
-      inset 0 1px 0 rgb(var(--kys-wash) / 0.1),
-      0 -6px 18px -6px rgb(246 166 58 / 0.45);
-  }
-  .kys-design-tab-icon {
-    flex: none;
-  }
-  .kys-dock .kys-design-body {
-    display: grid;
-    grid-template-rows: 0fr;
-    align-self: stretch;
-    visibility: hidden;
-    border-radius: 18px 18px 0 0;
-    background:
-      radial-gradient(70% 140% at 50% 0%, rgb(246 166 58 / 0.07), transparent 70%),
-      linear-gradient(var(--kys-stage-hi), var(--kys-stage));
-    pointer-events: auto;
-    transition:
-      grid-template-rows 0.25s ease,
-      visibility 0s linear 0.25s;
-  }
-  .kys-dock .kys-design.kys-face .kys-design-body {
-    background: linear-gradient(var(--kys-stage-hi), var(--kys-stage));
-  }
-  .kys-dock .kys-design[data-open] .kys-design-body {
-    grid-template-rows: 1fr;
-    visibility: visible;
-    box-shadow: 0 -16px 32px -16px var(--kys-shadow);
-    transition: grid-template-rows 0.25s ease;
-  }
-  .kys-dock .kys-design-inner {
-    min-height: 0;
-    overflow: hidden;
-  }
-  /* The tab names the drawer, so the heading inside it is for assistive technology only; the wordmark stays. */
-  /* The head's row is the tab's height, so the tab settles level with the wordmark. */
-  .kys-dock .kys-design-head {
-    justify-content: flex-start;
-    min-height: 28px;
-    margin: 0 0 4px;
-    padding: 0 12px;
-  }
-  .kys-dock .kys-design-head[data-closes] {
-    cursor: pointer;
-  }
-  .kys-dock .kys-design-h {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .kys-dock .kys-design-aim {
-    padding: 0 12px;
-  }
-  .kys-dock .kys-design-row {
-    padding: 0 12px 8px;
-  }
-  .kys-dock .kys-player-bar {
-    border-radius: 18px 18px 0 0;
-    transition: border-radius 0.2s ease;
-  }
-  /* With the strip up, the strip and the bar are one block: only its top is rounded,
-     so the bar's corners do not notch the strip's square foot. */
-  .kys-dock:has(.kys-design[data-open]),
-  .kys-dock:has(.kys-design[data-open]) .kys-player-bar {
-    border-radius: 0;
-  }
-}
-/* The drawer in the faceplate's colours takes the lesson card's bezel along its top (t-206), so it lifts off a panel
-   of its own colour above it: the closed tab is edged round its top and sides, sitting straight on the dock, and the
-   open drawer along its top only. The drawer's edge is an inset shadow, not a border: a border would hold the closed
-   drawer 3px tall, a gap between the tab and the dock. Open, the tab is the drawer's title, and its edge goes with
-   its shape. */
-@media (hover: hover) and (min-width: 1024px) {
-  .kys-dock .kys-design.kys-face .kys-design-tab {
-    border: 3px solid var(--kys-desk);
-    border-bottom: 0;
-  }
-  .kys-dock .kys-design.kys-face[data-open] .kys-design-body {
-    box-shadow:
-      inset 0 3px 0 var(--kys-desk),
-      0 -16px 32px -16px var(--kys-shadow);
-  }
-  /* Its top edge dropped, so its title is the full row the wordmark is centred in. */
-  .kys-dock .kys-design.kys-face[data-open] .kys-design-tab {
-    border-color: transparent;
-    border-top-width: 0;
-  }
-}
-
-/* The strip up rises into the band the lesson card and the tutor's drawer stand
-   on: the dock stacks over them meanwhile, so neither covers the chapters. The
-   card and the drawer also stand on the open strip (`--kys-strip-h`, t-174), so
-   its chapters do not hide their feet. The library's drawer is the player's own
-   now, outside the dock (t-207), and stacks over all of them by itself. */
-@media (min-width: 1024px) {
-  .kys-dock:has(.kys-design[data-open]) {
-    z-index: 46;
   }
 }
 
@@ -2105,10 +1276,10 @@ svg .kys-hit:focus-visible {
   flex-direction: column;
   width: clamp(360px, 34vw, 560px);
   border: 1px solid var(--kys-line);
-  border-radius: 16px;
+  border-radius: 12px;
   color: var(--kys-text);
   background: var(--kys-surface);
-  box-shadow: 24px 0 60px -20px var(--kys-shadow);
+  box-shadow: var(--kys-float);
   animation: kys-sounds-in 0.22s ease-out;
 }
 @keyframes kys-sounds-in {
@@ -2117,57 +1288,178 @@ svg .kys-hit:focus-visible {
     translate: -32px 0;
   }
 }
+.kys-sounds-pop > .kys-drawer-head {
+  border-bottom: 0;
+}
 .kys-sounds-pop-body {
+  display: flex;
   flex: 1 1 auto;
+  flex-direction: column;
   min-height: 0;
-  overflow-y: auto;
-  padding: 16px 18px 20px;
 }
 .kys-sounds-pop[hidden] {
   display: none;
 }
 
-/* The lesson card: over one side of the panel, above the dock. It does not block
-   the panel, so the controls it numbers can be turned while it is open. */
-.kys-card {
-  position: fixed;
-  z-index: 35;
-  right: 40px;
-  /* Above the dock and, with a pointer, the Sound Design drawer standing on it when open (`--kys-strip-h`). */
-  bottom: calc(var(--kys-dock-h, 0px) + var(--kys-strip-h, 0px) + 16px);
+/* The library (`library.tsx`, `f-player-drawers` t-461): the search and the filters stay put, and the list scrolls
+   between them and the dial's key. In a sheet the sheet scrolls, and the search stays at its top. */
+.kys-patches-box,
+.kys-patches {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+.kys-patches-tools {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 11px;
+  padding: 2px 0 12px;
+  border-bottom: 1px solid var(--kys-line);
+  background: var(--kys-ground);
+}
+.kys-sounds-pop .kys-patches-tools {
+  padding-inline: 14px;
+  background: var(--kys-surface);
+}
+.kys-patches-count {
+  margin-left: auto;
+  color: var(--kys-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.kys-sounds-pop .kys-patches-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.kys-patches .kys-row {
+  gap: 13px;
+  min-height: 66px;
+  padding: 10px 14px;
+}
+[data-kys-sheet] .kys-patches .kys-row {
+  margin-inline: -16px;
+  padding-inline: 16px;
+}
+.kys-patches .kys-row:has(.kys-row-press:focus-visible) {
+  outline-offset: -3px;
+}
+.kys-patches .kys-row:has(.kys-row-press[aria-current]) {
+  background: var(--kys-guide-wash);
+}
+/* One line of what a patch is; the one on the panel is given in full. */
+.kys-patch-about {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kys-row:has(.kys-row-press[aria-current]) .kys-patch-about {
+  white-space: normal;
+}
+.kys-patch-kind {
   display: flex;
   flex-direction: column;
-  width: min(400px, 34vw);
-  max-height: calc(100vh - var(--kys-dock-h, 0px) - var(--kys-strip-h, 0px) - 120px);
-  border-radius: 16px;
+  align-items: flex-start;
+  gap: 5px;
+  width: 58px;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+/* A row with no star, among rows that have one, keeps the column. */
+.kys-list:has(.kys-star) .kys-patch-kind:last-child {
+  margin-right: 40px;
+}
+.kys-levels {
+  display: inline-flex;
+  gap: 3px;
+}
+.kys-levels > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--kys-edge);
+}
+.kys-levels > span[data-on] {
+  background: var(--kys-muted);
+  box-shadow: none;
+}
+.kys-patches-from {
+  margin: 0;
+  padding: 18px 14px 6px;
+  border-bottom: 1px solid var(--kys-line);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--kys-muted);
+}
+[data-kys-sheet] .kys-patches-from {
+  padding-inline: 0;
+}
+.kys-patches-none {
+  padding: 18px 14px;
+}
+.kys-patches-key {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 14px;
+  border-top: 1px solid var(--kys-line);
+  color: var(--kys-muted);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+[data-kys-sheet] :is(.kys-patches-none, .kys-patches-key) {
+  padding-inline: 0;
+}
+@media (max-width: 699px), (pointer: coarse) {
+  .kys-patches .kys-star {
+    display: grid;
+    min-width: 44px;
+    min-height: 44px;
+    place-items: center;
+  }
+  /* No pointer to rest on a cut line for the rest of it. */
+  .kys-patch-about {
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* The lesson card, drawn from 1024 px up. Where it is docked, and the room it is given, are the player's frame's
+   (`player-frame.css`); here, how it looks. */
+.kys-card {
+  position: fixed;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
   color: var(--kys-text);
-  background: color-mix(in srgb, var(--kys-surface) 96%, transparent);
+  background: var(--kys-surface);
   box-shadow:
-    0 0 0 1px rgb(var(--kys-wash) / 0.09),
-    0 30px 60px -20px var(--kys-shadow);
-  animation: kys-fade 0.2s ease-out;
+    0 0 0 1px var(--kys-line),
+    var(--kys-float);
+  animation: kys-fade 0.18s ease-out;
 }
-.kys-card[data-side='left'] {
-  right: auto;
-  left: 40px;
+/* After the rule above, which would win over it from any earlier place. */
+@media (prefers-reduced-motion: reduce) {
+  .kys-card {
+    animation: none;
+  }
 }
-/* With no foot (the inspector, the effects), the body stops short of the sizing grip, so the grip is not over the
-   foot of its scrollbar. */
+/* With no foot (the inspector), the body stops short of the sizing grip, so the grip is not over the foot of its
+   scrollbar. */
 .kys-card:not(:has(> .kys-card-foot)) .kys-card-body {
   margin-bottom: 20px;
-}
-/* Docked, a card sized by its grip while it was moved stays inside the screen's sides (t-203). */
-.kys-card:not([data-detached]) {
-  max-width: calc(100vw - 80px);
-}
-/* Beside a lesson step's sections, the card glides along to the next step's. */
-.kys-card[data-beside] {
-  transition: left 0.25s ease;
-}
-@media (prefers-reduced-motion: reduce) {
-  .kys-card[data-beside] {
-    transition: none;
-  }
 }
 /* Moved, the card can go anywhere on the screen, so it floats over the dock and the tutor's drawer (t-202), still
    under the sounds and the player's menus and tips. */
@@ -2195,14 +1487,14 @@ svg .kys-hit:focus-visible {
 }
 .kys-card-grip:hover,
 .kys-card-grip:focus-visible {
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-card-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
-  padding: 12px 6px 10px 16px;
+  padding: 13px 8px 12px 18px;
   border-bottom: 1px solid rgb(var(--kys-wash) / 0.07);
   /* The handle the card is dragged by. */
   cursor: grab;
@@ -2212,25 +1504,11 @@ svg .kys-hit:focus-visible {
 .kys-card-head:active {
   cursor: grabbing;
 }
-/* The lesson card, over a panel its header shares a colour with: set in a bezel of the desk, the player's darkest
-   (by day its palest) tone, with a hard edge and a deep shadow, so it lifts off the faceplate whatever its colour.
-   Opaque, so the panel's print does not show through the lesson. */
-.kys-card.is-faced {
-  border: 3px solid var(--kys-desk);
-  background: var(--kys-surface);
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 0.5),
-    0 28px 56px -16px rgb(0 0 0 / 0.7),
-    0 10px 20px -8px rgb(0 0 0 / 0.45);
-}
-.kys-card.is-faced .kys-card-head.kys-face {
-  border-radius: 13px 13px 0 0;
-}
 /* The lesson's header: a strip of the faceplate the card hangs from (t-201), lit from above and lipped below as the
    rail along the panel's head is, its eyebrow in the panel's silkscreen lettering. The body under it is the stage's,
    so the lesson reads as part of the instrument without its text sitting on the faceplate. */
 .kys-card-head.kys-face {
-  border-radius: 16px 16px 0 0;
+  border-radius: 12px 12px 0 0;
   border-bottom: 0;
   color: var(--kys-text);
   background: linear-gradient(
@@ -2244,34 +1522,48 @@ svg .kys-hit:focus-visible {
     0 3px 6px -2px rgb(0 0 0 / 0.35);
 }
 .kys-card-head.kys-face .kys-card-eyebrow {
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
-  font-size: 12.5px;
+  font-family: var(--kys-face-print);
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
 }
 .kys-card-head button {
   cursor: pointer;
 }
 .kys-card-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
+  line-height: 1.2;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 .kys-card-title {
-  margin: 2px 0 0;
-  font-size: 17px;
+  margin: 5px 0 0;
+  font-family: var(--kys-face-heading);
+  font-size: 20px;
+  font-stretch: 108%;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.2;
   text-wrap: balance;
 }
 .kys-card-body {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding: 12px 16px 14px;
+  padding: 14px 18px 16px;
   font-size: 14.5px;
+}
+/* There is more of the text under the card's foot: it fades out there, rather than being cut through a line. */
+.kys-card-body[data-more] {
+  mask-image: linear-gradient(#000 calc(100% - 44px), transparent);
+}
+.kys-card-body:focus-visible {
+  outline: 2px solid var(--kys-guide-text);
+  outline-offset: -2px;
 }
 .kys-card-foot {
   display: flex;
@@ -2279,76 +1571,134 @@ svg .kys-hit:focus-visible {
   justify-content: space-between;
   gap: 8px;
   /* Clear of the sizing grip in the card's corner (t-203), so a press on Next's corner is Next's. */
-  padding: 10px 24px 10px 12px;
-  border-top: 1px solid rgb(var(--kys-wash) / 0.07);
+  padding: 11px 24px 11px 18px;
+  border-top: 1px solid var(--kys-line);
 }
 .kys-card-foot .kys-step-btn {
-  height: 38px;
+  height: 40px;
+  border-radius: 7px;
 }
-/* A move's number: the same amber disc as the badge on the panel. */
+/* The way on stands at the right, the way back and the replay at the left. */
+.kys-card-foot .kys-step-btn.is-primary {
+  margin-left: auto;
+}
+/* A move's number: the same disc as the badge on the panel. */
 .kys-card-num {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 999px;
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-  font-size: 12px;
+  font-family: var(--kys-face-value);
+  font-size: 13px;
   font-weight: 700;
-  color: var(--kys-accent-ink);
-  background: var(--kys-accent);
+  color: var(--kys-guide-ink);
+  background: var(--kys-guide);
+  /* The dark rim it has on the panel, so the two are seen to be the same number. */
+  box-shadow: 0 0 0 1.5px var(--kys-guide-ink);
+}
+/* What the step moves: the number, what it is and what it is set to on one line, and what the lesson says of it. */
+.kys-card-moves {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.kys-card-moves > li + li {
+  border-top: 1px solid var(--kys-line);
 }
 .kys-card-move {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 6px 8px;
+  align-items: flex-start;
+  gap: 13px;
+  width: calc(100% + 16px);
+  margin-inline: -8px;
+  padding: 10px 8px;
   border-radius: 8px;
   text-align: left;
-  font-size: 13.5px;
 }
 .kys-card-move:hover {
   background: rgb(var(--kys-wash) / 0.05);
 }
+.kys-card-said {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.kys-card-what {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+.kys-card-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.kys-card-value {
+  margin-left: auto;
+  font-family: var(--kys-face-value);
+  font-size: 13.5px;
+  text-align: right;
+  color: var(--kys-guide-text);
+}
+.kys-card-note {
+  display: block;
+  margin-top: 1px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--kys-muted);
+}
+.kys-card-listen {
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
 /* The move being made on the panel (`f-step-moves`): its number rings while it is lit and turned. */
 .kys-card-num[data-now] {
   box-shadow:
-    0 0 0 3px rgb(var(--kys-wash) / 0.18),
-    0 0 0 5px var(--kys-accent);
+    0 0 0 2px var(--kys-guide-ink),
+    0 0 0 5px var(--kys-guide-rim);
 }
 .kys-card-replay {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 2px 6px;
-  border-radius: 6px;
-  font-size: 12.5px;
-  color: var(--kys-accent);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 7px;
+  color: var(--kys-muted);
 }
 .kys-card-replay:hover {
-  background: rgb(var(--kys-wash) / 0.05);
+  color: var(--kys-text);
+  background: rgb(var(--kys-wash) / 0.08);
 }
 
-/* The tutor's drawer: slides in over the right of the panel, down to the dock, or
-   to the Sound Design strip while that is open (`--kys-strip-h`). */
+/* The tutor's drawer: slides in at the right, down to the dock. */
 .kys-drawer {
   position: fixed;
   z-index: 45;
   top: 16px;
   right: 16px;
-  bottom: calc(var(--kys-dock-h, 0px) + var(--kys-strip-h, 0px) + 16px);
+  bottom: calc(var(--kys-dock-h, 0px) + 16px);
   display: flex;
   flex-direction: column;
   width: clamp(340px, 30vw, 440px);
   border: 1px solid var(--kys-line);
-  border-radius: 16px;
+  border-radius: 12px;
   color: var(--kys-text);
   background: var(--kys-surface);
-  box-shadow: -24px 0 60px -20px var(--kys-shadow);
-  animation: kys-drawer-in 0.22s ease-out;
+  box-shadow:
+    0 0 0 1px var(--kys-line),
+    var(--kys-float);
+  animation: kys-drawer-in 0.18s ease-out;
+}
+.kys-drawer[data-side='left'] {
+  right: auto;
+  left: 16px;
+  --drawer-from: -32px;
 }
 .kys-drawer[hidden] {
   display: none;
@@ -2356,7 +1706,7 @@ svg .kys-hit:focus-visible {
 @keyframes kys-drawer-in {
   from {
     opacity: 0;
-    translate: 32px 0;
+    translate: var(--drawer-from, 32px) 0;
   }
 }
 .kys-drawer-head {
@@ -2369,11 +1719,307 @@ svg .kys-hit:focus-visible {
 }
 .kys-drawer-title {
   margin: 0;
-  font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  font-family: var(--kys-face-heading);
+  font-stretch: 108%;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.006em;
+  line-height: 1.28;
+  color: var(--kys-text);
+}
+/* -- The tutor, in its drawer or a sheet (`f-player-drawers`, boards Tutor and TutorParts). -- */
+.kys-tutor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.kys-tutor[data-fill] {
+  height: 100%;
+  min-height: 0;
+}
+.kys-drawer-body:has(> .kys-tutor) {
+  padding: 12px 14px 14px;
+}
+.kys-tutor-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
   color: var(--kys-muted);
+  font-size: 13px;
+}
+.kys-tutor-log {
+  gap: 14px;
+  /* Room for the focus rings of the cards at its edges. */
+  margin: 0 -4px;
+  padding: 0 4px 2px;
+  overflow-y: auto;
+}
+.kys-tutor-log > * {
+  flex: none;
+}
+.kys-tutor-h {
+  margin: 0;
+  color: var(--kys-text);
+  font-family: var(--kys-face-heading);
+  font-size: 15px;
+  font-weight: 600;
+}
+.kys-tutor-mine {
+  align-self: flex-end;
+  max-width: 86%;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 9px 9px 2px 9px;
+  background: var(--kys-raised);
+  color: var(--kys-text);
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.kys-tutor-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--kys-text);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.kys-tutor-busy {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: var(--kys-muted);
+  font-size: 13.5px;
+}
+.kys-tutor-busy .kys-dial-tick[data-lit] {
+  animation: kys-dial-fill 1.6s linear infinite;
+  animation-delay: calc(var(--i) * 0.09s);
+}
+
+/* What an answer came with: an offer, a pattern, a patch it opened, what it found. */
+.kys-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 0 11px 11px;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px var(--kys-edge);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.kys-offer > :first-child:not(.kys-offer-head) {
+  margin-top: 11px;
+}
+.kys-offer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 38px;
+  margin: 0 -11px;
+  padding: 7px 11px;
+  border-bottom: 1px solid var(--kys-line);
+}
+.kys-offer-title {
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.kys-offer-done {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  color: var(--kys-good);
+  font-size: 13px;
+}
+.kys-offer-rows,
+.kys-offer-lines {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kys-offer-lines {
+  gap: 4px;
+  color: var(--kys-muted);
+}
+.kys-offer-rows > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 6px 0;
+}
+.kys-offer-rows > li:first-child {
+  padding-top: 0;
+}
+.kys-offer-rows > li + li {
+  border-top: 1px solid var(--kys-line);
+}
+.kys-offer-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+.kys-offer-values {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 2px 8px;
+  margin-left: auto;
+  color: var(--kys-muted);
+  font-family: var(--kys-face-value);
+  font-size: 13px;
+  text-align: right;
+}
+.kys-offer-values > strong {
+  color: var(--kys-guide-text);
+  font-weight: 600;
+}
+.kys-offer-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Where an answer came from. */
+.kys-sources {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--kys-muted);
+  font-size: 12.5px;
+}
+.kys-sources > p {
+  flex: none;
+  margin: 0;
+}
+.kys-sources > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kys-sources li {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px var(--kys-line);
+}
+.kys-sources a {
+  color: var(--kys-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--kys-edge);
+  text-underline-offset: 3px;
+}
+.kys-sources a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The question: one box, which grows with what is typed, the button in it. */
+.kys-tutor-ask {
+  flex: none;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 5px 6px 5px 12px;
+  border-radius: 8px;
+  background: var(--kys-field);
+  box-shadow:
+    var(--kys-sink),
+    inset 0 0 0 1px var(--kys-edge);
+}
+.kys-tutor-ask:focus-within:has(textarea:focus-visible) {
+  outline: 2px solid var(--kys-guide-text);
+  outline-offset: 2px;
+}
+.kys-tutor-ask > textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--kys-text);
+  font-size: 14px;
+  line-height: 1.45;
+  resize: none;
+}
+/* The box round it has the ring. */
+.kys-tutor-ask > textarea:focus-visible {
+  outline: none;
+}
+.kys-tutor-ask > textarea::placeholder {
+  color: var(--kys-faint);
+  opacity: 1;
+}
+.kys-tutor-ask-end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+}
+@media (pointer: coarse) {
+  /* Under 16 px a phone zooms the page in as the box is tapped. */
+  .kys-tutor-ask > textarea {
+    font-size: 16px;
+  }
+}
+
+/* Being shown round: one stop at a time. */
+.kys-walk {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 10px 12px 12px;
+  border-radius: 10px;
+  background: var(--kys-raised);
+  box-shadow: inset 0 0 0 1px var(--kys-guide-rim);
+}
+.kys-walk-head {
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+}
+.kys-walk-title {
+  margin: 0 0 2px;
+  font-family: var(--kys-face-heading);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* The switch between the lesson and the tutor, at the head of each, where they share a place. */
+.kys-beside {
+  flex: none;
+  padding: 9px 18px;
+  border-bottom: 1px solid var(--kys-line);
+}
+.kys-beside .kys-choices {
+  display: flex;
+  width: 100%;
+}
+.kys-beside .kys-choice {
+  flex: 1;
 }
 .kys-drawer-body {
   display: flex;
@@ -2383,21 +2029,9 @@ svg .kys-hit:focus-visible {
   overflow: hidden;
   padding: 16px 18px 20px;
 }
-
-/* The video feel: with the pointer at rest, the secondary controls fade until it
-   moves again, or while it is over the dock or over them. Only where there is a pointer to
-   rest: a touch screen has no hover to bring them back. */
-.kys-autohide {
-  transition: opacity 0.35s ease;
-}
-@media (hover: hover) and (min-width: 1024px) {
-  .kys-synth[data-idle] .kys-autohide:not(:focus-within) {
-    opacity: 0;
-  }
-  .kys-synth[data-idle] .kys-dock:hover .kys-autohide,
-  .kys-synth[data-idle] .kys-autohide:hover {
-    opacity: 1;
-  }
+.kys-drawer-body.is-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2428,7 +2062,7 @@ svg .kys-hit:focus-visible {
 /* The admin pattern form's frame for the module (`pattern-form.tsx`); the synth page draws it in `.kys-rack`. */
 .kys-seq-dock {
   border-top: 1px solid rgb(var(--kys-wash, 255 255 255) / 0.06);
-  background: linear-gradient(var(--kys-stage), var(--kys-stage-hi));
+  background: var(--kys-ground);
 }
 
 /* The rack (t-281): from `lg` up the sequencer is a 19-inch unit bolted in
@@ -2449,7 +2083,7 @@ svg .kys-hit:focus-visible {
   --rack-groove-dark: rgb(0 0 0 / 0.6);
   --rack-groove-light: rgb(255 255 255 / 0.06);
   --rack-ink: #b9bdc6;
-  --rack-engrave: #5d6472;
+  --rack-engrave: #7d8594;
   --rack-screw-hi: #e4e6ea;
   --rack-screw-mid: #8b909a;
   --rack-screw-lo: #33363d;
@@ -2457,8 +2091,8 @@ svg .kys-hit:focus-visible {
   --rack-led-off: #3a1510;
   --rack-power: #ff5a3c;
   --rack-power-glow: rgb(255 90 60 / 0.65);
-  --rack-run: #ffb547;
-  --rack-run-glow: rgb(255 166 58 / 0.7);
+  --rack-run: var(--kys-lamp);
+  --rack-run-glow: color-mix(in srgb, var(--kys-lamp) 70%, transparent);
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr) 28px;
   margin: 10px 10px 12px;
@@ -2477,11 +2111,11 @@ svg .kys-hit:focus-visible {
   --rack-edge: #a9b1bc;
   --rack-bevel: rgb(255 255 255 / 0.9);
   --rack-ear: #d3d8de;
-  --rack-ear-hi: #eef0f3;
+  --rack-ear-hi: #edf0f3;
   --rack-groove-dark: rgb(20 28 40 / 0.22);
   --rack-groove-light: rgb(255 255 255 / 0.9);
   --rack-ink: #2a313d;
-  --rack-engrave: #6f7888;
+  --rack-engrave: #596171;
   --rack-screw-hi: #ffffff;
   --rack-screw-mid: #a7adb6;
   --rack-screw-lo: #6c727c;
@@ -2489,8 +2123,8 @@ svg .kys-hit:focus-visible {
   --rack-led-off: #e7cfc9;
   --rack-power: #e2401f;
   --rack-power-glow: rgb(226 64 31 / 0.35);
-  --rack-run: #f59a1f;
-  --rack-run-glow: rgb(245 154 31 / 0.45);
+  --rack-run: var(--kys-accent);
+  --rack-run-glow: color-mix(in srgb, var(--kys-accent) 45%, transparent);
 }
 @keyframes kys-rack-in {
   from {
@@ -2530,9 +2164,9 @@ svg .kys-hit:focus-visible {
 }
 .kys-rack-ear-text {
   writing-mode: vertical-rl;
-  font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
-  font-size: 7.5px;
-  letter-spacing: 0.32em;
+  font-family: var(--kys-face-mark);
+  font-size: 12px;
+  letter-spacing: 0.07em;
   color: var(--rack-engrave);
   text-shadow: 0 1px 0 var(--rack-groove-light);
   user-select: none;
@@ -2603,10 +2237,10 @@ svg .kys-hit:focus-visible {
   user-select: none;
 }
 .kys-rack-model {
-  font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  color: var(--kys-accent);
+  font-family: var(--kys-face-mark);
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  color: var(--kys-accent-text);
   white-space: nowrap;
 }
 .kys-rack-model-dot {
@@ -2614,8 +2248,8 @@ svg .kys-hit:focus-visible {
   color: var(--rack-engrave);
 }
 .kys-rack-name {
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
-  font-size: 10px;
+  font-family: var(--kys-face-print);
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -2635,14 +2269,14 @@ svg .kys-hit:focus-visible {
 .kys-rack-help button {
   width: 22px;
   height: 22px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .kys-rack-run {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
-  font-size: 9.5px;
+  font-family: var(--kys-face-print);
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -2696,7 +2330,7 @@ svg .kys-hit:focus-visible {
   color: var(--kys-text);
 }
 .kys-rack-power:focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: 2px;
 }
 .kys-rack-power:active {
@@ -2755,8 +2389,8 @@ svg .kys-hit:focus-visible {
   border-right: 0;
 }
 .kys-seq-backing-label {
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
-  font-size: 10px;
+  font-family: var(--kys-face-print);
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -2765,14 +2399,13 @@ svg .kys-hit:focus-visible {
 /* The module's skin. `.kys-seq-skin` carries it to what the module opens outside itself (View all's dialog). */
 .kys-seq,
 .kys-seq-skin {
-  /* The readout's windows: the glass, the lit value, a value not set, the names, and the tint of their edges. */
+  /* The readout's windows: the glass, the lit value, a value not set, and the names. */
   --lcd: #0b0b0d;
-  --lcd-ink: #ffb547;
+  --lcd-ink: var(--kys-lamp);
   --lcd-dim: #9a7440;
-  --lcd-label: #7c6849;
-  --lcd-tint: 255 181 71;
-  --lcd-glow: rgb(255 166 58 / 0.45);
-  --lcd-halo: rgb(255 166 58 / 0.55);
+  --lcd-label: #968059;
+  --lcd-glow: color-mix(in srgb, var(--kys-lamp) 45%, transparent);
+  --lcd-halo: color-mix(in srgb, var(--kys-lamp) 55%, transparent);
   --lcd-scan: rgb(255 255 255 / 0.018);
   --lcd-inset: rgb(0 0 0 / 0.75);
   --lcd-pop: #101114;
@@ -2785,29 +2418,25 @@ svg .kys-hit:focus-visible {
   --key-bot: #1d2027;
   --key-beat-top: #353a45;
   --key-beat-bot: #22262e;
-  --key-ink: #a2a8b5;
-  --key-ink-on: #ece9e2;
-  --key-num: #6d7688;
+  --key-ink: var(--kys-muted);
+  --key-ink-on: var(--kys-text);
+  --key-num: #b0b5bd;
   --key-hi: rgb(255 255 255 / 0.07);
   --key-edge: #08090b;
   --key-drop: rgb(0 0 0 / 0.45);
-  --key-here-top: #5d636f;
-  --key-here-bot: #3c414c;
-  --key-here-ring: rgb(255 255 255 / 0.5);
-  --key-here-glow: rgb(255 255 255 / 0.25);
-  --key-mark: #f6a63a;
-  --led-off: #3a2a14;
-  --led-on: #ffb547;
-  --led-glow: rgb(255 166 58 / 0.7);
-  --led-muted: #8a6020;
+  --key-off: #131519;
+  --key-off-edge: rgb(255 255 255 / 0.05);
+  --key-here: var(--kys-lamp);
+  --key-here-ink: #14120e;
+  --key-here-glow: color-mix(in srgb, var(--kys-lamp) 55%, transparent);
+  --key-mark: var(--kys-accent);
+  --led-on: var(--kys-lamp);
+  --led-glow: color-mix(in srgb, var(--kys-lamp) 70%, transparent);
+  --led-ring: #7d8594;
   /* A lane's cells and bars. */
   --lane-cell: #16181d;
   --lane-cell-beat: #1b1e24;
   --lane-here: rgb(255 255 255 / 0.45);
-  --lane-bar-top: #ffb547;
-  --lane-bar-bot: #b9741e;
-  --lane-bar-glow: rgb(255 166 58 / 0.35);
-  --lane-rest: rgb(255 181 71 / 0.45);
   /* The keycaps: Fill, Loop, On, Accent, Slide, View all. */
   --cap: linear-gradient(
     rgb(var(--kys-wash, 255 255 255) / 0.06),
@@ -2820,13 +2449,12 @@ svg .kys-hit:focus-visible {
    keys on a pale grey well. Contrast is checked against the window: ink 4.9:1, names 4.6:1. */
 :root:not(.dark) .kys-seq,
 :root:not(.dark) .kys-seq-skin {
-  --lcd: #e7eaee;
-  --lcd-ink: #9a4e08;
+  --lcd: var(--kys-ground);
+  --lcd-ink: var(--kys-accent-text);
   --lcd-dim: #7a6650;
   --lcd-label: #5f6878;
-  --lcd-tint: 154 78 8;
   --lcd-glow: transparent;
-  --lcd-halo: rgb(184 95 6 / 0.3);
+  --lcd-halo: color-mix(in srgb, var(--kys-accent-text) 30%, transparent);
   --lcd-scan: transparent;
   --lcd-inset: rgb(20 28 40 / 0.16);
   --lcd-pop: #ffffff;
@@ -2837,28 +2465,23 @@ svg .kys-hit:focus-visible {
   --key-bot: #f0f2f5;
   --key-beat-top: #f7f8fa;
   --key-beat-bot: #e6e9ee;
-  --key-ink: #535d6f;
-  --key-ink-on: #161b25;
-  --key-num: #7f8999;
+  --key-ink: var(--kys-muted);
+  --key-ink-on: var(--kys-text);
+  --key-num: #525b69;
   --key-hi: #ffffff;
   --key-edge: #bcc4ce;
   --key-drop: rgb(20 28 40 / 0.12);
-  --key-here-top: #fff4e3;
-  --key-here-bot: #fde3bf;
-  --key-here-ring: rgb(184 95 6 / 0.65);
-  --key-here-glow: rgb(246 166 58 / 0.25);
-  --key-mark: #b85f06;
-  --led-off: #e4dacd;
-  --led-on: #f59a1f;
-  --led-glow: rgb(245 154 31 / 0.55);
-  --led-muted: #c08a45;
+  --key-off: #d3d8df;
+  --key-off-edge: rgb(20 28 40 / 0.08);
+  --key-here: var(--kys-accent);
+  --key-here-glow: color-mix(in srgb, var(--kys-accent) 45%, transparent);
+  --key-mark: var(--kys-accent-text);
+  --led-on: var(--kys-accent);
+  --led-glow: color-mix(in srgb, var(--kys-accent) 55%, transparent);
+  --led-ring: #5f6878;
   --lane-cell: #f4f6f8;
   --lane-cell-beat: #ebeef2;
-  --lane-here: rgb(184 95 6 / 0.6);
-  --lane-bar-top: #f5a640;
-  --lane-bar-bot: #d07514;
-  --lane-bar-glow: transparent;
-  --lane-rest: rgb(154 78 8 / 0.5);
+  --lane-here: color-mix(in srgb, var(--kys-accent-text) 60%, transparent);
   --cap: linear-gradient(#ffffff, #f1f3f6);
   --cap-ring: rgb(20 28 40 / 0.16);
   --cap-drop: rgb(20 28 40 / 0.1);
@@ -2947,7 +2570,7 @@ svg .kys-hit:focus-visible {
     repeating-linear-gradient(0deg, var(--lcd-scan) 0 1px, transparent 1px 3px), var(--lcd);
   box-shadow:
     inset 0 1px 3px var(--lcd-inset),
-    inset 0 0 0 1px rgb(var(--lcd-tint) / 0.07),
+    inset 0 0 0 1px color-mix(in srgb, var(--lcd-ink) 7%, transparent),
     0 1px 0 rgb(var(--kys-wash, 255 255 255) / 0.05);
   transition: box-shadow 0.15s ease;
 }
@@ -2960,13 +2583,15 @@ svg .kys-hit:focus-visible {
 .kys-cell-select:hover {
   box-shadow:
     inset 0 1px 3px var(--lcd-inset),
-    inset 0 0 0 1px rgb(var(--lcd-tint) / 0.28),
+    inset 0 0 0 1px color-mix(in srgb, var(--lcd-ink) 28%, transparent),
     0 1px 0 rgb(var(--kys-wash, 255 255 255) / 0.05);
 }
 .kys-cell-hit:focus-visible,
-.kys-cell-select:focus-visible,
+.kys-cell-select:focus-visible {
+  outline: 2px solid var(--kys-guide-text);
+  outline-offset: 1px;
+}
 .kys-cell-select[aria-expanded='true'] {
-  outline: none;
   box-shadow:
     inset 0 1px 3px var(--lcd-inset),
     inset 0 0 0 1px var(--lcd-ink),
@@ -2985,7 +2610,7 @@ svg .kys-hit:focus-visible {
   padding: 0;
   border: 0;
   outline: none;
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--kys-face-value);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.15;
@@ -2994,8 +2619,8 @@ svg .kys-hit:focus-visible {
   caret-color: var(--lcd-ink);
 }
 .kys-cell-label {
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
-  font-size: 9.5px;
+  font-family: var(--kys-face-print);
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0.12em;
@@ -3004,7 +2629,7 @@ svg .kys-hit:focus-visible {
   white-space: nowrap;
 }
 .kys-cell-value {
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--kys-face-value);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.15;
@@ -3027,7 +2652,7 @@ svg .kys-hit:focus-visible {
   bottom: 4px;
   height: 2px;
   border-radius: 1px;
-  background: rgb(var(--lcd-tint) / 0.12);
+  background: color-mix(in srgb, var(--lcd-ink) 12%, transparent);
 }
 .kys-cell-meter::after {
   content: '';
@@ -3075,7 +2700,7 @@ svg .kys-hit:focus-visible {
   border-radius: 8px;
   background: var(--lcd-pop);
   box-shadow:
-    inset 0 0 0 1px rgb(var(--lcd-tint) / 0.25),
+    inset 0 0 0 1px color-mix(in srgb, var(--lcd-ink) 25%, transparent),
     0 18px 40px -12px var(--lcd-pop-shadow);
   animation: kys-fade 0.12s ease-out;
 }
@@ -3087,7 +2712,7 @@ svg .kys-hit:focus-visible {
   position: relative;
   padding: 6px 12px 6px 20px;
   border-radius: 5px;
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--kys-face-value);
   font-size: 13px;
   font-weight: 600;
   color: var(--lcd-dim);
@@ -3096,7 +2721,7 @@ svg .kys-hit:focus-visible {
 }
 .kys-seq-option[data-active] {
   color: var(--lcd-ink);
-  background: rgb(var(--lcd-tint) / 0.12);
+  background: color-mix(in srgb, var(--lcd-ink) 12%, transparent);
 }
 .kys-seq-option[aria-selected='true'] {
   color: var(--lcd-ink);
@@ -3146,19 +2771,19 @@ svg .kys-hit:focus-visible {
   height: 22px;
   padding: 0 7px;
   border-radius: 4px;
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--kys-face-value);
   font-size: 12px;
   font-weight: 700;
   color: var(--lcd-dim);
-  box-shadow: inset 0 0 0 1px rgb(var(--lcd-tint) / 0.16);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lcd-ink) 16%, transparent);
 }
 .kys-seq-part:hover {
   color: var(--lcd-ink);
 }
 .kys-seq-part.is-on {
   color: var(--lcd-ink);
-  background: rgb(var(--lcd-tint) / 0.12);
-  box-shadow: inset 0 0 0 1px rgb(var(--lcd-tint) / 0.5);
+  background: color-mix(in srgb, var(--lcd-ink) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lcd-ink) 50%, transparent);
 }
 .kys-seq-part .kys-led {
   width: 5px;
@@ -3196,7 +2821,7 @@ svg .kys-hit:focus-visible {
   gap: 4px;
   min-width: 50px;
   padding: 0 10px;
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -3209,9 +2834,11 @@ svg .kys-hit:focus-visible {
   border-radius: 8px;
   font-size: 13px;
   font-weight: 700;
-  color: var(--kys-accent-ink);
-  background: var(--kys-accent);
-  box-shadow: 0 4px 14px -4px rgb(246 166 58 / 0.7);
+  color: var(--kys-play-ink);
+  background: linear-gradient(var(--kys-play-hi), var(--kys-play) 52%, var(--kys-play-lo));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.38),
+    0 0 0 1px var(--kys-play-rim);
 }
 .kys-seq-play.is-playing {
   animation: kys-pulse 1.3s ease-in-out infinite;
@@ -3225,19 +2852,19 @@ svg .kys-hit:focus-visible {
   height: 22px;
   padding: 0 7px;
   border-radius: 4px;
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--kys-face-value);
   font-size: 12px;
   font-weight: 700;
   color: var(--lcd-dim);
-  box-shadow: inset 0 0 0 1px rgb(var(--lcd-tint) / 0.16);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lcd-ink) 16%, transparent);
 }
 .kys-seq-page:hover {
   color: var(--lcd-ink);
 }
 .kys-seq-page.is-on {
   color: var(--lcd-ink);
-  background: rgb(var(--lcd-tint) / 0.12);
-  box-shadow: inset 0 0 0 1px rgb(var(--lcd-tint) / 0.5);
+  background: color-mix(in srgb, var(--lcd-ink) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lcd-ink) 50%, transparent);
 }
 .kys-seq-page .kys-led {
   width: 5px;
@@ -3309,59 +2936,117 @@ svg .kys-hit:focus-visible {
     inset 0 1px 0 var(--key-hi),
     0 1px 0 var(--key-edge);
 }
+/* A step's states, each a mark as well as a colour (the `SeqParts` board). Off is sunk, its lamp a ring; on stands up,
+   its lamp lit; the one playing is lit whole, with a pointer over it. */
+.kys-seq-key:not([data-plays], [data-here]) {
+  background: var(--key-off);
+  box-shadow:
+    inset 0 1px 3px var(--well-inset),
+    inset 0 0 0 1px var(--key-off-edge);
+}
+.kys-seq-key-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 4px;
+}
 .kys-seq-key-led {
-  width: 55%;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--led-off);
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--led-ring);
 }
 .kys-seq-key[data-plays] .kys-seq-key-led {
   background: var(--led-on);
   box-shadow: 0 0 6px 1px var(--led-glow);
 }
-.kys-seq-key[data-muted] .kys-seq-key-led {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--led-muted);
-}
 .kys-seq-key[data-plays] {
   color: var(--key-ink-on);
 }
 .kys-seq-key[data-here] {
-  background: linear-gradient(var(--key-here-top), var(--key-here-bot));
-  box-shadow:
-    0 0 0 1px var(--key-here-ring),
-    0 0 14px var(--key-here-glow);
+  --key-num: var(--key-here-ink);
+  --key-mark: var(--key-here-ink);
+  color: var(--key-here-ink);
+  background: var(--key-here);
+  transition: none;
+  box-shadow: 0 0 14px var(--key-here-glow);
+}
+.kys-seq-key[data-here] .kys-seq-key-led {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--key-here-ink);
+}
+.kys-seq-key[data-here][data-plays] .kys-seq-key-led {
+  background: var(--key-here-ink);
+}
+.kys-seq-key-now {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  translate: -50% 0;
+  border: 5px solid transparent;
+  border-top-color: var(--led-on);
+  border-bottom-width: 0;
 }
 .kys-seq-key[aria-current] {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: 1px;
 }
 .kys-seq-key-num {
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1;
   color: var(--key-num);
 }
 .kys-seq-key-note {
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 11.5px;
+  font-family: var(--kys-face-value);
+  font-size: 13px;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
 }
 .kys-seq-key-note sup {
   margin-left: 1px;
-  font-size: 8.5px;
-  color: var(--kys-accent);
+  font-size: 12px;
+  color: var(--key-mark);
 }
+.kys-seq-key-note [data-mark='slide'] {
+  margin-left: 1px;
+  color: var(--key-mark);
+}
+/* Each mark is whole or not there: one with no room on a very narrow key wraps out of the line. */
 .kys-seq-key-marks {
   display: flex;
-  gap: 2px;
-  min-height: 9px;
-  font-size: 8.5px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  max-width: 100%;
+  height: 12px;
+  font-family: var(--kys-face-value);
+  font-size: 12px;
   line-height: 1;
+  letter-spacing: -0.05em;
   color: var(--key-mark);
   white-space: nowrap;
   overflow: hidden;
+}
+/* On the narrowest keys the first stands for the rest, with a + after it. */
+@media (min-width: 701px) and (max-width: 860px), (min-width: 1024px) and (max-width: 1180px) {
+  .kys-seq-key-marks[data-tight] > :not(:first-child) {
+    display: none;
+  }
+  .kys-seq-key-marks[data-tight]::after {
+    content: '+';
+  }
+}
+.kys-seq-key-accent {
+  position: absolute;
+  right: 6px;
+  bottom: 1.5px;
+  left: 6px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--key-mark);
 }
 
 /* Mod lanes (t-82): a row of cells under the keys, on the same grid, each a bar to the value it sets. */
@@ -3402,7 +3087,7 @@ svg .kys-hit:focus-visible {
   margin-left: 1px;
 }
 .kys-seq-lane-tab-x:hover {
-  background: rgb(var(--lcd-tint) / 0.24);
+  background: color-mix(in srgb, var(--lcd-ink) 24%, transparent);
 }
 .kys-seq-lane-tab-name {
   overflow: hidden;
@@ -3424,7 +3109,7 @@ svg .kys-hit:focus-visible {
   gap: 4px;
   height: 44px;
   min-width: 50px;
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -3441,8 +3126,8 @@ svg .kys-hit:focus-visible {
   flex: 1 1 140px;
   min-width: 0;
   overflow: hidden;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 11px;
+  font-family: var(--kys-face-value);
+  font-size: 12px;
   color: var(--kys-muted);
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -3490,21 +3175,30 @@ svg .kys-hit:focus-visible {
   box-shadow: 0 0 0 1px var(--lane-here);
 }
 .kys-seq-lane-cell:focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: 1px;
 }
+/* A value is a line in the module's colour at its height, over a faint fill down to the foot. */
 .kys-seq-lane-bar {
   width: 100%;
+  border-top: 3px solid var(--lane-tone);
   border-radius: 2px 2px 0 0;
-  background: linear-gradient(var(--lane-bar-top), var(--lane-bar-bot));
-  box-shadow: 0 0 6px var(--lane-bar-glow);
+  background: color-mix(in srgb, var(--lane-tone) 24%, transparent);
+}
+/* The module's colour on the lane's tab. */
+.kys-seq-lane-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lane-tone);
 }
 .kys-seq-lane-rest {
   position: absolute;
   left: 2px;
   right: 2px;
   height: 0;
-  border-top: 1px dashed var(--lane-rest);
+  border-top: 1px dashed color-mix(in srgb, var(--lane-tone) 65%, transparent);
   pointer-events: none;
 }
 @media (pointer: coarse) {
@@ -3533,8 +3227,8 @@ svg .kys-hit:focus-visible {
 }
 .kys-seq-tool-label {
   padding: 0 3px 0 4px;
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
-  font-size: 10px;
+  font-family: var(--kys-face-print);
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -3665,10 +3359,10 @@ svg .kys-hit:focus-visible {
   padding: 5px 10px;
   border-radius: 6px;
   background: var(--lcd);
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--kys-face-value);
 }
 .kys-seq-lib-label {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -3682,7 +3376,7 @@ svg .kys-hit:focus-visible {
   white-space: nowrap;
 }
 .kys-seq-lib-edited {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--lcd-dim);
 }
 .kys-seq-lib-signin {
@@ -3755,42 +3449,15 @@ svg .kys-hit:focus-visible {
   gap: 8px;
   max-width: 420px;
 }
+/* The shared rows (`ui/list.tsx`), as many across as there is room for. */
 .kys-seq-lib-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 4px;
-  max-height: 220px;
-  margin: 0;
-  padding: 0;
+  max-height: 260px;
   overflow-y: auto;
-  list-style: none;
 }
-.kys-seq-lib-item {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
-  width: 100%;
-  padding: 6px 10px;
-  border-radius: 6px;
-  text-align: left;
-  background: rgb(var(--kys-wash, 255 255 255) / 0.04);
-}
-.kys-seq-lib-item:hover,
-.kys-seq-lib-item:focus-visible {
-  background: rgb(var(--kys-wash, 255 255 255) / 0.09);
-}
-.kys-seq-lib-item[aria-current='true'] {
-  box-shadow: inset 0 0 0 1px var(--lcd-ink);
-}
-.kys-seq-lib-item-name {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--kys-text);
-}
-.kys-seq-lib-item-meta {
-  font-size: 11px;
-  color: var(--kys-faint);
+.kys-seq-lib-list .kys-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  column-gap: 14px;
 }
 
 /* The pattern picker (f-pattern-library t-123): a sound's patterns, each with its credit under it. */
@@ -3808,38 +3475,18 @@ svg .kys-hit:focus-visible {
 /* Under "Suits this sound": what the patch sounds like, and the parts that suit it. */
 .kys-seq-pat-note {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--kys-muted);
 }
-.kys-seq-lib-list.is-patterns {
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 6px;
-  max-height: 260px;
-}
-.kys-seq-pat {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.kys-seq-pat-default {
-  margin-left: 6px;
-  padding: 1px 5px;
-  border-radius: 4px;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--lcd-ink);
-  background: var(--lcd);
+.kys-seq-lib-list.is-patterns .kys-list {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 }
 .kys-seq-pat-credit {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px 6px;
-  margin: 0;
-  padding: 0 10px 4px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--kys-muted);
 }
 .kys-seq-pat-link {
@@ -3851,7 +3498,7 @@ svg .kys-hit:focus-visible {
   padding: 0 5px;
   border-radius: 4px;
   border: 1px solid rgb(var(--kys-wash, 255 255 255) / 0.16);
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--kys-faint);
 }
 
@@ -3929,8 +3576,8 @@ svg .kys-hit:focus-visible {
   min-width: 24px;
   padding: 0 8px;
   border-radius: 999px;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 11.5px;
+  font-family: var(--kys-face-value);
+  font-size: 12px;
   font-weight: 600;
   color: var(--kys-muted);
   box-shadow: inset 0 0 0 1px rgb(var(--kys-wash, 255 255 255) / 0.12);
@@ -3939,9 +3586,9 @@ svg .kys-hit:focus-visible {
   color: var(--kys-text);
 }
 .kys-seq-chip.is-on {
-  color: var(--kys-accent);
-  background: rgb(246 166 58 / 0.1);
-  box-shadow: inset 0 0 0 1px rgb(246 166 58 / 0.55);
+  color: var(--kys-accent-text);
+  background: color-mix(in srgb, var(--kys-accent) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kys-accent) 55%, transparent);
 }
 .kys-seq-chip-add,
 .kys-seq-chip-remove {
@@ -4030,6 +3677,520 @@ svg .kys-hit:focus-visible {
   .kys-cell-select,
   .kys-seq-menu-caret {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+ * The module in its rack, in the Play deck's tray (`f-sequencer-tray` t-459)
+ * ==========================================================================
+ * Low and wide, so the panel shows over it: the patterns' tools and what plays
+ * along on the faceplate, one line of readouts, then the steps, the lanes and
+ * the tools beside the inspector, and the keys on the last line. Every row here
+ * is a row off the panel: 260 px in all, 295 with a lane open.
+ */
+@media (min-width: 1024px) {
+  .kys-deck-tray .kys-rack {
+    margin: 4px 10px;
+  }
+  .kys-rack .kys-seq[data-rack] {
+    gap: 4px;
+    padding: 0 0 5px;
+  }
+  .kys-seq[data-rack] > :not(.kys-rack-plate) {
+    margin-inline: 10px;
+  }
+
+  /* -- The faceplate ------------------------------------------------------- */
+  .kys-seq[data-rack] .kys-rack-plate {
+    gap: 8px;
+    height: 30px;
+    padding: 0 8px 0 12px;
+    margin-bottom: 1px;
+  }
+  .kys-seq[data-rack] .kys-rack-name {
+    letter-spacing: 0.14em;
+  }
+  .kys-seq[data-rack] .kys-rack-groove {
+    min-width: 8px;
+  }
+  .kys-seq[data-rack] .kys-rack-run {
+    letter-spacing: 0.1em;
+  }
+  .kys-seq[data-rack] .kys-rack-plate > :not(.kys-rack-vents, .kys-rack-groove) {
+    flex: none;
+  }
+  .kys-seq[data-rack] .kys-rack-vents {
+    flex: 0 1 46px;
+    min-width: 0;
+  }
+  /* Ride the wheel takes the unit's name and vents their room. */
+  .kys-seq[data-rack]
+    .kys-rack-plate:has(.kys-seq-transport > :nth-child(3))
+    :is(.kys-rack-name, .kys-rack-vents) {
+    display: none;
+  }
+  .kys-seq[data-rack] .kys-seq-transport,
+  .kys-seq[data-rack] .kys-seq-lib-row,
+  .kys-seq[data-rack] .kys-seq-backing {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 4px;
+  }
+  .kys-seq[data-rack] .kys-seq-backing {
+    margin-left: 4px;
+    padding-left: 8px;
+  }
+  .kys-seq[data-rack] .kys-seq-backing-label {
+    display: none;
+  }
+  .kys-seq[data-rack] .kys-rack-plate :is(.kys-seq-toggle, .kys-seq-tool) {
+    flex-direction: row;
+    gap: 6px;
+    height: 24px;
+    min-width: 26px;
+    padding: 0 8px;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+  }
+  .kys-seq[data-rack] .kys-rack-plate .kys-seq-tool {
+    padding: 0 5px;
+  }
+  /* The patterns' tools are their icons here, named by their tips, but for those that open a list. */
+  .kys-seq[data-rack] .kys-rack-plate .kys-seq-tool:not([aria-expanded]) .kys-seq-tool-text {
+    display: none;
+  }
+  /* A readout on one line, its name beside its value, as low as the plate. */
+  .kys-seq[data-rack] .kys-rack-plate .kys-cell-select {
+    flex-direction: row;
+    align-items: center;
+    gap: 7px;
+    height: 24px;
+    min-width: 0;
+    padding: 0 20px 0 8px;
+  }
+  .kys-seq[data-rack] .kys-rack-plate .kys-cell-select::after {
+    right: 7px;
+    bottom: 6px;
+  }
+  .kys-seq[data-rack] .kys-rack-plate .kys-cell-value {
+    max-width: 130px;
+    overflow: hidden;
+    font-size: 13px;
+    text-overflow: ellipsis;
+  }
+
+  /* -- The readouts -------------------------------------------------------- */
+  .kys-seq[data-rack] .kys-seq-head {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .kys-seq[data-rack] .kys-seq-head > :is(.kys-patpick, .kys-seq-lib-name) {
+    display: flex;
+    flex: 1 1 170px;
+    max-width: 340px;
+  }
+  .kys-seq[data-rack] :is(.kys-patpick-btn, .kys-seq-lib-name) {
+    width: 100%;
+    align-items: center;
+    box-shadow:
+      inset 0 1px 3px var(--lcd-inset),
+      inset 0 0 0 1px color-mix(in srgb, var(--lcd-ink) 7%, transparent);
+  }
+  .kys-seq[data-rack] .kys-patpick-btn {
+    position: relative;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    align-content: center;
+    height: 38px;
+    padding: 1px 28px 1px 10px;
+  }
+  .kys-seq[data-rack] .kys-patpick-btn .kys-seq-lib-label {
+    flex: 0 0 100%;
+    font-family: var(--kys-face-print);
+    line-height: 1;
+    letter-spacing: 0.12em;
+  }
+  .kys-seq[data-rack] .kys-patpick-btn .kys-patpick-caret {
+    position: absolute;
+    right: 9px;
+    bottom: 5px;
+  }
+  .kys-seq[data-rack] :is(.kys-cell-hit, .kys-cell-select, .kys-cell-part) {
+    height: 38px;
+    padding-top: 1px;
+  }
+  .kys-seq[data-rack] .kys-seq-head .kys-cell-select {
+    min-width: 0;
+  }
+  .kys-seq[data-rack] .kys-cell-part {
+    gap: 1px;
+    padding-bottom: 3px;
+  }
+  .kys-seq[data-rack] .kys-seq-pages {
+    align-self: auto;
+  }
+
+  /* -- The steps, the lanes and the tools, beside the step chosen ----------- */
+  .kys-seq[data-rack] .kys-seq-body {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 420px);
+    gap: 8px;
+  }
+  .kys-seq[data-rack] .kys-seq-main {
+    gap: 4px;
+    /* Not a size container: its lists stand `fixed`, and one would be what they are fixed to. */
+    container: none;
+  }
+  .kys-seq[data-rack] .kys-seq-keys {
+    gap: 5px;
+    padding: 5px 6px 7px;
+    border-radius: 8px;
+  }
+  .kys-seq[data-rack] .kys-seq-key {
+    height: 48px;
+    padding: 4px 2px 6px;
+  }
+  .kys-seq[data-rack] .kys-seq-lanes {
+    gap: 4px;
+  }
+  .kys-seq[data-rack] .kys-seq-lane-head {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .kys-seq[data-rack] .kys-seq-lane-cells {
+    margin-top: 3px;
+    padding: 3px 6px;
+  }
+  .kys-seq[data-rack] .kys-seq-lane-cell {
+    height: 28px;
+  }
+  /* The chosen step's column: what the panel's ring reads. */
+  .kys-seq[data-rack] .kys-seq-lane-cell[data-chosen] {
+    box-shadow: inset 0 0 0 1.5px var(--kys-guide-text);
+  }
+  /* The open lane wears the ring its control does on the panel. */
+  .kys-seq[data-rack] .kys-seq-lane-tab.is-on:not([data-missing]) .kys-seq-lane-dot {
+    margin-inline: 2px 3px;
+    outline: 2px solid var(--kys-guide-text);
+    outline-offset: 1px;
+  }
+  .kys-seq[data-rack] .kys-seq-lane-tab {
+    max-width: 24ch;
+  }
+  /* The lanes' row and the tools: readouts and caps on one line, their names beside them. */
+  .kys-seq[data-rack]
+    .kys-seq-main
+    :is(.kys-cell-select, .kys-cell-part, .kys-seq-lane-all, .kys-seq-tool, .kys-cell-hit) {
+    flex-direction: row;
+    align-items: center;
+    height: 28px;
+    min-width: 0;
+    padding-block: 0;
+  }
+  .kys-seq[data-rack] .kys-seq-main .kys-cell-select {
+    gap: 8px;
+  }
+  .kys-seq[data-rack] .kys-seq-main .kys-cell-select::after {
+    bottom: 8px;
+  }
+  .kys-seq[data-rack] .kys-seq-main .kys-seq-tool {
+    min-width: 28px;
+  }
+  .kys-seq[data-rack] .kys-seq-main .kys-cell-part {
+    gap: 8px;
+  }
+  .kys-seq[data-rack] .kys-seq-main .kys-seq-part {
+    height: 20px;
+  }
+  .kys-seq[data-rack] .kys-seq-main .kys-seq-lane-all {
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  .kys-seq[data-rack] .kys-seq-inspect {
+    display: grid;
+    align-self: stretch;
+    align-content: space-between;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 5px 8px;
+    padding: 6px 8px;
+    border-radius: 8px;
+  }
+  .kys-seq[data-rack] .kys-seq-inspect-head {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .kys-seq[data-rack] .kys-seq-inspect-head h3 {
+    white-space: nowrap;
+  }
+  .kys-seq[data-rack] .kys-seq-notes {
+    display: contents;
+  }
+  /* A chord's notes past the room scroll sideways. */
+  .kys-seq[data-rack] .kys-seq-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .kys-seq[data-rack] .kys-seq-chip {
+    flex: none;
+    padding: 0 7px;
+  }
+  .kys-seq[data-rack] :is(.kys-seq-note, .kys-seq-rest, .kys-seq-inspect-row) {
+    grid-column: 1 / -1;
+    gap: 5px;
+    min-height: 38px;
+  }
+
+  /* -- The keys, and MIDI --------------------------------------------------- */
+  .kys-seq[data-rack] .kys-seq-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 10px;
+    padding-top: 5px;
+  }
+  .kys-seq[data-rack] .kys-seq-foot .kys-seq-keys-row {
+    flex-wrap: nowrap;
+    align-content: center;
+    gap: 5px;
+  }
+  .kys-seq[data-rack] .kys-seq-midi {
+    display: flex;
+    gap: 5px;
+    margin-left: auto;
+  }
+  .kys-seq[data-rack] .kys-seq-foot :is(.kys-seq-toggle, .kys-seq-tool) {
+    height: 30px;
+    white-space: nowrap;
+  }
+  .kys-seq[data-rack] .kys-seq-keys-hint {
+    display: -webkit-box;
+    flex: 1 1 0;
+    max-width: 420px;
+    overflow: hidden;
+    line-height: 1.2;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .kys-seq[data-rack] .kys-seq-foot .kys-seq-keys-hint {
+    flex: none;
+    max-width: 200px;
+  }
+  .kys-deck-strip {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: 8px;
+    min-width: 620px;
+  }
+  .kys-deck-strip-octave {
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+  .kys-deck-strip-octave .kys-deck-value {
+    min-width: 24px;
+    text-align: center;
+  }
+  .kys-deck-strip .kys-deck-keys {
+    height: 38px;
+  }
+  .kys-deck-strip .kys-deck-white {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    padding-bottom: 3px;
+    line-height: 1;
+  }
+  .kys-deck-strip .kys-deck-black {
+    height: 56%;
+    padding-bottom: 4px;
+    line-height: 1;
+  }
+  /* A wheel on its side, turned with everything on it: its name, then the wheel, up to the right. */
+  .kys-deck-strip .kys-deck-wheels {
+    flex: none;
+    flex-direction: row;
+    gap: 8px;
+    padding: 0;
+  }
+  .kys-deck-strip .kys-deck-wheels > div {
+    gap: 10px;
+  }
+  .kys-deck-strip .kys-wheel {
+    position: relative;
+    flex-direction: row-reverse;
+    gap: 6px;
+    height: 28px;
+  }
+  .kys-deck-strip .kys-wheel::before {
+    content: '';
+    width: 76px;
+  }
+  .kys-deck-strip .kys-wheel [role='slider'] {
+    position: absolute;
+    top: -24px;
+    right: 25px;
+    width: 26px;
+    height: 76px;
+    border-radius: 6px;
+    rotate: 90deg;
+  }
+  .kys-deck-strip .kys-wheel .kys-wheel-handle {
+    height: 16px;
+  }
+
+  /* -- What opens from it stands over the panel and the rack ----------------- */
+  .kys-seq[data-rack] :is(.kys-seq-list, .kys-seq-menu, .kys-patpick-pop, .kys-seq-lib-pop) {
+    position: fixed;
+    top: var(--pop-top, auto);
+    right: var(--pop-right, auto);
+    bottom: var(--pop-bottom, auto);
+    left: var(--pop-left, auto);
+  }
+  .kys-seq[data-rack] .kys-seq-list {
+    min-width: var(--pop-w, 0);
+    max-height: min(280px, var(--pop-max, 280px));
+  }
+  .kys-seq[data-rack] .kys-seq-lib-pop .kys-seq-lib-browser {
+    max-width: none;
+  }
+  .kys-seq[data-rack] .kys-seq-lib-pop[data-shown] {
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(620px, calc(100vw - 32px));
+    max-height: min(420px, var(--pop-max, 420px));
+    padding: 12px;
+    overflow-y: auto;
+    border: 1px solid var(--kys-line);
+    border-radius: 12px;
+    background: var(--kys-surface);
+    box-shadow: var(--kys-float);
+  }
+}
+/* Where there is a pointer to show a tip and the steps' column is narrow, the tools are their icons. */
+@media (min-width: 1024px) and (max-width: 1439px) and (hover: hover) {
+  .kys-seq[data-rack] .kys-seq-main .kys-seq-tool-text,
+  .kys-seq[data-rack] .kys-rack-plate .kys-seq-tool .kys-seq-tool-text {
+    display: none;
+  }
+  .kys-seq[data-rack] :is(.kys-rack-name, .kys-rack-vents) {
+    display: none;
+  }
+  .kys-seq[data-rack] :is(.kys-cell-hit, .kys-cell-select, .kys-cell-part) {
+    padding-inline: 8px;
+  }
+  .kys-seq[data-rack] :is(.kys-cell-select) {
+    padding-right: 18px;
+  }
+  .kys-seq[data-rack] .kys-cell-meter {
+    inset-inline: 8px;
+  }
+  .kys-seq[data-rack] .kys-cell-label {
+    letter-spacing: 0.06em;
+  }
+  .kys-seq[data-rack] .kys-seq-body {
+    grid-template-columns: minmax(0, 1fr) 356px;
+  }
+  .kys-seq[data-rack] .kys-seq-inspect-part {
+    display: none;
+  }
+  /* Two octaves and the C over them, wide enough to press: the arrows beside them reach the rest. */
+  .kys-deck-strip {
+    min-width: 560px;
+  }
+  .kys-deck-strip .kys-deck-keys > :nth-child(n + 16),
+  .kys-deck-strip .kys-deck-keys > :nth-child(15) .kys-deck-black {
+    display: none;
+  }
+  .kys-deck-strip .kys-wheel::before {
+    width: 60px;
+  }
+  .kys-deck-strip .kys-wheel [role='slider'] {
+    top: -16px;
+    right: 17px;
+    height: 60px;
+  }
+  .kys-seq[data-rack] .kys-seq-inspect-toggles .kys-seq-toggle {
+    gap: 5px;
+    padding: 0 6px;
+  }
+}
+/* The narrowest frame: the plate's print gives its controls the room. */
+@media (min-width: 1024px) and (max-width: 1180px) and (hover: hover) {
+  .kys-seq[data-rack]
+    .kys-rack-plate:has(.kys-seq-transport > :nth-child(3))
+    :is(.kys-rack-model, .kys-rack-groove),
+  .kys-seq[data-rack] .kys-rack-run-word {
+    display: none;
+  }
+  .kys-seq[data-rack] .kys-rack-plate :is(.kys-seq-toggle, .kys-seq-tool) {
+    gap: 5px;
+    padding-inline: 5px;
+  }
+  .kys-seq[data-rack] .kys-rack-plate .kys-cell-value {
+    max-width: 84px;
+  }
+  .kys-seq[data-rack] .kys-rack-help {
+    margin-left: auto;
+  }
+}
+/* A finger keeps the words and the size of what it presses: the plate and the rows wrap. */
+@media (min-width: 1024px) and (pointer: coarse) {
+  .kys-seq[data-rack] .kys-rack-plate {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 44px;
+  }
+  .kys-seq[data-rack] .kys-rack-plate :is(.kys-seq-toggle, .kys-seq-tool, .kys-cell-select),
+  .kys-seq[data-rack]
+    .kys-seq-main
+    :is(.kys-cell-select, .kys-cell-part, .kys-seq-lane-all, .kys-seq-tool, .kys-cell-hit),
+  .kys-seq[data-rack] .kys-seq-foot :is(.kys-seq-toggle, .kys-seq-tool) {
+    height: 44px;
+    min-width: 44px;
+  }
+  .kys-seq[data-rack] .kys-seq-key {
+    height: 60px;
+  }
+  .kys-seq[data-rack] .kys-seq-lane-cell {
+    height: 44px;
+  }
+  .kys-seq[data-rack] .kys-seq-main .kys-seq-part {
+    height: 36px;
+  }
+  /* The plate's print gives its controls the room, and what shuts the module stays on its first line. */
+  .kys-seq[data-rack] :is(.kys-rack-name, .kys-rack-vents, .kys-rack-run-word) {
+    display: none;
+  }
+  .kys-seq[data-rack] .kys-rack-plate > :is(.kys-seq-transport, .kys-seq-lib-strip) {
+    order: 1;
+  }
+  .kys-seq[data-rack] .kys-rack-power {
+    min-width: 44px;
+    height: 44px;
+  }
+  .kys-seq[data-rack] .kys-seq-head :is(.kys-cell-hit, .kys-cell-select, .kys-patpick-btn) {
+    height: 44px;
+  }
+  .kys-seq[data-rack] .kys-seq-head .kys-cell-part {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding-block: 0;
+  }
+  .kys-seq[data-rack] .kys-seq-inspect {
+    align-content: start;
+  }
+  .kys-deck-strip .kys-deck-keys {
+    height: 64px;
   }
 }
 
@@ -4124,76 +4285,54 @@ svg .kys-hit:focus-visible {
   pointer-events: none;
 }
 /*
- * The back of the panel (t-146): the faceplate in its silkscreen ink, as the rails are, so it is the panel's colours in
- * Hardware and ink on paper in Outline. `--rail-face` / `--rail-print` come from the page. A faint grid, as a manual's
- * figure is drawn on.
+ * The back of the panel (t-146, as the `Signal` board since t-462): the faceplate in its silkscreen ink, as the rails
+ * are, so it is the panel's colours in Hardware and ink on paper in Outline. `--rail-face` / `--rail-print` come from the
+ * page, and what is drawn on it takes the faceplate's own roles (`faceRoles()`), so a module's colour stands off it.
  */
 .kys-routing {
   --rt-face: var(--rail-face, #16181e);
   --rt-ink: var(--rail-print, #ece9e2);
-  --rt-dim: color-mix(in srgb, var(--rt-ink) 55%, var(--rt-face));
-  --rt-faint: color-mix(in srgb, var(--rt-ink) 8%, transparent);
   display: flex;
   flex-direction: column;
-  gap: 6px;
   margin-inline: auto;
-  padding: 10px 12px 10px;
   color: var(--rt-ink);
   background-color: var(--rt-face);
-  background-image:
-    linear-gradient(var(--rt-faint) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rt-faint) 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: -1px -1px;
   box-shadow:
     inset 0 1px 0 rgb(0 0 0 / 0.3),
     inset 0 -1px 0 rgb(0 0 0 / 0.3);
 }
-.kys-routing-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding-inline: 4px;
-  font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
-  font-size: 9px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--rt-dim);
-}
-/* On a narrow screen the diagram keeps a readable size and scrolls sideways in its own scroller. */
-/* `--routing-covered` is what the tutor's drawer covers of it, while both are open. */
+/* Drawn at its own size, so its print is as big as it says, and laid out for the room there is. What does not fit
+   scrolls here, with the key still in view under it. */
 .kys-routing-scroll {
+  display: flex;
   min-width: 0;
-  margin-right: var(--routing-covered, 0px);
-  overflow-x: auto;
+  overflow: auto;
 }
-/* Never drawn bigger than its own size (a small routing is not blown up), nor, on a narrow screen, smaller than a
-   readable 900px. */
 .kys-routing-svg {
   display: block;
-  width: 100%;
-  min-width: min(900px, var(--routing-w));
-  max-width: var(--routing-w);
-  height: auto;
-  margin-inline: auto;
+  flex: none;
+  margin: auto;
   overflow: visible;
 }
 
-/* A block: a square box in ink, its symbol and designator in a cell at the left, its name in the silkscreen face. The
-   module's colour is the lamp, and the glow `--a` (0..1, written each frame) of the signal going through it now. */
+/* A block: a box in ink, its sign in a cell at the left, its name and what it is set to, and a lamp in its module's
+   colour. The glow `--a` (0..1, written each frame) is the signal going through it now. */
 .kys-route-block {
   --a: 0;
+  --rt-tone: color-mix(in srgb, currentColor var(--kys-module-mix, 100%), var(--rt-ink));
+  cursor: pointer;
+  outline: none;
 }
 .kys-route-box {
   fill: color-mix(in srgb, currentColor calc(var(--a) * 26%), var(--rt-face));
   stroke: var(--rt-ink);
-  stroke-width: 1.3;
+  stroke-width: 1.2;
 }
 /* The glow round a live block: a soft ring whose opacity follows `--a`. Opacity, not an animated filter, so a frame's
    change repaints a stroke rather than re-rasterising a blur. */
 .kys-route-halo {
   fill: none;
-  stroke: currentColor;
+  stroke: var(--rt-tone);
   stroke-width: 5;
   stroke-opacity: 0.35;
   opacity: 0;
@@ -4203,81 +4342,119 @@ svg .kys-hit:focus-visible {
 }
 .kys-route-rule {
   stroke: var(--rt-ink);
-  stroke-width: 0.8;
-  opacity: 0.6;
+  stroke-width: 1;
+  opacity: 0.75;
 }
+/* The shared signs are drawn in the colour of what holds them. */
 .kys-route-glyph {
+  color: var(--rt-ink);
   fill: none;
-  stroke: var(--rt-ink);
-  stroke-width: 1.4;
+  stroke: currentColor;
+  stroke-width: 2;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-.kys-route-glyph .is-solid {
-  fill: var(--rt-ink);
-  stroke: none;
-}
-.kys-route-tag {
-  fill: var(--rt-dim);
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 7.5px;
-  letter-spacing: 0.06em;
+.kys-route-glyph .is-heavy {
+  stroke-width: 4;
+  stroke-linecap: butt;
 }
 .kys-route-name {
   fill: var(--rt-ink);
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
 }
+.kys-route-value {
+  fill: var(--kys-muted, var(--rt-ink));
+  font-family: var(--kys-face-value);
+  font-size: 12px;
+}
+/* Lit in the module's own colour in a dark seat, as the marks on a faceplate are, so it is seen on any of them. */
 .kys-route-lamp {
-  fill: color-mix(in srgb, currentColor calc(25% + var(--a) * 75%), var(--rt-face));
-  stroke: color-mix(in srgb, var(--rt-ink) 45%, transparent);
-  stroke-width: 0.6;
+  stroke: var(--kys-mark-ink);
+  stroke-width: 2.6;
+  paint-order: stroke;
 }
-.kys-route-block:not(.is-live) {
-  opacity: 0.32;
-}
+/* Not used: there, but quiet. Its words are still words, so they keep the contrast of the face's quiet text. */
 .kys-route-block:not(.is-live) .kys-route-box {
+  stroke: var(--kys-edge, var(--rt-ink));
   stroke-dasharray: 3 3;
 }
+.kys-route-block:not(.is-live) .kys-route-rule {
+  stroke: var(--kys-edge, var(--rt-ink));
+  stroke-dasharray: 3 3;
+  opacity: 1;
+}
+.kys-route-block:not(.is-live) :is(.kys-route-glyph, .kys-route-name) {
+  color: var(--kys-muted, var(--rt-ink));
+  fill: var(--kys-muted, var(--rt-ink));
+}
+.kys-route-block:not(.is-live) .kys-route-glyph {
+  fill: none;
+}
+/* A block is a button for its card (t-143): a pointer over it, and a ring while it has the keyboard or its card is
+   open. */
+.kys-route-block:is(:focus-visible, [aria-expanded='true']) .kys-route-halo {
+  opacity: 1;
+  stroke: var(--rt-ink);
+  stroke-opacity: 0.75;
+  stroke-width: 2.5;
+}
 
-/* The synth's own routes: fine ink lines with arrowheads. Audio heavier, control voltage light, gate dotted. */
+/* The synth's own routes, told apart by how they are drawn as well as by colour: audio thick, in the colour of what
+   makes the sound; control thin and in ink; gate dotted; what the patch does not use thin, faint and dashed. */
 .kys-route-edge {
   --a: 0;
+  --rt-tone: color-mix(in srgb, currentColor var(--kys-module-mix, 100%), var(--rt-ink));
 }
-.kys-route-edge path {
+.kys-route-edge .kys-route-line,
+.kys-route-edge .kys-route-flow,
+.kys-route-edge .kys-route-casing {
   fill: none;
-  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .kys-route-edge .kys-route-line {
   stroke: var(--rt-ink);
+  stroke-width: 1.4;
 }
 .kys-route-arrow {
   fill: var(--rt-ink);
 }
-.kys-route-edge:not(.is-live) {
-  opacity: 0.18;
-}
 .kys-route-edge.is-audio .kys-route-line {
-  stroke-width: 1.9;
+  stroke: var(--rt-tone);
+  stroke-width: 3.6;
 }
-.kys-route-edge.is-cv .kys-route-line {
-  stroke-width: 0.9;
+.kys-route-edge.is-audio .kys-route-arrow {
+  fill: var(--rt-tone);
 }
 .kys-route-edge.is-gate .kys-route-line {
-  stroke-width: 1.1;
-  stroke-dasharray: 1 3.5;
+  stroke-width: 2.4;
+  stroke-dasharray: 0.1 5;
+  stroke-linecap: round;
 }
-/* The signal running along a lit line, in its direction and its source's colour, as bright as what is going
-   through it now: nothing while it is quiet. */
+.kys-route-edge:not(.is-live, .is-cable) .kys-route-line {
+  stroke: var(--kys-edge, var(--rt-ink));
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+  stroke-linecap: butt;
+  opacity: 0.7;
+}
+.kys-route-edge:not(.is-live, .is-cable) .kys-route-arrow {
+  fill: var(--kys-edge, var(--rt-ink));
+  opacity: 0.7;
+}
+/* The signal running along a lit line, in its direction, as bright as what is going through it now: nothing while it is
+   quiet. In its source's colour along a control line; along a sound's own colour, in ink. */
 .kys-route-flow {
-  stroke: currentColor;
-  stroke-width: 2.6;
+  stroke: var(--rt-tone);
+  stroke-width: 2.8;
   stroke-dasharray: 4 14;
   opacity: var(--a);
   animation: kys-route-flow 900ms linear infinite;
+}
+.kys-route-edge.is-audio .kys-route-flow {
+  stroke: var(--rt-ink);
+  stroke-width: 1.6;
 }
 @keyframes kys-route-flow {
   to {
@@ -4285,11 +4462,14 @@ svg .kys-hit:focus-visible {
   }
 }
 /* Reduced motion: the line glows with the signal, without moving. */
+:root[data-less-movement] .kys-route-flow {
+  stroke-dasharray: none;
+  opacity: calc(var(--a) * 0.7);
+}
 @media (prefers-reduced-motion: reduce) {
   .kys-route-flow {
     animation: none;
     stroke-dasharray: none;
-    stroke-width: 2;
     opacity: calc(var(--a) * 0.7);
   }
 }
@@ -4320,36 +4500,127 @@ svg .kys-hit:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 4px 18px;
-  padding-inline: 4px;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 11px;
-  color: var(--rt-dim);
+  padding: 6px 16px 10px;
+  font-size: 13px;
+  color: var(--kys-muted, var(--rt-ink));
 }
 .kys-routing-key li {
   display: flex;
   align-items: center;
-  gap: 6px;
-}
-.kys-routing-key .kys-routing-note {
-  flex-basis: 100%;
+  gap: 8px;
 }
 
-/* A block is a button for its card (t-143): a pointer over it, and a ring in ink while it has the keyboard or its
-   card is open. */
-.kys-route-block {
-  cursor: pointer;
-  outline: none;
+/* A part of the synth by name, its sign in the part's colour (`ModuleName`). */
+.kys-module-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--kys-text);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
 }
-.kys-route-block:focus-visible .kys-route-halo,
-.kys-route-block[aria-expanded='true'] .kys-route-halo {
-  opacity: 1;
-  stroke: var(--rt-ink);
-  stroke-opacity: 0.55;
-  stroke-width: 2;
+.kys-module-sign {
+  display: inline-flex;
+  flex: none;
 }
-.kys-route-block:not(.is-live):is(:focus-visible, [aria-expanded='true']) {
-  opacity: 0.7;
+
+/* The big scope's: a ? by a heading, and a control that shapes the sound. */
+.kys-scope-help {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--kys-muted);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--kys-edge);
+}
+.kys-scope-help:hover {
+  color: var(--kys-text);
+}
+.kys-scope-help[aria-expanded='true'] {
+  background: var(--kys-raised);
+  color: var(--kys-text);
+}
+.kys-scope-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 3px 11px 3px 8px;
+  border-radius: 6px;
+  color: var(--kys-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  box-shadow: inset 0 0 0 1px var(--kys-line);
+}
+.kys-scope-chip:hover {
+  background: var(--kys-raised);
+  box-shadow: inset 0 0 0 1px var(--kys-edge);
+}
+
+/* The control card (`PlayerParts`): by the pointer over the panel, and the same head in the inspector. It takes no
+   pointer, so it is never in the way of what it is about. */
+.kys-ctl-card {
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  overflow: hidden;
+  padding: 15px 17px 16px;
+  border-radius: 10px;
+  background: var(--kys-surface);
+  color: var(--kys-text);
+  font-size: 14px;
+  line-height: 1.45;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 1px var(--kys-edge),
+    var(--kys-float);
+}
+.kys-ctl-head {
+  display: flex;
+  align-items: flex-start;
+  align-self: stretch;
+  gap: 13px;
+}
+.kys-ctl-said {
+  flex: 1;
+  min-width: 0;
+}
+.kys-ctl-name {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.kys-ctl-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  color: var(--kys-accent-text);
+  font-family: var(--kys-face-value);
+  font-size: 17px;
+  line-height: 1.3;
+}
+.kys-ctl-part {
+  flex: none;
+  max-width: 45%;
+  padding-top: 1px;
+}
+.kys-ctl-was {
+  color: var(--kys-accent-text);
+  font-family: var(--kys-face-value);
+  font-size: 13px;
 }
 
 /* The block's card, in the page's raised surface as the player's tips are, the block's colour on its lamp. */
@@ -4370,7 +4641,7 @@ svg .kys-hit:focus-visible {
 }
 .kys-routing-card:focus-visible {
   box-shadow:
-    0 0 0 2px var(--kys-accent),
+    0 0 0 2px var(--kys-mark),
     0 12px 32px -10px var(--kys-shadow);
 }
 .kys-routing-card-arrow {
@@ -4396,8 +4667,8 @@ svg .kys-hit:focus-visible {
   background: currentColor;
 }
 .kys-routing-card-tag {
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 10.5px;
+  font-family: var(--kys-face-value);
+  font-size: 12px;
   letter-spacing: 0.06em;
   color: var(--kys-muted);
 }
@@ -4407,7 +4678,7 @@ svg .kys-hit:focus-visible {
   color: var(--kys-text);
 }
 .kys-routing-card-state {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--kys-muted);
 }
 .kys-routing-card-state.is-live {
@@ -4435,7 +4706,7 @@ svg .kys-hit:focus-visible {
 }
 .kys-routing-card-sub {
   margin-top: 2px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -4463,12 +4734,12 @@ button.kys-routing-card-item:hover {
   border-color: var(--kys-muted);
 }
 button.kys-routing-card-item:focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: 1px;
 }
 .kys-routing-card-note {
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--kys-face-value);
+  font-size: 12px;
   font-weight: 400;
   color: var(--kys-muted);
 }
@@ -4490,7 +4761,7 @@ button.kys-routing-card-item:focus-visible {
 }
 .kys-routing-card-none,
 .kys-routing-card-hint {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--kys-muted);
 }
 
@@ -4596,10 +4867,10 @@ button.kys-routing-card-item:focus-visible {
     box-shadow 0.2s ease;
 }
 .kys-links:hover {
-  border-color: color-mix(in srgb, var(--kys-accent) 45%, var(--kys-line));
+  border-color: var(--kys-guide-rim);
 }
 .kys-links:has(.kys-links-bar[aria-expanded='true']) {
-  border-color: color-mix(in srgb, var(--kys-accent) 30%, var(--kys-line));
+  border-color: var(--kys-edge);
 }
 .kys-links-bar {
   display: flex;
@@ -4611,21 +4882,22 @@ button.kys-routing-card-item:focus-visible {
   text-align: left;
 }
 .kys-links-bar:focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: -2px;
 }
 .kys-links-name {
-  font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-family: var(--kys-face-mark);
+  font-size: 12px;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 .kys-links-kinds {
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
-  font-size: 12.5px;
+  font-family: var(--kys-face-heading);
+  font-stretch: 94%;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--kys-muted);
 }
@@ -4640,11 +4912,11 @@ button.kys-routing-card-item:focus-visible {
   box-shadow:
     inset 0 1px 3px rgb(0 0 0 / 0.8),
     0 0 0 1px color-mix(in srgb, var(--kys-line) 70%, transparent);
-  color: #ffb547;
-  font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
+  color: var(--kys-lamp);
+  font-family: var(--kys-face-mark);
   font-size: 13px;
   letter-spacing: 0.08em;
-  text-shadow: 0 0 8px rgb(255 166 58 / 0.55);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--kys-lamp) 55%, transparent);
   font-variant-numeric: tabular-nums;
 }
 .kys-links-chev {
@@ -4662,7 +4934,7 @@ button.kys-routing-card-item:focus-visible {
     color 0.2s ease;
 }
 .kys-links:hover .kys-links-chev {
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-links-bar[aria-expanded='true'] .kys-links-chev {
   transform: rotate(180deg);
@@ -4728,15 +5000,16 @@ button.kys-routing-card-item:focus-visible {
   align-items: center;
   gap: 6px;
   padding: 6px 12px 6px 14px;
-  border: 1px solid color-mix(in srgb, var(--kys-accent) 50%, var(--kys-line));
+  border: 1px solid var(--kys-edge);
   border-radius: 999px;
   background: var(--kys-raised);
   box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.4);
-  color: var(--kys-accent);
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
+  color: var(--kys-guide-text);
+  font-family: var(--kys-face-heading);
+  font-stretch: 94%;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   opacity: 0.8;
   transform: translate(-50%, 2px);
@@ -4779,15 +5052,15 @@ button.kys-routing-card-item:focus-visible {
 }
 .kys-link-screen.is-on {
   box-shadow:
-    0 0 0 1px color-mix(in srgb, #ffb547 55%, #000),
-    0 0 0 4px rgb(255 166 58 / 0.12),
+    0 0 0 1px color-mix(in srgb, var(--kys-lamp) 55%, #000),
+    0 0 0 4px color-mix(in srgb, var(--kys-lamp) 12%, transparent),
     0 14px 30px -14px rgb(0 0 0 / 0.6);
 }
 .kys-link-shot:hover .kys-link-screen,
 .kys-link-shot:focus-visible .kys-link-screen {
   transform: translateY(-2px);
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--kys-accent) 60%, #000),
+    0 0 0 1px var(--kys-guide-text),
     0 18px 32px -14px rgb(0 0 0 / 0.6);
 }
 .kys-link-shot {
@@ -4796,7 +5069,7 @@ button.kys-routing-card-item:focus-visible {
   border-radius: 10px;
 }
 .kys-link-shot:focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: 3px;
 }
 .kys-link-screen img {
@@ -4833,12 +5106,16 @@ button.kys-routing-card-item:focus-visible {
   height: 100%;
   place-items: center;
   background:
-    radial-gradient(80% 70% at 50% 40%, rgb(255 166 58 / 0.08), transparent 70%),
+    radial-gradient(
+      80% 70% at 50% 40%,
+      color-mix(in srgb, var(--kys-lamp) 8%, transparent),
+      transparent 70%
+    ),
     repeating-linear-gradient(0deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 3px);
-  color: #667083;
-  font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.24em;
+  color: var(--kys-faint);
+  font-family: var(--kys-face-mark);
+  font-size: 12px;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
@@ -4857,10 +5134,11 @@ button.kys-routing-card-item:focus-visible {
   box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
   backdrop-filter: blur(4px);
   color: #ece9e2;
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
-  font-size: 11px;
+  font-family: var(--kys-face-heading);
+  font-stretch: 94%;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 .kys-link-plate .kys-led {
@@ -4868,7 +5146,7 @@ button.kys-routing-card-item:focus-visible {
   height: 6px;
 }
 .kys-link-shot:hover .kys-link-plate .kys-led {
-  background: color-mix(in srgb, #ffb547 55%, #3a2a14);
+  background: color-mix(in srgb, var(--kys-lamp) 55%, var(--kys-lamp-off));
 }
 /* Where it plays, in the bottom corner, as a broadcast bug. */
 .kys-link-bug {
@@ -4880,9 +5158,9 @@ button.kys-routing-card-item:focus-visible {
   align-items: center;
   gap: 5px;
   color: rgb(236 233 226 / 0.72);
-  font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
-  font-size: 8.5px;
-  letter-spacing: 0.2em;
+  font-family: var(--kys-face-mark);
+  font-size: 12px;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
 }
@@ -4906,7 +5184,7 @@ button.kys-routing-card-item:focus-visible {
     0 0 0 5px rgb(0 0 0 / 0.35),
     inset 0 1px 0 rgb(255 255 255 / 0.12),
     0 6px 14px rgb(0 0 0 / 0.5);
-  color: #ffb547;
+  color: var(--kys-lamp);
   transition:
     background 0.25s ease,
     box-shadow 0.25s ease,
@@ -4916,11 +5194,11 @@ button.kys-routing-card-item:focus-visible {
 .kys-link-shot:hover .kys-link-play > span,
 .kys-link-shot:focus-visible .kys-link-play > span {
   transform: scale(1.08);
-  background: radial-gradient(circle at 40% 30%, #ffe2a8, #ffb547 45%, #e0861a);
-  color: #1b1204;
+  background: radial-gradient(circle at 40% 30%, #ffe2a8, var(--kys-lamp) 45%, #e0861a);
+  color: var(--kys-accent-ink);
   box-shadow:
     0 0 0 5px rgb(0 0 0 / 0.3),
-    0 0 22px 4px rgb(255 166 58 / 0.55),
+    0 0 22px 4px color-mix(in srgb, var(--kys-lamp) 55%, transparent),
     inset 0 1px 0 rgb(255 255 255 / 0.5);
 }
 
@@ -4932,7 +5210,7 @@ button.kys-routing-card-item:focus-visible {
 }
 .kys-link-shot:hover + .kys-link-title,
 a.kys-link-shot:hover .kys-link-title {
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-link-meta {
   display: flex;
@@ -4941,17 +5219,18 @@ a.kys-link-shot:hover .kys-link-title {
   gap: 4px 8px;
   margin-top: 6px;
   color: var(--kys-muted);
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
+  font-family: var(--kys-face-heading);
+  font-stretch: 94%;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 .kys-link-ours {
   padding: 1px 6px;
-  border: 1px solid var(--kys-accent);
+  border: 1px solid var(--kys-guide-text);
   border-radius: 4px;
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 .kys-link-out {
   display: inline-flex;
@@ -4961,7 +5240,7 @@ a.kys-link-shot:hover .kys-link-title {
   transition: color 0.2s ease;
 }
 .kys-link-out:hover {
-  color: var(--kys-accent);
+  color: var(--kys-guide-text);
 }
 /* On a patch's list, a link about the song or artist it is inspired by. */
 .kys-link-via {
@@ -4988,10 +5267,10 @@ a.kys-link-shot:hover .kys-link-title {
 }
 .kys-links-toggle-btn:hover,
 .kys-links-toggle-btn[aria-expanded='true'] {
-  border-color: color-mix(in srgb, var(--kys-accent) 45%, var(--kys-line));
+  border-color: var(--kys-guide-rim);
 }
 .kys-links-toggle-btn:focus-visible {
-  outline: 2px solid var(--kys-accent);
+  outline: 2px solid var(--kys-guide-text);
   outline-offset: 2px;
 }
 .kys-links-toggle-kinds {
@@ -5005,11 +5284,11 @@ a.kys-link-shot:hover .kys-link-title {
   border-radius: 4px;
   background: #0b0c0f;
   box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.8);
-  color: #ffb547;
-  font-family: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
-  font-size: 10.5px;
+  color: var(--kys-lamp);
+  font-family: var(--kys-face-mark);
+  font-size: 12px;
   letter-spacing: 0.06em;
-  text-shadow: 0 0 6px rgb(255 166 58 / 0.5);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--kys-lamp) 50%, transparent);
   font-variant-numeric: tabular-nums;
 }
 .kys-links-toggle-chev {
@@ -5034,7 +5313,12 @@ a.kys-link-shot:hover .kys-link-title {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 30%, rgb(255 166 58 / 0.08) 50%, transparent 70%);
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, var(--kys-lamp) 8%, transparent) 50%,
+    transparent 70%
+  );
   animation: kys-link-sweep 1.3s ease-in-out infinite;
 }
 @keyframes kys-link-sweep {
@@ -5068,7 +5352,7 @@ a.kys-link-shot:hover .kys-link-title {
 /* The mod wheel while a lane plays it (`f-performance-wheels`): the lanes' amber, as their bars draw it. */
 .kys-wheel-lane-mark,
 .kys-wheel-lane-fill {
-  --wheel-lane: #ffb547;
+  --wheel-lane: var(--kys-lamp);
 }
 :root:not(.dark) .kys-wheel-lane-mark,
 :root:not(.dark) .kys-wheel-lane-fill {
@@ -5084,7 +5368,7 @@ a.kys-link-shot:hover .kys-link-title {
 /* Playing along (t-311): where the lane has the wheel, as an outline in the lanes' amber for the hand to follow. */
 .kys-wheel-ghost,
 .kys-follow {
-  --wheel-lane: #ffb547;
+  --wheel-lane: var(--kys-lamp);
 }
 :root:not(.dark) .kys-wheel-ghost,
 :root:not(.dark) .kys-follow {
@@ -5108,7 +5392,7 @@ a.kys-link-shot:hover .kys-link-title {
 
 /* The mod wheel's way through the routing while it is up: lit, as thick as the wheel is pushed. */
 .kys-route-edge.is-wheel .kys-route-line {
-  stroke: currentColor;
+  stroke: var(--rt-tone);
   stroke-width: calc(1 + var(--wheel, 0) * 3);
 }
 
@@ -5132,7 +5416,7 @@ a.kys-link-shot:hover .kys-link-title {
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: #3a2a14;
+  background: var(--kys-lamp-off);
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.5);
   transition:
     background-color 0.3s ease,
@@ -5140,11 +5424,16 @@ a.kys-link-shot:hover .kys-link-title {
 }
 .kys-wheel-lamp[data-reach='yes'] .kys-wheel-lamp-dot,
 .kys-wheel-lamp-dot[data-reach='yes'] {
-  background: color-mix(in srgb, #ffb547 calc(55% + var(--wheel, 1) * 45%), #3a2a14);
+  background: color-mix(
+    in srgb,
+    var(--kys-lamp) calc(55% + var(--wheel, 1) * 45%),
+    var(--kys-lamp-off)
+  );
   box-shadow:
     0 0 calc(3px + var(--wheel, 1) * 5px) calc(var(--wheel, 1) * 1px)
-      rgb(255 166 58 / calc(0.35 + var(--wheel, 1) * 0.45)),
-    0 0 calc(var(--wheel, 1) * 14px) calc(var(--wheel, 1) * 2px) rgb(255 166 58 / 0.3);
+      color-mix(in srgb, var(--kys-lamp) calc(35% + var(--wheel, 1) * 45%), transparent),
+    0 0 calc(var(--wheel, 1) * 14px) calc(var(--wheel, 1) * 2px)
+      color-mix(in srgb, var(--kys-lamp) 30%, transparent);
 }
 .kys-wheel-lamp[data-reach='no'] .kys-wheel-lamp-dot,
 .kys-wheel-lamp-dot[data-reach='no'] {
@@ -5158,297 +5447,4 @@ a.kys-link-shot:hover .kys-link-title {
   background: var(--kys-surface);
   border-color: var(--kys-line);
   color: var(--kys-text);
-}
-
-/* ── The phone player (`f-phone-player`) ──────────────────────────────────────────────────────────────────────── */
-/* The first paint, before the page has read the window and the stored choice: the full panel and the phone player's
-skeleton are both in the HTML, and this query (`PHONE_PLAYER_QUERY` in `rotate-prompt.tsx`: keep the two the same)
-shows one. Once the client has read both, the page mounts the chosen view alone and these classes are gone. */
-.kys-view-skeleton {
-  display: none;
-}
-@media (max-width: 639px), (max-width: 1023px) and (max-height: 479px) {
-  .kys-view-full {
-    display: none;
-  }
-  .kys-view-skeleton {
-    display: block;
-  }
-}
-
-.kys-phone {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    'head tools'
-    'pic pic'
-    'trans trans'
-    'tray tray'
-    'yours yours'
-    'keys keys';
-  gap: 10px;
-  margin-inline: -8px;
-}
-.kys-phone-header {
-  grid-area: head;
-  display: flex;
-  min-width: 0;
-  min-height: 48px;
-  align-items: center;
-}
-.kys-phone-tools {
-  grid-area: tools;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.kys-phone-picture,
-.kys-phone-step {
-  grid-area: pic;
-}
-.kys-phone-picture {
-  display: block;
-  width: 100%;
-  border-radius: 10px;
-  padding: 4px 0;
-}
-.kys-phone-ring {
-  fill: none;
-  stroke: #f6a63a;
-  stroke-width: 7;
-  opacity: 0.9;
-}
-.kys-phone-step {
-  border: 1px solid var(--kys-line);
-  border-radius: 10px;
-  background: var(--kys-surface);
-  padding: 10px 12px;
-}
-.kys-phone-transport {
-  grid-area: trans;
-  display: flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 8px;
-}
-.kys-phone-yours {
-  grid-area: yours;
-  border: 1px solid var(--kys-line);
-  border-radius: 10px;
-  background: var(--kys-surface);
-  padding: 10px 12px;
-}
-.kys-phone-keys {
-  grid-area: keys;
-  position: sticky;
-  /* above the bar of four sheet buttons, which is pinned under it */
-  bottom: calc(3.5rem + env(safe-area-inset-bottom));
-  z-index: 30;
-  background: var(--kys-ground);
-  padding-top: 4px;
-}
-.kys-phone-btn {
-  display: inline-flex;
-  height: 2.75rem;
-  min-width: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  border: 1px solid var(--kys-line);
-  border-radius: 8px;
-  background: var(--kys-surface);
-  padding-inline: 12px;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--kys-text);
-}
-.kys-phone-btn:disabled {
-  opacity: 0.45;
-}
-.kys-phone-btn.is-main {
-  border-color: var(--kys-accent);
-  background: var(--kys-accent);
-  color: var(--kys-accent-ink, var(--kys-ground));
-}
-.kys-phone-link {
-  min-height: 2.75rem;
-  padding-inline: 6px;
-  font-size: 13px;
-  color: var(--kys-accent);
-}
-.kys-phone-chip {
-  min-height: 2.25rem;
-  border: 1px solid var(--kys-line);
-  border-radius: 999px;
-  padding: 4px 12px;
-  font-size: 13px;
-}
-.kys-phone-chip[aria-pressed='true'] {
-  border-color: var(--kys-accent);
-  background: var(--kys-raised);
-  color: var(--kys-text);
-}
-.kys-phone-skel-block {
-  grid-column: 1 / -1;
-  border-radius: 10px;
-  background: var(--kys-surface);
-}
-
-/* The tray: in the faceplate's own colours (`faceRoles()`). The cells scroll with the page, so they pan vertically;
-a knob turns by a sideways drag and a fader from its cap (`PanelCtx.tray`). */
-.kys-tray {
-  grid-area: tray;
-  border-radius: 12px;
-  background: linear-gradient(
-    180deg,
-    var(--kys-stage-hi, var(--kys-surface)),
-    var(--kys-stage, var(--kys-surface))
-  );
-  color: var(--kys-text);
-  padding: 8px 10px 10px;
-  touch-action: pan-y;
-}
-.kys-tray-head {
-  display: flex;
-  min-height: 2.75rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.kys-tray-cells {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px 6px;
-}
-.kys-tray-cell {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  align-items: center;
-  border-radius: 10px;
-  padding: 4px 2px 6px;
-}
-.kys-tray-cell[data-lit] {
-  box-shadow: 0 0 0 2px var(--kys-accent);
-}
-.kys-tray-cell[data-own] {
-  box-shadow: inset 0 0 0 1px var(--kys-line);
-}
-.kys-tray-svg {
-  display: block;
-  width: 84px;
-  height: 84px;
-  overflow: visible;
-}
-.kys-tray-num {
-  position: absolute;
-  top: 2px;
-  left: 4px;
-  display: grid;
-  width: 20px;
-  height: 20px;
-  place-items: center;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-  color: #fff;
-}
-.kys-tray-name {
-  max-width: 100%;
-  min-height: 1.75rem;
-  overflow: hidden;
-  font-size: 11.5px;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-decoration: underline dotted;
-  text-underline-offset: 3px;
-}
-.kys-tray-value {
-  max-width: 100%;
-  overflow: hidden;
-  font-size: 11px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--kys-muted);
-}
-.kys-tray-segments {
-  display: flex;
-  min-height: 84px;
-  width: 100%;
-  flex-direction: column;
-  justify-content: center;
-  gap: 3px;
-}
-.kys-tray-segments > button {
-  min-height: 1.75rem;
-  overflow: hidden;
-  border: 1px solid var(--kys-line);
-  border-radius: 6px;
-  padding-inline: 4px;
-  font-size: 11px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.kys-tray-segments > button[aria-checked='true'] {
-  border-color: var(--kys-accent);
-  background: var(--kys-accent);
-  color: var(--kys-accent-ink, #000);
-}
-.kys-tray-select,
-.kys-tray-range {
-  width: 100%;
-  min-height: 2.75rem;
-  margin-block: 20px;
-}
-.kys-tray-select {
-  border: 1px solid var(--kys-line);
-  border-radius: 6px;
-  background: var(--kys-surface);
-  padding-inline: 6px;
-  font-size: 12px;
-}
-
-/* A phone on its side: one header row with the patch and Play in it, the tray in one row that scrolls sideways beside
-Make it yours (or the step card), and the keys under them. The picture is left to the full panel. */
-@media (min-width: 640px) {
-  .kys-phone {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      'head trans tools'
-      'tray tray side'
-      'keys keys keys';
-    gap: 6px 10px;
-  }
-  .kys-phone-picture {
-    display: none;
-  }
-  .kys-phone-step,
-  .kys-phone-yours {
-    grid-area: side;
-    max-width: 260px;
-    max-height: 150px;
-    overflow-y: auto;
-  }
-  .kys-tray {
-    padding: 4px 8px 6px;
-  }
-  .kys-tray-cells {
-    display: flex;
-    overflow-x: auto;
-    padding-right: 24px;
-  }
-  .kys-tray-cell {
-    width: 96px;
-    flex: none;
-  }
-  .kys-tray-svg {
-    width: 64px;
-    height: 64px;
-  }
-  .kys-phone-keys {
-    position: static;
-  }
 }

@@ -7,8 +7,9 @@ import { getListedSynthDesign } from '@/lib/app/catalogue/read';
 import { getSynthDef } from '@/lib/app/synths/defs';
 
 /**
- * A synth's panel as a small picture, for its row in the synth picker (`f-synth-picker` t-328): `panelThumbnail`, as
- * the page opens the panel, in the synth's design. Only a synth the catalogue serves has one; any other id is a 404.
+ * A synth's panel as a small picture, for its row in the synth picker (`f-synth-picker` t-328) or, with `?size=card`,
+ * its card at `/synths` (`f-choose-a-synth` t-464): `panelThumbnail`, as the page opens the panel, in the synth's design.
+ * Any other size is the row's, so a visitor cannot ask for one that is not kept. Only a synth the catalogue serves has one; any other id is a 404.
  *
  * A page route, beside the share card's `opengraph-image`, rather than one under `/api/v1`: the picker asks for every
  * synth's at once, which the API's per-visitor limit is not sized for, and like that card it is a picture of a page,
@@ -33,7 +34,8 @@ export async function GET(
   const design = def ? await getListedSynthDesign(id) : null;
   if (!def || !design) return notFound();
 
-  const etag = thumbnailKey(def, design);
+  const size = new URL(request.url).searchParams.get('size') === 'card' ? 'card' : 'row';
+  const etag = thumbnailKey(def, design, size);
   const headers = { ETag: etag, 'Cache-Control': CACHE_CONTROL };
   // Its own 304 rather than `checkConditional`'s, whose directive is the API's: this one keeps the picture's. A cache
   // may send several tags, or `*`.
@@ -41,7 +43,7 @@ export async function GET(
   if (held.includes(etag) || held.includes('*'))
     return new Response(null, { status: 304, headers });
 
-  const png = await panelThumbnail(def, design);
+  const png = await panelThumbnail(def, design, size);
   // A panel that will not draw has no picture; the picker shows the row without one.
   if (!png) return notFound({ 'Cache-Control': NOT_DRAWN_CACHE_CONTROL });
   return new Response(new Uint8Array(png), {

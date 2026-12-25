@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * The small controls over and under the faceplate: the help buttons, the panel switches and the MIDI status.
+ * The small controls over and under the faceplate: the help buttons, the MIDI status and the volume.
  *
  * Transliterated from the prototype file `prototype/src/App.jsx` (decision D3), where they were defined inline.
  */
@@ -13,9 +13,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import * as SliderPrimitive from '@radix-ui/react-slider';
 import type { ReactNode } from 'react';
+import { MIDI_NOTE, MIDI_STEPS, MIDI_UNBLOCK } from '@/components/app/synth/midi-words';
 import type { Midi } from '@/components/app/synth/use-midi';
 import { PlayerTip } from '@/components/app/synth/player-tip';
+import { FULL_VOLUME, setVolume, useVolume, VOLUME_STEP } from '@/components/app/synth/volume';
 
 /** "?" button that opens instructions in a dialog, instead of a paragraph taking up space on the page. */
 export function HelpButton({
@@ -70,64 +73,6 @@ export function HelpButton({
   );
 }
 
-/**
- * The three looks a panel switch can have. `start` is the one button that begins something rather than toggling
- * a view, so it is outlined in the accent colour even when it is off.
- */
-const TONES = {
-  start: [
-    'border-(--kys-accent) bg-(--kys-accent) text-(--kys-accent-ink)',
-    'border-(--kys-accent) bg-(--kys-surface) text-(--kys-accent) hover:bg-(--kys-accent) hover:text-(--kys-accent-ink)',
-  ],
-  view: [
-    'border-(--kys-accent) bg-(--kys-accent) text-(--kys-accent-ink)',
-    'border-(--kys-line) bg-(--kys-surface) text-(--kys-muted) hover:text-(--kys-text)',
-  ],
-  quiet: [
-    'border-(--kys-line) bg-(--kys-surface) text-(--kys-text) hover:border-(--kys-muted)',
-    'border-(--kys-line) bg-(--kys-surface) text-(--kys-muted) hover:text-(--kys-text)',
-  ],
-} as const;
-
-/**
- * One of the switches over the faceplate. The full row of them needs about 1070px, so under `xl` each falls back
- * to a shorter label; the full wording stays in the tooltip and in the accessible name at every width, and each
- * short label is a substring of the long one so speaking the visible text still works.
- */
-export function PanelSwitch({
-  label,
-  short,
-  title,
-  on,
-  tone = 'view',
-  fitted = false,
-  onClick,
-}: {
-  label: string;
-  short: string;
-  /** Its short name is chosen by the rail it sits on (`data-fit`, see `useTopFit`), not by the screen's width. */
-  fitted?: boolean;
-  title: string;
-  on: boolean;
-  tone?: keyof typeof TONES;
-  onClick: () => void;
-}) {
-  const [onCls, offCls] = TONES[tone];
-  return (
-    <button
-      type="button"
-      aria-pressed={on}
-      aria-label={label}
-      title={title}
-      onClick={onClick}
-      className={`rounded-md border px-2 py-1.5 font-semibold sm:px-2.5 ${on ? onCls : offCls}`}
-    >
-      <span className={fitted ? 'kys-name-short' : 'xl:hidden'}>{short}</span>
-      <span className={fitted ? 'kys-name-long' : 'hidden xl:inline'}>{label}</span>
-    </button>
-  );
-}
-
 /** A segmented switch: one of a few choices, the chosen one filled. */
 export function Segmented<T extends string | number | boolean>({
   label,
@@ -167,33 +112,6 @@ export function Segmented<T extends string | number | boolean>({
     </div>
   );
 }
-
-const MIDI_NOTE: Record<Midi['status'], string> = {
-  off: 'MIDI is off.',
-  asking: 'Waiting for the browser to allow MIDI…',
-  on: '',
-  unsupported:
-    'This browser has no MIDI support. Chrome and Edge on a computer do; Safari does not.',
-  frame:
-    'MIDI keyboards cannot connect while this page is shown inside another site. Open it on its own.',
-  blocked:
-    'MIDI was not allowed. If you did not see a browser prompt, the page this is shown in does not permit MIDI.',
-};
-
-/** How to connect a keyboard, in the MIDI dialog. */
-const MIDI_STEPS = [
-  'Plug the keyboard into this computer by USB (or a USB MIDI interface), and switch it on.',
-  'Use Chrome or Edge on a computer. Safari and phones cannot hear MIDI keyboards.',
-  'Press Connect MIDI below, and choose Allow when the browser asks.',
-  'Play: notes play the panel, and the mod wheel moves its mod wheel. A keyboard plugged in later is picked up straight away.',
-] as const;
-
-/** What to do when the browser said no, in the MIDI dialog. */
-const MIDI_UNBLOCK = [
-  'Click the icon at the left of the address bar, open Site settings, and set MIDI devices to Allow.',
-  'Reload the page, then press Try MIDI again.',
-  'If this page is shown inside another site, open it on its own: the site around it may not pass MIDI on.',
-] as const;
 
 /**
  * MIDI in the bar: one small button whose dot says how MIDI is (lit while a keyboard is heard, amber when the browser
@@ -288,5 +206,37 @@ export function MidiStatus({ midi, onConnect }: { midi: Midi; onConnect: () => v
         </div>
       </DialogContent>
     </Dialog>
+  );
+}
+
+/**
+ * How loud everything is (`f-look-new-things` t-475), beside the sound's switch. The shared slider's track and thumb, with
+ * the level read out as a percentage. Not the browser's own slider: that is an input, and the page plays no keys while one
+ * has the focus, so a drag here would leave the computer's keys dead. It is the app's volume by name, as most panels have
+ * a Volume of their own. Not lit until the sound is on (`heard`): full and bright beside a crossed speaker, it would say
+ * that something can be heard.
+ */
+export function VolumeSlider({ heard }: { heard: boolean }) {
+  const level = useVolume();
+  return (
+    <PlayerTip name={`Volume, ${level}%`} help="How loud everything is. The patch stays as it is.">
+      <SliderPrimitive.Root
+        className={heard ? 'kys-volume kys-lit' : 'kys-volume is-quiet'}
+        min={0}
+        max={FULL_VOLUME}
+        step={VOLUME_STEP}
+        value={[level]}
+        onValueChange={([next]) => setVolume(next)}
+      >
+        <SliderPrimitive.Track className="ui-slider-track">
+          <SliderPrimitive.Range className="ui-slider-range" />
+        </SliderPrimitive.Track>
+        <SliderPrimitive.Thumb
+          className="ui-slider-thumb"
+          aria-label="App volume"
+          aria-valuetext={`${level}%`}
+        />
+      </SliderPrimitive.Root>
+    </PlayerTip>
   );
 }

@@ -67,6 +67,10 @@ describe('/u/[username]', () => {
 
     const owned = within(screen.getByRole('heading', { name: /Synths they own/ }).parentElement!);
     expect(owned.getAllByRole('link').map((a) => a.textContent)).toEqual([
+      'Minimoog Model D',
+      'Juno-60',
+    ]);
+    expect(owned.getAllByRole('listitem').map((li) => li.textContent)).toEqual([
       'Minimoog Model DMoog · 1970',
       'Juno-60Roland · 1982',
     ]);
@@ -116,7 +120,7 @@ describe('/u/[username]', () => {
     db.patterns = db.patterns.filter((p) => p.visibility === 'link');
     await renderPage('moog_fan');
     expect(screen.queryByRole('heading', { name: /Patterns/ })).toBeNull();
-    expect(screen.getByText('Nothing shared here yet.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Nothing shared here yet' })).toBeInTheDocument();
   });
 
   it('never renders the account name or email, on a page that has content', async () => {
@@ -147,7 +151,7 @@ describe('/u/[username]', () => {
     db.sounds = [];
     db.patterns = [];
     await renderPage('moog_fan');
-    expect(screen.getByText('Nothing shared here yet.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Nothing shared here yet' })).toBeInTheDocument();
     expect(screen.queryByRole('list', { name: 'Where their music is' })).toBeNull();
   });
 

@@ -61,7 +61,7 @@ export function MapLegend({ def, values, dimOn, heatOn, outline }: MapLegendProp
     .map((id) => cm[id])
     .filter((c) => !!c);
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-(--kys-line) bg-(--kys-surface) px-3 py-2 text-xs text-(--kys-muted)">
+    <div className="kys-map-legend mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-(--kys-line) bg-(--kys-surface) px-3 py-2 text-xs text-(--kys-muted)">
       {map.status === 'failed' && (
         <span role="status">
           Could not work out what is in this patch. Changing the patch tries again.
@@ -118,7 +118,7 @@ export function MapLegend({ def, values, dimOn, heatOn, outline }: MapLegendProp
               className="flex items-center gap-1.5 rounded-full border border-(--kys-line) bg-(--kys-ground) py-0.5 pr-2.5 pl-1 font-semibold text-(--kys-text) hover:border-(--kys-muted)"
             >
               <span
-                className="flex h-4 w-4 items-center justify-center rounded-full font-mono text-[10px] text-[#1b1204]"
+                className="flex h-4 w-4 items-center justify-center rounded-full font-mono text-[12px] text-(--kys-accent-ink)"
                 style={{ background: heatColor(map.heat?.[c.id] ?? 0, def, outline) }}
               >
                 {i + 1}
@@ -172,7 +172,7 @@ export function MapProgress({ heatOn }: { heatOn: boolean }) {
         >
           <div
             key={key}
-            className="h-full rounded-full bg-(--kys-accent) transition-[width] duration-200"
+            className="h-full rounded-full bg-(--kys-guide) transition-[width] duration-200"
             style={{ width: `${Math.max(pct, 3)}%` }}
           />
         </div>
@@ -282,7 +282,7 @@ function DoorStep({
       type="button"
       onClick={() => findStore.set({ kind: 'control', id: c.id })}
       title="Show this control on the panel"
-      className="font-semibold text-(--kys-accent) underline underline-offset-2"
+      className="font-semibold text-(--kys-guide-text) underline underline-offset-2"
     >
       {displayName(def, c)}
     </button>

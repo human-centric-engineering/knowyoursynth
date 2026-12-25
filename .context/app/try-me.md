@@ -85,11 +85,13 @@ What a guest in try-me gets, reader by reader:
 | Reader                                             | Live synth                       | Coming Soon synth                                     |
 | -------------------------------------------------- | -------------------------------- | ----------------------------------------------------- |
 | `GET /api/v1/synths`                               | Its entry, ticked sounds counted | Flagged `comingSoon: true`, nothing about sounds      |
+| `/synths` and `GET /api/v1/synths/list`            | Under Play now                   | Under Coming soon, leading to its teaser              |
 | `GET /api/v1/synths/:id`, the synth page           | Only its ticked sounds           | API: 404. Page: the teaser (`ComingSoon`)             |
 | `GET /api/v1/synths/sounds/search`                 | Only its ticked sounds           | Nothing, as for a synth that does not exist           |
 | `?sound=` naming an unticked sound                 | Opens on its first ticked sound  | The teaser                                            |
 | Families (`GET /api/v1/synths/families`, toggle)   | Served                           | Its members left out                                  |
-| Shared sounds (`/s/`, its API), Explore, profiles  | Served                           | Hidden with the synth; `/s/` shows the synth's teaser |
+| Shared sounds (`/s/`, its API), Explore, profiles  | Served, with Play on the card    | Hidden with the synth; `/s/` shows the synth's teaser |
+| `GET /api/v1/synths/:id/sounds/:slug`, to play one | Ticked patches only, else a 404  | 404                                                   |
 | Shared patterns on a synth (`/p/`)                 | Served                           | Sent to the pattern on a live synth                   |
 | Databank "Load a sound in this style", video links | Ticked sounds only               | None                                                  |
 | Sitemap                                            | Its page                         | Its page (the teaser)                                 |
@@ -164,7 +166,7 @@ t-403. The words are `.context/app/planning/site-copy.md` §8 and §9. The serve
 (`app/(panel)/synths/[id]/page.tsx`, its `s/` and `p/` pages, and `synths/about/[instrument]`) read the catalogue
 once and pass both lists down. The waitlist forms come from `components/app/try-me/guest-waitlist.tsx`.
 
-- **The picker** (`picker-entries.ts`, `synth-picker.tsx`) lists the live synths as chosen (by brand, by name or by
+- **The picker** (`lib/app/picker/entries.ts`, `synth-picker.tsx`) lists the live synths as chosen (by brand, by name or by
   lineage), then a **Coming soon** group of every Coming Soon synth, in the order chosen, under no brand and in no
   lineage of its own. A live synth that recreates one still sits under it by lineage, with the original shown dimmed
   as context, as a filtered-out original is. The box and the kinds find them like any other row. A row has its picture and a plain "Coming soon" tag,
@@ -172,6 +174,11 @@ once and pass both lists down. The waitlist forms come from `components/app/try-
   has no Coming Soon synths, so the group is never there for them.
 - **The version switch** shows only served members. `listFamilies(scope)` already leaves out a Coming Soon member
   (t-401), and the family rule keeps a family from being half live.
+- **The teaser** (board `ComingSoon`, `f-choose-a-synth` t-465) is the panel's large picture on the bench, what to expect
+  of the synth, the waitlist, and up to four synths that play now, its own kind first, with a link to `/synths`.
+  `readTeaser` (`lib/app/picker/teaser.ts`) reads all but the synth and the form: the picture's proportions, so its place is
+  kept; facts from the definition (kind, controls, patch points, a sequencer of its own); and the databank instrument it
+  models. It says nothing about the synth's sounds, and what it cannot read is left out.
 - **The teaser** gets the waitlist form whenever the app has a waitlist (`teaserWaitlist`), with the synth already
   chosen as the one they want next. Sunrise's form takes `defaultDetails` for that (divergence row 22). Its line
   that people invited from the list get an account shows only while sign-ups are by invitation.
@@ -197,19 +204,19 @@ once and pass both lists down. The waitlist forms come from `components/app/try-
 
 t-405. The words are `.context/app/planning/site-copy.md` §7 and §14. `components/app/marketing/home-page.tsx` reads
 the viewer's scope once: a guest in try-me gets the preview's page, and anyone else, or everyone while try-me is off,
-gets §1's page unchanged. The metadata follows the same scope (`generateMetadata`), so a crawler, a guest, reads the
+gets §1's words in the same layout (`f-site-look` t-467). The metadata follows the same scope (`generateMetadata`), so a crawler, a guest, reads the
 preview's description.
 
-- **The hero** (`components/app/try-me/home-hero.tsx`) has a synth dropdown, the live synths under **Live now** then
+- **The hero** (`components/app/marketing/home-hero.tsx`) has a synth dropdown, the live synths under **Live now** then
   the Coming Soon ones under **Coming soon**, each group in catalogue order. It opens on the first live synth, with
   its first patch chosen, or on the synth `?synth=` names when it is one listed.
-- **The patch rack** lists that synth's patches as the guest is served them (`listServedPatches`: ticked, on a live
-  synth, and valid as the synth page checks them), one line each with its category. **Play this patch** opens the
-  synth on it (`?sound=`), and **Open the {name}** opens the synth. A Coming Soon synth shows its picture and a line
+- **The patches** are in a row under the panel, as the guest is served them (`listServedPatches`: ticked, on a live
+  synth, and valid as the synth page checks them). **Play** plays the chosen one there ([below](#playing-the-panel-on-home)),
+  and **Open the {name}** opens the synth on it (`?sound=`). A Coming Soon synth has no Play and no keys, and shows its picture and a line
   linking to `/?synth=<id>#waitlist` instead (`homeWaitlistHref`, t-413), so the form below has that synth chosen as
   the one they want next. The rack's checks are kept per sound until its row changes (t-416): a visit reads which
   sounds are served and when each changed, and reads in full only those changed since.
-- **The panel** beside them is a picture the server draws (`/synths/[id]/panel.png`, `panel-picture.ts`): the synth
+- **The panel** over them is a picture the server draws (`/synths/[id]/panel.png`, `panel-picture.ts`): the synth
   at its start, or with `?sound=` at that patch, read through the viewer's scope (`getServedSound`), so an unticked
   sound is a 404 to a guest. Drawn per patch rather than written into the page, since one panel's SVG is 100–280 KB.
   Kept in memory under a hash of what it shows, and revalidated by that ETag. Capped at 120 requests a minute per IP
@@ -217,6 +224,27 @@ preview's description.
 - **What's live, the waitlist and the questions.** "Live now, and what's coming" replaces §1's synth list. The
   `#waitlist` section shows whenever there is a form to show. "What you can do" keeps §1's sections with §7's two
   changes, and the questions are §14's; "Tell us which one you want next" only while some synth is Coming Soon (t-415).
+
+### Playing the panel on Home
+
+`f-play-anywhere` t-480. The hero is a picture, a Play and four octaves of keys (`components/app/play/keys.tsx`) until one
+of them is pressed. That press fetches the voice, the synth and the patch (`use-instrument.ts`, on the loader the cards
+use: [`sharing.md`](./sharing.md#hearing-a-patch-from-its-card)), so a guest can only ever put on what they are served.
+
+- **The panel** (`home-stage.tsx`) comes by its own `import()` with the first press, and takes the picture's place on the
+  same bench at the same size, so nothing under it moves. Its controls turn, and pointing at one shows its card, unless
+  hover help is off. Only at 1,024 px and over: under that the picture stays, and Play and the keys work the same.
+- **Someone who presses nothing** is sent none of it. `loads-nothing.test.ts` follows the hero's imports.
+- **A key pressed first** loads the patch without playing its riff, and sounds as soon as it can. Of several let go one
+  after another before then, the last sounds.
+- **A picture that would not load** leaves its space, with a line saying so, where the panel can come.
+- **The computer's letters** play the notes they do on the synth's page while the hero is on the screen, not in a field, a list
+  or a dialog, and not with the setting off (`kys.computerKeys`; signed out they
+  always play, as there). A letter that plays does not also pick a synth by name.
+- **Another synth or patch** stops the sound and puts its panel on, quiet until it is played. The last panel stays,
+  dimmed, until the next is there. What was turned is not carried over to the synth's page: the patch is.
+- **It counts as playing the synth** ([`analytics.md`](./analytics.md)), but not as when it was last played: that is the
+  synth page's, with the panel it keeps.
 
 ## Releasing a synth
 

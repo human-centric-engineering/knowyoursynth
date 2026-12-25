@@ -20,7 +20,14 @@ import { loadSynthDef } from '@/lib/app/synths/defs/load';
 import { modelDRows } from '@/tests/helpers/model-d-detail';
 import { expectedParams, lastParams } from '@/tests/helpers/synth-engine';
 import { stepBadges } from '@/lib/app/synths/lib/history';
-import { openSide, reducedMotion, stepShown, tallScreen } from '@/tests/helpers/synth-side';
+import {
+  openMenu,
+  openSide,
+  pickFromMenu,
+  reducedMotion,
+  stepShown,
+  tallScreen,
+} from '@/tests/helpers/synth-side';
 import { FULL_CATALOGUE } from '@/lib/app/catalogue/scope';
 
 const { router, engine } = vi.hoisted(() => ({
@@ -122,9 +129,7 @@ describe('the library on the page', () => {
     const lib = library();
     const picker = button(/^Choose a patch/);
     for (const p of order) {
-      const row = [...lib.querySelectorAll('button')].find(
-        (b) => b.querySelector('.font-semibold')?.textContent === p.name
-      );
+      const row = [...lib.querySelectorAll('button')].find((b) => b.textContent === p.name);
       if (!row) throw new Error(`${p.name} is not in the library`);
       fireEvent.click(row);
       expect(loadedName()).toBe(p.name);
@@ -147,7 +152,7 @@ describe('the lesson on the page', () => {
   const open = (p: CatalogueSound) => {
     const row = within(library())
       .getAllByRole('button')
-      .find((b) => b.querySelector('.font-semibold')?.textContent === p.name);
+      .find((b) => b.textContent === p.name);
     if (!row) throw new Error(`${p.name} is not in the library`);
     fireEvent.click(row);
   };
@@ -223,7 +228,7 @@ describe('the lesson on the page', () => {
       expect(moveStore.get()).toBeNull();
       expect(lastParams(engine.send)).toEqual(expectedParams(def, p, 1));
 
-      fireEvent.click(button('Previous lesson step'));
+      fireEvent.click(button('Back to the previous lesson step'));
       expect(lastParams(engine.send)).toEqual(expectedParams(def, p, 0));
       expect(moveStore.get()).toBeNull();
       fireEvent.click(button(`Lesson step 3: ${p.steps[2].title}`));
@@ -268,7 +273,7 @@ describe('the synth bar’s tour, lineage and limits', () => {
     fireEvent.click(button('Orientation tour'));
     expect(button('Orientation tour').getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('dialog', { name: 'Orientation tour of the Model D' })).toBeTruthy();
-    fireEvent.click(button('Explain sections'));
+    fireEvent.click(button('Sections'));
     expect(screen.queryByRole('dialog', { name: /Orientation tour/ })).toBeNull();
   });
 
@@ -294,7 +299,7 @@ describe('the synth bar’s tour, lineage and limits', () => {
     expect(button('Orientation tour').getAttribute('aria-pressed')).toBe('false');
   });
 
-  it('opens the lineage with the API’s lineage, from History ›', () => {
+  it('opens the lineage with the API’s lineage, from the About menu', () => {
     page();
     const lineageTitle = detail.lineage?.title ?? '';
     const dialog = screen
@@ -302,19 +307,19 @@ describe('the synth bar’s tour, lineage and limits', () => {
       .closest('dialog');
     if (!dialog) throw new Error('no lineage dialog');
     expect(dialog.open).toBe(false);
-    fireEvent.click(button('History ›'));
+    pickFromMenu('About', 'History');
     expect(dialog.open).toBe(true);
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
     expect(dialog.open).toBe(false);
   });
 
-  it('opens "What is not modelled" with the API’s limits, from the bar', () => {
+  it('opens "What is not modelled" with the API’s limits, from the About menu', () => {
     page();
     const dialog = screen
       .getByRole('heading', { name: 'What is not modelled', hidden: true })
       .closest('dialog');
     if (!dialog) throw new Error('no limits dialog');
-    fireEvent.click(button('What is not modelled ›'));
+    pickFromMenu('About', 'What is not modelled');
     expect(dialog.open).toBe(true);
     expect(within(dialog).getByText(detail.notes.limits.intro ?? '')).toBeTruthy();
     expect(within(dialog).getByText(detail.notes.limits.items[0].title)).toBeTruthy();
@@ -322,14 +327,14 @@ describe('the synth bar’s tour, lineage and limits', () => {
     expect(dialog.open).toBe(false);
   });
 
-  it('opens About with the synth’s summary from About ›', () => {
+  it('opens About with the synth’s summary from the About menu', () => {
     page();
     const dialog = screen
       .getByRole('heading', { name: 'About this Model D', hidden: true })
       .closest('dialog');
     if (!dialog) throw new Error('no about dialog');
     expect(dialog.open).toBe(false);
-    fireEvent.click(button('About ›'));
+    pickFromMenu('About', 'About this synth');
     expect(dialog.open).toBe(true);
     expect(within(dialog).getByText(detail.synth.summary)).toBeTruthy();
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
@@ -340,7 +345,8 @@ describe('the synth bar’s tour, lineage and limits', () => {
     render(
       <SynthPage detail={{ ...detail, lineage: null }} synths={[detail.synth]} viewParam={null} />
     );
-    expect(screen.queryByRole('button', { name: 'History ›' })).toBeNull();
-    expect(screen.queryByRole('button', { name: /lineage/ })).toBeNull();
+    openMenu('About');
+    expect(screen.getByRole('menuitem', { name: 'About this synth' })).toBeTruthy();
+    expect(screen.queryByRole('menuitem', { name: 'History' })).toBeNull();
   });
 });

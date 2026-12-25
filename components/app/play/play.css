@@ -1,0 +1,135 @@
+/* Playing a patch from its card or row (`play-patch.tsx`). */
+
+/* Over the card's own link, which covers it. */
+.kys-hear {
+  z-index: 1;
+  flex: none;
+}
+/* Sounding: amber, as a key that sounds is. */
+[data-surface='consumer'] .ui-btn.kys-hear[data-play='playing'] {
+  color: var(--kys-accent-text);
+}
+[data-surface='consumer'] .ui-btn.kys-hear[data-play='failed'] {
+  color: var(--kys-warn);
+}
+.kys-hear-failed {
+  display: block;
+  margin-top: 4px;
+  color: var(--kys-warn);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* On a card: Play at the left of its words. */
+.kys-hear-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.kys-hear-card > div {
+  flex: 1 1 0;
+  min-width: 0;
+}
+@media (max-width: 699px) {
+  /* Two cards to a row leave the words no room beside it: it goes on the picture's corner (112px tall, `choose.css`). */
+  .kys-bench + .kys-hear-card .kys-hear {
+    position: absolute;
+    top: 60px;
+    right: 8px;
+  }
+}
+
+/* A row of keys (`keys.tsx`): white ones side by side, each with its black one over the join on its right. The keys are the
+   colours of a keyboard in both themes, as the player's are; a sounding one is amber. */
+.kys-piano {
+  --white-key: #fbfbfc;
+}
+.dark .kys-piano {
+  --white-key: #dfe2e6;
+}
+.kys-piano {
+  display: flex;
+  height: 128px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  /* A finger can slide along the keys, and still scroll the page up and down. */
+  touch-action: pan-y;
+}
+.kys-piano > div {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+.kys-piano button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  touch-action: inherit;
+  cursor: pointer;
+}
+.kys-piano :is(kbd, span) {
+  font-family: var(--kys-face-value);
+  font-size: 12px;
+  line-height: 16px;
+}
+.kys-piano-white {
+  width: 100%;
+  height: 100%;
+  padding-bottom: 6px;
+  border-right: 1px solid rgb(0 0 0 / 0.4);
+  border-radius: 0 0 5px 5px;
+  background: var(--white-key);
+  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.14);
+  color: #34383d;
+}
+/* The letters stand in one row, over where the Cs are named. */
+.kys-piano-white kbd:last-child {
+  margin-bottom: 16px;
+}
+.kys-piano-black {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  width: 62%;
+  height: 60%;
+  padding-bottom: 9px;
+  border-radius: 0 0 4px 4px;
+  background: #16181b;
+  box-shadow: inset 0 -4px 0 rgb(255 255 255 / 0.14);
+  color: #d5d9de;
+  translate: 50%;
+}
+.kys-piano button[data-on] {
+  background: var(--kys-accent);
+  color: var(--kys-accent-ink);
+}
+.kys-piano button:focus-visible {
+  z-index: 2;
+  outline: 3px solid var(--kys-guide-text);
+  outline-offset: -3px;
+}
+/* The computer's letters are for a computer, and the keys there are wide enough for them. */
+@media (max-width: 1023px) {
+  .kys-piano kbd {
+    display: none;
+  }
+  /* C2 to C5. */
+  .kys-piano > :nth-child(n + 23),
+  .kys-piano > :nth-child(22) .kys-piano-black {
+    display: none;
+  }
+}
+@media (max-width: 699px) {
+  /* C3 to E4: a finger's width each. */
+  .kys-piano {
+    height: 116px;
+  }
+  .kys-piano > :nth-child(-n + 7),
+  .kys-piano > :nth-child(n + 18),
+  .kys-piano > :nth-child(17) .kys-piano-black {
+    display: none;
+  }
+}

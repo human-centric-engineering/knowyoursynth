@@ -1,5 +1,6 @@
 'use client';
 
+import { Button } from '@/components/ui/button';
 import { CHECKLIST, type ChecklistStep } from '@/lib/app/learn/lesson';
 import { useLocalStorage } from '@/lib/hooks/use-local-storage';
 
@@ -58,9 +59,9 @@ export function Checklist({
               <b>{step.title}</b>
               <span>{where[step.id]}</span>
             </label>
-            <button type="button" onClick={() => onShow(step)}>
+            <Button variant="secondary" size="sm" onClick={() => onShow(step)}>
               Show me
-            </button>
+            </Button>
           </li>
         ))}
       </ol>

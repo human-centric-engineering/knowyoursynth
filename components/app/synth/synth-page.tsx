@@ -28,7 +28,8 @@
  *   was tapped, and a lesson step scrolls its controls into the band above the sheet (`reveal.ts`). Each stays mounted
  *   while its sheet is closed (`kept.tsx`), so the tutor's answer keeps streaming and the step stays lit.
  *
- * The theme switch is Sunrise's, in the header.
+ * The theme is in the header's round menu (`SiteMenu`) from `lg` up and on the phone player, and in the site's own
+ * header between the two.
  */
 
 import { z } from 'zod';
@@ -44,13 +45,18 @@ import {
   useState,
   ViewTransition,
 } from 'react';
-import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
+import type {
+  CSSProperties,
+  MouseEvent as ReactMouseEvent,
+  PointerEvent as ReactPointerEvent,
+  ReactNode,
+} from 'react';
 import { INK, PAPER } from '@/components/app/panel/parts';
 import { faceRoles } from '@/components/app/synth/face-roles';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { useSynthEvents } from '@/components/app/analytics/use-synth-events';
-import { apiClient } from '@/lib/api/client';
+import { APIClientError, apiClient } from '@/lib/api/client';
 import { useSession } from '@/lib/auth/client';
 import type { PublicSound, UserSoundDetail } from '@/lib/app/sounds/data';
 import type { PublicPattern } from '@/lib/app/patterns/data';
@@ -105,28 +111,23 @@ import type {
   SiblingSound,
   SynthDetail,
 } from '@/lib/app/catalogue/read';
-import { HelpButton, MidiStatus, PanelSwitch } from '@/components/app/synth/bar-controls';
+import { HelpButton, MidiStatus, VolumeSlider } from '@/components/app/synth/bar-controls';
+import { afterPress } from '@/components/app/synth/after-press';
 import { usePanelHistory } from '@/components/app/synth/use-panel-history';
 import { stepFrom, stepMoves } from '@/lib/app/synths/lib/history';
 import {
-  Activity,
   AudioWaveform,
   Columns4,
-  EyeOff,
-  Flame,
-  Layers,
+  Library as LibraryIcon,
+  MessageCircle,
   Piano,
   Play,
   Redo2,
   RotateCcw,
   ScanSearch,
-  Shapes,
-  SlidersHorizontal,
-  Sparkles,
   Undo2,
   Volume2,
   VolumeX,
-  Waypoints,
 } from 'lucide-react';
 import { getEngine, listen } from '@/components/app/synth/engine';
 import { PAGE as SEQ_PAGE, Sequencer } from '@/components/app/sequencer/sequencer';
@@ -162,11 +163,13 @@ import { useRankedPatterns } from '@/components/app/synth/use-ranked-patterns';
 import { useFavourites } from '@/components/app/synth/favourites';
 import { FxRack } from '@/components/app/synth/fx-rack';
 import { Inspector, Tooltip } from '@/components/app/synth/inspector';
-import { Keyboard, OCTAVE_MAX, OCTAVE_MIN, QWERTY } from '@/components/app/synth/keyboard';
+import { QWERTY } from '@/components/app/play/computer-keys';
+import { Keyboard, OCTAVE_MAX, OCTAVE_MIN } from '@/components/app/synth/keyboard';
 import { Lesson, stepIds, type StepHow } from '@/components/app/synth/lesson';
 import { Library, type SiblingEntry } from '@/components/app/synth/library';
+import { buttonVariants } from '@/components/ui/button';
 import { Limits } from '@/components/app/synth/limits';
-import { About } from '@/components/app/synth/about';
+import { About, AboutPatch } from '@/components/app/synth/about';
 import {
   PanelZoom,
   panelFrameStyle,
@@ -174,19 +177,19 @@ import {
   useKeepCentre,
 } from '@/components/app/synth/panel-zoom';
 import { PlayerTip, PlayerTips, TipSide } from '@/components/app/synth/player-tip';
-import {
-  LayerToggle,
-  PlayerSettings,
-  RailMenu,
-  useFootFit,
-  useTopFit,
-} from '@/components/app/synth/player-tools';
+import { LayerToggle, PlayerSettings, RailMenu } from '@/components/app/synth/player-tools';
 import { RoutingView } from '@/components/app/synth/routing-view';
 import type { RoutingShowTarget } from '@/components/app/synth/routing-card';
 import { getSynthRouting } from '@/lib/app/synths/routing';
 import { ROUTING_FLOOR, routingState, wheelReach } from '@/lib/app/synths/lib/routing';
 import type { LiveGlow } from '@/components/app/panel/live-layer';
-import { TUTOR_DRAWER_EDGE, TUTOR_DRAWER_ID, TutorDrawer } from '@/components/app/synth/drawers';
+import {
+  BesideSwitch,
+  TUTOR_DRAWER_EDGE,
+  TUTOR_DRAWER_ID,
+  TutorDrawer,
+  type Beside,
+} from '@/components/app/synth/drawers';
 import { LessonCard, type CardId } from '@/components/app/synth/lesson-card';
 import {
   FullscreenButton,
@@ -198,6 +201,30 @@ import {
 } from '@/components/app/synth/player';
 import type { PanelScale } from '@/components/app/synth/panel-zoom';
 import {
+  LIVE_HELP,
+  LiveSwitch,
+  LOOK_WORDS,
+  LookSwitches,
+  LOOKS,
+  lookOf,
+  StripKey,
+  useStripFit,
+  type Look,
+} from '@/components/app/synth/panel-strips';
+import { stripInk } from '@/components/app/synth/strip-ink';
+import { DeckTray, TempoReadout, TraySwitch, useTray } from '@/components/app/synth/play-deck';
+import { smallestPanel, useFitPanel, useRoomForBoth } from '@/components/app/synth/panel-fit';
+import {
+  AboutMenu,
+  PatchMenus,
+  PlayerHeader,
+  SiteMenu,
+  type AboutMenuProps,
+} from '@/components/app/synth/player-header';
+import '@/components/app/synth/panel-strips.css';
+import '@/components/app/synth/player-frame.css';
+import {
+  PHONE_PLAYER_QUERY,
   PHONE_QUERY,
   RotatePrompt,
   SMALL_QUERY,
@@ -205,12 +232,21 @@ import {
 } from '@/components/app/synth/rotate-prompt';
 import { PhonePlayer, PhonePlayerSkeleton } from '@/components/app/phone-player/phone-player';
 import { usePhoneView } from '@/components/app/phone-player/view-choice';
-import { revealOnPanel } from '@/components/app/synth/reveal';
+import { revealInScroller, revealOnPanel } from '@/components/app/synth/reveal';
 import { BottomSheet, HALF_HEIGHT, type SheetSnap } from '@/components/app/ui/bottom-sheet';
 import { KeptSlot, useKeptNode } from '@/components/app/ui/kept';
 import { Lineage } from '@/components/app/synth/lineage';
+import { LinksDialog } from '@/components/app/links/links-dialog';
 import { LinksSection } from '@/components/app/links/links-section';
-import { MySoundsList, SoundActions, useMySounds } from '@/components/app/synth/my-sounds';
+import { KeepChanges } from '@/components/app/synth/keep-changes';
+import {
+  leavePanel,
+  returnToPanel,
+  takeLeftPanel,
+  takeReturn,
+  type LeftPanel,
+} from '@/components/app/synth/left-panel';
+import { SoundActions, failureOf, useMySounds } from '@/components/app/synth/my-sounds';
 import { useLessonProgress } from '@/components/app/synth/progress';
 import { bankHashRoute } from '@/components/app/bank/routes';
 import {
@@ -236,16 +272,22 @@ import {
   LayoutLongSchema,
   PanelViewSchema,
   STORAGE_KEYS,
+  ZoomSchema,
   fitPanel,
+  followStored,
   useStoredPref,
   parseSession,
   readStored,
   sessionKey,
+  panelPrefOf,
   sharedFromKey,
   useStoredSession,
   writeStored,
 } from '@/components/app/synth/storage';
-import type { Session } from '@/components/app/synth/storage';
+import type { Session, Zoom } from '@/components/app/synth/storage';
+import { usePlayed } from '@/components/app/synth/account-storage';
+import { lessMovement, scrollMotion } from '@/components/app/ui/less-movement';
+import { useAudible } from '@/components/app/synth/volume';
 import { useSettings } from '@/components/app/synth/settings';
 import {
   MAP_OFF,
@@ -253,6 +295,7 @@ import {
   focusStore,
   guideStore,
   highlightStore,
+  laneStore,
   litStore,
   spotStore,
   mapStore,
@@ -264,6 +307,7 @@ import {
 } from '@/components/app/synth/stores';
 import type { FindTarget, Focus } from '@/components/app/synth/stores';
 import { SynthPicker } from '@/components/app/synth/synth-picker';
+import { Message } from '@/components/app/ui/message';
 import {
   FamilyToggle,
   useOwnedInstruments,
@@ -289,6 +333,7 @@ import type { LibraryHost } from '@/components/app/tutor/use-library-cards';
 import { useTutorPage } from '@/components/app/tutor/use-tutor-page';
 import type { ReplaceAction } from '@/lib/app/tutor/page-actions';
 import { useSplitPoint } from '@/components/app/synth/split-point';
+import { midiPref } from '@/components/app/synth/midi-pref';
 import { useMidi } from '@/components/app/synth/use-midi';
 import { useMidiOut } from '@/components/app/sequencer/use-midi-out';
 import { useClockIn } from '@/components/app/sequencer/use-clock-in';
@@ -318,23 +363,23 @@ const PANEL_HELP = [
   ['Unplug a cable', 'Click the cable.'],
   [
     'Undo and Redo',
-    'The arrows at the right of the rail above the panel take back the last 20 changes to its controls and cables, and put them back again. ⌘Z (Ctrl+Z) undoes and ⇧⌘Z (Ctrl+Y) redoes. Loading another patch or lesson step starts afresh.',
+    'The arrows at the right of the strip above the panel take back the last 20 changes to its controls and cables, and put them back again. ⌘Z (Ctrl+Z) undoes and ⇧⌘Z (Ctrl+Y) redoes. Loading another patch or lesson step starts afresh.',
   ],
 ] as const;
 
 const PLAY_HELP = [
   [
     'The piano',
-    'Click or tap its keys. On a computer the Piano button in the bar shows it or puts it away: on a short screen it starts put away, so press Piano to bring it out.',
+    'Click or tap its keys. On a computer Keys in the bar brings it out, or puts it away to give the panel its room.',
     <Piano key="piano" size={14} />,
   ],
   [
     'Computer keys',
-    'The middle row (A S D F G H J K L ;) plays the white keys and the row above (W E T Y U O P) the black ones, as the letters on the piano show. Z and X move down and up an octave. They play with the piano put away too.',
+    'The middle row (A S D F G H J K L ;) plays the white keys and the row above (W E T Y U O P) the black ones, as the letters on the piano show. Z and X move down and up an octave. They play whatever is open over the bar. Signed in, you can switch them off in Settings, under Playing and MIDI.',
   ],
   [
     'Octave, Hold and the mod wheel',
-    'The − and + beside the piano move it an octave. Hold keeps the notes sounding after you let go, until you play the next one. The wheel on the left is the synth’s mod wheel.',
+    'The arrows beside the piano move it an octave. Hold notes keeps the notes sounding after you let go, until you play the next one. The wheel on the left is the synth’s mod wheel.',
   ],
   [
     'A MIDI keyboard',
@@ -347,7 +392,7 @@ const PLAY_HELP = [
   ],
   [
     'No sound?',
-    'The first note you play turns the sound on. If it is still silent, press Unmute in the bar and check the computer’s volume.',
+    'The first note you play turns the sound on. If it is still silent, press the speaker in the bar, look at the volume beside it, and check the computer’s own.',
     <Volume2 key="volume" size={14} />,
   ],
 ] as const;
@@ -356,16 +401,28 @@ type AudioState = 'off' | 'starting' | 'on' | 'error';
 
 /** The side regions, each a bottom sheet below `lg`. */
 type SheetId = 'library' | 'lesson' | 'inspector' | 'tutor' | 'sequencer';
-const SHEETS: [SheetId, string][] = [
-  ['library', 'Library'],
-  ['lesson', 'Lesson'],
-  ['inspector', 'Inspector'],
-  ['tutor', 'Tutor'],
+/** A lesson, a step at a time. */
+const StairsIcon = () => (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M3 20h4.5v-4.5H12V11h4.500V6.500H21" />
+  </svg>
+);
+const SHEETS: [SheetId, string, ReactNode][] = [
+  ['library', 'Library', <LibraryIcon key="library" size={20} aria-hidden="true" />],
+  ['lesson', 'Lesson', <StairsIcon key="lesson" />],
+  ['inspector', 'Inspector', <ScanSearch key="inspector" size={20} aria-hidden="true" />],
+  ['tutor', 'Tutor', <MessageCircle key="tutor" size={20} aria-hidden="true" />],
 ];
-/** The dock's piano and scope, shown or put away, as chosen; `null` until the user chooses, and the screen decides. */
-const DeckSchema = z.boolean().nullable();
-/** A screen tall enough to keep the piano in the dock under the panel without crowding it: it is out by default. */
-const TALL_QUERY = '(min-height: 900px)';
 /** The side of the panel the lesson card floats on, as stored. */
 const CardSideSchema = z.enum(['left', 'right']);
 /**
@@ -375,8 +432,6 @@ const CardSideSchema = z.enum(['left', 'right']);
  */
 const LiveSchema = z.union([z.boolean(), z.literal('flow'), z.literal('on')]);
 const EnglishSchema = z.boolean();
-/** How long the pointer may rest before the player's secondary controls fade, as a video's do, in ms. */
-const IDLE_MS = 2500;
 /** How far above the dock the pointer lifts the Sound Design tab, inviting a press, in px. */
 const STRIP_REACH = 240;
 /** How long after a press or a wheel on the panel the tab keeps still, in ms: the panel is still being worked. */
@@ -404,8 +459,6 @@ export function stripNear({
 }
 /** How far a press may move and still be a tap, in px. */
 const TAP_SLOP = 10;
-/** The panel's rail, on one line: its height is taken from the room the panel is fitted to. */
-const RAIL_H = 36;
 
 /** What a copy is called when the shared sound it was of has gone, and its name with it (t-52). The visitor renames it. */
 const UNNAMED_COPY = 'Untitled patch';
@@ -416,6 +469,25 @@ const TUTOR_PATTERN_NAME = 'Tutor’s pattern';
 /** A find as one comparable value, so the page can tell a new one from the one it has seen. */
 const findKey = (f: FindTarget | null) =>
   f === null ? null : f.kind === 'areas' ? `areas:${f.ids.join(',')}` : `${f.kind}:${f.id}`;
+
+/** What can take the place of the patch on the panel (`choose`, t-476). */
+type Choice =
+  | { kind: 'preset'; id: string }
+  | { kind: 'sibling'; key: string }
+  | { kind: 'mine'; id: string }
+  | { kind: 'shared' }
+  /** `href`: the address of the link followed there, when it was one, which can name a patch. */
+  | { kind: 'synth'; id: string; href?: string }
+  | { kind: 'member'; over: string; slug: string };
+/** What would go with the patch on the panel: nothing, changes made to it, or perhaps some, where the page can't say. */
+type Loss = 'none' | 'changed' | 'perhaps';
+/** A line under the panel about what has just happened to a patch. */
+interface PatchSaid {
+  tone: 'good' | 'failed';
+  lead?: string;
+  text: string;
+  undo?: () => void;
+}
 
 function freshSession(def: SynthDef, preset: CatalogueSound | undefined): Session {
   return { presetId: preset?.id ?? null, step: null, soundId: null, ...presetState(def, preset) };
@@ -454,6 +526,18 @@ const pushedBlank = (state: unknown): boolean =>
  * own and leaves its idea of the address where it was.
  */
 const blankState = (state: unknown) => (pushedBlank(state) ? { [BLANK_MARK]: true } : null);
+/**
+ * Marks a history entry whose `?view=` this page wrote from the visitor's own choice, rather than one they followed a
+ * link to. Coming back to it, the choice as it stands now is shown: it may have been changed in Settings since (t-472).
+ */
+const VIEW_MARK = 'kysOwnView';
+const ownView = (state: unknown): boolean =>
+  typeof state === 'object' && state !== null && VIEW_MARK in state;
+/** The mark carried over to a new address for the same entry, which keeps its view. */
+const viewState = (state: unknown) => (ownView(state) ? { [VIEW_MARK]: true } : null);
+/** Both marks, for an entry that stays what it is while its address changes. */
+const entryState = (state: unknown) =>
+  pushedBlank(state) || ownView(state) ? { ...blankState(state), ...viewState(state) } : null;
 /** The unmodelled member the address names on this synth's own page, if any. */
 function memberAt(synthId: string): string | null {
   const url = new URL(window.location.href);
@@ -649,7 +733,11 @@ function Synth({
           [ownLayout]: next.long,
         });
       }
-      window.history.replaceState(blankState(window.history.state), '', hereHref(next));
+      window.history.replaceState(
+        { ...blankState(window.history.state), [VIEW_MARK]: true },
+        '',
+        hereHref(next)
+      );
     },
     [hereHref, ownLayout]
   );
@@ -679,16 +767,35 @@ function Synth({
       setView(hash.view);
       return;
     }
-    if (urlView) return;
+    if (urlView && !ownView(window.history.state)) return;
     // Outline is one choice for every synth; Long / Full is this kind of layout's own (`STORAGE_KEYS.layouts`).
     const stored = PanelViewSchema.safeParse(readStored(STORAGE_KEYS.view));
     const longs = LayoutLongSchema.safeParse(readStored(STORAGE_KEYS.layouts));
     const restored = {
       outline: stored.success && stored.data.outline,
-      long: !!ownLayout && longs.success && !!longs.data[ownLayout],
+      long: urlView ? urlView.long : !!ownLayout && longs.success && !!longs.data[ownLayout],
     };
-    if (restored.outline || restored.long) setView(restored);
+    const from = urlView ?? DEFAULT_VIEW;
+    if (restored.outline !== from.outline || restored.long !== from.long) setView(restored);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once, on arrival
+  // Outline chosen in another tab, on the settings page or another synth's: this panel is drawn that way too, and its
+  // address says so. Layout stays, as it is this synth's own.
+  useEffect(
+    () =>
+      followStored(STORAGE_KEYS.view, (raw) => {
+        const chosen = PanelViewSchema.safeParse(raw);
+        const now = viewRef.current;
+        if (!chosen.success || chosen.data.outline === now.outline) return;
+        const next = { ...now, outline: chosen.data.outline };
+        setViewState(next);
+        window.history.replaceState(
+          { ...blankState(window.history.state), [VIEW_MARK]: true },
+          '',
+          hereHref(next)
+        );
+      }),
+    [hereHref]
+  );
 
   // The panel as drawn: the synth's own layout (modular or compact), or the full faceplate with Long. Only positions
   // and the view differ from `synthDef`.
@@ -698,6 +805,8 @@ function Synth({
   const { data: auth, isPending: authPending } = useSession();
   const signedIn = !!auth;
   const userId = auth?.user.id ?? null;
+  const userName = auth?.user.name ?? null;
+  const userImage = auth?.user.image ?? null;
   const [stored, setSess] = useStoredSession(
     synthDef,
     () => freshSession(synthDef, sounds[0]),
@@ -782,20 +891,48 @@ function Synth({
   // it has been looked for. It lands where the Default patch would, and the same way.
   const carried = useRef<FamilyCarry | null | undefined>(undefined);
   const [carryNote, setCarryNote] = useState<CarryNote | null>(null);
+  // What the page says a patch opening took the place of, with the way back, or that a save kept it (t-476).
+  const [said, setSaid] = useState<PatchSaid | null>(null);
+  // Taken once on arrival, as the carry is: a changed panel left on the synth this one was chosen over, and whether this
+  // is the way back to one, which opens on the panel as it was left.
+  const leftPanel = useRef<LeftPanel | null | undefined>(undefined);
+  const cameBack = useRef(false);
   useEffect(() => {
     // Only a plain arrival takes it: a shared sound's or pattern's page, or one naming its own sound, opens that.
     const own = shared || sharedPattern || soundParam || mineParam;
     if (carried.current === undefined) carried.current = own ? null : takeCarry(synthId);
     const carry = carried.current;
+    if (leftPanel.current === undefined) {
+      leftPanel.current = takeLeftPanel(synthId);
+      cameBack.current = takeReturn(synthId) && !own;
+    }
+    const left = leftPanel.current;
+    if (left)
+      setSaid({
+        tone: 'good',
+        text: `Your changes on the ${left.fromName} were left behind. Undo goes back to them.`,
+        undo: () => {
+          returnToPanel(left.from);
+          router.push(synthHref(left.from), { transitionTypes: ['synth-change'] });
+        },
+      });
     if (carry) {
       setSess(() => carriedSession(synthDef, defaultSound, carry));
       arrivedOnPatch.current = chosenSound(synthDef, defaultSound);
       setCarryNote({ fromName: carry.fromName, dropped: carry.dropped, changed: carry.changed });
-    } else if (switchedTo.current) {
+    } else if (switchedTo.current && !cameBack.current) {
       setSess(() => freshSession(synthDef, defaultSound));
       arrivedOnPatch.current = chosenSound(synthDef, defaultSound);
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once, on arrival
+  // The panel a link's patch is about to be put on over, for `offerLast`: none on a synth chosen over another, whose
+  // stored panel gives way to the Default patch as it is. Read from the browser, since on arrival the session is not
+  // restored yet.
+  const lastPanel = () =>
+    switchedTo.current ? null : parseSession(synthDef, readStored(sessionKey(synthId)));
+  // Offers it back, set below once what it puts back is.
+  const offerLast = useRef<(was: Session | null) => void>(() => undefined);
+  const offerLastPanel = (was: Session | null) => offerLast.current(was);
   // `?sound=` loads that sound over whatever was stored, as a fresh panel, then drops out of the URL: a reload should
   // not throw away what was done on the panel since. Declared after the stored session, so it lands after the restore.
   // A sound the library does not have opens the synth as it would have opened anyway. Only `sound` is taken off: the
@@ -808,13 +945,20 @@ function Synth({
     if (bankHashRoute(hash) || (away && away.id !== synthId)) return;
     const p = sounds.find((x) => x.id === soundParam);
     if (p) {
+      const was = lastPanel();
+      // Once the effects below have run, one of which sets it. The same patch too: the panel's Undo never saw this one.
+      void Promise.resolve(was).then(offerLastPanel);
       glide(() => freshSession(synthDef, p));
       arrivedOnPatch.current = chosenSound(synthDef, p);
       patchLoaded(p.id);
     }
     const url = new URL(window.location.href);
     url.searchParams.delete('sound');
-    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    window.history.replaceState(
+      viewState(window.history.state),
+      '',
+      `${url.pathname}${url.search}${url.hash}`
+    );
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once, on arrival
 
   // ── a shared sound (`f-sharing` h2) ──
@@ -916,7 +1060,8 @@ function Synth({
   const [octave, setOctave] = useState(0);
   const [hold, setHold] = useState(false);
   const [engineError, setEngineError] = useState('');
-  const [zoom, setZoom] = useState<number>(0); // magnifier: 0 = off, else the enlargement
+  // The magnifier: 0 is off, else the enlargement. Kept in the browser, so Settings offers it as well (t-472).
+  const [zoom, setZoom] = useStoredPref<Zoom>(STORAGE_KEYS.zoom, ZoomSchema, 0);
   const [scale, setScale] = useState<PanelScale>(1); // the panel's size: 1 fits the page
   // The phone player or the full panel (`f-phone-player`): `null` until the window and the stored choice are read,
   // while both are in the page and CSS shows one. Hooks that watch the full panel's elements are told when it is put
@@ -947,9 +1092,13 @@ function Synth({
   const [lineageOpen, setLineageOpen] = useState(false);
   const [limitsOpen, setLimitsOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [linksOpen, setLinksOpen] = useState(false);
+  const [patchOpen, setPatchOpen] = useState(false);
   const [scopeOpen, setScopeOpen] = useState(false);
   const settings = useSettings(userId);
   const [tipsOn, setTipsOn] = settings.tips;
+  // Signed out they always play: Settings is for an account, so what the last person here chose could not be turned back.
+  const computerKeys = settings.computerKeys[0] || (!authPending && !signedIn);
   const [dimOn, setDimOn] = settings.dim;
   // Signal on the panel's face (`f-live-panel` t-150, three buttons since t-279): Dim unused is the sound map's
   // "Dim unused parts", kept with the settings; Live signal is the live glow with the lines between the lit parts
@@ -960,6 +1109,14 @@ function Synth({
   const [english, setEnglish] = useStoredPref(STORAGE_KEYS.english, EnglishSchema, false);
   const liveOn = !!routing && (liveStored === 'on' || (dimOn && !!liveStored));
   const [heatOn, setHeatOn] = settings.heat;
+  // How the panel is shown, one view at a time (`f-player-frame` t-454). Each is still kept as it was when they were
+  // switches of their own, the first two with the settings, so what an earlier visit left on opens as the nearest view.
+  const look = lookOf({
+    signal: routingOn && !!routing,
+    sections: areasOn,
+    use: dimOn,
+    sensitive: heatOn,
+  });
   // A synth chosen over another starts with Dim unused, Live signal and the sensitive controls off: they are kept (Dim
   // unused and Sensitive as settings, Live signal in this browser), so would otherwise carry over from the synth before
   // (owner ruling, 2026-11-03). After the settings have read
@@ -976,10 +1133,6 @@ function Synth({
   // ── below `lg`: the side regions as bottom sheets ──
   const small = useMediaQuery(SMALL_QUERY);
   const coarse = useMediaQuery('(pointer: coarse)');
-  // With a pointer that hovers, from `lg` up, the Sound Design strip is a drawer standing on the dock, put away and
-  // brought up; without one it sits in the dock's flow, always on show (`synth.css`).
-  const hovers = useMediaQuery('(hover: hover)');
-  const drawer = hovers && !small;
   const [sheet, setSheet] = useState<SheetId | null>(null);
   const [dockSnap, setDockSnap] = useState<SheetSnap>('half');
   const libraryNode = useKeptNode();
@@ -1066,11 +1219,7 @@ function Synth({
     const keys = sess.cables.map((c) => `${c.from}>${c.to}`);
     const out = (key: string) =>
       patch((s) => ({ ...s, cables: s.cables.filter((c) => `${c.from}>${c.to}` !== key) }));
-    if (
-      keys.length < 2 ||
-      (typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-    ) {
+    if (keys.length < 2 || lessMovement()) {
       patch((s) => ({ ...s, cables: [] }));
       return;
     }
@@ -1087,30 +1236,51 @@ function Synth({
     );
   };
   useEffect(() => {
-    // From `lg` up, with a pointer or a touch screen: the lesson card is over the panel either way, and a press
-    // elsewhere puts it away.
+    // From `lg` up: a press elsewhere puts the strip away.
     if (!designOpen || small) return undefined;
+    // It goes as the press ends: the panel takes the strip's room, and would leave what is being pressed behind.
+    let pressing: (() => void) | null = null;
     const onDown = (e: PointerEvent) => {
       const t = e.target;
       if (!(t instanceof Element)) return;
-      // The strip handles its own presses (its tab, its head, its chapters), and the lesson card is the lesson's.
-      if (t.closest('.kys-design, .kys-card')) return;
+      // The strip handles its own presses (its tab, its head, its chapters), the lesson card is the lesson's, and what
+      // stands in the strip's head (Unplug all cables, a view's legend) is pressed there.
+      if (t.closest('.kys-design, .kys-card, .kys-strip-tools')) return;
       // Once a chapter is chosen the lesson is being followed, and putting the drawer away takes its card with it
       // (t-205): then only its tab or its head does, whatever is pressed meanwhile (the keys, Play, a dialog over the
       // page). Before, a press anywhere else is other work, and puts it away.
       if (chapterChosen.current) return;
       if (panelLit.current && frameRef.current?.contains(t)) return;
-      closeDesign();
+      pressing?.();
+      pressing = afterPress(closeDesign);
     };
     document.addEventListener('pointerdown', onDown, true);
-    return () => document.removeEventListener('pointerdown', onDown, true);
+    return () => {
+      pressing?.();
+      document.removeEventListener('pointerdown', onDown, true);
+    };
   }, [designOpen, small, closeDesign]);
   const [tutorOpen, setTutorOpen] = useState(false);
-  // On a phone the panel settings are behind a button by the sound's name; from `md` up they are always on show.
-  // The piano is out by default on a tall screen and put away on a short one, until the Piano button says otherwise.
-  const tall = useMediaQuery(TALL_QUERY);
-  const [deckChoice, setDeckOn] = useStoredPref(STORAGE_KEYS.deck, DeckSchema, null);
-  const deckOn = deckChoice ?? tall;
+  // The lesson's card (or the inspector) and the tutor's drawer stand at the panel's side. Where the window has no room
+  // for both, they share it (`f-player-drawers` t-462): the one asked for last is in front, and neither is put away.
+  const [besideFront, setBesideFront] = useState<Beside>('card');
+  const [cardLifted, setCardLifted] = useState(false);
+  const [tutorHead, setTutorHead] = useState<HTMLDivElement | null>(null);
+  const openTutor = () => {
+    setTutorOpen(true);
+    setBesideFront('tutor');
+  };
+  // What the Play deck's tray holds from `lg` up (`f-player-frame` t-455): the keys, the sequencer, the effects or the
+  // scope, one at a time, or nothing.
+  const { tray, open: openTray, press: pressTray } = useTray();
+  // The wave and its harmonics as the panel's settings predict them, worked out only while they are on show.
+  const harmShown = small ? harmOn : tray === 'scope';
+  // The sequencer brought into view for what has gone into it. It takes the lesson strip's place, the two being too tall
+  // to have open together, but a lesson's card is left as it is.
+  const showSequencer = () => {
+    openTray('sequencer');
+    setDesignOpen(false);
+  };
   const tutorBtnRef = useRef<HTMLButtonElement | null>(null);
   const closeTutor = useCallback(() => {
     setTutorOpen(false);
@@ -1132,69 +1302,31 @@ function Synth({
   };
   // A lesson section from the strip: the card from `lg` up, the Lesson sheet below it.
   const openSection = (id: CardId) => {
-    if (small)
-      return id === 'fx' ? undefined : openSheet(id === 'inspector' ? 'inspector' : 'lesson');
-    setCard((c) => (c === id && id !== 'build' ? null : id));
+    if (small) return openSheet(id === 'inspector' ? 'inspector' : 'lesson');
+    setBesideFront('card');
+    // Pressed for a card the tutor is in front of, it brings the card up rather than closing what is not in sight.
+    setCard((c) => (c === id && id !== 'build' && !cardBehind ? null : id));
   };
 
-  // From `lg` up the dock is pinned to the bottom of the screen. The page keeps room under it to scroll past, and the
-  // panel is fitted to the height between the top of the panel and the dock (`panelFrameStyle` reads the variables),
-  // less the sequencer's rack while it is open under the panel (t-281), so the two are on screen together.
+  // From `lg` up the player is a frame as tall as the window: the header, the stage, the deck (`player-frame.css`). The
+  // deck's height is written for what stands on it from outside the frame's flow (the lesson card, the tour).
   const rootRef = useRef<HTMLDivElement | null>(null);
   const dockRef = useRef<HTMLDivElement | null>(null);
-  // The sequencer is open; under the panel from `lg` up (a rack module, t-281), in its sheet below it.
-  const [seqOpen, setSeqOpen] = useState(false);
-  const seqDocked = !small && seqOpen;
-  // The sequencer's rack under the panel, from `lg` up while it is open.
-  const rackRef = useRef<HTMLDivElement>(null);
   // The dock's effects re-run on `phoneView.shown` too: the panel (and its dock) mounts when the phone player gives
   // way to it, which can be a render after `small` changed.
   useEffect(() => {
     const root = rootRef.current;
     const dock = dockRef.current;
-    const scroller = scrollerRef.current;
-    if (!root || !dock || !scroller) return undefined;
-    if (small || typeof ResizeObserver === 'undefined') {
-      root.style.removeProperty('--kys-dock-h');
-      root.style.removeProperty('--kys-fit-chrome');
-      return undefined;
-    }
-    const rack = rackRef.current;
-    const measure = () => {
-      const dockH = dock.offsetHeight;
-      // The rack with its margins (10px over it, 12px under it, in `.kys-rack`).
-      const rackH = rack?.isConnected ? rack.offsetHeight + 22 : 0;
-      // Full screen, what is above the panel is the player's own top, not the page's header.
-      const full = document.fullscreenElement;
-      const top = full?.contains(scroller)
-        ? scroller.getBoundingClientRect().top - full.getBoundingClientRect().top + full.scrollTop
-        : scroller.getBoundingClientRect().top + window.scrollY;
-      root.style.setProperty('--kys-dock-h', `${dockH}px`);
-      // The space over the panel and under it: what is above it on the page, the scroller's padding, the panel's
-      // rail, the rack and the dock.
-      root.style.setProperty(
-        '--kys-fit-chrome',
-        `${Math.round(top + dockH + rackH + 40 + RAIL_H)}px`
-      );
-    };
+    if (!root || !dock || small || typeof ResizeObserver === 'undefined') return undefined;
+    const measure = () => root.style.setProperty('--kys-dock-h', `${dock.offsetHeight}px`);
     measure();
-    // Written on the next frame, not inside the observer's callback: a taller dock (the piano shown) or rack refits the
-    // panel, which resizes the root it also watches, and a resize inside the callback is a "ResizeObserver loop".
-    let frame = 0;
-    const ro = new ResizeObserver(() => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(measure);
-    });
+    const ro = new ResizeObserver(measure);
     ro.observe(dock);
-    ro.observe(root);
-    if (rack) ro.observe(rack);
-    document.addEventListener('fullscreenchange', measure);
     return () => {
-      cancelAnimationFrame(frame);
       ro.disconnect();
-      document.removeEventListener('fullscreenchange', measure);
+      root.style.removeProperty('--kys-dock-h');
     };
-  }, [small, scrollerRef, seqDocked, phoneView.shown]);
+  }, [small, phoneView.shown]);
 
   // The Sound Design tab lifts as the pointer comes near the dock (`stripNear`), inviting a press: not while the panel
   // is being worked (a drag, or a press or wheel on it within `PANEL_QUIET_MS`), so a turn of a knob at the panel's
@@ -1241,30 +1373,6 @@ function Synth({
       dock.removeAttribute('data-near');
     };
   }, [small, scrollerRef, phoneView.shown]);
-
-  // The video feel: with the pointer at rest, the player's secondary controls fade until it moves again. Not while
-  // the sounds are open. Set on the element, not in state, so resting and waking do not render the page.
-  useEffect(() => {
-    const root = rootRef.current;
-    if (small || soundsOpen || !root) return undefined;
-    let t: ReturnType<typeof setTimeout> | undefined;
-    const wake = () => {
-      if (root.hasAttribute('data-idle')) root.removeAttribute('data-idle');
-      clearTimeout(t);
-      t = setTimeout(() => root.setAttribute('data-idle', ''), IDLE_MS);
-    };
-    wake();
-    window.addEventListener('pointermove', wake, { passive: true });
-    window.addEventListener('pointerdown', wake, { passive: true });
-    window.addEventListener('keydown', wake);
-    return () => {
-      clearTimeout(t);
-      window.removeEventListener('pointermove', wake);
-      window.removeEventListener('pointerdown', wake);
-      window.removeEventListener('keydown', wake);
-      root.removeAttribute('data-idle');
-    };
-  }, [small, soundsOpen]);
 
   // ── audio ──
   const engine = useMemo(() => (typeof window === 'undefined' ? null : getEngine()), []);
@@ -1364,11 +1472,11 @@ function Synth({
   const [pred, setPred] = useState<Prediction | null>(null);
   useEffect(() => {
     const t = setTimeout(
-      () => setPred(harmOn ? predict(synthDef, sess.values, sess.cables, wheel) : null),
-      harmOn ? 60 : 0
+      () => setPred(harmShown ? predict(synthDef, sess.values, sess.cables, wheel) : null),
+      harmShown ? 60 : 0
     );
     return () => clearTimeout(t);
-  }, [harmOn, synthDef, sess.values, sess.cables, wheel]);
+  }, [harmShown, synthDef, sess.values, sess.cables, wheel]);
 
   // ── sound map: which controls are in the sound, and which it is most sensitive to ──
   // It works from `synthDef`, not the drawn layout, so it gives the same answers whichever layout is showing.
@@ -1381,7 +1489,7 @@ function Synth({
     },
     []
   );
-  const mapOn = dimOn || heatOn;
+  const mapOn = look === 'use' || look === 'sensitive';
   const soundKey = `${synthId}/${shown?.id ?? ''}/${step}`;
   // The notes the map probes with, as numbers, so a sound re-read with the same riff (a rename, a share) does not
   // restart the analysis.
@@ -1549,8 +1657,6 @@ function Synth({
     syncSounding(h);
   };
 
-  const rememberMidi = useCallback((v: boolean) => writeStored(STORAGE_KEYS.midi, v), []);
-  const loadMidi = useCallback(() => readStored(STORAGE_KEYS.midi) === true, []);
   // A wheel lane playing over MIDI out (`f-performance-wheels`): the pattern has one, and it is sent and playing. Its
   // CC 1 coming back in (a DAW echoing it) is not the hand, but the controller's own wheel is (t-313): what a step the
   // lane leaves alone sends, and what live record writes (t-310). So only what MIDI out has just sent on it is dropped.
@@ -1583,8 +1689,7 @@ function Synth({
     noteOff,
     onWheel: wheelIn,
     onBend: bendIn,
-    remember: rememberMidi,
-    load: loadMidi,
+    ...midiPref,
   });
   // The browser only starts sound after a click, so connecting MIDI also turns the sound on.
   const connectMidi = () => {
@@ -1621,7 +1726,6 @@ function Synth({
   }, [engine, tempoBpm, following]);
   // The sequencer (`f-step-sequencer` t-80): it holds the sound's riff as a pattern. The bar's Play and the sequencer are one
   // transport: with the sequencer open, Play plays the pattern; either one starting stops the other, and Stop stops both.
-  // (`seqOpen` is declared over the dock's measurement, which fits the panel around it.)
   // Mod lanes (t-82) play the panel with a lane's values in place of the panel's: the settings the voice gets, made the
   // same way, with those controls changed. A lane can't move the voice between mono, poly and dual, which would let go
   // of every held note on each step it did: a step that would plays the panel's settings.
@@ -1701,7 +1805,7 @@ function Synth({
   // up with a knob being dragged, and with a lane moving the filter or the wheel. waveStory's attribution is hundreds
   // of calls and stays in the dialog.
   const cutoffNow = useMemo(() => {
-    if (!harmOn) return null;
+    if (!harmShown) return null;
     try {
       return synthDef.toEngine(playedValues, {
         wheel: wheelShown,
@@ -1710,7 +1814,7 @@ function Synth({
     } catch {
       return null; // the panel already reports the error
     }
-  }, [harmOn, synthDef, playedValues, sess.cables, wheelShown]);
+  }, [harmShown, synthDef, playedValues, sess.cables, wheelShown]);
   const wheelSaid = useMemo(
     () => (reach && routing ? wheelSays(synthDef, routing, reach) : null),
     [reach, routing, synthDef]
@@ -1839,75 +1943,23 @@ function Synth({
     if (isLoading()) queue('pattern', true);
     else await patternNow();
   }, [isLoading, patternNow, queue]);
-  // Opened (from the bar, a panel button, the tutor or a shared pattern's link), the module is brought into view under
-  // the panel, above the pinned dock. Asked for by a count, so asking again with it already open scrolls to it too,
-  // and a request made below `lg`, where it is a sheet, is not taken up later.
-  const [revealAsked, setRevealAsked] = useState(0);
-  const revealShown = useRef(0);
-  const revealRack = useCallback(() => {
-    if (!small) setRevealAsked((n) => n + 1);
-  }, [small]);
-  useEffect(() => {
-    if (!seqDocked || revealAsked === revealShown.current) return undefined;
-    revealShown.current = revealAsked;
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    // On the next frame, once the dock is laid out without the strip the module put away; its scroll margin is the
-    // dock's height as it is then, read rather than taken from `--kys-dock-h`, which is written a frame later.
-    const raf = requestAnimationFrame(() => {
-      const rack = rackRef.current;
-      if (!rack) return;
-      const dockH = dockRef.current?.offsetHeight;
-      if (dockH !== undefined) rack.style.scrollMarginBottom = `${dockH + 16}px`;
-      rack.scrollIntoView?.({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
-      // The target is worked out as the scroll starts: from here the stylesheet's margin, which follows the dock, holds.
-      rack.style.removeProperty('scroll-margin-bottom');
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [seqDocked, revealAsked]);
   // The bar's Sequencer button, which focus returns to when the module's power switch puts it away.
   const seqBtnRef = useRef<HTMLButtonElement | null>(null);
   const powerOff = () => {
-    setSeqOpen(false);
+    openTray('keys');
     seqBtnRef.current?.focus();
   };
 
-  // With a pointer, the Sound Design strip is a drawer standing on the dock, outside the dock's height, so the lesson
-  // card is lifted by the drawer's open height (`--kys-strip-h`) to stay above it rather than behind it. Observed as it
-  // slides, so the card rises with it. Where the strip is in the dock's flow (no hover), the dock's height already
-  // counts it. Whether it floats is read once a run, and the run is redone when a keyboard or trackpad comes or goes.
-  useEffect(() => {
-    const root = rootRef.current;
-    const design = dockRef.current?.querySelector<HTMLElement>('.kys-design');
-    const body = design?.querySelector<HTMLElement>('.kys-design-body');
-    if (!root || !design || !body || small || typeof ResizeObserver === 'undefined') {
-      root?.style.removeProperty('--kys-strip-h');
-      return undefined;
-    }
-    if (getComputedStyle(design).position !== 'absolute') {
-      root.style.setProperty('--kys-strip-h', '0px');
-      return () => root.style.removeProperty('--kys-strip-h');
-    }
-    // Written only when it changes: it is on the page's root, so every write restyles the panel.
-    let last = -1;
-    const measure = () => {
-      const h = body.offsetHeight;
-      if (h === last) return;
-      last = h;
-      root.style.setProperty('--kys-strip-h', `${h}px`);
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(body);
-    return () => {
-      ro.disconnect();
-      root.style.removeProperty('--kys-strip-h');
-    };
-  }, [small, seqDocked, hovers, phoneView.shown]);
-
-  const seqShown = small ? sheet === 'sequencer' : seqOpen;
+  const seqShown = small ? sheet === 'sequencer' : tray === 'sequencer';
   // The riff plays through the sequencer (t-234), so the sequencer playing is the page playing; so is a start waiting
   // on a load, which every transport shows as Stop (cancelling it), and Replay does not start over.
   const transportPlaying = seq.playing || waiting;
+  const audible = useAudible();
+  // Heard, not only pressed: the sound is on, and the keys, MIDI in or the sequencer is playing through it. What the
+  // tutor plays is not the visitor playing.
+  usePlayed(synthId, userId, audio === 'on' && audible && (sounding || seq.playing), () =>
+    panelPrefOf(stored)
+  );
   const { noteIn: seqNoteIn, noteOut: seqNoteOutFn } = seq;
   useEffect(() => {
     noteToSeq.current = seqShown ? seqNoteIn : () => false;
@@ -1964,9 +2016,8 @@ function Synth({
     if (!sharedPattern?.pattern || !sharedFrom) return;
     loadPattern(sharedPattern.pattern, sharedFrom);
     // Brought into view: the pattern opened is what the link was for.
-    revealRack();
-    setSeqOpen(true);
     if (small) openSheet('sequencer');
+    else showSequencer();
   };
   useEffect(() => {
     loadSharedPattern();
@@ -2283,13 +2334,10 @@ function Synth({
   // Opened by the bar's Sequencer button or a panel button (t-85).
   const openSequencer = () => {
     if (small) openSheet('sequencer');
-    else {
-      revealRack();
-      setSeqOpen(true);
-      // The docked sequencer takes the strip's place: the drawer is put away, the lesson with it, rather than left
-      // open behind it to come back up when the sequencer closes.
-      closeDesign();
-    }
+    // It takes the strip's place, which is put away rather than left open behind it to come back up when the sequencer
+    // closes. The lesson's card stays beside the panel, with its own Back and Next, so a step can be followed while a
+    // pattern plays or is written.
+    else showSequencer();
     // Opened while the riff plays, it plays on as the pattern: it is the riff, until it is edited.
     riffToPattern();
     retryPlayed?.();
@@ -2297,7 +2345,7 @@ function Synth({
   const toggleSequencer = () => {
     if (!seqShown) openSequencer();
     else if (small) openSheet(null);
-    else setSeqOpen(false);
+    else openTray('keys');
   };
   // The riff plays through the sequencer (t-234), which holds it as a pattern (at the tempo knob's tempo, and moved
   // by it), so it shows on the bar as any pattern does. From its top, as another pattern playing gives way to it.
@@ -2386,6 +2434,12 @@ function Synth({
   const downKeysRef = useRef(new Map<string, number>());
   useEffect(() => {
     const downKeys = downKeysRef.current;
+    // Switched off in Settings (t-478): no letter is ours, and one held as it went off is let go.
+    if (!computerKeys) {
+      downKeys.forEach((n) => noteOff(n));
+      downKeys.clear();
+      return undefined;
+    }
     // Held keys are tracked by the physical key: its character can change between press and release (Shift turns
     // `;` into `:`), and a release that did not match would leave the note sounding.
     const physical = (e: KeyboardEvent) => e.code || e.key.toLowerCase();
@@ -2428,7 +2482,7 @@ function Synth({
       window.removeEventListener('keyup', ku);
       window.removeEventListener('blur', blur);
     };
-  }, [noteOn, noteOff, octave]);
+  }, [noteOn, noteOff, octave, computerKeys]);
 
   // ── actions ──
   const onChange = useCallback(
@@ -2593,6 +2647,18 @@ function Synth({
     if (playing) void playRiff();
   };
 
+  // On a shared sound's page with something else on the panel for good, the address becomes the synth's own, so a reload
+  // opens that rather than the shared sound (t-51).
+  const leaveSharedAddress = () => {
+    if (!shared) return;
+    setAtShared(false);
+    window.history.replaceState(
+      viewState(window.history.state),
+      '',
+      synthHref(synthId, viewRef.current)
+    );
+  };
+
   // What the session does not name but tells one patch from another, as last rendered.
   const unnamed = useRef({ designed, sibling, sharedPanel });
   useEffect(() => {
@@ -2605,7 +2671,8 @@ function Synth({
   // the rest of the same press, or puts on or takes off a pattern the tutor wrote for the patch, and counts what that
   // leaves in all three as the change's own.
   const undoable = (change: () => void) => {
-    const before = { sess: stored, designed, sibling, sharedPanel, carryNote };
+    setSaid(null);
+    const before = { sess: stored, designed, sibling, sharedPanel, carryNote, atShared };
     const set = { fx: fxNow.current, backing: backingNow.current };
     const kept = seq.keep();
     // One of theirs plays its own pattern, which is read as it opens unless something else is put back in its place.
@@ -2649,6 +2716,7 @@ function Synth({
         Object.assign(left, put.was);
       }
       openSeq.current++;
+      setSaid(null);
       const now = unnamed.current;
       setDesigned(before.designed);
       setSibling(before.sibling);
@@ -2656,6 +2724,12 @@ function Synth({
       if (before.sharedPanel && shared) {
         setSharedPanel(before.sharedPanel);
         writeStored(sharedFromKey(synthId), shared.slug);
+      } else if (now.sharedPanel) {
+        // The change was opening the shared sound: it goes again, and its address with it if it had been left.
+        setSharedPanel(null);
+        setSharedNotice(null);
+        writeStored(sharedFromKey(synthId), null);
+        if (!before.atShared) leaveSharedAddress();
       }
       // Afresh when it is another patch the session does not name: the history would otherwise run on and panel Undo
       // put a design back under a sibling's name (t-326). After a Restore it is the same patch, and keeps its history.
@@ -2675,6 +2749,84 @@ function Synth({
     };
     return { undo, settle };
   };
+  // ── what a new patch would take away (t-476) ──
+  // The patch on the panel as it was opened, last saved, or set by the lesson's step; null while it can't be said, with
+  // one of the user's open whose saved panel is not here.
+  const patchAsOpened = (): PanelState | null => {
+    if (ownSoundPending || (openSound && !savedOpen)) return null;
+    if (step != null && shown) return lessonState(synthDef, shown, step);
+    if (savedOpen) return savedOpen;
+    if (sharedPanel) return sharedPanel;
+    return presetState(
+      synthDef,
+      designed?.preset ?? (openSound ? null : sibling?.preset) ?? preset ?? null
+    );
+  };
+  // The panel against that, cables and all. Controls moved while at a lesson's step are never counted as changes to a
+  // patch, so they are not asked about: they go with an Undo.
+  const lossNow = (): Loss => {
+    const from = patchAsOpened();
+    if (!from) return 'perhaps';
+    if (samePatch(synthDef, stored, from)) return 'none';
+    return step == null ? 'changed' : 'perhaps';
+  };
+  // Puts something on the panel in place of what is there, and says so with an Undo.
+  const offerUndo = (change: () => void, lost: Loss, name: string) => {
+    const { undo } = undoable(change);
+    setSaid({
+      tone: 'good',
+      text:
+        lost === 'changed'
+          ? `Your changes to ${name} are off the panel. Undo puts them back.`
+          : `${name.charAt(0).toUpperCase()}${name.slice(1)} is off the panel. Undo puts it back as you had it.`,
+      undo,
+    });
+  };
+  // For a patch opened after a wait, which has to put back the panel as it is by then.
+  const offerUndoRef = useRef(offerUndo);
+  useEffect(() => {
+    offerUndoRef.current = offerUndo;
+  });
+  useEffect(() => {
+    // The panel a link's patch has been put on over, offered back where it had been changed: it says nothing where it
+    // was a patch as it opens, or as it was saved.
+    offerLast.current = (was) => {
+      if (!was) return;
+      const at = openSeq.current;
+      const changedFrom = async (): Promise<boolean> => {
+        if (!was.soundId) {
+          const from = sounds.find((p) => p.id === was.presetId);
+          return !from || !samePatch(synthDef, was, lessonState(synthDef, from, was.step));
+        }
+        try {
+          const d = await apiClient.get<UserSoundDetail>(
+            `/api/v1/sounds/${encodeURIComponent(was.soundId)}`
+          );
+          const from = d.panel ?? d.fitted;
+          return !from || !samePatch(synthDef, was, fitPanel(synthDef, from.values, from.cables));
+        } catch {
+          return true;
+        }
+      };
+      void changedFrom().then((lost) => {
+        // Something else has been opened since.
+        if (!lost || at !== openSeq.current) return;
+        setSaid({
+          tone: 'good',
+          text: 'The panel you left here had changes. Undo puts it back.',
+          undo: () => {
+            openSeq.current++;
+            setSaid(null);
+            leaveShared();
+            setDesigned(null);
+            setSibling(null);
+            glide(() => was, { fresh: true });
+            leaveSharedAddress();
+          },
+        });
+      });
+    };
+  });
   // A sound the tutor designed opens as choosing a library sound does, with its own lesson in the Lesson panel. The
   // tutor's Undo is handed what puts back everything that was on the panel before, its lesson and step included.
   const openDesign = (d: TutorDesign) =>
@@ -2753,11 +2905,8 @@ function Synth({
     if (o.fx !== undefined) changeRack(rackForPatch(rack, o.fx));
     const set = JSON.stringify(fxNow.current);
     const drumsBack = o.drums ? changeBacking({ drums: o.drums }) : null;
-    if (!small) {
-      // Brought into view under the panel, to show the tutor's pattern.
-      revealRack();
-      setSeqOpen(true);
-    }
+    // Brought into view, to show the tutor's pattern.
+    if (!small) showSequencer();
     return {
       held,
       undo: () => {
@@ -2779,12 +2928,13 @@ function Synth({
       // A walkthrough left open would come back with the sheet, and hide the composer the question is in.
       pointElsewhere();
       openSheet('tutor');
-    } else setTutorOpen(true);
+    } else openTutor();
   };
 
   // Open one of the user's sounds: it replaces the panel, as choosing a library sound does. One the synth has moved on
   // from opens with what still fits, and says what did not.
-  const openMine = async (id: string) => {
+  // `offer`: what it takes away, said with an Undo once it is on; or `link`, for one a link opened over the last panel.
+  const openMine = async (id: string, offer?: { lost: Loss; name: string } | 'link') => {
     const seq = ++openSeq.current;
     setMineNotice(null);
     let d: UserSoundDetail;
@@ -2810,12 +2960,20 @@ function Synth({
     // A copy keeps its library sound's lesson beside it while the library still has that sound. Any other leaves the
     // library sound that was on the panel behind, so it is not credited or read as this one's.
     const lib = d.source && sounds.some((x) => x.id === d.source?.slug) ? d.source.slug : null;
-    focusStore.set(null);
-    leaveShared();
-    setDesigned(null);
-    setSibling(null);
-    glide(() => ({ presetId: lib, step: null, soundId: d.id, ...panel }));
-    choosePatch();
+    const land = () => {
+      focusStore.set(null);
+      leaveShared();
+      setDesigned(null);
+      setSibling(null);
+      glide(() => ({ presetId: lib, step: null, soundId: d.id, ...panel }));
+      choosePatch();
+    };
+    if (offer === 'link') {
+      const was = storedRef.current;
+      if (!switchedTo.current) offerLast.current(was);
+      land();
+    } else if (offer) offerUndoRef.current(land, offer.lost, offer.name);
+    else land();
     setSaved({ id: d.id, ...panel });
     mine.put(d);
     if (!d.panel)
@@ -2849,10 +3007,14 @@ function Synth({
     const hash = window.location.hash;
     const away = hashTarget(hash, (id) => synths.some((s) => s.id === id));
     if (bankHashRoute(hash) || (away && away.id !== synthId)) return;
-    if (signedIn) void openMine(mineParam);
+    if (signedIn) void openMine(mineParam, 'link');
     const url = new URL(window.location.href);
     url.searchParams.delete('mine');
-    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    window.history.replaceState(
+      viewState(window.history.state),
+      '',
+      `${url.pathname}${url.search}${url.hash}`
+    );
   }, [authPending, signedIn]); // eslint-disable-line react-hooks/exhaustive-deps -- once, when the session is known
 
   // Load the shared sound onto the panel, as opening one of the user's does. `keep`: the stored panel was opened from
@@ -2889,7 +3051,11 @@ function Synth({
     );
     if (!atShared && !sharedGone.current) {
       setAtShared(true);
-      window.history.replaceState(null, '', sharedSoundHref(synthId, shared.slug, viewRef.current));
+      window.history.replaceState(
+        viewState(window.history.state),
+        '',
+        sharedSoundHref(synthId, shared.slug, viewRef.current)
+      );
     }
   };
   // On arrival, over whatever was stored, as `?sound=` does: the address names this sound. The account's last panel
@@ -2903,7 +3069,9 @@ function Synth({
     const reload =
       readStored(sharedFromKey(synthId)) === shared.slug &&
       parseSession(synthDef, readStored(sessionKey(synthId))) !== null;
+    const was = reload ? null : lastPanel();
     loadShared(reload);
+    offerLast.current(was);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once, on arrival
 
   // The panel as the sounds API takes it, remembered so a save can count from exactly what was sent.
@@ -2931,10 +3099,7 @@ function Synth({
       patch((s) => ({ ...s, soundId: d.id }));
       // On a shared sound's page the new sound is what is open now, so the address becomes the synth's own and a reload
       // opens it rather than the shared sound (t-51).
-      if (shared) {
-        setAtShared(false);
-        window.history.replaceState(null, '', synthHref(synthId, viewRef.current));
-      }
+      leaveSharedAddress();
     }
   };
 
@@ -2943,29 +3108,32 @@ function Synth({
   // the copy rather than the shared sound (t-51). If the original has stopped being shared since the page opened, there
   // is nothing to credit: the panel alone is saved as a new sound of theirs, under a name of no one's, and says so. Its
   // owner's name and notes stay out of it: they were withdrawn with the sound (t-52).
+  const sendSharedCopy = async (slug: string): Promise<{ d: UserSoundDetail; gone: boolean }> => {
+    const panel = panelInput();
+    try {
+      const d = await apiClient.post<UserSoundDetail>('/api/v1/sounds', {
+        body: { synthId, source: { shared: slug }, panel },
+      });
+      return { d, gone: false };
+    } catch (err) {
+      if (!sharedSourceGone(err)) throw err;
+      const d = await apiClient.post<UserSoundDetail>('/api/v1/sounds', {
+        body: { synthId, name: UNNAMED_COPY, panel },
+      });
+      sharedGone.current = true;
+      return { d, gone: true };
+    }
+  };
   const copyShared = async (): Promise<SharedCopyResult> => {
     if (!shared) return { ok: false, error: 'There is no shared patch to copy.' };
     const seq = openSeq.current;
-    const panel = panelInput();
-    let gone = false;
-    let d: UserSoundDetail;
+    let copy: { d: UserSoundDetail; gone: boolean };
     try {
-      d = await apiClient.post<UserSoundDetail>('/api/v1/sounds', {
-        body: { synthId, source: { shared: shared.slug }, panel },
-      });
-    } catch (err) {
-      if (!sharedSourceGone(err))
-        return { ok: false, error: 'The copy could not be saved. Try again.' };
-      try {
-        d = await apiClient.post<UserSoundDetail>('/api/v1/sounds', {
-          body: { synthId, name: UNNAMED_COPY, panel },
-        });
-      } catch {
-        return { ok: false, error: 'The copy could not be saved. Try again.' };
-      }
-      gone = true;
-      sharedGone.current = true;
+      copy = await sendSharedCopy(shared.slug);
+    } catch {
+      return { ok: false, error: 'The copy could not be saved. Try again.' };
     }
+    const { d, gone } = copy;
     // something else was opened while it saved: the copy is in My sounds, but not what is on the panel now
     if (seq !== openSeq.current) mine.put(d);
     else onSaved(d, 'created');
@@ -3092,8 +3260,8 @@ function Synth({
   // controls itself while the panel is at a step picked here, as the lesson does in its sheet below `lg`. Only while
   // the lesson is up, in the drawer or its card: put away, the drawer takes the step's light with it, and opening it
   // again puts the light back (t-228).
-  // Without hover the strip is in the dock's flow, not a drawer, and stays on show: there the light stays with it.
-  const litKey = litFor === synthId && (!drawer || designOpen || card === 'build') ? stepKey : '';
+  // Below `lg` the strip stays on show, and the light with it.
+  const litKey = litFor === synthId && (small || designOpen || card === 'build') ? stepKey : '';
   useEffect(() => {
     panelLit.current = litKey !== '';
   }, [litKey]);
@@ -3137,10 +3305,48 @@ function Synth({
     });
   }, [small, sheet, dockSnap, def, scrollerRef]);
 
+  // In the frame the panel has a room of its own, which it is bigger than when it is at its smallest or zoomed: what the
+  // step asks for is brought into view in it as the lesson opens, on each step, as each move is made, and when its line
+  // of the card is pointed at (`f-lesson-beside` t-457).
+  const showOnPanel = useCallback(
+    (ids: string[]) => {
+      const svg = frameRef.current?.querySelector('svg');
+      const scroller = scrollerRef.current;
+      if (svg && scroller && ids.length) revealInScroller({ svg, scroller, def, ids });
+    },
+    [def, scrollerRef]
+  );
+  const onLesson = !small && (designOpen || card === 'build');
+  useEffect(() => {
+    if (!onLesson || !litKey) return undefined;
+    // Two frames on, once the panel has been fitted to the room the card leaves it.
+    let t = requestAnimationFrame(() => {
+      t = requestAnimationFrame(() => showOnPanel(litKey.split('|')));
+    });
+    return () => cancelAnimationFrame(t);
+  }, [onLesson, litKey, card, showOnPanel]);
+  useEffect(() => {
+    if (!onLesson) return undefined;
+    return moveStore.subscribe(() => {
+      const m = moveStore.get();
+      if (m) showOnPanel(m.ids);
+    });
+  }, [onLesson, showOnPanel]);
+
+  // The sequencer's open mod lane rings the control it moves: that is brought into view the same way, as a lane is
+  // opened. A lesson being followed keeps the panel where its step is.
+  const laneOf = useStore(laneStore, (l) => l?.id ?? null);
+  useEffect(() => {
+    if (small || onLesson || !laneOf) return undefined;
+    // Two frames on, once the panel has been fitted to the room the lane leaves it.
+    let t = requestAnimationFrame(() => {
+      t = requestAnimationFrame(() => showOnPanel([laneOf]));
+    });
+    return () => cancelAnimationFrame(t);
+  }, [small, onLesson, laneOf, showOnPanel]);
+
   // Each stop of the tutor's walkthrough is brought into the part of the panel the tutor leaves clear: above its docked
-  // sheet below `lg`; from `lg` up, left of its drawer and above the dock. A panel that fits the page has nothing to
-  // scroll, so it is lent as much room on its right (`guideRoomRef`) as the drawer covers.
-  const guideRoomRef = useRef<HTMLDivElement>(null);
+  // sheet below `lg`; from `lg` up, left of its drawer and above the dock.
   useEffect(() => {
     if (!guide || (small && dockSnap !== 'half')) return undefined;
     const t = requestAnimationFrame(() => {
@@ -3152,10 +3358,6 @@ function Synth({
       const right = drawerEl
         ? document.documentElement.clientWidth - drawerEl.offsetWidth - TUTOR_DRAWER_EDGE
         : undefined;
-      if (right !== undefined && scroller && guideRoomRef.current) {
-        const covered = Math.max(0, scroller.getBoundingClientRect().right - right);
-        guideRoomRef.current.style.width = `${covered}px`;
-      }
       revealOnPanel({
         svg,
         scroller,
@@ -3171,27 +3373,6 @@ function Synth({
     return () => cancelAnimationFrame(t);
   }, [guide, small, dockSnap, def, scrollerRef]);
 
-  // The signal diagram keeps clear of the tutor's drawer, which floats over its right-hand side (t-438): it is drawn in
-  // what is left, and scrolls in it where that is narrow.
-  const routingBackRef = useRef<HTMLDivElement>(null);
-  const besideTutor = routingOn && tutorOpen && !small;
-  useLayoutEffect(() => {
-    const back = routingBackRef.current;
-    if (!back || !besideTutor) return undefined;
-    const measure = () => {
-      const width = document.getElementById(TUTOR_DRAWER_ID)?.offsetWidth ?? 0;
-      const left = document.documentElement.clientWidth - width - TUTOR_DRAWER_EDGE;
-      const covered = Math.max(0, back.getBoundingClientRect().right - left);
-      back.style.setProperty('--routing-covered', `${covered}px`);
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    return () => {
-      window.removeEventListener('resize', measure);
-      back.style.removeProperty('--routing-covered');
-    };
-  }, [besideTutor]);
-
   // On a small touch screen a tap on the panel opens the Inspector on what was tapped, in place of the floating card.
   // Not while another sheet is up, and not on the first tap of a cable being plugged in, which the second tap needs.
   // Only a tap that pointed at something: the focus stays on the last thing touched, so a tap on bare panel would
@@ -3202,45 +3383,103 @@ function Synth({
   const focusBefore = useRef<ReturnType<typeof focusStore.get>>(null);
   // The rails along the panel's head and foot are of its faceplate: its colour and its case ink (`caseInk`, else the
   // silkscreen `ink`; the strip and lesson card take their roles from the same), or the outline
-  // drawing's paper and ink. The width of the panel, zoomed with it, up to the screen's. With the routing view showing,
-  // the whole width: the view is not the panel's shape, so a tall, narrow panel's width would squeeze it (t-223), and
-  // the rails stay the same width as the view between them.
+  // drawing's paper and ink. The width of the panel, zoomed with it, up to the screen's. With the routing view showing
+  // they are as wide as the view between them: under 1024 px the whole width, as a tall, narrow panel's would squeeze it
+  // (t-223); in the frame the panel's own, so choosing a view never moves the strips from under the pointer.
   // A light faceplate takes a softer shadow on the light stage: the dark one a black panel casts reads as a smudge.
   const lightFace = !view.outline && isLightFace(def.theme.panel);
   const plate = view.outline ? PAPER : def.theme.panel;
   const plate2 = view.outline ? PAPER : def.theme.panel2 || def.theme.panel;
   const print = view.outline ? INK : (def.theme.caseInk ?? def.theme.ink);
-  const railStyle: CSSProperties & Record<'--rail-face' | '--rail-face2' | '--rail-print', string> =
-    {
-      ...(routingOn && routing ? { width: '100%' } : panelRailStyle(faceView(def), scale)),
-      '--rail-face': plate,
-      '--rail-face2': plate2,
-      '--rail-print': print,
-    };
-  // A fourth setting (Layout on a modular, Labels on a translated panel) needs the wider breakpoints
-  const footRef = useFootFit(!!ownLayout || !!synthDef.translation, phoneView.shown);
-  const topRef = useTopFit(phoneView.shown);
+  // The strips are printed at full strength, taken toward black or white only where it would not read (t-454).
+  const inks = useMemo(() => stripInk(plate, plate2, print), [plate, plate2, print]);
+  const railStyle: CSSProperties &
+    Record<
+      '--rail-face' | '--rail-face2' | '--rail-print' | '--rail-wash' | '--rail-lift',
+      string
+    > = {
+    ...(small && routingOn && routing ? { width: '100%' } : panelRailStyle(faceView(def), scale)),
+    '--rail-face': plate,
+    '--rail-face2': plate2,
+    '--rail-print': inks.print,
+    '--rail-wash': inks.wash,
+    '--rail-lift': `${inks.lift * 100}%`,
+  };
+  // The room the panel stands in from `lg` up, which says how big it is drawn (`panel-fit.ts`).
+  const faceShape = faceView(def);
+  const faceMin = smallestPanel(faceShape, def.controls.length);
+  const bothFit = useRoomForBoth(faceShape, faceMin, designOpen);
+  const shares = !small && tutorOpen && card != null && !cardLifted && !bothFit;
+  const cardBehind = shares && besideFront === 'tutor';
+  const tutorShown = tutorOpen && !(shares && besideFront === 'card');
+  const beside = {
+    card: card === 'inspector' ? 'Inspector' : 'Lesson',
+    front: besideFront,
+    onFront: setBesideFront,
+  };
+  // The tutor's walkthrough starting brings the tutor up, if the lesson has come in front of it since it was asked.
+  const [guided, setGuided] = useState(!!guide);
+  if (guided !== !!guide) {
+    setGuided(!!guide);
+    if (guide) setBesideFront('tutor');
+  }
+  const roomRef = useFitPanel(faceShape, faceMin, !small, phoneView.shown, scale);
+  const roomStyle: CSSProperties &
+    Record<'--kys-panel-shape' | '--kys-panel-min' | '--kys-panel-scale', string> = {
+    '--kys-panel-shape': (faceShape ? faceShape.w / faceShape.h : 3).toFixed(4),
+    '--kys-panel-min': `${faceMin}px`,
+    '--kys-panel-scale': String(scale),
+  };
   // On a phone the head's layers and the foot's settings each go into one dropdown (t-286): the rails are too narrow
   // for them in a line, and an icon alone tells a finger nothing, with no hover to name it.
   const phone = useMediaQuery(PHONE_QUERY);
-  const toggleDiagram = () => flipPanel(!routingOn);
+  // A phone's screen, either way up, whichever player is on it.
+  const handset = useMediaQuery(PHONE_PLAYER_QUERY);
+  // How much each strip has room to say, by its own width: it is the panel's, not the screen's.
+  const headStrip = useStripFit(3, `${!!routing} ${small}`, `${phoneView.shown} ${phone}`);
+  const footStrip = useStripFit(
+    2,
+    `${ownLayout ?? ''} ${synthDef.translation?.language ?? ''} ${look === 'signal'}`,
+    `${phoneView.shown} ${phone}`
+  );
+  // Choosing a view puts the last one off. Live signal is not one of them, so it stays as it is.
+  // The view last asked for, which a second ask before the page has drawn it goes by: the tutor can open one and put it
+  // away again in one answer.
+  const lookNow = useRef<Look>(look);
+  useLayoutEffect(() => {
+    lookNow.current = look;
+  }, [look]);
+  const setLook = (next: Look) => {
+    // Asked for again counts too, for the walkthrough it closes.
+    if (next === 'sections') pointElsewhere();
+    const was = lookNow.current;
+    if (next === was) return;
+    lookNow.current = next;
+    /** Whether a view's own switch has to be thrown, from what it is or what it was just asked to be. */
+    const turns = (one: Look, on: boolean) =>
+      on !== (next === one) || (was === one) !== (next === one);
+    // What an old browser kept as on only while Dim unused was is Live signal's own from here.
+    if (liveOn && liveStored !== 'on') setLiveOn('on');
+    if (turns('use', dimOn)) setDimOn(next === 'use');
+    if (turns('sensitive', heatOn)) setHeatOn(next === 'sensitive');
+    if (turns('sections', areasOn)) {
+      setTourOn(false);
+      findStore.set(null);
+      setAreasOn(next === 'sections');
+      focusStore.set((f) => (f && f.kind === 'area' ? null : f));
+    }
+    if (turns('signal', routingOn)) flipPanel(next === 'signal');
+  };
+  /** One view on or off, as the tutor asks for it: off goes back to the panel, if it was the one shown. */
+  const showLook = (one: Look) => (on: boolean) => {
+    if (on) setLook(one);
+    else if (lookNow.current === one) setLook('panel');
+  };
+  // It lights the panel's face, so turned on over the diagram it turns the panel back.
   const toggleLive = () => {
-    if (!liveOn && routingOn) flipPanel(false);
+    if (!liveOn && look === 'signal') setLook('panel');
     setLiveOn(liveOn ? false : 'on');
   };
-  const toggleDim = () => {
-    if (!dimOn && routingOn) flipPanel(false);
-    setDimOn(!dimOn);
-  };
-  const toggleHeat = () => setHeatOn(!heatOn);
-  const showSections = (on: boolean) => {
-    if (on) pointElsewhere();
-    setAreasOn(on);
-    setTourOn(false);
-    findStore.set(null);
-    focusStore.set((f) => (f && f.kind === 'area' ? null : f));
-  };
-  const toggleSections = () => showSections(!areasOn);
   const showTour = (on: boolean) => {
     if (on) pointElsewhere();
     setTourOn(on);
@@ -3290,10 +3529,10 @@ function Synth({
     },
     []
   );
-  const switchSynth = (id: string) => {
+  const switchSynth = (id: string, href = synthHref(id, view)) => {
     switchSeq.current += 1;
     if (id === synthId) return;
-    router.push(synthHref(id, view), { transitionTypes: ['synth-change'] });
+    router.push(href, { transitionTypes: ['synth-change'] });
   };
   // The version toggle (t-320): to another member of this synth's family, with the panel carried across. Translated
   // here, where this member's definition is at hand, and left for the member's page to take on arrival. A definition
@@ -3352,6 +3591,8 @@ function Synth({
       setAboutOpen(false);
       setLineageOpen(false);
       setLimitsOpen(false);
+      setLinksOpen(false);
+      setPatchOpen(false);
       setScopeOpen(false);
     }
     setBlank(slug);
@@ -3363,11 +3604,16 @@ function Synth({
     // each member seen.
     if (blankSlug)
       window.history.replaceState(
-        blankState(window.history.state),
+        entryState(window.history.state),
         '',
         memberHref(synthId, slug, view)
       );
-    else window.history.pushState({ [BLANK_MARK]: true }, '', memberHref(synthId, slug, view));
+    else
+      window.history.pushState(
+        { ...viewState(window.history.state), [BLANK_MARK]: true },
+        '',
+        memberHref(synthId, slug, view)
+      );
   };
   const hideBlank = () => {
     setBlank(null);
@@ -3376,7 +3622,188 @@ function Synth({
     // reopening the blank panel. Marked in the entry itself, so it holds across Back and Forward. One arrived on
     // directly has nothing before it on this page: its address is replaced.
     if (pushedBlank(window.history.state)) window.history.back();
-    else window.history.replaceState(null, '', synthHref(synthId, view));
+    else window.history.replaceState(viewState(window.history.state), '', synthHref(synthId, view));
+  };
+  // ── "Keep your changes?" (t-476) ──
+  // Whatever would put another patch on the panel, or leave it for another synth, comes through `choose`. With changes
+  // that would go, someone signed in is asked first; anyone else is shown it with an Undo, as are controls moved during a
+  // lesson. The tutor's own changes do not come this way: they carry their own Undo. Nor does Restore, or the same patch
+  // chosen again, which the panel's Undo takes back; nor a family's version, which takes the panel with it.
+  const changedName = isDefaultPatch(preset?.id) && libraryPreset ? `the ${panelName}` : panelName;
+  // Once answered, what was pressed has gone with the library: the focus goes to the patch picker, which now names what
+  // opened, unless it has found a place of its own.
+  // Going back from another synth leaves it nowhere as well, the synth picker's list having closed: to that picker, then.
+  const focusPicker = (synth = false) => {
+    setTimeout(() => {
+      const at = document.activeElement;
+      if (at && at !== document.body) return;
+      const to = synth
+        ? rootRef.current?.querySelector<HTMLElement>('button[aria-haspopup="listbox"]')
+        : soundPickRef.current;
+      to?.focus({ preventScroll: true });
+    }, 0);
+  };
+  const openChoice = (c: Choice, loss: Loss) => {
+    if (c.kind === 'synth' || c.kind === 'member') {
+      if (loss !== 'none')
+        leavePanel({
+          from: synthId,
+          fromName: synthDef.name,
+          to: c.kind === 'synth' ? c.id : c.over,
+        });
+      if (c.kind === 'synth') switchSynth(c.id, c.href);
+      else router.push(memberHref(c.over, c.slug, view), { transitionTypes: ['synth-change'] });
+      return;
+    }
+    if (!small) setSoundsOpen(false);
+    if (c.kind === 'mine') {
+      void openMine(c.id, loss === 'none' ? undefined : { lost: loss, name: changedName });
+      return;
+    }
+    const open = () => {
+      if (c.kind === 'preset') selectPreset(c.id);
+      else if (c.kind === 'sibling') openSibling(c.key);
+      else loadShared();
+    };
+    if (loss === 'none') open();
+    else offerUndo(open, loss, changedName);
+  };
+  const openChoiceRef = useRef(openChoice);
+  useEffect(() => {
+    openChoiceRef.current = openChoice;
+  });
+  const [asking, setAsking] = useState<Choice | null>(null);
+  const [askSaving, setAskSaving] = useState(false);
+  const [askFailure, setAskFailure] = useState<string | null>(null);
+  // What is being asked, as it is now: a save that ends after the visitor went back, or left, opens nothing.
+  const asked = useRef<Choice | null>(null);
+  useEffect(
+    () => () => {
+      asked.current = null;
+    },
+    []
+  );
+  // An open sheet closes for the question, which it would otherwise hold the focus from, and going back opens it.
+  const askedFromSheet = useRef<SheetId | null>(null);
+  const endAsking = () => {
+    asked.current = null;
+    setAsking(null);
+    setAskFailure(null);
+  };
+  const choose = (c: Choice) => {
+    const again =
+      step == null &&
+      (c.kind === 'preset'
+        ? !!libraryPreset && libraryPreset.id === c.id
+        : c.kind === 'sibling'
+          ? !!siblingOn && sibling?.key === c.key
+          : c.kind === 'mine' && openSound?.id === c.id);
+    const loss = again ? 'none' : lossNow();
+    setSaid(null);
+    if (loss !== 'changed' || !signedIn) {
+      openChoice(c, loss);
+      return;
+    }
+    asked.current = c;
+    askedFromSheet.current = small ? sheet : null;
+    setAskFailure(null);
+    setAsking(c);
+  };
+  const stayWithChanges = () => {
+    // The dialog closing once it has been answered is not going back.
+    const c = asked.current;
+    if (!c) return;
+    endAsking();
+    if (askedFromSheet.current) openSheet(askedFromSheet.current);
+    else focusPicker(c.kind === 'synth' || c.kind === 'member');
+  };
+  // Keeps the changed panel: one of theirs as it is, anything else as a copy, with what a Save of it would keep. The copy
+  // is not opened, since what was chosen is about to be.
+  const keepPanel = async (): Promise<string> => {
+    if (openSound) {
+      const panel = panelInput();
+      const sent = sentRef.current;
+      const d = await apiClient.patch<UserSoundDetail>(
+        `/api/v1/sounds/${encodeURIComponent(openSound.id)}`,
+        { body: { panel } }
+      );
+      mine.put(d);
+      if (sent) setSaved({ id: d.id, ...sent });
+      return `Saved ${d.name}.`;
+    }
+    if (shared && sharedPanel) {
+      const { d, gone } = await sendSharedCopy(shared.slug);
+      mine.put(d);
+      return gone
+        ? `That patch is not shared any more, so your panel was saved to My patches as “${d.name}”.`
+        : `Saved a copy of ${d.name} to My patches.`;
+    }
+    const d = await apiClient.post<UserSoundDetail>('/api/v1/sounds', {
+      body: {
+        synthId,
+        name: designed?.name ?? sibling?.preset.name ?? credit?.name ?? UNNAMED_COPY,
+        panel: panelInput(),
+        ...(credit ? { source: { slug: credit.slug } } : {}),
+        ...(designed ? { lesson: designed.lesson, fromTutor: true } : {}),
+      },
+    });
+    mine.put(d);
+    return credit || designed || sibling
+      ? `Saved a copy of ${d.name} to My patches.`
+      : `Saved to My patches as “${d.name}”. You can rename it there.`;
+  };
+  const saveChanges = async () => {
+    const c = asked.current;
+    if (!c) return;
+    setAskSaving(true);
+    setAskFailure(null);
+    try {
+      const text = await keepPanel();
+      if (asked.current === c) {
+        endAsking();
+        openChoiceRef.current(c, 'none');
+        focusPicker();
+      }
+      setSaid({ tone: 'good', text });
+    } catch (err) {
+      const why =
+        err instanceof APIClientError && err.code !== 'NETWORK_ERROR'
+          ? failureOf(err, 'save', !!openSound)
+          : 'Check your connection.';
+      if (asked.current === c) setAskFailure(why);
+      else
+        setSaid({
+          tone: 'failed',
+          lead: 'That didn’t save.',
+          text: `Your changes are still on the panel. ${why}`,
+        });
+    } finally {
+      setAskSaving(false);
+    }
+  };
+  // A link on the page to another synth's (a pattern's Inspired by, the tutor's card for a patch made on another) comes
+  // through `choose` as well, when there is something to lose. One opened in a tab of its own takes nothing away.
+  const followLink = (e: ReactMouseEvent) => {
+    if (e.defaultPrevented || e.button !== 0) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target instanceof Element ? e.target.closest('a') : null;
+    if (!a?.href || (a.target && a.target !== '_self') || a.origin !== window.location.origin)
+      return;
+    const id = /^\/synths\/([^/]+)(?:\/s\/[^/]+)?$/.exec(a.pathname)?.[1];
+    if (!id || id === synthId || !offered.has(id) || lossNow() === 'none') return;
+    e.preventDefault();
+    if (small) openSheet(null);
+    choose({ kind: 'synth', id, href: `${a.pathname}${a.search}${a.hash}` });
+  };
+  // A step chosen in the lesson. Moving through a lesson never asks; begun from a patch that has been changed, it says
+  // what went, with an Undo.
+  const goToStep = (k: number | null, how?: StepHow) => {
+    if (step == null && lossNow() === 'changed')
+      offerUndo(() => setStep(k, how), 'changed', changedName);
+    else {
+      setSaid(null);
+      setStep(k, how);
+    }
   };
   // A synth chosen in the picker (`f-synth-picker` t-328). This one again leaves a blank panel for its own; another
   // member of its family is reached as the version toggle reaches it, with the panel carried across.
@@ -3386,7 +3813,7 @@ function Synth({
       return;
     }
     if (detail.family?.members.some((m) => m.synthId === id)) void switchMember(id);
-    else switchSynth(id);
+    else choose({ kind: 'synth', id });
   };
   // An unmodelled family member chosen in the picker: its blank panel over this page when it is in this synth's family,
   // else over the page of the family's synth the picker chose.
@@ -3394,7 +3821,7 @@ function Synth({
     // A switch to a sibling still loading its definition is overtaken, as `switchSynth` overtakes one.
     switchSeq.current += 1;
     if (over === synthId) showBlank(slug);
-    else router.push(memberHref(over, slug, view), { transitionTypes: ['synth-change'] });
+    else choose({ kind: 'member', over, slug });
   };
   // The browser's Back and Forward between this page and a member's blank panel. The address is written by hand above,
   // not through the router, which would render the page again from the server for what is only this page's own state.
@@ -3452,37 +3879,34 @@ function Synth({
 
   // The regions beside the panel: in the grid at `lg` and up, each in a bottom sheet below it.
   const library = (
-    <div ref={libraryRef} className="flex min-h-0 flex-col gap-5">
-      <MySoundsList
-        signedIn={authPending ? null : signedIn}
-        synthName={def.name}
-        signInHref={signInHref}
-        sounds={mine.sounds}
-        failed={mine.failed}
-        currentId={openSound?.id ?? null}
-        onOpen={(id) => {
-          if (small) openSheet(null);
-          else setSoundsOpen(false);
-          void openMine(id);
-        }}
-        isStarred={(id) => favourites.isOn({ kind: 'mine', soundId: id })}
-        onStar={(id) => favourites.toggle({ kind: 'mine', soundId: id })}
-      />
+    <div ref={libraryRef} className="kys-patches-box">
       <Library
         presets={detail.sounds}
+        mine={{
+          signedIn: authPending ? null : signedIn,
+          synthName: def.name,
+          signInHref,
+          sounds: mine.sounds,
+          failed: mine.failed,
+          currentId: openSound?.id ?? null,
+          onOpen: (id) => {
+            if (small) openSheet(null);
+            choose({ kind: 'mine', id });
+          },
+          isStarred: (id) => favourites.isOn({ kind: 'mine', soundId: id }),
+          onStar: (id) => favourites.toggle({ kind: 'mine', soundId: id }),
+        }}
         siblings={siblings}
         currentSibling={sibling && !openSound ? sibling.key : null}
         onSelectSibling={(key) => {
           if (small) openSheet(null);
-          else setSoundsOpen(false);
-          openSibling(key);
+          choose({ kind: 'sibling', key });
         }}
         start={defaultSound}
         currentId={openSound || ownLesson ? null : (preset?.id ?? null)}
         onSelect={(id) => {
           if (small) openSheet(null);
-          else setSoundsOpen(false);
-          selectPreset(id);
+          choose({ kind: 'preset', id });
         }}
         marks={progress.marks}
         isStarred={(slug) => favourites.isOn({ kind: 'sound', synthId, slug })}
@@ -3512,7 +3936,7 @@ function Synth({
       def={def}
       preset={shown}
       step={step}
-      onStep={setStep}
+      onStep={goToStep}
       moved={lessonMoved}
       mark={ownLesson ? null : (progress.marks?.get(shown.id) ?? null)}
       links={shownLinks}
@@ -3538,19 +3962,19 @@ function Synth({
       />
     </div>
   );
-  // A name in the tutor's walkthrough: the Inspector on it. From `lg` up it opens on the left, clear of the tutor; below, its sheet takes
-  // the tutor's place, and the walkthrough is at the same stop when the tutor is opened again.
+  // A name in the tutor's walkthrough: the Inspector on it. From `lg` up it opens beside the panel, in front of the
+  // tutor where they share a place; below, its sheet takes the tutor's place. Either way the walkthrough is at the same stop
+  // when the tutor is back.
   const inspectFromTutor = (f: Focus) => {
     focusStore.set(f);
     if (small) openSheet('inspector');
-    else setCard('inspector');
+    else {
+      setCard('inspector');
+      setBesideFront('card');
+    }
   };
-  const linkBtn = 'kys-label text-(--kys-accent) underline-offset-2 hover:underline';
-  const smallBtn =
-    'rounded-md border border-(--kys-line) bg-(--kys-surface) px-2.5 py-1.5 text-(--kys-muted) hover:text-(--kys-text)';
-  // The buttons beside the sound's name: the height, type and weight of the panel settings' switches on the same row.
-  const rowBtn =
-    'inline-flex h-9 items-center rounded-md border border-(--kys-line) bg-(--kys-surface) px-3.5 text-xs font-semibold whitespace-nowrap text-(--kys-muted) hover:text-(--kys-text)';
+  // What keeps, shares and removes a patch, under Save and Share: the app's small button.
+  const rowBtn = buttonVariants({ variant: 'secondary', size: 'sm' });
 
   // What the description says about the sound: the one on the panel, so not a library sound's words under one of the
   // user's own, or under a shared sound, that has no lesson of its own.
@@ -3601,6 +4025,17 @@ function Synth({
     if (a.step === 0 && !hasStartStep(shown)) return null;
     return lessonState(synthDef, shown, lessonStep(a.step));
   };
+  // The tempo, for the bar and the tutor alike, and what has hold of it where it cannot be set.
+  const barTempo = Math.min(
+    MAX_BPM,
+    Math.max(MIN_BPM, (following ? clockIn.clock.bpm : null) ?? seq.pattern.bpm)
+  );
+  const tempoHeld = following
+    ? 'The tempo is your MIDI clock’s while it is followed.'
+    : tempoBpm !== null
+      ? 'This synth’s own tempo knob sets the tempo. Turn it on the panel.'
+      : null;
+  const setTempo = (bpm: number) => seq.edit((p) => ({ ...p, bpm }), { group: 'bpm' });
   const tutorPage = useTutorPage({
     panel: tutorPanel,
     away: blankMember ? `The ${synthDef.name}’s own panel is not on the page now.` : null,
@@ -3629,10 +4064,10 @@ function Synth({
     views: {
       routing: routing ? routingOn : null,
       scope: scopeOpen,
-      sound_map: heatOn,
-      unused_parts: dimOn,
+      sound_map: look === 'sensitive',
+      unused_parts: look === 'use',
       live_signal: routing ? liveOn : null,
-      sections: areasOn,
+      sections: look === 'sections',
       tour: tourOn,
       history: detail.lineage ? lineageOpen : null,
       limits: limitsOpen,
@@ -3642,15 +4077,8 @@ function Synth({
     guided: !!guide,
     phone: chosenView.shown === 'phone',
     playing: transportPlaying,
-    tempo: Math.min(
-      MAX_BPM,
-      Math.max(MIN_BPM, (following ? clockIn.clock.bpm : null) ?? seq.pattern.bpm)
-    ),
-    tempoHeld: following
-      ? 'The tempo is your MIDI clock’s while it is followed.'
-      : tempoBpm !== null
-        ? 'This synth’s own tempo knob sets the tempo. Turn it on the panel.'
-        : null,
+    tempo: barTempo,
+    tempoHeld,
     backing: {
       drums: backing.drums,
       metronome: backing.metronome,
@@ -3659,19 +4087,19 @@ function Synth({
     },
     fx: () => fxNow.current,
     show: {
-      routing: (on) => (on === routingOn ? setRoutingOn(on) : flipPanel(on)),
+      routing: showLook('signal'),
       scope: setScopeOpen,
-      sound_map: setHeatOn,
-      unused_parts: setDimOn,
+      sound_map: showLook('sensitive'),
+      unused_parts: showLook('use'),
       live_signal: (on) => setLiveOn(on ? 'on' : false),
-      sections: showSections,
+      sections: showLook('sections'),
       tour: showTour,
       history: setLineageOpen,
       limits: setLimitsOpen,
       sequencer: (on) => {
         if (on) openSequencer();
         else if (small) setSheet((s) => (s === 'sequencer' ? null : s));
-        else setSeqOpen(false);
+        else if (tray === 'sequencer') openTray('keys');
       },
     },
     uncover: () => setSheet((s) => (s === 'tutor' ? null : s)),
@@ -3680,7 +4108,7 @@ function Synth({
     stop: stopRiff,
     setHold: setHoldMode,
     setOctave,
-    setTempo: (bpm) => seq.edit((p) => ({ ...p, bpm }), { group: 'bpm' }),
+    setTempo,
     setFx: changeRack,
     setBacking: changeBacking,
     target: tutorTarget,
@@ -3692,7 +4120,11 @@ function Synth({
           // Shown being made from the step before, as Next step shows it, with the lesson open at it.
           setStep(a.action === 'finish_lesson' ? null : lessonStep(a.step), 'next');
           if (chosenView.shown === 'phone') setSheet(null);
-          else openSection('build');
+          else {
+            openSection('build');
+            // The tutor did it, and is still talking: the lesson is a press away.
+            setBesideFront('tutor');
+          }
         }
       }),
     sound: {
@@ -3742,10 +4174,7 @@ function Synth({
       if (!held) return null;
       riffToPattern();
       // As a pattern the tutor wrote does: below `lg` the sequencer's sheet would cover the answer.
-      if (!small) {
-        revealRack();
-        setSeqOpen(true);
-      }
+      if (!small) showSequencer();
       return { undo: seqUndo };
     },
   };
@@ -3772,17 +4201,23 @@ function Synth({
       library={tutorLibrary}
       ask={tutorAsk}
       fill
-      shown={(small ? sheet === 'tutor' : tutorOpen) && !blankMember}
+      // Behind the inspector it opened, a walkthrough is still the thing being looked at; behind a lesson, the light is
+      // the lesson's.
+      shown={
+        (small ? sheet === 'tutor' : tutorShown || (tutorOpen && card === 'inspector')) &&
+        !blankMember
+      }
       pointed={pointed}
       compact={small && !!guide && dockSnap === 'half'}
       onInspect={inspectFromTutor}
+      head={small ? null : tutorHead}
     />
   );
 
   // Shared by the full panel and the phone player, only one of which is on the page once the view is chosen.
-  const synthPicker = (
+  const synthPickerAs = (variant: 'caption' | 'title') => (
     <SynthPicker
-      variant="caption"
+      variant={variant}
       synths={synths}
       comingSoon={comingSoon}
       families={families}
@@ -3801,6 +4236,45 @@ function Synth({
       onStar={(id) => favourites.toggle({ kind: 'synth', synthId: id })}
     />
   );
+  const versions = detail.family && (
+    <FamilyToggle
+      // On a phone a long family is wider than the screen, and scrolls.
+      className={small ? 'max-w-full overflow-x-auto' : 'shrink-0'}
+      family={detail.family}
+      synthId={synthId}
+      offered={offered}
+      onSwitch={(to) => (to === synthId ? hideBlank() : void switchMember(to))}
+      blank={blankSlug}
+      onBlank={showBlank}
+    />
+  );
+  // Under an unmodelled member's blank panel its videos are not this synth's to offer.
+  const hasLinks = detail.links.count > 0 || suggestForSynth.length > 0;
+  const about: AboutMenuProps = {
+    heritage: detail.synth.heritage,
+    onAbout: () => setAboutOpen(true),
+    onHistory: detail.lineage ? () => setLineageOpen(true) : undefined,
+    onLimits: () => setLimitsOpen(true),
+    onPatch: described && !blankMember ? () => setPatchOpen(true) : undefined,
+    onLinks: hasLinks && !small && !blankMember ? () => setLinksOpen(true) : undefined,
+  };
+  const heading = `${detail.synth.maker} ${detail.synth.name} · ${detail.synth.heritage}`;
+  // What keeps the panel as a patch, for the buttons under the panel and the header's Save alike.
+  const keeping = {
+    synthId,
+    open: openSound,
+    midLesson: ownLesson !== null && step != null,
+    credit,
+    design: designed && !openSound ? designed : null,
+    copyOf:
+      sibling && !openSound ? { name: sibling.preset.name, fromName: sibling.fromName } : null,
+    panel: panelInput,
+    onSaved,
+    onDeleted,
+    libraryTags,
+  };
+  // Not until the open sound is known: without it, Save would make a new sound instead of saving this one.
+  const keepingUnknown = authPending || (signedIn && !!sess.soundId && !mine.sounds);
   const soundPicker = (
     <SoundPicker
       buttonRef={soundPickRef}
@@ -3825,8 +4299,11 @@ function Synth({
       }}
     />
   );
-  const keyboard = (
+  const keyboardAs = (deck: boolean | 'strip' | 'phone') => (
     <Keyboard
+      deck={deck}
+      // The arp's own Hold is beside the strip, and is this one.
+      holds={deck !== 'strip' || seq.keys !== 'arp'}
       octave={octave}
       onOctave={setOctave}
       wheel={wheelShown}
@@ -3838,24 +4315,13 @@ function Synth({
       hold={hold}
       onHold={setHoldMode}
       split={splitShown}
+      typed={computerKeys}
       noteOn={noteOn}
       noteOff={noteOff}
     />
   );
-  // A tap on a control's name in the phone player: the Inspector on it, as a tap on the panel opens it.
-  const inspectControl = (id: string) => {
-    focusStore.set({ kind: 'control', id, x: 0, y: 0, tip: false });
-    openSheet('inspector');
-  };
-  // The patch's own moves, for Make it yours: a library sound's, or a lesson of the user's own. None under a sound of
-  // the user's own or a shared sound with no lesson, whose library sound underneath is not what is on the panel.
-  const phoneTweaks = (openSound || sharedPanel) && !ownLesson ? [] : (shown?.tweaks ?? []);
-
-  return (
-    <div
-      ref={rootRef}
-      className="kys-synth mx-auto flex w-full max-w-[1720px] flex-col gap-5 px-4 pt-4 pb-10 sm:px-6"
-    >
+  const sharedStrips = (sharedPattern || shared) && (
+    <>
       {sharedPattern && (
         <SharedPatternStrip
           pattern={sharedPattern}
@@ -3867,21 +4333,224 @@ function Synth({
           signInHref={signInHref}
           onCopy={copySharedPattern}
           onOpen={openOwnSharedPattern}
-          buttonClass={smallBtn}
         />
       )}
       {shared && (
         <SharedSoundStrip
           sound={shared}
           loaded={sharedPanel !== null}
-          onLoad={() => loadShared()}
+          onLoad={() => choose({ kind: 'shared' })}
           viewer={sharedViewer}
           signInHref={signInHref}
           onCopy={copyShared}
-          onOpen={() => ownShared && void openMine(ownShared.id)}
-          buttonClass={smallBtn}
+          onOpen={() => ownShared && choose({ kind: 'mine', id: ownShared.id })}
         />
       )}
+    </>
+  );
+  // What the page has to say about what is on the panel, under it.
+  const patchSaid = said && (
+    <Message
+      tone={said.tone}
+      lead={said.lead}
+      action={
+        said.undo && {
+          label: 'Undo',
+          onPress: () => {
+            said.undo?.();
+            soundPickRef.current?.focus({ preventScroll: true });
+          },
+        }
+      }
+      floating={phoneView.shown === 'phone'}
+      onDismiss={() => {
+        setSaid(null);
+        soundPickRef.current?.focus({ preventScroll: true });
+      }}
+    >
+      {said.text}
+    </Message>
+  );
+  const notices = (patchSaid || mineNotice || sharedNotice || carryNote || engineError) && (
+    <>
+      {patchSaid}
+      {(mineNotice || sharedNotice) && (
+        <p role="status" className="kys-stage-warn max-w-[80ch] text-sm">
+          {mineNotice ?? sharedNotice}
+        </p>
+      )}
+      {carryNote && <CarriedNote note={carryNote} onDismiss={() => setCarryNote(null)} />}
+      {engineError && (
+        <p role="alert" className="kys-stage-warn text-sm">
+          This panel setting could not be turned into sound: {engineError}
+        </p>
+      )}
+    </>
+  );
+  // What the view of the panel that is on marks it with. Under it, and in the frame in the stage's foot, where it takes
+  // no room from the panel: a view chosen, or a control pointed at, does not change the panel's size.
+  const lookNotes = (
+    <>
+      {!areasOn && (
+        <MapLegend
+          def={def}
+          values={sess.values}
+          dimOn={look === 'use'}
+          heatOn={look === 'sensitive'}
+          outline={view.outline}
+        />
+      )}
+      {mapOn && <WhyAsker mapperRef={mapperRef} />}
+      {areasOn && (
+        <p className="text-xs text-(--kys-guide-text)">
+          Sections is on: point at (or tap) a coloured section to read what it does. Knobs and jacks
+          are locked until you go back to Panel.
+        </p>
+      )}
+    </>
+  );
+  // The lesson's strip is up in the frame: it is the top of the deck, over the foot the stage has otherwise.
+  const stripUp = !small && designOpen;
+  // Unplugging everything is the panel's own: a key in its colours under the rail's right end, as a floating part of the
+  // synth. A pin matrix's are pins.
+  const unplugKey = sess.cables.length > 0 && (
+    <div
+      className="kys-panel-under mx-auto"
+      style={stripUp ? { ...railStyle, width: 'auto', maxWidth: 'none' } : railStyle}
+    >
+      <button
+        type="button"
+        className={`kys-panel-key ${view.outline ? 'is-outline' : ''} ${lightFace ? 'is-light' : ''}`}
+        onClick={unplugAll}
+      >
+        {synthDef.matrix ? 'Remove all pins' : 'Unplug all cables'}
+      </button>
+    </div>
+  );
+  // A tap on a control's name in the phone player: the Inspector on it, as a tap on the panel opens it.
+  const inspectControl = (id: string) => {
+    focusStore.set({ kind: 'control', id, x: 0, y: 0, tip: false });
+    openSheet('inspector');
+  };
+  // The bar's own switches. Named for what it will do, as a video's mute button is: Mute while the sound is on. In the
+  // frame it is the speaker alone with the volume beside it, as a video's is (t-475); its word comes back to say that the
+  // sound is starting or would not start, when there is nothing to turn up. Muting leaves the volume where it is.
+  const muteWord =
+    audio === 'on'
+      ? 'Mute'
+      : audio === 'starting'
+        ? 'Starting…'
+        : audio === 'error'
+          ? 'Sound unavailable'
+          : 'Unmute';
+  const muteHelp =
+    audio === 'on'
+      ? 'Turn the sound off. The panel keeps its settings.'
+      : audio === 'error'
+        ? 'This browser would not start the sound. Press to try again.'
+        : 'Turn the sound on, to hear the panel as you play and turn it.';
+  const deckMute = (
+    <>
+      <PlayerTip name={muteWord} help={muteHelp}>
+        <button
+          type="button"
+          aria-label={muteWord}
+          onClick={() => void toggleAudio()}
+          className="kys-deck-mute"
+          data-audio={audio}
+        >
+          {audio === 'on' ? (
+            <Volume2 size={18} aria-hidden="true" />
+          ) : (
+            <VolumeX size={18} aria-hidden="true" />
+          )}
+          {audio === 'error' && muteWord}
+        </button>
+      </PlayerTip>
+      {audio !== 'error' && <VolumeSlider heard={audio === 'on'} />}
+    </>
+  );
+  const muteButton = (
+    <PlayerTip
+      name={audio === 'on' ? 'Mute' : audio === 'error' ? 'Sound unavailable' : 'Unmute'}
+      help={muteHelp}
+    >
+      <button
+        type="button"
+        onClick={() => void toggleAudio()}
+        className={`kys-bar-mute flex h-9 items-center gap-2 rounded-full px-3 text-[13px] font-semibold pointer-coarse:h-11 ${audio === 'on' ? 'text-(--kys-good)' : audio === 'error' ? 'text-(--kys-warn)' : 'text-(--kys-muted) hover:text-(--kys-text)'} hover:bg-(--kys-raised)`}
+      >
+        {audio === 'on' ? (
+          <Volume2 size={17} aria-hidden="true" />
+        ) : (
+          <VolumeX size={17} aria-hidden="true" />
+        )}
+        {muteWord}
+      </button>
+    </PlayerTip>
+  );
+  const restoreButton = restoreFrom && (
+    <PlayerTip
+      name="Restore patch"
+      help="Put the patch back as it was before you moved its controls."
+    >
+      <button
+        type="button"
+        onClick={restoreSound}
+        className="kys-layer kys-restore"
+        aria-label="Restore patch"
+      >
+        <RotateCcw size={16} aria-hidden="true" />
+        {/* On a phone its caption is the short word (t-287). */}
+        <span className="max-sm:hidden">Restore patch</span>
+        <span className="sm:hidden">Restore</span>
+      </button>
+    </PlayerTip>
+  );
+  const sequencerLamp = seq.playing && !seqShown && (
+    <StepLamp position={seq.position} lengths={seq.pattern.parts.map((p) => p.steps.length)} />
+  );
+  const scopeBox = (deck: boolean) => (
+    <Scope
+      source={engine}
+      running={audio === 'on'}
+      measureStore={measureStore}
+      changeKey={traceKey}
+      onExpand={() => setScopeOpen(true)}
+      deck={deck}
+    />
+  );
+  const harmonics = (deck: boolean) => (
+    <HarmonicsStrip
+      cutoff={cutoffNow}
+      pred={pred}
+      source={engine}
+      running={audio === 'on'}
+      playing={transportPlaying}
+      measureStore={measureStore}
+      onExpand={() => setScopeOpen(true)}
+      deck={deck}
+    />
+  );
+  // The patch as it stands: what is under its name in the bar, and beside it under 1024 px.
+  const patchMarks = [
+    openSound && 'mine',
+    designed && !openSound && 'from the tutor',
+    sibling && !openSound && `made on the ${sibling.fromName}`,
+  ].filter((mark): mark is string => typeof mark === 'string');
+  const movedSaid = changed > 0 && `${changed} control${changed === 1 ? '' : 's'} moved`;
+  // The patch's own moves, for Make it yours: a library sound's, or a lesson of the user's own. None under a sound of
+  // the user's own or a shared sound with no lesson, whose library sound underneath is not what is on the panel.
+  const phoneTweaks = (openSound || sharedPanel) && !ownLesson ? [] : (shown?.tweaks ?? []);
+
+  return (
+    <div
+      ref={rootRef}
+      onClickCapture={followLink}
+      data-tour={(!small && tourOn && !blankMember) || undefined}
+      className="kys-synth kys-framed mx-auto flex w-full max-w-[1720px] flex-col gap-5 px-4 pt-4 pb-10 sm:px-6"
+    >
+      {small && !(phoneView.shown === 'phone' && !blankMember) && sharedStrips}
 
       {/* The full panel: in the page from the first paint, and the one view left once the window and the stored
       choice are read, unless the phone player was chosen. Until then the CSS query hides it on a phone
@@ -3890,7 +4559,9 @@ function Synth({
       {phoneView.shown !== 'phone' && (
         <div
           className={
-            phoneView.shown === null ? 'kys-view-full flex flex-col gap-5' : 'flex flex-col gap-5'
+            phoneView.shown === null
+              ? 'kys-view kys-view-full flex flex-col gap-5'
+              : 'kys-view flex flex-col gap-5'
           }
         >
           {!lentPanel && <RotatePrompt onPhonePlayer={phoneView.toPhone} />}
@@ -3898,773 +4569,615 @@ function Synth({
             <div className="flex min-w-0 flex-col gap-5">
               {/* The player: the panel on its stage, the lesson as its chapters, the transport, and the keyboard as its deck. */}
               <section ref={playerRef} aria-label={`${def.name} panel`} className="kys-player">
-                <div className="kys-player-stage">
-                  {/* The row over the panel: the synth and what it is on the left, with its history and what is not
-              modelled under the description; the tutor on the right. The description fades with the bar while the
-              pointer rests. From `lg` up it never wraps, so the panel keeps the height: the description is cut at two
-              lines. */}
-                  <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 px-4 pt-3 pb-1 sm:px-5 lg:flex-nowrap lg:items-center lg:gap-x-4 lg:pt-2 lg:pb-2.5">
-                    <div className="flex min-w-0 flex-wrap items-end gap-x-5 gap-y-1 lg:flex-nowrap lg:items-center lg:gap-x-4">
-                      <h1 className="sr-only">
-                        {detail.synth.maker} {detail.synth.name} · {detail.synth.heritage}
-                      </h1>
-                      <div className="shrink-0">{synthPicker}</div>
-                      {detail.family && (
-                        <FamilyToggle
-                          className="shrink-0 pb-1 lg:pb-0"
-                          family={detail.family}
-                          synthId={synthId}
-                          offered={offered}
-                          onSwitch={(to) => (to === synthId ? hideBlank() : void switchMember(to))}
-                          blank={blankSlug}
-                          onBlank={showBlank}
+                {!small && (
+                  <PlayerHeader
+                    heading={heading}
+                    picker={synthPickerAs('title')}
+                    maker={detail.family ? null : detail.synth.maker}
+                    versions={versions}
+                    about={about}
+                    patch={
+                      !blankMember && (
+                        <PatchMenus
+                          {...keeping}
+                          signedIn={signedIn}
+                          signInHref={signInHref}
+                          waitlist={guestWaitlist}
+                          waiting={keepingUnknown || (!!sharedPanel && sharedViewer === 'pending')}
+                          patchName={panelName}
+                          shared={
+                            shared && sharedPanel
+                              ? {
+                                  href: sharedSoundHref(synthId, shared.slug),
+                                  own: sharedViewer === 'owner',
+                                  onCopy: copyShared,
+                                }
+                              : null
+                          }
+                          buttonClass={rowBtn}
+                        />
+                      )
+                    }
+                    onTutor={
+                      blankMember ? undefined : () => (tutorShown ? closeTutor() : openTutor())
+                    }
+                    tutorOpen={tutorShown}
+                    tutorRef={tutorBtnRef}
+                    site={<SiteMenu name={userName} image={userImage} signInHref={signInHref} />}
+                  />
+                )}
+                {!small && sharedStrips && (
+                  <div className="kys-frame-strips kys-scroll">{sharedStrips}</div>
+                )}
+                <div
+                  className="kys-player-stage"
+                  data-left={(!small && soundsOpen) || undefined}
+                  data-right={(!small && tutorShown) || undefined}
+                  data-shares={shares || undefined}
+                  data-lesson={(!small && designOpen) || undefined}
+                >
+                  {/* Under 1024 px and on a phone's full panel, the row over the panel: the synth, its versions, one line on
+              what it is, and About. */}
+                  {small && (
+                    <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 px-4 pt-3 pb-1 sm:px-5">
+                      <div className="flex min-w-0 flex-wrap items-end gap-x-5 gap-y-1">
+                        <h1 className="sr-only">{heading}</h1>
+                        <div className="shrink-0">{synthPickerAs('caption')}</div>
+                        {versions}
+                        <div
+                          style={away}
+                          className="flex max-w-[72ch] min-w-0 flex-col items-start gap-0.5 pb-1 text-[13px] text-(--kys-muted)"
+                        >
+                          <p className="leading-snug">{detail.synth.heritage}</p>
+                          <AboutMenu
+                            {...about}
+                            className="kys-label flex items-center gap-1 text-(--kys-guide-text)"
+                          />
+                        </div>
+                      </div>
+                    </header>
+                  )}
+
+                  <div ref={roomRef} className="kys-room" style={roomStyle}>
+                    {/* The instrument (its rails and the panel between them) turns on a turntable when another synth is
+              chosen: the old one turns away edge-on and the new one turns in (`synth-change`, `.kys-panel-turn`). */}
+                    {/* Named, because the route keys the page by synth: the old page goes and a new one comes, and the name
+              pairs their instruments so the turn runs between them (`share`). */}
+                    <ViewTransition
+                      name="kys-instrument"
+                      share={{ 'synth-change': 'kys-panel-turn', default: 'none' }}
+                      update={{ 'synth-change': 'kys-panel-turn', default: 'none' }}
+                      enter={{ 'synth-change': 'kys-panel-turn', default: 'none' }}
+                      exit={{ 'synth-change': 'kys-panel-turn', default: 'none' }}
+                      default="none"
+                    >
+                      {blankMember && (
+                        <UnmodelledMember
+                          member={blankMember}
+                          backName={synthDef.name}
+                          onBack={hideBlank}
                         />
                       )}
-                      <div
-                        style={away}
-                        className="kys-autohide flex max-w-[72ch] min-w-0 flex-col gap-0.5 pb-1 text-[13px] text-(--kys-muted) lg:pb-0"
-                      >
-                        <p className="leading-snug lg:line-clamp-2">{detail.synth.heritage}</p>
-                        <p className="flex flex-wrap items-baseline gap-x-3 [&>button]:whitespace-nowrap">
-                          <button
-                            type="button"
-                            onClick={() => setAboutOpen(true)}
-                            className={linkBtn}
-                          >
-                            About ›
-                          </button>
-                          {detail.lineage && (
-                            <button
-                              type="button"
-                              onClick={() => setLineageOpen(true)}
-                              className={linkBtn}
+                      <div className="kys-instrument" style={away}>
+                        {/* The strip along the panel's head: how it is shown at the left, and what has been done to it, the inspector and
+              the tour at the right (t-276). */}
+                        <div className="px-2 pt-2">
+                          {/* Its tips open below it, over the panel: above it is the page's header (t-279). */}
+                          <TipSide side="bottom">
+                            <div
+                              ref={headStrip.ref}
+                              data-step={headStrip.step}
+                              className={`kys-rail is-top mx-auto ${view.outline ? 'is-outline' : ''} ${lightFace ? 'is-light' : ''}`}
+                              style={railStyle}
                             >
-                              History ›
-                            </button>
-                          )}
-                          <button
-                            type="button"
-                            onClick={() => setLimitsOpen(true)}
-                            className={linkBtn}
-                          >
-                            What is not modelled ›
-                          </button>
-                        </p>
-                      </div>
-                    </div>
-                    {/* The tutor at the far right, named and always on show. The layers are on the panel's top rail. */}
-                    {!small && !blankMember && (
-                      <div className="flex items-center lg:shrink-0">
-                        <LayerToggle
-                          ref={tutorBtnRef}
-                          label="Ask AI tutor"
-                          short="Ask AI"
-                          keepShort
-                          hoverFill
-                          icon={<Sparkles size={17} aria-hidden="true" />}
-                          on={tutorOpen}
-                          title="Ask the tutor about this synth, or have it design a patch. It slides in over the panel."
-                          onClick={() => (tutorOpen ? closeTutor() : setTutorOpen(true))}
-                        />
-                      </div>
-                    )}
-                  </header>
-
-                  {/* The instrument (its rails and the panel between them) turns on a turntable when another synth is
-              chosen: the old one turns away edge-on and the new one turns in (`synth-change`, `.kys-panel-turn`). */}
-                  {/* Named, because the route keys the page by synth: the old page goes and a new one comes, and the name
-              pairs their instruments so the turn runs between them (`share`). */}
-                  <ViewTransition
-                    name="kys-instrument"
-                    share={{ 'synth-change': 'kys-panel-turn', default: 'none' }}
-                    update={{ 'synth-change': 'kys-panel-turn', default: 'none' }}
-                    enter={{ 'synth-change': 'kys-panel-turn', default: 'none' }}
-                    exit={{ 'synth-change': 'kys-panel-turn', default: 'none' }}
-                    default="none"
-                  >
-                    {blankMember && (
-                      <UnmodelledMember
-                        member={blankMember}
-                        backName={synthDef.name}
-                        onBack={hideBlank}
-                      />
-                    )}
-                    <div className="kys-instrument" style={away}>
-                      {/* The panel's top rail: Signal (the diagram and the flow) and the layers over the panel at the left; at the right the
-              history, the inspector, Explain sections, the tour and its help (t-276), on a strip of
-              the faceplate along its head, as the rail at its foot carries how it is drawn. */}
-                      <div className="px-2 pt-2">
-                        {/* Its tips open below it, over the panel: above it is the page's header (t-279). */}
-                        <TipSide side="bottom">
-                          <div
-                            ref={topRef}
-                            className={`kys-rail is-top mx-auto ${view.outline ? 'is-outline' : ''} ${lightFace ? 'is-light' : ''}`}
-                            style={railStyle}
-                          >
-                            {/* Signal (t-279): two ways to see where the sound goes, side by side with no rule between
-                        them. The diagram is the panel's back and Live signal is on its face, so turning Live signal on
-                        turns the face up. A synth with no routing has neither. */}
-                            {phone ? (
-                              <RailMenu
-                                ref={routingToggleRef}
-                                label="View layers over the panel"
-                                short="View"
-                                icon={<Layers size={17} aria-hidden="true" />}
-                                groups={[
-                                  routing
-                                    ? [
-                                        {
-                                          label: 'Signal diagram',
-                                          closes: true,
-                                          help: 'Turn the panel over to see how its parts are wired, as a block diagram.',
-                                          icon: <Waypoints size={16} aria-hidden="true" />,
-                                          on: routingOn,
-                                          onClick: toggleDiagram,
-                                        },
-                                        {
-                                          label: 'Live signal',
-                                          help: 'Light each part as signal goes through it. Play a note or start a pattern to see it.',
-                                          icon: <Activity size={16} aria-hidden="true" />,
-                                          on: liveOn,
-                                          onClick: toggleLive,
-                                        },
-                                      ]
-                                    : [],
-                                  [
-                                    {
-                                      label: 'Dim unused parts',
-                                      help: 'Darken every part the patch does not use as it is set now.',
-                                      icon: <EyeOff size={16} aria-hidden="true" />,
-                                      on: dimOn,
-                                      onClick: toggleDim,
-                                    },
-                                    {
-                                      label: 'Show sensitive controls',
-                                      help: 'Glow behind the controls where a small move changes the sound most.',
-                                      icon: <Flame size={16} aria-hidden="true" />,
-                                      on: heatOn,
-                                      onClick: toggleHeat,
-                                    },
-                                  ],
-                                  [
-                                    {
-                                      label: 'Explain sections',
-                                      help: 'Colour in every named part of the panel, and explain it when you tap it.',
-                                      icon: <Shapes size={16} aria-hidden="true" />,
-                                      on: areasOn,
-                                      onClick: toggleSections,
-                                    },
-                                  ],
-                                ]}
-                              />
-                            ) : (
-                              <>
-                                {routing && (
-                                  <div role="group" aria-label="Signal" className="kys-rail-group">
-                                    <LayerToggle
-                                      keepShort
-                                      ref={routingToggleRef}
-                                      label="Signal diagram"
-                                      short="Diagram"
-                                      icon={<Waypoints size={17} aria-hidden="true" />}
-                                      on={routingOn}
-                                      title="Turn the panel over to see how its parts are wired, as a block diagram. What the patch uses is drawn solid, and lights as signal goes through it."
-                                      onClick={toggleDiagram}
-                                    />
-                                    <LayerToggle
-                                      keepShort
-                                      label="Live signal"
-                                      short="Live signal"
-                                      icon={<Activity size={17} aria-hidden="true" />}
-                                      on={liveOn}
-                                      title="Light each part the patch uses as signal goes through it, with a line from each part to the next: audio heavy, control light, gate dotted. It needs a sound to show anything: play a note on the Piano or a MIDI keyboard, or start a Sequencer pattern."
-                                      onClick={toggleLive}
-                                    />
-                                  </div>
-                                )}
-                                <div
-                                  role="group"
-                                  aria-label="Layers over the panel"
-                                  className="kys-rail-group"
-                                >
-                                  {/* Dim unused (t-279) sits with Sensitive, after the rule: both mark the panel's face as it is
-                          set, still, where Signal's two show the sound moving. Turning it on turns the face up. */}
-                                  <LayerToggle
-                                    keepShort
-                                    label="Dim unused parts"
-                                    short="Dim unused"
-                                    icon={<EyeOff size={17} aria-hidden="true" />}
-                                    on={dimOn}
-                                    title="Darken every part of the panel the patch does not use as it is set now. Point at a dark control to see what would bring it in."
-                                    onClick={toggleDim}
+                              {phone || headStrip.step === 3 ? (
+                                <RailMenu
+                                  ref={routingToggleRef}
+                                  label="Look at the panel"
+                                  short="Look"
+                                  lit={look !== 'panel'}
+                                  groups={[
+                                    LOOKS.filter((v) => routing || v !== 'signal').map((v) => ({
+                                      label: LOOK_WORDS[v].word,
+                                      help: LOOK_WORDS[v].help,
+                                      choice: true,
+                                      closes: v === 'signal',
+                                      on: look === v,
+                                      onClick: () => setLook(v),
+                                    })),
+                                    routing
+                                      ? [
+                                          {
+                                            label: 'Live signal',
+                                            help: LIVE_HELP,
+                                            on: liveOn,
+                                            onClick: toggleLive,
+                                          },
+                                        ]
+                                      : [],
+                                  ]}
+                                />
+                              ) : (
+                                <>
+                                  <LookSwitches
+                                    look={look}
+                                    onLook={setLook}
+                                    signal={!!routing}
+                                    signalRef={routingToggleRef}
                                   />
-                                  <LayerToggle
-                                    keepShort
-                                    label="Show sensitive controls"
-                                    short="Sensitive"
-                                    icon={<Flame size={17} aria-hidden="true" />}
-                                    on={heatOn}
-                                    title="Put a glow behind the controls where a small move changes the sound most. The bigger and stronger the glow, the more effect. The three strongest are numbered."
-                                    onClick={toggleHeat}
-                                  />
-                                </div>
-                              </>
-                            )}
-                            <div className="kys-rail-end">
-                              {/* Undo and Redo, on the panel's own rail: they take back what was done to it. */}
-                              <span role="group" aria-label="History" className="kys-rail-history">
-                                <PlayerTip
-                                  name="Undo"
-                                  help="Take back the last change to the panel's controls or cables. ⌘Z"
-                                >
-                                  <button
-                                    type="button"
-                                    className={`kys-layer ${historyShown === 'undo' ? 'is-lit' : ''}`}
-                                    aria-label="Undo"
+                                  {routing && (
+                                    <>
+                                      <span className="kys-strip-rule" aria-hidden="true" />
+                                      <LiveSwitch on={liveOn} onClick={toggleLive} />
+                                    </>
+                                  )}
+                                </>
+                              )}
+                              <div className="kys-strip-end">
+                                {/* Undo and Redo, on the panel's own strip: they take back what was done to it. */}
+                                <span role="group" aria-label="History" className="kys-strip-group">
+                                  <StripKey
+                                    name="Undo"
+                                    help="Take back the last change to the panel's controls or cables. ⌘Z"
+                                    icon={<Undo2 size={17} aria-hidden="true" />}
+                                    lamp={false}
+                                    className={`is-square ${historyShown === 'undo' ? 'is-lit' : ''}`}
                                     disabled={!canUndo}
                                     onClick={undo}
-                                  >
-                                    <Undo2 size={16} aria-hidden="true" />
-                                  </button>
-                                </PlayerTip>
-                                <PlayerTip name="Redo" help="Put back the change last undone. ⇧⌘Z">
-                                  <button
-                                    type="button"
-                                    className={`kys-layer ${historyShown === 'redo' ? 'is-lit' : ''}`}
-                                    aria-label="Redo"
+                                  />
+                                  <StripKey
+                                    name="Redo"
+                                    help="Put back the change last undone. ⇧⌘Z"
+                                    icon={<Redo2 size={17} aria-hidden="true" />}
+                                    lamp={false}
+                                    className={`is-square ${historyShown === 'redo' ? 'is-lit' : ''}`}
                                     disabled={!canRedo}
                                     onClick={redo}
-                                  >
-                                    <Redo2 size={16} aria-hidden="true" />
-                                  </button>
-                                </PlayerTip>
-                              </span>
-                              {!phone && (
-                                <div
-                                  role="group"
-                                  aria-label="Inspect and explain"
-                                  className="kys-rail-group"
-                                >
-                                  {!small && (
-                                    <LayerToggle
-                                      keepShort
-                                      label="Inspector"
-                                      short="Inspect"
-                                      icon={<ScanSearch size={17} aria-hidden="true" />}
-                                      on={card === 'inspector'}
-                                      title="Open the inspector over the panel: what the control under the pointer does, and its value."
-                                      onClick={() => openSection('inspector')}
-                                    />
-                                  )}
-                                  <LayerToggle
-                                    keepShort
-                                    label="Explain sections"
-                                    short="Sections"
-                                    icon={<Shapes size={17} aria-hidden="true" />}
-                                    on={areasOn}
-                                    title="Colour in every named part of the panel, and explain what it does when you point at it."
-                                    onClick={toggleSections}
                                   />
-                                </div>
-                              )}
-                              <PanelSwitch
-                                label="Orientation tour"
-                                short="Tour"
-                                fitted
-                                tone="start"
-                                on={tourOn}
-                                title={`A guided walk round the ${def.name}: what its words mean, then every section in the order the sound passes through it. It changes nothing on the panel.`}
-                                onClick={() => showTour(!tourOn)}
-                              />
-                              <HelpButton title="How to use the panel" items={PANEL_HELP} />
-                            </div>
-                          </div>
-                        </TipSide>
-                      </div>
-                      {/* The panel, or its back: the routing view. The panel stays laid out under the view, hidden and inert,
-                  so its fit and its scroll are kept for the flip back. */}
-                      <ViewTransition
-                        update={{ 'routing-flip': 'kys-panel-flip', default: 'none' }}
-                        default="none"
-                      >
-                        <div className="kys-flip">
-                          {mapOn && !areasOn && !(routingOn && routing) && (
-                            <MapProgress heatOn={heatOn} />
-                          )}
-                          <div
-                            ref={scrollerRef}
-                            className={`kys-scroll kys-panel-scroller overflow-x-auto px-2 ${routingOn && routing ? 'is-away' : ''}`}
-                            inert={routingOn && !!routing}
-                            {...panelTaps}
-                          >
-                            <div
-                              ref={frameRef}
-                              data-testid="panel-frame"
-                              className={`kys-synth-shadow relative mx-auto ${view.outline ? 'is-outline' : ''} ${lightFace ? 'is-light' : ''}`}
-                              style={panelFrameStyle(faceView(def), scale)}
-                            >
-                              <SynthPanel
-                                def={def}
-                                values={drawnValues}
-                                moved={modShown}
-                                target={step == null ? target : null}
-                                cables={sess.cables}
-                                outline={view.outline}
-                                english={english}
-                                zoom={zoom}
-                                areasOn={areasOn}
-                                dimOn={dimOn}
-                                liveGlow={liveGlow}
-                                wheelUp={wheelUp}
-                                heatOn={heatOn}
-                                onChange={shownPick ? onPickedChange : panelChange}
-                                onConnect={onConnect}
-                                onRemoveCable={onRemoveCable}
-                                onMoveCable={onMoveCable}
-                                onNote={(n, on) => (on ? noteOn(n) : noteOff(n))}
-                                onPress={(name) => {
-                                  // as a key: dropped while a patch loads
-                                  if (!engine || isLoading()) return;
-                                  void ensureAudio();
-                                  engine.send({ type: 'press', name });
-                                }}
-                                design={detail.synth.design}
-                              />
-                              {guide && !small && (
-                                <div
-                                  ref={guideRoomRef}
-                                  aria-hidden="true"
-                                  className="absolute top-0 left-full h-px"
+                                </span>
+                                <span className="kys-strip-rule" aria-hidden="true" />
+                                {!small && (
+                                  <StripKey
+                                    name="Inspector"
+                                    word="Inspect"
+                                    help="Open the inspector over the panel: what the control under the pointer does, and its value."
+                                    on={card === 'inspector' && !cardBehind}
+                                    onClick={() => openSection('inspector')}
+                                  />
+                                )}
+                                <StripKey
+                                  name="Orientation tour"
+                                  word="Tour"
+                                  help={`A guided walk round the ${def.name}: what its words mean, then every section in the order the sound passes through it. It changes nothing on the panel.`}
+                                  on={tourOn}
+                                  onClick={() => showTour(!tourOn)}
                                 />
-                              )}
+                                <HelpButton title="How to use the panel" items={PANEL_HELP} />
+                              </div>
                             </div>
-                          </div>
-                          {routingOn && routing && (
-                            // The back of the faceplate, between its rails: their width (the whole width), colour and ink.
-                            <div ref={routingBackRef} className="px-2">
-                              <div className="mx-auto" style={railStyle}>
-                                <RoutingView
-                                  def={synthDef}
-                                  routing={routing}
-                                  values={playedValues}
+                          </TipSide>
+                        </div>
+                        {/* The panel, or its back: the routing view. The panel stays laid out under the view, hidden and inert,
+                  so its fit and its scroll are kept for the flip back. */}
+                        <ViewTransition
+                          update={{ 'routing-flip': 'kys-panel-flip', default: 'none' }}
+                          default="none"
+                        >
+                          <div className="kys-flip">
+                            {mapOn && !areasOn && !(routingOn && routing) && (
+                              <MapProgress heatOn={look === 'sensitive'} />
+                            )}
+                            <div
+                              ref={scrollerRef}
+                              className={`kys-scroll kys-panel-scroller overflow-x-auto px-2 ${routingOn && routing ? 'is-away' : ''}`}
+                              inert={routingOn && !!routing}
+                              {...panelTaps}
+                            >
+                              <div
+                                ref={frameRef}
+                                data-testid="panel-frame"
+                                className={`kys-synth-shadow relative mx-auto ${view.outline ? 'is-outline' : ''} ${lightFace ? 'is-light' : ''}`}
+                                style={panelFrameStyle(faceView(def), scale)}
+                              >
+                                <SynthPanel
+                                  def={def}
+                                  values={drawnValues}
+                                  moved={modShown}
+                                  target={step == null ? target : null}
                                   cables={sess.cables}
-                                  wheel={wheelShown}
-                                  source={engine}
-                                  onShow={showFromRouting}
-                                  panel={def}
+                                  outline={view.outline}
+                                  english={english}
+                                  zoom={zoom}
+                                  areasOn={areasOn}
+                                  dimOn={look === 'use'}
+                                  liveGlow={liveGlow}
+                                  wheelUp={wheelUp}
+                                  heatOn={look === 'sensitive'}
+                                  onChange={shownPick ? onPickedChange : panelChange}
+                                  onConnect={onConnect}
+                                  onRemoveCable={onRemoveCable}
+                                  onMoveCable={onMoveCable}
+                                  onNote={(n, on) => (on ? noteOn(n) : noteOff(n))}
+                                  onPress={(name) => {
+                                    // as a key: dropped while a patch loads
+                                    if (!engine || isLoading()) return;
+                                    void ensureAudio();
+                                    engine.send({ type: 'press', name });
+                                  }}
+                                  design={detail.synth.design}
+                                  boxRings={!small}
                                 />
                               </div>
                             </div>
-                          )}
-                        </div>
-                      </ViewTransition>
-                      {/* The panel's rail: how it is drawn and find a control, on a strip along its foot as a hardware
-              panel's lip carries its smaller switches, the width of the panel as it fits the screen. */}
-                      <div className="px-2">
-                        <div
-                          ref={footRef}
-                          className={`kys-rail is-foot mx-auto ${view.outline ? 'is-outline' : ''} ${lightFace ? 'is-light' : ''}`}
-                          style={railStyle}
-                        >
-                          <PlayerSettings
-                            menu={phone}
-                            view={view}
-                            onView={setView}
-                            layout={ownLayout}
-                            zoom={zoom}
-                            onZoom={setZoom}
-                            tipsOn={tipsOn}
-                            onTips={setTipsOn}
-                            language={synthDef.translation?.language}
-                            english={english}
-                            onEnglish={setEnglish}
-                          />
-                          {/* How big the panel is drawn is the panel's, with how it is drawn (t-209). Not while the
-                      routing view shows: it takes the whole width, at no zoom. */}
-                          {!(routingOn && routing) && (
-                            <PanelZoom scale={scale} onScale={setScale} />
-                          )}
-                          <Search
-                            def={def}
-                            up
-                            slashKey={!small}
-                            placeholder="Find a knob, jack or section"
-                            className="kys-rail-find"
-                          />
-                        </div>
-                        {/* Unplugging everything is the panel's own: a key in its colours under the rail's right end, as a
-                floating part of the synth. A pin matrix's are pins. */}
-                        {sess.cables.length > 0 && (
-                          <div className="kys-panel-under mx-auto" style={railStyle}>
-                            <button
-                              type="button"
-                              className={`kys-panel-key ${view.outline ? 'is-outline' : ''} ${lightFace ? 'is-light' : ''}`}
-                              onClick={unplugAll}
-                            >
-                              {synthDef.matrix ? 'Remove all pins' : 'Unplug all cables'}
-                            </button>
+                            {routingOn && routing && (
+                              // The back of the faceplate, between its rails: their width (the whole width), colour and ink.
+                              <div className="kys-routing-back px-2">
+                                <div className="mx-auto" style={railStyle}>
+                                  <RoutingView
+                                    def={synthDef}
+                                    routing={routing}
+                                    values={playedValues}
+                                    cables={sess.cables}
+                                    wheel={wheelShown}
+                                    source={engine}
+                                    onShow={showFromRouting}
+                                    panel={def}
+                                    face={face}
+                                  />
+                                </div>
+                              </div>
+                            )}
                           </div>
-                        )}
+                        </ViewTransition>
+                        {/* The panel's rail: how it is drawn and find a control, on a strip along its foot as a hardware
+              panel's lip carries its smaller switches, the width of the panel as it fits the screen. */}
+                        <div className="px-2">
+                          <div
+                            ref={footStrip.ref}
+                            data-step={footStrip.step}
+                            className={`kys-rail is-foot mx-auto ${view.outline ? 'is-outline' : ''} ${lightFace ? 'is-light' : ''}`}
+                            style={railStyle}
+                          >
+                            <PlayerSettings
+                              mode={
+                                phone || footStrip.step === 2
+                                  ? 'menu'
+                                  : footStrip.step === 1
+                                    ? 'keys'
+                                    : 'full'
+                              }
+                              view={view}
+                              onView={setView}
+                              layout={ownLayout}
+                              zoom={zoom}
+                              onZoom={setZoom}
+                              tipsOn={tipsOn}
+                              onTips={setTipsOn}
+                              language={synthDef.translation?.language}
+                              english={english}
+                              onEnglish={setEnglish}
+                            />
+                            {/* How big the panel is drawn is the panel's, with how it is drawn (t-209). Not while the
+                      routing view shows: the diagram has no zoom. */}
+                            {!(routingOn && routing) && (
+                              <PanelZoom scale={scale} onScale={setScale} />
+                            )}
+                            <Search
+                              def={def}
+                              up
+                              slashKey={!small}
+                              placeholder="Find a control"
+                              className="kys-rail-find"
+                            />
+                          </div>
+                          {!stripUp && unplugKey}
+                        </div>
                       </div>
-                    </div>
-                  </ViewTransition>
-                  {/* Under the rail, on the stage with the panel: the sound's name and what you can do with it, and what the
-              sound is under both. */}
-                  <div className="px-3 pt-4 pb-3 sm:px-6" style={away}>
-                    <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
-                      <section
-                        aria-label="The patch on the panel"
-                        className="max-w-full min-w-0 max-md:flex-1"
-                      >
-                        {/* The sound's name, and beside it what can be done with it: keep it. */}
-                        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
-                          <p className="flex max-w-full min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                            {/* The patch by name: it is chosen in the Play deck's bar, beside Play (t-279). */}
-                            <span className="flex min-w-0 items-baseline gap-2">
-                              <span className="shrink-0 text-sm text-(--kys-muted)">Patch:</span>
-                              <span className="kys-sound-title truncate">{panelName}</span>
-                            </span>
-                            {openSound && (
-                              <span className="shrink-0 rounded border border-(--kys-line) px-1.5 py-0.5 font-mono text-xs text-(--kys-muted)">
-                                mine
+                    </ViewTransition>
+                    {!small && !blankMember && !stripUp && (
+                      <div className="kys-stage-legend empty:hidden">{lookNotes}</div>
+                    )}
+                    {/* The lesson, or the inspector: beside the panel, which takes the room it leaves. */}
+                    {!small && card && (
+                      <LessonCard
+                        def={def}
+                        preset={shown ?? null}
+                        step={step}
+                        onStep={goToStep}
+                        section={card}
+                        onClose={closeCard}
+                        side={cardSide}
+                        onSide={() => setCardSide(cardSide === 'right' ? 'left' : 'right')}
+                        onShow={showOnPanel}
+                        inspector={inspector}
+                        moved={lessonMoved}
+                        mark={ownLesson || !shown ? null : (progress.marks?.get(shown.id) ?? null)}
+                        links={shownLinks}
+                        suggestLink={suggestForSound}
+                        face={face}
+                        behind={cardBehind}
+                        lead={shares && <BesideSwitch at="card" {...beside} />}
+                        onLift={setCardLifted}
+                      />
+                    )}
+                  </div>
+                  {/* Under 1024 px: the sound's name and what you can do with it, and what the sound is under both. In the
+              frame the patch is named in the deck's bar, and Save and Share are the header's. */}
+                  {small && (
+                    <div className="px-3 pt-4 pb-3 sm:px-6" style={away}>
+                      <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+                        <section
+                          aria-label="The patch on the panel"
+                          className="max-w-full min-w-0 max-md:flex-1"
+                        >
+                          {/* The sound's name, and beside it what can be done with it: keep it. */}
+                          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
+                            <p className="flex max-w-full min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                              {/* The patch by name: it is chosen in the Play deck's bar, beside Play (t-279). */}
+                              <span className="flex min-w-0 items-baseline gap-2">
+                                <span className="shrink-0 text-sm text-(--kys-muted)">Patch:</span>
+                                <span className="kys-sound-title truncate">{panelName}</span>
                               </span>
-                            )}
-                            {designed && !openSound && (
-                              <span className="shrink-0 rounded border border-(--kys-line) px-1.5 py-0.5 font-mono text-xs text-(--kys-muted)">
-                                from the tutor
-                              </span>
-                            )}
-                            {sibling && !openSound && (
-                              <span className="shrink-0 rounded border border-(--kys-line) px-1.5 py-0.5 font-mono text-xs text-(--kys-muted)">
-                                made on the {sibling.fromName}
-                              </span>
-                            )}
-                            {changed > 0 && (
-                              <span className="shrink-0 text-sm text-(--kys-accent)">
-                                {changed} control{changed === 1 ? '' : 's'} moved
-                              </span>
-                            )}
-                          </p>
-                          {/* Not until the open sound is known: without it, Save would make a new sound instead of
-                        saving this one. Not while a shared sound is on the panel either: saving it is Save a copy, which
-                        credits it. */}
-                          {!authPending &&
-                            !sharedPanel &&
-                            !(signedIn && sess.soundId && !mine.sounds) && (
+                              {patchMarks.map((mark) => (
+                                <span
+                                  key={mark}
+                                  className="shrink-0 rounded border border-(--kys-line) px-1.5 py-0.5 font-mono text-xs text-(--kys-muted)"
+                                >
+                                  {mark}
+                                </span>
+                              ))}
+                              {movedSaid && (
+                                <span className="shrink-0 text-sm text-(--kys-muted)">
+                                  {movedSaid}
+                                </span>
+                              )}
+                            </p>
+                            {/* Not while a shared sound is on the panel either: saving it is Save a copy, which credits it. */}
+                            {!keepingUnknown && !sharedPanel && (
                               <SoundActions
-                                synthId={synthId}
+                                {...keeping}
                                 signedIn={signedIn}
                                 signInHref={signInHref}
                                 waitlist={guestWaitlist}
-                                open={openSound}
-                                midLesson={ownLesson !== null && step != null}
-                                credit={credit}
-                                design={designed && !openSound ? designed : null}
-                                copyOf={
-                                  sibling && !openSound
-                                    ? { name: sibling.preset.name, fromName: sibling.fromName }
-                                    : null
-                                }
-                                panel={panelInput}
-                                onSaved={onSaved}
-                                onDeleted={onDeleted}
-                                libraryTags={libraryTags}
                                 buttonClass={rowBtn}
                               />
                             )}
-                        </div>
-                      </section>
-                    </div>
-                    {/* What the sound is, under its name as a video's description is under its title. */}
-                    {(described || mineNotice || sharedNotice || carryNote) && (
-                      <div className="mt-3 min-w-0">
-                        {described && (
-                          <section
-                            aria-label="About the patch"
-                            className="mt-1 max-w-[80ch] text-sm leading-relaxed text-(--kys-muted)"
-                          >
-                            <p className="kys-label text-(--kys-faint)">{described.ref}</p>
-                            <p className="mt-0.5">{described.blurb}</p>
-                          </section>
-                        )}
-                        {(mineNotice || sharedNotice) && (
-                          <p role="status" className="mt-1 max-w-[80ch] text-sm text-(--kys-warn)">
-                            {mineNotice ?? sharedNotice}
-                          </p>
-                        )}
-                        {carryNote && (
-                          <div className="mt-1">
-                            <CarriedNote note={carryNote} onDismiss={() => setCarryNote(null)} />
                           </div>
-                        )}
+                        </section>
                       </div>
-                    )}
-                  </div>
-                  {(!areasOn || mapOn || engineError) && (
-                    <div className="px-4 pb-3 empty:hidden sm:px-6">
-                      {!areasOn && (
-                        <MapLegend
-                          def={def}
-                          values={sess.values}
-                          dimOn={dimOn}
-                          heatOn={heatOn}
-                          outline={view.outline}
-                        />
-                      )}
-                      {mapOn && <WhyAsker mapperRef={mapperRef} />}
-                      {engineError && (
-                        <p role="alert" className="mt-2 text-sm text-(--kys-warn)">
-                          This panel setting could not be turned into sound: {engineError}
-                        </p>
+                      {/* What the sound is, under its name as a video's description is under its title. */}
+                      {described && (
+                        <section
+                          aria-label="About the patch"
+                          className="mt-4 max-w-[80ch] text-sm leading-relaxed text-(--kys-muted)"
+                        >
+                          <p className="kys-label">{described.ref}</p>
+                          <p className="mt-0.5">{described.blurb}</p>
+                        </section>
                       )}
                     </div>
                   )}
-                  {areasOn && !blankMember && (
-                    <p className="px-4 pb-3 text-xs text-(--kys-accent) sm:px-6">
-                      Explain sections is on: point at (or tap) a coloured section to read what it
-                      does. Knobs and jacks are locked until you turn it off.
-                    </p>
+                  {/* What the page has to say about the panel, on one line under it where it fits. In the frame it takes its room
+              from the panel, so it never lies over it. */}
+                  {!blankMember && (
+                    <div className="kys-stage-notes px-4 pb-3 empty:hidden sm:px-6">
+                      {notices}
+                      {small && lookNotes}
+                    </div>
+                  )}
+                  {/* The library's drawer and the tutor's stand at the stage's sides, and the panel takes what is left. */}
+                  {!small && (
+                    <SoundsDrawer
+                      open={soundsOpen}
+                      title={`Patches on the ${def.name}`}
+                      onClose={closeSounds}
+                      pickRef={soundPickRef}
+                    >
+                      {library}
+                    </SoundsDrawer>
+                  )}
+                  {!small && (
+                    <TutorDrawer
+                      open={tutorShown}
+                      onClose={closeTutor}
+                      lead={shares && <BesideSwitch at="tutor" {...beside} />}
+                      headRef={setTutorHead}
+                    >
+                      {tutor}
+                    </TutorDrawer>
                   )}
                 </div>
 
-                {/* The sequencer from `lg` up (t-281): a rack module in the page directly under the panel, as if bolted
-            into the same rack, rather than in the dock. Its power switch puts it away; so does the bar's Sequencer
-            button, which brings it back. */}
-                {seqDocked && (
-                  <SequencerRack
-                    ref={rackRef}
-                    running={transportPlaying}
-                    onPower={powerOff}
-                    away={!!blankMember}
-                  >
-                    <Sequencer {...seqProps} rack />
-                  </SequencerRack>
-                )}
-
-                {/* The dock: the Sound Design strip, the bar and the deck. From `lg` up it is pinned to the bottom of the
-            screen, and what opens from it (the lesson card, the sounds, the tutor) floats over the panel, so it never
-            changes height unless the piano is put away. With a pointer, the strip floats over the foot of the panel and
-            shows only while the pointer is near the dock. */}
+                {/* The Play deck. From `lg` up (`f-player-frame` t-455) it is the foot of the frame: the lesson's strip while it is
+            up, the tray, and the bar under it, which never moves. Under 1024 px it is in the page's flow, the bar first. */}
                 <div ref={dockRef} className="kys-dock" style={away}>
-                  {/* The open sequencer takes the strip's place: what is being played is the pattern, not a lesson. */}
-                  {!seqDocked && (
-                    <SoundDesign
-                      steps={steps}
-                      start={start}
-                      step={step}
-                      onStep={(k) => {
-                        chapterChosen.current = true;
-                        setStep(k);
-                        openSection('build');
-                      }}
-                      hasLesson={!!shown}
-                      mark={
+                  <SoundDesign
+                    steps={steps}
+                    start={start}
+                    step={step}
+                    onStep={(k) => {
+                      chapterChosen.current = true;
+                      goToStep(k);
+                      openSection('build');
+                    }}
+                    hasLesson={!!shown}
+                    mark={
+                      // The header has it from `lg` up.
+                      small && (
                         <Wordmark
                           lit={audio === 'on'}
                           lesson={
                             step != null && (card === 'build' || designOpen || sheet === 'lesson')
                           }
                         />
+                      )
+                    }
+                    lit={chapterLit ? chapterLit.split('|') : []}
+                    open={designOpen}
+                    face={face}
+                    onToggle={() => {
+                      chapterChosen.current = false;
+                      if (designOpen) closeDesign();
+                      else {
+                        setDesignOpen(true);
+                        // The two are too tall to have open together, on most screens.
+                        if (tray === 'sequencer') openTray('keys');
                       }
-                      lit={chapterLit ? chapterLit.split('|') : []}
-                      open={designOpen}
-                      face={face}
-                      onToggle={() => {
-                        chapterChosen.current = false;
-                        if (designOpen) closeDesign();
-                        else setDesignOpen(true);
-                      }}
-                    />
+                    }}
+                  />
+                  {/* What hangs in the stage's foot otherwise, at the strip's head: the strip has taken that room. Beside
+                  the strip, not in it, so it keeps the stage's colours. */}
+                  {stripUp && !blankMember && (
+                    <div className="kys-strip-tools" data-legend={look !== 'panel' || undefined}>
+                      {look !== 'panel' && <div className="kys-strip-legend">{lookNotes}</div>}
+                      {unplugKey}
+                    </div>
                   )}
-
-                  <div className="kys-player-bar flex flex-wrap items-center gap-x-2 gap-y-2 px-3 py-2 text-sm sm:px-4 lg:flex-nowrap">
-                    {/* The patch is chosen here, before Play (t-279; under the panel's name from t-207): the bar plays it. */}
-                    {soundPicker}
-                    {/* Always there while something plays, so a pattern can be stopped with the sequencer closed. The Play
-                deck's biggest control, outside the scrolling row so nothing clips its glow (t-210). */}
-                    {playButton}
-                    {/* Below `lg` the buttons wrap onto more rows rather than scroll out of reach; on a phone they take a row of their own under Play, leaving the fullscreen button beside it. */}
-                    <div className="kys-bar-tools kys-scroll flex min-w-0 flex-1 flex-wrap items-center gap-2 max-sm:order-last max-sm:basis-full lg:flex-nowrap lg:overflow-x-auto [&>*]:shrink-0">
-                      <LayerToggle
-                        ref={seqBtnRef}
-                        label="Sequencer"
-                        short="Sequencer"
-                        icon={<Columns4 size={17} aria-hidden="true" />}
-                        on={seqShown}
-                        title="Open the step sequencer under the panel, holding this patch's riff: edit it step by step, and hear each change as it plays."
-                        onClick={toggleSequencer}
-                      >
-                        {/* A pattern playing with the sequencer closed still shows on the bar, step by step (t-225). */}
-                        {seq.playing && !seqShown && (
-                          <StepLamp
-                            position={seq.position}
-                            lengths={seq.pattern.parts.map((p) => p.steps.length)}
-                          />
-                        )}
-                      </LayerToggle>
-                      {/* Named for what it will do, as a video's mute button is: Mute while the sound is on. */}
-                      <PlayerTip
-                        name={
-                          audio === 'on'
-                            ? 'Mute'
-                            : audio === 'error'
-                              ? 'Sound unavailable'
-                              : 'Unmute'
+                  {!small && (
+                    <>
+                      <DeckTray
+                        tray={tray}
+                        keys={
+                          <>
+                            {keyboardAs(true)}
+                            {tray === 'keys' && scopeBox(true)}
+                          </>
                         }
-                        help={
-                          audio === 'on'
-                            ? 'Turn the sound off. The panel keeps its settings.'
-                            : audio === 'error'
-                              ? 'This browser would not start the sound. Press to try again.'
-                              : 'Turn the sound on, to hear the panel as you play and turn it.'
+                        sequencer={
+                          <SequencerRack running={transportPlaying} onPower={powerOff}>
+                            <Sequencer {...seqProps} rack keyboard={keyboardAs('strip')} />
+                          </SequencerRack>
                         }
-                      >
-                        <button
-                          type="button"
-                          onClick={() => void toggleAudio()}
-                          className={`kys-bar-mute flex h-9 items-center gap-2 rounded-full px-3 text-[13px] font-semibold pointer-coarse:h-11 ${audio === 'on' ? 'text-(--kys-good)' : audio === 'error' ? 'text-(--kys-warn)' : 'text-(--kys-muted) hover:text-(--kys-text)'} hover:bg-(--kys-raised)`}
-                        >
-                          {audio === 'on' ? (
-                            <Volume2 size={17} aria-hidden="true" />
-                          ) : (
-                            <VolumeX size={17} aria-hidden="true" />
-                          )}
-                          {audio === 'on'
-                            ? 'Mute'
-                            : audio === 'starting'
-                              ? 'Starting…'
-                              : audio === 'error'
-                                ? 'Sound unavailable'
-                                : 'Unmute'}
-                        </button>
-                      </PlayerTip>
-                      {restoreFrom && (
-                        <PlayerTip
-                          name="Restore patch"
-                          help="Put the patch back as it was before you moved its controls."
-                        >
-                          <button
-                            type="button"
-                            onClick={restoreSound}
-                            className="kys-layer"
-                            aria-label="Restore patch"
-                          >
-                            <RotateCcw size={16} aria-hidden="true" />
-                            {/* On a phone its caption is the short word (t-287). */}
-                            <span className="max-sm:hidden">Restore patch</span>
-                            <span className="sm:hidden">Restore</span>
-                          </button>
-                        </PlayerTip>
-                      )}
-                      <span className="flex-1" />
-                      {/* Capped below `lg`, so the row wraps its own buttons rather than run off a phone. */}
-                      <div className="kys-autohide flex flex-wrap items-center gap-2 max-lg:max-w-full lg:flex-nowrap">
-                        {!small && (
-                          <LayerToggle
-                            label="Piano"
-                            short="Piano"
-                            icon={<Piano size={17} aria-hidden="true" />}
-                            on={deckOn}
-                            title="Show or put away the piano and the scope under the bar."
-                            onClick={() => setDeckOn(!deckOn)}
-                          />
-                        )}
-                        <LayerToggle
-                          label="Show harmonics"
-                          short="Harmonics"
-                          icon={<AudioWaveform size={17} aria-hidden="true" />}
-                          on={harmOn}
-                          title="Show the wave and the harmonics of this patch over the keyboard, worked out by rendering a note through the synth model. No sound need be playing; turn a knob and both redraw."
-                          onClick={() => setHarmOn(!harmOn)}
-                        />
-                        {!small && (
-                          <LayerToggle
-                            label="Effects"
-                            short={fx.on ? 'Effects on' : 'Effects'}
-                            icon={<SlidersHorizontal size={17} aria-hidden="true" />}
-                            on={card === 'fx'}
-                            filled={fx.on}
-                            title="Open the effects rack over the panel: drive, chorus, delay and reverb after the synth."
-                            onClick={() => openSection('fx')}
-                          />
-                        )}
-                        <MidiStatus midi={midi} onConnect={connectMidi} />
-                        <HelpButton title="How to play sounds" items={PLAY_HELP} />
-                      </div>
-                    </div>
-                    <div className="kys-autohide flex items-center lg:shrink-0">
-                      <FullscreenButton target={playerRef} />
-                    </div>
-                  </div>
-
-                  {/* With the piano put away the deck still holds the harmonics, while they are on. */}
-                  <div className="kys-player-deck p-3 sm:p-4" hidden={!small && !deckOn && !harmOn}>
-                    {harmOn && (
-                      <HarmonicsStrip
-                        cutoff={cutoffNow}
-                        pred={pred}
-                        source={engine}
-                        running={audio === 'on'}
-                        playing={transportPlaying}
-                        measureStore={measureStore}
-                        onExpand={() => setScopeOpen(true)}
+                        effects={<FxRack fx={fx} onChange={changeRack} deck />}
+                        scope={
+                          <div className="kys-deck-row">
+                            {harmonics(true)}
+                            {/* It measures the pitch the harmonics are numbered from, so it is beside them. */}
+                            {scopeBox(true)}
+                          </div>
+                        }
                       />
-                    )}
-                    <div
-                      className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(220px,300px)]"
-                      hidden={!small && !deckOn}
-                    >
-                      {keyboard}
-                      {/* Put away, the scope is not drawn at all, so its frame loop does not run for a hidden canvas. It stays
-                      while the harmonics are on: it is what measures the pitch they are numbered from. */}
-                      {(small || deckOn || harmOn) && (
-                        <div className="h-28 min-w-0">
-                          <Scope
-                            source={engine}
-                            running={audio === 'on'}
-                            measureStore={measureStore}
-                            changeKey={traceKey}
-                            onExpand={() => setScopeOpen(true)}
+                      <div className="kys-deck-bar">
+                        <section
+                          aria-label="The patch on the panel"
+                          className="kys-deck-patch"
+                          data-marked={patchMarks.length > 0 || !!movedSaid || undefined}
+                        >
+                          <p className="sr-only">
+                            <span>Patch:</span>
+                            <span>{panelName}</span>
+                          </p>
+                          {soundPicker}
+                          <p className="kys-deck-marks">
+                            {patchMarks.map((mark) => (
+                              <span key={mark}>{mark}</span>
+                            ))}
+                            {movedSaid && <span>{movedSaid}</span>}
+                          </p>
+                        </section>
+                        {/* Always there while something plays, so a pattern can be stopped with the sequencer closed. */}
+                        {playButton}
+                        <TempoReadout
+                          bpm={barTempo}
+                          min={MIN_BPM}
+                          max={MAX_BPM}
+                          held={tempoHeld}
+                          onTempo={setTempo}
+                        />
+                        <div role="group" aria-label="In the tray" className="kys-deck-switches">
+                          <TraySwitch
+                            name="Keys"
+                            help="The keyboard, its wheels and the scope. Press again to put them away and give the panel the room."
+                            on={tray === 'keys'}
+                            onPress={() => pressTray('keys')}
+                          />
+                          <TraySwitch
+                            ref={seqBtnRef}
+                            name="Sequencer"
+                            help="The step sequencer, holding this patch's riff: edit it step by step, and hear each change as it plays."
+                            on={tray === 'sequencer'}
+                            onPress={toggleSequencer}
+                          >
+                            {/* A pattern playing with the sequencer closed still shows on the bar, step by step (t-225). */}
+                            {sequencerLamp}
+                          </TraySwitch>
+                          <TraySwitch
+                            name="Effects"
+                            word={fx.on ? 'Effects on' : 'Effects'}
+                            help="Drive, chorus, delay and reverb after the synth."
+                            on={tray === 'effects'}
+                            onPress={() => pressTray('effects')}
+                          />
+                          <TraySwitch
+                            name="Scope"
+                            help="The wave and the harmonics of this patch, worked out by playing a note through the synth model. Turn a knob and both redraw, with or without sound."
+                            on={tray === 'scope'}
+                            onPress={() => pressTray('scope')}
                           />
                         </div>
-                      )}
-                    </div>
-                    {small && <FxRack fx={fx} onChange={changeRack} />}
-                  </div>
-                </div>
+                        <div className="kys-deck-end">
+                          {restoreButton}
+                          <MidiStatus midi={midi} onConnect={connectMidi} />
+                          {deckMute}
+                          <HelpButton title="How to play sounds" items={PLAY_HELP} />
+                          <FullscreenButton target={playerRef} />
+                        </div>
+                      </div>
+                    </>
+                  )}
 
-                {/* The library's drawer, opened by the patch's name: in the player but outside its stage, so it stacks over
-            the Play deck. */}
-                {!small && (
-                  <SoundsDrawer open={soundsOpen} onClose={closeSounds} pickRef={soundPickRef}>
-                    {library}
-                  </SoundsDrawer>
-                )}
-                {!small && card && (
-                  <LessonCard
-                    def={def}
-                    preset={shown ?? null}
-                    step={step}
-                    onStep={setStep}
-                    section={card}
-                    onClose={closeCard}
-                    side={cardSide}
-                    rightTaken={tutorOpen}
-                    onSide={() => setCardSide(cardSide === 'right' ? 'left' : 'right')}
-                    inspector={inspector}
-                    effects={<FxRack fx={fx} onChange={changeRack} inCard />}
-                    moved={lessonMoved}
-                    mark={ownLesson || !shown ? null : (progress.marks?.get(shown.id) ?? null)}
-                    links={shownLinks}
-                    suggestLink={suggestForSound}
-                    face={face}
-                  />
-                )}
-                {!small && (
-                  <TutorDrawer open={tutorOpen} onClose={closeTutor}>
-                    {tutor}
-                  </TutorDrawer>
-                )}
+                  {small && (
+                    <div className="kys-player-bar flex flex-wrap items-center gap-x-2 gap-y-2 px-3 py-2 text-sm sm:px-4">
+                      {/* The patch is chosen here, before Play (t-279): the bar plays it. */}
+                      {soundPicker}
+                      {/* Outside the row that wraps, so nothing clips its glow (t-210). */}
+                      {playButton}
+                      {/* The buttons wrap onto more rows rather than scroll out of reach; on a phone they take a row of their own
+                    under Play, leaving the fullscreen button beside it. */}
+                      <div className="kys-bar-tools flex min-w-0 flex-1 flex-wrap items-center gap-2 max-sm:order-last max-sm:basis-full [&>*]:shrink-0">
+                        <LayerToggle
+                          ref={seqBtnRef}
+                          label="Sequencer"
+                          short="Sequencer"
+                          icon={<Columns4 size={17} aria-hidden="true" />}
+                          on={seqShown}
+                          title="Open the step sequencer, holding this patch's riff: edit it step by step, and hear each change as it plays."
+                          onClick={toggleSequencer}
+                        >
+                          {sequencerLamp}
+                        </LayerToggle>
+                        {muteButton}
+                        {/* A phone has its own volume buttons, and its bar is as it was signed off. */}
+                        {!handset && <VolumeSlider heard={audio === 'on'} />}
+                        {restoreButton}
+                        <span className="flex-1" />
+                        <div className="flex max-w-full flex-wrap items-center gap-2">
+                          <LayerToggle
+                            label="Show harmonics"
+                            short="Harmonics"
+                            icon={<AudioWaveform size={17} aria-hidden="true" />}
+                            on={harmOn}
+                            title="Show the wave and the harmonics of this patch over the keyboard, worked out by rendering a note through the synth model. No sound need be playing; turn a knob and both redraw."
+                            onClick={() => setHarmOn(!harmOn)}
+                          />
+                          <MidiStatus midi={midi} onConnect={connectMidi} />
+                          <HelpButton title="How to play sounds" items={PLAY_HELP} />
+                        </div>
+                      </div>
+                      <FullscreenButton target={playerRef} />
+                    </div>
+                  )}
+                  {small && (
+                    <div className="kys-player-deck p-3 sm:p-4">
+                      {harmOn && harmonics(false)}
+                      <div className="grid gap-3">
+                        {keyboardAs(false)}
+                        <div className="h-28 min-w-0">{scopeBox(false)}</div>
+                      </div>
+                      <FxRack fx={fx} onChange={changeRack} />
+                    </div>
+                  )}
+                </div>
 
                 {/* Inside the player, so the cards and the tour still show with the player full screen. Explain sections
             is a layer of section cards, so they show with hover help off, without changing the setting. */}
@@ -4687,16 +5200,19 @@ function Synth({
                   />
                 )}
               </section>
-              {/* Under the player: its instruments' videos and links, closed until asked for (`f-videos-and-links`). They are
-          this synth's, so hidden under another member's blank panel, and kept as they were for the way back. */}
-              <div style={away}>
-                <LinksSection
-                  target="synth"
-                  id={detail.synth.id}
-                  summary={detail.links}
-                  suggest={suggestForSynth}
-                />
-              </div>
+              {/* Under the player, under 1024 px: its instruments' videos and links, closed until asked for
+          (`f-videos-and-links`). They are this synth's, so hidden under another member's blank panel, and kept as they were
+          for the way back. In the frame they are in About. */}
+              {small && (
+                <div style={away}>
+                  <LinksSection
+                    target="synth"
+                    id={detail.synth.id}
+                    summary={detail.links}
+                    suggest={suggestForSynth}
+                  />
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -4706,6 +5222,10 @@ function Synth({
       {phoneView.shown === 'phone' && blankMember && (
         <UnmodelledMember member={blankMember} backName={synthDef.name} onBack={hideBlank} />
       )}
+      {/* On a phone it stands over the top of the player, which may be scrolled, until it is put away. */}
+      {phoneView.shown === 'phone' && !blankMember && patchSaid && (
+        <div className="kys-phone-said">{patchSaid}</div>
+      )}
       {phoneView.shown === 'phone' && !blankMember && (
         <PhonePlayer
           def={def}
@@ -4713,7 +5233,10 @@ function Synth({
           target={step == null ? target : null}
           cables={sess.cables}
           onChange={shownPick ? onPickedChange : panelChange}
-          picker={synthPicker}
+          heading={heading}
+          picker={synthPickerAs('title')}
+          site={<SiteMenu name={userName} image={userImage} signInHref={signInHref} home />}
+          strips={sharedStrips}
           onAbout={() => setAboutOpen(true)}
           onFullPanel={phoneView.toPanel}
           transport={
@@ -4722,11 +5245,11 @@ function Synth({
               {playButton}
             </>
           }
-          keyboard={keyboard}
+          keyboard={keyboardAs('phone')}
           undo={undo}
           canUndo={canUndo}
           onInspect={inspectControl}
-          lesson={shown ? { steps, start, step, onStep: setStep } : null}
+          lesson={shown ? { steps, start, step, onStep: goToStep } : null}
           tweaks={phoneTweaks}
           face={face}
         />
@@ -4737,9 +5260,10 @@ function Synth({
           <nav
             style={away}
             aria-label="Beside the panel"
-            className="sticky bottom-0 z-40 -mx-4 grid grid-cols-4 gap-1 border-t border-(--kys-line) bg-(--kys-ground) px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] sm:-mx-6"
+            className="kys-sheet-bar"
+            data-phone={(phoneView.shown === 'phone' && !blankMember) || undefined}
           >
-            {SHEETS.map(([id, label]) => (
+            {SHEETS.map(([id, label, icon]) => (
               <button
                 key={id}
                 type="button"
@@ -4748,8 +5272,8 @@ function Synth({
                 }}
                 aria-expanded={sheet === id}
                 onClick={() => openSheet(sheet === id ? null : id)}
-                className={`kys-label h-11 rounded-md ${sheet === id ? 'bg-(--kys-text) text-(--kys-ground)' : 'text-(--kys-muted) hover:text-(--kys-text)'}`}
               >
+                {icon}
                 {label}
               </button>
             ))}
@@ -4831,11 +5355,45 @@ function Synth({
           open={lineageOpen}
           onClose={() => setLineageOpen(false)}
           onSelect={(id) => {
-            selectPreset(id);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            choose({ kind: 'preset', id });
+            window.scrollTo({ top: 0, behavior: scrollMotion() });
           }}
         />
       )}
+      <KeepChanges
+        asking={
+          asking && {
+            patchName: changedName,
+            moved: def.controls.some((c) => stored.values[c.id] !== target[c.id]),
+            own: !!openSound,
+            opens: asking.kind === 'synth' || asking.kind === 'member' ? 'synth' : 'patch',
+          }
+        }
+        saving={askSaving}
+        failure={askFailure}
+        onSave={() => void saveChanges()}
+        onLeave={() => {
+          const c = asked.current;
+          endAsking();
+          if (!c) return;
+          openChoice(c, 'none');
+          focusPicker();
+        }}
+        onStay={stayWithChanges}
+      />
+      <LinksDialog
+        synth={detail.synth}
+        summary={detail.links}
+        suggest={suggestForSynth}
+        open={linksOpen}
+        onClose={() => setLinksOpen(false)}
+      />
+      <AboutPatch
+        name={panelName}
+        patch={described}
+        open={patchOpen}
+        onClose={() => setPatchOpen(false)}
+      />
       <About synth={detail.synth} open={aboutOpen} onClose={() => setAboutOpen(false)} />
       <Limits
         synth={detail.synth}

@@ -1036,7 +1036,10 @@ model SynthPreference {
   values            Json
   /// `CablePair[]`: `[outputJackId, inputJackId]`.
   cables            Json
-  updatedAt         DateTime @updatedAt
+  /// When they last made a sound on it, to within a few minutes; null for one not played since this was recorded
+  /// (`f-look-new-things` t-477). Written on its own, leaving `updatedAt`, which says when the panel was kept.
+  lastPlayedAt      DateTime?
+  updatedAt         DateTime  @updatedAt
 
   synth Synth @relation(fields: [synthId], references: [id], onDelete: Cascade)
 
@@ -1049,21 +1052,25 @@ model SynthPreference {
 /// fills it once from the browser's, and otherwise the account's value wins.
 model UserPreference {
   /// FK to User.id, ON DELETE CASCADE (hand-written in the migration).
-  userId    String   @id
+  userId       String   @id
   /// `kys.tips`: info cards on hover.
-  tips      Boolean?
+  tips         Boolean?
   /// `kys.dim`: the sound map's "Dim unused parts".
-  dim       Boolean?
+  dim          Boolean?
   /// `kys.heat`: the sound map's "Show sensitive controls".
-  heat      Boolean?
+  heat         Boolean?
   /// `kys.harm`: the harmonics strip under the panel.
-  harm      Boolean?
+  harm         Boolean?
   /// `kys.fx`: the effects rack's settings (`RackFx`).
-  fx        Json?
+  fx           Json?
   /// `kys.picker`: how the synth picker lists synths, only the choices this user changed (`PickerPrefs`,
   /// `lib/app/picker/settings.ts`). `{}` or null follows the site's (`SynthPickerSettings`).
-  picker    Json?
-  updatedAt DateTime @updatedAt
+  picker       Json?
+  /// `kys.lessMovement`: things change at once rather than move, whatever the device asks (`f-look-new-things` t-478).
+  lessMovement Boolean?
+  /// `kys.computerKeys`: the letters on the computer's keyboard play notes. Null is on, as it always was.
+  computerKeys Boolean?
+  updatedAt    DateTime @updatedAt
 
   @@map("user_preference")
 }

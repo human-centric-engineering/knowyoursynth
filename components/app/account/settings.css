@@ -1,0 +1,201 @@
+/* The settings page (`settings-parts.tsx`): the list of its parts down the side, and the parts, two to a row where there
+ * is room. The column and its heading are the site's (`components/app/shell/site.css`). */
+
+.kys-set {
+  display: grid;
+  gap: 28px;
+}
+.kys-set-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-self: start;
+}
+.kys-set-nav a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border-radius: 7px;
+  color: var(--kys-muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+.kys-set-nav a:hover {
+  color: var(--kys-text);
+}
+.kys-set-nav a[aria-current] {
+  background: var(--kys-raised);
+  color: var(--kys-text);
+}
+
+.kys-set-parts {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+  align-items: start;
+  gap: 44px 56px;
+}
+.kys-set-part {
+  min-width: 0;
+  scroll-margin-top: 24px;
+}
+.kys-set-part:focus {
+  outline: none;
+}
+.kys-set-part[data-wide] {
+  grid-column: 1 / -1;
+}
+.kys-set-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kys-set-lead {
+  max-width: 60ch;
+  margin-top: 4px;
+  color: var(--kys-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.kys-set-heading + :is(form, .kys-set-body, fieldset, [data-orientation]),
+.kys-set-lead + * {
+  margin-top: 16px;
+}
+
+/* -- Dark, light or the device's. -- */
+
+.kys-look {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.kys-look-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--kys-surface);
+  box-shadow: inset 0 0 0 1px var(--kys-edge);
+  cursor: pointer;
+}
+.kys-look-card:hover {
+  box-shadow: inset 0 0 0 1px var(--kys-text);
+}
+.kys-look-card:has(:checked) {
+  box-shadow: inset 0 0 0 2px var(--kys-guide-text);
+}
+.kys-look-card:has(:focus-visible) {
+  outline: 2px solid var(--kys-guide-text);
+  outline-offset: 3px;
+}
+.kys-look-stage {
+  display: grid;
+  height: 116px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.kys-look-stage > span {
+  display: contents;
+}
+.kys-look-stage img {
+  width: auto;
+  max-width: 88%;
+  height: auto;
+  max-height: 100px;
+  border-radius: 4px;
+}
+.kys-look-word {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* -- A setting to a row. -- */
+
+.kys-set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--kys-line);
+}
+.kys-set-words {
+  min-width: 0;
+  flex: 1 1 0;
+}
+.kys-set-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.kys-set-says {
+  margin-top: 2px;
+  color: var(--kys-muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.kys-set-steps {
+  margin-top: 8px;
+  padding-left: 20px;
+  list-style: decimal;
+}
+.kys-set-midi,
+.kys-set-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.kys-set-midi {
+  flex: none;
+}
+/* The device to follow under the choice, so the two fit beside the words on a phone. */
+.kys-set-clock {
+  flex-direction: column;
+  align-items: flex-end;
+}
+.kys-set-clock select {
+  max-width: 180px;
+}
+
+@media (min-width: 960px) {
+  .kys-set {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 56px;
+  }
+  .kys-set-nav {
+    position: sticky;
+    top: 24px;
+    flex-direction: column;
+  }
+}
+@media (max-width: 599px) {
+  .kys-look {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .kys-look-card {
+    flex-direction: row;
+    align-items: center;
+  }
+  .kys-look-stage {
+    width: 132px;
+    height: 60px;
+    flex: none;
+  }
+  .kys-look-stage img {
+    max-height: 48px;
+  }
+}

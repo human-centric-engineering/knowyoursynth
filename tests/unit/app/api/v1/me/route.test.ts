@@ -11,12 +11,14 @@
  * - a last panel is kept under the caller on the synth's current definition version, replaced by the next, and read
  *   back fitted to the synth as it is now; another user's is not the caller's;
  * - a sound named with a panel is kept with it only when it is the caller's own;
+ * - the time a synth was last played is written at most every few minutes, under the caller, and leaves the kept panel
+ *   and when it was kept alone;
  * - a panel that does not fit the synth, a synth that is not listed, and a malformed body are refused, storing nothing.
  *
  * What a unit test cannot prove, because it has no database, is in `npm run smoke:sounds`: the hand-written cascades
  * that erase both through `eraseUser`, and the export that carries them.
  */
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import type { NextRequest } from 'next/server';
 import { INSTALL_ORG_ID } from '@/lib/tenancy/constants';
 
@@ -40,10 +42,14 @@ vi.mock('@/lib/api/context', () => ({ getRouteLogger: vi.fn(async () => mockLog)
 vi.mock('@/lib/logging', () => ({ logger: mockLog }));
 
 import { GET as readSettings, PATCH as changeSettings } from '@/app/api/v1/me/settings/route';
-import { GET as readPanel, PUT as keepPanel } from '@/app/api/v1/me/panels/[synthId]/route';
+import {
+  GET as readPanel,
+  PATCH as playSynth,
+  PUT as keepPanel,
+} from '@/app/api/v1/me/panels/[synthId]/route';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { FX_DEFAULT } from '@/lib/app/synths/audio/fx';
-import { START_STEP } from '@/lib/app/sounds/preference-data';
+import { PLAYED_EVERY_MS, START_STEP } from '@/lib/app/sounds/preference-data';
 import type { Control } from '@/lib/app/synths/contract';
 import { createMockAuthSession } from '@/tests/helpers/auth';
 
@@ -78,6 +84,11 @@ function request(method: string, url: string, body?: unknown) {
   return Object.assign(req, { nextUrl: new URL(req.url) }) as unknown as NextRequest;
 }
 const ctx = (synthId: string) => ({ params: Promise.resolve({ synthId }) });
+const play = (synthId = 'model-d', body: unknown = { played: true, left: last }) =>
+  playSynth(
+    request('PATCH', `/api/v1/me/panels/${encodeURIComponent(synthId)}`, body),
+    ctx(synthId)
+  );
 
 async function json(res: Response) {
   return JSON.parse(await res.text()) as {
@@ -102,6 +113,14 @@ function keyedTable(key: (where: Row) => string) {
         const row = { ...(rows.get(k) ?? create), ...update, updatedAt: new Date() };
         rows.set(k, row);
         return { ...row };
+      }),
+      // As Prisma does it: the row must still be as it was read, and a named `updatedAt` is kept.
+      updateMany: vi.fn(async ({ where, data }: { where: Row; data: Row }) => {
+        const k = key({ ...where, userId_synthId: where });
+        const row = rows.get(k);
+        if (!row || row.updatedAt !== where.updatedAt) return { count: 0 };
+        rows.set(k, { ...row, updatedAt: new Date(), ...data });
+        return { count: 1 };
       }),
     },
   };
@@ -141,8 +160,9 @@ describe('a session is required', () => {
       await changeSettings(request('PATCH', '/api/v1/me/settings', { tips: false })),
       await readPanel(request('GET', '/api/v1/me/panels/model-d'), ctx('model-d')),
       await keepPanel(request('PUT', '/api/v1/me/panels/model-d', last), ctx('model-d')),
+      await play(),
     ];
-    expect(responses.map((r) => r.status)).toEqual([401, 401, 401, 401]);
+    expect(responses.map((r) => r.status)).toEqual([401, 401, 401, 401, 401]);
     expect(settings.client.findUnique).not.toHaveBeenCalled();
     expect(settings.client.upsert).not.toHaveBeenCalled();
     expect(panels.client.findUnique).not.toHaveBeenCalled();
@@ -161,6 +181,8 @@ describe('settings', () => {
       harm: null,
       fx: null,
       picker: null,
+      lessMovement: null,
+      computerKeys: null,
       updatedAt: null,
       now: expect.any(String),
     });
@@ -178,6 +200,8 @@ describe('settings', () => {
       harm: null,
       fx,
       picker: null,
+      lessMovement: null,
+      computerKeys: null,
       updatedAt: expect.any(String),
       now: expect.any(String),
     };
@@ -228,6 +252,21 @@ describe('settings', () => {
     ).toMatchObject({ picker: {} });
   });
 
+  it('keep less movement and the computer keyboard, and refuse one that is not on or off (t-478)', async () => {
+    await changeSettings(request('PATCH', '/api/v1/me/settings', { computerKeys: false }));
+    await changeSettings(request('PATCH', '/api/v1/me/settings', { lessMovement: true }));
+    expect(settings.rows.get('user-1')).toMatchObject({ computerKeys: false, lessMovement: true });
+    const read = async () =>
+      (await json(await readSettings(request('GET', '/api/v1/me/settings')))).data;
+    expect(await read()).toMatchObject({ computerKeys: false, lessMovement: true, tips: null });
+
+    const bad = await changeSettings(
+      request('PATCH', '/api/v1/me/settings', { lessMovement: 'yes' })
+    );
+    expect(bad.status).toBe(400);
+    expect(await read()).toMatchObject({ lessMovement: true });
+  });
+
   it('read a stored picker setting that is not one as none, so the site’s choices apply (t-329)', async () => {
     settings.rows.set('user-1', {
       userId: 'user-1',
@@ -237,6 +276,8 @@ describe('settings', () => {
       harm: null,
       fx: null,
       picker: { group: 'by colour' },
+      lessMovement: null,
+      computerKeys: null,
       updatedAt: new Date('2026-11-27T08:00:00.000Z'),
     });
     const { data } = await json(await readSettings(request('GET', '/api/v1/me/settings')));
@@ -252,6 +293,8 @@ describe('settings', () => {
       harm: null,
       fx: null,
       picker: { kinds: ['mono', 'theremin'] },
+      lessMovement: null,
+      computerKeys: null,
       updatedAt: new Date('2026-11-27T08:00:00.000Z'),
     });
     const { data } = await json(await readSettings(request('GET', '/api/v1/me/settings')));
@@ -409,5 +452,90 @@ describe('the last panel', () => {
     ];
     expect(statuses).toEqual([400, 400, 400, 400, 400, 400]);
     expect(panels.client.upsert).not.toHaveBeenCalled();
+  });
+});
+
+describe('when a synth was last played (f-look-new-things t-477)', () => {
+  const NOW = new Date('2026-12-25T20:00:00.000Z');
+  const kept = (over: Row = {}) => {
+    const row = {
+      userId: 'user-1',
+      synthId: 'model-d',
+      definitionVersion: modelD.version,
+      presetId: 'fat-bass',
+      step: null,
+      soundId: null,
+      values: { [cont.id]: cont.max },
+      cables: [],
+      lastPlayedAt: null,
+      updatedAt: new Date('2026-12-01T08:00:00.000Z'),
+      ...over,
+    };
+    panels.rows.set(`${row.userId}/model-d`, row);
+    return row;
+  };
+  beforeEach(() => void vi.useFakeTimers({ toFake: ['Date'], now: NOW }));
+  afterEach(() => void vi.useRealTimers());
+
+  it('is written beside the kept panel, which stays as it was, and so does when it was kept', async () => {
+    const was = kept();
+    const res = await play();
+    expect(res.status).toBe(200);
+    expect((await json(res)).data).toEqual({ lastPlayedAt: NOW.toISOString() });
+    expect(panels.rows.get('user-1/model-d')).toEqual({ ...was, lastPlayedAt: NOW });
+    expect(panels.client.upsert).not.toHaveBeenCalled();
+  });
+
+  it('is not written again within a few minutes, and is after that', async () => {
+    kept();
+    await play();
+    vi.setSystemTime(new Date(NOW.getTime() + 60_000));
+    expect((await json(await play())).data).toEqual({ lastPlayedAt: NOW.toISOString() });
+    expect(panels.client.updateMany).toHaveBeenCalledTimes(1);
+
+    const later = new Date(NOW.getTime() + PLAYED_EVERY_MS);
+    vi.setSystemTime(later);
+    expect((await json(await play())).data).toEqual({ lastPlayedAt: later.toISOString() });
+    expect(panels.client.updateMany).toHaveBeenCalledTimes(2);
+  });
+
+  it('keeps the panel on the page with it when the account has none yet', async () => {
+    expect((await play()).status).toBe(200);
+    expect(panels.rows.get('user-1/model-d')).toMatchObject({
+      presetId: 'stacked-night-bass',
+      soundId: 'cmmine1',
+      values: panel.values,
+      lastPlayedAt: NOW,
+    });
+  });
+
+  it('is written still when a panel was kept while it was being, and leaves that panel', async () => {
+    const was = kept();
+    panels.client.findUnique.mockResolvedValueOnce({ ...was, updatedAt: new Date(0) });
+    expect((await play()).status).toBe(200);
+    expect(panels.rows.get('user-1/model-d')).toMatchObject({
+      presetId: 'fat-bass',
+      values: was.values,
+      lastPlayedAt: NOW,
+    });
+  });
+
+  it('is the caller’s own', async () => {
+    const theirs = kept({ userId: 'user-2' });
+    await play();
+    expect(panels.rows.get('user-2/model-d')).toEqual(theirs);
+    expect(panels.rows.get('user-1/model-d')).toMatchObject({ lastPlayedAt: NOW });
+  });
+
+  it('refuses a bad id, an unlisted synth, and a body that is not one, storing nothing', async () => {
+    const statuses = [
+      (await play('Bad Id')).status,
+      (await play('minimoog')).status,
+      (await play('model-d', { left: last })).status,
+      (await play('model-d', { played: true })).status,
+      (await play('model-d', { played: true, left: last, at: '2020-01-01' })).status,
+    ];
+    expect(statuses).toEqual([400, 400, 400, 400, 400]);
+    expect(panels.rows.size).toBe(0);
   });
 });

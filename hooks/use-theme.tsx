@@ -52,7 +52,17 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       setPrefersDark(event.matches);
     };
     query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
+    // FORK (t-472): picked, or cleared, in another tab: this one follows at once. A `null` key is
+    // the whole of storage cleared.
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== THEME_STORAGE_KEY) return;
+      if (sessionIntent.current === null) setStored(readStoredTheme());
+    };
+    window.addEventListener('storage', onStorage);
+    return () => {
+      query.removeEventListener('change', onChange);
+      window.removeEventListener('storage', onStorage);
+    };
   }, []);
 
   useEffect(() => {

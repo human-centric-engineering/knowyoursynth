@@ -7,7 +7,12 @@
  */
 
 import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest';
-import { revealDelta, revealOnPanel, screenBox } from '@/components/app/synth/reveal';
+import {
+  revealDelta,
+  revealInScroller,
+  revealOnPanel,
+  screenBox,
+} from '@/components/app/synth/reveal';
 import { controlMap, jackMap } from '@/lib/app/synths/lib/patch';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { loadSynthDef } from '@/lib/app/synths/defs/load';
@@ -127,5 +132,54 @@ describe('revealOnPanel', () => {
     });
 
     expect(scroller.scrollBy).toHaveBeenCalledWith({ left: 124, behavior: 'smooth' });
+  });
+});
+
+describe('revealInScroller (t-457)', () => {
+  const cm = controlMap(def);
+  /** The panel's scroller, `w` by `h` with its top left corner at `x`, `y`; a panel drawn at full size from 0, 0. */
+  const scrollerAt = (x: number, y: number, w: number, h: number) => {
+    const el = document.createElement('div');
+    el.getBoundingClientRect = () => new DOMRect(x, y, w, h);
+    Object.defineProperty(el, 'clientWidth', { value: w });
+    Object.defineProperty(el, 'clientHeight', { value: h });
+    const scrollBy = vi.fn();
+    el.scrollBy = scrollBy;
+    return { el, scrollBy };
+  };
+  const svg = svgWith({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });
+  const cutoff = cm['filter.cutoff']!;
+
+  it('scrolls the panel both ways to a control outside its room, with space for its ring', () => {
+    const { el, scrollBy } = scrollerAt(0, 0, 400, cutoff.y - 20);
+    revealInScroller({ svg, scroller: el, def, ids: ['filter.cutoff'] });
+    expect(scrollBy).toHaveBeenCalledWith({
+      left: cutoff.x + 44 - 400,
+      top: cutoff.y + 44 - (cutoff.y - 20),
+      behavior: 'smooth',
+    });
+  });
+
+  it('moves nothing when they are all in view', () => {
+    const { el, scrollBy } = scrollerAt(0, 0, 2400, 1000);
+    revealInScroller({ svg, scroller: el, def, ids: ['filter.cutoff', 'mix.osc1'] });
+    expect(scrollBy).not.toHaveBeenCalled();
+  });
+
+  it('shows the first of them where they do not fit together', () => {
+    const { el, scrollBy } = scrollerAt(0, 0, 300, 1000);
+    revealInScroller({ svg, scroller: el, def, ids: ['filter.cutoff', 'ctl.tune'] });
+    expect(scrollBy).toHaveBeenCalledWith(
+      expect.objectContaining({ left: cutoff.x + 44 - 300, top: 0 })
+    );
+  });
+
+  it('jumps rather than glides with reduced motion', () => {
+    vi.spyOn(window, 'matchMedia').mockImplementation(
+      (q) => ({ matches: q.includes('reduce') }) as MediaQueryList
+    );
+    const { el, scrollBy } = scrollerAt(0, 0, 400, 1000);
+    revealInScroller({ svg, scroller: el, def, ids: ['filter.cutoff'] });
+    expect(scrollBy).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'instant' }));
   });
 });

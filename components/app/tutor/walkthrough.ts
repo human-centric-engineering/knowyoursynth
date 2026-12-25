@@ -6,6 +6,7 @@
  */
 import { z } from 'zod';
 import type { Focus, GuideLight } from '@/components/app/synth/stores';
+import type { offered } from '@/components/app/tutor/apply';
 import { areaMap, areaOf } from '@/lib/app/synths/lib/areas';
 import { jackName } from '@/lib/app/synths/lib/explain';
 import { controlMap, displayName, isShown, jackMap } from '@/lib/app/synths/lib/patch';
@@ -113,6 +114,40 @@ export function guideLight(
     ids: [...new Set(ids)],
     cables: stop.cables.map(([from, to]) => `${from}>${to}`),
     spot: sections.length ? { kind: 'areas', ids: [...new Set(sections)] } : null,
+  };
+}
+
+/**
+ * An offer shown before it is applied ("Show me first", `f-player-drawers` t-463): a stop for each control it would
+ * move and each cable, with what it reads now and what it would. It lights the panel as any walkthrough does, and
+ * changes nothing. A cable to plug lights the two jacks it would join; one to take out lights as it is.
+ */
+export function offerWalkthrough(
+  def: SynthDef,
+  { changes, cables }: ReturnType<typeof offered>
+): Walkthrough | undefined {
+  // Every definition in the app has a version; without one, nothing could be matched to the page (`isFor`).
+  if (def.version === undefined) return undefined;
+  const none = { controls: [], jacks: [], sections: [], cables: [] };
+  return {
+    synthId: def.id,
+    version: def.version,
+    stops: [
+      ...changes.map((c) => ({
+        ...none,
+        title: c.name,
+        text: `Now ${c.now}. Applied, it would be ${c.after}.`,
+        controls: [c.id],
+      })),
+      ...cables.map((c) => ({
+        ...none,
+        title: c.plug ? 'A cable to plug in' : 'A cable to take out',
+        text: c.plug
+          ? `Applied, it would run from ${c.from} to ${c.to}.`
+          : `It runs from ${c.from} to ${c.to}. Applied, it would be out.`,
+        ...(c.plug ? { jacks: [...c.pair] } : { cables: [c.pair] }),
+      })),
+    ],
   };
 }
 

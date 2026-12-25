@@ -32,7 +32,7 @@ function setup(fx: RackFx = FX_DEFAULT, opts: { open?: boolean } = {}) {
 const header = () => screen.getByRole('button', { name: /Effects rack/ });
 const master = () => screen.getByRole('button', { name: /^Effects (on|off)$/ });
 const sliderIn = (card: string, label: string) => {
-  const unit = screen.getByText(card, { selector: 'span.kys-display' }).closest('div.rounded-lg');
+  const unit = screen.getByText(card, { selector: 'span.kys-name' }).closest('div.rounded-lg');
   if (!(unit instanceof HTMLElement)) throw new Error(`no card for ${card}`);
   const el = within(unit).getByLabelText(label);
   if (!(el instanceof HTMLInputElement)) throw new Error(`${label} is not an input`);

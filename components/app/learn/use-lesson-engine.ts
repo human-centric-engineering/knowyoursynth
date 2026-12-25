@@ -2,38 +2,22 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { panelParams, silence, startSound } from '@/components/app/play/voice';
 import { getEngine } from '@/components/app/synth/engine';
-import { focusStore, highlightStore, meterStore } from '@/components/app/synth/stores';
 import type { AppSynthDef } from '@/lib/app/synths/defs';
 import type { ControlValues, PatchCable, Phrase } from '@/lib/app/synths/contract';
 import { FX_DEFAULT } from '@/lib/app/synths/audio/fx';
-import { cablesToEngine } from '@/lib/app/synths/lib/patch';
 
 /**
  * The lesson's sound (`f-learn` t-376): the app's own engine, playing the picked synth's definition with the lesson's
  * panel values, as the synth page plays it (`components/app/synth/synth-page.tsx`), without the page's sequencer,
- * MIDI or effects. Signed out plays as signed in: nothing here asks who is listening.
+ * MIDI or effects. Signed out plays as signed in: nothing here asks who is listening. What it shares with the patches
+ * played from a card and on Home is in `components/app/play/voice.ts`.
  *
  * The browser starts sound only on a gesture, so the first key or "Load and play" starts it.
  */
 
 export type AudioState = 'off' | 'starting' | 'on' | 'error';
-
-const patchedJacks = (cables: PatchCable[]) =>
-  Object.fromEntries(cables.flatMap((c) => [[c.to, true] as const, [c.from, true] as const]));
-
-/** The voice's settings for a panel and the mod wheel (0–1). */
-function engineParams(
-  def: AppSynthDef,
-  values: ControlValues,
-  cables: PatchCable[],
-  wheel: number
-) {
-  const p = def.toEngine(values, { wheel, patched: patchedJacks(cables) });
-  p.cables = cablesToEngine(def, cables, values);
-  p.wheel = wheel;
-  return p;
-}
 
 export interface LessonEngine {
   audio: AudioState;
@@ -75,9 +59,7 @@ export function useLessonEngine(
     return () => {
       here.current = false;
       // Leaving the lesson (or the synth) stops what it was playing, and what it lit.
-      engine.send({ type: 'panic' });
-      highlightStore.set([]);
-      focusStore.set(null);
+      silence(engine);
     };
   }, [engine]);
 
@@ -86,7 +68,7 @@ export function useLessonEngine(
     if (!engine || !def) return;
     let failed = '';
     try {
-      engine.send({ type: 'params', p: engineParams(def, values, cables, wheel) });
+      engine.send({ type: 'params', p: panelParams(def, { values, cables }, wheel) });
     } catch (err) {
       failed = err instanceof Error ? err.message : String(err);
     }
@@ -97,17 +79,11 @@ export function useLessonEngine(
 
   const ensureAudio = useCallback(async () => {
     if (!engine) return false;
-    if (engine.running) {
-      // Running already: started here, or by a gesture after a start here failed (iOS). Either way it is on.
-      setAudio('on');
-      meterStore.set((m) => (m.power ? m : { ...m, power: true }));
-      return true;
-    }
-    setAudio('starting');
+    // Running already: started here, or by a gesture after a start here failed (iOS). Either way it is on.
+    setAudio(engine.running ? 'on' : 'starting');
     try {
-      await engine.resume();
+      await startSound(engine);
       setAudio('on');
-      meterStore.set((m) => ({ ...m, power: true }));
       return true;
     } catch {
       setAudio('error');
@@ -144,7 +120,7 @@ export function useLessonEngine(
       engine.send({ type: 'stopPhrase' });
       const now = latest.current === asked ? { ...panel, wheel: asked.wheel } : latest.current;
       try {
-        engine.send({ type: 'params', p: engineParams(def, now.values, now.cables, now.wheel) });
+        engine.send({ type: 'params', p: panelParams(def, now, now.wheel) });
       } catch {
         return;
       }

@@ -24,18 +24,25 @@
 import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { comeBackTo } from '@/tests/helpers/synth-session';
+import { PlayerParts } from '@/components/app/account/player-parts';
 import { SynthPage } from '@/components/app/synth/synth-page';
 import {
   ACCOUNT_WRITE_DELAY_MS,
   ACCOUNT_WRITE_MAX_WAIT_MS,
+  forgetPlayed,
 } from '@/components/app/synth/account-storage';
 import { readStored } from '@/components/app/synth/storage';
 import { normalizeFx } from '@/lib/app/synths/audio/fx';
+import { lessMovement } from '@/components/app/ui/less-movement';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { loadSynthDef } from '@/lib/app/synths/defs/load';
 import type { CatalogueSound, CatalogueSynth, SynthDetail } from '@/lib/app/catalogue/read';
-import type { AccountSettings, PanelPref } from '@/lib/app/sounds/preference-data';
-import { tallScreen } from '@/tests/helpers/synth-side';
+import {
+  PLAYED_EVERY_MS,
+  type AccountSettings,
+  type PanelPref,
+} from '@/lib/app/sounds/preference-data';
+import { pickFromMenu, tallScreen } from '@/tests/helpers/synth-side';
 import { signalOn, turnSignal } from '@/tests/helpers/signal-switches';
 
 const { router, engine, auth, api } = vi.hoisted(() => ({
@@ -138,6 +145,8 @@ const NO_SETTINGS: KeptSettings = {
   harm: null,
   fx: null,
   picker: null,
+  lessMovement: null,
+  computerKeys: null,
   updatedAt: null,
 };
 const KEPT_AT = '2026-10-16T08:00:00.000Z';
@@ -194,6 +203,9 @@ const settingsPatches = () => api.patch.mock.calls.filter((c) => c[0] === SETTIN
 
 beforeEach(() => {
   window.localStorage.clear();
+  forgetPlayed();
+  engine.running = false;
+  engine.resume.mockReset();
   // Coming back to Model D, as a refresh does: a synth chosen over another opens on its Default patch instead.
   comeBackTo('model-d');
   tallScreen();
@@ -234,8 +246,8 @@ describe('signed out', () => {
     await act(async () => vi.advanceTimersByTimeAsync(0));
 
     expect(cutoff()).toBe('3');
-    expect(signalOn('Dim unused parts')).toBe(true);
-    turnSignal('Dim unused parts', false);
+    expect(signalOn('In use')).toBe(true);
+    turnSignal('In use', false);
     fireEvent.keyDown(cutoffSlider(), { key: 'ArrowUp' });
     await act(async () => vi.advanceTimersByTimeAsync(ACCOUNT_WRITE_MAX_WAIT_MS * 2));
     const moved = Number(cutoff());
@@ -359,7 +371,7 @@ describe('signed in, opening a synth', () => {
     account.settings = { ...NO_SETTINGS, dim: true, updatedAt: KEPT_AT };
     page();
     await act(async () => vi.advanceTimersByTimeAsync(0));
-    expect(signalOn('Dim unused parts')).toBe(true);
+    expect(signalOn('In use')).toBe(true);
     expect(readStored('kys.dim')).toBe(true);
     expect(readStored('kys.settingsAt')).toBe(Date.parse(KEPT_AT));
     expect(readStored('kys.settingsBy')).toBe('user-1');
@@ -369,16 +381,16 @@ describe('signed in, opening a synth', () => {
   it('keeps settings changed in the browser after the account’s were kept, and sends them', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
     // A change an hour later whose request did not land.
-    storeLocal('kys.harm', true);
+    storeLocal('kys.heat', true);
     storeLocal('kys.settingsAt', Date.parse('2026-10-16T09:00:00.000Z'));
     storeLocal('kys.settingsBy', 'user-1');
-    account.settings = { ...NO_SETTINGS, harm: false, updatedAt: KEPT_AT };
+    account.settings = { ...NO_SETTINGS, heat: false, updatedAt: KEPT_AT };
     page();
     await act(async () => vi.advanceTimersByTimeAsync(0));
-    expect(pressed('Show harmonics')).toBe('true');
+    expect(pressed('Sensitive')).toBe('true');
     await act(async () => vi.advanceTimersByTimeAsync(ACCOUNT_WRITE_DELAY_MS + 1));
     expect(settingsPatches()).toEqual([
-      [SETTINGS_PATH, { body: { harm: true }, options: undefined }],
+      [SETTINGS_PATH, { body: { heat: true }, options: undefined }],
     ]);
   });
 
@@ -396,11 +408,11 @@ describe('signed in, opening a synth', () => {
     auth.signedIn = false;
     auth.pending = true;
     account.panel = accountPanel(-4);
-    account.settings = { ...NO_SETTINGS, harm: false };
+    account.settings = { ...NO_SETTINGS, heat: false };
     const { rerender } = page();
     await act(async () => vi.advanceTimersByTimeAsync(0));
     fireEvent.keyDown(cutoffSlider(), { key: 'ArrowUp' });
-    fireEvent.click(screen.getByRole('button', { name: 'Show harmonics' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sensitive' }));
     const moved = cutoff();
 
     auth.signedIn = true;
@@ -408,7 +420,7 @@ describe('signed in, opening a synth', () => {
     rerender(synthPage());
     await act(async () => vi.advanceTimersByTimeAsync(0));
     expect(cutoff()).toBe(moved);
-    expect(pressed('Show harmonics')).toBe('true');
+    expect(pressed('Sensitive')).toBe('true');
 
     await act(async () => vi.advanceTimersByTimeAsync(ACCOUNT_WRITE_DELAY_MS + 1));
     expect(panelPuts()).toHaveLength(1);
@@ -416,23 +428,23 @@ describe('signed in, opening a synth', () => {
       body: { panel: { values: expect.objectContaining({ 'filter.cutoff': Number(moved) }) } },
     });
     expect(settingsPatches()).toEqual([
-      [SETTINGS_PATH, { body: { harm: true }, options: undefined }],
+      [SETTINGS_PATH, { body: { heat: true }, options: undefined }],
     ]);
   });
 
   it("loads the settings from the account, and the account's value beats the browser's", async () => {
     storeLocal('kys.dim', true);
-    account.settings = { ...NO_SETTINGS, dim: false, harm: true, tips: false };
+    account.settings = { ...NO_SETTINGS, dim: false, heat: true, tips: false };
     page();
-    await waitFor(() => expect(pressed('Show harmonics')).toBe('true'));
-    expect(signalOn('Dim unused parts')).toBe(false);
+    await waitFor(() => expect(pressed('Sensitive')).toBe('true'));
+    expect(signalOn('In use')).toBe(false);
     const cards = within(screen.getByRole('group', { name: 'Hover help' }));
     expect(cards.getByRole('button', { name: 'Off' }).getAttribute('aria-pressed')).toBe('true');
   });
 
   it("fills what the account has no value for from the browser's, once", async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
-    storeLocal('kys.heat', true);
+    storeLocal('kys.tips', false);
     storeLocal(SESSION_KEY, {
       presetId: 'fat-bass',
       step: null,
@@ -446,7 +458,7 @@ describe('signed in, opening a synth', () => {
     await act(async () => vi.advanceTimersByTimeAsync(ACCOUNT_WRITE_DELAY_MS + 1));
 
     expect(settingsPatches()).toEqual([
-      [SETTINGS_PATH, { body: { heat: true }, options: undefined }],
+      [SETTINGS_PATH, { body: { tips: false }, options: undefined }],
     ]);
     expect(panelPuts()).toHaveLength(1);
     expect(panelPuts()[0][1]).toMatchObject({
@@ -455,8 +467,9 @@ describe('signed in, opening a synth', () => {
         panel: { values: expect.objectContaining({ 'filter.cutoff': 3 }) },
       },
     });
-    expect(pressed('Show sensitive controls')).toBe('true');
-    expect(signalOn('Dim unused parts')).toBe(true);
+    const cards = within(screen.getByRole('group', { name: 'Hover help' }));
+    expect(cards.getByRole('button', { name: 'Off' }).getAttribute('aria-pressed')).toBe('true');
+    expect(signalOn('In use')).toBe(true);
 
     // Once: nothing more goes while nothing changes.
     await act(async () => vi.advanceTimersByTimeAsync(ACCOUNT_WRITE_MAX_WAIT_MS * 2));
@@ -477,13 +490,13 @@ describe('signed in, opening a synth', () => {
     });
     page();
     await act(async () => vi.advanceTimersByTimeAsync(0));
-    fireEvent.click(screen.getByRole('button', { name: 'Show harmonics' }));
-    await act(async () => answer({ ...NO_SETTINGS, harm: false }));
-    expect(pressed('Show harmonics')).toBe('true');
+    fireEvent.click(screen.getByRole('button', { name: 'Sensitive' }));
+    await act(async () => answer({ ...NO_SETTINGS, heat: false }));
+    expect(pressed('Sensitive')).toBe('true');
 
     await act(async () => vi.advanceTimersByTimeAsync(ACCOUNT_WRITE_DELAY_MS + 1));
     expect(settingsPatches()).toEqual([
-      [SETTINGS_PATH, { body: { harm: true }, options: undefined }],
+      [SETTINGS_PATH, { body: { heat: true }, options: undefined }],
     ]);
   });
 
@@ -505,14 +518,14 @@ describe('signed in, opening a synth', () => {
     });
     page();
     await act(async () => vi.advanceTimersByTimeAsync(0));
-    fireEvent.click(screen.getByRole('button', { name: 'Show harmonics' }));
-    await act(async () => answer({ ...NO_SETTINGS, tips: true, harm: false, updatedAt: KEPT_AT }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sensitive' }));
+    await act(async () => answer({ ...NO_SETTINGS, tips: true, heat: false, updatedAt: KEPT_AT }));
     const cards = within(screen.getByRole('group', { name: 'Hover help' }));
     expect(cards.getByRole('button', { name: 'On' }).getAttribute('aria-pressed')).toBe('true');
 
     await act(async () => vi.advanceTimersByTimeAsync(ACCOUNT_WRITE_DELAY_MS + 1));
     expect(settingsPatches()).toEqual([
-      [SETTINGS_PATH, { body: { harm: true }, options: undefined }],
+      [SETTINGS_PATH, { body: { heat: true }, options: undefined }],
     ]);
   });
 
@@ -550,7 +563,7 @@ describe('signed in, opening a synth', () => {
     page();
     await act(async () => vi.advanceTimersByTimeAsync(0));
     fireEvent.keyDown(cutoffSlider(), { key: 'ArrowUp' });
-    turnSignal('Dim unused parts', true);
+    turnSignal('In use', true);
     await act(async () => vi.advanceTimersByTimeAsync(ACCOUNT_WRITE_MAX_WAIT_MS * 2));
     expect(api.put).not.toHaveBeenCalled();
     expect(api.patch).not.toHaveBeenCalled();
@@ -572,6 +585,8 @@ describe('signed in, writing to the account', () => {
       harm: false,
       fx: null,
       picker: null,
+      lessMovement: null,
+      computerKeys: null,
       updatedAt: KEPT_AT,
     };
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
@@ -644,28 +659,28 @@ describe('signed in, writing to the account', () => {
   );
 
   it('sends a setting after the same delay, gathering changes made meanwhile into one', async () => {
-    turnSignal('Dim unused parts', true);
-    fireEvent.click(screen.getByRole('button', { name: 'Show harmonics' }));
-    turnSignal('Dim unused parts', false);
+    turnSignal('In use', true);
+    fireEvent.click(screen.getByRole('button', { name: 'Sensitive' }));
+    turnSignal('In use', false);
     expect(readStored('kys.dim')).toBe(false);
-    expect(readStored('kys.harm')).toBe(true);
+    expect(readStored('kys.heat')).toBe(true);
     expect(settingsPatches()).toHaveLength(0);
     await act(async () => vi.advanceTimersByTimeAsync(ACCOUNT_WRITE_DELAY_MS + 1));
     expect(settingsPatches()).toEqual([
-      [SETTINGS_PATH, { body: { dim: false, harm: true }, options: undefined }],
+      [SETTINGS_PATH, { body: { dim: false, heat: true }, options: undefined }],
     ]);
   });
 
   it('sends what is waiting with keepalive when the page goes away', async () => {
     fireEvent.keyDown(cutoffSlider(), { key: 'ArrowUp' });
-    fireEvent.click(screen.getByRole('button', { name: 'Show harmonics' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sensitive' }));
     await act(async () => vi.advanceTimersByTimeAsync(1000));
     window.dispatchEvent(new Event('pagehide'));
 
     expect(panelPuts()).toHaveLength(1);
     expect(panelPuts()[0][1]).toMatchObject({ options: { keepalive: true } });
     expect(settingsPatches()).toEqual([
-      [SETTINGS_PATH, { body: { harm: true }, options: { keepalive: true } }],
+      [SETTINGS_PATH, { body: { heat: true }, options: { keepalive: true } }],
     ]);
     // And not again once the delay has passed.
     await act(async () => vi.advanceTimersByTimeAsync(ACCOUNT_WRITE_MAX_WAIT_MS));
@@ -688,7 +703,7 @@ describe('signed in, guarding the account', () => {
     storeLocal('kys.settingsAt', Date.parse('2026-10-16T09:00:00.000Z'));
     const { unmount } = page();
     await act(async () => vi.advanceTimersByTimeAsync(0));
-    expect(pressed('Show sensitive controls')).toBe('false');
+    expect(pressed('Sensitive')).toBe('false');
     expect(readStored('kys.heat')).toBe(false);
     expect(readStored('kys.settingsBy')).toBe('user-1');
     unmount();
@@ -707,7 +722,7 @@ describe('signed in, guarding the account', () => {
     expect(accountGets().filter((p) => p === PANEL_PATH)).toHaveLength(1);
     // A moves the panel and flips a setting, then signs out before either is sent.
     fireEvent.keyDown(cutoffSlider(), { key: 'ArrowUp' });
-    turnSignal('Dim unused parts', true);
+    turnSignal('In use', true);
     auth.signedIn = false;
     rerender(synthPage());
     await act(async () => vi.advanceTimersByTimeAsync(0));
@@ -790,7 +805,8 @@ describe('signed in, suggesting a link under the panel', () => {
         viewParam={null}
       />
     );
-    const section = screen.getByRole('region', { name: 'Videos and links' });
+    pickFromMenu('About', 'Videos and links');
+    const section = screen.getByRole('dialog', { name: 'Videos and links' });
     fireEvent.click(within(section).getByRole('button', { name: 'Suggest a link' }));
     expect(
       within(section).getByRole('heading', { name: 'Suggest a link for Minimoog Model D' })
@@ -808,5 +824,315 @@ describe('signed in, suggesting a link under the panel', () => {
         kind: 'demo',
       },
     });
+  });
+});
+
+// ── the settings page (`f-account-look` t-472) ──────────────────────────────
+
+/** Another tab writes a key: the browser has it, and this tab hears of it. */
+function fromAnotherTab(key: string, value: unknown) {
+  const newValue = JSON.stringify(value);
+  window.localStorage.setItem(key, newValue);
+  window.dispatchEvent(
+    new StorageEvent('storage', { key, newValue, storageArea: window.localStorage })
+  );
+}
+
+const settle = () => act(async () => vi.advanceTimersByTimeAsync(0));
+const panelSettings = () => screen.getByRole('group', { name: 'Panel settings' });
+/** What the player has chosen for one of its panel settings. */
+const inPlayer = (setting: string) =>
+  within(within(panelSettings()).getByRole('group', { name: setting }))
+    .getAllByRole('button')
+    .find((b) => b.getAttribute('aria-pressed') === 'true')?.textContent;
+const chooseInPlayer = (setting: string, choice: string) =>
+  fireEvent.click(
+    within(within(panelSettings()).getByRole('group', { name: setting })).getByRole('button', {
+      name: choice,
+    })
+  );
+const inSettings = () => ({
+  tips: screen.getByRole('switch', { name: 'Hover help' }).getAttribute('aria-checked'),
+  outline: screen
+    .getByRole('switch', { name: 'Draw panels as an outline' })
+    .getAttribute('aria-checked'),
+  magnifier: within(screen.getByRole('group', { name: 'Magnifier' }))
+    .getAllByRole('button')
+    .find((b) => b.getAttribute('aria-pressed') === 'true')?.textContent,
+});
+
+describe('the settings page and the player', () => {
+  beforeEach(() => {
+    auth.signedIn = true;
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+  });
+
+  it('shows in the player what was chosen in Settings, and sends hover help to the account', async () => {
+    const settings = render(<PlayerParts userId="user-1" />);
+    await settle();
+    expect(inSettings()).toEqual({ tips: 'true', outline: 'false', magnifier: 'Off' });
+    fireEvent.click(screen.getByRole('switch', { name: 'Hover help' }));
+    fireEvent.click(screen.getByRole('switch', { name: 'Draw panels as an outline' }));
+    fireEvent.click(screen.getByRole('button', { name: '3×' }));
+    expect(inSettings()).toEqual({ tips: 'false', outline: 'true', magnifier: '3×' });
+    settings.unmount();
+    expect(settingsPatches().map((c) => (c[1] as { body: unknown }).body)).toEqual([
+      { tips: false },
+    ]);
+
+    page();
+    await settle();
+    expect(inPlayer('Hover help')).toBe('Off');
+    expect(inPlayer('Panel view')).toBe('Outline');
+    expect(inPlayer('Magnifier')).toBe('3×');
+  });
+
+  it('shows in Settings what was chosen in the player', async () => {
+    const player = page();
+    await settle();
+    chooseInPlayer('Hover help', 'Off');
+    chooseInPlayer('Panel view', 'Outline');
+    chooseInPlayer('Magnifier', '2×');
+    player.unmount();
+
+    render(<PlayerParts userId="user-1" />);
+    await settle();
+    expect(inSettings()).toEqual({ tips: 'false', outline: 'true', magnifier: '2×' });
+  });
+
+  it('takes a change made in another tab while it is open, on either page', async () => {
+    account.settings = { ...NO_SETTINGS, tips: true, updatedAt: KEPT_AT };
+    const change = () =>
+      act(async () => {
+        fromAnotherTab('kys.tips', false);
+        fromAnotherTab('kys.view', { outline: true, long: false });
+        fromAnotherTab('kys.zoom', 2);
+      });
+    const player = page();
+    await settle();
+    expect(inPlayer('Hover help')).toBe('On');
+    await change();
+    expect(inPlayer('Hover help')).toBe('Off');
+    expect(inPlayer('Panel view')).toBe('Outline');
+    expect(inPlayer('Magnifier')).toBe('2×');
+    expect(new URL(window.location.href).searchParams.get('view')).toBe('outline');
+    player.unmount();
+    // The tab it was changed in tells the account.
+    expect(settingsPatches()).toEqual([]);
+
+    window.localStorage.clear();
+    render(<PlayerParts userId="user-1" />);
+    await settle();
+    expect(inSettings()).toEqual({ tips: 'true', outline: 'false', magnifier: 'Off' });
+    await change();
+    expect(inSettings()).toEqual({ tips: 'false', outline: 'true', magnifier: '2×' });
+  });
+
+  it("drops its own older change still waiting to go, and keeps another person's out", async () => {
+    render(<PlayerParts userId="user-1" />);
+    await settle();
+    const tips = screen.getByRole('switch', { name: 'Hover help' });
+    fireEvent.click(tips);
+    await act(async () => fromAnotherTab('kys.tips', true));
+    expect(inSettings().tips).toBe('true');
+    await act(async () => vi.advanceTimersByTimeAsync(ACCOUNT_WRITE_MAX_WAIT_MS));
+    expect(settingsPatches()).toEqual([]);
+
+    await act(async () => {
+      fromAnotherTab('kys.settingsBy', 'user-2');
+      fromAnotherTab('kys.tips', false);
+    });
+    expect(inSettings().tips).toBe('true');
+  });
+
+  it('plays no letter once the computer keyboard is off in Settings, and still the drawn keys and MIDI (t-478)', async () => {
+    const input = { id: 'k', name: 'Keystation', state: 'connected', onmidimessage: null };
+    const heard: { onmidimessage: ((e: unknown) => void) | null } = input;
+    Object.defineProperty(navigator, 'requestMIDIAccess', {
+      value: vi.fn().mockResolvedValue({
+        inputs: new Map([['k', input]]),
+        outputs: new Map(),
+        onstatechange: null,
+      }),
+      configurable: true,
+    });
+    const on = () =>
+      engine.send.mock.calls
+        .map((c) => c[0] as { type: string; n?: number })
+        .filter((m) => m.type === 'noteOn')
+        .map((m) => m.n);
+    const press = (key: string) => {
+      fireEvent.keyDown(document.body, { key, code: `Key${key.toUpperCase()}` });
+      fireEvent.keyUp(document.body, { key, code: `Key${key.toUpperCase()}` });
+    };
+    const drawn = (n: number) => screen.getAllByRole('button', { name: `Note ${n}` })[0];
+
+    const settings = render(<PlayerParts userId="user-1" />);
+    await settle();
+    fireEvent.click(screen.getByRole('switch', { name: 'Play from the computer keyboard' }));
+    settings.unmount();
+    expect(settingsPatches().map((c) => (c[1] as { body: unknown }).body)).toEqual([
+      { computerKeys: false },
+    ]);
+
+    storeLocal('kys.midi', true);
+    storeLocal('kys.tray', 'keys');
+    page();
+    await settle();
+    engine.send.mockClear();
+    press('a');
+    press('w');
+    expect(on()).toEqual([]);
+    expect(drawn(48)).not.toHaveTextContent('A');
+    // nor the octave
+    press('x');
+    fireEvent.pointerDown(drawn(48), { pointerId: 1 });
+    fireEvent.pointerUp(drawn(48), { pointerId: 1 });
+    expect(on()).toEqual([48]);
+    act(() => heard.onmidimessage?.({ data: new Uint8Array([0x90, 60, 100]), timeStamp: 0 }));
+    expect(on()).toEqual([48, 60]);
+
+    // On again in another tab: heard here straight away.
+    await act(async () => fromAnotherTab('kys.computerKeys', true));
+    press('a');
+    expect(on()).toEqual([48, 60, 48]);
+    // Off while one is held: it is let go.
+    fireEvent.keyDown(document.body, { key: 's', code: 'KeyS' });
+    engine.send.mockClear();
+    await act(async () => fromAnotherTab('kys.computerKeys', false));
+    expect(engine.send).toHaveBeenCalledWith(expect.objectContaining({ type: 'noteOff', n: 50 }));
+    Reflect.deleteProperty(navigator, 'requestMIDIAccess');
+  });
+
+  it('keeps still once less movement is on in Settings, and says so in Settings when the account has it (t-478)', async () => {
+    const settings = render(<PlayerParts userId="user-1" />);
+    await settle();
+    fireEvent.click(screen.getByRole('switch', { name: 'Less movement' }));
+    expect(lessMovement()).toBe(true);
+    settings.unmount();
+    expect(settingsPatches().map((c) => (c[1] as { body: unknown }).body)).toEqual([
+      { lessMovement: true },
+    ]);
+
+    // Another browser, with nothing kept: the account's.
+    window.localStorage.clear();
+    document.documentElement.removeAttribute('data-less-movement');
+    account.settings = { ...NO_SETTINGS, lessMovement: true, updatedAt: KEPT_AT };
+    const player = page();
+    await settle();
+    expect(document.documentElement).toHaveAttribute('data-less-movement');
+    expect(lessMovement()).toBe(true);
+    player.unmount();
+    render(<PlayerParts userId="user-1" />);
+    await settle();
+    expect(screen.getByRole('switch', { name: 'Less movement' })).toBeChecked();
+    fireEvent.click(screen.getByRole('switch', { name: 'Less movement' }));
+    expect(lessMovement()).toBe(false);
+  });
+
+  it('comes back to a synth with the drawing chosen since, but keeps one a link asked for', async () => {
+    const player = page();
+    await settle();
+    chooseInPlayer('Panel view', 'Outline');
+    player.unmount();
+    // The history entry, `?view=outline`, is still this one; Hardware was then chosen in Settings.
+    storeLocal('kys.view', { outline: false, long: false });
+    const back = render(<SynthPage detail={detail} synths={[MODEL_D_SYNTH]} viewParam="outline" />);
+    await settle();
+    expect(inPlayer('Panel view')).toBe('Hardware');
+    back.unmount();
+
+    window.history.replaceState(null, '', '/synths/model-d?view=outline');
+    render(<SynthPage detail={detail} synths={[MODEL_D_SYNTH]} viewParam="outline" />);
+    await settle();
+    expect(inPlayer('Panel view')).toBe('Outline');
+  });
+
+  it('knows the view for its own choice after a link opened a patch as well', async () => {
+    storeLocal('kys.view', { outline: true, long: false });
+    window.history.replaceState(null, '', '/synths/model-d?sound=fat-bass');
+    const player = render(
+      <SynthPage detail={detail} synths={[MODEL_D_SYNTH]} viewParam={null} soundParam="fat-bass" />
+    );
+    await settle();
+    expect(window.location.search).toBe('?view=outline');
+    player.unmount();
+
+    storeLocal('kys.view', { outline: false, long: false });
+    render(<SynthPage detail={detail} synths={[MODEL_D_SYNTH]} viewParam="outline" />);
+    await settle();
+    expect(inPlayer('Panel view')).toBe('Hardware');
+  });
+});
+
+// ── when it was last played ─────────────────────────────────────────────────
+
+describe('when a synth was last played (f-look-new-things t-477)', () => {
+  const plays = () => api.patch.mock.calls.filter((c) => c[0] === PANEL_PATH);
+  const wait = (ms = 0) => act(async () => vi.advanceTimersByTimeAsync(ms));
+  /** A note on the computer's keys, held for `ms`. */
+  const note = async (ms = 50) => {
+    fireEvent.keyDown(document.body, { key: 'a', code: 'KeyA' });
+    await wait(ms);
+    fireEvent.keyUp(document.body, { key: 'a', code: 'KeyA' });
+    await wait();
+  };
+  beforeEach(() => {
+    auth.signedIn = true;
+    engine.resume.mockImplementation(async () => void (engine.running = true));
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'],
+    });
+  });
+
+  it('is said with the first note, not on opening the page or turning a control', async () => {
+    page();
+    await wait(1000);
+    fireEvent.keyDown(cutoffSlider(), { key: 'ArrowUp' });
+    await wait(1000);
+    expect(plays()).toEqual([]);
+
+    await note();
+    expect(plays()).toHaveLength(1);
+    expect(plays()[0][1]).toEqual({
+      body: {
+        played: true,
+        left: expect.objectContaining({
+          presetId: 'default-patch',
+          panel: expect.objectContaining({
+            values: expect.objectContaining({ 'filter.cutoff': Number(cutoff()) }) as unknown,
+          }) as unknown,
+        }) as unknown,
+      },
+    });
+  });
+
+  it('is not said again for each note, but is after a few minutes, and while a note is held', async () => {
+    page();
+    await wait(1000);
+    for (let i = 0; i < 20; i++) await note();
+    expect(plays()).toHaveLength(1);
+    await wait(PLAYED_EVERY_MS);
+    expect(plays()).toHaveLength(1);
+    await note();
+    expect(plays()).toHaveLength(2);
+    await note(PLAYED_EVERY_MS * 2 + 1000);
+    expect(plays()).toHaveLength(4);
+  });
+
+  it('is never said when the sound would not start', async () => {
+    engine.resume.mockRejectedValue(new Error('no sound'));
+    page();
+    await wait(1000);
+    await note();
+    expect(plays()).toEqual([]);
+  });
+
+  it('is never said for a guest', async () => {
+    auth.signedIn = false;
+    page();
+    await wait(1000);
+    await note(1000);
+    expect(api.patch).not.toHaveBeenCalled();
   });
 });

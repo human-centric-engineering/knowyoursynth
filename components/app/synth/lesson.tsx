@@ -32,6 +32,7 @@ import {
   isDefaultPatch,
   startStep,
 } from '@/lib/app/synths/default-patch';
+import { lessMovement } from '@/components/app/ui/less-movement';
 import { focusStore, highlightStore, moveStore, useStore } from '@/components/app/synth/stores';
 import { LevelDots, markText, reachedStep } from '@/components/app/synth/library';
 import type { LessonMark } from '@/components/app/synth/progress';
@@ -102,7 +103,7 @@ export function StepText({
 }
 
 const chipClass =
-  'inline-flex items-center gap-1.5 rounded-md border border-(--kys-line) bg-(--kys-ground) px-2 py-1 text-left text-[12.5px] hover:border-(--kys-muted) data-now:border-(--kys-accent) data-now:bg-(--kys-raised)';
+  'inline-flex items-center gap-1.5 rounded-md border border-(--kys-line) bg-(--kys-ground) px-2 py-1 text-left text-[12.5px] hover:border-(--kys-muted) data-now:border-(--kys-guide-rim) data-now:bg-(--kys-raised)';
 
 // A chip lights what it names, and back to the step's controls as it is left; not while a move is being made on the
 // panel (`f-step-moves`), which keeps the move lit.
@@ -142,7 +143,7 @@ function Chip({
     >
       <span
         className="h-2 w-2 shrink-0 rounded-full"
-        style={{ background: moduleOf(c.module).color }}
+        style={{ background: moduleOf(c.module).tone }}
       />
       <span className="kys-label text-(--kys-muted)">{displayName(def, c)}</span>
       <span className="font-mono text-(--kys-text)">{formatValue(c, value, values)}</span>
@@ -190,7 +191,7 @@ function CableChip({
     >
       <span
         className="h-2 w-2 shrink-0 rounded-full"
-        style={{ background: moduleOf('patch').color }}
+        style={{ background: moduleOf('patch').tone }}
       />
       <span className="kys-label text-(--kys-muted)">Cable</span>
       <span className="font-mono text-(--kys-text)">
@@ -229,7 +230,7 @@ function UnplugChip({
     >
       <span
         className="h-2 w-2 shrink-0 rounded-full border"
-        style={{ borderColor: moduleOf('patch').color }}
+        style={{ borderColor: moduleOf('patch').tone }}
       />
       <span className="kys-label text-(--kys-muted)">Unplug</span>
       <span className="font-mono text-(--kys-text)">
@@ -298,7 +299,7 @@ function Tabs({
             {t.label}
             {t.badge && (
               <span
-                className={`font-mono text-xs ${on ? 'text-(--kys-accent)' : 'text-(--kys-faint)'}`}
+                className={`font-mono text-xs ${on ? 'text-(--kys-guide-text)' : 'text-(--kys-faint)'}`}
               >
                 {t.badge}
               </span>
@@ -309,11 +310,6 @@ function Tabs({
     </div>
   );
 }
-
-const reduced = () =>
-  typeof window !== 'undefined' &&
-  typeof window.matchMedia === 'function' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
  * One step at a time in a sideways scroll-snap track, with a step bar (arrows and numbered dots) to move between
@@ -364,7 +360,10 @@ function StepCarousel({
     const t = track.current;
     // `scrollTo` is missing where there is no layout (tests); the step still changes.
     if (t && typeof t.scrollTo === 'function')
-      t.scrollTo({ left: i * t.clientWidth, behavior: smooth && !reduced() ? 'smooth' : 'auto' });
+      t.scrollTo({
+        left: i * t.clientWidth,
+        behavior: smooth && !lessMovement() ? 'smooth' : 'auto',
+      });
   };
   const go = (i: number, how?: StepHow) => {
     const k = Math.max(0, Math.min(n - 1, i));
@@ -411,17 +410,17 @@ function StepCarousel({
   return (
     <div>
       <nav aria-label="Steps" className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-        <div className="flex max-w-full items-center rounded-md border border-(--kys-line) p-0.5">
+        <div className="flex max-w-full items-center rounded-md border border-(--kys-line)">
           <button
             type="button"
             onClick={() => go(view - 1)}
             disabled={view === 0}
             aria-label="Previous step"
-            className="h-7 w-7 shrink-0 rounded text-(--kys-muted) enabled:hover:text-(--kys-text) disabled:opacity-40"
+            className="h-11 w-11 shrink-0 rounded text-lg text-(--kys-muted) enabled:hover:text-(--kys-text) disabled:opacity-40"
           >
             ‹
           </button>
-          <ol className="flex min-w-0 items-center gap-0.5 overflow-x-auto">
+          <ol className="flex min-w-0 items-center overflow-x-auto">
             {steps.map((st, i) => {
               const m = moduleOf(st.module);
               const on = i === view && !starting;
@@ -434,17 +433,14 @@ function StepCarousel({
                     aria-current={on ? 'step' : undefined}
                     aria-label={`Step ${i + 1}: ${st.title}`}
                     title={st.title}
-                    className={`relative flex h-7 w-7 items-center justify-center rounded font-mono text-xs font-semibold ${on ? '' : todo ? 'text-(--kys-faint) hover:text-(--kys-muted)' : 'text-(--kys-muted) hover:text-(--kys-text)'}`}
-                    style={on ? { background: m.color, color: '#111' } : undefined}
+                    className={`relative flex h-11 w-11 items-center justify-center rounded font-mono text-[13px] font-semibold ${on ? 'bg-(--kys-guide-wash) text-(--kys-guide-text)' : todo ? 'text-(--kys-faint) hover:text-(--kys-muted)' : 'text-(--kys-muted) hover:text-(--kys-text)'}`}
                   >
                     {i + 1}
-                    {!on && (
-                      <span
-                        aria-hidden="true"
-                        className={`absolute inset-x-2 bottom-0.5 h-0.5 rounded-full ${todo ? 'opacity-40' : ''}`}
-                        style={{ background: m.color }}
-                      />
-                    )}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-2.5 bottom-1.5 h-0.5 rounded-full ${todo ? 'opacity-40' : ''}`}
+                      style={{ background: m.tone }}
+                    />
                   </button>
                 </li>
               );
@@ -456,13 +452,13 @@ function StepCarousel({
             onClick={() => go(starting ? view : view + 1, 'next')}
             disabled={view === n - 1 && !starting}
             aria-label="Next step"
-            className="h-7 w-7 shrink-0 rounded text-(--kys-muted) enabled:hover:text-(--kys-text) disabled:opacity-40"
+            className="h-11 w-11 shrink-0 rounded text-lg text-(--kys-muted) enabled:hover:text-(--kys-text) disabled:opacity-40"
           >
             ›
           </button>
         </div>
         <span className="text-xs text-(--kys-muted)">
-          <span className="kys-label" style={{ color: curModule.color }}>
+          <span className="kys-label" style={{ color: curModule.text }}>
             {curModule.label}
           </span>{' '}
           · step {view + 1} of {n}
@@ -487,7 +483,7 @@ function StepCarousel({
               className="w-full shrink-0 snap-start snap-always px-0.5"
             >
               <div
-                className={`rounded-xl border p-3.5 transition-colors ${state === 'now' ? 'border-(--kys-accent) bg-(--kys-raised)' : 'border-(--kys-line) bg-(--kys-surface)'} ${state === 'todo' ? 'opacity-55' : ''}`}
+                className={`rounded-xl border p-3.5 transition-colors ${state === 'now' ? 'border-(--kys-guide-rim) bg-(--kys-raised)' : 'border-(--kys-line) bg-(--kys-surface)'} ${state === 'todo' ? 'opacity-55' : ''}`}
                 onPointerEnter={() => !walking && highlightStore.set(ids)}
                 onPointerLeave={() => !walking && highlightStore.set([])}
               >
@@ -497,15 +493,10 @@ function StepCarousel({
                   title={walking ? undefined : 'Set the panel to this step'}
                   className="flex w-full items-start gap-3 text-left"
                 >
-                  <span
-                    className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold"
-                    style={{ background: m.color, color: '#111' }}
-                  >
-                    {i + 1}
-                  </span>
+                  <span className="kys-card-num mt-0.5">{i + 1}</span>
                   <span className="min-w-0">
                     <span className="block leading-snug font-semibold">{s.title}</span>
-                    <span className="kys-label" style={{ color: m.color }}>
+                    <span className="kys-label" style={{ color: m.text }}>
                       {m.label}
                     </span>
                   </span>
@@ -547,7 +538,7 @@ function StepCarousel({
                     <button
                       type="button"
                       onClick={() => onStep(i, 'replay')}
-                      className="text-[12.5px] text-(--kys-accent) underline underline-offset-2"
+                      className="text-[12.5px] text-(--kys-guide-text) underline underline-offset-2"
                     >
                       Replay changes
                     </button>
@@ -615,9 +606,9 @@ function StartLine({
       onPointerLeave={() => light(base)}
       aria-current={now ? 'step' : undefined}
       title={now ? undefined : `Set the panel to the ${s.title}`}
-      className={`mb-3 flex w-full items-start gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm ${now ? 'border-(--kys-accent) bg-(--kys-raised)' : 'border-(--kys-line) bg-(--kys-surface) hover:border-(--kys-muted)'}`}
+      className={`mb-3 flex w-full items-start gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm ${now ? 'border-(--kys-guide-rim) bg-(--kys-raised)' : 'border-(--kys-line) bg-(--kys-surface) hover:border-(--kys-muted)'}`}
     >
-      <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-(--kys-muted) font-mono text-[11px] font-semibold text-(--kys-muted)">
+      <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-(--kys-muted) font-mono text-[12px] font-semibold text-(--kys-muted)">
         0
       </span>
       <span className="min-w-0 leading-snug">
@@ -671,15 +662,15 @@ export function Lesson({
   });
 
   const primary =
-    'rounded-md bg-(--kys-accent) px-3 py-1.5 text-sm font-semibold text-(--kys-accent-ink)';
+    'rounded-md bg-(--kys-guide) px-3 py-1.5 text-sm font-semibold text-(--kys-guide-ink)';
   const secondary =
     'rounded-md border border-(--kys-line) px-3 py-1.5 text-sm text-(--kys-muted) enabled:hover:text-(--kys-text) disabled:opacity-40';
 
   return (
-    <article aria-labelledby="lesson-h" className="flex flex-col gap-5">
+    <article aria-labelledby="lesson-h" className="kys-lesson-sheet flex flex-col gap-5">
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="kys-label text-(--kys-accent)">{preset.tags[0]}</span>
+          <span className="kys-label text-(--kys-guide-text)">{preset.tags[0]}</span>
           <LevelDots level={preset.level} />
           {preset.ai && (
             <span className="kys-label rounded bg-(--kys-raised) px-1.5 py-0.5 text-(--kys-muted)">
@@ -687,7 +678,7 @@ export function Lesson({
             </span>
           )}
         </div>
-        <h2 id="lesson-h" className="kys-display text-[22px] leading-tight text-balance">
+        <h2 id="lesson-h" className="kys-title">
           {preset.name}
         </h2>
         <p className="text-(--kys-muted)">{preset.ref}</p>
@@ -704,7 +695,7 @@ export function Lesson({
               <button
                 type="button"
                 onClick={() => onStep(reachedStep(mark, n))}
-                className="text-(--kys-accent) underline underline-offset-2"
+                className="text-(--kys-guide-text) underline underline-offset-2"
               >
                 Continue from step {reachedStep(mark, n) + 1}
               </button>
@@ -734,7 +725,7 @@ export function Lesson({
                     {i > 0 && <span className="text-(--kys-faint)">→</span>}
                     <span
                       className="rounded-full border px-2 py-0.5 text-xs font-semibold"
-                      style={{ borderColor: moduleOf(m).color, color: moduleOf(m).color }}
+                      style={{ borderColor: moduleOf(m).text, color: moduleOf(m).text }}
                     >
                       {moduleOf(m).label}
                     </span>
@@ -843,7 +834,7 @@ export function Lesson({
                 {preset.tweaks.map((t, i) => {
                   const c = controlMap(def)[t.id];
                   if (!c) return null;
-                  const color = moduleOf(c.module).color;
+                  const mod = moduleOf(c.module);
                   return (
                     <li
                       key={i}
@@ -857,9 +848,9 @@ export function Lesson({
                           focusStore.set({ kind: 'control', id: t.id, x: 0, y: 0, tip: false })
                         }
                         className="kys-label flex items-center gap-1.5"
-                        style={{ color }}
+                        style={{ color: mod.text }}
                       >
-                        <span className="h-2 w-2 rounded-full" style={{ background: color }} />
+                        <span className="h-2 w-2 rounded-full" style={{ background: mod.tone }} />
                         {displayName(def, c)}
                       </button>
                       <p className="mt-1 leading-snug font-semibold">{t.try}</p>

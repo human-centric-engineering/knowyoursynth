@@ -376,7 +376,13 @@ describe('publishing', () => {
     const first = (await json(res)).data!;
     expect(first).toMatchObject({ visibility: 'published' });
     expect(await listed()).toEqual([
-      expect.objectContaining({ name: 'Acid walk', author: 'moog-fan', synthName: 'Model D' }),
+      expect.objectContaining({
+        name: 'Acid walk',
+        author: 'moog-fan',
+        synthName: 'Model D',
+        // where its notes fall, for the card's drawing
+        notes: [36, 48, 43].map((note) => [expect.any(Number), expect.any(Number), note]),
+      }),
     ]);
     // unpublishing keeps the link; republishing keeps the date and does not count again
     await patch(String(p.id), { visibility: 'link' });

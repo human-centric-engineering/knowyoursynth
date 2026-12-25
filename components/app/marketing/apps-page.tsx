@@ -1,7 +1,6 @@
-import '@/components/app/marketing/faces';
-
 import type { Metadata } from 'next';
 
+import { ReadingPage, ReadingSection } from '@/components/app/shell/reading-page';
 import { SiteWaitlist } from '@/components/app/marketing/site-waitlist';
 import { BRAND } from '@/lib/brand';
 import { isWaitlistEnabled } from '@/lib/waitlist/config';
@@ -27,11 +26,10 @@ export const metadata: Metadata = {
 
 export default function AppsPage() {
   return (
-    <article className="kys-frame mx-auto w-full max-w-[720px] px-4 py-12 text-(--kys-text) sm:px-6 md:py-16">
-      <header className="border-b border-(--kys-line) pb-6">
-        <p className="kys-label text-(--kys-accent)">Apps</p>
-        <h1 className="kys-display mt-1 text-[28px] leading-tight sm:text-[32px]">Apps</h1>
-        <div className="mt-4 space-y-3 text-[16px] leading-relaxed text-(--kys-muted)">
+    <ReadingPage
+      title="Apps"
+      lead={
+        <>
           <p>
             {BRAND.name} apps for iOS and Android are on the way. There&apos;s nothing to download
             yet.
@@ -41,20 +39,15 @@ export default function AppsPage() {
             tablet held sideways. On a phone you can read about the synths and look things up in the
             databank.
           </p>
-        </div>
-      </header>
-
+        </>
+      }
+    >
       {isWaitlistEnabled() && (
-        <section className="mt-10">
-          <h2 className="kys-display text-[20px] leading-tight sm:text-[22px]">
-            Hear when they&apos;re out
-          </h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-(--kys-muted)">
-            Join the waitlist and we&apos;ll email you when the apps are ready.
-          </p>
+        <ReadingSection title="Hear when they're out">
+          <p>Join the waitlist and we&apos;ll email you when the apps are ready.</p>
           <SiteWaitlist />
-        </section>
+        </ReadingSection>
       )}
-    </article>
+    </ReadingPage>
   );
 }
