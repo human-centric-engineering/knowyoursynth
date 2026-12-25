@@ -34,7 +34,7 @@ import {
   type PickerListRow,
   type PickerRow,
   type PickerSynth,
-} from '@/components/app/synth/picker-entries';
+} from '@/lib/app/picker/entries';
 import {
   changedChoices,
   FACTORY_PICKER,

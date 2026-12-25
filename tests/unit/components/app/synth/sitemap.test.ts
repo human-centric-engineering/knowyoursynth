@@ -1,6 +1,6 @@
 /**
- * Every synth's page for the sitemap (`f-try-me` t-401): each listed synth as a guest is served it, live or Coming Soon,
- * and nothing when the catalogue cannot be read.
+ * `/synths` and every synth's page for the sitemap (`f-choose-a-synth` t-464, `f-try-me` t-401): each listed synth as a guest is served it, live or Coming Soon,
+ * and only `/synths` when the catalogue cannot be read.
  *
  * @see components/app/synth/sitemap.ts
  */
@@ -26,16 +26,19 @@ describe('synthSitemapPaths', () => {
     ] as never);
 
     expect(await synthSitemapPaths(GUEST_PREVIEW)).toEqual([
+      { path: '/synths', priority: 0.9, changeFrequency: 'weekly' },
       { path: '/synths/model-d', priority: 0.8, changeFrequency: 'weekly' },
       { path: '/synths/sub-37', priority: 0.5, changeFrequency: 'weekly' },
     ]);
     expect(listCatalogue).toHaveBeenCalledWith(GUEST_PREVIEW);
   });
 
-  it('is nothing, logged, when the catalogue cannot be read, so the rest of the sitemap still serves', async () => {
+  it('is only the page they are all on, logged, when the catalogue cannot be read, so the rest of the sitemap still serves', async () => {
     vi.mocked(listCatalogue).mockRejectedValue(new Error('db down'));
 
-    expect(await synthSitemapPaths(FULL_CATALOGUE)).toEqual([]);
+    expect(await synthSitemapPaths(FULL_CATALOGUE)).toEqual([
+      { path: '/synths', priority: 0.9, changeFrequency: 'weekly' },
+    ]);
     expect(logger.error).toHaveBeenCalled();
   });
 });

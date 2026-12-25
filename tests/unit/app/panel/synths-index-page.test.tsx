@@ -1,5 +1,5 @@
 /**
- * `/synths`: hands the listed ids to the component that reopens the last synth.
+ * `/synths` (`f-choose-a-synth` t-464): hands what the viewer's list is to the page's component, read once.
  *
  * @see app/(panel)/synths/page.tsx
  */
@@ -8,40 +8,38 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactElement } from 'react';
 
 import SynthsRoute, { metadata } from '@/app/(panel)/synths/page';
-import { ReopenSynth } from '@/components/app/synth/reopen-synth';
-import { listSynths } from '@/lib/app/catalogue/read';
-import type { CatalogueSynth } from '@/lib/app/catalogue/read';
+import { ChooseSynth } from '@/components/app/choose/choose-synth';
+import { readSynthList } from '@/lib/app/picker/read';
 
-// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
-vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
-
-vi.mock('@/components/app/synth/reopen-synth', () => ({ ReopenSynth: () => null }));
-vi.mock('@/lib/app/catalogue/read', () => ({ listSynths: vi.fn() }));
+vi.mock('@/components/app/choose/choose-synth', () => ({ ChooseSynth: () => null }));
+vi.mock('@/lib/app/picker/read', () => ({ readSynthList: vi.fn() }));
 
 beforeEach(() => {
   vi.clearAllMocks();
 });
 
 describe('/synths', () => {
-  it('reads the list and passes just the ids, in order, to ReopenSynth', async () => {
-    vi.mocked(listSynths).mockResolvedValue([
-      { id: 'minimoog', name: 'Minimoog' },
-      { id: 'model-d', name: 'Model D' },
-    ] as unknown as CatalogueSynth[]);
+  it('reads the whole list once and passes it on as it is', async () => {
+    const list = {
+      entries: [],
+      kinds: [],
+      sort: 'maker',
+      order: 'name',
+      mayChange: true,
+      lists: null,
+    };
+    vi.mocked(readSynthList).mockResolvedValue(list as never);
 
     const el = (await SynthsRoute()) as ReactElement;
 
-    expect(el.type).toBe(ReopenSynth);
-    expect(el.props).toEqual({ ids: ['minimoog', 'model-d'] });
+    expect(el.type).toBe(ChooseSynth);
+    expect(el.props).toEqual({ list });
+    expect(readSynthList).toHaveBeenCalledOnce();
   });
 
-  it('passes an empty list through', async () => {
-    vi.mocked(listSynths).mockResolvedValue([]);
-    const el = (await SynthsRoute()) as ReactElement;
-    expect(el.props).toEqual({ ids: [] });
-  });
-
-  it('titles the page', () => {
-    expect(metadata.title).toBe('Synths');
+  it('has a title, a description, and one address however it is narrowed', () => {
+    expect(metadata.title).toBe('Choose a synth');
+    expect(metadata.description).toContain('Every synth');
+    expect(metadata.alternates).toEqual({ canonical: '/synths' });
   });
 });

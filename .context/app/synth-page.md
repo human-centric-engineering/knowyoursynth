@@ -14,7 +14,7 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
 | File                                      | What it is                                                                                                    |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `app/(panel)/synths/[id]/page.tsx`        | The route: 404s an id the registry lacks, reads the API, renders the page                                     |
-| `app/(panel)/synths/page.tsx`             | `/synths`: reopens the last synth opened, or the first listed                                                 |
+| `app/(panel)/synths/page.tsx`             | `/synths`: every synth, to choose one from ([`synth-picker.md`](./synth-picker.md#the-page))                  |
 | `components/app/synth/synth-page.tsx`     | Holds the page state (`App.jsx`'s) and lays out the regions                                                   |
 | `components/app/synth/synth.css`          | The instrument's classes: `kys-label`, `kys-player`, `kys-pulse`, …                                           |
 | `components/app/synth/player-frame.css`   | The frame from `lg` up: header, stage, deck, and what stands in them                                          |
@@ -680,8 +680,8 @@ touch:
 
 - `?view=outline`, `?view=long` or `?view=long,outline`. The last choice is kept in browser
   storage and applied when the URL has no `view`. Changing it rewrites the URL in place.
-- `/synths` reopens the synth in `kys.synth`, or the first listed one. This stands in until a
-  catalogue is planned (journal, `f-model-d`).
+- `/synths` is the page for choosing a synth ([`synth-picker.md`](./synth-picker.md#the-page)). It has **Carry on with**
+  the synth in `kys.synth` first, when the visitor can play it.
 - `?sound=<id>` opens the synth with that library sound loaded, over whatever the browser had
   stored, then drops out of the URL so a reload keeps what was done since. A sound the library
   does not have is ignored. A databank record's "Load a patch in this style" links here.

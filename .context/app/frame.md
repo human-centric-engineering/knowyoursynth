@@ -10,7 +10,7 @@ app/(panel)/
 ├── layout.tsx            the faces, the frame, maintenance mode
 ├── error.tsx             inside the frame, so the header stays
 └── synths/
-    ├── page.tsx          reopens the last synth opened (see synth-page.md)
+    ├── page.tsx          every synth, to choose one from (see synth-picker.md)
     └── [id]/page.tsx     the synth page (synth-page.md)
 ```
 

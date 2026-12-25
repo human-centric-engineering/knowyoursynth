@@ -85,6 +85,7 @@ What a guest in try-me gets, reader by reader:
 | Reader                                             | Live synth                       | Coming Soon synth                                     |
 | -------------------------------------------------- | -------------------------------- | ----------------------------------------------------- |
 | `GET /api/v1/synths`                               | Its entry, ticked sounds counted | Flagged `comingSoon: true`, nothing about sounds      |
+| `/synths` and `GET /api/v1/synths/list`            | Under Play now                   | Under Coming soon, leading to its teaser              |
 | `GET /api/v1/synths/:id`, the synth page           | Only its ticked sounds           | API: 404. Page: the teaser (`ComingSoon`)             |
 | `GET /api/v1/synths/sounds/search`                 | Only its ticked sounds           | Nothing, as for a synth that does not exist           |
 | `?sound=` naming an unticked sound                 | Opens on its first ticked sound  | The teaser                                            |
@@ -164,7 +165,7 @@ t-403. The words are `.context/app/planning/site-copy.md` §8 and §9. The serve
 (`app/(panel)/synths/[id]/page.tsx`, its `s/` and `p/` pages, and `synths/about/[instrument]`) read the catalogue
 once and pass both lists down. The waitlist forms come from `components/app/try-me/guest-waitlist.tsx`.
 
-- **The picker** (`picker-entries.ts`, `synth-picker.tsx`) lists the live synths as chosen (by brand, by name or by
+- **The picker** (`lib/app/picker/entries.ts`, `synth-picker.tsx`) lists the live synths as chosen (by brand, by name or by
   lineage), then a **Coming soon** group of every Coming Soon synth, in the order chosen, under no brand and in no
   lineage of its own. A live synth that recreates one still sits under it by lineage, with the original shown dimmed
   as context, as a filtered-out original is. The box and the kinds find them like any other row. A row has its picture and a plain "Coming soon" tag,

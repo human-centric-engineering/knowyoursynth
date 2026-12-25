@@ -21,7 +21,7 @@ import { useAccountPanel } from '@/components/app/synth/account-storage';
 import { MAX_STEP, START_STEP, type PanelPrefInput } from '@/lib/app/sounds/preference-data';
 
 export const STORAGE_KEYS = {
-  /** The last synth opened: `/synths` reopens it. */
+  /** The last synth opened: `/synths` has Carry on with it. */
   synth: 'kys.synth',
   /** The last panel view chosen, for a URL that does not say. Its `long` is not read back: `layouts` holds that. */
   view: 'kys.view',

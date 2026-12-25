@@ -2,10 +2,10 @@
  * What the synth picker lists (`f-synth-picker` t-328): every synth and every unmodelled family member as a row of its
  * own, grouped by brand, found by name, maker, brand or family; and which member a family opens on.
  *
- * @see components/app/synth/picker-entries.ts
+ * @see lib/app/picker/entries.ts
  */
 import { describe, it, expect } from 'vitest';
-import { familyOpens, pickerGroups, pickerRows } from '@/components/app/synth/picker-entries';
+import { familyOpens, pickerGroups, pickerRows } from '@/lib/app/picker/entries';
 import { FAMILY_SYNTHS, TB_303_FAMILY } from '@/tests/helpers/synth-family';
 
 /** Each group as `brand: row keys`, in the order listed. */

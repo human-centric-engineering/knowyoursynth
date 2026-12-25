@@ -28,8 +28,8 @@ import { getSynthDef } from '@/lib/app/synths/defs';
 const modelD = getSynthDef('model-d')!;
 const PNG = Buffer.from('a png');
 
-const get = (id: string, headers: Record<string, string> = {}) =>
-  GET(new Request(`http://localhost/synths/${id}/thumbnail.png`, { headers }), {
+const get = (id: string, headers: Record<string, string> = {}, query = '') =>
+  GET(new Request(`http://localhost/synths/${id}/thumbnail.png${query}`, { headers }), {
     params: Promise.resolve({ id }),
   });
 
@@ -48,7 +48,16 @@ describe('GET /synths/[id]/thumbnail.png', () => {
     expect(res.headers.get('Cache-Control')).toBe('public, no-cache');
     expect(Buffer.from(await res.arrayBuffer())).toEqual(PNG);
     expect(getListedSynthDesign).toHaveBeenCalledWith('model-d');
-    expect(panelThumbnail).toHaveBeenCalledWith(modelD, 'faithful');
+    expect(panelThumbnail).toHaveBeenCalledWith(modelD, 'faithful', 'row');
+  });
+
+  it("serves a card's picture for its size, and the row's for any size it does not have", async () => {
+    const card = await get('model-d', {}, '?size=card');
+    expect(card.headers.get('ETag')).toBe(thumbnailKey(modelD, 'faithful', 'card'));
+    expect(panelThumbnail).toHaveBeenLastCalledWith(modelD, 'faithful', 'card');
+    const other = await get('model-d', {}, '?size=9000');
+    expect(other.headers.get('ETag')).toBe(thumbnailKey(modelD, 'faithful'));
+    expect(panelThumbnail).toHaveBeenLastCalledWith(modelD, 'faithful', 'row');
   });
 
   it('answers a request that has it already with a 304, the same headers and no drawing', async () => {

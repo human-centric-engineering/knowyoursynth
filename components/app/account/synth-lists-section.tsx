@@ -13,7 +13,7 @@ import { listInstruments } from '@/lib/app/profile/instruments';
 export async function SynthListsSection({ userId }: AccountSectionProps) {
   const lists = await listInstruments(userId);
   return (
-    <Card>
+    <Card id="synth-lists" className="scroll-mt-20">
       <CardHeader>
         <CardTitle>Your synths</CardTitle>
         <CardDescription>
