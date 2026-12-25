@@ -80,8 +80,11 @@ export interface SynthPickerProps {
   /** Whether a synth is starred; `null` when no star shows (signed out, or still loading). */
   isStarred?: (id: string) => boolean | null;
   onStar?: (id: string) => void;
-  /** `caption`: the player's caption, where the synth's name is the title over the panel and opens the list. */
-  variant?: 'button' | 'caption';
+  /**
+   * `caption`: the player's caption under 1024 px and on a phone, where the synth's name is the title over the panel and
+   * opens the list. `title`: the same on the player's one-line header (`player-header.tsx`), the maker after the name.
+   */
+  variant?: 'button' | 'caption' | 'title';
   /** The site's settings (`GET /api/v1/synths/picker-settings`, t-329); the defaults when not given. */
   site?: SitePickerSettings;
   /** The visitor's own changes to them (`picker` of `/api/v1/me/settings`, or the browser's). */
@@ -421,7 +424,9 @@ export function SynthPicker({
         className={
           variant === 'caption'
             ? 'group flex items-end gap-2.5 rounded-lg text-left'
-            : 'flex items-center gap-2.5 rounded-lg border border-(--kys-line) bg-(--kys-surface) py-1.5 pr-2.5 pl-3 text-left hover:border-(--kys-muted)'
+            : variant === 'title'
+              ? 'kys-head-name'
+              : 'flex items-center gap-2.5 rounded-lg border border-(--kys-line) bg-(--kys-surface) py-1.5 pr-2.5 pl-3 text-left hover:border-(--kys-muted)'
         }
       >
         {variant === 'caption' ? (
@@ -434,6 +439,11 @@ export function SynthPicker({
               <span className="sr-only">{caption ? 'Instrument ' : 'Synth '}</span>
               {shown.name}
             </span>
+          </span>
+        ) : variant === 'title' ? (
+          <span className="kys-name kys-head-synth">
+            <span className="sr-only">{caption ? 'Instrument ' : 'Synth '}</span>
+            {shown.name}
           </span>
         ) : (
           <>

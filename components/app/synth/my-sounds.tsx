@@ -12,7 +12,7 @@
  * dialog, which a modal dialog would leave behind it, unclickable.
  */
 
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 
 import { FieldHelp } from '@/components/ui/field-help';
@@ -270,6 +270,10 @@ export interface SoundActionsProps {
   onDeleted: (id: string) => void;
   /** Class for each button, so they match the others in the row. */
   buttonClass: string;
+  /** Sharing with the rest. Off where Share has a button of its own (the player's header, `f-player-frame` t-453). */
+  sharing?: boolean;
+  /** With no patch of the user's open, the form to name a new one is up at once: Save was the press that asked for it. */
+  startOpen?: boolean;
 }
 
 export function SoundActions({
@@ -287,8 +291,10 @@ export function SoundActions({
   onDeleted,
   libraryTags,
   buttonClass,
+  sharing = true,
+  startOpen = false,
 }: SoundActionsProps) {
-  const [form, setForm] = useState<FormMode | null>(null);
+  const [form, setForm] = useState<FormMode | null>(startOpen && !open ? 'new' : null);
   const [editingLinks, setEditingLinks] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -297,7 +303,10 @@ export function SoundActions({
 
   // Another sound on the panel: whatever was being done to the last one is over.
   const openId = open?.id ?? null;
+  const wasOpen = useRef(openId);
   useEffect(() => {
+    if (wasOpen.current === openId) return;
+    wasOpen.current = openId;
     setForm(null);
     setEditingLinks(false);
     setConfirmDelete(false);
@@ -466,7 +475,7 @@ export function SoundActions({
               Delete…
             </button>
           </>
-        ) : (
+        ) : startOpen && form === 'new' ? null : (
           <PlayerTip name={newLabel} help={newHelp}>
             <button
               type="button"
@@ -540,7 +549,7 @@ export function SoundActions({
           {status}
         </p>
       )}
-      {open && (
+      {open && sharing && (
         <SoundSharing
           sound={open}
           libraryTags={libraryTags}

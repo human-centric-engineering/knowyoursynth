@@ -42,6 +42,9 @@ export const GUEST_PROMPTS = {
     // True while the panel store keeps a guest's panel across reloads (`components/app/synth/storage.ts`).
     note: 'The panel is kept in this browser in the meantime.',
   },
+  share: {
+    lead: 'Sharing a patch needs an account. Accounts are by invitation while the site is in preview.',
+  },
   tutor: {
     lead: 'The tutor explains the patch on the panel, suggests changes you can apply and undo, and designs new patches with a lesson. It needs an account, and accounts are by invitation while the site is in preview.',
   },
@@ -186,12 +189,15 @@ export function GuestPrompt({
  */
 export function GuestPromptButton({
   label,
+  icon,
   className,
   copy,
   signInHref,
   waitlist,
 }: {
   label: string;
+  /** Drawn before its word. */
+  icon?: ReactNode;
   className: string;
   copy: GuestPromptCopy;
   signInHref: string;
@@ -204,6 +210,7 @@ export function GuestPromptButton({
     <>
       <Popover.Root open={open} onOpenChange={setOpen}>
         <Popover.Trigger ref={button} type="button" className={className}>
+          {icon}
           {label}
         </Popover.Trigger>
         <Popover.Content
