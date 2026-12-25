@@ -617,7 +617,7 @@ function StartLine({
       title={now ? undefined : `Set the panel to the ${s.title}`}
       className={`mb-3 flex w-full items-start gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm ${now ? 'border-(--kys-guide-rim) bg-(--kys-raised)' : 'border-(--kys-line) bg-(--kys-surface) hover:border-(--kys-muted)'}`}
     >
-      <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-(--kys-muted) font-mono text-[11px] font-semibold text-(--kys-muted)">
+      <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-(--kys-muted) font-mono text-[12px] font-semibold text-(--kys-muted)">
         0
       </span>
       <span className="min-w-0 leading-snug">
@@ -687,7 +687,7 @@ export function Lesson({
             </span>
           )}
         </div>
-        <h2 id="lesson-h" className="kys-display text-[22px] leading-tight text-balance">
+        <h2 id="lesson-h" className="kys-title">
           {preset.name}
         </h2>
         <p className="text-(--kys-muted)">{preset.ref}</p>

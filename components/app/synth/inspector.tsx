@@ -84,7 +84,7 @@ function Unusual({ def, text, full }: { def: SynthDef; text?: string; full?: boo
     </div>
   ) : (
     <div className="mt-2 border-t border-(--kys-line) pt-2">
-      <p className="kys-label text-[11px] text-(--kys-muted)">Unusual on the {def.name}</p>
+      <p className="kys-label text-(--kys-muted)">Unusual on the {def.name}</p>
       <p className="mt-0.5 leading-snug text-(--kys-text)/90">{text}</p>
     </div>
   );
@@ -237,7 +237,7 @@ export function Tooltip({
         <p className="kys-label" style={{ color: mod.text }}>
           {mod.label}
         </p>
-        <p className="kys-display mt-0.5 text-[15px] leading-tight">{mark.name}</p>
+        <p className="kys-title mt-0.5">{mark.name}</p>
         <p className="mt-1.5 leading-snug text-(--kys-text)/90">{mark.help}</p>
       </div>
     );
@@ -251,7 +251,7 @@ export function Tooltip({
         <p className="kys-label" style={{ color: mod.text }}>
           Section · <span className="text-(--kys-muted)">{mod.label}</span>
         </p>
-        <p className="kys-display mt-0.5 text-[15px] leading-tight">{area.label}</p>
+        <p className="kys-title mt-0.5">{area.label}</p>
         <p className="mt-1.5 leading-snug text-(--kys-text)/90">{area.help}</p>
         <Unusual def={def} text={area.unusual} />
         {here && (
@@ -293,7 +293,7 @@ export function Tooltip({
         <p className="kys-label" style={{ color: PATCH.text }}>
           {heading} · <span className="text-(--kys-muted)">{x.kind}</span>
         </p>
-        <p className="kys-display mt-0.5 text-[15px] leading-tight">{x.title}</p>
+        <p className="kys-title mt-0.5">{x.title}</p>
         <Warnings list={x.warnings} className="mt-2" />
         <CableStory x={x} />
         {foot && (
@@ -443,7 +443,7 @@ function CableList({
                     {x.title}
                   </span>
                   {x.warnings.length > 0 && (
-                    <span className="rounded bg-(--kys-warn)/20 px-1 text-[11px] font-semibold text-(--kys-warn)">
+                    <span className="rounded bg-(--kys-warn)/20 px-1 text-[12px] font-semibold text-(--kys-warn)">
                       check
                     </span>
                   )}
@@ -519,7 +519,7 @@ export function Inspector({
               {x.plugged ? 'plugged in' : 'not plugged in'}
             </span>
           </div>
-          <p className="kys-display mt-1 text-[15px] leading-tight">{x.title}</p>
+          <p className="kys-title mt-1">{x.title}</p>
           <Warnings list={x.warnings} className="mt-3 text-[14px]" />
           <CableStory x={x} full />
           <div className="mt-3 flex items-center justify-between gap-2 text-sm">
@@ -561,7 +561,7 @@ export function Inspector({
             <span className="h-2 w-2 rounded-full" style={{ background: mod.tone }} />
             {mod.label}
           </h2>
-          <p className="kys-display mt-1 text-[15px] leading-tight">{mark.name}</p>
+          <p className="kys-title mt-1">{mark.name}</p>
           <p className="mt-2 text-[14.5px] leading-relaxed">{mark.help}</p>
         </section>
         {list}
@@ -586,7 +586,7 @@ export function Inspector({
             <span className="h-2 w-2 rounded-full" style={{ background: mod.tone }} />
             Section · <span className="text-(--kys-muted)">{mod.label}</span>
           </h2>
-          <p className="kys-display mt-1 text-[15px] leading-tight">{area.label}</p>
+          <p className="kys-title mt-1">{area.label}</p>
           <p className="mt-2 text-[14.5px] leading-relaxed">{area.help}</p>
           <Unusual def={def} text={area.unusual} full />
           {controls.length + jacks.length > 0 && (
@@ -651,7 +651,7 @@ export function Inspector({
           </h2>
           {c && <span className="font-mono text-sm">{formatValue(c, values[c.id], values)}</span>}
         </div>
-        <p className="kys-display mt-1 text-[15px] leading-tight">
+        <p className="kys-title mt-1">
           {c ? displayName(def, c) : j && `${jackName(j)} ${j.dir === 'out' ? 'output' : 'input'}`}
         </p>
         <p className="mt-2 text-[14.5px] leading-relaxed">{item.help}</p>

@@ -33,7 +33,7 @@ export default function PricingPage() {
     <article className="kys-frame mx-auto w-full max-w-[720px] px-4 py-12 text-(--kys-text) sm:px-6 md:py-16">
       <header className="border-b border-(--kys-line) pb-6">
         <p className="kys-label text-(--kys-muted)">Pricing</p>
-        <h1 className="kys-display mt-1 text-[28px] leading-tight sm:text-[32px]">Pricing</h1>
+        <h1 className="kys-page-title mt-1">Pricing</h1>
         <p className="mt-4 text-[16px] leading-relaxed text-(--kys-muted)">
           {BRAND.name} is free to try while the site is in preview. Play the live synths, work
           through their patches, and use the patterns, the sequencer, Sound Design Intro and the
@@ -42,7 +42,7 @@ export default function PricingPage() {
       </header>
 
       <section className="mt-10">
-        <h2 className="kys-display text-[20px] leading-tight sm:text-[22px]">When accounts open</h2>
+        <h2 className="kys-section-title">When accounts open</h2>
         <p className="mt-3 text-[15px] leading-relaxed text-(--kys-muted)">
           Plans and prices will be announced when accounts open to everyone.
           {waitlist && ' People on the waitlist hear first.'}

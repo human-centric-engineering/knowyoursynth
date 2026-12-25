@@ -219,7 +219,7 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
           </p>
           <div className="head">
             <div>
-              <h1 className="kys-display">How to approach sound design</h1>
+              <h1 className="kys-page-title">How to approach sound design</h1>
               <p className="lede">
                 Most synths are the same three stages in a different coat.{' '}
                 <strong>
@@ -272,7 +272,7 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
               <span className="kys-label" style={{ color: 'var(--osc)' }}>
                 O
               </span>
-              <span className="kys-display">Oscillator</span>
+              <span className="kys-title">Oscillator</span>
               <svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
                 <path
                   d="M2 34 L32 6 L32 34 L62 6 L62 34 L92 6 L92 34 L118 10"
@@ -294,7 +294,7 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
               <span className="kys-label" style={{ color: 'var(--filter)' }}>
                 F
               </span>
-              <span className="kys-display">Filter</span>
+              <span className="kys-title">Filter</span>
               <svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
                 <path
                   d="M2 22 H62 Q74 22 78 10 Q82 4 86 18 Q96 40 118 38"
@@ -316,7 +316,7 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
               <span className="kys-label" style={{ color: 'var(--amp)' }}>
                 A
               </span>
-              <span className="kys-display">Amplifier</span>
+              <span className="kys-title">Amplifier</span>
               <svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
                 <path
                   d="M2 38 L14 4 Q26 16 42 16 H86 Q96 36 118 38"
@@ -334,7 +334,7 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
               <span className="kys-label" style={{ color: 'var(--kys-muted)' }}>
                 Out
               </span>
-              <span className="kys-display">Your ears</span>
+              <span className="kys-title">Your ears</span>
               <svg viewBox="0 0 120 40" aria-hidden="true">
                 <path d="M40 14 h10 l14 -10 v32 l-14 -10 h-10z" fill="var(--kys-muted)" />
                 <path

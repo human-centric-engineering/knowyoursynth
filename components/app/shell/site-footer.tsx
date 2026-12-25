@@ -4,12 +4,6 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 
-// Only the faces the footer uses, so a page that is not a marketing page doesn't load the synth stylesheet.
-import '@fontsource/barlow-semi-condensed/latin-600.css';
-import '@fontsource/instrument-sans/latin-400.css';
-import '@fontsource/instrument-sans/latin-600.css';
-import '@fontsource/michroma/latin-400.css';
-import '@/components/app/shell/panel-frame.css';
 import { channelsWithUrl, socialChannels } from '@/components/app/marketing/social';
 import { FooterAttribution } from '@/components/layouts/footer-attribution';
 import { defaultNavLabelKey } from '@/components/layouts/default-nav-label';
@@ -52,12 +46,8 @@ const linkClass = 'text-(--kys-muted) transition-colors hover:text-(--kys-text)'
 function Column({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <nav aria-labelledby={id}>
-      {/* A label, not a heading, so the page's outline ends with its own sections. The faceplate-legend style of
-          `.kys-label` (synth.css), set here so the footer doesn't load that sheet. */}
-      <p
-        id={id}
-        className="font-['Barlow_Semi_Condensed',Arial,sans-serif] text-[12px] font-semibold tracking-[0.09em] text-(--kys-faint) uppercase"
-      >
+      {/* A label, not a heading, so the page's outline ends with its own sections. */}
+      <p id={id} className="kys-label text-(--kys-muted)">
         {title}
       </p>
       <ul className="mt-3 space-y-2 text-[14px]">{children}</ul>

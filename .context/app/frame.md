@@ -20,26 +20,46 @@ parent. Public: a synth opens without an account, so nothing here is in `protect
 
 The frame is `components/app/shell/`:
 
-| File               | What it is                                                                |
-| ------------------ | ------------------------------------------------------------------------- |
-| `panel-header.tsx` | Wordmark, `PublicNav`, `HeaderActions`; `AppHeader` without its container |
-| `panel-footer.tsx` | One slim line: legal links, **Cookie Preferences**, the attribution line  |
-| `panel-frame.css`  | The frame's type: Instrument Sans for text, Michroma for the wordmark     |
+| File                  | What it is                                                                |
+| --------------------- | ------------------------------------------------------------------------- |
+| `panel-header.tsx`    | Wordmark, `PublicNav`, `HeaderActions`; `AppHeader` without its container |
+| `panel-footer.tsx`    | One slim line: legal links, **Cookie Preferences**, the attribution line  |
+| `type.ts`, `type.css` | The whole app's faces and type classes (see The faces)                    |
 
 The footer must keep Cookie Preferences. A fork that supplies its own footer frame has to render
 a real one (`lib/app/footer.ts`).
 
 ## The faces
 
-The prototype's five faces (Archivo Narrow, Barlow Semi Condensed, Instrument Sans, JetBrains
-Mono, Michroma) come from **Fontsource**, imported by the `(panel)` layout, Latin subset only.
+Five faces, one job each, all from **Fontsource**, Latin subset only. `components/app/shell/type.ts` loads them for the
+whole site, through `app/brand-root.ts`, and `type.css` beside it names them and gives the type classes. A page needs no
+font import of its own, and fetches a face only when text on it is set in it.
 
-**Not `next/font`.** `next/font` renames each family to a hash (`'__Michroma_1a2b3c'`), and the
-ported panel names its faces literally in SVG attributes (`fontFamily="'Michroma', …"`), as the
-prototype did. Fontsource declares the real names, self-hosted from the bundle: no third-party
-request, no CSP change. Once the layout's CSS is on the page the faces are document-wide, so a
-body-portaled dialog can use them too. A page outside `(panel)` that wants them imports the same
-CSS.
+| Face                  | Variable             | For                                                          |
+| --------------------- | -------------------- | ------------------------------------------------------------ |
+| Archivo, with widths  | `--kys-face-heading` | headings and labels                                          |
+| Instrument Sans       | `--kys-face-text`    | sentences, buttons, fields. It is the site's `font-sans` too |
+| JetBrains Mono        | `--kys-face-value`   | values, tempo, note names. It is the site's `font-mono` too  |
+| Michroma              | `--kys-face-mark`    | the wordmark, a synth's name, the names on a strip           |
+| Barlow Semi Condensed | `--kys-face-print`   | what is printed on a faceplate and its rails                 |
+
+| Class               | Size                         | For                                |
+| ------------------- | ---------------------------- | ---------------------------------- |
+| `kys-page-title`    | 44 on 47, width 118          | the page's `h1`; 32 on a phone     |
+| `kys-section-title` | 28 on 30, width 118          | a section of a page; 23 on a phone |
+| `kys-title`         | 18 on 23, width 108          | a drawer, a card, a module         |
+| `kys-label`         | 12 on 14, width 94, capitals | the name of a control or a group   |
+| `kys-name`          | the place's                  | a synth's name, or a strip's       |
+
+The classes are unlayered, so a size utility beside one does nothing: pick the class for the job. Reading text is 17 on
+28, the interface 15 on 22, small print 13.5 on 20. **Nothing is under 12 px**, which
+`tests/unit/app/type-size.test.ts` holds for the stylesheets and the components. What is printed on a faceplate is
+drawn at the panel's own scale and is left out.
+
+**Not `next/font`.** `next/font` renames each family to a hash (`'__Michroma_1a2b3c'`), and the ported panel names its
+faces literally in SVG attributes (`fontFamily="'Michroma', …"`), as the prototype did. Fontsource declares the real
+names, self-hosted from the bundle: no third-party request, no CSP change. A panel also prints in Archivo Narrow and in
+Barlow's 500, which no page text uses: `app/(panel)/layout.tsx` and `components/app/marketing/faces.ts` import those.
 
 ## The palette
 
@@ -114,9 +134,8 @@ file re-exports a module in `components/app/marketing/`. The first three replace
 have a divergence row; Pricing and Apps (`f-prelaunch-site` t-398) are new files. The words are
 [`planning/site-copy.md`](./planning/site-copy.md)'s.
 
-- **Type.** The pages sit in Sunrise's `(public)` layout, so each imports `faces.ts` itself, as
-  Explore does: the Fontsource faces, `panel-frame.css` (`kys-frame`) and `synth.css`
-  (`kys-display`, `kys-label`).
+- **Type.** The faces and type classes are the site's. Each page imports `faces.ts` for the synth stylesheet and the
+  faces a drawn panel prints.
 - **Home reads the catalogue** (`listSynths`): the play link and the picture are the first listed
   synth, and the synth list is every listed one. Nothing on the page counts anything.
 - **The picture** is that synth's panel at its starting values, in its catalogue design, drawn on

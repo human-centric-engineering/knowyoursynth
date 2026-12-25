@@ -36,15 +36,16 @@ import { BRAND } from '@/lib/brand';
  *
  * FORK (Know Your Synth): the knob mark beside the name (t-395). This adds a
  * wrapper element, so the "bare string" note above no longer holds: the name
- * sits in its own truncating span, which keeps the header's ellipsis. The name
- * stays text, so the link's accessible name is unchanged and the mark is
+ * sits in its own truncating span, which keeps the header's ellipsis. It is set
+ * in the wordmark's face and capitals by CSS (`components/app/shell/type.css`),
+ * and stays text, so the link's accessible name is unchanged and the mark is
  * decorative.
  */
 export function BrandMark(): React.ReactNode {
   return (
     <span className="inline-flex max-w-full min-w-0 items-center gap-2 align-middle">
       <KnobMark className="h-[1.6em] w-[1.6em] shrink-0" />
-      <span className="min-w-0 truncate">{BRAND.name}</span>
+      <span className="kys-wordmark kys-brand-name min-w-0 truncate">{BRAND.name}</span>
     </span>
   );
 }

@@ -54,7 +54,7 @@ export function HeroPanel({ name, panel }: { name: string; panel: DrawnPanel }) 
         style={{ aspectRatio: `${panel.width} / ${panel.height}` }}
         dangerouslySetInnerHTML={{ __html: panel.svg }}
       />
-      <figcaption className="kys-label mt-2 text-[11px] text-(--kys-muted)">
+      <figcaption className="kys-label mt-2 text-(--kys-muted)">
         The {name} panel, as the app draws it
       </figcaption>
     </figure>

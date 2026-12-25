@@ -228,7 +228,7 @@ export function InstrumentAbout({
             {instrument.maker} {instrument.name}
           </h2>
           <span className="text-sm text-(--kys-muted)">{instrument.year}</span>
-          <span className="kys-label rounded border border-(--kys-line) px-1.5 text-[11px] text-(--kys-faint)">
+          <span className="kys-label rounded border border-(--kys-line) px-1.5 text-(--kys-faint)">
             {instrument.kind}
           </span>
         </div>

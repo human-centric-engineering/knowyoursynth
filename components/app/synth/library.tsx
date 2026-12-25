@@ -199,7 +199,7 @@ export function Library({
                   {p.tags.slice(0, 3).map((t) => (
                     <span
                       key={t}
-                      className="rounded bg-(--kys-ground) px-1.5 py-0.5 font-mono text-[10px] tracking-wide text-(--kys-faint) uppercase"
+                      className="rounded bg-(--kys-ground) px-1.5 py-0.5 font-mono text-[12px] tracking-wide text-(--kys-faint) uppercase"
                     >
                       {t}
                     </span>
@@ -207,7 +207,7 @@ export function Library({
                 </span>
                 {mark && p.steps.length > 0 && (
                   <span
-                    className={`mt-1.5 block font-mono text-[11px] ${mark.completed ? 'text-(--kys-good)' : 'text-(--kys-muted)'}`}
+                    className={`mt-1.5 block font-mono text-[12px] ${mark.completed ? 'text-(--kys-good)' : 'text-(--kys-muted)'}`}
                   >
                     {mark.completed ? '✓ ' : ''}
                     {markText(mark, p.steps.length)}
@@ -248,7 +248,7 @@ export function Library({
                       <span className="mt-0.5 block text-[13px] leading-snug text-(--kys-muted)">
                         {p.ref}
                       </span>
-                      <span className="mt-1.5 block font-mono text-[11px] text-(--kys-faint)">
+                      <span className="mt-1.5 block font-mono text-[12px] text-(--kys-faint)">
                         Made on the {fromName}
                       </span>
                     </button>

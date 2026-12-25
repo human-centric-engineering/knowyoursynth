@@ -25,7 +25,7 @@ export function SoundDesignIntroIndex() {
           <p className="kys-label" style={{ color: 'var(--kys-muted)', margin: 0 }}>
             Lessons
           </p>
-          <h1 className="kys-display" style={{ marginTop: 6 }}>
+          <h1 className="kys-page-title" style={{ marginTop: 6 }}>
             Sound Design Intro
           </h1>
           <p className="lede">
@@ -39,7 +39,7 @@ export function SoundDesignIntroIndex() {
                   <span className="kys-label" style={{ color: 'var(--kys-muted)' }}>
                     {l.parts.length} parts
                   </span>
-                  <h2 className="kys-display">{l.title}</h2>
+                  <h2 className="kys-title">{l.title}</h2>
                   <p>{l.about}</p>
                 </Link>
                 <ol className="lesson-parts">

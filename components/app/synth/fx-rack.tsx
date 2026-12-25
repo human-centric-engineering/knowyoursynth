@@ -93,7 +93,7 @@ function Slider({
   return (
     <div className={`flex flex-col gap-0.5 ${disabled ? 'opacity-55' : ''}`}>
       <span className="flex items-baseline justify-between gap-2 text-xs">
-        <label htmlFor={id} className="kys-label text-[11px] text-(--kys-muted)">
+        <label htmlFor={id} className="kys-label text-(--kys-muted)">
           {label}
         </label>
         <span className="font-mono text-(--kys-muted)">{format(value)}</span>
@@ -211,13 +211,13 @@ export function FxRack({
                 className={`rounded-lg border p-3 ${live ? 'border-(--kys-accent)/60 bg-(--kys-raised)' : 'border-(--kys-line) bg-(--kys-ground)'}`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="kys-display text-[13px]">{u.name}</span>
+                  <span className="kys-name text-[13px]">{u.name}</span>
                   <button
                     type="button"
                     aria-pressed={s.on}
                     aria-label={`${u.name} effect`}
                     onClick={() => setUnit(u.id, { on: !s.on })}
-                    className={`kys-label rounded px-2 py-0.5 text-[11px] ${s.on ? 'bg-(--kys-accent) text-(--kys-accent-ink)' : 'border border-(--kys-line) text-(--kys-muted) hover:text-(--kys-text)'}`}
+                    className={`kys-label rounded px-2 py-0.5 ${s.on ? 'bg-(--kys-accent) text-(--kys-accent-ink)' : 'border border-(--kys-line) text-(--kys-muted) hover:text-(--kys-text)'}`}
                   >
                     {s.on ? 'On' : 'Off'}
                   </button>

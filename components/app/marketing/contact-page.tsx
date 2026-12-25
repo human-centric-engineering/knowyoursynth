@@ -39,7 +39,7 @@ export default function ContactPage() {
     <div className="kys-frame mx-auto w-full max-w-[1040px] px-4 py-12 text-(--kys-text) sm:px-6 md:py-16">
       <header className="max-w-[42rem]">
         <p className="kys-label text-(--kys-muted)">Contact</p>
-        <h1 className="kys-display mt-1 text-[28px] leading-tight sm:text-[32px]">Get in touch</h1>
+        <h1 className="kys-page-title mt-1">Get in touch</h1>
         <div className="mt-4 space-y-3 text-[16px] leading-relaxed text-(--kys-muted)">
           <p>
             Found a control that doesn&apos;t do what it does on the hardware, a wrong fact in the

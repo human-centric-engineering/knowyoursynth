@@ -127,7 +127,8 @@ Before a sync, intersect that list with `git diff --diff-filter=A --name-only <b
 These are fork-owned scaffolds, filled. They merge cleanly, and their `SEAM_DEFAULTS` pins are
 row 9.
 
-- `components/brand/brand-mark.tsx` (the knob mark beside the name, t-395), `components/brand/auth-brand.tsx`
+- `app/brand-root.ts` (imports the app's faces and type classes, t-451; no `next/font` class),
+  `app/brand-theme.css` (the palette), `components/brand/brand-mark.tsx` (the knob mark beside the name, t-395), `components/brand/auth-brand.tsx`
   (`AuthBrand` only: the knob over the name above the sign-in forms, t-395), `lib/app/brand.ts`, `lib/app/ci.ts`, `lib/app/reserved-tiers.ts`, `lib/app/protected-nav.ts`,
   `lib/app/public-nav.ts` (the header list, with Explore, Pricing and Apps, and the footer's link list with Pricing and Apps, t-398; not the legal list), `lib/app/auth-landing.ts` (the label
   only), `lib/app/data-export.ts` (synth suggestions exported; the catalogue and databank tables

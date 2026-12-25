@@ -77,10 +77,7 @@ export function Lineage({ synth, lineage: l, sounds, open, onClose, onSelect }: 
               <p className="kys-label text-(--kys-muted)">
                 Lineage · {synth.maker} {synth.name}
               </p>
-              <h2
-                id="lineage-h"
-                className="kys-display mt-1 text-[19px] leading-tight text-balance"
-              >
+              <h2 id="lineage-h" className="kys-title mt-1">
                 {l.title}
               </h2>
             </div>

@@ -95,7 +95,7 @@ function WaitlistDialog({
     >
       <div className="flex flex-col gap-2 p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
-          <h2 id={headingId} className="kys-display text-[19px] leading-tight">
+          <h2 id={headingId} className="kys-title">
             Join the waitlist
           </h2>
           <button

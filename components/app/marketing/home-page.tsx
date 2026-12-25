@@ -239,7 +239,7 @@ const previewQuestions = (
 
 function SectionHeading({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="kys-display scroll-mt-20 text-[22px] leading-tight sm:text-[26px]">
+    <h2 id={id} className="kys-section-title scroll-mt-20">
       {children}
     </h2>
   );
@@ -384,9 +384,7 @@ async function TryMeHomePage({ chosen }: { chosen?: string }) {
           initialSynth={chosen}
           intro={
             <>
-              <h1 className="kys-display text-[30px] leading-tight sm:text-[38px]">
-                Get to know your synth.
-              </h1>
+              <h1 className="kys-page-title">Get to know your synth.</h1>
               <p className="mt-5 max-w-[34rem] text-[17px] leading-relaxed text-(--kys-muted)">
                 Pick a synth, load one of its patches and play it in your browser. Point at any
                 control to find out what it does.
@@ -451,9 +449,7 @@ export default async function HomePage({
     <div className="kys-frame text-(--kys-text)">
       <section className="mx-auto grid w-full max-w-[1120px] grid-cols-[minmax(0,1fr)] gap-10 px-4 pt-12 pb-14 sm:px-6 md:pt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
         <div>
-          <h1 className="kys-display text-[30px] leading-tight sm:text-[38px]">
-            Get to know your synth.
-          </h1>
+          <h1 className="kys-page-title">Get to know your synth.</h1>
           <p className="mt-5 max-w-[34rem] text-[17px] leading-relaxed text-(--kys-muted)">
             Play the panel in your browser. Point at any control to find out what it does. Then
             build the patches one step at a time, until you could make them on the hardware without

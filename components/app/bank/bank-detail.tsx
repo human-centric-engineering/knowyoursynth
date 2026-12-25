@@ -136,7 +136,7 @@ function Head({ over, name, line }: { over?: string; name: string; line?: string
   return (
     <>
       {over && <p className="kys-label text-(--kys-muted)">{over}</p>}
-      <h2 className="kys-display mt-1 text-[22px] leading-tight text-balance">{name}</h2>
+      <h2 className="kys-section-title mt-1">{name}</h2>
       {line && <p className="mt-2 max-w-[70ch] text-[16px] leading-relaxed">{line}</p>}
     </>
   );

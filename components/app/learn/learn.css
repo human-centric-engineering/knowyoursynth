@@ -1,6 +1,6 @@
 /*
  * The Sound Design Intro lesson's look (`f-learn` t-375), from the approved mock-up: the app's studio palette
- * (`--kys-*`), one colour per stage of the voice, Michroma headings (`kys-display`), Barlow labels (`kys-label`).
+ * (`--kys-*`), one colour per stage of the voice, headings and labels from `components/app/shell/type.css`.
  * Scoped to `.kys-learn`, so nothing here reaches another page.
  *
  * The stage colours are the palette's module colours, in both themes.
@@ -29,7 +29,7 @@
   outline-offset: 2px;
 }
 .kys-learn .mono {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--kys-face-value);
   font-size: 13px;
 }
 .kys-learn .band {
@@ -176,7 +176,7 @@
 .kys-learn .st.last::after {
   display: none;
 }
-.kys-learn .st .kys-display {
+.kys-learn .st .kys-title {
   font-size: 16px;
 }
 .kys-learn .st svg {
@@ -223,12 +223,12 @@
   place-items: center;
   background: var(--c);
   color: #111;
-  font-family: 'Michroma', sans-serif;
+  font-family: var(--kys-face-heading);
   font-size: 13px;
   flex: none;
 }
 .kys-learn .step .n.small {
-  font-size: 10px;
+  font-size: 12px;
 }
 .kys-learn .say {
   font-size: 17px;
@@ -328,7 +328,7 @@
   color: var(--kys-muted);
 }
 .kys-learn .row output {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--kys-face-value);
   font-size: 13px;
   text-align: right;
   white-space: nowrap;
@@ -558,7 +558,7 @@
   white-space: nowrap;
 }
 .kys-learn .gl td:nth-child(2) {
-  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-family: var(--kys-face-heading);
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -673,7 +673,7 @@
   padding: 2px 0;
 }
 .kys-learn .rc li b {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--kys-face-value);
   font-weight: 400;
 }
 .kys-learn .rc .acts {
@@ -776,8 +776,8 @@
   border-color: var(--kys-guide-text);
 }
 .kys-learn .parts b {
-  font-family: Michroma, sans-serif;
-  font-weight: 400;
+  font-family: var(--kys-face-heading);
+  font-weight: 600;
   font-size: 15px;
 }
 .kys-learn .parts span:last-child {

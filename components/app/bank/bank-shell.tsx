@@ -111,7 +111,7 @@ export function BankShell({ lists, children }: BankShellProps) {
     <div className="kys-bank mx-auto flex w-full max-w-[1280px] flex-col px-4 text-(--kys-text) sm:px-6">
       <header className="border-b border-(--kys-line) pt-6">
         <p className="kys-label text-(--kys-muted)">Databank</p>
-        <h1 className="kys-display mt-1 text-[19px] leading-tight text-balance">
+        <h1 className="kys-section-title mt-1">
           Synth artists, their records, and the people who built the instruments
         </h1>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">

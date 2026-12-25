@@ -1,5 +1,3 @@
-import '@fontsource/barlow-semi-condensed/latin-600.css';
-import '@fontsource/michroma/latin-400.css';
 import '@/components/app/synth/synth.css';
 
 import type { Metadata } from 'next';

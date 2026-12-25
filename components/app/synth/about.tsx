@@ -28,7 +28,7 @@ export function About({ synth, open, onClose }: AboutProps) {
             <p className="kys-label text-(--kys-muted)">
               {synth.maker} {synth.name}
             </p>
-            <h2 id="about-h" className="kys-display mt-1 text-[19px] leading-tight">
+            <h2 id="about-h" className="kys-title mt-1">
               About this {synth.name}
             </h2>
           </div>

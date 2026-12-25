@@ -73,7 +73,7 @@ function Segments<V extends string>({
             type="button"
             aria-pressed={value === o}
             onClick={() => onPick(o)}
-            className={`kys-label rounded-md border px-2 py-1 text-[11px] ${value === o ? 'border-(--kys-guide-rim) bg-(--kys-guide) text-(--kys-guide-ink)' : 'border-(--kys-line) text-(--kys-muted) hover:border-(--kys-muted)'}`}
+            className={`kys-label rounded-md border px-2 py-1 ${value === o ? 'border-(--kys-guide-rim) bg-(--kys-guide) text-(--kys-guide-ink)' : 'border-(--kys-line) text-(--kys-muted) hover:border-(--kys-muted)'}`}
           >
             {labels[o]}
           </button>
@@ -130,7 +130,7 @@ export function PickerAdvanced({
               type="button"
               aria-pressed={choices.kinds.includes(k)}
               onClick={() => flipKind(k)}
-              className={`kys-label rounded-full border px-2 py-0.5 text-[11px] ${choices.kinds.includes(k) ? 'border-(--kys-text) bg-(--kys-text) text-(--kys-raised)' : 'border-(--kys-line) text-(--kys-muted) hover:border-(--kys-muted)'}`}
+              className={`kys-label rounded-full border px-2 py-0.5 ${choices.kinds.includes(k) ? 'border-(--kys-text) bg-(--kys-text) text-(--kys-raised)' : 'border-(--kys-line) text-(--kys-muted) hover:border-(--kys-muted)'}`}
             >
               {k}
             </button>
@@ -155,7 +155,7 @@ export function PickerAdvanced({
           type="button"
           onClick={onReset}
           disabled={!changed}
-          className="kys-label text-[11px] text-(--kys-guide-text) disabled:text-(--kys-faint)"
+          className="kys-label text-(--kys-guide-text) disabled:text-(--kys-faint)"
         >
           Reset to the site’s settings
         </button>

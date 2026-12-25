@@ -34,7 +34,7 @@ export function Limits({ synth, limits, open, onClose }: LimitsProps) {
               <p className="kys-label text-(--kys-muted)">
                 {synth.maker} {synth.name}
               </p>
-              <h2 id="limits-h" className="kys-display mt-1 text-[19px] leading-tight">
+              <h2 id="limits-h" className="kys-title mt-1">
                 What is not modelled
               </h2>
             </div>

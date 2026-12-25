@@ -1,0 +1,91 @@
+/* The app's type: which face does which job, and the four sizes of heading and label.
+ *
+ * Loaded once for the whole site from `app/brand-root.ts`, so a page needs no import of its own to use these. A
+ * browser fetches a face only when a page sets text in it. The faces come from Fontsource under their real names,
+ * because the panel's SVG asks for them by name (`.context/app/frame.md`, "The faces").
+ *
+ * Unlayered, so a class here beats a Tailwind utility on the same element: a heading's size belongs to its class.
+ */
+
+:root {
+  /* Sentences, buttons, fields. */
+  --kys-face-text: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  /* Headings and labels, by width: 118 for titles, 108 for a module's, 94 for a label. */
+  --kys-face-heading: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  /* The wordmark, a synth's name, and the names printed on a strip. */
+  --kys-face-mark: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
+  /* What is printed on a faceplate and its rails. */
+  --kys-face-print: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
+  /* Values, tempo and note names, so figures hold still while they change. */
+  --kys-face-value: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+[data-surface='consumer'] {
+  --font-sans: var(--kys-face-text);
+  --font-mono: var(--kys-face-value);
+}
+
+/* The synth page's frame sets its text in the site's face whatever the surface. */
+.kys-frame {
+  font-family: var(--kys-face-text);
+}
+
+/* The page's own title: 44 on 47. */
+.kys-page-title,
+.kys-section-title {
+  font-family: var(--kys-face-heading);
+  font-stretch: 118%;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.07;
+  text-wrap: balance;
+}
+.kys-page-title {
+  font-size: clamp(32px, 14px + 2.4vw, 44px);
+}
+/* A section of a page: 28 on 30. */
+.kys-section-title {
+  font-size: clamp(23px, 18px + 0.9vw, 28px);
+}
+/* A drawer, a card, a module: 18 on 23. */
+.kys-title {
+  font-family: var(--kys-face-heading);
+  font-stretch: 108%;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.006em;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+/* The name of a control or a group: 12 on 14, in capitals. */
+.kys-label {
+  font-family: var(--kys-face-heading);
+  font-stretch: 94%;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+/* A synth's name, and a strip's. The size is the place's. */
+.kys-name,
+.kys-wordmark {
+  font-family: var(--kys-face-mark);
+  font-weight: 400;
+}
+.kys-wordmark {
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* Beside the knob, in a header's link: sized off the link's text, because Michroma is a wide face. */
+.kys-brand-name {
+  font-size: 0.78em;
+}
+/* A phone's header has the menu, the theme and the account beside it: small letters fit there and capitals do not. */
+@media (max-width: 639px) {
+  .kys-brand-name {
+    font-size: 0.66em;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}

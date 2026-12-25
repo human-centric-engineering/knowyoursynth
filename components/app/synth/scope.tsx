@@ -958,7 +958,7 @@ function Help({ label, open, onClick }: { label: string; open: boolean; onClick:
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] leading-none font-semibold ${open ? 'border-(--kys-guide-rim) bg-(--kys-guide) text-(--kys-guide-ink)' : 'border-(--kys-line) bg-(--kys-surface) text-(--kys-faint) hover:text-(--kys-text)'}`}
+      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[12px] leading-none font-semibold ${open ? 'border-(--kys-guide-rim) bg-(--kys-guide) text-(--kys-guide-ink)' : 'border-(--kys-line) bg-(--kys-surface) text-(--kys-faint) hover:text-(--kys-text)'}`}
     >
       ?
     </button>
@@ -1039,7 +1039,7 @@ function Chip({ entry, onFind }: { entry: StoryEntry; onFind: (e: StoryEntry) =>
         style={{ background: moduleOf(entry.module).tone }}
       />
       {entry.name}
-      <span className="font-mono text-[11px] text-(--kys-faint)">{entry.value}</span>
+      <span className="font-mono text-[12px] text-(--kys-faint)">{entry.value}</span>
     </button>
   );
 }
@@ -1162,7 +1162,7 @@ export function ScopeDialog({
                   Oscilloscope · {def.maker} {def.name}
                 </p>
                 <div className="mt-0.5 flex items-center gap-2">
-                  <h2 id="scope-h" className="kys-display text-[17px] leading-tight">
+                  <h2 id="scope-h" className="kys-title">
                     The wave this patch is making
                   </h2>
                   <Help
