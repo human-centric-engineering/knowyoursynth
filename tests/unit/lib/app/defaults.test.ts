@@ -413,7 +413,7 @@ const SEAM_DEFAULTS: SeamDefault[] = [
     // still fails. The legal list stays null.
     assert: () => {
       expect(publicNavItems?.map(({ href, label }) => ({ href, label }))).toEqual([
-        { href: '/', label: 'Home' },
+        { href: '/synths', label: 'Synths' },
         { href: '/explore', label: 'Explore' },
         { href: '/sound-design-intro', label: 'Sound Design Intro' },
         { href: '/pricing', label: 'Pricing' },
@@ -434,12 +434,13 @@ const SEAM_DEFAULTS: SeamDefault[] = [
   {
     seam: 'lib/app/protected-nav.ts',
     risk: 'a stray non-null list would silently REPLACE the authenticated nav',
-    // Know Your Synth fills this seam: pinned to its six links, so a stray change still fails.
+    // Know Your Synth fills this seam: pinned to its links, so a stray change still fails.
     assert: () =>
       expect(
         protectedNavItems?.map(({ href, label, adminOnly }) => ({ href, label, adminOnly }))
       ).toEqual([
         { href: '/dashboard', label: 'My synths', adminOnly: undefined },
+        { href: '/synths', label: 'Synths', adminOnly: undefined },
         { href: '/explore', label: 'Explore', adminOnly: undefined },
         { href: '/sound-design-intro', label: 'Sound Design Intro', adminOnly: undefined },
         { href: '/profile', label: 'Profile', adminOnly: undefined },

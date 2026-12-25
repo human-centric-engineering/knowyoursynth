@@ -10,7 +10,7 @@ app/(panel)/
 ├── layout.tsx            the faces, the frame, maintenance mode
 ├── error.tsx             inside the frame, so the header stays
 └── synths/
-    ├── page.tsx          reopens the last synth opened (see synth-page.md)
+    ├── page.tsx          every synth, to choose one from (see synth-picker.md)
     └── [id]/page.tsx     the synth page (synth-page.md)
 ```
 
@@ -171,17 +171,17 @@ A plain card is Sunrise's `Card`, or the class `kys-box`. `kys-card` is the card
 
 ## The nav seams
 
-- `lib/app/protected-nav.ts`: Sunrise's four links, with `/dashboard` called **My synths**.
+- `lib/app/protected-nav.ts`: Sunrise's four links, with `/dashboard` called **My synths**, and **Synths**, Explore
+  and Sound Design Intro after it.
 - `lib/app/auth-landing.ts`: the label only. The landing stays `/dashboard`.
-- `lib/app/public-nav.ts`: the header list only (Home, Explore, About, Contact). The footer lists
-  stay `null`: their defaults are what the site has today, and a filled copy of a default stops
-  tracking upstream.
+- `lib/app/public-nav.ts`: the header list, which starts with **Synths** (`/synths`, `f-choose-a-synth` t-465) and has no
+  Home, since the wordmark leads there; and the footer's list of links. The legal list stays `null`: a filled copy of a
+  default stops tracking upstream. The player's menu lists the same links.
 - `lib/app/footer.ts`: the not-affiliated notice, verbatim and with no year (`f-front-door` t-63,
   `planning/site-copy.md` §4). The public, protected and panel footers all read it through
   `resolveFooterCopyright`. About carries the notice in full.
 
-**A nav link joins when its route exists.** `/synths`, `/bank` and `/explore` (plan §4, route
-map) are added by the features that build them. A link to a 404 is worse than none.
+**A nav link joins when its route exists.** `/bank` (plan §4, route map) has none yet. A link to a 404 is worse than none.
 
 ## The marketing pages
 

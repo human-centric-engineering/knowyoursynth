@@ -1,6 +1,7 @@
 /**
- * What the synth picker lists (`f-synth-picker` t-328): every synth that plays, and every member of a synth family
- * nobody has modelled, each a row of its own, grouped under its maker's brand. Pure: the picker and its tests share it.
+ * What the synth picker and the page at `/synths` list (`f-synth-picker` t-328, `f-choose-a-synth` t-464): every synth
+ * that plays, and every member of a synth family nobody has modelled, each a row of its own, grouped under its maker's
+ * brand. Pure: the player's list, the page's read (`read.ts`) and their tests share it.
  *
  * - **Name and maker lead.** A row is the synth's name and maker, then its year, kind, whether it plays and its
  *   description, so a synth is found by its own name: the EDGE as the EDGE, not inside a "DFAM" entry.
@@ -98,7 +99,10 @@ export interface PickerGroup {
   rows: PickerListRow[];
 }
 
-const byName = (a: PickerRow, b: PickerRow) =>
+/** What a row is put in order by. */
+export type Orderable = Pick<PickerRow, 'key' | 'name' | 'maker' | 'year'>;
+
+const byName = (a: Orderable, b: Orderable) =>
   a.name.localeCompare(b.name, 'en', { numeric: true, sensitivity: 'base' }) ||
   a.maker.localeCompare(b.maker, 'en', { sensitivity: 'base' }) ||
   a.key.localeCompare(b.key);
@@ -223,24 +227,25 @@ export function pickerRows(
 }
 
 /**
- * Whether a row matches the box: by its name, maker, brand or family, or by its maker or brand and name together, or
- * its full databank name, so "arp 2600" finds the ARP 2600 the row calls "2600" under ARP Instruments.
+ * What the box finds a row by, in small letters: its name, maker, brand or family, its maker or brand and name together,
+ * and its full databank name, so "arp 2600" finds the ARP 2600 the row calls "2600" under ARP Instruments.
  */
-function matches(row: PickerRow, q: string): boolean {
+export function rowWords(row: PickerRow): string[] {
   const brand = makerGroup(row.maker);
-  return [
-    row.name,
-    row.maker,
-    brand,
-    row.family?.family.name ?? '',
+  // Its maker, brand and name on their own are each inside one of these.
+  const words = [
     `${row.maker} ${row.name}`,
     `${brand} ${row.name}`,
+    row.family?.family.name ?? '',
     row.family?.member.instrument.name ?? '',
-  ].some((s) => s.toLowerCase().includes(q));
+  ];
+  return [...new Set(words.filter(Boolean).map((w) => w.toLowerCase()))];
 }
 
+const matches = (row: PickerRow, q: string): boolean => rowWords(row).some((w) => w.includes(q));
+
 /** A row's year, or null when the databank gives none ("", or no four-digit year in it). */
-const year = (row: PickerRow): number | null => {
+const year = (row: Orderable): number | null => {
   // The first four digits, so "c. 1975" and "1975–78" read as 1975.
   const m = /\d{4}/.exec(row.year);
   return m ? Number(m[0]) : null;
@@ -249,7 +254,7 @@ const year = (row: PickerRow): number | null => {
 /** By year, oldest first (`dir` 1) or newest (-1); a row with no year after every dated one, either way. */
 const byYear =
   (dir: 1 | -1) =>
-  (a: PickerRow, b: PickerRow): number => {
+  (a: Orderable, b: Orderable): number => {
     const [x, y] = [year(a), year(b)];
     if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;
     return dir * (x - y);
@@ -258,7 +263,7 @@ const oldestFirst = byYear(1);
 const newestFirst = byYear(-1);
 
 /** The order rows are listed in: by name, or by year (newest or oldest first) and then by name. */
-function sorter(order: PickerOrder): (a: PickerRow, b: PickerRow) => number {
+export function sorter(order: PickerOrder): (a: Orderable, b: Orderable) => number {
   if (order === 'new') return (a, b) => newestFirst(a, b) || byName(a, b);
   if (order === 'old') return (a, b) => oldestFirst(a, b) || byName(a, b);
   return byName;

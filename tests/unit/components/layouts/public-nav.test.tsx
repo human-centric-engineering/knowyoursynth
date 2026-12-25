@@ -45,14 +45,17 @@ afterEach(() => {
 describe('PublicNav', () => {
   it('renders the platform default links when no override is set', async () => {
     vi.resetModules();
+    // FORK (Know Your Synth): pinned to our list per the FORK NOTE above; Synths stands where Home did.
+    vi.mocked(usePathname).mockReturnValue('/synths');
     const { PublicNav } = await import('@/components/layouts/public-nav');
     render(React.createElement(PublicNav));
 
-    expect(screen.getByRole('link', { name: /home/i })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: /synths/i })).toHaveAttribute('href', '/synths');
+    expect(screen.queryByRole('link', { name: /home/i })).toBeNull();
     expect(screen.getByRole('link', { name: /about/i })).toHaveAttribute('href', '/about');
     expect(screen.getByRole('link', { name: /contact/i })).toHaveAttribute('href', '/contact');
-    // Home is the active page (pathname '/').
-    expect(screen.getByRole('link', { name: /home/i })).toHaveAttribute('aria-current', 'page');
+    // Synths is the active page.
+    expect(screen.getByRole('link', { name: /synths/i })).toHaveAttribute('aria-current', 'page');
   });
 
   it('replaces the default wholesale with a non-null override list', async () => {

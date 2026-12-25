@@ -190,8 +190,10 @@ developer work. The rules, tested in `tests/unit/lib/app/catalogue/upload.test.t
   `siblingSounds` are that family's other members' sounds, carried onto it
   ([`synth-families.md`](./synth-families.md)).
 - `GET /api/v1/synths/families`: every family with its members, modelled and unmodelled.
+- `GET /api/v1/synths/list`: the page at `/synths` in one answer: a card for every synth with what the caller owns and
+  wants marked, and how the site lists them ([`synth-picker.md`](./synth-picker.md#the-page)).
 
-All three are public, inherit the section rate limit, and carry an ETag.
+All four are public, inherit the section rate limit, and carry an ETag.
 
 - `GET /api/v1/synths/sounds/search?q=&category=&level=&synth=&near=&limit=`: library patches that match what someone
   asks for, best first, each with why (`lib/app/catalogue/search.ts`, t-440). At least one of the first four. `near` is the

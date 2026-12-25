@@ -226,7 +226,7 @@ describe('SynthPicker rows for a family (f-synth-picker t-328)', () => {
       expect.stringContaining('TB-303'),
     ]);
     expect(row('Unmodelled').textContent).toContain('Not modelled');
-    expect(row('Unmodelled').textContent).toContain('1997 · mono');
+    expect(row('Unmodelled').textContent).toContain('Nobody, 1997 · Mono');
   });
 
   it("shows a playable row's panel thumbnail, and a blank in its place for an unmodelled one", () => {
@@ -235,7 +235,7 @@ describe('SynthPicker rows for a family (f-synth-picker t-328)', () => {
       '/synths/td-3/thumbnail.png'
     );
     expect(row('Unmodelled').querySelector('img')).toBeNull();
-    expect(row('Unmodelled').textContent).toContain('No panel');
+    expect(row('Unmodelled').querySelector('[data-kind=blank]')).not.toBeNull();
   });
 
   it('marks only the member open as selected', () => {
@@ -305,7 +305,26 @@ describe('SynthPicker rows for a family (f-synth-picker t-328)', () => {
     if (!img) throw new Error('no thumbnail');
     fireEvent.error(img);
     expect(row('TD-3').querySelector('img')).toBeNull();
-    expect(row('TD-3').textContent).toContain('No panel');
+    expect(row('TD-3').querySelector('[data-kind=blank]')).not.toBeNull();
+  });
+
+  it('has the page with every synth at its foot, outside the list, one Tab from any row', () => {
+    open('model-d');
+    const every = screen.getByRole('link', { name: 'See every synth' });
+    expect(every).toHaveAttribute('href', '/synths');
+    expect(screen.getByRole('listbox')).not.toContainElement(every);
+    row('Model D').focus();
+    fireEvent.keyDown(row('Model D'), { key: 'Tab' });
+    expect(every).toHaveFocus();
+  });
+
+  it('keeps that link when nothing matches the search', () => {
+    open('model-d');
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Find a synth' }), {
+      target: { value: 'zzz' },
+    });
+    expect(screen.queryByRole('option')).toBeNull();
+    expect(screen.getByRole('link', { name: 'See every synth' })).toBeInTheDocument();
   });
 
   it('finds a member by its maker, and opens that member', () => {
@@ -626,8 +645,7 @@ describe('SynthPicker with every synth ever made (f-synth-picker t-330)', () => 
     open();
     await screen.findByText('Minimoog Model D');
     const dialog = screen.getByRole('dialog');
-    const options = within(dialog).getAllByRole('option');
-    const last = options[options.length - 1];
+    const last = within(dialog).getByRole('link', { name: 'See every synth' });
     last.focus();
     fireEvent.keyDown(document, { key: 'Tab' });
     expect(document.activeElement).toBe(within(dialog).getByRole('searchbox'));

@@ -59,9 +59,12 @@ export function synthAboutHref(instrumentId: string): string {
   return `/synths/about/${encodeURIComponent(instrumentId)}`;
 }
 
-/** A synth's panel as a small picture, for its row in the synth picker (`f-synth-picker` t-328). */
-export function synthThumbnailHref(id: string): string {
-  return `/synths/${encodeURIComponent(id)}/thumbnail.png`;
+/**
+ * A synth's panel as a small picture: for its row in the synth picker (`f-synth-picker` t-328), or for its card at
+ * `/synths` (`card`, `f-choose-a-synth` t-464).
+ */
+export function synthThumbnailHref(id: string, size: 'row' | 'card' = 'row'): string {
+  return `/synths/${encodeURIComponent(id)}/thumbnail.png${size === 'card' ? '?size=card' : ''}`;
 }
 
 /**

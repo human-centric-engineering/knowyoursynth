@@ -8,21 +8,24 @@ as the EDGE, not inside a "DFAM" entry.
 This page is the binding design. The owner chose it from a clickable mockup with real catalogue and databank rows
 (https://claude.ai/artifact/JrUXrbsQ2UF3qvHfxD5nZi); the rulings are in the feature's journal (2026-11-27).
 
-| What                             | Where                                                                    |
-| -------------------------------- | ------------------------------------------------------------------------ |
-| The list, which opens            | `components/app/synth/picker-entries.ts` (`pickerGroups`, `familyOpens`) |
-| The dropdown and its rows        | `components/app/synth/synth-picker.tsx`                                  |
-| Brands, names without the maker  | `lib/app/catalogue/makers.ts` (`makerGroup`, `nameWithoutMaker`)         |
-| A synth's kind                   | `kind` on `CatalogueSynth` and `FamilyInstrumentRef`, from the databank  |
-| Thumbnails                       | `/synths/<id>/thumbnail.png` (`app/(panel)/synths/[id]/thumbnail.png/`)  |
-| Drawing them                     | `components/app/sharing/panel-thumbnail.ts`, queue in `drawing.ts`       |
-| What the page does with a choice | `pickSynth`, `pickMember` in `components/app/synth/synth-page.tsx`       |
+| What                             | Where                                                                   |
+| -------------------------------- | ----------------------------------------------------------------------- |
+| The list, which opens            | `lib/app/picker/entries.ts` (`pickerGroups`, `familyOpens`)             |
+| The dropdown and its rows        | `components/app/synth/synth-picker.tsx`                                 |
+| Brands, names without the maker  | `lib/app/catalogue/makers.ts` (`makerGroup`, `nameWithoutMaker`)        |
+| A synth's kind                   | `kind` on `CatalogueSynth` and `FamilyInstrumentRef`, from the databank |
+| The page at `/synths`            | `lib/app/picker/read.ts`, `list.ts`; `components/app/choose/`           |
+| Thumbnails                       | `/synths/<id>/thumbnail.png` (`app/(panel)/synths/[id]/thumbnail.png/`) |
+| Drawing them                     | `components/app/sharing/panel-thumbnail.ts`, queue in `drawing.ts`      |
+| What the page does with a choice | `pickSynth`, `pickMember` in `components/app/synth/synth-page.tsx`      |
 
 ## A row
 
-Name and maker first, then the year and kind (`mono`, `poly`, `module`…), a **Plays** or **Not modelled** mark, and one
-line of description, cut at two lines: a synth's heritage, or what an unmodelled member changed from the rest of its
-family. A synth that plays has a thumbnail of its panel to the left; an unmodelled member has an empty box saying so.
+The panel on the bench, then the name, the maker, year and kind (`Behringer, 2018 · Mono`), and one line of description, cut
+at two lines: a synth's heritage, or what an unmodelled member changed from the rest of its family. At the end of the name's
+line, **Plays** beside a lit lamp, **Coming soon** as a tag, or **Not modelled** beside an unlit one (board `Lists`,
+`f-choose-a-synth` t-465). An unmodelled member has an empty box in place of a panel, and so has a picture that will not
+load. The row that is open has a bar and a wash.
 
 A synth's kind is the databank's, from the first instrument it models (by id). A synth that models none has no kind,
 and its row shows the year alone. An unmodelled member's name is its databank instrument's without the maker it starts
@@ -50,12 +53,14 @@ spelling of it appears.
 The box finds a row by its name, maker, brand or family name, by its maker or brand and name together, or by its full
 databank name, so "moog" finds every Moog, "arp odyssey" finds the Odyssey Mk II and "tb-303" finds every member of
 the TB-303 family. Enter opens the first match; the arrow keys move through the rows of every group; typing
-on the list carries on in the box.
+on the list carries on in the box. Tab goes from a row past the rest of them to **See every synth**, the link to
+[the page](#the-page) at the foot of the list.
 
 ## Thumbnails
 
 `/synths/<id>/thumbnail.png` is the synth's panel as the page opens it (every control at its starting value, nothing
-patched) in its `Synth.design`, fitted to 240×100: twice the row's 92×38 slot. It is drawn by the share card's
+patched) in its `Synth.design`, fitted to 240×100, for a row; with `?size=card`, to 640×272, for a card on the page
+([below](#the-page)). Those are the only two sizes. It is drawn by the share card's
 renderer (`panelPng`) and waits in the same queue as the card (`drawing.ts`: two drawings at once between them).
 
 It is a page route, beside the share card's `opengraph-image`, not an `/api/v1` one: the picker asks for every synth's
@@ -156,3 +161,37 @@ written by hand in the migration, `ON DELETE CASCADE`, pinned by a drift probe, 
 - `GET`/`PUT`/`DELETE /api/v1/me/model-requests/:instrumentId`: `{ instrumentId, asked, count }`.
 - `GET /api/v1/admin/synths/model-requests`: each instrument anyone asked for, how many asked and when the last did,
   the most asked first. It names nobody. The admin page is `/admin/synths/catalogue/model-requests`.
+
+## The page
+
+`/synths` is every synth the app has, to choose one from (`f-choose-a-synth` t-464; boards `Picker` and `Lists`). It took
+the place of a page that reopened the last synth. Each card is the panel's picture, the synth's name, maker, year, kind
+and one line about it, and leads where its row in the player's list leads. It is reached from the foot of the player's list, from **Synths** in
+the site's menus and the player's, and from a coming-soon page.
+
+- **The same entries as the player's list.** `readSynthList` (`lib/app/picker/read.ts`) reads the catalogue, the families,
+  the site's settings and the visitor's lists for the viewer's scope, builds the rows with `pickerRows`, and cuts each to
+  what a card shows (`SynthEntry`). It takes the same few queries however many synths there are, and no card asks for
+  anything but its picture. `GET /api/v1/synths/list` serves the same function, with an ETag, for any other client.
+- **Three parts, in this order**: what plays, what is **coming soon** (a guest in the try-me preview), and what is **not
+  modelled**. For that guest the first part is headed **Play now** and its cards say **Plays now**; for anyone else it has
+  no heading. A coming-soon card leads to its teaser. One nobody has modelled has no picture, and leads to its family's
+  blank panel.
+- **The choices**, in `lib/app/picker/list.ts` as pure functions: **All / I own / I want** (signed in only), the **kind**
+  (those there are any of), a **search** (what the player's box finds by) and the **order**.
+- **They are in the address**: `?show=own&kind=poly&q=moog&sort=new`. What is left out is the page as it opens; a word it
+  does not know counts as left out. Each choice is a step Back takes away, and a search is one step however much is typed.
+  Every narrowed address names `/synths` as canonical.
+- **The site's settings apply**: what it lists (`scope` and `offerAll`), its kinds, its grouping as the order the page
+  opens in (`maker`, `lineage`, or the order itself for one list by name), its order inside a maker, and no pictures with
+  thumbnails off. With `visitorsMayChange` off there is no kind and no order to choose. A visitor's own changes to the
+  player's list are not used here: the page's choices are its address's.
+- **Carry on with** and the name of the last synth opened in this browser (`kys.synth`) stands under the heading, when the
+  visitor can play it. Its line is there from the start, so nothing moves when the page learns it.
+- **Pictures**: the first eight are asked for at once, the rest as they are scrolled to. The bench each stands on is a
+  fixed height, so nothing moves when one arrives or will not draw.
+- **Two to a row** under 700 px, where the kinds are a line pushed along with a finger.
+- A prototype hash link that lands here (`#model-d/outline`) goes on to its synth.
+
+"I own" and "I want" are the lists in Settings → Your synths, which name databank instruments: a synth is on a list when an
+instrument it models is (`listMySynths`).

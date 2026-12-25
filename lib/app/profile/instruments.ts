@@ -83,6 +83,38 @@ export async function listInstruments(userId: string): Promise<OwnedLists> {
   };
 }
 
+/** One of a user's lists, as the instruments on it and the app synths that model them. */
+export interface MySynthList {
+  instruments: string[];
+  synths: string[];
+}
+
+export interface MySynths {
+  own: MySynthList;
+  want: MySynthList;
+}
+
+/** The app synths on each of the caller's lists (`f-choose-a-synth` t-464): what `/synths` marks and filters by. */
+export async function listMySynths(userId: string): Promise<MySynths> {
+  const rows = await prisma.ownedInstrument.findMany({
+    where: { userId },
+    orderBy: LIST_ORDER,
+    select: {
+      kind: true,
+      instrumentId: true,
+      instrument: { select: { synths: { select: { synthId: true } } } },
+    },
+  });
+  const listed = (kind: OwnedKind): MySynthList => {
+    const on = rows.filter((r) => r.kind === kind);
+    return {
+      instruments: on.map((r) => r.instrumentId),
+      synths: [...new Set(on.flatMap((r) => r.instrument.synths.map((s) => s.synthId)))],
+    };
+  };
+  return { own: listed('owned'), want: listed('wishlist') };
+}
+
 /** The position at the end of one of the caller's lists, or a 409 when it is full. */
 async function endOf(tx: Tx, userId: string, kind: OwnedKind): Promise<number> {
   const { _count, _max } = await tx.ownedInstrument.aggregate({

@@ -130,7 +130,7 @@ const OPENERS = '[aria-haspopup], [aria-expanded="false"]';
 const NOT_THE_PAGE =
   '[data-testid="panel-frame"], [title="Show this control on the panel"], .kys-hit, .kys-tray-name, .kys-route-block, #tutor, [aria-label="Tutor"]';
 /** What the fixture puts in the page's lists: its patches, the author of the shared one, and the synth. */
-const DATA = [/^Model D Behringer/, /^Open bass$/, /^Night bass$/, /^@patchwork$/];
+const DATA = [/^Model D Plays Behringer/, /^Open bass$/, /^Night bass$/, /^@patchwork$/];
 
 /** Every control on the page now, as `[where, name]`. */
 const controls = (): [string, string][] =>

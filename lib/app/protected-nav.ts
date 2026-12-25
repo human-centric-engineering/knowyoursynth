@@ -27,7 +27,15 @@
  *
  * Full guide: CUSTOMIZATION.md §4 · lib/protected-nav/types.ts
  */
-import { Compass, GraduationCap, LayoutDashboard, Settings, Shield, User } from 'lucide-react';
+import {
+  Compass,
+  GraduationCap,
+  LayoutDashboard,
+  Piano,
+  Settings,
+  Shield,
+  User,
+} from 'lucide-react';
 
 import type { ProtectedNavItem } from '@/lib/protected-nav/types';
 
@@ -35,10 +43,11 @@ import type { ProtectedNavItem } from '@/lib/protected-nav/types';
 // Know Your Synth: Sunrise's four links, with the dashboard called what it is here
 // (plan §4, route map). Retyped rather than spread, because spreading pins the
 // default anyway and only the first label changes. Explore (`f-sharing` h2) after
-// it, then Sound Design Intro (`f-learn`). Links to /synths and /bank join when they are wanted here; a link to a 404
-// is worse than none.
+// it, then Sound Design Intro (`f-learn`). Synths (`f-choose-a-synth` t-465) leads to the page for choosing one. A link
+// to /bank joins when it is wanted here.
 export const protectedNavItems: ProtectedNavItem[] | null = [
   { href: '/dashboard', label: 'My synths', icon: LayoutDashboard },
+  { href: '/synths', label: 'Synths', icon: Piano },
   { href: '/explore', label: 'Explore', icon: Compass },
   { href: '/sound-design-intro', label: 'Sound Design Intro', icon: GraduationCap },
   { href: '/profile', label: 'Profile', icon: User },

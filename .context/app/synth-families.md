@@ -19,7 +19,7 @@ The owner's rulings (2026-11-26) are in the feature's journal.
 | Read                            | `lib/app/families/read.ts` (`listFamilies`, `getFamilyOf`)                |
 | Public API                      | `GET /api/v1/synths/families`, and `family` on `GET /api/v1/synths/:id`   |
 | Carrying a panel across (t-319) | `lib/app/synths/families/`                                                |
-| Picker rows, which opens        | `components/app/synth/picker-entries.ts` (`pickerGroups`, `familyOpens`)  |
+| Picker rows, which opens        | `lib/app/picker/entries.ts` (`pickerGroups`, `familyOpens`)               |
 | The toggle and its note         | `components/app/synth/family-toggle.tsx`                                  |
 | The carry across the navigation | `components/app/synth/family-carry.ts`                                    |
 | An unmodelled member's panel    | `components/app/synth/unmodelled-member.tsx`, `memberHref` in `routes.ts` |

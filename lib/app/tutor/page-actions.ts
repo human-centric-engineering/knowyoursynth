@@ -319,6 +319,7 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
     names: [
       /^Synth /,
       'Find a synth',
+      'See every synth',
       'Advanced',
       'Synths that play',
       'All synths ever made',
@@ -354,7 +355,7 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
     names: [
       'Account, theme and site',
       /, home$/,
-      'Home',
+      'Synths',
       'Explore',
       'Sound Design Intro',
       'Pricing',
