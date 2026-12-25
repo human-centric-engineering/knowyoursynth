@@ -9,7 +9,8 @@
  * - signed out it never asks: the patch opens with an Undo, which puts the changes back;
  * - moving through a lesson never asks, and starting one over changes offers Undo;
  * - another synth asks too, and signed out leaves a way back for the synth it opens;
- * - the same patch chosen again, which the panel's own Undo takes back, does not ask.
+ * - the same patch chosen again, which the panel's own Undo takes back, does not ask;
+ * - a link on the page to another synth asks as well, and a patch's own link offers back what was changed on it.
  *
  * The panel is real; the router, the audio engine, the session and the API client are fakes, as in
  * synth-page-mine.test.tsx.
@@ -30,6 +31,7 @@ import {
   takeReturn,
 } from '@/components/app/synth/left-panel';
 import { focusStore } from '@/components/app/synth/stores';
+import { APIClientError } from '@/lib/api/client';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { loadSynthDef } from '@/lib/app/synths/defs/load';
 import type { CatalogueSound, CatalogueSynth, SynthDetail } from '@/lib/app/catalogue/read';
@@ -302,14 +304,16 @@ describe('signed in, on a library patch', () => {
   });
 
   it('replaces nothing when the save fails, says so, and can try again', async () => {
-    api.post.mockRejectedValueOnce(new Error('offline'));
+    api.post.mockRejectedValueOnce(new APIClientError('Failed to fetch', 'NETWORK_ERROR'));
     page();
     await settle();
     change();
     pick(/Wobble lead/);
     fireEvent.click(button('Save a copy'));
     const alert = await screen.findByRole('alert');
-    expect(alert.textContent).toMatch(/^That didn’t save\. Your changes are still on the panel\./);
+    expect(alert.textContent).toMatch(
+      /^That didn’t save\. Your changes are still on the panel\. Check your connection\./
+    );
     expect(loadedName()).toBe('Fat bass');
     expect(moved()).toBe(true);
     fireEvent.click(button('Try again'));
@@ -379,6 +383,20 @@ describe('signed in, on a library patch', () => {
     pick(/Fat bass/);
     expect(question()).toBeNull();
     expect(moved()).toBe(false);
+  });
+
+  it('puts the focus back on the synth picker after going back from another synth', async () => {
+    page();
+    await settle();
+    change();
+    fireEvent.click(button(/Synth\s*Model D/));
+    fireEvent.click(screen.getByRole('option', { name: /OB-X/ }));
+    act(() => {
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    });
+    fireEvent.click(button('Go back'));
+    await settle();
+    expect(document.activeElement).toBe(button(/Synth\s*Model D/));
   });
 
   it('asks before another synth, and goes there once answered', async () => {
@@ -495,6 +513,53 @@ describe('a shared patch', () => {
     expect(window.location.pathname).toBe('/synths/model-d');
   });
 
+  describe('with a link to one on another synth', () => {
+    const based: PublicSound = {
+      ...SHARED,
+      basedOn: { synthId: 'ob-x', slug: 'bcdefghjkm', name: 'Brass pad', username: 'patchwork' },
+    };
+    const link = () => screen.getByRole('link', { name: 'Brass pad' });
+    // The test's page has no router to follow a link with.
+    const stop = (e: Event) => e.preventDefault();
+    beforeEach(() => document.addEventListener('click', stop));
+    afterEach(() => document.removeEventListener('click', stop));
+
+    it('asks before it is followed, and then goes to that very patch', async () => {
+      auth.signedIn = true;
+      page({ shared: based });
+      await settle();
+      change();
+      fireEvent.click(link());
+      expect(question()).toBeTruthy();
+      expect(router.push).not.toHaveBeenCalled();
+      fireEvent.click(button('Go without saving'));
+      expect(router.push).toHaveBeenCalledExactlyOnceWith(
+        '/synths/ob-x/s/bcdefghjkm',
+        expect.anything()
+      );
+    });
+
+    it('leaves a guest the way back', async () => {
+      page({ shared: based });
+      await settle();
+      change();
+      fireEvent.click(link());
+      expect(question()).toBeNull();
+      expect(takeLeftPanel('ob-x')).toEqual({ from: 'model-d', fromName: def.name });
+    });
+
+    it('is left alone with nothing changed, and when it opens in a tab of its own', async () => {
+      auth.signedIn = true;
+      page({ shared: based });
+      await settle();
+      fireEvent.click(link());
+      change();
+      fireEvent.click(link(), { metaKey: true });
+      expect(question()).toBeNull();
+      expect(takeLeftPanel('ob-x')).toBeNull();
+    });
+  });
+
   it('opened by its link over a panel with no changes says nothing', async () => {
     comeBackTo('model-d');
     storeSound(def, FAT_BASS);
@@ -504,7 +569,56 @@ describe('a shared patch', () => {
   });
 });
 
+describe('a link to the patch the panel was left on', () => {
+  const leftChanged = async (open: () => void | Promise<void>) => {
+    const first = page();
+    await open();
+    change();
+    first.unmount();
+  };
+  const offered = () => screen.queryByText(/The panel you left here had changes\./);
+
+  it('offers the changes back for a library patch', async () => {
+    await leftChanged(() => undefined);
+    page({ soundParam: 'fat-bass' });
+    await settle();
+    expect(moved()).toBe(false);
+    expect(offered()).toBeTruthy();
+    undo();
+    expect(moved()).toBe(true);
+  });
+
+  it('offers them back for one of their own', async () => {
+    auth.signedIn = true;
+    await leftChanged(async () => {
+      await pickMine(/Night bass/);
+      await waitFor(() => expect(loadedName()).toBe('Night bass'));
+    });
+    page({ mineParam: 'cmmine1' });
+    await waitFor(() => expect(offered()).toBeTruthy());
+    expect(moved()).toBe(false);
+    undo();
+    expect(loadedName()).toBe('Night bass');
+    expect(moved()).toBe(true);
+  });
+
+  it('says nothing where nothing had changed', async () => {
+    page({ soundParam: 'fat-bass' });
+    await settle();
+    expect(offered()).toBeNull();
+  });
+});
+
 describe('signed out', () => {
+  it('plays from the computer’s keys, whatever the last person signed in here chose', () => {
+    window.localStorage.setItem('kys.computerKeys', 'false');
+    page();
+    engine.send.mockClear();
+    fireEvent.keyDown(document.body, { key: 'a', code: 'KeyA' });
+    expect(engine.send).toHaveBeenCalledWith(expect.objectContaining({ type: 'noteOn', n: 48 }));
+    fireEvent.keyUp(document.body, { key: 'a', code: 'KeyA' });
+  });
+
   it('opens another without a word when nothing has changed', () => {
     page();
     pick(/Wobble lead/);

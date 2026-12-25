@@ -45,7 +45,12 @@ import {
   useState,
   ViewTransition,
 } from 'react';
-import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
+import type {
+  CSSProperties,
+  MouseEvent as ReactMouseEvent,
+  PointerEvent as ReactPointerEvent,
+  ReactNode,
+} from 'react';
 import { INK, PAPER } from '@/components/app/panel/parts';
 import { faceRoles } from '@/components/app/synth/face-roles';
 import { createPortal } from 'react-dom';
@@ -470,7 +475,8 @@ type Choice =
   | { kind: 'sibling'; key: string }
   | { kind: 'mine'; id: string }
   | { kind: 'shared' }
-  | { kind: 'synth'; id: string }
+  /** `href`: the address of the link followed there, when it was one, which can name a patch. */
+  | { kind: 'synth'; id: string; href?: string }
   | { kind: 'member'; over: string; slug: string };
 /** What would go with the patch on the panel: nothing, changes made to it, or perhaps some, where the page can't say. */
 type Loss = 'none' | 'changed' | 'perhaps';
@@ -939,8 +945,8 @@ function Synth({
     const p = sounds.find((x) => x.id === soundParam);
     if (p) {
       const was = lastPanel();
-      // Once the effects below have run, one of which sets it.
-      if (was?.soundId || was?.presetId !== p.id) void Promise.resolve(was).then(offerLastPanel);
+      // Once the effects below have run, one of which sets it. The same patch too: the panel's Undo never saw this one.
+      void Promise.resolve(was).then(offerLastPanel);
       glide(() => freshSession(synthDef, p));
       arrivedOnPatch.current = chosenSound(synthDef, p);
       patchLoaded(p.id);
@@ -1090,7 +1096,8 @@ function Synth({
   const [scopeOpen, setScopeOpen] = useState(false);
   const settings = useSettings(userId);
   const [tipsOn, setTipsOn] = settings.tips;
-  const [computerKeys] = settings.computerKeys;
+  // Signed out they always play: Settings is for an account, so what the last person here chose could not be turned back.
+  const computerKeys = settings.computerKeys[0] || (!authPending && !signedIn);
   const [dimOn, setDimOn] = settings.dim;
   // Signal on the panel's face (`f-live-panel` t-150, three buttons since t-279): Dim unused is the sound map's
   // "Dim unused parts", kept with the settings; Live signal is the live glow with the lines between the lit parts
@@ -2962,7 +2969,7 @@ function Synth({
     };
     if (offer === 'link') {
       const was = storedRef.current;
-      if (!switchedTo.current && was.soundId !== d.id) offerLast.current(was);
+      if (!switchedTo.current) offerLast.current(was);
       land();
     } else if (offer) offerUndoRef.current(land, offer.lost, offer.name);
     else land();
@@ -3521,10 +3528,10 @@ function Synth({
     },
     []
   );
-  const switchSynth = (id: string) => {
+  const switchSynth = (id: string, href = synthHref(id, view)) => {
     switchSeq.current += 1;
     if (id === synthId) return;
-    router.push(synthHref(id, view), { transitionTypes: ['synth-change'] });
+    router.push(href, { transitionTypes: ['synth-change'] });
   };
   // The version toggle (t-320): to another member of this synth's family, with the panel carried across. Translated
   // here, where this member's definition is at hand, and left for the member's page to take on arrival. A definition
@@ -3624,10 +3631,15 @@ function Synth({
   const changedName = isDefaultPatch(preset?.id) && libraryPreset ? `the ${panelName}` : panelName;
   // Once answered, what was pressed has gone with the library: the focus goes to the patch picker, which now names what
   // opened, unless it has found a place of its own.
-  const focusPicker = () => {
+  // Going back from another synth leaves it nowhere as well, the synth picker's list having closed: to that picker, then.
+  const focusPicker = (synth = false) => {
     setTimeout(() => {
       const at = document.activeElement;
-      if (!at || at === document.body) soundPickRef.current?.focus({ preventScroll: true });
+      if (at && at !== document.body) return;
+      const to = synth
+        ? rootRef.current?.querySelector<HTMLElement>('button[aria-haspopup="listbox"]')
+        : soundPickRef.current;
+      to?.focus({ preventScroll: true });
     }, 0);
   };
   const openChoice = (c: Choice, loss: Loss) => {
@@ -3638,7 +3650,7 @@ function Synth({
           fromName: synthDef.name,
           to: c.kind === 'synth' ? c.id : c.over,
         });
-      if (c.kind === 'synth') switchSynth(c.id);
+      if (c.kind === 'synth') switchSynth(c.id, c.href);
       else router.push(memberHref(c.over, c.slug, view), { transitionTypes: ['synth-change'] });
       return;
     }
@@ -3670,8 +3682,8 @@ function Synth({
     },
     []
   );
-  // The library's sheet closes for the question, which it would otherwise hold the focus from, and going back opens it.
-  const askedFromSheet = useRef(false);
+  // An open sheet closes for the question, which it would otherwise hold the focus from, and going back opens it.
+  const askedFromSheet = useRef<SheetId | null>(null);
   const endAsking = () => {
     asked.current = null;
     setAsking(null);
@@ -3692,15 +3704,17 @@ function Synth({
       return;
     }
     asked.current = c;
-    askedFromSheet.current = small && sheet === 'library';
+    askedFromSheet.current = small ? sheet : null;
     setAskFailure(null);
     setAsking(c);
   };
   const stayWithChanges = () => {
     // The dialog closing once it has been answered is not going back.
-    if (!asked.current) return;
+    const c = asked.current;
+    if (!c) return;
     endAsking();
-    if (askedFromSheet.current) openSheet('library');
+    if (askedFromSheet.current) openSheet(askedFromSheet.current);
+    else focusPicker(c.kind === 'synth' || c.kind === 'member');
   };
   // Keeps the changed panel: one of theirs as it is, anything else as a copy, with what a Save of it would keep. The copy
   // is not opened, since what was chosen is about to be.
@@ -3752,7 +3766,7 @@ function Synth({
       setSaid({ tone: 'good', text });
     } catch (err) {
       const why =
-        err instanceof APIClientError
+        err instanceof APIClientError && err.code !== 'NETWORK_ERROR'
           ? failureOf(err, 'save', !!openSound)
           : 'Check your connection.';
       if (asked.current === c) setAskFailure(why);
@@ -3765,6 +3779,20 @@ function Synth({
     } finally {
       setAskSaving(false);
     }
+  };
+  // A link on the page to another synth's (a pattern's Inspired by, the tutor's card for a patch made on another) comes
+  // through `choose` as well, when there is something to lose. One opened in a tab of its own takes nothing away.
+  const followLink = (e: ReactMouseEvent) => {
+    if (e.defaultPrevented || e.button !== 0) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target instanceof Element ? e.target.closest('a') : null;
+    if (!a?.href || (a.target && a.target !== '_self') || a.origin !== window.location.origin)
+      return;
+    const id = /^\/synths\/([^/]+)(?:\/s\/[^/]+)?$/.exec(a.pathname)?.[1];
+    if (!id || id === synthId || !offered.has(id) || lossNow() === 'none') return;
+    e.preventDefault();
+    if (small) openSheet(null);
+    choose({ kind: 'synth', id, href: `${a.pathname}${a.search}${a.hash}` });
   };
   // A step chosen in the lesson. Moving through a lesson never asks; begun from a patch that has been changed, it says
   // what went, with an Undo.
@@ -4438,7 +4466,7 @@ function Synth({
           {audio === 'error' && muteWord}
         </button>
       </PlayerTip>
-      {audio !== 'error' && <VolumeSlider />}
+      {audio !== 'error' && <VolumeSlider heard={audio === 'on'} />}
     </>
   );
   const muteButton = (
@@ -4517,6 +4545,7 @@ function Synth({
   return (
     <div
       ref={rootRef}
+      onClickCapture={followLink}
       data-tour={(!small && tourOn && !blankMember) || undefined}
       className="kys-synth kys-framed mx-auto flex w-full max-w-[1720px] flex-col gap-5 px-4 pt-4 pb-10 sm:px-6"
     >
@@ -5118,7 +5147,7 @@ function Synth({
                         </LayerToggle>
                         {muteButton}
                         {/* A phone has its own volume buttons, and its bar is as it was signed off. */}
-                        {!handset && <VolumeSlider />}
+                        {!handset && <VolumeSlider heard={audio === 'on'} />}
                         {restoreButton}
                         <span className="flex-1" />
                         <div className="flex max-w-full flex-wrap items-center gap-2">

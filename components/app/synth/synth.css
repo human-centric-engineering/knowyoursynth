@@ -1176,6 +1176,9 @@ svg .kys-hit:focus-visible {
   user-select: none;
   cursor: pointer;
 }
+.kys-volume.is-quiet {
+  --ui-on-text: var(--kys-muted);
+}
 .kys-volume .ui-slider-track {
   position: relative;
   flex: 1;

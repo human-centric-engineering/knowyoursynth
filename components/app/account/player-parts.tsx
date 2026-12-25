@@ -24,7 +24,7 @@ export function PlayerParts({ userId }: { userId: string }) {
             nameId="set-computer-keys"
             name="Play from the computer keyboard"
             says="The letters on your keyboard play notes on a synth’s page."
-            help="On unless you switch it off. Switch it off if your screen reader or your own shortcuts use the same letters: then no letter plays a note or moves the octave. The keys drawn on the page and a MIDI keyboard still play. Kept with your account, so it is the same wherever you sign in."
+            help="On unless you switch it off. Switch it off if your screen reader or your own shortcuts use the same letters: then no letter plays a note or moves the octave. The keys drawn on the page and a MIDI keyboard still play. Kept with your account, so it is the same wherever you sign in. Signed out, the letters play."
           >
             <Switch
               checked={keysOn}

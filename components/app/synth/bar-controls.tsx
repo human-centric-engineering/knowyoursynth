@@ -213,14 +213,15 @@ export function MidiStatus({ midi, onConnect }: { midi: Midi; onConnect: () => v
  * How loud everything is (`f-look-new-things` t-475), beside the sound's switch. The shared slider's track and thumb, with
  * the level read out as a percentage. Not the browser's own slider: that is an input, and the page plays no keys while one
  * has the focus, so a drag here would leave the computer's keys dead. It is the app's volume by name, as most panels have
- * a Volume of their own.
+ * a Volume of their own. Not lit until the sound is on (`heard`): full and bright beside a crossed speaker, it would say
+ * that something can be heard.
  */
-export function VolumeSlider() {
+export function VolumeSlider({ heard }: { heard: boolean }) {
   const level = useVolume();
   return (
     <PlayerTip name={`Volume, ${level}%`} help="How loud everything is. The patch stays as it is.">
       <SliderPrimitive.Root
-        className="kys-volume kys-lit"
+        className={heard ? 'kys-volume kys-lit' : 'kys-volume is-quiet'}
         min={0}
         max={FULL_VOLUME}
         step={VOLUME_STEP}

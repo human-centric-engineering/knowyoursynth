@@ -112,7 +112,8 @@ through `eraseUser()`, and the export.
 Opening something else over a changed panel loses the changes: the panel's own Undo starts afresh with a new patch. So
 everything that puts another patch on the panel, or leaves it for another synth, goes through `choose` in
 `synth-page.tsx`: the library, My patches, a sibling's patch, History's _Load a patch in this style_, the shared strip's
-_Load it_ and _Open it_, and the synth picker. Tested in `synth-page-keep-changes.test.tsx`.
+_Load it_ and _Open it_, the synth picker, and a link on the page to another synth (`followLink`: a pattern's
+_Inspired by_, the tutor's card for a patch made on another), unless it is opened in a tab of its own. Tested in `synth-page-keep-changes.test.tsx`.
 
 - **What counts.** The panel against the patch as it was opened, last saved, or copied from (`patchAsOpened`), controls
   and cables both, by `samePatch`: running the synth's own sequencer is no change. A patch only just opened never asks.
@@ -127,10 +128,9 @@ _Load it_ and _Open it_, and the synth picker. Tested in `synth-page-keep-change
 - **A lesson never asks.** Its steps set the panel as they always did. Begun over changes, or left for another patch with
   a control moved at a step, it offers Undo, signed in or not.
 - **A link's patch** (`?sound=`, `?mine=`, a shared address) lands over the panel last left on that synth. If that panel
-  had changes, the message offers it back.
+  had changes, the message offers it back, the link's own patch included: the panel's Undo never saw them.
 - **Not asked about**: Restore, and the same patch chosen again, which the panel's Undo takes back; a family's version,
-  which carries the panel with it; what the tutor puts on, which has its own Undo; a plain link or the browser's Back to
-  another synth's page.
+  which carries the panel with it; what the tutor puts on, which has its own Undo; the site's menu or the browser's Back.
 
 ## Settings and the last panel, in the account (s3)
 

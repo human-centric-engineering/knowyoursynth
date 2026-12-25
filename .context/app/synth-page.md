@@ -257,7 +257,7 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   **The volume** (`VolumeSlider`, `volume.ts`, t-475) is one gain after everything in the engine (`Engine.out`), so the
   synth, its effects, the drums, the count-in and the metronome go down together; the panel's own volume, the scope and
   MIDI out are left alone. 100% is the engine's own level, and the gain is the square of the level. Muting suspends the
-  sound and leaves the volume where it was. It is named App volume, as most panels have a Volume of their own. Under
+  sound and leaves the volume where it was, and the slider is lit only while the sound is on. It is named App volume, as most panels have a Volume of their own. Under
   `lg` it is in the bar too, but not on a phone's screen (`PHONE_PLAYER_QUERY`), whose bar is as it was signed off. The
   engine follows the level on every page that plays; where there is no slider, one left at nothing plays at full, so a
   phone or a lesson is never silent with nothing to say why.
@@ -727,7 +727,7 @@ when the page comes back to the synth in `kys.synth`; one chosen over another op
 | `kys.harm`             | The harmonics strip under the panel, under `lg`                                                                                                                                                                                                                        |
 | `kys.picker`           | How the synth picker lists synths: only the choices changed from the site's (`PickerPrefs`, [`synth-picker.md`](./synth-picker.md))                                                                                                                                    |
 | `kys.lessMovement`     | Things change at once rather than move, whatever the device asks: "reduced motion" on this page is either one (`f-look-new-things` t-478, [`profiles.md`](./profiles.md))                                                                                              |
-| `kys.computerKeys`     | The letters on the computer's keyboard play notes, on unless switched off in Settings (t-478). Off, no letter plays or moves the octave and the drawn keys lose their letters                                                                                          |
+| `kys.computerKeys`     | The letters on the computer's keyboard play notes, on unless switched off in Settings (t-478). Off, no letter plays or moves the octave and the drawn keys lose their letters. Signed out they always play, as Settings needs an account                               |
 | `kys.english`          | A panel printed in another language (the Polivoks) is shown in English: the foot rail's Labels. In this browser only, never kept in the account                                                                                                                        |
 | `kys.rotateSeen`       | The small-screen note above the panel has been put away                                                                                                                                                                                                                |
 | `kys.deck`             | The Piano button's choice until t-455. Read for a browser with no `kys.tray`                                                                                                                                                                                           |
