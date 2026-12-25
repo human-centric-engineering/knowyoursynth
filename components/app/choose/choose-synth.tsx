@@ -127,8 +127,10 @@ export function ChooseSynth({ list }: { list: SynthList }) {
           <h1 className="kys-page-title kys-choose-title">Pick a synth and press a key.</h1>
           <Start entries={list.entries} preview={preview} />
         </div>
+        {/* form-method-ignore: a search; what is typed belongs in the address */}
         <form
           role="search"
+          noValidate
           onSubmit={(e) => {
             e.preventDefault();
             go({ q });
