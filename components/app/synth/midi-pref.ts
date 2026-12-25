@@ -1,18 +1,14 @@
 /**
  * Whether MIDI reconnects by itself (`kys.midi`): the one choice behind the player's MIDI button and the MIDI keyboard
- * on the settings page (`f-account-look` t-472). Kept in this browser only, since it is this browser that was given
- * leave to use MIDI. For {@link useMidi}, which both use: turned on or off in one tab, it follows in the others.
+ * on the settings page (`f-account-look` t-472), for {@link useMidi}, which both use. Kept in this browser only, since
+ * it is this browser that was given leave to use MIDI.
+ *
+ * Read when a page opens and not followed after that: a tab opens MIDI only when asked to there, or when it was opened
+ * with the choice on. If every open tab followed, two players with sound on would both play what the keyboard plays.
  */
-import {
-  STORAGE_KEYS,
-  followStored,
-  readStored,
-  writeStored,
-} from '@/components/app/synth/storage';
+import { STORAGE_KEYS, readStored, writeStored } from '@/components/app/synth/storage';
 
 export const midiPref = {
   remember: (on: boolean): void => writeStored(STORAGE_KEYS.midi, on),
   load: (): boolean => readStored(STORAGE_KEYS.midi) === true,
-  follow: (onChange: (on: boolean) => void): (() => void) =>
-    followStored(STORAGE_KEYS.midi, (value) => onChange(value === true)),
 };

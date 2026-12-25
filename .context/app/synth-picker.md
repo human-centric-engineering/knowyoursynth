@@ -193,5 +193,7 @@ the site's menus and the player's, and from a coming-soon page.
 - **Two to a row** under 700 px, where the kinds are a line pushed along with a finger.
 - A prototype hash link that lands here (`#model-d/outline`) goes on to its synth.
 
-"I own" and "I want" are the lists in Settings → Your synths, which name databank instruments: a synth is on a list when an
-instrument it models is (`listMySynths`).
+"I own" and "I want" are the lists in Settings → Your synths, which name databank instruments. A synth is on a list when it is
+that very instrument, by the rule My synths uses too (`playedBy` in `lib/app/profile/instruments.ts`): a Behringer Crave marks the
+CRAVE, and a Moog Mother-32 the Mother-32 alone. Someone with an original that is only here as a copy has the original's own card
+marked, not the copy's.

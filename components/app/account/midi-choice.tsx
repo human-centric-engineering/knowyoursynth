@@ -11,8 +11,8 @@ const nothing = () => {};
 
 /**
  * The MIDI keyboard, connected or stopped from Settings (`f-account-look` t-472). It is the player's own connection
- * (`useMidi`) and the player's own choice (`midiPref`), with nothing here to play: connected here, a synth's page finds
- * it on.
+ * (`useMidi`) and the player's own choice (`midiPref`), with nothing here to play: connected here, a synth's page opened
+ * after finds it on. One open in another tab already is left as it is.
  */
 export function MidiChoice() {
   const { status, devices, connect, disconnect } = useMidi({
@@ -45,7 +45,7 @@ export function MidiChoice() {
             )}
           </>
         }
-        help="Play the panel from a keyboard plugged into this computer. Your browser asks for leave the first time. Once connected, it reconnects by itself on every synth's page until you stop it."
+        help="Play the panel from a keyboard plugged into this computer. Your browser asks for leave the first time. Once connected, it reconnects by itself on each synth's page you open, until you stop it. A page open in another tab already stays as it is."
         thisBrowser
       >
         <div className="kys-set-midi">

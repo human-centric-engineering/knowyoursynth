@@ -115,7 +115,8 @@ instrument key and its cascade from the databank, the export, and the erasure ca
 setting added later: a `SettingsPart` for a part, a `SettingRow` for a setting, which must have a help note.
 
 - **A preference has one store, the player's.** Settings reads and writes the same one, so there is nothing to
-  keep in step. Another tab's change shows at once, on either page.
+  keep in step. Another tab's change shows at once, on either page. MIDI is the exception: a tab opens it only when asked to
+  there, or when it was opened with the choice on, so one keyboard does not play two players.
 
 | Setting                      | Store                                  | Kept in     |
 | ---------------------------- | -------------------------------------- | ----------- |

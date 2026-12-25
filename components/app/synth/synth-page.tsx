@@ -476,6 +476,9 @@ const ownView = (state: unknown): boolean =>
   typeof state === 'object' && state !== null && VIEW_MARK in state;
 /** The mark carried over to a new address for the same entry, which keeps its view. */
 const viewState = (state: unknown) => (ownView(state) ? { [VIEW_MARK]: true } : null);
+/** Both marks, for an entry that stays what it is while its address changes. */
+const entryState = (state: unknown) =>
+  pushedBlank(state) || ownView(state) ? { ...blankState(state), ...viewState(state) } : null;
 /** The unmodelled member the address names on this synth's own page, if any. */
 function memberAt(synthId: string): string | null {
   const url = new URL(window.location.href);
@@ -861,7 +864,11 @@ function Synth({
     }
     const url = new URL(window.location.href);
     url.searchParams.delete('sound');
-    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    window.history.replaceState(
+      viewState(window.history.state),
+      '',
+      `${url.pathname}${url.search}${url.hash}`
+    );
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once, on arrival
 
   // ── a shared sound (`f-sharing` h2) ──
@@ -2796,7 +2803,11 @@ function Synth({
     if (signedIn) void openMine(mineParam);
     const url = new URL(window.location.href);
     url.searchParams.delete('mine');
-    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    window.history.replaceState(
+      viewState(window.history.state),
+      '',
+      `${url.pathname}${url.search}${url.hash}`
+    );
   }, [authPending, signedIn]); // eslint-disable-line react-hooks/exhaustive-deps -- once, when the session is known
 
   // Load the shared sound onto the panel, as opening one of the user's does. `keep`: the stored panel was opened from
@@ -3386,11 +3397,16 @@ function Synth({
     // each member seen.
     if (blankSlug)
       window.history.replaceState(
-        blankState(window.history.state),
+        entryState(window.history.state),
         '',
         memberHref(synthId, slug, view)
       );
-    else window.history.pushState({ [BLANK_MARK]: true }, '', memberHref(synthId, slug, view));
+    else
+      window.history.pushState(
+        { ...viewState(window.history.state), [BLANK_MARK]: true },
+        '',
+        memberHref(synthId, slug, view)
+      );
   };
   const hideBlank = () => {
     setBlank(null);

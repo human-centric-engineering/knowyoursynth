@@ -334,10 +334,11 @@
   box-shadow: 0 1px 2px var(--kys-lo);
 }
 
-/* A switch: a rocker with a lamp in its far end. On, the cap is rocked over and the lamp shows, lit in amber. */
+/* A switch: a cap in a well, with its lamp on it. Off, it is at the left with the lamp hollow; on, at the right with it
+ * lit. The place says which, not only the colour. */
 [data-surface='consumer'] .ui-switch {
   position: relative;
-  width: 60px;
+  width: 62px;
   height: 34px;
   padding: 3px;
   border: 0;
@@ -347,38 +348,34 @@
 }
 [data-surface='consumer'] .ui-switch-thumb {
   position: relative;
-  width: 27px;
+  width: 30px;
   height: 28px;
   border-radius: 5px;
   background: var(--kys-raised);
   box-shadow:
     inset 0 1px 0 var(--kys-hi),
-    inset 0 0 0 1px var(--kys-line),
-    0 1px 2px var(--kys-lo);
+    inset 0 0 0 1px var(--kys-edge);
   transition: translate 0.12s ease-out;
   translate: 0 0;
 }
-[data-surface='consumer'] .ui-switch-thumb[data-state='unchecked'] {
-  translate: 27px 0;
+[data-surface='consumer'] .ui-switch-thumb[data-state='checked'] {
+  translate: 26px 0;
 }
-[data-surface='consumer'] .ui-switch::after,
-[data-surface='consumer'] .ui-switch-thumb[data-state='unchecked']::after {
+[data-surface='consumer'] .ui-switch-thumb::after {
   content: '';
   position: absolute;
+  top: calc(50% - 4px);
+  left: calc(50% - 4px);
   width: 8px;
   height: 8px;
   border-radius: 999px;
-}
-[data-surface='consumer'] .ui-switch[data-state='checked']::after {
-  right: 13px;
-  background: var(--kys-lamp);
-  box-shadow:
-    0 0 0 1px var(--kys-accent-text),
-    0 0 9px 0 var(--kys-lamp);
-}
-[data-surface='consumer'] .ui-switch-thumb[data-state='unchecked']::after {
-  inset: 10px;
   box-shadow: inset 0 0 0 1.5px var(--kys-faint);
+}
+[data-surface='consumer'] .ui-switch-thumb[data-state='checked']::after {
+  background: var(--ui-on, var(--kys-guide));
+  box-shadow:
+    0 0 0 1px var(--ui-on-rim, var(--kys-guide-rim)),
+    var(--ui-on-glow, 0 0 9px 1px var(--kys-guide));
 }
 
 /* -- Choices and tabs: one well, with the chosen one raised out of it. -- */

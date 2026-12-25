@@ -245,7 +245,7 @@ sections.
   A read that fails takes the page to its error card: an empty list would say their patches had gone.
 - **The synths they own** stand on the stage in the order of their own list ([`profiles.md`](./profiles.md)), each a
   strip of its panel and Play. A family's member says which app synth an instrument is, so a Behringer Crave opens the
-  CRAVE. One that is only here as a copy, or as the original, opens that, and the page says so ("Played here on the
+  CRAVE, and `/synths` marks the same ones as owned (`playedBy`, `lib/app/profile/instruments.ts`). One that is only here as a copy, or as the original, opens that, and the page says so ("Played here on the
   K-2"). The rest are links to what is known about them.
 - **Nothing says when a synth was last played.** What is stored is when its panel was last saved
   (`SynthPreference.updatedAt`), which is not the same thing.

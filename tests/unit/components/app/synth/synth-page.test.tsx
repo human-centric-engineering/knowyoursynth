@@ -1602,7 +1602,7 @@ describe('SynthPage ?sound=', () => {
     page({ soundParam: 'wobble' });
 
     expect(loadedName()).toBe(WOBBLE.name);
-    expect(replace).toHaveBeenLastCalledWith(null, '', '/synths/model-d?view=outline');
+    expect(replace).toHaveBeenLastCalledWith(OWN, '', '/synths/model-d?view=outline');
   });
 
   it.each(['#bank/artists/kraftwerk', '#ob-x'])(

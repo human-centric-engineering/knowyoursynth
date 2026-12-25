@@ -144,8 +144,32 @@
 .kys-mine-notice {
   padding-top: 24px;
 }
+/* Sunrise's email card, as a line rather than a box: its title, how it stands, what it says and its button. */
 .kys-mine-notice > * {
-  max-width: 420px;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 10px 16px;
+}
+.kys-mine-notice > * > * {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 0;
+}
+.kys-mine-notice > * > * > * {
+  margin-block: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* "Sent" is in Sunrise's green, too pale on a light page. */
+.kys-mine-notice .text-green-600 {
+  color: var(--kys-good);
 }
 .kys-mine-lists {
   display: grid;

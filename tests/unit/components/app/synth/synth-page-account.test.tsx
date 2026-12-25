@@ -949,4 +949,20 @@ describe('the settings page and the player', () => {
     await settle();
     expect(inPlayer('Panel view')).toBe('Outline');
   });
+
+  it('knows the view for its own choice after a link opened a patch as well', async () => {
+    storeLocal('kys.view', { outline: true, long: false });
+    window.history.replaceState(null, '', '/synths/model-d?sound=fat-bass');
+    const player = render(
+      <SynthPage detail={detail} synths={[MODEL_D_SYNTH]} soundParam="fat-bass" />
+    );
+    await settle();
+    expect(window.location.search).toBe('?view=outline');
+    player.unmount();
+
+    storeLocal('kys.view', { outline: false, long: false });
+    render(<SynthPage detail={detail} synths={[MODEL_D_SYNTH]} viewParam="outline" />);
+    await settle();
+    expect(inPlayer('Panel view')).toBe('Hardware');
+  });
 });
