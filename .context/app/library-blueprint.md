@@ -30,7 +30,8 @@ its synth, and says why.
 | Beginner                  | 24%                 | 20–35%  |
 | Advanced                  | 22%                 | 15–30%  |
 
-A small library (under about 30 patches) is judged by its abilities, not by these shares.
+**Every synth is brought up to these**, whatever the size of its library. In a small one (under about 30 patches) a share
+moves by several points with each patch, so read it as a number of patches.
 
 ## A synth's brief
 
@@ -73,5 +74,9 @@ rest of its set is written.
 4. Write new patches only for what is still short.
 5. Put about ten in front of the owner, then finish the set.
 
-The pilots are the TB-303 (t-486) and the Jupiter-8 (t-487), the two least like the Model D. This page is corrected
-from them (t-488) before other synths follow.
+## Every synth, in this order
+
+All 76 other libraries are brought up to the blueprint, each with its own brief. On 2026-12-28 the Model D's was the only
+one with effects, two-part songs or lanes. The TB-303 (t-486) and the Jupiter-8 (t-487) go first because they are the two
+least like the Model D: what they teach corrects this page (t-488) before it is used on the rest, which follow in groups of
+like synths. The groups and their tasks are on the Hub, under §73.
