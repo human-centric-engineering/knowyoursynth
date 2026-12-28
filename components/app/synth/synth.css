@@ -5449,6 +5449,10 @@ a.kys-link-shot:hover .kys-link-title {
   color: var(--kys-text);
 }
 
+/* Bare panel shows a zoom pointer; what is on it does not, unless it has one of its own. */
+.kys-section-zoom [role] {
+  cursor: default;
+}
 /* Back from a section brought closer (`section-zoom.ts`), on the panel's own corner. */
 .kys-whole-panel {
   position: absolute;

@@ -1,20 +1,23 @@
 'use client';
 
 /**
- * Bringing one section of the panel closer: a double-click on bare panel fills the panel's own space with that section.
+ * Bringing one section of the panel closer: a click on bare panel fills the panel's own space with that section.
  *
  * Only the SVG's `viewBox` moves, so everything on the panel works as it did, bigger, and nothing around it is laid out
  * again. The part shown keeps the panel's proportions, so some of the neighbouring sections show beside it.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { MouseEvent, PointerEvent, RefObject, SVGAttributes } from 'react';
-import { pendingStore, spotStore } from '@/components/app/synth/stores';
+import { litStore, pendingStore, spotStore } from '@/components/app/synth/stores';
 import { lessMovement } from '@/components/app/ui/less-movement';
+import { controlMap, jackMap } from '@/lib/app/synths/lib/patch';
 import type { SynthDef, ViewRect } from '@/lib/app/synths/contract';
 
-/** At least this much closer, even for a section nearly as big as the panel; at most this, for a tiny one. */
-const MIN = 1.6;
-const MAX = 4;
+/** At least this much closer, even for a section nearly as big as the panel, and at most this. */
+const MIN = 1.5;
+const MAX = 3;
+/** How big a knob is let get on the screen, in px: easy to read and turn, with its neighbours still in sight. */
+const KNOB_PX = 60;
 /** Room left round a section, as a share of its size. */
 const ROOM = 0.06;
 const GLIDE_MS = 320;
@@ -31,14 +34,33 @@ const onFace = (r: ViewRect, face: ViewRect): ViewRect => ({
   y: clamp(r.y, face.y, face.y + face.h - r.h),
 });
 
-/** The part of the face to show for a double-click at `p`: the smallest section there, or what is round it. */
-export function closeUp(def: SynthDef, face: ViewRect, p: { x: number; y: number }): ViewRect {
-  const rect = def.areas
+/** The smallest section at `p`; null where there is none. */
+const sectionAt = (def: SynthDef, p: { x: number; y: number }): ViewRect | null =>
+  def.areas
     .flatMap((a) => a.rects)
     .filter((r) => holds(r, p))
-    .sort((a, b) => a.w * a.h - b.w * b.h)[0] ?? { x: p.x, y: p.y, w: 0, h: 0 };
+    .sort((a, b) => a.w * a.h - b.w * b.h)[0] ?? null;
+
+/** The most a panel is brought closer, drawn whole at `px` to the panel unit: till its usual knob is `KNOB_PX` across. */
+export function closest(def: SynthDef, px: number): number {
+  const knobs = def.controls
+    .flatMap((c) => (c.type === 'knob' ? c.r * 2 : []))
+    .sort((a, b) => a - b);
+  // A panel of sliders and buttons has too few to say: a common knob's share of the width.
+  const usual = knobs.length > 4 ? knobs[knobs.length >> 1] : def.view.w * 0.022;
+  return clamp(KNOB_PX / (usual * (px || 1)), MIN, MAX);
+}
+
+/** The part of the face to show for a click at `p`: the smallest section there, or what is round it. */
+export function closeUp(
+  def: SynthDef,
+  face: ViewRect,
+  p: { x: number; y: number },
+  most = MAX
+): ViewRect {
+  const rect = sectionAt(def, p) ?? { x: p.x, y: p.y, w: 0, h: 0 };
   const need = Math.max(rect.w / face.w, rect.h / face.h) * (1 + ROOM * 2);
-  const share = clamp(need, 1 / MAX, 1 / MIN);
+  const share = clamp(need, 1 / most, 1 / MIN);
   const w = face.w * share;
   const h = face.h * share;
   // Centred on the section, or where it does not all fit that way, on the pointer.
@@ -47,9 +69,18 @@ export function closeUp(def: SynthDef, face: ViewRect, p: { x: number; y: number
   return onFace({ x: x - w / 2, y: y - h / 2, w, h }, face);
 }
 
-/** Whether a press is on bare panel: every control, jack and cable has a pointer of its own. */
+/** The pointer over bare panel: a click there brings the section closer; once it is close, the panel can be dragged. */
+const BARE = 'zoom-in';
+const NEAR = 'move';
+/** How far a press can wander and still be a click, in px. */
+const SLOP = 4;
+
+/** Whether a press is on bare panel: a control or jack has a role, and a cable a pointer of its own. */
 const isBare = (t: EventTarget) =>
-  t instanceof Element && ['auto', 'default', 'move'].includes(getComputedStyle(t).cursor);
+  t instanceof Element &&
+  // The first thing with a role is the panel itself.
+  t.closest('[role], .kys-hit') instanceof SVGSVGElement &&
+  ['auto', 'default', BARE, NEAR].includes(getComputedStyle(t).cursor);
 
 export function useSectionZoom(
   svgRef: RefObject<SVGSVGElement | null>,
@@ -63,9 +94,11 @@ export function useSectionZoom(
 } {
   const [close, setClose] = useState(false);
   const goal = useRef<ViewRect | null>(null); // where it is going, or is; null for the whole panel
+  const shown = useRef<ViewRect | null>(null); // the section last brought closer
   const drawn = useRef<ViewRect>(face);
   const frame = useRef(0);
-  const drag = useRef<{ x: number; y: number; from: ViewRect } | null>(null);
+  // The press on bare panel, until the next: where it began, and whether it has become a drag.
+  const press = useRef<{ x: number; y: number; from: ViewRect; moved: boolean } | null>(null);
   const { x, y, w, h } = face;
 
   const draw = useCallback(
@@ -132,49 +165,57 @@ export function useSectionZoom(
       e.preventDefault();
       pan(by[0] * 0.6, by[1] * 0.6);
     };
-    // What a search or the tour points at may be out of sight.
-    const off = spotStore.subscribe(() => {
-      if (spotStore.get()) go(null);
-    });
+    // What a search, the tour or a lesson points at may be out of sight: the whole panel is shown for it.
+    const off = [
+      spotStore.subscribe(() => {
+        if (spotStore.get()) go(null);
+      }),
+      litStore.subscribe(() => {
+        const r = goal.current;
+        const at = litStore.get().flatMap((id) => controlMap(def)[id] ?? jackMap(def)[id] ?? []);
+        if (r && at.some((c) => !holds(r, c))) go(null);
+      }),
+    ];
     window.addEventListener('keydown', onKey, true);
     return () => {
-      off();
+      off.forEach((f) => f());
       window.removeEventListener('keydown', onKey, true);
     };
-  }, [close, go, x, y, w, h]);
+  }, [close, go, def, x, y, w, h]);
 
-  const onDoubleClick = (e: MouseEvent<SVGSVGElement>) => {
+  const onClick = (e: MouseEvent<SVGSVGElement>) => {
+    const p = press.current;
+    press.current = null;
     const m = svgRef.current?.getScreenCTM();
-    if (!m || !isBare(e.target)) return;
-    e.preventDefault();
-    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
-    const to = closeUp(def, face, p);
-    const now = goal.current;
+    // A click that began on a control, ended a drag, puts down a cable or is the second of a double-click is not for this.
+    if (!m || !p || p.moved || e.detail > 1 || pendingStore.get() || !isBare(e.target)) return;
+    const at = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    // As drawn whole: the panel's own width does not change as it comes closer.
+    const px = (m.a * drawn.current.w) / face.w;
+    const to = closeUp(def, face, at, closest(def, px));
     // The section already shown: back to the whole panel.
-    go(now && boxOf(now) === boxOf(to) ? null : to);
+    const section = sectionAt(def, at);
+    const again = goal.current && section === shown.current;
+    shown.current = section;
+    go(again ? null : to);
   };
   const onPointerDown = (e: PointerEvent<SVGSVGElement>) => {
-    drag.current =
-      goal.current && e.button === 0 && e.pointerType === 'mouse' && isBare(e.target)
-        ? { x: e.clientX, y: e.clientY, from: drawn.current }
+    // Not a finger, which swipes the panel and taps it to put things away.
+    press.current =
+      e.button === 0 && e.pointerType !== 'touch' && isBare(e.target)
+        ? { x: e.clientX, y: e.clientY, from: drawn.current, moved: false }
         : null;
   };
   const onPointerMove = (e: PointerEvent<SVGSVGElement>) => {
-    const d = drag.current;
+    const p = press.current;
+    if (!p || !e.buttons) return;
+    const dx = e.clientX - p.x;
+    const dy = e.clientY - p.y;
+    if (!p.moved && Math.hypot(dx, dy) < SLOP) return;
+    p.moved = true;
     const px = svgRef.current?.getScreenCTM()?.a;
-    if (!d || !px) return;
-    if (!e.buttons) {
-      drag.current = null;
-      return;
-    }
-    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 4) return;
-    go(
-      onFace(
-        { ...d.from, x: d.from.x - (e.clientX - d.x) / px, y: d.from.y - (e.clientY - d.y) / px },
-        face
-      ),
-      false
-    );
+    if (!px || !goal.current) return;
+    go(onFace({ ...p.from, x: p.from.x - dx / px, y: p.from.y - dy / px }, face), false);
   };
 
   return {
@@ -182,7 +223,8 @@ export function useSectionZoom(
     whole: () => go(null),
     handlers: on
       ? {
-          onDoubleClick,
+          style: { cursor: close ? NEAR : BARE },
+          onClickCapture: onClick,
           onPointerDownCapture: onPointerDown,
           onPointerMoveCapture: onPointerMove,
         }

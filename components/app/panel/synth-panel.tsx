@@ -124,7 +124,7 @@ export interface SynthPanelProps {
   outline?: boolean;
   /** Print the panel in English, where the definition has a `translation`; otherwise ignored. */
   english?: boolean;
-  /** A double-click on bare panel brings that section closer (`section-zoom.ts`). */
+  /** A click on bare panel brings that section closer (`section-zoom.ts`). */
   sectionZoom?: boolean;
   /** Magnifier zoom; 0 for none. */
   zoom?: number;
@@ -524,16 +524,15 @@ export function SynthPanel({
     }
   };
 
-  const near = useSectionZoom(svgRef, def, whole, sectionZoom);
+  const near = useSectionZoom(svgRef, def, whole, sectionZoom && !areasOn);
 
   return (
     <>
       <svg
         ref={svgRef}
         {...near.handlers}
-        style={near.close ? { cursor: 'move' } : undefined}
         viewBox={`${face.x} 0 ${face.w} ${face.h}`}
-        className="block h-auto w-full select-none"
+        className={`block h-auto w-full select-none${sectionZoom ? 'kys-section-zoom' : ''}`}
         role="group"
         aria-label={`${def.maker} ${def.name} front panel`}
         onPointerMove={pending || zoom ? onMove : undefined}

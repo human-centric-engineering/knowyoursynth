@@ -633,6 +633,11 @@ controls, a view of this same page's state, with the full panel one tap away. Wh
 the note below gives way to a bar leading back to it. `f-phone-and-tablet` t-65 made the panel and keyboard work on
 touch:
 
+- **A section brought closer** (`components/app/panel/section-zoom.ts`): a click on bare panel fills the panel's space with
+  the section there, 1.5× to 3×, and no closer than makes the panel's usual knob 60 px across. Only the SVG's `viewBox` moves, so every control works and nothing round it is laid out
+  again. A drag or the arrow keys move about; the same section, **Whole panel** or Esc goes back, and so does a search,
+  tour or lesson that points at something out of sight. Bare panel is what has no `role` and no mouse
+  pointer of its own, so a new part that can be clicked must have one of them. Mouse and pen only: a finger swipes the panel. Off in the Areas view.
 - **Under `lg` the panel is fitted as it was before the frame** (from `lg` up see `panel-fit.ts` above). The
   zoom on the panel's foot strip (−, a readout reading Fit or the size, +; t-209) draws the panel at 90% of the fitted width, or up from it in tenths to
   200%, inside its

@@ -347,6 +347,10 @@ import {
 
 const PANEL_HELP = [
   [
+    'See a section closer',
+    'With a mouse or trackpad, click the panel where there is no control. Everything still works. Drag the panel or use the arrow keys to move about, click another section to go to it, and click the same one, Whole panel or Esc to go back.',
+  ],
+  [
     'Knobs',
     'Drag up or down to turn. Hold Shift for fine moves. Double-click to put it back where the patch had it.',
   ],

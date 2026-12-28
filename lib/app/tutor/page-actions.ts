@@ -418,7 +418,7 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
   },
   {
     what: 'The panel’s size',
-    names: ['Zoom out', 'Zoom in', 'Fit the panel to the page'],
+    names: ['Zoom out', 'Zoom in', 'Fit the panel to the page', /^Whole panel/],
     user: LOOK,
   },
   { what: 'Full screen', names: [/full screen/i], user: LOOK },
