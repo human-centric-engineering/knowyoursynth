@@ -337,15 +337,25 @@ describe('a click on bare panel', () => {
     expect(box()).not.toBe(WHOLE);
   });
 
-  it('goes a little past the top edge, clear of the Whole panel button, and no further', () => {
+  it('stops at every edge of the panel, its button in the left corner once at the right edge', () => {
     const { svg, mouse, click, box } = drawn();
     click(one);
-    now += 1000;
-    fireEvent.pointerDown(svg, { ...mouse, clientX: 300, clientY: 100 });
-    fireEvent.pointerMove(svg, { ...mouse, clientX: 300, clientY: 5000 });
-    const top = Number((box() ?? '').split(' ')[1]);
-    expect(top).toBeLessThan(0);
-    expect(top).toBeGreaterThan(-60);
+    const dragTo = (dx: number, dy: number) => {
+      now += 1000;
+      fireEvent.pointerDown(svg, { ...mouse, clientX: 0, clientY: 0 });
+      fireEvent.pointerMove(svg, { ...mouse, clientX: dx, clientY: dy });
+      fireEvent.pointerUp(window);
+      return (box() ?? '').split(' ').map(Number);
+    };
+    const corner = () =>
+      screen.getByRole('button', { name: /Whole panel/ }).parentElement?.classList;
+    const [x, y] = dragTo(9000, 9000);
+    expect([x, y]).toEqual([face.x, 0]);
+    expect(corner()?.contains('is-left')).toBe(false);
+    const [x2, y2, w, h] = dragTo(-9000, -9000);
+    expect(x2 + w).toBeCloseTo(face.x + face.w);
+    expect(y2 + h).toBeCloseTo(face.h);
+    expect(corner()?.contains('is-left')).toBe(true);
   });
 
   it('is shown whole when the Areas view comes on', () => {

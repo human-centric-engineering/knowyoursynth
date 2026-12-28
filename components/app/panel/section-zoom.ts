@@ -32,19 +32,17 @@ const ROOM = 0.06;
 const GLIDE_MS = 320;
 /** How long after a click the panel takes no other: a double-click's second would land on whatever has moved under it. */
 const SETTLE_MS = 500;
-/** The height the Whole panel button takes at the top of the panel, in px. */
-const BUTTON_PX = 52;
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const boxOf = (r: ViewRect) => `${r.x} ${r.y} ${r.w} ${r.h}`;
 const holds = (r: ViewRect, p: { x: number; y: number }) =>
   p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
 
-/** `r` kept on the face, or moved past its top edge by up to `over`. */
-const onFace = (r: ViewRect, face: ViewRect, over = 0): ViewRect => ({
+/** `r` kept on the face. */
+const onFace = (r: ViewRect, face: ViewRect): ViewRect => ({
   ...r,
   x: clamp(r.x, face.x, face.x + face.w - r.w),
-  y: clamp(r.y, face.y - over, face.y + face.h - r.h),
+  y: clamp(r.y, face.y, face.y + face.h - r.h),
 });
 
 /** The smallest section at `p`; null where there is none. */
@@ -159,10 +157,13 @@ export function useSectionZoom(
   on: boolean
 ): {
   close: boolean;
+  /** Against the panel's right edge, where nothing could be moved out from under a button in that corner. */
+  atRight: boolean;
   whole: () => void;
   handlers: SVGAttributes<SVGSVGElement>;
 } {
   const [close, setClose] = useState(false);
+  const [atRight, setAtRight] = useState(false);
   const goal = useRef<ViewRect | null>(null); // where it is going, or is; null for the whole panel
   const shown = useRef<ViewRect | null>(null); // the section last brought closer
   const drawn = useRef<ViewRect>(face);
@@ -197,6 +198,7 @@ export function useSectionZoom(
       const end = to ?? { x, y, w, h };
       goal.current = to;
       setClose(!!to);
+      setAtRight(!!to && to.x + to.w > x + w - 1);
       cancelAnimationFrame(frame.current);
       if (!glide || lessMovement()) {
         draw(end);
@@ -221,15 +223,6 @@ export function useSectionZoom(
     [draw, x, y, w, h]
   );
 
-  // Moving about can go a little past the top edge, to bring what is there out from under the Whole panel button.
-  const over = useCallback(
-    (r: ViewRect) => {
-      const px = ((svgRef.current?.getScreenCTM()?.a ?? 1) * drawn.current.w) / r.w;
-      return px ? BUTTON_PX / px : 0;
-    },
-    [svgRef]
-  );
-
   // Another synth or layout is shown whole, and so is the Areas view.
   useEffect(() => {
     go(null, false);
@@ -242,7 +235,7 @@ export function useSectionZoom(
       const r = goal.current;
       if (!r) return;
       const to = { ...r, x: r.x + dx * r.w, y: r.y + dy * r.h };
-      go(onFace(to, { x, y, w, h }, over(r)));
+      go(onFace(to, { x, y, w, h }));
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
@@ -321,7 +314,7 @@ export function useSectionZoom(
       svg?.removeEventListener('focusin', onFocus);
       window.removeEventListener('keydown', onKey, true);
     };
-  }, [close, go, over, svgRef, def, x, y, w, h]);
+  }, [close, go, svgRef, def, x, y, w, h]);
 
   const onClick = (e: MouseEvent<SVGSVGElement>) => {
     const p = press.current;
@@ -394,11 +387,12 @@ export function useSectionZoom(
     if (!m?.a || !goal.current) return;
     const px = (m.a * drawn.current.w) / p.from.w;
     const to = { ...p.from, x: p.from.x - dx / px, y: p.from.y - dy / px };
-    go(onFace(to, face, over(p.from)), false);
+    go(onFace(to, face), false);
   };
 
   return {
     close,
+    atRight,
     whole: () => {
       settle();
       go(null);

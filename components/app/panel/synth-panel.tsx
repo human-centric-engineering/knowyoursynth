@@ -516,7 +516,7 @@ export function SynthPanel({
   return (
     <>
       {near.close && (
-        <div className="kys-whole-panel-at">
+        <div className={cn('kys-whole-panel-at', near.atRight && 'is-left')}>
           <button type="button" className="kys-whole-panel" onClick={near.whole}>
             Whole panel <kbd>Esc</kbd>
           </button>
