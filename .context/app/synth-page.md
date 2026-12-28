@@ -638,7 +638,7 @@ touch:
   again. A drag or the arrow keys move about; the same section, **Whole panel** or Esc goes back, and so does a search,
   tour, lesson, tutor's offer or mod lane that newly points at something out of sight; Tab moves the view to what it
   reaches. Escape and a click are left to a menu, drawer or dialog that is open. Bare panel is what has no `role` and no mouse
-  pointer of its own, so a new part that can be clicked must have one of them. Mouse only: a finger or pen swipes the panel. Off in the Areas view.
+  pointer of its own, so a new part that can be clicked must have one of them. Mouse only: a finger or pen swipes the panel. Off in the Areas view and the tour. The page must measure the panel a frame after it marks something on it, once it is whole again.
 - **Under `lg` the panel is fitted as it was before the frame** (from `lg` up see `panel-fit.ts` above). The
   zoom on the panel's foot strip (−, a readout reading Fit or the size, +; t-209) draws the panel at 90% of the fitted width, or up from it in tenths to
   200%, inside its

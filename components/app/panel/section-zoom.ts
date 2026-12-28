@@ -31,7 +31,7 @@ const KNOB_PX = 60;
 const ROOM = 0.06;
 const GLIDE_MS = 320;
 /** How long after a click the panel takes no other: a double-click's second would land on whatever has moved under it. */
-const SETTLE_MS = 450;
+const SETTLE_MS = 500;
 /** The height the Whole panel button takes at the top of the panel, in px. */
 const BUTTON_PX = 52;
 
@@ -177,6 +177,12 @@ export function useSectionZoom(
     up: boolean;
   } | null>(null);
   const settled = useRef(0); // when the panel takes clicks again
+  const refused = useRef(false); // the press under way came before that
+  const zoomed = useRef(false); // the last single click was the zoom's: a second with it is no control's
+  const settle = () => {
+    settled.current = performance.now() + SETTLE_MS;
+    zoomed.current = true;
+  };
   const { x, y, w, h } = face;
 
   const draw = useCallback(
@@ -262,17 +268,22 @@ export function useSectionZoom(
     };
     // What is newly pointed at may be out of sight: the whole panel is shown for it, at once, since the page goes on to
     // measure where it is and scroll to it.
-    let known = marked(def);
+    const first = marked(def);
+    const known = new Set(first.keys());
+    const keyOf = (m: Map<string, unknown>) => [...m.keys()].sort().join('|');
+    const sets = new Set([keyOf(first)]);
     const onMark = () => {
       const now = marked(def);
       const r = goal.current;
-      if (!r) return;
+      // The same marks as at some time since it came closer are only put back: after a line of the lesson was pointed
+      // at, or an undo, or as an open lane is drawn in.
+      const key = keyOf(now);
+      if (!r || sets.has(key)) return;
       const fresh = [...now].filter(([id]) => !known.has(id));
-      // Pointing at one line of a lesson lights less of what it lit, and coming off it lights it all again: only what
-      // was not marked before counts as new, or marks that are all out of sight.
       const hidden = now.size > 0 && ![...now.values()].some((at) => holds(r, at));
       if (hidden || fresh.some(([, at]) => !holds(r, at))) go(null, false);
-      if (fresh.length) known = now;
+      sets.add(key);
+      fresh.forEach(([id]) => known.add(id));
     };
     // A lesson's move turns what it lights, which must be seen.
     const onMove = () => {
@@ -317,10 +328,14 @@ export function useSectionZoom(
     press.current = null;
     const m = svgRef.current?.getScreenCTM();
     // Not the panel's own either, which would drop a cable that is being held.
-    if (p?.moved || performance.now() < settled.current) {
+    const second = zoomed.current && e.detail > 1;
+    const stop = p?.moved || refused.current || second || performance.now() < settled.current;
+    refused.current = false;
+    if (stop) {
       e.stopPropagation();
       return;
     }
+    zoomed.current = false;
     // A click that began on a control, ended a drag, puts down a cable or is the second of a double-click is not for this.
     if (!m || !p || e.detail > 1 || pendingStore.get() || !isBare(e.target)) return;
     if (p.strip && !stripOpen()) return; // it put the strip away
@@ -336,11 +351,12 @@ export function useSectionZoom(
       now &&
       (section ? section === shown.current : Math.hypot(to.x - now.x, to.y - now.y) < now.w * 0.05);
     shown.current = section;
-    settled.current = performance.now() + SETTLE_MS;
+    settle();
     go(again ? null : to);
   };
   const onPointerDown = (e: PointerEvent<SVGSVGElement>) => {
-    if (performance.now() < settled.current) {
+    refused.current = performance.now() < settled.current;
+    if (refused.current) {
       press.current = null;
       e.stopPropagation();
       return;
@@ -383,14 +399,17 @@ export function useSectionZoom(
 
   return {
     close,
-    whole: () => go(null),
+    whole: () => {
+      settle();
+      go(null);
+    },
     handlers: on
       ? {
           style: { cursor: close ? NEAR : BARE },
           onClickCapture: onClick,
           // A control's double-click puts it back to the patch: not when the first click was the zoom's.
           onDoubleClickCapture: (e) => {
-            if (performance.now() < settled.current) e.stopPropagation();
+            if (zoomed.current) e.stopPropagation();
           },
           onPointerDownCapture: onPointerDown,
           onPointerMoveCapture: onPointerMove,

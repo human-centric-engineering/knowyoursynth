@@ -3295,18 +3295,28 @@ function Synth({
   // As each of a step's moves is made (Next step, Replay changes), its control is revealed the same way.
   useEffect(() => {
     if (!small || sheet !== 'lesson' || dockSnap !== 'half') return undefined;
-    return moveStore.subscribe(() => {
+    // A frame on, once a panel with one section brought closer is whole again.
+    let t = 0;
+    const off = moveStore.subscribe(() => {
+      cancelAnimationFrame(t);
       const m = moveStore.get();
-      const svg = frameRef.current?.querySelector('svg');
-      if (m && svg)
-        revealOnPanel({
-          svg,
-          scroller: scrollerRef.current,
-          def,
-          ids: m.ids,
-          sheetTop: window.innerHeight * (1 - HALF_HEIGHT),
-        });
+      if (!m) return;
+      t = requestAnimationFrame(() => {
+        const svg = frameRef.current?.querySelector('svg');
+        if (svg)
+          revealOnPanel({
+            svg,
+            scroller: scrollerRef.current,
+            def,
+            ids: m.ids,
+            sheetTop: window.innerHeight * (1 - HALF_HEIGHT),
+          });
+      });
     });
+    return () => {
+      cancelAnimationFrame(t);
+      off();
+    };
   }, [small, sheet, dockSnap, def, scrollerRef]);
 
   // In the frame the panel has a room of its own, which it is bigger than when it is at its smallest or zoomed: what the
@@ -3331,10 +3341,17 @@ function Synth({
   }, [onLesson, litKey, card, showOnPanel]);
   useEffect(() => {
     if (!onLesson) return undefined;
-    return moveStore.subscribe(() => {
+    // A frame on, as above.
+    let t = 0;
+    const off = moveStore.subscribe(() => {
+      cancelAnimationFrame(t);
       const m = moveStore.get();
-      if (m) showOnPanel(m.ids);
+      if (m) t = requestAnimationFrame(() => showOnPanel(m.ids));
     });
+    return () => {
+      cancelAnimationFrame(t);
+      off();
+    };
   }, [onLesson, showOnPanel]);
 
   // The sequencer's open mod lane rings the control it moves: that is brought into view the same way, as a lane is
@@ -4792,7 +4809,7 @@ function Synth({
                                   outline={view.outline}
                                   english={english}
                                   zoom={zoom}
-                                  sectionZoom
+                                  sectionZoom={!tourOn}
                                   areasOn={areasOn}
                                   dimOn={look === 'use'}
                                   liveGlow={liveGlow}

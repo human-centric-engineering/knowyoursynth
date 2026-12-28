@@ -451,4 +451,55 @@ describe('a click on bare panel', () => {
     fireEvent.keyDown(button as HTMLButtonElement, { key: 'Escape' });
     expect(box()).toBe(close);
   });
+
+  it('refuses the second click of a slow double-click, on the panel or on Whole panel', () => {
+    const { svg, mouse, click } = drawn();
+    const jack = screen.getAllByRole('button', { name: /output/i })[0];
+    const second = () => {
+      // Pressed before the panel has settled, let go after.
+      now += 400;
+      fireEvent.pointerDown(jack, mouse);
+      now += 200;
+      fireEvent.click(jack, { detail: 1 });
+      // And one pressed just after it.
+      fireEvent.pointerDown(jack, mouse);
+      fireEvent.click(jack, { detail: 2 });
+      expect(pendingStore.get()).toBeNull();
+    };
+    click(one);
+    second();
+    fireEvent.click(screen.getByRole('button', { name: /Whole panel/ }));
+    second();
+    // A click of its own is the jack's again.
+    now += 1000;
+    fireEvent.pointerDown(svg, mouse);
+    fireEvent.click(jack, { detail: 1 });
+    expect(pendingStore.get()).not.toBeNull();
+  });
+
+  it('stays while a lane out of sight is drawn in, and after an undo puts the lit controls back', () => {
+    const { click, box } = drawn();
+    click(one);
+    const [x, y, w, h] = (box() ?? '').split(' ').map(Number);
+    const sees = (c: { x: number; y: number }) =>
+      c.x >= x && c.x <= x + w && c.y >= y && c.y <= y + h;
+    const near = modelD.controls.find(sees)?.id ?? '';
+    const far = modelD.controls.find((c) => !sees(c))?.id ?? '';
+    const close = box();
+    click(one);
+    act(() => laneStore.set({ id: far, step: 0 }));
+    click(one);
+    act(() => laneStore.set({ id: far, step: 1, value: 3 }));
+    expect(box()).toBe(close);
+
+    click(one);
+    act(() => {
+      laneStore.set(null);
+      highlightStore.set([far]);
+    });
+    click(one);
+    act(() => highlightStore.set([near]));
+    act(() => highlightStore.set([far]));
+    expect(box()).toBe(close);
+  });
 });
