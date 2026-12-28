@@ -1,0 +1,1888 @@
+{
+  "schema_version": "0.13.0",
+  "device": {
+    "id": "cre8audio-west-pest",
+    "manufacturer": "Cre8audio (with Pittsburgh Modular)",
+    "model": "West Pest",
+    "category": "40HP Eurorack semi-modular monophonic synthesiser with button keyboard, MIDI-to-CV, sequencer/arpeggiator and multi-function modulation output",
+    "based_on": "Pittsburgh Modular designs (Richard Nicol). 'West coast' companion to the East Beast: same VCO, LFO and controller, with a wavefolder and a low-pass-gate style dynamics controller.",
+    "sources": [
+      {
+        "id": "manual",
+        "title": "Cre8audio West Pest User Guide v1.5",
+        "kind": "user_manual",
+        "file": "West_Pest_Manual_v1.5.pdf",
+        "pages": 21,
+        "note": "Panel graphic with numbered controls (section 2) and internal patching diagram (3.5) read from page images; 4-bit display patterns are graphics and not transcribed."
+      },
+      {
+        "id": "synthanatomy_fw15",
+        "title": "Synth Anatomy: Cre8audio West Pest 1.5 gets new features and improvements (July 2024)",
+        "kind": "other",
+        "url": "https://synthanatomy.com/2024/07/namm-2022-cre8audio-west-pest-a-semi-modular-budget-west-coast-synthesizer.html",
+        "note": "Firmware 1.5 change list; launch specs and price."
+      },
+      {
+        "id": "perfectcircuit",
+        "title": "Perfect Circuit: Cre8audio West Pest review",
+        "kind": "other",
+        "url": "https://www.perfectcircuit.com/signal/cre8audio-west-pest-review",
+        "note": "Dynamics controller combines filter and VCA (no vactrol); sync input listed but hard/soft not stated."
+      },
+      {
+        "id": "davetron",
+        "title": "synth-docs: Cre8 Audio East Beast",
+        "kind": "other",
+        "url": "https://davetron5000.github.io/synth-docs/synths/cre8-audio-east-beast.html",
+        "note": "Community reference: no program change; CV inputs top out at +5 V; post-1.5 decay values."
+      },
+      {
+        "id": "elektronauts",
+        "title": "Elektronauts forum: Cre8audio East Beast & West Pest",
+        "kind": "other",
+        "url": "https://elektronauts.com/t/cre8audio-east-beast-west-pest/172544?page=14",
+        "note": "User reports: early firmware CC learn bug (CC1 only), CC assignment by holding Edit + G#, DC adapter labelled 15 V."
+      }
+    ],
+    "firmware_history": [
+      {
+        "version": "early (0.9-1.0)",
+        "note": "Early units; support confirmed a bug where only CC1 worked for the multi-tool (user reports).",
+        "confidence": "inferred"
+      },
+      {
+        "version": "1.5",
+        "date": "2024-07",
+        "note": "Free update: arpeggiator gains a fourth octave; LED feedback rewritten; multi-tool uses eight scaling steps per mode with MIDI CC control of LFO, random and envelope amount; 0-5 V mode quantised (seven options); LFO phase fix and updates on rate change; decay lengths rescaled; random timings reconfigured. The v1.5 manual reflects these changes. This model follows firmware 1.5.",
+        "confidence": "stated"
+      }
+    ],
+    "launch": {
+      "announced": "NAMM 2022",
+      "released": "2022-06",
+      "price_usd": 249.99,
+      "in_box": "synth in desktop case, DC power supply, five patch cables",
+      "confidence": "stated"
+    }
+  },
+  "architecture": {
+    "synthesis": "subtractive",
+    "synthesis_note": "Single VCO through a wavefolder (adds harmonics) into a low-pass-gate style dynamics controller (level and brightness together).",
+    "signal_path": "analogue",
+    "signal_path_note": "Analogue VCO, wavefolder and dynamics controller; digital controller, clock, sequencer and multi-tool.",
+    "voices": 1,
+    "polyphony_mode": "monophonic",
+    "poly_chain_max_units": null,
+    "patch_memory": false,
+    "patch_memory_note": "No patch memory (knobs are the patch). 13 sequence/arpeggio pattern slots; controller settings persist until factory reset.",
+    "semi_modular": true,
+    "panel_counts": {
+      "knobs": 11,
+      "buttons": 17,
+      "jacks": 20,
+      "leds": 9
+    },
+    "panel_counts_note": "From the numbered panel graphic: 13 note buttons (C1-C2), octave up/down, tap clock and edit buttons; all jacks 3.5 mm.",
+    "summary": "Pre-patched: MIDI/keyboard pitch to the VCO (summed with the pitch jack), VCO to wavefolder to dynamics controller, gate to the dynamics controller, LFO triangle to FM, fold modulation and dynamics release modulation. Any patch cable into a normalled input breaks that internal route."
+  },
+  "modules": [
+    {
+      "id": "osc",
+      "type": "oscillator",
+      "name": "Oscillator",
+      "panel_section": "oscillator",
+      "description": "Wide-range analogue saw-core VCO (Pittsburgh Modular) with linear FM, waveshaper giving sine, triangle, saw, two-wave combinations and pitched noise; sync input.",
+      "properties": {
+        "waveforms": ["sine", "triangle", "saw", "combinations", "pitched noise"],
+        "fm": "linear"
+      },
+      "inputs": ["osc.pitch_in", "osc.sync_in", "osc.fm_in"],
+      "outputs": ["osc.out"]
+    },
+    {
+      "id": "fold",
+      "type": "effects",
+      "name": "Waveform Contour",
+      "panel_section": "waveform contour",
+      "description": "Wavefolder adding harmonics, up to 6 folds; FOLD sets the base amount, FOLD MOD attenuates CV.",
+      "properties": {
+        "max_folds": 6,
+        "subtype": "wavefolder"
+      },
+      "inputs": ["fold.in", "fold.mod_in"],
+      "outputs": ["fold.out"]
+    },
+    {
+      "id": "dyn",
+      "type": "vca",
+      "name": "Dynamics Controller",
+      "panel_section": "dynamics controller",
+      "description": "Modern take on the Buchla low-pass gate: sharp attack, release curve started by the rising gate, sustain level while the gate is high, resonance, voltage-controlled release time, master volume.",
+      "properties": {
+        "type": "low-pass gate"
+      },
+      "inputs": ["dyn.in", "dyn.mod_in", "dyn.gate_in"],
+      "outputs": ["dyn.out"]
+    },
+    {
+      "id": "lfo",
+      "type": "lfo",
+      "name": "LFO",
+      "panel_section": "lfo",
+      "description": "Dual-range LFO with triangle (+/-5 V) and square outputs: high 2-500 Hz, low 41 s to 5 Hz.",
+      "properties": {
+        "range_high_hz": [2, 500],
+        "range_low": "41 s to 5 Hz"
+      },
+      "inputs": [],
+      "outputs": ["lfo.tri", "lfo.sqr"]
+    },
+    {
+      "id": "ctrl",
+      "type": "midi_to_cv",
+      "name": "Controller and MIDI to CV",
+      "panel_section": "keyboard buttons",
+      "description": "13-button C-C keyboard with octave buttons (9 octaves, MIDI notes 0-107) and a 10-octave MIDI-to-CV converter (notes 0-119 to 0-10 V, 1 V/oct); 5 V gate; MIDI out or thru.",
+      "properties": {
+        "keys": 13,
+        "octaves": 9,
+        "midi_to_cv_octaves": 10
+      },
+      "inputs": ["ctrl.midi_in", "ctrl.seq_in"],
+      "outputs": [
+        "ctrl.pitch_out",
+        "ctrl.gate_out",
+        "ctrl.midi_out",
+        "ctrl.notes",
+        "ctrl.midi_clock",
+        "ctrl.cc"
+      ]
+    },
+    {
+      "id": "clk",
+      "type": "gate_logic",
+      "name": "Clock",
+      "panel_section": "tap clock / clock jacks",
+      "description": "Tap tempo (last 2-3 taps), external MIDI or gate clock (divided 1-4), or random clock (+/-90% per step). Clock out sends 10 ms triggers while the sequencer runs.",
+      "inputs": ["clk.ext_in", "clk.midi"],
+      "outputs": ["clk.out", "clk.int"]
+    },
+    {
+      "id": "seq",
+      "type": "sequencer",
+      "name": "Sequencer / arpeggiator",
+      "panel_section": "keyboard buttons (s. functions)",
+      "description": "32-step note pattern entered as a sequence or held as an arpeggio; rests, transpose, octave range, random order, random pattern generator with rests and morphing, swing, gate length; 13 save slots.",
+      "properties": {
+        "steps": 32,
+        "pattern_slots": 13
+      },
+      "inputs": ["seq.notes_in", "seq.clock"],
+      "outputs": ["seq.notes_out"]
+    },
+    {
+      "id": "mt",
+      "type": "modulation_bus",
+      "name": "Multi-Function Tool",
+      "panel_section": "multi jack",
+      "description": "Digital 0-5 V generator: quantised MIDI CC voltage, clock-synced triangle LFO, clock-synced random voltage or exponential decay envelope; an assigned MIDI CC scales the LFO, random range or envelope height.",
+      "properties": {
+        "output_v": [0, 5]
+      },
+      "inputs": ["mt.clock", "mt.cc"],
+      "outputs": ["mt.out"]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "osc.fine",
+      "module": "osc",
+      "label": "fine",
+      "kind": "continuous",
+      "manual_ref": "5.2",
+      "panel_scale": {
+        "min": -1,
+        "max": 1,
+        "note": "centre = in tune"
+      },
+      "physical": {
+        "min": -150,
+        "max": 150,
+        "unit": "cents"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fine tune, +/-1.5 semitones."
+    },
+    {
+      "id": "osc.glide",
+      "module": "osc",
+      "label": "glide",
+      "kind": "continuous",
+      "manual_ref": "5.2",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked knob; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Portamento time; clockwise longer."
+    },
+    {
+      "id": "osc.fm",
+      "module": "osc",
+      "label": "fm",
+      "kind": "continuous",
+      "manual_ref": "5.2",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked knob; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Linear FM input level (internally the LFO)."
+    },
+    {
+      "id": "osc.wave",
+      "module": "osc",
+      "label": "osc wave",
+      "kind": "enum",
+      "manual_ref": "5.1",
+      "values": [
+        {
+          "value": "sine",
+          "label": "Sine"
+        },
+        {
+          "value": "triangle",
+          "label": "Triangle"
+        },
+        {
+          "value": "saw",
+          "label": "Saw"
+        },
+        {
+          "value": "combination",
+          "label": "Combination (two waveforms)",
+          "meaning": "louder; exact combinations not listed"
+        },
+        {
+          "value": "pitched_noise",
+          "label": "Pitched noise",
+          "meaning": "rapid random switching between the waveforms"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Edit (yellow) + C1"
+        }
+      ],
+      "function": "Waveform selection (LEDs show the selected wave or waves).",
+      "confidence": "inferred",
+      "note": "The manual mentions combination waves but not which ones or the cycling order. Reviews say waveforms can be selected singly or combined (several wave LEDs lit)."
+    },
+    {
+      "id": "osc.wave_random",
+      "module": "osc",
+      "label": "osc wave random",
+      "kind": "boolean",
+      "manual_ref": "5.1",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Tap Clock (white) + C1"
+        }
+      ],
+      "function": "Picks a random waveform for each note."
+    },
+    {
+      "id": "fold.amount",
+      "module": "fold",
+      "label": "fold",
+      "kind": "continuous",
+      "manual_ref": "6.2",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked knob; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Wavefolder depth, up to 6 folds; starting point when modulated."
+    },
+    {
+      "id": "fold.mod",
+      "module": "fold",
+      "label": "fold mod",
+      "kind": "continuous",
+      "manual_ref": "6.2",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked knob; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fold CV input level (internally the LFO triangle)."
+    },
+    {
+      "id": "dyn.sustain",
+      "module": "dyn",
+      "label": "sustain",
+      "kind": "continuous",
+      "manual_ref": "7.2",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked knob; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Level held while the gate is high."
+    },
+    {
+      "id": "dyn.release",
+      "module": "dyn",
+      "label": "release",
+      "kind": "continuous",
+      "manual_ref": "7.2",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked knob; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Decay time; the curve starts on the rising gate."
+    },
+    {
+      "id": "dyn.release_mod",
+      "module": "dyn",
+      "label": "release mod",
+      "kind": "continuous",
+      "manual_ref": "7.2",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked knob; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Release CV input level (internally the LFO triangle)."
+    },
+    {
+      "id": "dyn.resonance",
+      "module": "dyn",
+      "label": "resonance",
+      "kind": "continuous",
+      "manual_ref": "7.2",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked knob; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Dynamics controller resonance."
+    },
+    {
+      "id": "dyn.volume",
+      "module": "dyn",
+      "label": "volume",
+      "kind": "continuous",
+      "manual_ref": "7.2",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked knob; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Overall output volume."
+    },
+    {
+      "id": "lfo.rate",
+      "module": "lfo",
+      "label": "lfo (rate)",
+      "kind": "continuous",
+      "manual_ref": "8.3",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked knob; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "LFO speed."
+    },
+    {
+      "id": "lfo.range",
+      "module": "lfo",
+      "label": "lfo range",
+      "kind": "enum",
+      "manual_ref": "8.1",
+      "values": [
+        {
+          "value": "high",
+          "label": "High",
+          "meaning": "2 Hz to 500 Hz"
+        },
+        {
+          "value": "low",
+          "label": "Low",
+          "meaning": "41 s to 5 Hz"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Edit (yellow) + D#"
+        }
+      ],
+      "function": "LFO range."
+    },
+    {
+      "id": "ctrl.keys",
+      "module": "ctrl",
+      "label": "C1-C2 note buttons",
+      "kind": "integer",
+      "manual_ref": "9.5",
+      "range": {
+        "min": 0,
+        "max": 107,
+        "note": "MIDI note"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "13 note buttons"
+        }
+      ],
+      "function": "Play notes (13 buttons, C to C)."
+    },
+    {
+      "id": "ctrl.octave",
+      "module": "ctrl",
+      "label": "oct + / oct -",
+      "kind": "integer",
+      "manual_ref": "9.5",
+      "range": {
+        "min": 0,
+        "max": 8
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "Octave Up/Down buttons"
+        }
+      ],
+      "function": "Keyboard octave over a 9-octave range."
+    },
+    {
+      "id": "ctrl.midi_octave",
+      "module": "ctrl",
+      "label": "MIDI octave offset",
+      "kind": "integer",
+      "manual_ref": "9.4",
+      "range": {
+        "min": -2,
+        "max": 2
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Tap Clock (white) + Octave Up/Down"
+        }
+      ],
+      "function": "Shifts incoming MIDI notes within a 5-octave range.",
+      "confidence": "inferred",
+      "note": "'Within a 5 octave range'; the split around 0 is not stated."
+    },
+    {
+      "id": "ctrl.midi_channel",
+      "module": "ctrl",
+      "label": "channel",
+      "kind": "enum",
+      "manual_ref": "9.4",
+      "values": [
+        {
+          "value": "1"
+        },
+        {
+          "value": "2"
+        },
+        {
+          "value": "3"
+        },
+        {
+          "value": "4"
+        },
+        {
+          "value": "5"
+        },
+        {
+          "value": "6"
+        },
+        {
+          "value": "7"
+        },
+        {
+          "value": "8"
+        },
+        {
+          "value": "9"
+        },
+        {
+          "value": "10"
+        },
+        {
+          "value": "11"
+        },
+        {
+          "value": "12"
+        },
+        {
+          "value": "13"
+        },
+        {
+          "value": "14"
+        },
+        {
+          "value": "15"
+        },
+        {
+          "value": "16"
+        },
+        {
+          "value": "omni"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Edit (yellow) + G#"
+        }
+      ],
+      "function": "MIDI channel (shown in 4-bit binary; blinks for omni)."
+    },
+    {
+      "id": "ctrl.bend_range",
+      "module": "ctrl",
+      "label": "pitch bend",
+      "kind": "enum",
+      "manual_ref": "9.4",
+      "values": [
+        {
+          "value": "2"
+        },
+        {
+          "value": "5"
+        },
+        {
+          "value": "7"
+        },
+        {
+          "value": "12"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Tap Clock (white) + D#"
+        }
+      ],
+      "function": "MIDI pitch bend range in semitones."
+    },
+    {
+      "id": "ctrl.retrigger",
+      "module": "ctrl",
+      "label": "env retrigger",
+      "kind": "boolean",
+      "manual_ref": "9.4",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Tap Clock (white) + D"
+        }
+      ],
+      "function": "New gate for every MIDI note on (on), or only when no notes are held (off)."
+    },
+    {
+      "id": "ctrl.hold",
+      "module": "ctrl",
+      "label": "hold",
+      "kind": "boolean",
+      "manual_ref": "9.4",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Edit (yellow) + D"
+        }
+      ],
+      "function": "Gate hold: ignore note offs (drones). Also the arpeggiator hold mode (on by default when switching to arpeggiator). Hold LED."
+    },
+    {
+      "id": "ctrl.midi_out_mode",
+      "module": "ctrl",
+      "label": "out/thru",
+      "kind": "enum",
+      "manual_ref": "9.4",
+      "values": [
+        {
+          "value": "out",
+          "label": "MIDI out",
+          "meaning": "button keyboard, sequencer and tap clock"
+        },
+        {
+          "value": "thru",
+          "label": "MIDI thru",
+          "meaning": "MIDI in only"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Tap Clock (white) + G#"
+        }
+      ],
+      "function": "MIDI out jack function."
+    },
+    {
+      "id": "ctrl.flip",
+      "module": "ctrl",
+      "label": "disable kbd",
+      "kind": "boolean",
+      "manual_ref": "9.9",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Tap Clock (white) + C2"
+        }
+      ],
+      "function": "Flips the note buttons to Yellow edit functions by default; hold Edit (yellow) to play notes."
+    },
+    {
+      "id": "ctrl.factory_reset",
+      "module": "ctrl",
+      "label": "factory reset",
+      "kind": "boolean",
+      "manual_ref": "10.1",
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold Octave Up + Octave Down + C2 for 5 s",
+          "when": "any_time"
+        }
+      ],
+      "function": "Resets all modes and erases saved sequences."
+    },
+    {
+      "id": "clk.tap",
+      "module": "clk",
+      "label": "tap clock",
+      "kind": "boolean",
+      "manual_ref": "9.5",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "Tap Clock button"
+        }
+      ],
+      "function": "Tap tempo (last 2-3 taps; resets after 3 s)."
+    },
+    {
+      "id": "clk.source",
+      "module": "clk",
+      "label": "clock source",
+      "kind": "enum",
+      "manual_ref": "9.5",
+      "values": [
+        {
+          "value": "tap",
+          "label": "Internal tap tempo"
+        },
+        {
+          "value": "midi",
+          "label": "External MIDI clock"
+        },
+        {
+          "value": "gate",
+          "label": "External gate clock"
+        },
+        {
+          "value": "random",
+          "label": "Internal random",
+          "meaning": "tap tempo +/- up to 90% per step"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Edit (yellow) + F#"
+        }
+      ],
+      "function": "Sequencer/arpeggiator clock."
+    },
+    {
+      "id": "clk.ext_div",
+      "module": "clk",
+      "label": "ext clock ÷",
+      "kind": "enum",
+      "manual_ref": "9.5",
+      "values": [
+        {
+          "value": "1"
+        },
+        {
+          "value": "2"
+        },
+        {
+          "value": "3"
+        },
+        {
+          "value": "4"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Tap Clock (white) + F#"
+        }
+      ],
+      "function": "Division of an external clock."
+    },
+    {
+      "id": "seq.on",
+      "module": "seq",
+      "label": "sequencer",
+      "kind": "boolean",
+      "manual_ref": "9.7",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Edit (yellow) + E"
+        }
+      ],
+      "function": "Sequencer/arpeggiator on (Seq LED solid = sequencer, blinking = arpeggiator)."
+    },
+    {
+      "id": "seq.mode",
+      "module": "seq",
+      "label": "seq/arp",
+      "kind": "enum",
+      "manual_ref": "9.7",
+      "values": [
+        {
+          "value": "seq",
+          "label": "Sequencer",
+          "meaning": "each press adds a step"
+        },
+        {
+          "value": "arp",
+          "label": "Arpeggiator",
+          "meaning": "held notes in played order"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Tap Clock (white) + E"
+        }
+      ],
+      "function": "How notes enter the pattern (switching keeps the pattern)."
+    },
+    {
+      "id": "seq.rest",
+      "module": "seq",
+      "label": "s.rest",
+      "kind": "boolean",
+      "manual_ref": "9.7",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Edit (yellow) + B"
+        }
+      ],
+      "function": "Adds a rest step."
+    },
+    {
+      "id": "seq.clear",
+      "module": "seq",
+      "label": "s.clear",
+      "kind": "boolean",
+      "manual_ref": "9.7",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Edit (yellow) + C2"
+        }
+      ],
+      "function": "Clears the pattern (and pattern morphing)."
+    },
+    {
+      "id": "seq.reset",
+      "module": "seq",
+      "label": "s.reset",
+      "kind": "boolean",
+      "manual_ref": "2",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Edit (yellow) + F"
+        }
+      ],
+      "function": "Panel legend 's.reset' on F; not described in the manual (probably restarts the pattern).",
+      "confidence": "speculative"
+    },
+    {
+      "id": "seq.generate",
+      "module": "seq",
+      "label": "s.generate",
+      "kind": "enum",
+      "manual_ref": "9.7",
+      "values": [
+        {
+          "value": "pattern",
+          "label": "Pattern"
+        },
+        {
+          "value": "pattern_rests",
+          "label": "Pattern with rests"
+        },
+        {
+          "value": "morphing",
+          "label": "Pattern morphing"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Tap Clock (white) + F"
+        }
+      ],
+      "function": "Random pattern generator (1-32 steps): press once, twice while blinking for 19% rests, three times for morphing (10% note changes)."
+    },
+    {
+      "id": "seq.transpose",
+      "module": "seq",
+      "label": "s.transpose",
+      "kind": "boolean",
+      "manual_ref": "9.7",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Edit (yellow) + G"
+        }
+      ],
+      "function": "Notes transpose the running pattern relative to its first note."
+    },
+    {
+      "id": "seq.swing",
+      "module": "seq",
+      "label": "s.swing",
+      "kind": "enum",
+      "manual_ref": "9.7",
+      "values": [
+        {
+          "value": "50"
+        },
+        {
+          "value": "54.5"
+        },
+        {
+          "value": "59"
+        },
+        {
+          "value": "63"
+        },
+        {
+          "value": "67"
+        },
+        {
+          "value": "72"
+        }
+      ],
+      "default": "50",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Tap Clock (white) + G"
+        }
+      ],
+      "function": "Swing on the pattern and clock out."
+    },
+    {
+      "id": "seq.gate_length",
+      "module": "seq",
+      "label": "s.gate",
+      "kind": "enum",
+      "manual_ref": "9.7",
+      "values": [
+        {
+          "value": "10ms"
+        },
+        {
+          "value": "30ms"
+        },
+        {
+          "value": "40%"
+        },
+        {
+          "value": "70%"
+        },
+        {
+          "value": "90%"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Tap Clock (white) + A"
+        }
+      ],
+      "function": "MIDI gate out length."
+    },
+    {
+      "id": "seq.octaves",
+      "module": "seq",
+      "label": "s.octaves",
+      "kind": "integer",
+      "manual_ref": "9.7",
+      "range": {
+        "min": 0,
+        "max": 3
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Edit (yellow) + A"
+        }
+      ],
+      "function": "Additional octaves the pattern cycles through."
+    },
+    {
+      "id": "seq.random",
+      "module": "seq",
+      "label": "s.random",
+      "kind": "boolean",
+      "manual_ref": "9.7",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Tap Clock (white) + B"
+        }
+      ],
+      "function": "Random order instead of as played (Random LED)."
+    },
+    {
+      "id": "seq.save",
+      "module": "seq",
+      "label": "save",
+      "kind": "integer",
+      "manual_ref": "9.7",
+      "range": {
+        "min": 1,
+        "max": 13
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Edit (yellow) + Octave Up then a note button"
+        }
+      ],
+      "function": "Save the pattern to slot C1-C2."
+    },
+    {
+      "id": "seq.load",
+      "module": "seq",
+      "label": "load",
+      "kind": "integer",
+      "manual_ref": "9.7",
+      "range": {
+        "min": 1,
+        "max": 13
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Edit (yellow) + Octave Down then a note button"
+        }
+      ],
+      "function": "Load slot C1-C2 (starts after the current pattern's last step)."
+    },
+    {
+      "id": "mt.mode",
+      "module": "mt",
+      "label": "multi function",
+      "kind": "enum",
+      "manual_ref": "9.8",
+      "values": [
+        {
+          "value": "quantized",
+          "label": "Quantised voltage",
+          "meaning": "0-5 V from the learned CC or mod wheel"
+        },
+        {
+          "value": "lfo",
+          "label": "Triangle LFO",
+          "meaning": "clock synced"
+        },
+        {
+          "value": "random",
+          "label": "Random voltage",
+          "meaning": "clock synced"
+        },
+        {
+          "value": "decay",
+          "label": "Decay envelope",
+          "meaning": "exponential"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Edit (yellow) + A#"
+        }
+      ],
+      "function": "Multi-tool output mode (shown on the display LEDs: mf.midi, mf.lfo, mf.rand, mf.env)."
+    },
+    {
+      "id": "mt.control",
+      "module": "mt",
+      "label": "multi control",
+      "kind": "enum",
+      "manual_ref": "9.8",
+      "values": [
+        {
+          "value": "unquantized"
+        },
+        {
+          "value": "48/V"
+        },
+        {
+          "value": "24/V"
+        },
+        {
+          "value": "16/V"
+        },
+        {
+          "value": "12/V"
+        },
+        {
+          "value": "8/V"
+        },
+        {
+          "value": "4/V"
+        },
+        {
+          "value": "2/V"
+        },
+        {
+          "value": "4/clk"
+        },
+        {
+          "value": "3/clk"
+        },
+        {
+          "value": "2/clk"
+        },
+        {
+          "value": "1/clk"
+        },
+        {
+          "value": "1/2clk"
+        },
+        {
+          "value": "1/3clk"
+        },
+        {
+          "value": "1/4clk"
+        },
+        {
+          "value": "1/6clk"
+        },
+        {
+          "value": "1/8clk"
+        },
+        {
+          "value": "60ms"
+        },
+        {
+          "value": "120ms"
+        },
+        {
+          "value": "240ms"
+        },
+        {
+          "value": "450ms"
+        },
+        {
+          "value": "900ms"
+        },
+        {
+          "value": "1800ms"
+        },
+        {
+          "value": "3600ms"
+        },
+        {
+          "value": "7200ms"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Tap Clock (white) + A#"
+        }
+      ],
+      "function": "Quantisation, rate or decay length, by mode.",
+      "note": "Quantised: unquantised, 48, 24, 16, 12, 8, 4, 2 levels/V; LFO: 3, 2, 1 cycles per clock, 1 per 2, 3, 4, 6, 8 clocks; random: 4, 3, 2, 1 per clock, 1 per 2, 3, 4, 8 clocks; decay 60-7200 ms."
+    },
+    {
+      "id": "mt.cc_learn",
+      "module": "mt",
+      "label": "MIDI CC learn",
+      "kind": "integer",
+      "manual_ref": "9.8",
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold Edit (yellow) + G# (hold)"
+        }
+      ],
+      "function": "Hold to assign the last received MIDI CC to the multi-tool.",
+      "note": "Forum users report support confirming this method (hold Edit + G#) and an early-firmware bug where only CC1 worked."
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack.pitch",
+      "label": "pitch",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "osc.pitch_in",
+      "function": "1 V/oct pitch input; summed with the internal keyboard/MIDI pitch.",
+      "panel_number": 21
+    },
+    {
+      "id": "jack.sync",
+      "label": "sync",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "sync",
+      "connector": "3.5 mm",
+      "node": "osc.sync_in",
+      "function": "Oscillator sync input (panel only; not described in the manual).",
+      "panel_number": 22,
+      "confidence": "inferred"
+    },
+    {
+      "id": "jack.fm",
+      "label": "fm",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "osc.fm_in",
+      "function": "Linear FM input (normalled from the LFO triangle).",
+      "panel_number": 23
+    },
+    {
+      "id": "jack.fold_in",
+      "label": "fold in",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "fold.in",
+      "function": "Wavefolder input (normalled from the oscillator).",
+      "panel_number": 24
+    },
+    {
+      "id": "jack.fold_mod",
+      "label": "fold mod",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "fold.mod_in",
+      "function": "Fold CV (normalled from the LFO triangle).",
+      "panel_number": 25
+    },
+    {
+      "id": "jack.dyn_in",
+      "label": "dyn in",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "dyn.in",
+      "function": "Dynamics controller audio input (normalled from the wavefolder).",
+      "panel_number": 28
+    },
+    {
+      "id": "jack.dyn_mod",
+      "label": "dyn mod",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "dyn.mod_in",
+      "function": "Release time CV (normalled from the LFO triangle).",
+      "panel_number": 29
+    },
+    {
+      "id": "jack.dyn_gate",
+      "label": "dyn gate",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm",
+      "node": "dyn.gate_in",
+      "function": "Dynamics gate (normalled from the MIDI gate).",
+      "panel_number": 30
+    },
+    {
+      "id": "jack.output",
+      "label": "output",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "dyn.out",
+      "function": "Main output.",
+      "panel_number": 36,
+      "confidence": "inferred",
+      "note": "TRS/headphone use stated only for the East Beast."
+    },
+    {
+      "id": "jack.fold_out",
+      "label": "fold out",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "fold.out",
+      "function": "Wavefolder output.",
+      "panel_number": 37
+    },
+    {
+      "id": "jack.osc_out",
+      "label": "osc out",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "osc.out",
+      "function": "Oscillator output.",
+      "panel_number": 38
+    },
+    {
+      "id": "jack.lfo_sqr",
+      "label": "lfo sqr",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "lfo.sqr",
+      "function": "LFO square output.",
+      "panel_number": 39
+    },
+    {
+      "id": "jack.lfo_tri",
+      "label": "lfo tri",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "lfo.tri",
+      "function": "LFO triangle, +/-5 V.",
+      "panel_number": 40
+    },
+    {
+      "id": "jack.midi_in",
+      "label": "MIDI in",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "3.5 mm TRS",
+      "node": "ctrl.midi_in",
+      "function": "MIDI input on a 3.5 mm jack.",
+      "panel_number": 26,
+      "confidence": "inferred",
+      "note": "TRS adapter type not stated."
+    },
+    {
+      "id": "jack.clock_in",
+      "label": "clock in",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "clock",
+      "connector": "3.5 mm",
+      "node": "clk.ext_in",
+      "function": "External gate clock.",
+      "panel_number": 27
+    },
+    {
+      "id": "jack.midi_out",
+      "label": "MIDI out",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "midi",
+      "connector": "3.5 mm TRS",
+      "node": "ctrl.midi_out",
+      "function": "MIDI out or thru.",
+      "panel_number": 31,
+      "confidence": "inferred"
+    },
+    {
+      "id": "jack.clock_out",
+      "label": "clock out",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "clock",
+      "connector": "3.5 mm",
+      "node": "clk.out",
+      "function": "10 ms clock triggers while the sequencer runs (with swing).",
+      "panel_number": 32
+    },
+    {
+      "id": "jack.midi_pitch",
+      "label": "MIDI pitch",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "ctrl.pitch_out",
+      "function": "Keyboard/MIDI/sequencer pitch, 0-10 V, 1 V/oct.",
+      "panel_number": 33
+    },
+    {
+      "id": "jack.midi_gate",
+      "label": "MIDI gate",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "gate",
+      "connector": "3.5 mm",
+      "node": "ctrl.gate_out",
+      "function": "Keyboard/MIDI/sequencer gate, 5 V.",
+      "panel_number": 34
+    },
+    {
+      "id": "jack.multi",
+      "label": "multi",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "mt.out",
+      "function": "Multi-tool output, 0-5 V.",
+      "panel_number": 35
+    },
+    {
+      "id": "power",
+      "label": "Eurorack power",
+      "location": "rear",
+      "direction": "in",
+      "signal": "power",
+      "connector": "16-pin Eurorack header",
+      "node": null,
+      "function": "+12 V 250 mA, -12 V 190 mA; no +5 V; reverse-polarity protected."
+    }
+  ],
+  "connections": [
+    {
+      "id": "c01",
+      "from": "ctrl.pitch_out",
+      "to": "osc.pitch_in",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "Internal pitch stays connected when a cable is in the pitch jack (summed as an offset)."
+    },
+    {
+      "id": "c02",
+      "from": "lfo.tri",
+      "to": "osc.fm_in",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.fm",
+      "amount": "osc.fm"
+    },
+    {
+      "id": "c03",
+      "from": "osc.out",
+      "to": "fold.in",
+      "signal": "audio",
+      "kind": "normalled",
+      "broken_by": "jack.fold_in"
+    },
+    {
+      "id": "c04",
+      "from": "lfo.tri",
+      "to": "fold.mod_in",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.fold_mod",
+      "amount": "fold.mod"
+    },
+    {
+      "id": "c05",
+      "from": "fold.out",
+      "to": "dyn.in",
+      "signal": "audio",
+      "kind": "normalled",
+      "broken_by": "jack.dyn_in"
+    },
+    {
+      "id": "c06",
+      "from": "ctrl.gate_out",
+      "to": "dyn.gate_in",
+      "signal": "gate",
+      "kind": "normalled",
+      "broken_by": "jack.dyn_gate"
+    },
+    {
+      "id": "c07",
+      "from": "lfo.tri",
+      "to": "dyn.mod_in",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.dyn_mod",
+      "amount": "dyn.release_mod"
+    },
+    {
+      "id": "c08",
+      "from": "ctrl.notes",
+      "to": "seq.notes_in",
+      "signal": "gate",
+      "kind": "fixed",
+      "note": "keyboard and MIDI notes enter the pattern"
+    },
+    {
+      "id": "c09",
+      "from": "seq.notes_out",
+      "to": "ctrl.seq_in",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "seq.on",
+        "equals": true
+      }
+    },
+    {
+      "id": "c10",
+      "from": "ctrl.midi_clock",
+      "to": "clk.midi",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "clk.source",
+        "equals": "midi"
+      }
+    },
+    {
+      "id": "c11",
+      "from": "clk.int",
+      "to": "seq.clock",
+      "signal": "clock",
+      "kind": "fixed"
+    },
+    {
+      "id": "c12",
+      "from": "clk.int",
+      "to": "mt.clock",
+      "signal": "clock",
+      "kind": "fixed"
+    },
+    {
+      "id": "c13",
+      "from": "ctrl.cc",
+      "to": "mt.cc",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "learned MIDI CC or mod wheel"
+    }
+  ],
+  "indicators": [
+    {
+      "id": "wave_sine",
+      "module": "osc",
+      "label": "sine LED",
+      "kind": "led",
+      "function": "Lit when the waveform is selected."
+    },
+    {
+      "id": "wave_triangle",
+      "module": "osc",
+      "label": "triangle LED",
+      "kind": "led",
+      "function": "Lit when the waveform is selected."
+    },
+    {
+      "id": "wave_saw",
+      "module": "osc",
+      "label": "saw LED",
+      "kind": "led",
+      "function": "Lit when the waveform is selected."
+    },
+    {
+      "id": "dyn_led",
+      "module": "dyn",
+      "label": "dynamics status LED",
+      "kind": "led",
+      "function": "Dynamics controller activity."
+    },
+    {
+      "id": "lfo_led",
+      "module": "lfo",
+      "label": "LFO LED",
+      "kind": "led",
+      "function": "LFO rate."
+    },
+    {
+      "id": "display",
+      "module": "ctrl",
+      "label": "4-bit display (clock, hold, random, seq)",
+      "kind": "led",
+      "function": "Normally clock, gate hold, random and sequencer/arpeggiator (solid seq, blinking arp) status; shows settings as 4-LED patterns (MIDI channel in binary); also shows the multi-tool mode (mf.midi, mf.lfo, mf.rand, mf.env)."
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "b01",
+      "name": "Normalled jacks",
+      "applies_to": ["osc", "fold", "dyn"],
+      "rule": "A cable in an internally patched input breaks the internal route, except pitch, where the internal keyboard/MIDI pitch remains and acts as an offset."
+    },
+    {
+      "id": "b02",
+      "name": "Edit layers",
+      "applies_to": ["ctrl", "seq", "clk", "mt"],
+      "rule": "Hold Edit (yellow) or Tap Clock (white) and press a note or octave button for its yellow or white function; press once to show the current setting, again to step it."
+    },
+    {
+      "id": "b03",
+      "name": "Sequencer and arpeggiator",
+      "applies_to": ["seq"],
+      "rule": "Same 32-step pattern either way: sequencer adds a step per press, arpeggiator uses held notes in played order and clears on release unless hold is on (default in arp). Turning on restarts from step 1."
+    },
+    {
+      "id": "b04",
+      "name": "Pattern slots",
+      "applies_to": ["seq"],
+      "rule": "13 slots (C1-C2); loading starts the new pattern after the last step of the current one."
+    },
+    {
+      "id": "b05",
+      "name": "Clocks",
+      "applies_to": ["clk"],
+      "rule": "Clock out sends 10 ms triggers only while the sequencer runs; MIDI out always sends clock, with start/stop when the sequencer is switched."
+    },
+    {
+      "id": "b06",
+      "name": "Combination waves",
+      "applies_to": ["osc"],
+      "rule": "Combination waveforms are louder than single ones and can overdrive the following stages."
+    },
+    {
+      "id": "b07",
+      "name": "Low-pass gate response",
+      "applies_to": ["dyn"],
+      "rule": "The release curve starts on the rising gate (not the falling edge), giving a sharp attack and natural decay; sustain sets the level held while the gate is high; the LFO normalled to dyn mod varies the release time."
+    },
+    {
+      "id": "b08",
+      "name": "Wavefolding",
+      "applies_to": ["fold"],
+      "rule": "Folding adds harmonics (up to 6 folds); FOLD is the base when FOLD MOD is used; the LFO triangle is normalled to fold mod."
+    },
+    {
+      "id": "b09",
+      "name": "Multi-tool CC scaling",
+      "applies_to": ["mt"],
+      "rule": "In LFO, random and decay modes an assigned MIDI CC sets the LFO height, random range or envelope height."
+    }
+  ],
+  "example_patches": [
+    {
+      "id": "bongo",
+      "name": "Percussive default",
+      "source": "manual",
+      "settings": {
+        "fold.amount": 3,
+        "dyn.release": 3,
+        "dyn.sustain": 0
+      },
+      "description": "The internal patch as shipped: sharp attack and variable release from the dynamics controller. Values illustrative.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "pitch_fold",
+      "name": "Note-dependent folding",
+      "source": "manual",
+      "settings": {
+        "fold.mod": 5
+      },
+      "description": "Patch MIDI pitch out into fold mod so fold intensity follows the note (manual example).",
+      "confidence": "stated"
+    },
+    {
+      "id": "drone",
+      "name": "Drone",
+      "source": "manual",
+      "settings": {
+        "ctrl.hold": true,
+        "dyn.sustain": 10
+      },
+      "description": "Gate hold keeps the gate high; raise sustain to hold the level.",
+      "confidence": "inferred"
+    }
+  ],
+  "midi": {
+    "receives": [
+      {
+        "message": "note_on"
+      },
+      {
+        "message": "note_off"
+      },
+      {
+        "message": "pitch_bend"
+      },
+      {
+        "message": "control_change",
+        "note": "one learned CC (or mod wheel) for the multi-tool"
+      },
+      {
+        "message": "clock"
+      }
+    ],
+    "transmits": [
+      {
+        "message": "note_on",
+        "note": "MIDI out mode: buttons and sequencer"
+      },
+      {
+        "message": "note_off"
+      },
+      {
+        "message": "clock"
+      },
+      {
+        "message": "start"
+      },
+      {
+        "message": "stop"
+      }
+    ],
+    "cc_map": {},
+    "channel_note": "Channels 1-16 or omni.",
+    "ignores": ["program_change"],
+    "ignores_source": "synth-docs community reference",
+    "note": "MIDI on 3.5 mm jacks; MIDI-to-CV covers notes 0-119 (0-10 V). No fixed CC map: one learned CC drives the multi-tool."
+  },
+  "specifications": {
+    "format": "Eurorack",
+    "width_hp": 40,
+    "depth_mm": 25,
+    "power": {
+      "+12V_mA": 250,
+      "-12V_mA": 190,
+      "+5V_mA": 0
+    },
+    "lfo": "2-500 Hz (high), 41 s-5 Hz (low)",
+    "fine_tune": "+/-1.5 semitones",
+    "keyboard": "13 buttons, 9 octaves (MIDI 0-107)",
+    "midi_to_cv": "10 octaves, 0-10 V, 1 V/oct",
+    "gate_v": 5,
+    "multi_tool_v": [0, 5],
+    "sequencer": "32 steps, 13 slots",
+    "manual_version": "1.5",
+    "firmware_modelled": "1.5",
+    "cv_inputs_note": "Most CV inputs top out at +5 V but accept higher voltages; Eurorack-level (+/-12 V) signals will not damage the unit (synth-docs).",
+    "dc_adapter_note": "Users report the supplied adapter is labelled 15 V output; current rating not found.",
+    "price_usd_launch": 249.99
+  },
+  "omitted_from_source": [
+    "power safety and ribbon cable instructions",
+    "warranty",
+    "4-bit display patterns (graphics)",
+    "general synthesis introduction"
+  ],
+  "not_in_source": [
+    "which waveform combinations exist and their selection order (reviews confirm combinations; not found online)",
+    "envelope and glide time ranges (not found online)",
+    "VCO frequency range (not found online)",
+    "MIDI jack TRS standard (not found online)",
+    "what s.reset (F) does (not found online)",
+    "what the sync input does, hard or soft (not found online)",
+    "case dimensions and weight (not found online)",
+    "DC adapter current rating (15 V output reported by users)"
+  ],
+  "source_inconsistencies": [
+    "Save a pattern: 'Press and hold [Yellow Edit Mode : Octave Down Up]' (typo); the panel shows 'oct + save' and 'oct - load'.",
+    "Flip keyboard: 'Press [Edit (white) Button : C2]' names the edit button with the tap-clock colour; the panel shows 'disable kbd' as the white function of C2. It also says the buttons flip to 'Green Edit Mode' (East Beast wording).",
+    "Panel legend 's.reset' (yellow function of F) is not described anywhere in the manual.",
+    "MIDI CC learn is 'press and hold [Edit : Note Button G#]', the same combination as the MIDI channel setting (pressed rather than held).",
+    "Keyboard range is 9 octaves (MIDI 0-107) while the MIDI-to-CV converter is 10 octaves (0-119); not a contradiction but easy to misread.",
+    "The overview says a gate 'can be shaped using the Envelope to control the attack, decay, sustain, and release'; the West Pest has no ADSR (copied from the East Beast manual).",
+    "The panel has an oscillator SYNC input (jack 22) that the manual never describes.",
+    "The dynamics controller RELEASE is called a 'Decay time control' triggered by the rising gate, while SUSTAIN holds a level while the gate is high; how the two interact is not explained.",
+    "Multi-tool first mode is 'quantized voltage' in the mode list but described under the heading 'MIDI CC'.",
+    "Additional octaves: 'can be set to 1, 2, 3 or 4 octaves' while the options are 0-3 additional octaves.",
+    "Press material gives 18 patch points (Synthtopia) and 20 sockets (Synth Anatomy); the panel graphic shows 20 jacks."
+  ],
+  "modelling_gaps": [
+    {
+      "topic": "Edit-layer settings",
+      "detail": "Most controller settings are button combinations that cycle values; modelled as enum/boolean parameters with access notes. Persistence (memory 'global') is inferred from the factory reset, which resets modes and erases sequences."
+    },
+    {
+      "topic": "4-bit display",
+      "detail": "Setting displays are LED patterns shown as graphics in the manual; not transcribed."
+    },
+    {
+      "topic": "Combined waveforms",
+      "detail": "osc.wave has a single 'combination' value because the manual does not list the pairs."
+    },
+    {
+      "topic": "Module types",
+      "detail": "The multi-function tool is typed 'modulation_bus' (a mode-switched digital CV source); no closer type exists. The wavefolder is typed 'effects' with subtype 'wavefolder', as there is no waveshaper type."
+    },
+    {
+      "topic": "Pitch summing",
+      "detail": "The internal pitch connection is fixed (not normalled), since a cable in the pitch jack adds to rather than replaces it."
+    },
+    {
+      "topic": "Synthesis type",
+      "detail": "architecture.synthesis is 'subtractive', the closest the schema allows; the instrument is West Coast (wavefolder plus low-pass gate)."
+    }
+  ]
+}

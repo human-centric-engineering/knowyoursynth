@@ -102,6 +102,8 @@ export const GENERATED: Record<string, () => Promise<SpecModule>> = {
   'tb-303': () => import('@/scripts/app/sounds/tb-303/sounds'),
   'td-3': () => import('@/scripts/app/sounds/td-3/sounds'),
   'teo-5': () => import('@/scripts/app/sounds/teo-5/sounds'),
+  'east-beast': () => import('@/scripts/app/sounds/east-beast/sounds'),
+  'west-pest': () => import('@/scripts/app/sounds/west-pest/sounds'),
   'transcendent-2000': () => import('@/scripts/app/sounds/transcendent-2000/sounds'),
   'ub-xa-d': () => import('@/scripts/app/sounds/ub-xa-d/sounds'),
   'wasp-deluxe': () => import('@/scripts/app/sounds/wasp-deluxe/sounds'),

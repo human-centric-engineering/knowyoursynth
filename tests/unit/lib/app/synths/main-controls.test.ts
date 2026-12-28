@@ -21,10 +21,12 @@ const NO_CUTOFF_KNOB = new Set([
   'system-35',
   'system-55',
   // The Easel's low-pass gates, the SOLAR's filters fed by no cable in the Default patch, the 0-Coast's
-  // west-coast voice and the Syncussions' drum voices have no knob that moves `filter.cutoff`.
+  // west-coast voice, the West Pest's low-pass gate and the Syncussions' drum voices have no knob that moves
+  // `filter.cutoff`.
   'buchla-easel',
   'solar-42n',
   '0-coast',
+  'west-pest',
   'pearl-syncussion',
   'behringer-syncussion',
   // The Labyrinth's filter is on its own path (`EngineParams.labyrinth`), so no knob moves the fixed voice's cutoff.

@@ -1,0 +1,86 @@
+{
+  "synth": "west-pest",
+  "unusual": [
+    {
+      "target": "fold.amount",
+      "text": "Where a filter takes harmonics away, folding adds them. Try it on a sine or triangle first: a saw has so many already that folding mostly makes it rougher."
+    },
+    {
+      "target": "dyn.release",
+      "text": "The release does not wait for you to let go. It starts the moment the note begins, so with sustain down a tap and a long press sound the same, as on a drum."
+    },
+    {
+      "target": "dyn.sustain",
+      "text": "There is no attack or decay knob. sustain alone decides whether a note is struck or held: fully left it is a pluck, fully right it stays open until you let go."
+    },
+    {
+      "target": "dyn.resonance",
+      "text": "The peak rides down with the gate as it closes, so it is heard as a vowel or a wet knock at the front of the note. The first low-pass gates had no such knob."
+    },
+    {
+      "target": "lfo.rate",
+      "text": "One LFO is wired to three places: the pitch by fm, the folder by fold mod and the release by release mod. Turn up all three and they move together."
+    },
+    {
+      "target": "dyn.release_mod",
+      "text": "This stretches and shortens the notes themselves. With a slow LFO, or a random voltage in dyn mod, an even pattern stops sounding like a machine."
+    },
+    {
+      "target": "osc.wave",
+      "text": "After the single waves come triangle and saw together, then a noise that follows the keys. The pair is louder, so it is already a little folded with fold at 0."
+    },
+    {
+      "target": "j.dyn_gate",
+      "text": "The LFO’s square in here strikes the synth once a cycle with no key down, and one cable is all it takes for the synth to play itself."
+    },
+    {
+      "target": "panel.edit",
+      "text": "Thirteen buttons do nearly forty jobs. With Edit lit they do what is printed in yellow, with Tap Clock lit what is printed in white, and with neither they are notes. If a button does something you did not expect, look at which of the two is lit."
+    },
+    {
+      "target": "seq.mode",
+      "text": "The arpeggiator plays the held keys in the order you pressed them, not from low to high. Roll the same chord another way and you get another pattern."
+    },
+    {
+      "target": "mt.mode",
+      "text": "The multi-tool is four sources behind one jack: the mod wheel, an LFO in time with the clock, a random voltage or a decay on every note. It is wired to nothing, so it does nothing until you patch multi somewhere."
+    },
+    {
+      "target": "j.multi",
+      "text": "On Decay the multi jack is a second envelope. Patched into pitch it makes a kick drum: the note starts five octaves up and falls."
+    },
+    {
+      "target": "j.pitch",
+      "text": "A cable in pitch does not replace the keys as cables do in other jacks. It adds to them, a volt to an octave."
+    },
+    {
+      "target": "ctrl.hold",
+      "text": "hold turns one note into a drone, and an arpeggio into a pattern that runs without you. A cable in dyn gate takes over from it."
+    },
+    {
+      "target": "lfo.range",
+      "text": "On High the LFO reaches 500 Hz, well into hearing. Through fm it is then a second tone and not a wobble, for bells and clangs. On Low its slowest cycle takes 41 seconds."
+    }
+  ],
+  "limits": {
+    "intro": "The whole voice is modelled: the oscillator and all its waves, the wavefolder, the dynamics controller with its resonance, the LFO on both ranges with its three built-in routes, the multi-tool, hold, the arpeggiator, and every jack that carries sound, a gate or a modulation but sync.",
+    "items": [
+      {
+        "title": "Playing it from the keys",
+        "text": "The app’s keyboard plays the synth, and the app’s sequencer stands for its own: the sequencer button starts and stops it, s.rest and s.clear work on it, and with Edit off the thirteen buttons put their note on the chosen step. The arpeggiator is the synth’s own, at the tempo in the small box under Tap Clock, which the hardware does not have: there you tap the button. s.octaves, s.gate and s.random reach the arpeggiator only."
+      },
+      {
+        "title": "What is not modelled",
+        "text": "Saving and loading the thirteen patterns, s.generate, s.reset, s.transpose and s.swing, the other clock sources and the clock divider, and the MIDI settings: their buttons light and do nothing. MIDI in, clock in and MIDI out are drawn, and a cable there does nothing, since the app’s keys and tempo stand for them. The four display lamps show clock, hold, random and seq only, not the numbers the hardware spells out on them. osc wave random picks nothing: the wave stays where you set it. sync is printed on the panel and the manual never mentions it, so a cable there does nothing."
+      },
+      {
+        "title": "Where the app differs",
+        "text": "clock out runs all the time here, and stays high for half of each clock; on the hardware it is a 10 ms tick, sent only while the sequencer runs. MIDI pitch counts middle C as 0 V, so lower notes are negative and in fold mod take folds away, where the hardware sends 0 to 10 V. The readout on the pitch wheel says two semitones whatever pitch bend is set to."
+      },
+      {
+        "title": "What the manual leaves open",
+        "text": "The manual gives no times for the release or for glide, does not say how far release mod reaches or how bright the open gate is, and does not explain how sustain and release meet, so those are the app’s. It says that waves can be combined but not which: the app has one pair, triangle with saw. It does not say what s.reset does."
+      }
+    ]
+  }
+}

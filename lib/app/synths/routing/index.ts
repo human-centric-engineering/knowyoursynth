@@ -76,6 +76,8 @@ import { routing as matriarch } from '@/lib/app/synths/routing/matriarch';
 import { routing as sh101 } from '@/lib/app/synths/routing/sh-101';
 import { routing as ms1 } from '@/lib/app/synths/routing/ms-1';
 import { routing as transcendent2000 } from '@/lib/app/synths/routing/transcendent-2000';
+import { routing as eastBeast } from '@/lib/app/synths/routing/east-beast';
+import { routing as westPest } from '@/lib/app/synths/routing/west-pest';
 import { routing as crema } from '@/lib/app/synths/routing/crema';
 import { routing as sh09 } from '@/lib/app/synths/routing/sh-09';
 import { routing as sh5 } from '@/lib/app/synths/routing/sh-5';
@@ -156,6 +158,8 @@ export const SYNTH_ROUTINGS: SynthRouting[] = [
   sh101,
   ms1,
   transcendent2000,
+  eastBeast,
+  westPest,
 ];
 
 /** The routings built from their definition, by synth id. */

@@ -1,0 +1,46 @@
+{
+  "synth": "east-beast",
+  "title": "The East Beast: the East Coast half of a pair",
+  "intro": "Cre8audio showed the East Beast at Superbooth in 2022, the year it also announced the West Pest. Both were designed with Pittsburgh Modular, a maker of modular synths, and share a case, an oscillator, a button keyboard and a patchbay. The names are a joke about the two American schools of synthesis. This is the East Coast one, the way Bob Moog’s synths work: a bright wave, a filter to take some of it away and an envelope to shape it.",
+  "timeline": [
+    {
+      "year": "1970",
+      "name": "Minimoog Model D",
+      "text": "The East Coast recipe in one box: oscillators into a filter into an amplifier, each shaped by an envelope, played from a keyboard."
+    },
+    {
+      "year": "2022",
+      "name": "Cre8audio West Pest",
+      "text": "The other half of the pair, with a wavefolder and a low-pass gate in place of this one’s filter and envelope. This app plays it."
+    },
+    {
+      "year": "2022",
+      "name": "Cre8audio East Beast",
+      "tag": "This synth",
+      "text": "An analogue oscillator with waves that combine, Pittsburgh Modular’s filter in low, band and high pass, one envelope, an LFO, a sequencer and arpeggiator, a digital multi-tool and 20 jacks, in a case it lifts out of as a 40 HP Eurorack module."
+    },
+    {
+      "year": "2024",
+      "name": "Firmware 1.5",
+      "text": "A July update that gave the multi-tool more speeds and lengths and the arpeggiator a fourth octave. The app has these."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Cre8audio West Pest",
+      "years": "2022",
+      "text": "The same oscillator, buttons and patchbay with the opposite idea in the middle: it adds harmonics by folding the wave. This app plays it."
+    },
+    {
+      "name": "Moog Mother-32",
+      "years": "2015",
+      "text": "Another one-oscillator desktop semi-modular with a button keyboard, a step sequencer and a patchbay, which also lifts out into a Eurorack case. This app plays it."
+    },
+    {
+      "name": "Pittsburgh Modular Taiga",
+      "years": "2023",
+      "text": "A larger semi-modular from the East Beast’s co-designer."
+    }
+  ],
+  "note": "No recording in the databank credits the East Beast yet."
+}

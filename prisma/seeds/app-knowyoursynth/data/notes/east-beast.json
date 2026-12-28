@@ -1,0 +1,78 @@
+{
+  "synth": "east-beast",
+  "unusual": [
+    {
+      "target": "osc.wave",
+      "text": "Keep pressing osc wave and after the single waves come two at once, then a noise that follows the keys. The pair is louder than either wave alone, and that extra level pushes the filter into a growl."
+    },
+    {
+      "target": "osc.width",
+      "text": "This knob changes jobs. With nothing in width mod it sets the pulse’s width, from a square to a sliver. Plug a cable in there and it sets how far that cable moves the width, starting from a square."
+    },
+    {
+      "target": "vcf.mode",
+      "text": "The filter’s types can be lit together. Low and high pass at once leave a hole at the cutoff in place of a slope, and sweeping it sounds close to a phaser."
+    },
+    {
+      "target": "vcf.resonance",
+      "text": "Turn it all the way up and the filter rings but never sings by itself, so it cannot be used as a second oscillator as many filters can."
+    },
+    {
+      "target": "vcf.mod",
+      "text": "filter mod is the envelope’s reach until a cable is in its jack, and then it is that cable’s. MIDI pitch there makes the filter follow the keys, a patch from the manual."
+    },
+    {
+      "target": "j.vca_mod",
+      "text": "The VCA has no knob of its own. The envelope is wired to it, and a cable in vca mod takes its place, so with the LFO there a sound comes and goes with no key down."
+    },
+    {
+      "target": "panel.edit",
+      "text": "Thirteen buttons do nearly forty jobs. With Edit lit they do what is printed in green, with Tap Clock lit what is printed in blue, and with neither they are notes. If a button does something you did not expect, look at which of the two is lit."
+    },
+    {
+      "target": "seq.mode",
+      "text": "The arpeggiator plays the held keys in the order you pressed them, not from low to high. Roll the same chord another way and you get another pattern."
+    },
+    {
+      "target": "mt.mode",
+      "text": "The multi-tool is four sources behind one jack: the mod wheel, an LFO in time with the clock, a random voltage or a decay on every note. It is wired to nothing, so it does nothing until you patch multi somewhere."
+    },
+    {
+      "target": "j.multi",
+      "text": "On Decay the multi jack is a second envelope. Patched into pitch it makes a kick drum: the note starts five octaves up and falls."
+    },
+    {
+      "target": "j.pitch",
+      "text": "A cable in pitch does not replace the keys as cables do in other jacks. It adds to them, a volt to an octave."
+    },
+    {
+      "target": "ctrl.hold",
+      "text": "hold turns one note into a drone, and an arpeggio into a pattern that runs without you. A cable in env in takes over from it."
+    },
+    {
+      "target": "lfo.range",
+      "text": "On High the LFO reaches 500 Hz, well into hearing. Through fm it is then a second tone and not a wobble, for bells and clangs. On Low its slowest cycle takes 41 seconds."
+    }
+  ],
+  "limits": {
+    "intro": "The whole voice is modelled: the oscillator and all its waves, the filter in its four types, the envelope, the VCA, the LFO on both ranges, the multi-tool, hold, the arpeggiator, and every jack that carries sound, a gate or a modulation.",
+    "items": [
+      {
+        "title": "Playing it from the keys",
+        "text": "The app’s keyboard plays the synth, and the app’s sequencer stands for its own: the sequencer button starts and stops it, s.rest and s.clear work on it, and with Edit off the thirteen buttons put their note on the chosen step. The arpeggiator is the synth’s own, at the tempo in the small box under Tap Clock, which the hardware does not have: there you tap the button. s.octaves, s.gate and s.random reach the arpeggiator only."
+      },
+      {
+        "title": "What is not modelled",
+        "text": "Saving and loading the thirteen patterns, s.generate, s.reset, s.transpose and s.swing, the other clock sources and the clock divider, and the MIDI settings: their buttons light and do nothing. MIDI in, clock in and MIDI out are drawn, and a cable there does nothing, since the app’s keys and tempo stand for them. The four display lamps show clock, hold, random and seq only, not the numbers the hardware spells out on them. osc wave random and filter type random pick nothing: the wave and the filter type stay where you set them."
+      },
+      {
+        "title": "Where the app differs",
+        "text": "clock out runs all the time here, and stays high for half of each clock; on the hardware it is a 10 ms tick, sent only while the sequencer runs. MIDI pitch counts middle C as 0 V, so lower notes are negative, where the hardware sends 0 to 10 V. The readout on the pitch wheel says two semitones whatever pitch bend is set to."
+      },
+      {
+        "title": "What the manual leaves open",
+        "text": "The manual gives no times for the envelope or for glide, so their ranges are the app’s, and so is the filter’s, 20 Hz to 20 kHz. It says that waves and filter types can be combined but not which: the app has one pair of waves, saw with pulse, and one pair of filters, low with high pass. It does not say what s.reset does."
+      }
+    ]
+  }
+}
