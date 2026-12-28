@@ -16,7 +16,8 @@ export const BRIEF: Brief = {
     {
       name: 'The squelch',
       why: 'High resonance with a short, deep envelope.',
-      used: (p) => num(p, 'filter.res') >= 7 && num(p, 'filter.envMod') >= 5,
+      used: (p) =>
+        num(p, 'filter.res') >= 7 && num(p, 'filter.envMod') >= 5 && num(p, 'env.decay') <= 5,
     },
     {
       name: 'The filter ridden by hand',

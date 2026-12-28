@@ -86,12 +86,51 @@ describe('what a riff holds', () => {
     expect([chordOf(p), slidesOf(p), accentsOf(p)]).toEqual([3, 1, 1]);
   });
 
+  it('reads the pattern and not the riff where there is one, every part of it', () => {
+    const step = (note: number, more = {}) => ({ on: true, notes: [{ note, gate: 0.5 }], ...more });
+    const chord = [36, 40, 43, 47].map((note) => ({ note, gate: 0.5 }));
+    const pattern = {
+      ...riff,
+      chain: [0, 0, 1],
+      parts: [
+        { steps: [step(36, { slide: true }), step(38), step(40, { accent: true })] },
+        { steps: [{ on: true, notes: chord }] },
+      ],
+    };
+    const sliding: Notes = [
+      [0, 36, 2, 0.8],
+      [1, 38, 2, 0.8],
+      [2, 40, 1, 0.8],
+    ];
+    const p = played({}, sliding);
+    expect([chordOf(p), slidesOf(p), accentsOf(p)]).toEqual([1, 2, 0]);
+    const q = { ...p, pattern };
+    expect([chordOf(q), slidesOf(q), accentsOf(q)]).toEqual([4, 1, 1]);
+  });
+
   it('hears no accent where every note is as loud', () => {
     expect(accentsOf(played({}, [[0, 36, 0.1, 1]]))).toBe(0);
   });
 });
 
 describe('the briefs', () => {
+  const uses = (brief: Brief, name: string, values: Played['values']) =>
+    brief.abilities.find((a) => a.name === name)?.used(played({ values }));
+
+  it('do not take a droning oscillator 3 for a modulator', () => {
+    const drone = { 'osc3.kbd': false, 'mod.srcA': 'osc3', 'mod.mix': 0 };
+    const name = 'Oscillator 3 as a modulator';
+    expect(uses(MODEL_D, name, drone)).toBe(false);
+    expect(uses(MODEL_D, name, { ...drone, 'mod.toFilter': true })).toBe(true);
+    expect(uses(MODEL_D, name, { ...drone, 'mod.toFilter': true, 'mod.mix': 10 })).toBe(false);
+  });
+
+  it('do not take a slow sweep for a squelch', () => {
+    const squelch = { 'filter.res': 8, 'filter.envMod': 6, 'env.decay': 3 };
+    expect(uses(TB_303, 'The squelch', squelch)).toBe(true);
+    expect(uses(TB_303, 'The squelch', { ...squelch, 'env.decay': 10 })).toBe(false);
+  });
+
   it('are all tested here', () => {
     const dir = join(process.cwd(), 'scripts/app/sounds');
     const found = readdirSync(dir).filter((d) => existsSync(join(dir, d, 'brief.ts')));

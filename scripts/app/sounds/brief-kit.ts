@@ -2,8 +2,9 @@
  * A synth's brief (`f-library-blueprint` t-485): what its library should make the most of, decided before its patches
  * are written. `scorecard.ts` reads it. How to write one is `.context/app/library-blueprint.md`.
  */
-import type { Pattern } from '@/lib/app/sequencer/pattern';
-import type { ControlValues, Preset } from '@/lib/app/synths/contract';
+import { compileLoop } from '@/lib/app/sequencer/compile';
+import { DEFAULT_VELOCITY, type Pattern } from '@/lib/app/sequencer/pattern';
+import type { ControlValues, PhraseNote, Preset } from '@/lib/app/synths/contract';
 
 /** A patch as a brief judges it. */
 export interface Played {
@@ -70,28 +71,48 @@ export const isSong = (p: Pattern | null): boolean =>
 
 export const num = (p: Played, id: string): number => Number(p.values[id] ?? 0);
 
-/** The riff's biggest chord. */
+/**
+ * The notes a patch plays, a pass at a time: each part of its library pattern once, as the sequencer compiles it with
+ * every chance taken, or its riff where it has no pattern.
+ */
+function passesOf(p: Played): PhraseNote[][] {
+  const { pattern } = p;
+  if (!pattern) return [p.sound.phrase.steps];
+  return [...new Set(pattern.chain)].map(
+    (part) => compileLoop(pattern, { loop: pattern.chain.indexOf(part), rng: () => 0 }).notes
+  );
+}
+
+/** The biggest chord it plays. */
 export const chordOf = (p: Played): number => {
-  const at = new Map<number, number>();
-  for (const [t] of p.sound.phrase.steps) at.set(t, (at.get(t) ?? 0) + 1);
-  return Math.max(0, ...at.values());
+  const sizes = passesOf(p).flatMap((notes) => {
+    const at = new Map<number, number>();
+    for (const [t] of notes) at.set(t, (at.get(t) ?? 0) + 1);
+    return [...at.values()];
+  });
+  return Math.max(0, ...sizes);
 };
 
 /**
- * How many of the riff's notes run into a later one: a slide on a synth that glides when keys overlap. The notes of one
+ * How many of its notes run into a later one: a slide on a synth that glides when keys overlap. The notes of one
  * chord start together, so they are not slides.
  */
-export const slidesOf = (p: Played): number => {
-  const starts = p.sound.phrase.steps.map(([t]) => t).sort((a, b) => a - b);
-  return p.sound.phrase.steps.filter(([t, , len]) => {
-    const next = starts.find((s) => s > t);
-    return next !== undefined && t + len > next;
-  }).length;
-};
+export const slidesOf = (p: Played): number =>
+  passesOf(p)
+    .map((notes) => {
+      const starts = notes.map(([t]) => t).sort((a, b) => a - b);
+      return notes.filter(([t, , len]) => {
+        const next = starts.find((s) => s > t);
+        return next !== undefined && t + len > next + 1e-6;
+      }).length;
+    })
+    .reduce((a, b) => a + b, 0);
 
-/** How many of the riff's notes are accented: at full velocity where others are not. */
+/** How many of its notes are accented: at full velocity where others are not. */
 export const accentsOf = (p: Played): number => {
-  const v = p.sound.phrase.steps.map((s) => s[3] ?? 0.85);
+  const v = passesOf(p)
+    .flat()
+    .map((s) => s[3] ?? DEFAULT_VELOCITY);
   return v.some((x) => x < 1) ? v.filter((x) => x >= 1).length : 0;
 };
 

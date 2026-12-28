@@ -38,7 +38,9 @@ A small library (under about 30 patches) is judged by its abilities, not by thes
 
 1. **Signature abilities**, four to eight: what only this synth does, or does best. Each has at least **three patches and
    one song that would not work on a Model D**. A song is a pattern with two parts or a lane. Each ability has a test
-   (`used`) that reads the finished panel, the riff and the pattern, so it is counted and not claimed.
+   (`used`) that reads the finished panel and the notes the patch plays (its pattern's, or its riff's where it has none), so
+   it is counted and not claimed. Test for the whole ability: oscillator 3 off the keyboard is only a drone until it
+   reaches the mod bus.
 2. **The mix of sounds** it leans to. The Model D has 54 leads and 4 pads because it plays one note at a time. A
    polysynth is the other way round.
 3. **Its own effects**, and **what a player rides on it**, where its lanes belong.

@@ -10,8 +10,13 @@ export const BRIEF: Brief = {
     },
     {
       name: 'Oscillator 3 as a modulator',
-      why: 'Off the keyboard it is a second LFO, or FM at audio rate.',
-      used: (p) => p.values['osc3.kbd'] === false,
+      why: 'Off the keyboard and into the mod bus it is a second LFO, or FM at audio rate.',
+      // off the keyboard alone is a drone: it has to reach the pitch or the filter
+      used: (p) =>
+        p.values['osc3.kbd'] === false &&
+        p.values['mod.srcA'] === 'osc3' &&
+        num(p, 'mod.mix') < 10 &&
+        (p.values['mod.toOsc'] === true || p.values['mod.toFilter'] === true),
     },
     {
       name: 'Played on the mod wheel',
