@@ -1,0 +1,157 @@
+/**
+ * The library blueprint's scorecard and briefs (`f-library-blueprint` t-485): the counting, and that each brief names
+ * controls and kinds its synth really has, so an ability is never reported short for a misspelt id.
+ */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { importPhrase } from '@/lib/app/sequencer/import';
+import { getSynthDef } from '@/lib/app/synths/defs';
+import modelD from '@/lib/app/synths/defs/model-d';
+import {
+  accentsOf,
+  chordOf,
+  slidesOf,
+  type Brief,
+  type Played,
+} from '@/scripts/app/sounds/brief-kit';
+import { BRIEF as JUPITER_8 } from '@/scripts/app/sounds/jupiter-8/brief';
+import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
+import { BRIEF as MODEL_D } from '@/scripts/app/sounds/model-d/brief';
+import { SOUNDS } from '@/scripts/app/sounds/model-d/sounds';
+import { score } from '@/scripts/app/sounds/scorecard';
+import { BRIEF as TB_303 } from '@/scripts/app/sounds/tb-303/brief';
+
+const BRIEFS: Record<string, Brief> = {
+  'model-d': MODEL_D,
+  'tb-303': TB_303,
+  'jupiter-8': JUPITER_8,
+};
+const [written] = writeSounds(modelD, SOUNDS.slice(0, 1));
+type Notes = Played['sound']['phrase']['steps'];
+const played = (over: Partial<Played> = {}, steps?: Notes): Played => ({
+  sound: steps ? { ...written, phrase: { ...written.phrase, steps } } : written,
+  values: {},
+  cables: 0,
+  pattern: null,
+  ...over,
+});
+const riff = importPhrase(written.phrase);
+
+describe('score', () => {
+  const one = (name: string, library: Played[]) =>
+    score(library, null).shares.find((l) => l.name === name);
+
+  it('counts effects from the sound or its pattern, once', () => {
+    const fx = { reverb: { size: 0.5, mix: 0.2 } };
+    const library = [
+      played({ sound: { ...written, fx }, pattern: { ...riff, fx } }),
+      played({ pattern: { ...riff, fx } }),
+      played(),
+      played(),
+    ];
+    expect(one('Effects', library)).toMatchObject({ count: 2, of: 4, verdict: 'low' });
+    expect(one('Library pattern', library)).toMatchObject({ count: 2 });
+  });
+
+  it('tells a two-part song from a loop, and a lane from none', () => {
+    const two = { ...riff, parts: [riff.parts[0], riff.parts[0]] };
+    const library = [played({ pattern: two }), played({ pattern: { ...riff, lanes: ['a.b'] } })];
+    expect(one('Two-part song', library)).toMatchObject({ count: 1, verdict: 'high' });
+    expect(one('Mod lanes', library)).toMatchObject({ count: 1 });
+  });
+
+  it('calls an ability short without three patches, or without a song', () => {
+    const brief: Brief = {
+      ...MODEL_D,
+      abilities: [{ name: 'Any', why: '', used: () => true }],
+    };
+    const song = played({ pattern: { ...riff, lanes: ['a.b'] } });
+    const short = (library: Played[]) => score(library, brief).abilities[0].short;
+    expect(short([song, played()])).toBe(true);
+    expect(short([played(), played(), played()])).toBe(true);
+    expect(short([song, played(), played()])).toBe(false);
+  });
+});
+
+describe('what a riff holds', () => {
+  it('counts its chord, its slides and its accents', () => {
+    const p = played({}, [
+      [0, 36, 0.3, 0.8],
+      [0.25, 38, 0.1, 1],
+      [1, 40, 0.1, 0.8],
+      [1, 44, 0.1, 0.8],
+      [1, 47, 0.1, 0.8],
+    ]);
+    expect([chordOf(p), slidesOf(p), accentsOf(p)]).toEqual([3, 1, 1]);
+  });
+
+  it('reads the pattern and not the riff where there is one, every part of it', () => {
+    const step = (note: number, more = {}) => ({ on: true, notes: [{ note, gate: 0.5 }], ...more });
+    const chord = [36, 40, 43, 47].map((note) => ({ note, gate: 0.5 }));
+    const pattern = {
+      ...riff,
+      chain: [0, 0, 1],
+      parts: [
+        { steps: [step(36, { slide: true }), step(38), step(40, { accent: true })] },
+        { steps: [{ on: true, notes: chord }] },
+      ],
+    };
+    const sliding: Notes = [
+      [0, 36, 2, 0.8],
+      [1, 38, 2, 0.8],
+      [2, 40, 1, 0.8],
+    ];
+    const p = played({}, sliding);
+    expect([chordOf(p), slidesOf(p), accentsOf(p)]).toEqual([1, 2, 0]);
+    const q = { ...p, pattern };
+    expect([chordOf(q), slidesOf(q), accentsOf(q)]).toEqual([4, 1, 1]);
+  });
+
+  it('hears no accent where every note is as loud', () => {
+    expect(accentsOf(played({}, [[0, 36, 0.1, 1]]))).toBe(0);
+  });
+});
+
+describe('the briefs', () => {
+  const uses = (brief: Brief, name: string, values: Played['values']) =>
+    brief.abilities.find((a) => a.name === name)?.used(played({ values }));
+
+  it('do not take a droning oscillator 3 for a modulator', () => {
+    const drone = { 'osc3.kbd': false, 'mod.srcA': 'osc3', 'mod.mix': 0 };
+    const name = 'Oscillator 3 as a modulator';
+    expect(uses(MODEL_D, name, drone)).toBe(false);
+    expect(uses(MODEL_D, name, { ...drone, 'mod.toFilter': true })).toBe(true);
+    expect(uses(MODEL_D, name, { ...drone, 'mod.toFilter': true, 'mod.mix': 10 })).toBe(false);
+  });
+
+  it('do not take a slow sweep for a squelch', () => {
+    const squelch = { 'filter.res': 8, 'filter.envMod': 6, 'env.decay': 3 };
+    expect(uses(TB_303, 'The squelch', squelch)).toBe(true);
+    expect(uses(TB_303, 'The squelch', { ...squelch, 'env.decay': 10 })).toBe(false);
+  });
+
+  it('are all tested here', () => {
+    const dir = join(process.cwd(), 'scripts/app/sounds');
+    const found = readdirSync(dir).filter((d) => existsSync(join(dir, d, 'brief.ts')));
+    expect(found.sort()).toEqual(Object.keys(BRIEFS).sort());
+  });
+
+  it.each(Object.entries(BRIEFS))('%s names only controls and kinds it has', (id, brief) => {
+    const def = getSynthDef(id);
+    const known = new Set([...(def?.controls.map((c) => c.id) ?? []), '@wheel']);
+    const source = readFileSync(join(process.cwd(), `scripts/app/sounds/${id}/brief.ts`), 'utf8');
+    const named = [...source.matchAll(/'(@wheel|[a-z][a-z0-9]*\.[A-Za-z0-9]+)'/g)].map((m) => m[1]);
+    expect(named.length).toBeGreaterThan(3);
+    expect(named.filter((n) => !known.has(n))).toEqual([]);
+
+    const library = JSON.parse(
+      readFileSync(
+        join(process.cwd(), `prisma/seeds/app-knowyoursynth/data/sounds/${id}.json`),
+        'utf8'
+      )
+    ) as { sounds: { tags: string[] }[] };
+    const kinds = new Set(library.sounds.map((s) => s.tags[0]));
+    expect(Object.keys(brief.mix).filter((k) => !kinds.has(k))).toEqual([]);
+  });
+});
