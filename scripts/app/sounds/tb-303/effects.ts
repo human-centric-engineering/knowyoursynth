@@ -171,6 +171,23 @@ export const EFFECTS: Record<string, PatternFx> = {
   'tb-ethio-jazz': voiced(100, { room: [1.6, 0.2] }),
   'tb-pad-pulse': voiced(100, { chorus: [0.35, 0.5], room: [2.6, 0.26] }),
 
+  // ── The advanced patches ──
+  'tb-one-note-melody': voiced(126, { echo: [0.75, 0.3, 0.16], room: [1.6, 0.14] }),
+  'tb-accent-ladder': voiced(132, { drive: [0.2, 5200], echo: [0.75, 0.28, 0.15] }),
+  'tb-three-over-four': voiced(130, { echo: [0.75, 0.35, 0.18], room: [1.6, 0.14] }),
+  'tb-one-breath': voiced(92, { chorus: [0.3, 0.35], echo: [0.75, 0.38, 0.22], room: [3.4, 0.3] }),
+  'tb-filter-sings': voiced(80, { echo: [0.75, 0.4, 0.22], room: [4, 0.34] }),
+  'tb-folded-octaves': voiced(138, { chorus: [0.5, 0.3], echo: [0.75, 0.3, 0.17] }),
+  'tb-fives': voiced(122, { chorus: [0.35, 0.4], echo: [0.75, 0.4, 0.22], room: [2.4, 0.22] }),
+  'tb-talking-square': voiced(104, {
+    drive: [0.18, 4800],
+    echo: [0.5, 0.25, 0.14],
+    room: [1.2, 0.14],
+  }),
+  'tb-long-shadow': voiced(72, { drive: [0.2, 3000], room: [4.2, 0.32] }),
+  'tb-two-players': voiced(134, { drive: [0.18, 5400], echo: [0.75, 0.3, 0.16] }),
+  'tb-grace-notes': voiced(100, { room: [2.8, 0.28] }),
+
   // ── Effects, drones and drums ──
   'tb-water-ripple': voiced(70, { echo: [0.75, 0.5, 0.3], room: [4, 0.36] }),
   'tb-laser-zap': voiced(120, { echo: [0.75, 0.5, 0.32], room: [2, 0.2] }),
@@ -216,5 +233,9 @@ export const DRY: Record<string, string> = {
   'tb-footwork': 'All low end, and tight.',
   'tb-dembow': 'Tight: it locks with drums.',
   'tb-boom-bap': 'All low end.',
+  'tb-quiet-until-struck': 'All low end: the flashes are the only light in it.',
+  'tb-hole-in-the-middle':
+    'Tight: the silence on beat three is the hook, and any tail would fill it.',
+  'tb-walking-acid': 'An upright bass, close by.',
   'tb-adonis-groove': 'Tight: early Chicago, recorded with nothing on it.',
 };

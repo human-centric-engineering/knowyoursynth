@@ -11919,6 +11919,1321 @@
           "mix": 0.22
         }
       }
+    },
+    {
+      "id": "tb-one-note-melody",
+      "name": "One-Note Melody",
+      "ref": "A single pitch for two bars, with the tune played entirely by the accents",
+      "artist": "Minimal acid",
+      "tags": ["seq", "acid", "minimal", "techno"],
+      "level": 3,
+      "blurb": "One note, repeated. The melody you hear is the filter, struck harder on the accents.",
+      "how": "Every step is the same A, so nothing in the pitch can hold your ear. RESONANCE makes the filter peak audible as a tone of its own, and each accent throws that peak higher. Where accents fall together the sweep charges up, so a pair is a rising interval and a lone accent a single high note.",
+      "phrase": {
+        "bpm": 126,
+        "loop": true,
+        "steps": [
+          [0, 33, 0.1375, 0.8],
+          [0.25, 33, 0.1375, 0.8],
+          [0.5, 33, 0.1375, 1],
+          [0.75, 33, 0.1375, 0.8],
+          [1, 33, 0.1375, 0.8],
+          [1.25, 33, 0.1375, 1],
+          [1.5, 33, 0.1375, 1],
+          [1.75, 33, 0.1375, 0.8],
+          [2, 33, 0.1375, 0.8],
+          [2.25, 33, 0.1375, 0.8],
+          [2.5, 33, 0.1375, 0.8],
+          [2.75, 33, 0.1375, 1],
+          [3, 33, 0.1375, 0.8],
+          [3.25, 33, 0.1375, 0.8],
+          [3.5, 33, 0.1375, 1],
+          [3.75, 33, 0.1375, 0.8],
+          [4, 33, 0.1375, 1],
+          [4.25, 33, 0.1375, 1],
+          [4.5, 33, 0.1375, 1],
+          [4.75, 33, 0.1375, 0.8],
+          [5, 33, 0.1375, 0.8],
+          [5.25, 33, 0.1375, 0.8],
+          [5.5, 33, 0.1375, 1],
+          [5.75, 33, 0.1375, 0.8],
+          [6, 33, 0.1375, 0.8],
+          [6.25, 33, 0.1375, 1],
+          [6.5, 33, 0.1375, 0.8],
+          [6.75, 33, 0.1375, 0.8],
+          [7, 33, 0.1375, 1],
+          [7.25, 33, 0.1375, 1],
+          [7.5, 33, 0.1375, 0.8],
+          [7.75, 33, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A plain pulse",
+          "module": "osc",
+          "why": "A sawtooth with the filter low and hardly any envelope, so the unaccented notes are flat and dark. They are the page the melody is written on.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 2\n- Listen for: a dull, even run of one note.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 2.5,
+            "filter.envMod": 2
+          }
+        },
+        {
+          "title": "Give the filter a voice",
+          "module": "filter",
+          "why": "High RESONANCE turns the cutoff into a pitch you can follow, and it also sets how far an accent pushes it.\n- RESONANCE 8.5\n- Listen for: a faint whistle sitting above the note.",
+          "set": {
+            "filter.res": 8.5
+          }
+        },
+        {
+          "title": "Accents as notes",
+          "module": "env",
+          "why": "With ACCENT nearly full, each accented step sweeps the whistle up. Two in a row go higher than one, because the second starts before the first has died away.\n- ACCENT (amp) 9.5\n- Listen for: the tune: single peaks, then pairs and a run of three that climb.",
+          "set": {
+            "amp.accent": 9.5
+          }
+        },
+        {
+          "title": "Darken the page",
+          "module": "env",
+          "why": "DECAY only sets the ordinary notes: an accented one always closes quickly. Keeping it short holds the notes in between dark, so the accents stand clear of them.\n- DECAY 2.5 · 360 ms\n- Listen for: the melody coming into focus.",
+          "set": {
+            "env.decay": 2.5
+          }
+        }
+      ],
+      "context": {
+        "amp.accent": "The melody’s range. Lower it and the tune flattens into the pulse.",
+        "filter.res": "What makes the peaks sound pitched, and what sets how far accents reach.",
+        "filter.envMod": "Low, so the ordinary notes stay out of the way."
+      },
+      "tweaks": [
+        {
+          "id": "amp.accent",
+          "try": "Lower it to 2, then bring it back slowly",
+          "hear": "The tune sinks into the pulse and climbs out again."
+        },
+        {
+          "id": "filter.cutoff",
+          "try": "Raise to 4",
+          "hear": "The whole melody moves up, though the note is the same."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.323,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.14
+        }
+      }
+    },
+    {
+      "id": "tb-accent-ladder",
+      "name": "Accent Ladder",
+      "ref": "Runs of one, two, three and four accents, each reaching higher than the last",
+      "artist": "Acid techno",
+      "tags": ["bass", "acid", "techno", "90s"],
+      "level": 3,
+      "blurb": "A bassline that climbs by accents: longer runs of them charge the filter higher.",
+      "how": "The accent sweep does not fall back at once, so accents in a row build on each other. This line has a run of one, then two, three and four, and the last note of each run is brighter than the last note of the run before. ENV MOD is moderate, so the climb stands out from the ordinary notes.",
+      "phrase": {
+        "bpm": 132,
+        "loop": true,
+        "steps": [
+          [0, 38, 0.1375, 0.8],
+          [0.25, 38, 0.1375, 0.8],
+          [0.5, 50, 0.1375, 1],
+          [0.75, 38, 0.1375, 0.8],
+          [1, 38, 0.1375, 0.8],
+          [1.25, 41, 0.1375, 0.8],
+          [1.5, 38, 0.1375, 0.8],
+          [1.75, 38, 0.1375, 0.8],
+          [2, 38, 0.1375, 0.8],
+          [2.25, 50, 0.1375, 1],
+          [2.5, 38, 0.1375, 1],
+          [2.75, 36, 0.1375, 0.8],
+          [3, 38, 0.1375, 0.8],
+          [3.25, 38, 0.1375, 0.8],
+          [3.5, 33, 0.1375, 0.8],
+          [3.75, 38, 0.1375, 0.8],
+          [4, 38, 0.1375, 0.8],
+          [4.25, 50, 0.1375, 1],
+          [4.5, 38, 0.1375, 1],
+          [4.75, 50, 0.1375, 1],
+          [5, 36, 0.1375, 0.8],
+          [5.25, 38, 0.1375, 0.8],
+          [5.5, 38, 0.1375, 0.8],
+          [5.75, 41, 0.1375, 0.8],
+          [6, 38, 0.1375, 1],
+          [6.25, 50, 0.1375, 1],
+          [6.5, 38, 0.1375, 1],
+          [6.75, 50, 0.1375, 1],
+          [7, 41, 0.28, 0.8],
+          [7.25, 38, 0.1375, 0.8],
+          [7.5, 36, 0.1375, 0.8],
+          [7.75, 33, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Low and half shut",
+          "module": "filter",
+          "why": "The filter starts low enough to leave the accents somewhere to go.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.2 · 439 Hz\n- RESONANCE 8\n- Listen for: a thick bass with an edge of whistle.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 2.2,
+            "filter.res": 8
+          }
+        },
+        {
+          "title": "A moderate envelope",
+          "module": "filter",
+          "why": "Enough ENV MOD to shape every note, and little enough that an accent is still an event.\n- ENV MOD 4\n- DECAY 3.5 · 450 ms\n- Listen for: a small, even squelch on every step.",
+          "set": {
+            "filter.envMod": 4,
+            "env.decay": 3.5
+          }
+        },
+        {
+          "title": "Climb the ladder",
+          "module": "env",
+          "why": "With ACCENT high, each accent adds to what is left of the one before. A run of four ends far brighter than a single one.\n- ACCENT (amp) 9\n- Listen for: four climbs, each a rung higher, with the slide bringing it back down.",
+          "set": {
+            "amp.accent": 9
+          }
+        }
+      ],
+      "context": {
+        "amp.accent": "The height of each rung.",
+        "env.decay": "How long the ordinary notes stay bright. Long settings fill in the space round the rungs.",
+        "filter.res": "The accent’s reach grows with it."
+      },
+      "tweaks": [
+        {
+          "id": "amp.accent",
+          "try": "Turn it from 3 up to 10 over eight bars",
+          "hear": "The ladder grows out of a flat line."
+        },
+        {
+          "id": "filter.res",
+          "try": "Drop to 4",
+          "hear": "The rungs nearly vanish: the sweep depends on RESONANCE."
+        }
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.669
+        },
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.28,
+          "mix": 0.15
+        }
+      }
+    },
+    {
+      "id": "tb-three-over-four",
+      "name": "Three Over Four",
+      "ref": "Accents every third sixteenth across a straight four-to-the-floor pulse",
+      "artist": "Polyrhythmic techno",
+      "tags": ["seq", "acid", "techno", "hypnotic"],
+      "level": 3,
+      "blurb": "A steady run of sixteenths whose accents go round in threes, so the pattern seems to turn.",
+      "how": "The notes run straight, four to a beat, but every third one is accented. The accents and the beat only meet every three beats, so your ear keeps finding a new downbeat. A square wave and a tight decay keep the ordinary steps even, and the filter marks out the threes.",
+      "phrase": {
+        "bpm": 130,
+        "loop": true,
+        "steps": [
+          [0, 40, 0.1375, 1],
+          [0.25, 40, 0.1375, 0.8],
+          [0.5, 35, 0.1375, 0.8],
+          [0.75, 40, 0.1375, 1],
+          [1, 40, 0.1375, 0.8],
+          [1.25, 35, 0.1375, 0.8],
+          [1.5, 40, 0.1375, 1],
+          [1.75, 40, 0.1375, 0.8],
+          [2, 35, 0.1375, 0.8],
+          [2.25, 40, 0.1375, 1],
+          [2.5, 40, 0.1375, 0.8],
+          [2.75, 35, 0.1375, 0.8],
+          [3, 40, 0.1375, 1],
+          [3.25, 40, 0.1375, 0.8],
+          [3.5, 35, 0.1375, 0.8],
+          [3.75, 40, 0.1375, 1],
+          [4, 40, 0.1375, 0.8],
+          [4.25, 35, 0.1375, 0.8],
+          [4.5, 40, 0.1375, 1],
+          [4.75, 40, 0.1375, 0.8],
+          [5, 35, 0.1375, 0.8],
+          [5.25, 40, 0.1375, 1],
+          [5.5, 40, 0.1375, 0.8],
+          [5.75, 35, 0.1375, 0.8],
+          [6, 40, 0.1375, 1],
+          [6.25, 40, 0.1375, 0.8],
+          [6.5, 35, 0.1375, 0.8],
+          [6.75, 40, 0.1375, 1],
+          [7, 40, 0.1375, 0.8],
+          [7.25, 35, 0.1375, 0.8],
+          [7.5, 43, 0.1375, 1],
+          [7.75, 42, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "An even machine",
+          "module": "osc",
+          "why": "The square wave is hollow and steady, which keeps the unaccented steps plain.\n- WAVEFORM Square\n- CUT OFF FREQ 3 · 579 Hz\n- RESONANCE 6.5\n- Listen for: a level run of sixteenths with a dip to the low B.",
+          "set": {
+            "osc.wave": "sq",
+            "filter.cutoff": 3,
+            "filter.res": 6.5
+          }
+        },
+        {
+          "title": "Tight steps",
+          "module": "env",
+          "why": "A short DECAY and a modest ENV MOD give each step the same small click.\n- ENV MOD 3.5\n- DECAY 2 · 320 ms\n- Listen for: the run turning crisp.",
+          "set": {
+            "filter.envMod": 3.5,
+            "env.decay": 2
+          }
+        },
+        {
+          "title": "Bring out the threes",
+          "module": "env",
+          "why": "ACCENT is what makes the second rhythm. At 0 there is only the straight pulse; turned up, the threes roll across it.\n- ACCENT (amp) 8\n- Listen for: tap your foot in four and follow the bright notes: they slip across the beat and come back to it.",
+          "set": {
+            "amp.accent": 8
+          }
+        }
+      ],
+      "context": {
+        "amp.accent": "The balance between the two rhythms.",
+        "env.decay": "Short, so the steps between the threes stay plain."
+      },
+      "tweaks": [
+        {
+          "id": "amp.accent",
+          "try": "Turn it down to 0 and slowly up again",
+          "hear": "The rhythm in threes comes out of the straight one."
+        },
+        {
+          "id": "env.decay",
+          "try": "Raise to 5",
+          "hear": "The plain steps brighten, and the threes are harder to pick out."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.312,
+          "feedback": 0.35,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.14
+        }
+      }
+    },
+    {
+      "id": "tb-one-breath",
+      "name": "One Breath",
+      "ref": "Whole phrases slid together, so the envelope is struck once and the tune rides its fall",
+      "artist": "Ambient acid",
+      "tags": ["lead", "acid", "ambient", "expressive"],
+      "level": 3,
+      "blurb": "A singing line in long slid phrases: one attack, then every note on the same breath.",
+      "how": "A slid note does not strike the envelope again, so in a chain of slides only the first note opens the filter. The rest are played while it closes, each darker than the one before. DECAY sets how long a phrase the breath will carry, and the filter is left open enough that its end is still heard.",
+      "phrase": {
+        "bpm": 92,
+        "loop": true,
+        "steps": [
+          [0, 45, 0.53, 0.8],
+          [0.5, 48, 0.53, 0.8],
+          [1, 52, 0.53, 0.8],
+          [1.5, 50, 0.53, 0.8],
+          [2, 48, 0.75, 0.8],
+          [3.5, 43, 0.28, 0.8],
+          [3.75, 45, 0.1375, 0.8],
+          [4, 48, 0.53, 0.8],
+          [4.5, 50, 0.53, 0.8],
+          [5, 55, 0.53, 0.8],
+          [5.5, 52, 0.53, 0.8],
+          [6, 50, 0.75, 0.8],
+          [7, 47, 0.53, 0.8],
+          [7.5, 43, 0.5, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A rounded voice",
+          "module": "osc",
+          "why": "The square wave has a reed’s hollowness, which suits a line that never stops for breath.\n- WAVEFORM Square\n- CUT OFF FREQ 4 · 821 Hz\n- RESONANCE 5.5\n- Listen for: a plain hollow line, gliding.",
+          "set": {
+            "osc.wave": "sq",
+            "filter.cutoff": 4,
+            "filter.res": 5.5
+          }
+        },
+        {
+          "title": "One long envelope",
+          "module": "env",
+          "why": "DECAY nearly full, so the filter takes a whole phrase to close. The slid notes do not strike it again.\n- ENV MOD 5\n- DECAY 9 · 1.6 s\n- Listen for: each phrase starting bright and darkening as it goes.",
+          "set": {
+            "filter.envMod": 5,
+            "env.decay": 9
+          }
+        },
+        {
+          "title": "No accents",
+          "module": "env",
+          "why": "An accent would break the breath. The shape comes from the slides alone.\n- ACCENT (amp) 0\n- Listen for: the phrases, not the notes.",
+          "set": {
+            "amp.accent": 0
+          }
+        }
+      ],
+      "context": {
+        "env.decay": "The length of a breath. Shorter, and the end of each phrase goes dark.",
+        "filter.envMod": "How bright a phrase starts.",
+        "filter.cutoff": "Where the breath ends up. Too low and the last notes vanish."
+      },
+      "tweaks": [
+        {
+          "id": "env.decay",
+          "try": "Lower to 4",
+          "hear": "The line runs out of breath halfway through each phrase."
+        },
+        {
+          "id": "filter.envMod",
+          "try": "Raise to 8",
+          "hear": "Every phrase opens with a cry."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.462,
+          "feedback": 0.38,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.3
+        }
+      }
+    },
+    {
+      "id": "tb-quiet-until-struck",
+      "name": "Quiet Until Struck",
+      "ref": "A sub bass that only shows its resonance on the accents",
+      "artist": "Dark techno",
+      "tags": ["bass", "dark", "techno", "sub"],
+      "level": 3,
+      "blurb": "A muffled sub, with five sudden flashes of acid where the accents fall.",
+      "how": "ENV MOD is almost off, so an ordinary note never opens the filter and stays a sub. RESONANCE is high all the same, waiting. An accent has its own path to the filter, one that does not go through ENV MOD, so the few accented notes flash open against the dark.",
+      "phrase": {
+        "bpm": 124,
+        "loop": true,
+        "steps": [
+          [0, 29, 0.1375, 0.8],
+          [0.5, 29, 0.1375, 0.8],
+          [1.25, 29, 0.1375, 0.8],
+          [1.75, 32, 0.1375, 0.8],
+          [2, 29, 0.1375, 0.8],
+          [2.75, 41, 0.1375, 1],
+          [3.25, 29, 0.1375, 0.8],
+          [4, 29, 0.1375, 0.8],
+          [4.5, 29, 0.1375, 0.8],
+          [5.25, 36, 0.1375, 1],
+          [5.75, 34, 0.1375, 0.8],
+          [6, 29, 0.1375, 0.8],
+          [6.5, 39, 0.1375, 1],
+          [7.25, 29, 0.1375, 0.8],
+          [7.5, 32, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Down to a sub",
+          "module": "filter",
+          "why": "The cutoff is almost shut and ENV MOD is at its lowest useful setting, so only the bottom of the note gets through.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 1.2 · 310 Hz\n- ENV MOD 0.5\n- Listen for: a dark, round pulse.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 1.2,
+            "filter.envMod": 0.5
+          }
+        },
+        {
+          "title": "Load the filter",
+          "module": "filter",
+          "why": "RESONANCE goes high while nothing is moving the filter, so it adds weight and hardly any whistle yet.\n- RESONANCE 9\n- Listen for: the bass getting thicker, still dark.",
+          "set": {
+            "filter.res": 9
+          }
+        },
+        {
+          "title": "Strike it",
+          "module": "env",
+          "why": "The accents reach the filter directly. ACCENT at full makes each one a flash, and an accented note always closes fast, whatever DECAY says.\n- ACCENT (amp) 10\n- DECAY 4 · 500 ms\n- Listen for: the flashes: F, C and E flat out of nowhere.",
+          "set": {
+            "amp.accent": 10,
+            "env.decay": 4
+          }
+        }
+      ],
+      "context": {
+        "filter.envMod": "Kept near nothing on purpose. This is what hides the ordinary notes.",
+        "amp.accent": "The only thing that opens the filter.",
+        "filter.res": "Silent until an accent moves the filter through it."
+      },
+      "tweaks": [
+        {
+          "id": "filter.envMod",
+          "try": "Raise to 5",
+          "hear": "Every note squelches and the flashes are lost among them."
+        },
+        {
+          "id": "filter.cutoff",
+          "try": "Open it from 1 to 3 over eight bars",
+          "hear": "The sub slowly shows its edge."
+        }
+      ]
+    },
+    {
+      "id": "tb-filter-sings",
+      "name": "The Filter Sings",
+      "ref": "Resonance at full, with the cutoff played as the melody over a held low note",
+      "artist": "Experimental electronic",
+      "tags": ["fx", "experimental", "acid", "whistle"],
+      "level": 3,
+      "blurb": "A low drone with a whistle on top. Turn CUT OFF FREQ and you are playing the whistle.",
+      "how": "At full RESONANCE the filter picks out a narrow band of the sawtooth’s harmonics and makes it sing. Over a long low note, turning CUT OFF FREQ steps the whistle through those harmonics, the notes of a bugle. The 303 cannot play two notes, but this is as near as it comes.",
+      "phrase": {
+        "bpm": 80,
+        "loop": true,
+        "steps": [
+          [0, 33, 1.75, 0.8],
+          [2, 33, 1.75, 0.8],
+          [4, 31, 1.75, 0.8],
+          [6, 28, 1.75, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A rich low note",
+          "module": "osc",
+          "why": "A sawtooth has every harmonic, so there is something for the filter to find wherever it is set.\n- WAVEFORM Sawtooth\n- Listen for: a low, held note.",
+          "set": {
+            "osc.wave": "saw"
+          }
+        },
+        {
+          "title": "All the way up",
+          "module": "filter",
+          "why": "RESONANCE at full narrows the filter’s peak until it can pick out one harmonic at a time.\n- RESONANCE 10\n- CUT OFF FREQ 4 · 821 Hz\n- Listen for: a whistle above the drone.",
+          "set": {
+            "filter.res": 10,
+            "filter.cutoff": 4
+          }
+        },
+        {
+          "title": "Take the envelope away",
+          "module": "filter",
+          "why": "ENV MOD at 0 leaves only a trace of envelope, and DECAY at full spreads that trace over the whole note. What moves the filter now is your hand.\n- ENV MOD 0\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: the whistle almost standing still.",
+          "set": {
+            "filter.envMod": 0,
+            "env.decay": 10,
+            "amp.accent": 0
+          }
+        },
+        {
+          "title": "Play the knob",
+          "module": "filter",
+          "why": "Turn CUT OFF FREQ slowly. The whistle goes up in steps, close together at the top and far apart at the bottom, because those are the harmonics.\n- CUT OFF FREQ 5 · 1.2 kHz\n- Listen for: each harmonic lighting up as you pass it.",
+          "set": {
+            "filter.cutoff": 5
+          }
+        }
+      ],
+      "context": {
+        "filter.cutoff": "The melody. Move it slowly and stop on the notes you like.",
+        "filter.res": "At full. Any lower and the harmonics run together.",
+        "filter.envMod": "At 0, so your hand does nearly all the playing."
+      },
+      "tweaks": [
+        {
+          "id": "filter.cutoff",
+          "try": "Turn it slowly from 3 to 7 and back",
+          "hear": "A bugle call over the drone."
+        },
+        {
+          "id": "filter.res",
+          "try": "Drop to 7",
+          "hear": "The separate notes melt into one smooth sweep."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.539,
+          "feedback": 0.4,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.34
+        }
+      }
+    },
+    {
+      "id": "tb-hole-in-the-middle",
+      "name": "Hole in the Middle",
+      "ref": "A funk line built round the beat it leaves out",
+      "artist": "Electro-funk",
+      "tags": ["bass", "funk", "electro", "syncopated"],
+      "level": 3,
+      "blurb": "A clipped, off-balance bass that never plays on the third beat.",
+      "how": "The hook here is a silence. Notes crowd up to beat three and stop, then pick up just after it, so the drums own that beat. For a gap to be heard, everything round it has to be short, so the notes are cut off early, DECAY is low and nothing slides into the hole. The one slide comes after it, to start things moving again.",
+      "phrase": {
+        "bpm": 108,
+        "loop": true,
+        "steps": [
+          [0, 28, 0.1375, 0.8],
+          [0.5, 40, 0.1375, 1],
+          [0.75, 28, 0.1375, 0.8],
+          [1.25, 31, 0.1375, 0.8],
+          [1.5, 33, 0.1375, 0.8],
+          [1.75, 40, 0.1375, 1],
+          [2.75, 35, 0.28, 0.8],
+          [3, 38, 0.1375, 0.8],
+          [3.5, 28, 0.1375, 0.8],
+          [4, 28, 0.1375, 0.8],
+          [4.5, 40, 0.1375, 1],
+          [4.75, 28, 0.1375, 0.8],
+          [5.25, 31, 0.1375, 0.8],
+          [5.5, 34, 0.1375, 0.8],
+          [5.75, 33, 0.1375, 1],
+          [6.75, 31, 0.28, 0.8],
+          [7, 28, 0.1375, 0.8],
+          [7.25, 38, 0.1375, 1],
+          [7.75, 35, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Dry and close",
+          "module": "filter",
+          "why": "A middling filter with a fair amount of envelope gives a plucked, finger-funk attack.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.2 · 621 Hz\n- RESONANCE 5\n- ENV MOD 5.5\n- Listen for: a plucky bass with a rounded front.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 3.2,
+            "filter.res": 5,
+            "filter.envMod": 5.5
+          }
+        },
+        {
+          "title": "Shut the filter",
+          "module": "env",
+          "why": "DECAY short, so each note has gone dark by the time it stops. A note that stopped bright would leave its edge hanging over the gap.\n- DECAY 1.8 · 300 ms\n- Listen for: the hole on beat three getting deeper.",
+          "set": {
+            "env.decay": 1.8
+          }
+        },
+        {
+          "title": "Lean on the edges",
+          "module": "env",
+          "why": "The accents sit on either side of the gap, which makes it sound wider.\n- ACCENT (amp) 6.5\n- Listen for: a push, nothing, and the slide that picks it up.",
+          "set": {
+            "amp.accent": 6.5
+          }
+        }
+      ],
+      "context": {
+        "env.decay": "Short, so nothing bright leads into the gap.",
+        "amp.accent": "Marks the edges of the gap.",
+        "filter.envMod": "The pluck at the front of each note."
+      },
+      "tweaks": [
+        {
+          "id": "env.decay",
+          "try": "Raise to 6",
+          "hear": "Each note stays bright to its end, and the gap loses its edge."
+        },
+        {
+          "id": "filter.envMod",
+          "try": "Move it between 4 and 8",
+          "hear": "The pluck goes from a thumb to a slap."
+        }
+      ]
+    },
+    {
+      "id": "tb-folded-octaves",
+      "name": "Folded Octaves",
+      "ref": "A simple falling scale, broken up by moving notes into other octaves",
+      "artist": "IDM",
+      "tags": ["seq", "idm", "acid", "melodic"],
+      "level": 3,
+      "blurb": "A plain scale in disguise: every other note has been thrown up or down an octave.",
+      "how": "Take the octaves away and the line is a scale walking down. The TB-303’s UP and DOWN buttons move single steps by an octave, and that is all it takes to turn a scale into leaps. A slide across a leap swoops a whole octave, so they are saved for the ends of phrases.",
+      "phrase": {
+        "bpm": 138,
+        "loop": true,
+        "steps": [
+          [0, 45, 0.1375, 0.8],
+          [0.25, 55, 0.1375, 1],
+          [0.5, 41, 0.1375, 0.8],
+          [0.75, 52, 0.1375, 0.8],
+          [1, 38, 0.1375, 0.8],
+          [1.25, 48, 0.1375, 1],
+          [1.5, 35, 0.1375, 0.8],
+          [1.75, 45, 0.1375, 0.8],
+          [2, 43, 0.1375, 0.8],
+          [2.25, 53, 0.1375, 1],
+          [2.5, 40, 0.1375, 0.8],
+          [2.75, 50, 0.1375, 0.8],
+          [3, 36, 0.1375, 0.8],
+          [3.25, 47, 0.1375, 1],
+          [3.5, 33, 0.28, 0.8],
+          [3.75, 45, 0.1375, 0.8],
+          [4, 41, 0.1375, 0.8],
+          [4.25, 52, 0.1375, 1],
+          [4.5, 38, 0.1375, 0.8],
+          [4.75, 48, 0.1375, 0.8],
+          [5, 35, 0.1375, 0.8],
+          [5.25, 45, 0.1375, 1],
+          [5.5, 31, 0.1375, 0.8],
+          [5.75, 41, 0.1375, 0.8],
+          [6, 40, 0.1375, 0.8],
+          [6.25, 50, 0.1375, 1],
+          [6.5, 36, 0.1375, 0.8],
+          [6.75, 47, 0.1375, 0.8],
+          [7, 33, 0.1375, 0.8],
+          [7.25, 44, 0.1375, 1],
+          [7.5, 28, 0.28, 0.8],
+          [7.75, 40, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Clear enough to follow",
+          "module": "filter",
+          "why": "The filter is fairly open and RESONANCE moderate, so the pitches read plainly across three octaves.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 977 Hz\n- RESONANCE 6\n- Listen for: a busy, leaping line.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 4.5,
+            "filter.res": 6
+          }
+        },
+        {
+          "title": "Even it out",
+          "module": "env",
+          "why": "A small envelope and a short DECAY give high and low notes the same shape, so they sound like one player.\n- ENV MOD 3\n- DECAY 2.5 · 360 ms\n- Listen for: the leaps joining into a pattern.",
+          "set": {
+            "filter.envMod": 3,
+            "env.decay": 2.5
+          }
+        },
+        {
+          "title": "Point to the tune",
+          "module": "env",
+          "why": "The accents are on the second note of each beat, which picks a slower scale out of the fast one.\n- ACCENT (amp) 6\n- Listen for: the accented notes on their own: G, C, F, B, walking down.",
+          "set": {
+            "amp.accent": 6
+          }
+        }
+      ],
+      "context": {
+        "amp.accent": "Brings out the hidden scale.",
+        "filter.cutoff": "Open, so low notes and high ones are equally clear."
+      },
+      "tweaks": [
+        {
+          "id": "amp.accent",
+          "try": "Raise to 10",
+          "hear": "The slow scale jumps out in front."
+        },
+        {
+          "id": "osc.wave",
+          "try": "Switch to the square",
+          "hear": "The low notes hollow out and the leaps sound wider."
+        },
+        {
+          "id": "filter.res",
+          "try": "Raise to 9",
+          "hear": "The whistle starts a third tune of its own."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.291,
+          "feedback": 0.3,
+          "mix": 0.17
+        }
+      }
+    },
+    {
+      "id": "tb-fives",
+      "name": "Fives",
+      "ref": "A five-note figure going round against sixteen steps",
+      "artist": "Krautrock",
+      "tags": ["seq", "hypnotic", "motorik", "70s"],
+      "level": 3,
+      "blurb": "Five notes repeating over a four-beat pulse, so the same figure keeps landing somewhere new.",
+      "how": "The figure is five sixteenths long and the bar is sixteen, so it starts one step later each time round. After two bars it has nearly come full circle, and two extra notes set it straight. No accents mark the beat, because the fun is in losing it. The filter moves slowly, so the figure never changes colour and only its place does.",
+      "phrase": {
+        "bpm": 122,
+        "loop": true,
+        "steps": [
+          [0, 38, 0.1375, 0.8],
+          [0.25, 45, 0.1375, 0.8],
+          [0.5, 50, 0.1375, 0.8],
+          [0.75, 48, 0.1375, 0.8],
+          [1, 45, 0.1375, 0.8],
+          [1.25, 38, 0.1375, 0.8],
+          [1.5, 45, 0.1375, 0.8],
+          [1.75, 50, 0.1375, 0.8],
+          [2, 48, 0.1375, 0.8],
+          [2.25, 45, 0.1375, 0.8],
+          [2.5, 38, 0.1375, 0.8],
+          [2.75, 45, 0.1375, 0.8],
+          [3, 50, 0.1375, 0.8],
+          [3.25, 48, 0.1375, 0.8],
+          [3.5, 45, 0.1375, 0.8],
+          [3.75, 38, 0.1375, 0.8],
+          [4, 45, 0.1375, 0.8],
+          [4.25, 50, 0.1375, 0.8],
+          [4.5, 48, 0.1375, 0.8],
+          [4.75, 45, 0.1375, 0.8],
+          [5, 38, 0.1375, 0.8],
+          [5.25, 45, 0.1375, 0.8],
+          [5.5, 50, 0.1375, 0.8],
+          [5.75, 48, 0.1375, 0.8],
+          [6, 45, 0.1375, 0.8],
+          [6.25, 38, 0.1375, 0.8],
+          [6.5, 45, 0.1375, 0.8],
+          [6.75, 50, 0.1375, 0.8],
+          [7, 48, 0.1375, 0.8],
+          [7.25, 45, 0.1375, 0.8],
+          [7.5, 41, 0.1375, 0.8],
+          [7.75, 40, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A neutral colour",
+          "module": "osc",
+          "why": "The square wave with a half-open filter is even across the figure, so no note marks the start.\n- WAVEFORM Square\n- CUT OFF FREQ 4 · 821 Hz\n- RESONANCE 4\n- Listen for: five notes going round.",
+          "set": {
+            "osc.wave": "sq",
+            "filter.cutoff": 4,
+            "filter.res": 4
+          }
+        },
+        {
+          "title": "Soft edges",
+          "module": "env",
+          "why": "A small envelope and a medium DECAY keep each note bright to its end, which hides the joins between one five and the next.\n- ENV MOD 2\n- DECAY 4.5 · 560 ms\n- Listen for: the figure turning into a texture.",
+          "set": {
+            "filter.envMod": 2,
+            "env.decay": 4.5
+          }
+        },
+        {
+          "title": "Leave out the accents",
+          "module": "env",
+          "why": "An accent would tell you where you are. Without one, you decide where the figure starts.\n- ACCENT (amp) 0\n- Listen for: count the beat, then stop counting and hear it shift.",
+          "set": {
+            "amp.accent": 0
+          }
+        }
+      ],
+      "context": {
+        "env.decay": "How soft or clicky each note is.",
+        "filter.res": "The one knob to ride: slowly, across the whole eight bars."
+      },
+      "tweaks": [
+        {
+          "id": "filter.res",
+          "try": "Turn it slowly from 2 to 8 and back",
+          "hear": "The figure grows a voice without changing a note."
+        },
+        {
+          "id": "env.decay",
+          "try": "Lower to 1",
+          "hear": "The notes turn to clicks and the fives are easy to count."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.336,
+          "feedback": 0.4,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
+    },
+    {
+      "id": "tb-talking-square",
+      "name": "Talking Square",
+      "ref": "Slides and a resonant square wave pushed until they form vowels",
+      "artist": "Acid funk",
+      "tags": ["lead", "acid", "funk", "vocal"],
+      "level": 3,
+      "blurb": "A square wave that seems to talk, its vowels made by slides moving under a fixed peak.",
+      "how": "A vowel is a peak at one frequency while the pitch moves. Here RESONANCE makes the peak and CUT OFF FREQ holds it still, and the slides move the note underneath. The envelope opens the mouth at the start of each word. Accents are the stressed syllables.",
+      "phrase": {
+        "bpm": 104,
+        "loop": true,
+        "steps": [
+          [0, 48, 0.28, 0.8],
+          [0.25, 51, 0.1375, 0.8],
+          [0.75, 48, 0.1375, 1],
+          [1.25, 46, 0.28, 0.8],
+          [1.5, 48, 0.1375, 0.8],
+          [2, 53, 0.28, 1],
+          [2.25, 51, 0.28, 0.8],
+          [2.5, 48, 0.1375, 0.8],
+          [3.5, 43, 0.28, 0.8],
+          [3.75, 46, 0.1375, 0.8],
+          [4, 48, 0.28, 0.8],
+          [4.25, 51, 0.1375, 0.8],
+          [4.75, 53, 0.1375, 1],
+          [5.25, 51, 0.28, 0.8],
+          [5.5, 55, 0.1375, 0.8],
+          [6, 53, 0.28, 1],
+          [6.25, 51, 0.28, 0.8],
+          [6.5, 48, 0.1375, 0.8],
+          [7, 46, 0.1375, 0.8],
+          [7.5, 43, 0.28, 0.8],
+          [7.75, 48, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A hollow throat",
+          "module": "osc",
+          "why": "The square wave has only every other harmonic, which leaves the gaps a voice has.\n- WAVEFORM Square\n- CUT OFF FREQ 4 · 821 Hz\n- Listen for: a hollow, sliding tone.",
+          "set": {
+            "osc.wave": "sq",
+            "filter.cutoff": 4
+          }
+        },
+        {
+          "title": "Form the vowel",
+          "module": "filter",
+          "why": "RESONANCE high enough for a clear peak and short of a whistle. This is the shape of the mouth.\n- RESONANCE 7.5\n- Listen for: an “ah” that stays put while the notes slide.",
+          "set": {
+            "filter.res": 7.5
+          }
+        },
+        {
+          "title": "Open the mouth",
+          "module": "filter",
+          "why": "The envelope sweeps the peak at the start of each word, and a medium DECAY makes the sweep slow enough to hear as speech.\n- ENV MOD 5.5\n- DECAY 5 · 630 ms\n- Listen for: “wah” and “yow” at the start of each phrase.",
+          "set": {
+            "filter.envMod": 5.5,
+            "env.decay": 5
+          }
+        },
+        {
+          "title": "Stress some syllables",
+          "module": "env",
+          "why": "ACCENT pushes the peak further on the marked notes, as a voice does when it leans on a word.\n- ACCENT (amp) 6\n- Listen for: a sentence with an argument in it.",
+          "set": {
+            "amp.accent": 6
+          }
+        }
+      ],
+      "context": {
+        "filter.cutoff": "Which vowel it is resting on.",
+        "filter.res": "How clear the vowel is.",
+        "env.decay": "How slowly the mouth moves."
+      },
+      "tweaks": [
+        {
+          "id": "filter.cutoff",
+          "try": "Move it slowly between 3 and 6",
+          "hear": "The vowel goes from “oh” to “ee”."
+        },
+        {
+          "id": "env.decay",
+          "try": "Lower to 2",
+          "hear": "The words turn into quacks."
+        }
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.18,
+          "tone": 0.643
+        },
+        "delay": {
+          "time": 0.251,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
+    },
+    {
+      "id": "tb-long-shadow",
+      "name": "Long Shadow",
+      "ref": "A slow Phrygian line whose decay is longer than the gaps between its notes",
+      "artist": "Dark ambient",
+      "tags": ["bass", "dark", "ambient", "slow"],
+      "level": 3,
+      "blurb": "A slow, menacing bass, with every note still closing when the next one falls.",
+      "how": "DECAY is longer than the space between the notes, so the filter never gets all the way shut before it is struck again. A note after a long rest sweeps down into the dark, and one that comes quickly stays lit. The rhythm is shaping the tone. The half step from E to F gives it the menace.",
+      "phrase": {
+        "bpm": 72,
+        "loop": true,
+        "steps": [
+          [0, 28, 0.75, 0.8],
+          [1.5, 29, 0.28, 0.8],
+          [1.75, 28, 0.1375, 0.8],
+          [2, 28, 0.5, 0.8],
+          [3, 26, 0.5, 0.8],
+          [3.5, 29, 0.5, 0.8],
+          [4, 28, 0.75, 0.8],
+          [5.5, 31, 0.28, 0.8],
+          [5.75, 29, 0.1375, 0.8],
+          [6, 29, 0.5, 0.8],
+          [7, 26, 0.5, 0.8],
+          [7.5, 23, 0.5, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Low and dark",
+          "module": "filter",
+          "why": "The cutoff is near the bottom, so the shadow has somewhere to fall to.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 1.8 · 382 Hz\n- RESONANCE 7\n- Listen for: a low growl.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 1.8,
+            "filter.res": 7
+          }
+        },
+        {
+          "title": "Cast it",
+          "module": "env",
+          "why": "A big envelope with DECAY nearly full. Each note throws a long sweep that the next one cuts across.\n- ENV MOD 6\n- DECAY 8.5 · 1.4 s\n- Listen for: notes after a rest falling into the dark, and close ones staying lit.",
+          "set": {
+            "filter.envMod": 6,
+            "env.decay": 8.5
+          }
+        },
+        {
+          "title": "A little weight",
+          "module": "env",
+          "why": "No note here is accented, so ACCENT only matters if you mark one. It is left low for that.\n- ACCENT (amp) 2\n- Listen for: the half step, E to F, over and over.",
+          "set": {
+            "amp.accent": 2
+          }
+        }
+      ],
+      "context": {
+        "env.decay": "The length of the shadow. The whole patch is in this knob.",
+        "filter.envMod": "How bright a note starts.",
+        "filter.cutoff": "Where the shadow ends."
+      },
+      "tweaks": [
+        {
+          "id": "env.decay",
+          "try": "Lower to 3",
+          "hear": "Every note is the same length and the menace goes."
+        },
+        {
+          "id": "filter.res",
+          "try": "Move it between 5 and 9",
+          "hear": "The shadow gets an edge, then a howl."
+        }
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.486
+        },
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.32
+        }
+      }
+    },
+    {
+      "id": "tb-walking-acid",
+      "name": "Walking Acid",
+      "ref": "A jazz walking bass, with its half-step approaches played as slides",
+      "artist": "Acid jazz",
+      "tags": ["bass", "jazz", "acid", "walking"],
+      "level": 3,
+      "blurb": "A walking bass through a blues turnaround that squelches on the way to each chord.",
+      "how": "A walking bass aims for the root of the next chord and gets there from a half step away. Here that last step is a slide, so the filter carries over the bar line and the arrival has no attack. The accents are on beats two and four, where a drummer’s hi-hat would be, and RESONANCE keeps it acid.",
+      "phrase": {
+        "bpm": 126,
+        "loop": true,
+        "steps": [
+          [0, 36, 0.1375, 0.8],
+          [0.5, 40, 0.1375, 1],
+          [1, 43, 0.1375, 0.8],
+          [1.5, 45, 0.1375, 1],
+          [1.75, 40, 0.28, 0.8],
+          [2, 41, 0.1375, 0.8],
+          [2.5, 45, 0.1375, 1],
+          [3, 48, 0.1375, 0.8],
+          [3.5, 50, 0.1375, 1],
+          [3.75, 35, 0.28, 0.8],
+          [4, 36, 0.1375, 0.8],
+          [4.5, 43, 0.1375, 1],
+          [5, 46, 0.1375, 0.8],
+          [5.5, 45, 0.1375, 1],
+          [5.75, 44, 0.28, 0.8],
+          [6, 43, 0.1375, 0.8],
+          [6.5, 41, 0.1375, 1],
+          [7, 38, 0.1375, 0.8],
+          [7.5, 35, 0.1375, 1],
+          [7.75, 37, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "An upright with a secret",
+          "module": "osc",
+          "why": "A square wave under a low filter is close to an upright bass.\n- WAVEFORM Square\n- CUT OFF FREQ 2.8 · 541 Hz\n- ENV MOD 3.5\n- DECAY 4 · 500 ms\n- Listen for: a woody walk.",
+          "set": {
+            "osc.wave": "sq",
+            "filter.cutoff": 2.8,
+            "filter.envMod": 3.5,
+            "env.decay": 4
+          }
+        },
+        {
+          "title": "Turn it acid",
+          "module": "filter",
+          "why": "RESONANCE brings out the filter without changing the walk.\n- RESONANCE 7\n- Listen for: the same walk with a wet edge.",
+          "set": {
+            "filter.res": 7
+          }
+        },
+        {
+          "title": "Swing the weight",
+          "module": "env",
+          "why": "ACCENT on two and four leans the line back, and those notes jump out of the filter.\n- ACCENT (amp) 5.5\n- Listen for: the backbeat, and the slides that land each chord.",
+          "set": {
+            "amp.accent": 5.5
+          }
+        }
+      ],
+      "context": {
+        "filter.res": "The balance between jazz and acid.",
+        "amp.accent": "The weight on beats two and four.",
+        "env.decay": "How long the string stays bright."
+      },
+      "tweaks": [
+        {
+          "id": "filter.res",
+          "try": "Turn it down to 1, then slowly up to 9",
+          "hear": "An upright bass turning into a 303."
+        },
+        {
+          "id": "osc.wave",
+          "try": "Switch to the sawtooth",
+          "hear": "Less wood, more bite."
+        }
+      ]
+    },
+    {
+      "id": "tb-two-players",
+      "name": "Two Players",
+      "ref": "A call low down and an answer two octaves up, on one oscillator",
+      "artist": "Acid breaks",
+      "tags": ["bass", "acid", "breakbeat", "call and response"],
+      "level": 3,
+      "blurb": "One voice playing two parts: a dark bass that asks and a bright squeal that answers.",
+      "how": "The 303 plays one note at a time, but your ear splits notes far apart in pitch and tone into two players. The low part is unaccented and stays dark. The high part is all accents, so ACCENT and RESONANCE make it a different instrument. No slide ever joins the two, since that would give the game away.",
+      "phrase": {
+        "bpm": 134,
+        "loop": true,
+        "steps": [
+          [0, 31, 0.1375, 0.8],
+          [0.5, 31, 0.1375, 0.8],
+          [1, 34, 0.28, 0.8],
+          [1.25, 31, 0.1375, 0.8],
+          [2.5, 55, 0.1375, 1],
+          [3, 53, 0.1375, 1],
+          [3.25, 55, 0.1375, 1],
+          [4, 31, 0.1375, 0.8],
+          [4.5, 31, 0.1375, 0.8],
+          [5, 36, 0.28, 0.8],
+          [5.25, 34, 0.1375, 0.8],
+          [6.25, 50, 0.1375, 1],
+          [6.5, 53, 0.1375, 1],
+          [7, 55, 0.1375, 1],
+          [7.5, 26, 0.1375, 0.8],
+          [7.75, 29, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "The low player",
+          "module": "filter",
+          "why": "A low cutoff and a small envelope keep the bottom part round and dark.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.4 · 470 Hz\n- ENV MOD 3\n- Listen for: both parts, dull, clearly one instrument.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 2.4,
+            "filter.envMod": 3
+          }
+        },
+        {
+          "title": "The high player",
+          "module": "env",
+          "why": "Only the top notes are accented. With ACCENT up they are louder and brighter, and the two parts come apart.\n- RESONANCE 8\n- ACCENT (amp) 9\n- Listen for: a second player joining in.",
+          "set": {
+            "filter.res": 8,
+            "amp.accent": 9
+          }
+        },
+        {
+          "title": "Keep them separate",
+          "module": "env",
+          "why": "A short DECAY shuts the low notes down quickly, so they are dark before the answer comes.\n- DECAY 3 · 400 ms\n- Listen for: a conversation. Try following one part and then the other.",
+          "set": {
+            "env.decay": 3
+          }
+        }
+      ],
+      "context": {
+        "amp.accent": "How different the two players are.",
+        "filter.cutoff": "Keeps the low part dark. Raise it and the players start to sound alike.",
+        "filter.res": "Gives the high part its squeal."
+      },
+      "tweaks": [
+        {
+          "id": "amp.accent",
+          "try": "Lower to 0",
+          "hear": "The second player leaves: it is one line jumping about."
+        },
+        {
+          "id": "filter.cutoff",
+          "try": "Move it between 2 and 5",
+          "hear": "The low player steps forward and back."
+        }
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.18,
+          "tone": 0.682
+        },
+        "delay": {
+          "time": 0.301,
+          "feedback": 0.3,
+          "mix": 0.16
+        }
+      }
+    },
+    {
+      "id": "tb-grace-notes",
+      "name": "Grace Notes",
+      "ref": "A pipe-like tune ornamented with quick slides from the note next door",
+      "artist": "Celtic electronic",
+      "tags": ["lead", "folk", "melodic", "ornamented"],
+      "level": 3,
+      "blurb": "A folk melody with little slid ornaments, the way a piper or a fiddler decorates a tune.",
+      "how": "An ornament has to be quicker than the note it decorates. A sixteenth slid into a longer note does it: the slide bends the pitch, and since the envelope is not struck again the two sound like one note with a flick at the front. The filter is open and steady, so nothing competes with the tune.",
+      "phrase": {
+        "bpm": 100,
+        "loop": true,
+        "steps": [
+          [0, 52, 0.28, 0.8],
+          [0.25, 50, 0.75, 0.8],
+          [1, 54, 0.28, 0.8],
+          [1.25, 55, 0.1375, 0.8],
+          [1.75, 57, 0.1375, 0.8],
+          [2, 59, 0.28, 0.8],
+          [2.25, 57, 0.75, 0.8],
+          [3, 55, 0.28, 0.8],
+          [3.25, 54, 0.1375, 0.8],
+          [3.75, 50, 0.1375, 0.8],
+          [4, 52, 0.28, 0.8],
+          [4.25, 50, 0.75, 0.8],
+          [5, 54, 0.28, 0.8],
+          [5.25, 55, 0.1375, 0.8],
+          [5.75, 59, 0.1375, 0.8],
+          [6, 61, 0.28, 0.8],
+          [6.25, 62, 0.5, 0.8],
+          [6.75, 59, 0.1375, 0.8],
+          [7, 57, 0.28, 0.8],
+          [7.25, 54, 0.1375, 0.8],
+          [7.5, 52, 0.28, 0.8],
+          [7.75, 50, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A clear reed",
+          "module": "osc",
+          "why": "A square wave with the filter well open and a little RESONANCE for a nasal, pipe-like tone.\n- WAVEFORM Square\n- CUT OFF FREQ 6 · 1.6 kHz\n- RESONANCE 4.5\n- Listen for: a bright, plain tune.",
+          "set": {
+            "osc.wave": "sq",
+            "filter.cutoff": 6,
+            "filter.res": 4.5
+          }
+        },
+        {
+          "title": "Hold it steady",
+          "module": "filter",
+          "why": "Next to no envelope, so the tone does not change and the slides are heard as pitch.\n- ENV MOD 1\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: the flick at the front of each long note.",
+          "set": {
+            "filter.envMod": 1,
+            "env.decay": 8,
+            "amp.accent": 0
+          }
+        }
+      ],
+      "context": {
+        "filter.cutoff": "The brightness of the pipe.",
+        "filter.envMod": "Almost off. More would put a “wow” on every ornament.",
+        "env.decay": "Long, so what envelope there is moves too slowly to notice."
+      },
+      "tweaks": [
+        {
+          "id": "filter.res",
+          "try": "Move it between 2 and 7",
+          "hear": "The reed goes from round to nasal."
+        },
+        {
+          "id": "filter.envMod",
+          "try": "Raise to 5",
+          "hear": "Each ornament turns into a mew."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.28
+        }
+      }
     }
   ]
 }

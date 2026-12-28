@@ -3,7 +3,7 @@
  * seed unit that read it.
  *
  * The counts are the prototype's own (`EXPORTED` below), except where the app has written a synth's library past it to
- * 150 sounds. An export that dropped or doubled anything fails here.
+ * 150 sounds or more. An export that dropped or doubled anything fails here.
  */
 import { describe, it, expect, vi } from 'vitest';
 import { mkdtempSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
@@ -54,7 +54,7 @@ const EXPORTED: {
   { id: 'pro-800', sounds: 150, timeline: 4, relatives: 3, unusual: 21, limits: 5 },
   { id: 'ems-vcs3', sounds: 150, timeline: 6, relatives: 3, unusual: 19, limits: 6 },
   { id: 'buchla-easel', sounds: 150, timeline: 5, relatives: 4, unusual: 16, limits: 6 },
-  { id: 'tb-303', sounds: 150, timeline: 5, relatives: 3, unusual: 9, limits: 4 },
+  { id: 'tb-303', sounds: 164, timeline: 5, relatives: 3, unusual: 9, limits: 4 },
   { id: 'td-3', sounds: 150, timeline: 4, relatives: 3, unusual: 9, limits: 4 },
   // Written straight into the app (`scripts/native-synths.ts`), not exported: these counts are its own files'.
   { id: 'donner-b1', sounds: 150, timeline: 4, relatives: 3, unusual: 9, limits: 3 },

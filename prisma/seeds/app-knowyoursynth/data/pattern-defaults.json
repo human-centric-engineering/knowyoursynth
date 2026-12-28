@@ -5555,6 +5555,198 @@
     {
       "sound": "tb-303/tb-ambient-house-glow",
       "pattern": "researched:tb-303-songs/tb-ambient-house-glow"
+    },
+    {
+      "sound": "tb-303/tb-one-note-melody",
+      "pattern": "researched:tb-303-songs/tb-one-note-melody"
+    },
+    {
+      "sound": "tb-303/tb-accent-ladder",
+      "pattern": "researched:tb-303-songs/tb-accent-ladder"
+    },
+    {
+      "sound": "tb-303/tb-three-over-four",
+      "pattern": "researched:tb-303-songs/tb-three-over-four"
+    },
+    {
+      "sound": "tb-303/tb-one-breath",
+      "pattern": "researched:tb-303-songs/tb-one-breath"
+    },
+    {
+      "sound": "tb-303/tb-quiet-until-struck",
+      "pattern": "researched:tb-303-songs/tb-quiet-until-struck"
+    },
+    {
+      "sound": "tb-303/tb-filter-sings",
+      "pattern": "researched:tb-303-songs/tb-filter-sings"
+    },
+    {
+      "sound": "tb-303/tb-hole-in-the-middle",
+      "pattern": "researched:tb-303-songs/tb-hole-in-the-middle"
+    },
+    {
+      "sound": "tb-303/tb-folded-octaves",
+      "pattern": "researched:tb-303-songs/tb-folded-octaves"
+    },
+    {
+      "sound": "tb-303/tb-fives",
+      "pattern": "researched:tb-303-songs/tb-fives"
+    },
+    {
+      "sound": "tb-303/tb-talking-square",
+      "pattern": "researched:tb-303-songs/tb-talking-square"
+    },
+    {
+      "sound": "tb-303/tb-long-shadow",
+      "pattern": "researched:tb-303-songs/tb-long-shadow"
+    },
+    {
+      "sound": "tb-303/tb-walking-acid",
+      "pattern": "researched:tb-303-songs/tb-walking-acid"
+    },
+    {
+      "sound": "tb-303/tb-two-players",
+      "pattern": "researched:tb-303-songs/tb-two-players"
+    },
+    {
+      "sound": "tb-303/tb-grace-notes",
+      "pattern": "researched:tb-303-songs/tb-grace-notes"
+    },
+    {
+      "sound": "tb-303/tb-round-bass",
+      "pattern": "researched:tb-303-songs/tb-round-bass"
+    },
+    {
+      "sound": "tb-303/tb-dark-rumble",
+      "pattern": "researched:tb-303-songs/tb-dark-rumble"
+    },
+    {
+      "sound": "tb-303/tb-hollow-square",
+      "pattern": "researched:tb-303-songs/tb-hollow-square"
+    },
+    {
+      "sound": "tb-303/tb-blip",
+      "pattern": "researched:tb-303-songs/tb-blip"
+    },
+    {
+      "sound": "tb-303/tb-pad-pulse",
+      "pattern": "researched:tb-303-songs/tb-pad-pulse"
+    },
+    {
+      "sound": "tb-303/tb-chill-glide",
+      "pattern": "researched:tb-303-songs/tb-chill-glide"
+    },
+    {
+      "sound": "tb-303/tb-acid-eiffel",
+      "pattern": "researched:tb-303-songs/tb-acid-eiffel"
+    },
+    {
+      "sound": "tb-303/tb-ceephax",
+      "pattern": "researched:tb-303-songs/tb-ceephax"
+    },
+    {
+      "sound": "tb-303/tb-rain-on-glass",
+      "pattern": "researched:tb-303-songs/tb-rain-on-glass"
+    },
+    {
+      "sound": "tb-303/tb-balearic-bass",
+      "pattern": "researched:tb-303-songs/tb-balearic-bass"
+    },
+    {
+      "sound": "tb-303/tb-lofi-bass",
+      "pattern": "researched:tb-303-songs/tb-lofi-bass"
+    },
+    {
+      "sound": "tb-303/tb-motown-walk",
+      "pattern": "researched:tb-303-songs/tb-motown-walk"
+    },
+    {
+      "sound": "tb-303/tb-one-drop",
+      "pattern": "researched:tb-303-songs/tb-one-drop"
+    },
+    {
+      "sound": "tb-303/tb-afrobeat",
+      "pattern": "researched:tb-303-songs/tb-afrobeat"
+    },
+    {
+      "sound": "tb-303/tb-boom-chicka",
+      "pattern": "researched:tb-303-songs/tb-boom-chicka"
+    },
+    {
+      "sound": "tb-303/tb-miami-bass",
+      "pattern": "researched:tb-303-songs/tb-miami-bass"
+    },
+    {
+      "sound": "tb-303/tb-two-step",
+      "pattern": "researched:tb-303-songs/tb-two-step"
+    },
+    {
+      "sound": "tb-303/tb-house-organ-bass",
+      "pattern": "researched:tb-303-songs/tb-house-organ-bass"
+    },
+    {
+      "sound": "tb-303/tb-steelpan",
+      "pattern": "researched:tb-303-songs/tb-steelpan"
+    },
+    {
+      "sound": "tb-303/tb-sheffield-bleep",
+      "pattern": "researched:tb-303-songs/tb-sheffield-bleep"
+    },
+    {
+      "sound": "tb-303/tb-drill-glide",
+      "pattern": "researched:tb-303-songs/tb-drill-glide"
+    },
+    {
+      "sound": "tb-303/tb-trap-bounce",
+      "pattern": "researched:tb-303-songs/tb-trap-bounce"
+    },
+    {
+      "sound": "tb-303/tb-phonk-cowbell",
+      "pattern": "researched:tb-303-songs/tb-phonk-cowbell"
+    },
+    {
+      "sound": "tb-303/tb-dembow",
+      "pattern": "researched:tb-303-songs/tb-dembow"
+    },
+    {
+      "sound": "tb-303/tb-witch-house",
+      "pattern": "researched:tb-303-songs/tb-witch-house"
+    },
+    {
+      "sound": "tb-303/tb-vaporwave",
+      "pattern": "researched:tb-303-songs/tb-vaporwave"
+    },
+    {
+      "sound": "tb-303/tb-electroclash",
+      "pattern": "researched:tb-303-songs/tb-electroclash"
+    },
+    {
+      "sound": "tb-303/tb-ethio-jazz",
+      "pattern": "researched:tb-303-songs/tb-ethio-jazz"
+    },
+    {
+      "sound": "tb-303/tb-mbira",
+      "pattern": "researched:tb-303-songs/tb-mbira"
+    },
+    {
+      "sound": "tb-303/tb-hijaz",
+      "pattern": "researched:tb-303-songs/tb-hijaz"
+    },
+    {
+      "sound": "tb-303/tb-tumbi",
+      "pattern": "researched:tb-303-songs/tb-tumbi"
+    },
+    {
+      "sound": "tb-303/tb-theremin",
+      "pattern": "researched:tb-303-songs/tb-theremin"
+    },
+    {
+      "sound": "tb-303/tb-snowfall",
+      "pattern": "researched:tb-303-songs/tb-snowfall"
+    },
+    {
+      "sound": "tb-303/tb-dub-siren",
+      "pattern": "researched:tb-303-songs/tb-dub-siren"
     }
   ],
   "notDefault": [

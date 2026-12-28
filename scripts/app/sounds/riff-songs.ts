@@ -53,11 +53,19 @@ export function slidesMarked(steps: Step[]): Step[] {
   });
 }
 
-/** Part B with every plain note given `gate`: one written `C2:3`, or that slides on, keeps its own. */
-const gated = (text: string, gate: number): string =>
-  text.replace(/([A-G][#b]?-?\d)(?![:\d])([!^]*)/g, (all, note: string, marks: string) =>
-    marks.includes('^') || gate >= 1 ? all : `${note}:${gate}${marks}`
-  );
+/** Part B with every plain note given `gate`, or as much of it as fits before the next: one written `C2:3`, or that slides on, keeps its own. */
+function gated(text: string, gate: number): string {
+  const tokens = text.split(/\s+/).filter((t) => t && t !== '|');
+  return tokens
+    .map((token, i) => {
+      const plain = /^([A-G][#b]?-?\d)(!?)$/.exec(token);
+      if (!plain) return token;
+      const next = tokens.findIndex((t, k) => k > i && t !== '.');
+      const room = (next < 0 ? tokens.length : next) - i;
+      return `${plain[1]}:${Math.min(gate, room)}${plain[2]}`;
+    })
+    .join(' ');
+}
 
 export function buildRiffSong(def: SynthDef, sound: Preset, s: RiffSong): Pattern {
   const a = importPhrase(sound.phrase);
