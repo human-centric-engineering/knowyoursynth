@@ -1,0 +1,46 @@
+{
+  "synth": "west-pest",
+  "title": "The West Pest: the West Coast half of a pair",
+  "intro": "The West Pest came out in 2022 beside the East Beast, both designed by Cre8audio with Pittsburgh Modular. The two share a case, an oscillator, a button keyboard and a patchbay. This one takes after the West Coast school, the way Don Buchla’s instruments work: start with a plain wave, fold it to add harmonics, and let a low-pass gate close over it so the note sounds struck and not switched.",
+  "timeline": [
+    {
+      "year": "About 1970",
+      "name": "Buchla 200 series",
+      "text": "Its 292 low-pass gate closed a filter and an amplifier together, which gave notes the knock and fade of something struck."
+    },
+    {
+      "year": "1973",
+      "name": "Buchla Music Easel",
+      "text": "A wavefolder and low-pass gates in one portable instrument. This app plays it."
+    },
+    {
+      "year": "2022",
+      "name": "Cre8audio West Pest",
+      "tag": "This synth",
+      "text": "An analogue oscillator, a wavefolder of up to six folds, Pittsburgh Modular’s dynamics controller, an LFO wired to three places, a sequencer and arpeggiator, a digital multi-tool and 20 jacks, in a case it lifts out of as a 40 HP Eurorack module."
+    },
+    {
+      "year": "2024",
+      "name": "Firmware 1.5",
+      "text": "A July update that gave the multi-tool more speeds and lengths and the arpeggiator a fourth octave. The app has these."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Cre8audio East Beast",
+      "years": "2022",
+      "text": "The same oscillator, buttons and patchbay with a filter and an ordinary envelope in the middle. This app plays it."
+    },
+    {
+      "name": "Make Noise 0-COAST",
+      "years": "2016",
+      "text": "A desktop semi-modular that takes from both coasts, with a folder and a low-pass gate of its own. This app plays it."
+    },
+    {
+      "name": "Buchla 292 low-pass gate",
+      "years": "About 1970",
+      "text": "The first of the kind the dynamics controller belongs to. It used light-sensitive parts called vactrols, and it had no resonance control; the West Pest has one."
+    }
+  ],
+  "note": "No recording in the databank credits the West Pest yet."
+}

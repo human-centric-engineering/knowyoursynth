@@ -183,6 +183,17 @@ describe('proton core: the wavefolder', () => {
       expect(rms(wf({ mode, folds: 0, sym: 0.8 }), 4800)).toBeLessThan(1e-4);
   });
 
+  it('a floor keeps a voltage from taking the folder below it', () => {
+    const at = (floor?: number) => {
+      const r = rig(proton({ fold: { mode: 'full', folds: 1 / 7, floor, sym: 0 } }));
+      r.input('ptnFolds', -1);
+      return rms(r.run(9600, ['ptnWf'], { osc: sine(200) }).ptnWf, 4800);
+    };
+    expect(at()).toBeLessThan(1e-4);
+    // at a seventh of FOLDS' travel a full sine just reaches the rails, so it passes as it is
+    expect(at(1 / 7)).toBeCloseTo(Math.SQRT1_2, 2);
+  });
+
   it('AM scales the wave and adds nothing to it', () => {
     const x = wf({ mode: 'am', folds: 0.5, sym: 0.9 });
     expect(tone(x, 200)).toBeCloseTo(0.5, 2);

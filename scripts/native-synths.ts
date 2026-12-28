@@ -60,6 +60,8 @@ export const NATIVE_SYNTHS: readonly string[] = [
   'sh-101',
   'ms-1',
   'transcendent-2000',
+  'east-beast',
+  'west-pest',
 ];
 
 export const isNativeSynth = (id: string): boolean => NATIVE_SYNTHS.includes(id);

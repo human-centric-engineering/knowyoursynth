@@ -1,0 +1,478 @@
+/**
+ * The Cre8audio East Beast's library sounds, as specs for `lesson-writer.ts` (t-421). The first three are the manual's
+ * own patches; the rest show what is the East Beast's: its louder combination wave, the width knob that becomes a
+ * cable's level, the four filter types, the pitched noise, the arpeggiator and the multi-tool. The manual's envelope has
+ * no times, so where a lesson says how long, it is the app's scale. After an edit, write the library again and run its
+ * check:
+ *
+ *   npx tsx scripts/app/sounds/write.ts east-beast
+ *   npm run check:synths -- east-beast --compare
+ *
+ * See `.context/app/sound-specs.md`.
+ */
+import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
+
+export const SOUNDS: SoundSpec[] = [
+  {
+    id: 'east-beast-pluck',
+    name: 'East Coast Pluck',
+    ref: 'The pluck in the East Beast’s manual: a short decay, a little sustain and a short release',
+    artist: 'Cre8audio',
+    tags: ['pluck', 'bass'],
+    level: 1,
+    blurb: 'A saw that snaps open and closes again: the first thing to learn on this synth.',
+    how: 'East Coast synthesis starts with a bright wave and takes away what it does not want. Here the saw goes into the low pass filter, and one envelope moves both the filter and the loudness, so each note starts bright and loud and ends dark and quiet.',
+    bpm: 108,
+    riff: [
+      [0, 45, 0.4],
+      [0.75, 45, 0.4],
+      [1.5, 52, 0.4],
+      [2, 57, 0.4, 1],
+      [2.75, 55, 0.4],
+      [3.5, 52, 0.4],
+    ],
+    steps: [
+      {
+        title: 'Shape a pluck',
+        module: 'env',
+        why: 'A short fall to a low sustain, so the note speaks and then gets out of the way.',
+        set: { 'env.decay': 4, 'env.sustain': 3, 'env.release': 3 },
+        listen: 'a knock at the front of each note, with a quieter tail while you hold.',
+      },
+      {
+        title: 'Close the filter',
+        module: 'filter',
+        why: 'The low pass takes off everything above the cutoff.',
+        set: { 'vcf.cutoff': 3.5 },
+        listen: 'the notes going dull and soft.',
+      },
+      {
+        title: 'Open it on each note',
+        module: 'filter',
+        why: 'The envelope is already wired to the filter; filter mod sets how far it reaches.',
+        set: { 'vcf.mod': 4.5, 'vcf.resonance': 3 },
+        listen: 'a bright edge on each note that closes as it fades.',
+      },
+    ],
+    context: {
+      'vcf.mod': 'In this sound: the brightness of the pluck, and the first knob to play with.',
+    },
+    tweaks: [
+      { id: 'env.decay', try: 'Turn decay up to 6.5', hear: 'A rounder, slower note.' },
+      { id: 'vcf.resonance', try: 'Turn resonance up to 7', hear: 'A liquid sweep in every note.' },
+    ],
+  },
+  {
+    id: 'east-beast-brighter-higher',
+    name: 'Brighter As You Climb',
+    ref: 'A patch from the East Beast’s manual: MIDI pitch into filter mod, so the filter follows the keys',
+    artist: 'Cre8audio',
+    tags: ['lead', 'patched'],
+    level: 2,
+    blurb: 'One cable makes the high notes sing and the low ones stay warm.',
+    how: 'With the filter at one fixed place, high notes lose more of their harmonics than low ones and sound dull. MIDI pitch sends the note as a voltage. Patched into filter mod, it moves the cutoff along with the keys. The cable takes the envelope’s place there, so the filter now follows only the note.',
+    bpm: 92,
+    riff: [
+      [0, 48, 0.9],
+      [1, 55, 0.9],
+      [2, 60, 0.9],
+      [3, 67, 0.9],
+      [4, 72, 1.4],
+      [5.5, 67, 0.4],
+      [6, 60, 1.8],
+    ],
+    steps: [
+      {
+        title: 'Close the filter',
+        module: 'filter',
+        why: 'Low enough to hear the filter, with a little peak to mark where it is.',
+        set: { 'vcf.cutoff': 5, 'vcf.resonance': 4 },
+        listen: 'the high notes sounding duller than the low ones.',
+      },
+      {
+        title: 'Let the keys move it',
+        module: 'filter',
+        why: 'A cable takes the note’s voltage to the filter, and filter mod sets how much of it arrives.',
+        set: { 'vcf.mod': 5 },
+        cables: [['j.midi_pitch', 'j.filter_mod']],
+        listen: 'each step up the keys opening the filter a little further.',
+      },
+      {
+        title: 'Lean into it',
+        module: 'osc',
+        why: 'A short glide joins the notes, and the filter glides with them.',
+        set: { 'osc.glide': 3, 'env.release': 5 },
+      },
+    ],
+    context: {
+      'vcf.mod':
+        'In this sound: how closely the filter follows the keys. At 10 it moves an octave for each octave.',
+    },
+    tweaks: [
+      { id: 'vcf.mod', try: 'Turn filter mod to 10', hear: 'Every note equally bright.' },
+      { id: 'vcf.mod', try: 'Turn filter mod to 0', hear: 'The high notes going dull again.' },
+    ],
+  },
+  {
+    id: 'east-beast-held-drone',
+    name: 'Hands-Free Drone',
+    ref: 'The drone in the East Beast’s manual: hold lit, so the note never ends',
+    artist: 'Cre8audio',
+    tags: ['drone', 'ambient'],
+    level: 1,
+    blurb: 'Play one note, take your hands away, and let the slow filter do the rest.',
+    how: 'hold keeps the envelope’s gate open after you let go, so the sound goes on until you turn it off. With both hands free, the LFO moves the filter through a cycle of several seconds, and the pair of waves gives it plenty to move through.',
+    bpm: 60,
+    riff: [[0, 36, 7.8]],
+    steps: [
+      {
+        title: 'Light hold',
+        module: 'mode',
+        why: 'One press, then one note.',
+        set: { 'ctrl.hold': true },
+        listen: 'the note going on after you let go.',
+      },
+      {
+        title: 'Two waves at once',
+        module: 'osc',
+        why: 'The combination wave is louder than either of its two, and pushes the filter harder.',
+        set: { 'osc.wave': 'combination', 'osc.width': 4 },
+        listen: 'a thicker, rougher tone.',
+      },
+      {
+        title: 'Move it slowly',
+        module: 'filter',
+        why: 'The LFO goes to the filter by cable, in place of the envelope.',
+        set: { 'vcf.cutoff': 4.5, 'vcf.resonance': 6, 'vcf.mod': 3.5, 'lfo.rate': 3.2 },
+        cables: [['j.lfo_out', 'j.filter_mod']],
+        listen: 'harmonics rising and sinking, one after another.',
+      },
+    ],
+    context: {
+      'ctrl.hold': 'In this sound: lit, it keeps the drone going. Press it again to stop.',
+    },
+    tweaks: [
+      {
+        id: 'vcf.resonance',
+        try: 'Turn resonance up to 9',
+        hear: 'Each harmonic picked out as a whistle.',
+      },
+      { id: 'lfo.rate', try: 'Turn lfo down to 1', hear: 'A sweep of nearly half a minute.' },
+    ],
+  },
+  {
+    id: 'east-beast-overdriven-bass',
+    name: 'Two-Wave Bass',
+    ref: 'The combination wave, which the manual says is loud enough to overdrive the filter and VCA',
+    artist: 'Synth bass',
+    tags: ['bass'],
+    level: 1,
+    blurb: 'A saw and a pulse from one oscillator, pushed into the filter until they growl.',
+    how: 'Most synths this size give you one wave at a time. Here osc wave goes on past the single waves to two at once. Together they are louder than either, so they press on the filter and it answers with a growl.',
+    bpm: 100,
+    riff: [
+      [0, 33, 0.7],
+      [1, 33, 0.4],
+      [1.5, 36, 0.4],
+      [2, 33, 0.7],
+      [3, 40, 0.4, 1],
+      [3.5, 38, 0.4],
+    ],
+    steps: [
+      {
+        title: 'Add the pulse to the saw',
+        module: 'osc',
+        why: 'Press osc wave past the single waves, and thin the pulse a little.',
+        set: { 'osc.wave': 'combination', 'osc.width': 3 },
+        listen: 'two lamps lit, and a fuller, louder tone.',
+      },
+      {
+        title: 'Keep it low',
+        module: 'filter',
+        why: 'The filter down, with the envelope opening it on each note.',
+        set: { 'vcf.cutoff': 3.2, 'vcf.mod': 3.5, 'vcf.resonance': 5 },
+        listen: 'a growl at the front that settles into weight.',
+      },
+      {
+        title: 'Tighten it',
+        module: 'env',
+        why: 'A decay of about a fifth of a second, down to a firm sustain.',
+        set: { 'env.decay': 5.1, 'env.sustain': 5, 'env.release': 3 },
+      },
+    ],
+    context: {
+      'osc.wave': 'In this sound: saw and pulse together. One press on is the pitched noise.',
+    },
+    tweaks: [
+      {
+        id: 'osc.wave',
+        try: 'Press osc wave back round to Saw',
+        hear: 'The bass losing its weight.',
+      },
+      { id: 'vcf.cutoff', try: 'Turn the cutoff up to 5', hear: 'The growl opening into a snarl.' },
+    ],
+  },
+  {
+    id: 'east-beast-breathing-pulse',
+    name: 'Breathing Pulse',
+    ref: 'Pulse width modulation by cable: with one in width mod, the width knob becomes that cable’s level',
+    artist: 'Synth lead',
+    tags: ['lead', 'strings', 'patched'],
+    level: 2,
+    blurb: 'One oscillator that sounds like two, slowly drifting against each other.',
+    how: 'A pulse’s width changes its harmonics, so moving the width all the time makes the tone shimmer as if a second oscillator were there. Plugging a cable into width mod changes what the width knob does: it stops setting the width and sets how far the cable moves it.',
+    bpm: 84,
+    riff: [
+      [0, 57, 1.8],
+      [2, 60, 0.9],
+      [3, 59, 0.9],
+      [4, 55, 2.8],
+      [7, 52, 0.9],
+    ],
+    steps: [
+      {
+        title: 'Choose the pulse',
+        module: 'osc',
+        why: 'Fully left on width it is a square, hollow and still.',
+        set: { 'osc.wave': 'pulse' },
+      },
+      {
+        title: 'Set it breathing',
+        module: 'lfo',
+        why: 'The LFO by cable to the width. The width knob now says how far.',
+        set: { 'osc.width': 7, 'lfo.rate': 6.4 },
+        notes: { 'osc.width': 'now the cable’s level, not a width' },
+        cables: [['j.lfo_out', 'j.width_mod']],
+        listen: 'a slow, chorus-like swirl inside the note.',
+      },
+      {
+        title: 'Soften the edges',
+        module: 'env',
+        why: 'A slower start and a longer end, and the filter down to take off the fizz.',
+        set: { 'env.attack': 5, 'env.release': 6, 'vcf.cutoff': 6.8 },
+      },
+    ],
+    context: {
+      'osc.width': 'In this sound: the depth of the swirl, since a cable is in width mod.',
+    },
+    tweaks: [
+      {
+        id: 'osc.width',
+        try: 'Turn width up to 9.5',
+        hear: 'The tone thinning almost to nothing at each end.',
+      },
+      { id: 'lfo.rate', try: 'Turn lfo up to 9', hear: 'A fast, nervous wobble.' },
+    ],
+  },
+  {
+    id: 'east-beast-played-order-arp',
+    name: 'As You Played It',
+    ref: 'The arpeggiator, which keeps the order your fingers went down in, spread over two octaves',
+    artist: 'Synth arpeggio',
+    tags: ['seq', 'arp', 'pluck'],
+    level: 2,
+    blurb: 'Hold a chord and it becomes a pattern, in the order you pressed the keys.',
+    how: 'Many arpeggiators sort the held keys from low to high. This one plays them in the order you pressed them, so the same chord gives a different pattern each way you roll it. s.octaves then repeats the pattern an octave up.',
+    bpm: 112,
+    riff: [
+      [0, 57, 3.9],
+      [0.05, 64, 3.8],
+      [0.1, 60, 3.8],
+      [4, 53, 3.9],
+      [4.05, 60, 3.8],
+      [4.1, 57, 3.8],
+    ],
+    steps: [
+      {
+        title: 'Switch to the arpeggiator',
+        module: 'mode',
+        why: 'Hold Tap Clock for the blue functions, and press seq/arp.',
+        set: { 'panel.tap': true, 'seq.mode': 'arp' },
+        listen: 'the chord running one note at a time.',
+      },
+      {
+        title: 'Climb two octaves',
+        module: 'mode',
+        why: 'Back to the green functions for the range.',
+        set: { 'panel.tap': false, 'seq.octaves': '2' },
+        listen: 'the pattern answered an octave higher.',
+      },
+      {
+        title: 'Pluck each step',
+        module: 'env',
+        why: 'No sustain and a short decay, with the filter opening on each step.',
+        set: {
+          'env.decay': 4.6,
+          'env.sustain': 0,
+          'vcf.cutoff': 4,
+          'vcf.mod': 4,
+          'vcf.resonance': 4.5,
+        },
+      },
+    ],
+    context: {
+      'seq.octaves': 'In this sound: two. More octaves make a longer climb before it repeats.',
+    },
+    tweaks: [
+      { id: 'ctrl.hold', try: 'Press hold', hear: 'The pattern running on with your hands free.' },
+      { id: 'vcf.cutoff', try: 'Turn the cutoff slowly up', hear: 'The run opening out.' },
+    ],
+  },
+  {
+    id: 'east-beast-notch-sweep',
+    name: 'Moving Hole',
+    ref: 'Low pass and high pass lit together, which leaves a notch at the cutoff instead of a slope',
+    artist: 'Sound design',
+    tags: ['pad', 'filter', 'patched'],
+    level: 2,
+    blurb: 'A gap sweeps slowly through the sound, close to a phaser.',
+    how: 'The filter’s types can be combined. Low and high pass together let through what is below the cutoff and what is above it, and take out only what is at it. Sweeping that gap with the LFO moves a hollow through the harmonics while the note keeps its body.',
+    bpm: 72,
+    riff: [
+      [0, 45, 3.8],
+      [4, 41, 3.8],
+    ],
+    steps: [
+      {
+        title: 'Light two filter types',
+        module: 'filter',
+        why: 'Press filter type until the low and high pass lamps are both lit.',
+        set: { 'vcf.mode': 'combination', 'vcf.cutoff': 6 },
+        listen: 'nearly the whole saw, with something missing in the middle.',
+      },
+      {
+        title: 'Sweep the gap',
+        module: 'lfo',
+        why: 'The LFO by cable to filter mod, a cycle every few seconds.',
+        set: { 'vcf.mod': 4.5, 'lfo.rate': 4.6 },
+        cables: [['j.lfo_out', 'j.filter_mod']],
+        listen: 'a hollow passing up and down through the tone.',
+      },
+      {
+        title: 'Make it a pad',
+        module: 'env',
+        why: 'A slow start and a long end.',
+        set: { 'env.attack': 6.9, 'env.release': 7.3 },
+      },
+    ],
+    context: { 'vcf.cutoff': 'In this sound: the middle of the gap’s path.' },
+    tweaks: [
+      {
+        id: 'vcf.mode',
+        try: 'Press filter type to Band pass',
+        hear: 'The opposite: only the moving part is left.',
+      },
+      { id: 'lfo.rate', try: 'Turn lfo up to 8', hear: 'A quick swirl.' },
+    ],
+  },
+  {
+    id: 'east-beast-falling-kick',
+    name: 'Five-Octave Kick',
+    ref: 'The multi-tool as a second envelope: a decay patched into pitch, so the note drops as it lands',
+    artist: 'Drum machines',
+    tags: ['perc', 'patched'],
+    level: 3,
+    blurb: 'A sine that falls five octaves in a blink: a kick drum from a synth with one envelope.',
+    how: 'A kick drum is a low note whose pitch falls very fast. The East Beast has one envelope, and it is busy with the loudness. The multi-tool can be a second: on Decay it sends 5 V that falls away on every note, and pitch counts a volt as an octave, so the note starts five octaves up.',
+    bpm: 122,
+    riff: [
+      [0, 33, 0.4],
+      [1, 33, 0.4],
+      [2, 33, 0.4],
+      [3, 33, 0.4],
+    ],
+    steps: [
+      {
+        title: 'A short sine',
+        module: 'osc',
+        why: 'The plainest wave, and an envelope that closes by itself.',
+        set: { 'osc.wave': 'sine', 'env.decay': 6, 'env.sustain': 0, 'env.release': 5 },
+        listen: 'a soft, low thud.',
+      },
+      {
+        title: 'Turn the multi-tool into a decay',
+        module: 'mod',
+        why: 'multi function chooses what the multi jack sends.',
+        set: { 'mt.mode': 'decay' },
+      },
+      {
+        title: 'Make it quick',
+        module: 'mod',
+        why: 'With Tap Clock lit the same button is multi control, which sets how long.',
+        set: { 'panel.tap': true, 'mt.decay': '120' },
+      },
+      {
+        title: 'Drop the pitch',
+        module: 'osc',
+        why: 'multi into pitch, where it adds to the note.',
+        set: { 'panel.tap': false },
+        cables: [['j.multi', 'j.pitch']],
+        listen: 'a hard click that falls into the thud.',
+      },
+    ],
+    context: {
+      'env.decay': 'In this sound: the length of the drum, separate from the fall in pitch.',
+    },
+    tweaks: [
+      {
+        id: 'mt.decay',
+        try: 'With Tap Clock lit, press multi control to 450 ms',
+        hear: 'The click stretching into a laser.',
+      },
+      { id: 'env.decay', try: 'Turn decay down to 4.5', hear: 'A tight, dry thump.' },
+    ],
+  },
+  {
+    id: 'east-beast-pitched-hats',
+    name: 'Tuned Hiss',
+    ref: 'The pitched noise, whose colour follows the key, through the high pass filter',
+    artist: 'Drum machines',
+    tags: ['perc', 'noise'],
+    level: 1,
+    blurb: 'Hats and shakers you can play as a tune.',
+    how: 'The last setting of osc wave is a noise that follows the keys: low notes are gritty and high ones fizz. The high pass takes away its low end, and a very short envelope cuts it into ticks.',
+    bpm: 120,
+    riff: [
+      [0, 72, 0.15],
+      [0.5, 84, 0.15, 1],
+      [1, 72, 0.15],
+      [1.5, 84, 0.15, 1],
+      [2, 72, 0.15],
+      [2.5, 84, 0.15, 1],
+      [3, 72, 0.15],
+      [3.25, 77, 0.15],
+      [3.5, 84, 0.3, 1],
+    ],
+    steps: [
+      {
+        title: 'Choose the noise',
+        module: 'osc',
+        why: 'All four wave lamps light.',
+        set: { 'osc.wave': 'pitched_noise' },
+        listen: 'a hiss that changes colour from key to key.',
+      },
+      {
+        title: 'Cut it into ticks',
+        module: 'env',
+        why: 'No sustain, and a fall of under a tenth of a second.',
+        set: { 'env.decay': 3.8, 'env.sustain': 0, 'env.release': 2.5 },
+      },
+      {
+        title: 'Take off the low end',
+        module: 'filter',
+        why: 'The high pass keeps only what is above the cutoff.',
+        set: { 'vcf.mode': 'highpass', 'vcf.cutoff': 7, 'vcf.resonance': 3 },
+        listen: 'thin, metallic ticks.',
+      },
+    ],
+    context: { 'env.decay': 'In this sound: closed hat to open hat.' },
+    tweaks: [
+      { id: 'env.decay', try: 'Turn decay up to 5.5', hear: 'An open hat.' },
+      {
+        id: 'vcf.mode',
+        try: 'Press filter type to Band pass',
+        hear: 'A shaker, softer and closer.',
+      },
+    ],
+  },
+];

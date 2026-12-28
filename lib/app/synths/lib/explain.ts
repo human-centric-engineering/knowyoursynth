@@ -559,6 +559,7 @@ const LFO_SHAPES: Record<string, string | undefined> = {
   rsaw: 'falling ramp',
   sq: 'square',
   sine: 'sine',
+  sh: 'stepped random',
   shg: 'smooth random',
 };
 

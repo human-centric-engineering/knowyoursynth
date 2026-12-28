@@ -88,6 +88,8 @@ import matriarch from '@/lib/app/synths/defs/matriarch';
 import sh101 from '@/lib/app/synths/defs/sh-101';
 import ms1 from '@/lib/app/synths/defs/ms-1';
 import transcendent2000 from '@/lib/app/synths/defs/transcendent-2000';
+import eastBeast from '@/lib/app/synths/defs/east-beast';
+import westPest from '@/lib/app/synths/defs/west-pest';
 
 /** A definition as the app holds it: always versioned. */
 export type AppSynthDef = SynthDef & { version: number };
@@ -169,6 +171,8 @@ export const SYNTH_DEFS: readonly AppSynthDef[] = [
   sh101,
   ms1,
   transcendent2000,
+  eastBeast,
+  westPest,
 ];
 
 const byId = new Map(SYNTH_DEFS.map((d) => [d.id, d]));

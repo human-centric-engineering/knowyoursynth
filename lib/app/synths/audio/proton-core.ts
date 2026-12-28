@@ -258,7 +258,7 @@ export function createProton(
   function folder(p: ProtonParams): number {
     if (p.fold.mode === 'bypass') return S[SI.oscMix];
     const x = ev(DI.ptnWfIn);
-    const folds = clamp(cur[0] + ev(DI.ptnFolds), 0, 1);
+    const folds = clamp(cur[0] + ev(DI.ptnFolds), p.fold.floor ?? 0, 1);
     if (p.fold.mode === 'am') return x * folds;
     const half = p.fold.mode === 'half' ? 0.5 : 1;
     // SYM comes in with FOLDS, so FOLDS at zero is silence wherever SYM is

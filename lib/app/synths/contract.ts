@@ -611,7 +611,7 @@ export interface KnobScale {
 }
 
 /** Lamp colours of backlit buttons and selects. */
-export type LampColor = 'white' | 'blue' | 'amber' | 'red';
+export type LampColor = 'white' | 'blue' | 'amber' | 'red' | 'green' | 'yellow';
 
 /** Rotary knob. */
 export type KnobControl = ControlCommon & {
@@ -665,6 +665,8 @@ export type ButtonControl = ControlCommon & {
   captionSize?: number;
   /** `'red'`: a red `face: 'ring'` cap. */
   faceColor?: 'red';
+  /** A round cap (the East Beast's and West Pest's), in `capColor`, and in its `lamp`'s colour while lit. */
+  round?: true;
   /** `'black'`: a black cap whatever `theme.button` says (the 303's black keys). */
   cap?: 'black';
   /** A plain flat cap of this colour (the Jupiters). */
@@ -2379,7 +2381,7 @@ export interface PolyParams {
   hold?: boolean;
   /**
    * The voices are there from the first settings, and one whose dest `gateIn` has a cable (or `multIn`, with `gate1`
-   * normalled to `mult`) keeps running with no key held. So a drone (`vca.bias`) sounds before the first key, and an LFO
+   * normalled to `mult`), or whose `amp` has one, keeps running with no key held. So a drone (`vca.bias`) sounds before the first key, and an LFO
    * firing the envelope goes on after the last (the Grandmother, Model 15 and SH-101). For a one-voice synth.
    */
   awake?: boolean;
@@ -3052,6 +3054,11 @@ export interface ProtonParams {
     mode: 'am' | 'half' | 'full' | 'bypass';
     /** 0..1; silent at 0 but in `bypass`. */
     folds: number;
+    /**
+     * 0..1, absent 0: the least the knob and its voltage come to together, for a folder that passes the plain wave
+     * with nothing folded rather than falling silent (the West Pest's).
+     */
+    floor?: number;
     /** −1..1. */
     sym: number;
   };

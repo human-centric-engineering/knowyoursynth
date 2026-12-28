@@ -84,6 +84,8 @@ describe('nativeSynthProblems', () => {
       'native synth sh-101 is not registered',
       'native synth ms-1 is not registered',
       'native synth transcendent-2000 is not registered',
+      'native synth east-beast is not registered',
+      'native synth west-pest is not registered',
     ]);
   });
 

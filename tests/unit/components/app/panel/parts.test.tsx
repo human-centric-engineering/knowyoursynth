@@ -24,6 +24,7 @@ import {
 import { focusStore, highlightStore, meterStore } from '@/components/app/synth/stores';
 import { allPartsDef } from '@/tests/fixtures/synths/all-parts';
 import type {
+  ButtonControl,
   Control,
   ControlValues,
   FaderControl,
@@ -397,6 +398,43 @@ describe('switches and buttons', () => {
     fireEvent.keyDown(sw, { key: ' ' });
     expect(onChange).toHaveBeenCalledWith('rocker.v', true);
   });
+
+  it.each([false, true])(
+    'draws a round button, lit in its lamp’s colour (outline=%s)',
+    (outline) => {
+      const round: ButtonControl = {
+        id: 'button.round',
+        type: 'button',
+        kind: 'bool',
+        def: false,
+        x: 700,
+        y: 700,
+        w: 90,
+        h: 90,
+        round: true,
+        lamp: 'green',
+        module: 'mode',
+        help: 'A round button.',
+      };
+      const def = { ...allPartsDef, controls: [...allPartsDef.controls, round] };
+      const caps = (on: boolean): (string | null)[] => {
+        const { container, unmount } = render(
+          <SynthPanel {...props({ def, outline, values: { ...def.init, 'button.round': on } })} />
+        );
+        const fills = [...container.querySelectorAll('circle[cx="700"][cy="700"]')].map((c) =>
+          c.getAttribute('fill')
+        );
+        unmount();
+        return fills;
+      };
+      if (outline) expect(caps(true).length).toBe(caps(false).length + 1);
+      else {
+        expect(caps(true)).toContain('#5fd08a');
+        expect(caps(false)).not.toContain('#5fd08a');
+        expect(caps(false)).toContain('#e4e8f2');
+      }
+    }
+  );
 
   it('marks a lesson target on switches and on buttons', () => {
     const target = with_({ 'slide.v': 'z', 'rocker.v': true, 'button.plain': true });

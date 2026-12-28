@@ -1275,6 +1275,8 @@ const LAMP: Record<LampColor, [string, string]> = {
   blue: ['#8fe1ef', '#2f4d53'],
   amber: ['#f6c870', '#5a4526'],
   red: ['#ff4a36', '#4a1512'],
+  green: ['#5fd08a', '#1f4a31'],
+  yellow: ['#ffe23d', '#5a4f14'],
 };
 
 function LampButton({
@@ -1364,6 +1366,36 @@ function LampButton({
         fill="#fff"
         opacity={lit ? 0.35 : 0.08}
       />
+    </g>
+  );
+}
+
+/** A round cap (`round`, the East Beast's and West Pest's): its own colour, or its lamp's while lit. */
+function RoundButton({ c, lit, ctx }: { c: ButtonControl; lit: boolean; ctx: PanelCtx }) {
+  const { x, y } = c;
+  const r = c.w / 2;
+  if (ctx.outline)
+    return (
+      <g pointerEvents="none">
+        <circle cx={x} cy={y} r={r} fill={PAPER} stroke={INK} strokeWidth="2" />
+        {lit && <circle cx={x} cy={y} r={r - 5} fill={INK} opacity="0.8" />}
+      </g>
+    );
+  const on = LAMP[c.lamp ?? 'white'][0];
+  return (
+    <g pointerEvents="none">
+      {lit && <circle cx={x} cy={y} r={r + 9} fill={on} opacity="0.25" />}
+      <circle cx={x + 2} cy={y + 4} r={r} fill="#000" opacity="0.5" />
+      <circle
+        cx={x}
+        cy={y}
+        r={r}
+        fill={lit ? on : (c.capColor ?? '#e4e8f2')}
+        stroke="#000"
+        strokeOpacity="0.6"
+        strokeWidth="2"
+      />
+      <circle cx={x} cy={y} r={r * 0.86} fill="url(#kysSheen)" opacity="0.4" />
     </g>
   );
 }
@@ -3216,6 +3248,9 @@ export const Switch = memo(function Switch({
     body = (
       <RingButton c={c} lit={c.kind === 'bool' ? !!value : optionIndex(c, value) > 0} ctx={ctx} />
     );
+  } else if (c.type === 'button' && c.round) {
+    // only a lamp lights: a button that steps through a list has none, and its LEDs or its readout say where it is
+    body = <RoundButton c={c} lit={!!c.lamp && c.kind === 'bool' && !!value} ctx={ctx} />;
   } else if (c.type === 'button' && c.lamp) {
     // `lit: 'always'` – a button that steps through a list and is lit whatever it is on (Poly D STEP)
     body = (

@@ -75,6 +75,9 @@ const DRAWN_AS: Record<string, (s: WaveSource) => string[] | undefined> = {
   microfreak: () => ['osc'],
   crema: (s) => [s.voice ? 'tex' : 'lines'],
   'motor-synth-mkii': (s) => [s.voice === 2 ? 'dco' : `v${s.voice + 1}_wave`],
+  // the one oscillator, played by the engine's second, which has the linear FM
+  'east-beast': () => ['osc'],
+  'west-pest': () => ['osc'],
   '0-coast': (s) => [s.source === 'osc1' ? 'osc' : 'multiply'],
 };
 

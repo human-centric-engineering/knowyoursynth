@@ -34,6 +34,8 @@ const NOTHING_MORE: Record<string, string> = {
     'Its one line, the modular, is listed; later production is Sound Transform Systems’.',
   Lowrey: 'It sold no synth apart from the String Symphonizer, listed; the rest are organs.',
   PWM: 'Its synths, the Malevolent and the Mantis, are both listed.',
+  Cre8audio:
+    'Its synths, the East Beast and the West Pest, are both listed; the rest are cases, modules and kits.',
   'Oxford Synthesiser Company': 'The OSCar, listed, was its one synth.',
 };
 

@@ -1143,24 +1143,6 @@
       "source": "https://www.muzines.co.uk/articles/the-a-z-of-analogue/7614"
     },
     {
-      "id": "cre8audio-east-beast",
-      "name": "Cre8audio East Beast",
-      "maker": "Cre8audio",
-      "year": "2022",
-      "kind": "semi-modular",
-      "text": "A small East Coast-style analogue semi-modular made with Pittsburgh Modular, with a Pittsburgh multimode filter, a button keyboard, a 32-step sequencer and MIDI, removable as a 40hp Eurorack module.",
-      "source": "https://musictech.com/news/gear/superbooth-2022-cre8audio-east-beast-east-coast-semi-modular-pittsburgh-modular-synthesizers"
-    },
-    {
-      "id": "cre8audio-west-pest",
-      "name": "Cre8audio West Pest",
-      "maker": "Cre8audio",
-      "year": "2022",
-      "kind": "semi-modular",
-      "text": "A small West Coast-style monophonic semi-modular made with Pittsburgh Modular, with wavefolding, a Dynamics Controller, a digital multi-mod tool, a sequencer and 18 Eurorack patch points.",
-      "source": "https://musictech.com/news/gear/cre8audio-unleashes-west-pest-west-coast-semi-modular-synthesizer"
-    },
-    {
       "id": "crumar-stringman",
       "name": "Crumar Stringman",
       "maker": "Crumar",

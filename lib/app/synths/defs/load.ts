@@ -98,6 +98,8 @@ const LOADERS: Record<string, () => Promise<{ default: AppSynthDef }>> = {
   'sh-101': () => import('@/lib/app/synths/defs/sh-101'),
   'ms-1': () => import('@/lib/app/synths/defs/ms-1'),
   'transcendent-2000': () => import('@/lib/app/synths/defs/transcendent-2000'),
+  'east-beast': () => import('@/lib/app/synths/defs/east-beast'),
+  'west-pest': () => import('@/lib/app/synths/defs/west-pest'),
 };
 
 /** Every id a loader exists for. */

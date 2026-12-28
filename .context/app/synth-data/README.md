@@ -21,7 +21,7 @@ python3 validate_synth.py --schema synth-blueprint.schema.json */*.synth.json
 
 Without `jsonschema` installed it runs the referential checks only.
 
-## In the app (75)
+## In the app (77)
 
 | Folder                                                     | Synth                                                                                                                                                            | Spec schema |
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
@@ -45,6 +45,7 @@ Without `jsonschema` installed it runs the referential checks only.
 | [`dfam`](./dfam/README.md)                                 | Moog DFAM (Drummer From Another Mother)                                                                                                                          | 0.13.0      |
 | [`donner-b1`](./donner-b1/README.md)                       | Donner Essential B1 Analog Bass Sequencer                                                                                                                        | 0.11.0      |
 | [`e7`](./e7/README.md)                                     | GS Music e7 Polyphonic Analog Synthesizer                                                                                                                        | 0.12.0      |
+| [`east-beast`](./east-beast/README.md)                     | Cre8audio East Beast                                                                                                                                             | 0.13.0      |
 | [`edge`](./edge/README.md)                                 | Behringer EDGE                                                                                                                                                   | 0.13.0      |
 | [`ems-vcs3`](./ems-vcs3/README.md)                         | EMS (Electronic Music Studios, London) VCS3 Mk 1 (Voltage Controlled Studio Mk 3)                                                                                | 0.9.0       |
 | [`grandmother`](./grandmother/README.md)                   | Moog Music Grandmother                                                                                                                                           | 0.10.0      |
@@ -100,6 +101,7 @@ Without `jsonschema` installed it runs the referential checks only.
 | [`transcendent-2000`](./transcendent-2000/README.md)       | Powertran Transcendent 2000                                                                                                                                      | 0.13.0      |
 | [`ub-xa-d`](./ub-xa-d/README.md)                           | Behringer UB-Xa D                                                                                                                                                | 0.7.0       |
 | [`wasp-deluxe`](./wasp-deluxe/README.md)                   | Behringer WASP Deluxe                                                                                                                                            | 0.7.0       |
+| [`west-pest`](./west-pest/README.md)                       | Cre8audio West Pest                                                                                                                                              | 0.13.0      |
 
 ## Not in the app yet (8)
 
