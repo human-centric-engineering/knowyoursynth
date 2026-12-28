@@ -115,7 +115,9 @@ export const SONGS: RiffSong[] = [
     name: 'PWM bass: narrower',
     role: 'bass_line',
     genre: 'Synth-pop',
-    chords: ['F1*0.75 F1*0.25 F2*0.5 F1*0.5 G1*0.75 G1*0.25 G2*0.5 E1*0.5'],
+    chords: [
+      'F1*0.75~0.4 F1*0.25~0.2 F2*0.5~0.4 F1*0.5~0.4 G1*0.75~0.4 G1*0.25~0.2 G2*0.5~0.4 E1*0.5~0.4',
+    ],
     lanes: { 'pwm.amount': [wave(4.5, 7, 16), wave(4.5, 8, 16)] },
     chain: LONG,
     notes: 'F, G and a low E home. PWM thins the pulse and fattens it again.',

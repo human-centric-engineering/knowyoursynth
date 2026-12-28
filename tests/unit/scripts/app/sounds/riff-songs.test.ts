@@ -143,6 +143,15 @@ describe('chords by the beat', () => {
     ]);
   });
 
+  it('lets part B ring over itself where the riff does', () => {
+    const bells = riff('C5*1~1.8 D5*1~1.8 E5*1~1.8 F5*1~1');
+    expect(partB(bells, { chords: ['G5*1 A5*1 B5*2'] })).toEqual([
+      [0, 79, 1.8],
+      [1, 81, 1.8],
+      [2, 83, 1.9],
+    ]);
+  });
+
   it('keeps part B as short as a riff of stabs', () => {
     const stabs = riff('C4*1~0.25 C4*1~0.25 C4*1~0.25 C4*1~0.25');
     expect(partB(stabs, { chords: ['F4*2 G4*2'] })).toEqual([

@@ -14231,18 +14231,18 @@
         {
           "title": "The swell of a section",
           "module": "env",
-          "why": "The filter opens over a moment and settles, as a line of players does.\n- Filter slope -12dB/OCT\n- Filter cutoff 3.8 · 293 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 5.5 · 55 %\n- Filter key follow 5 · 60 %\n- ENV-1 attack 2.5 · 19 ms\n- ENV-1 decay 5.5 · 480 ms\n- ENV-1 sustain 6 · 60 %\n- ENV-1 release 4 · 150 ms\n- ENV-2 attack 1 · 3 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 4 · 150 ms\n- Listen for: a chord that arrives, then stands.",
+          "why": "The filter opens over a moment and settles, as a line of players does.\n- Filter slope -12dB/OCT\n- Filter cutoff 3.8 · 293 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 5.5 · 55 %\n- Filter key follow 5 · 60 %\n- ENV-1 attack 5.5 · 230 ms\n- ENV-1 decay 5.5 · 480 ms\n- ENV-1 sustain 6 · 60 %\n- ENV-1 release 4 · 150 ms\n- ENV-2 attack 3.5 · 45 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 4 · 150 ms\n- Listen for: a chord that arrives, then stands.",
           "set": {
             "vcf.slope": "12",
             "vcf.cutoff": 3.8,
             "vcf.res": 1,
             "vcf.env": 5.5,
             "vcf.kbd": 5,
-            "env1.attack": 2.5,
+            "env1.attack": 5.5,
             "env1.decay": 5.5,
             "env1.sustain": 6,
             "env1.release": 4,
-            "env2.attack": 1,
+            "env2.attack": 3.5,
             "env2.sustain": 10,
             "env2.release": 4
           }
@@ -14329,12 +14329,12 @@
         {
           "title": "Bow it",
           "module": "amp",
-          "why": "A slow attack and a long release, so one chord is still leaving as the next arrives.\n- Filter cutoff 5.5 · 933 Hz\n- Resonance 0.5 · 5 %\n- Filter key follow 5 · 60 %\n- ENV-2 attack 4 · 70 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 9 · 90 %\n- ENV-2 release 5.5 · 480 ms\n- Listen for: chords that lean into one another.",
+          "why": "A slow attack and a long release, so one chord is still leaving as the next arrives.\n- Filter cutoff 5.5 · 933 Hz\n- Resonance 0.5 · 5 %\n- Filter key follow 5 · 60 %\n- ENV-2 attack 6.2 · 400 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 9 · 90 %\n- ENV-2 release 5.5 · 480 ms\n- Listen for: chords that lean into one another.",
           "set": {
             "vcf.cutoff": 5.5,
             "vcf.res": 0.5,
             "vcf.kbd": 5,
-            "env2.attack": 4,
+            "env2.attack": 6.2,
             "env2.decay": 5,
             "env2.sustain": 9,
             "env2.release": 5.5
@@ -14545,13 +14545,13 @@
         {
           "title": "Play it gently",
           "module": "env",
-          "why": "A small, slowish filter envelope gives the soft “wah” of a plunger.\n- Filter envelope depth 3 · 30 %\n- ENV-1 attack 1.5 · 6 ms\n- ENV-1 decay 4.5 · 220 ms\n- ENV-1 sustain 4 · 40 %\n- ENV-2 attack 1 · 3 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 8 · 80 %\n- ENV-2 release 2.5 · 45 ms\n- Listen for: a sigh at the front of each chord.",
+          "why": "A small, slowish filter envelope gives the soft “wah” of a plunger.\n- Filter envelope depth 3 · 30 %\n- ENV-1 attack 4.5 · 100 ms\n- ENV-1 decay 4.5 · 220 ms\n- ENV-1 sustain 4 · 40 %\n- ENV-2 attack 3 · 29 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 8 · 80 %\n- ENV-2 release 2.5 · 45 ms\n- Listen for: a sigh at the front of each chord.",
           "set": {
             "vcf.env": 3,
-            "env1.attack": 1.5,
+            "env1.attack": 4.5,
             "env1.decay": 4.5,
             "env1.sustain": 4,
-            "env2.attack": 1,
+            "env2.attack": 3,
             "env2.decay": 5,
             "env2.sustain": 8,
             "env2.release": 2.5
@@ -14724,16 +14724,16 @@
         {
           "title": "A hard front",
           "module": "env",
-          "why": "The filter opens at once and closes to about half.\n- Filter slope -12dB/OCT\n- Filter cutoff 4.5 · 472 Hz\n- Resonance 1.5 · 15 %\n- Filter envelope depth 5.5 · 55 %\n- Filter key follow 5 · 60 %\n- ENV-1 attack 0.3 · 1 ms\n- ENV-1 decay 3.5 · 100 ms\n- ENV-1 sustain 4 · 40 %\n- ENV-1 release 2 · 30 ms\n- ENV-2 attack 0 · 1 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 1.8 · 23 ms\n- Listen for: stabs with teeth.",
+          "why": "The filter opens at once, then falls back to where CUT OFF FREQ leaves it.\n- Filter slope -12dB/OCT\n- Filter cutoff 5.4 · 871 Hz\n- Resonance 1.5 · 15 %\n- Filter envelope depth 5.5 · 55 %\n- Filter key follow 5 · 60 %\n- ENV-1 attack 0.3 · 1 ms\n- ENV-1 decay 3.5 · 100 ms\n- ENV-1 sustain 0 · 0 %\n- ENV-1 release 2 · 30 ms\n- ENV-2 attack 0 · 1 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 1.8 · 23 ms\n- Listen for: stabs with teeth.",
           "set": {
             "vcf.slope": "12",
-            "vcf.cutoff": 4.5,
+            "vcf.cutoff": 5.4,
             "vcf.res": 1.5,
             "vcf.env": 5.5,
             "vcf.kbd": 5,
             "env1.attack": 0.3,
             "env1.decay": 3.5,
-            "env1.sustain": 4,
+            "env1.sustain": 0,
             "env1.release": 2,
             "env2.attack": 0,
             "env2.sustain": 10,
@@ -14938,14 +14938,14 @@
         {
           "title": "Let it breathe",
           "module": "env",
-          "why": "ENV-1 opens the filter a little and slowly, and the level rises with it.\n- Filter envelope depth 3 · 30 %\n- ENV-1 attack 4 · 70 ms\n- ENV-1 decay 6 · 700 ms\n- ENV-1 sustain 6 · 60 %\n- ENV-1 release 5 · 320 ms\n- ENV-2 attack 3 · 29 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 5 · 320 ms\n- Listen for: each chord growing out of the last.",
+          "why": "ENV-1 opens the filter a little and slowly, and the level rises with it.\n- Filter envelope depth 3 · 30 %\n- ENV-1 attack 6.8 · 610 ms\n- ENV-1 decay 6 · 700 ms\n- ENV-1 sustain 6 · 60 %\n- ENV-1 release 5 · 320 ms\n- ENV-2 attack 6 · 350 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 5 · 320 ms\n- Listen for: each chord growing out of the last.",
           "set": {
             "vcf.env": 3,
-            "env1.attack": 4,
+            "env1.attack": 6.8,
             "env1.decay": 6,
             "env1.sustain": 6,
             "env1.release": 5,
-            "env2.attack": 3,
+            "env2.attack": 6,
             "env2.sustain": 10,
             "env2.release": 5
           }
@@ -14963,7 +14963,7 @@
         },
         {
           "id": "env1.attack",
-          "try": "Lower to 1",
+          "try": "Lower to 3",
           "hear": "The players stop breathing together and just start."
         }
       ],
@@ -15007,10 +15007,10 @@
         {
           "title": "Two thin waves",
           "module": "osc",
-          "why": "Pulse waves with a moving width, the second an octave up.\n- VCO-1 waveform pulse\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Pulse width source LFO\n- Pulse width 4.5 · 45 %\n- LFO rate 4.8 · 1.24 Hz\n- Source mix 5 · both\n- Listen for: a bright, busy line.",
+          "why": "Pulse waves with a moving width, the second an octave up.\n- VCO-1 waveform pulse\n- VCO-2 waveform pulse\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Pulse width source LFO\n- Pulse width 4.5 · 45 %\n- LFO rate 4.8 · 1.24 Hz\n- Source mix 5 · both\n- Listen for: a bright, busy line.",
           "set": {
             "vco1.wave": "pulse",
-            "vco2.wave": "saw",
+            "vco2.wave": "pulse",
             "vco2.range": 24,
             "vco2.fine": 0.6,
             "pwm.mode": "lfo",
@@ -15033,9 +15033,9 @@
         {
           "title": "Bow it lightly",
           "module": "amp",
-          "why": "A short, soft attack and a moderate release.\n- ENV-2 attack 2.5 · 19 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 9 · 90 %\n- ENV-2 release 4.5 · 220 ms\n- Listen for: a line that joins up.",
+          "why": "A short, soft attack and a moderate release.\n- ENV-2 attack 4.5 · 100 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 9 · 90 %\n- ENV-2 release 4.5 · 220 ms\n- Listen for: a line that joins up.",
           "set": {
-            "env2.attack": 2.5,
+            "env2.attack": 4.5,
             "env2.decay": 5,
             "env2.sustain": 9,
             "env2.release": 4.5
@@ -15054,7 +15054,7 @@
         },
         {
           "id": "env2.attack",
-          "try": "Raise to 5",
+          "try": "Raise to 7",
           "hear": "They come in late, like a film."
         }
       ],
@@ -15121,9 +15121,9 @@
         {
           "title": "Weight in the strings",
           "module": "env",
-          "why": "ENV-2 slow, with KF on, so the bottom string takes longer than the top.\n- ENV-2 attack 5 · 160 ms\n- ENV-2 decay 6 · 700 ms\n- ENV-2 sustain 8 · 80 %\n- ENV-2 release 7 · 1.3 s\n- ENV-2 key follow on\n- Listen for: the top speaking first and the bottom arriving under it.",
+          "why": "ENV-2 slow, with KF on, so the bottom string takes longer than the top.\n- ENV-2 attack 7 · 700 ms\n- ENV-2 decay 6 · 700 ms\n- ENV-2 sustain 8 · 80 %\n- ENV-2 release 7 · 1.3 s\n- ENV-2 key follow on\n- Listen for: the top speaking first and the bottom arriving under it.",
           "set": {
-            "env2.attack": 5,
+            "env2.attack": 7,
             "env2.decay": 6,
             "env2.sustain": 8,
             "env2.release": 7,
@@ -15212,13 +15212,13 @@
         {
           "title": "Rough edges",
           "module": "filter",
-          "why": "A little of the same LFO on the filter, so the tone shakes with the level.\n- Filter cutoff 5 · 663 Hz\n- Resonance 1.5 · 15 %\n- Filter LFO depth 1.5 · 15 %\n- Filter key follow 4 · 48 %\n- ENV-2 attack 3 · 29 ms\n- ENV-2 sustain 9 · 90 %\n- ENV-2 release 4.5 · 220 ms\n- Listen for: nerves.",
+          "why": "A little of the same LFO on the filter, so the tone shakes with the level.\n- Filter cutoff 5 · 663 Hz\n- Resonance 1.5 · 15 %\n- Filter LFO depth 1.5 · 15 %\n- Filter key follow 4 · 48 %\n- ENV-2 attack 5 · 160 ms\n- ENV-2 sustain 9 · 90 %\n- ENV-2 release 4.5 · 220 ms\n- Listen for: nerves.",
           "set": {
             "vcf.cutoff": 5,
             "vcf.res": 1.5,
             "vcf.lfo": 1.5,
             "vcf.kbd": 4,
-            "env2.attack": 3,
+            "env2.attack": 5,
             "env2.sustain": 9,
             "env2.release": 4.5
           }

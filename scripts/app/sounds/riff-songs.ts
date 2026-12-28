@@ -170,7 +170,7 @@ export const beatRiff = (...lines: string[]): PhraseNote[] =>
     )
     .sort((x, y) => x[0] - y[0] || x[1] - y[1]);
 
-/** Part B from chords: held as the riff holds its own, or right through where the riff is legato or has two hands. */
+/** Part B from chords: held as the riff holds its own (ringing over the next, too), or right through where it is legato or has two hands. */
 function chordSteps(a: Pattern, lines: string[]): Step[] {
   const per = stepsPerBeat(a);
   const riff = a.parts[0].steps;
@@ -183,13 +183,22 @@ function chordSteps(a: Pattern, lines: string[]): Step[] {
   );
   for (const line of lines) mustFill(line, riff.length / per);
   const legato = lines.length > 1 || (fill ?? 1) >= 0.8;
+  const rings = lines.length === 1 && (fill ?? 1) > 1;
   const steps = riff.map((): Step => ({ on: true, notes: [] }));
   for (const c of lines.flatMap(beatLine)) {
     const i = c.at * per;
     if (!Number.isInteger(i) || i >= steps.length)
       throw new Error(`a chord at beat ${c.at} is off the riff's steps`);
     const room = c.beats * per;
-    const gate = c.held ? c.held * per : legato ? room - GAP * per : Math.min(usualGate(a), room);
+    const through = room - GAP * per;
+    const usually = usualGate(a);
+    const gate = c.held
+      ? c.held * per
+      : rings
+        ? Math.max(usually, through)
+        : legato
+          ? through
+          : Math.min(usually, room);
     steps[i].notes.push(...c.notes.map((note) => ({ note, gate: Math.round(gate * 1000) / 1000 })));
   }
   return steps;
