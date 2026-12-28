@@ -6,7 +6,12 @@ import { describe, expect, it } from 'vitest';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { wave } from '@/scripts/app/sounds/lane-kit';
 import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
-import { buildRiffSong, slidesMarked, type RiffSong } from '@/scripts/app/sounds/riff-songs';
+import {
+  buildRiffSong,
+  riffLine,
+  slidesMarked,
+  type RiffSong,
+} from '@/scripts/app/sounds/riff-songs';
 import { SONGS } from '@/scripts/app/sounds/tb-303/songs';
 import { SOUNDS } from '@/scripts/app/sounds/tb-303/sounds';
 
@@ -60,5 +65,17 @@ describe('slidesMarked', () => {
     const marked = slidesMarked([step(2.1), step(), step(0.5), step(1), step(1)]);
     expect(marked.map((s) => !!s.slide)).toEqual([true, false, false, false, false]);
     expect(marked[0].notes[0].gate).toBe(2);
+  });
+});
+
+describe('riffLine', () => {
+  it('writes accents, held notes, rests, and a slide that runs into the next note', () => {
+    expect(riffLine('C2 E2! . .', 'G2:3 . . .', 'C2^ D2 . .')).toEqual([
+      [0, 36, 0.1375, 0.8],
+      [0.25, 40, 0.1375, 1],
+      [1, 43, 0.75, 0.8],
+      [2, 36, 0.28, 0.8],
+      [2.25, 38, 0.1375, 0.8],
+    ]);
   });
 });

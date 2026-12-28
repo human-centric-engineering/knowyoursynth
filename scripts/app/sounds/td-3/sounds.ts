@@ -8,6 +8,9 @@
  * See `.context/app/sound-specs.md`.
  */
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
+import { ADVANCED } from '@/scripts/app/sounds/td-3/advanced';
+
+export { EFFECTS } from '@/scripts/app/sounds/td-3/effects';
 
 export const SOUNDS: SoundSpec[] = [
   {
@@ -10626,7 +10629,7 @@ export const SOUNDS: SoundSpec[] = [
     ref: 'A fast bass driving on every beat with walking pick-ups, the stomp of a Northern soul floor-filler',
     artist: 'Northern soul',
     tags: ['bass', 'soul', 'northern soul', '60s'],
-    level: 2,
+    level: 1,
     blurb: 'A fast, stomping, four-to-the-floor soul bass line.',
     how: 'Northern soul DJs played fast, stomping Motown-style records. The bass drives on every beat with walking pickups.',
     bpm: 124,
@@ -11129,4 +11132,5 @@ export const SOUNDS: SoundSpec[] = [
       },
     ],
   },
+  ...ADVANCED,
 ];

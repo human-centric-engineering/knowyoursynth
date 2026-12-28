@@ -535,7 +535,8 @@ describe('the research batches', () => {
   it('gives each composed pattern one sound, which plays it by default, with mod lanes a hand could play and a part B (t-301)', () => {
     const defaults = new Map(loadPatternDefaults().defaults.map((d) => [d.sound, d.pattern]));
     const made = batches.filter((b) => composed.includes(b.task));
-    expect(made.map((b) => b.task)).toEqual(composed);
+    // One task can write the songs of more than one synth (t-486), a batch each.
+    expect([...new Set(made.map((b) => b.task))]).toEqual(composed);
     for (const b of made) {
       expect(b.patterns.length, b.task).toBeGreaterThan(0);
       expect(b.notRecreated, b.task).toEqual([]);

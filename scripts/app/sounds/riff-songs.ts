@@ -6,8 +6,14 @@
 import type { PatternRole } from '@prisma/client';
 import { importPhrase } from '@/lib/app/sequencer/import';
 import type { Pattern, Step } from '@/lib/app/sequencer/pattern';
-import type { Preset, SynthDef } from '@/lib/app/synths/contract';
-import { buildSong, checkHands, tweakNamesLane, type Lane } from '@/scripts/app/sounds/lane-kit';
+import type { PhraseNote, Preset, SynthDef } from '@/lib/app/synths/contract';
+import {
+  buildSong,
+  cells,
+  checkHands,
+  tweakNamesLane,
+  type Lane,
+} from '@/scripts/app/sounds/lane-kit';
 
 export interface RiffSong {
   /** The sound's id. */
@@ -96,4 +102,17 @@ export function buildRiffSong(def: SynthDef, sound: Preset, s: RiffSong): Patter
   });
   if (pattern.lanes?.length) checkHands(def, sound, pattern);
   return pattern;
+}
+
+/**
+ * A sound's riff in the kit's tokens, a string per beat of sixteenths: `!` accented, `^` slid into the next, `:3` held
+ * three steps. A slid note runs a little into the next, as the libraries write a slide.
+ */
+export function riffLine(...beats: string[]): PhraseNote[] {
+  const text = beats.join(' ');
+  return cells(text, text.split(/\s+/).length).flatMap((c): PhraseNote[] => {
+    if (c.note === null) return [];
+    const beatsHeld = c.slide ? c.gate / 4 + 0.03 : c.gate > 1 ? c.gate / 4 : 0.1375;
+    return [[c.i / 4, c.note, beatsHeld, c.accent ? 1 : 0.8]];
+  });
 }

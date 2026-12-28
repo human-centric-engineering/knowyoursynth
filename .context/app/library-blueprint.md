@@ -71,7 +71,10 @@ rest of its set is written.
 
 1. Write the brief, run the scorecard, and agree both with the owner.
 2. Voice the effects for what is there. It changes most for least work.
-3. Write songs for the abilities that are short, on patches already in the library where they fit.
+3. Write songs for the abilities that are short, on patches already in the library where they fit. They go in
+   `scripts/app/sounds/<id>/songs.ts`: part A is the patch's own riff, part B is written to answer it, and a lane rides a
+   control the patch's lesson names (`riff-songs.ts`). Add the synth to `TASKS` in `write-songs.ts`, then run
+   `npx tsx scripts/app/sounds/write-songs.ts <id>`.
 4. Write new patches only for what is still short.
 5. Put about ten in front of the owner, then finish the set.
 
@@ -79,5 +82,5 @@ rest of its set is written.
 
 All 76 other libraries are brought up to the blueprint, each with its own brief. On 2026-12-28 the Model D's was the only
 one with effects, two-part songs or lanes. The TB-303 (t-486) and the Jupiter-8 (t-487) go first because they are the two
-least like the Model D: what they teach corrects this page (t-488) before it is used on the rest, which follow in groups of
+least like the Model D (the TD-3 goes with the TB-303, and leans on the distortion that one lacks): what they teach corrects this page (t-488) before it is used on the rest, which follow in groups of
 like synths. The groups and their tasks are on the Hub, under §73.

@@ -5747,6 +5747,386 @@
     {
       "sound": "tb-303/tb-dub-siren",
       "pattern": "researched:tb-303-songs/tb-dub-siren"
+    },
+    {
+      "sound": "td-3/td-round-bass",
+      "pattern": "researched:td-3-songs/td-round-bass"
+    },
+    {
+      "sound": "td-3/td-acid-techno",
+      "pattern": "researched:td-3-songs/td-acid-techno"
+    },
+    {
+      "sound": "td-3/td-rave-fuzz",
+      "pattern": "researched:td-3-songs/td-rave-fuzz"
+    },
+    {
+      "sound": "td-3/td-electro-funk",
+      "pattern": "researched:td-3-songs/td-electro-funk"
+    },
+    {
+      "sound": "td-3/td-dub-acid",
+      "pattern": "researched:td-3-songs/td-dub-acid"
+    },
+    {
+      "sound": "td-3/td-slow-chord-arp",
+      "pattern": "researched:td-3-songs/td-slow-chord-arp"
+    },
+    {
+      "sound": "td-3/td-tape-square-arp",
+      "pattern": "researched:td-3-songs/td-tape-square-arp"
+    },
+    {
+      "sound": "td-3/td-trip-hop-squelch",
+      "pattern": "researched:td-3-songs/td-trip-hop-squelch"
+    },
+    {
+      "sound": "td-3/td-res-bells",
+      "pattern": "researched:td-3-songs/td-res-bells"
+    },
+    {
+      "sound": "td-3/td-london-acid-city",
+      "pattern": "researched:td-3-songs/td-london-acid-city"
+    },
+    {
+      "sound": "td-3/td-free-party",
+      "pattern": "researched:td-3-songs/td-free-party"
+    },
+    {
+      "sound": "td-3/td-gabber-acid",
+      "pattern": "researched:td-3-songs/td-gabber-acid"
+    },
+    {
+      "sound": "td-3/td-industrial-grind",
+      "pattern": "researched:td-3-songs/td-industrial-grind"
+    },
+    {
+      "sound": "td-3/td-leave-home",
+      "pattern": "researched:td-3-songs/td-leave-home"
+    },
+    {
+      "sound": "td-3/td-digital-hardcore",
+      "pattern": "researched:td-3-songs/td-digital-hardcore"
+    },
+    {
+      "sound": "td-3/td-fuzz-bass-60s",
+      "pattern": "researched:td-3-songs/td-fuzz-bass-60s"
+    },
+    {
+      "sound": "td-3/td-stoner-riff",
+      "pattern": "researched:td-3-songs/td-stoner-riff"
+    },
+    {
+      "sound": "td-3/td-thrash-chug",
+      "pattern": "researched:td-3-songs/td-thrash-chug"
+    },
+    {
+      "sound": "td-3/td-garage-fuzz",
+      "pattern": "researched:td-3-songs/td-garage-fuzz"
+    },
+    {
+      "sound": "td-3/td-hardcore-rave",
+      "pattern": "researched:td-3-songs/td-hardcore-rave"
+    },
+    {
+      "sound": "td-3/td-full-on-psy",
+      "pattern": "researched:td-3-songs/td-full-on-psy"
+    },
+    {
+      "sound": "td-3/td-dark-psy",
+      "pattern": "researched:td-3-songs/td-dark-psy"
+    },
+    {
+      "sound": "td-3/td-boys-noize",
+      "pattern": "researched:td-3-songs/td-boys-noize"
+    },
+    {
+      "sound": "td-3/td-acid-breaks",
+      "pattern": "researched:td-3-songs/td-acid-breaks"
+    },
+    {
+      "sound": "td-3/td-industrial-techno",
+      "pattern": "researched:td-3-songs/td-industrial-techno"
+    },
+    {
+      "sound": "td-3/td-squelch-scream-lead",
+      "pattern": "researched:td-3-songs/td-squelch-scream-lead"
+    },
+    {
+      "sound": "td-3/td-baile-funk",
+      "pattern": "researched:td-3-songs/td-baile-funk"
+    },
+    {
+      "sound": "td-3/td-kuduro",
+      "pattern": "researched:td-3-songs/td-kuduro"
+    },
+    {
+      "sound": "td-3/td-gqom",
+      "pattern": "researched:td-3-songs/td-gqom"
+    },
+    {
+      "sound": "td-3/td-ghetto-house",
+      "pattern": "researched:td-3-songs/td-ghetto-house"
+    },
+    {
+      "sound": "td-3/td-bootsy-fuzz",
+      "pattern": "researched:td-3-songs/td-bootsy-fuzz"
+    },
+    {
+      "sound": "td-3/td-dancehall-riddim",
+      "pattern": "researched:td-3-songs/td-dancehall-riddim"
+    },
+    {
+      "sound": "td-3/td-tubby-dub",
+      "pattern": "researched:td-3-songs/td-tubby-dub"
+    },
+    {
+      "sound": "td-3/td-steppers",
+      "pattern": "researched:td-3-songs/td-steppers"
+    },
+    {
+      "sound": "td-3/td-can-groove",
+      "pattern": "researched:td-3-songs/td-can-groove"
+    },
+    {
+      "sound": "td-3/td-new-rave",
+      "pattern": "researched:td-3-songs/td-new-rave"
+    },
+    {
+      "sound": "td-3/td-electro-boogie",
+      "pattern": "researched:td-3-songs/td-electro-boogie"
+    },
+    {
+      "sound": "td-3/td-uk-funky",
+      "pattern": "researched:td-3-songs/td-uk-funky"
+    },
+    {
+      "sound": "td-3/td-acid-dub",
+      "pattern": "researched:td-3-songs/td-acid-dub"
+    },
+    {
+      "sound": "td-3/td-detroit-techno-bass",
+      "pattern": "researched:td-3-songs/td-detroit-techno-bass"
+    },
+    {
+      "sound": "td-3/td-nu-disco",
+      "pattern": "researched:td-3-songs/td-nu-disco"
+    },
+    {
+      "sound": "td-3/td-cumbia-villera",
+      "pattern": "researched:td-3-songs/td-cumbia-villera"
+    },
+    {
+      "sound": "td-3/td-boss-battle",
+      "pattern": "researched:td-3-songs/td-boss-battle"
+    },
+    {
+      "sound": "td-3/td-chillwave",
+      "pattern": "researched:td-3-songs/td-chillwave"
+    },
+    {
+      "sound": "td-3/td-dream-pop-bass",
+      "pattern": "researched:td-3-songs/td-dream-pop-bass"
+    },
+    {
+      "sound": "td-3/td-pentatonic-pluck",
+      "pattern": "researched:td-3-songs/td-pentatonic-pluck"
+    },
+    {
+      "sound": "td-3/td-sitar-yaman",
+      "pattern": "researched:td-3-songs/td-sitar-yaman"
+    },
+    {
+      "sound": "td-3/td-erhu",
+      "pattern": "researched:td-3-songs/td-erhu"
+    },
+    {
+      "sound": "td-3/td-shakuhachi",
+      "pattern": "researched:td-3-songs/td-shakuhachi"
+    },
+    {
+      "sound": "td-3/td-pan-flute",
+      "pattern": "researched:td-3-songs/td-pan-flute"
+    },
+    {
+      "sound": "td-3/td-mbaqanga-bass",
+      "pattern": "researched:td-3-songs/td-mbaqanga-bass"
+    },
+    {
+      "sound": "td-3/td-planetary-assault",
+      "pattern": "researched:td-3-songs/td-planetary-assault"
+    },
+    {
+      "sound": "td-3/td-surgeon",
+      "pattern": "researched:td-3-songs/td-surgeon"
+    },
+    {
+      "sound": "td-3/td-red-techno",
+      "pattern": "researched:td-3-songs/td-red-techno"
+    },
+    {
+      "sound": "td-3/td-analogue-bubblebath",
+      "pattern": "researched:td-3-songs/td-analogue-bubblebath"
+    },
+    {
+      "sound": "td-3/td-acid-revival",
+      "pattern": "researched:td-3-songs/td-acid-revival"
+    },
+    {
+      "sound": "td-3/td-hard-trance",
+      "pattern": "researched:td-3-songs/td-hard-trance"
+    },
+    {
+      "sound": "td-3/td-goa-astral",
+      "pattern": "researched:td-3-songs/td-goa-astral"
+    },
+    {
+      "sound": "td-3/td-freestyle",
+      "pattern": "researched:td-3-songs/td-freestyle"
+    },
+    {
+      "sound": "td-3/td-coldwave",
+      "pattern": "researched:td-3-songs/td-coldwave"
+    },
+    {
+      "sound": "td-3/td-hyperpop",
+      "pattern": "researched:td-3-songs/td-hyperpop"
+    },
+    {
+      "sound": "td-3/td-trap-metal",
+      "pattern": "researched:td-3-songs/td-trap-metal"
+    },
+    {
+      "sound": "td-3/td-phonk-bass",
+      "pattern": "researched:td-3-songs/td-phonk-bass"
+    },
+    {
+      "sound": "td-3/td-early-dubstep",
+      "pattern": "researched:td-3-songs/td-early-dubstep"
+    },
+    {
+      "sound": "td-3/td-bassline-house",
+      "pattern": "researched:td-3-songs/td-bassline-house"
+    },
+    {
+      "sound": "td-3/td-speed-garage",
+      "pattern": "researched:td-3-songs/td-speed-garage"
+    },
+    {
+      "sound": "td-3/td-nu-skool-breaks",
+      "pattern": "researched:td-3-songs/td-nu-skool-breaks"
+    },
+    {
+      "sound": "td-3/td-chicago-blues",
+      "pattern": "researched:td-3-songs/td-chicago-blues"
+    },
+    {
+      "sound": "td-3/td-funk-rock",
+      "pattern": "researched:td-3-songs/td-funk-rock"
+    },
+    {
+      "sound": "td-3/td-grunge",
+      "pattern": "researched:td-3-songs/td-grunge"
+    },
+    {
+      "sound": "td-3/td-northern-soul",
+      "pattern": "researched:td-3-songs/td-northern-soul"
+    },
+    {
+      "sound": "td-3/td-film-ostinato",
+      "pattern": "researched:td-3-songs/td-film-ostinato"
+    },
+    {
+      "sound": "td-3/td-sunset-acid",
+      "pattern": "researched:td-3-songs/td-sunset-acid"
+    },
+    {
+      "sound": "td-3/td-silver-apples",
+      "pattern": "researched:td-3-songs/td-silver-apples"
+    },
+    {
+      "sound": "td-3/td-spy-twang",
+      "pattern": "researched:td-3-songs/td-spy-twang"
+    },
+    {
+      "sound": "td-3/td-shoegaze",
+      "pattern": "researched:td-3-songs/td-shoegaze"
+    },
+    {
+      "sound": "td-3/td-gate-ping",
+      "pattern": "researched:td-3-songs/td-gate-ping"
+    },
+    {
+      "sound": "td-3/td-res-zaps",
+      "pattern": "researched:td-3-songs/td-res-zaps"
+    },
+    {
+      "sound": "td-3/td-metal-hit",
+      "pattern": "researched:td-3-songs/td-metal-hit"
+    },
+    {
+      "sound": "td-3/td-flying-saucer",
+      "pattern": "researched:td-3-songs/td-flying-saucer"
+    },
+    {
+      "sound": "td-3/td-space-rock",
+      "pattern": "researched:td-3-songs/td-space-rock"
+    },
+    {
+      "sound": "td-3/td-post-punk-drive",
+      "pattern": "researched:td-3-songs/td-post-punk-drive"
+    },
+    {
+      "sound": "td-3/td-liquid-roller",
+      "pattern": "researched:td-3-songs/td-liquid-roller"
+    },
+    {
+      "sound": "td-3/td-two-tone-ska",
+      "pattern": "researched:td-3-songs/td-two-tone-ska"
+    },
+    {
+      "sound": "td-3/td-ambient-drone",
+      "pattern": "researched:td-3-songs/td-ambient-drone"
+    },
+    {
+      "sound": "td-3/td-clean-to-torn",
+      "pattern": "researched:td-3-songs/td-clean-to-torn"
+    },
+    {
+      "sound": "td-3/td-on-the-edge",
+      "pattern": "researched:td-3-songs/td-on-the-edge"
+    },
+    {
+      "sound": "td-3/td-tone-tune",
+      "pattern": "researched:td-3-songs/td-tone-tune"
+    },
+    {
+      "sound": "td-3/td-seven-steps",
+      "pattern": "researched:td-3-songs/td-seven-steps"
+    },
+    {
+      "sound": "td-3/td-whistle-fuzz",
+      "pattern": "researched:td-3-songs/td-whistle-fuzz"
+    },
+    {
+      "sound": "td-3/td-dead-string",
+      "pattern": "researched:td-3-songs/td-dead-string"
+    },
+    {
+      "sound": "td-3/td-bent-string",
+      "pattern": "researched:td-3-songs/td-bent-string"
+    },
+    {
+      "sound": "td-3/td-rebuilt",
+      "pattern": "researched:td-3-songs/td-rebuilt"
+    },
+    {
+      "sound": "td-3/td-long-bow",
+      "pattern": "researched:td-3-songs/td-long-bow"
+    },
+    {
+      "sound": "td-3/td-late-accent",
+      "pattern": "researched:td-3-songs/td-late-accent"
     }
   ],
   "notDefault": [

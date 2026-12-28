@@ -2,23 +2,8 @@
  * The TB-303's advanced patches (`f-library-blueprint` t-486): each is about one hard thing this synth does with a
  * handful of knobs, where the line and the settings only work together. Their songs are in `songs.ts`.
  */
-import { cells } from '@/scripts/app/sounds/lane-kit';
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
-
-/** A riff in the kit's tokens, on sixteenths: `!` accented, `^` slid into the next, `:3` held three steps. */
-const line = (...b: string[]): SoundSpec['riff'] =>
-  cells(b.join(' '), b.join(' ').split(/\s+/).length).flatMap((c) =>
-    c.note === null
-      ? []
-      : [
-          [
-            c.i / 4,
-            c.note,
-            c.slide ? c.gate / 4 + 0.03 : c.gate > 1 ? c.gate / 4 : 0.1375,
-            c.accent ? 1 : 0.8,
-          ],
-        ]
-  );
+import { riffLine as line } from '@/scripts/app/sounds/riff-songs';
 
 export const ADVANCED: SoundSpec[] = [
   {
