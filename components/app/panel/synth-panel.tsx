@@ -529,6 +529,13 @@ export function SynthPanel({
 
   return (
     <>
+      {near.close && (
+        <div className="kys-whole-panel-at">
+          <button type="button" className="kys-whole-panel" onClick={near.whole}>
+            Whole panel <kbd>Esc</kbd>
+          </button>
+        </div>
+      )}
       <svg
         ref={svgRef}
         {...near.handlers}
@@ -542,6 +549,9 @@ export function SynthPanel({
         // lifted finger counts as leaving, and that must not cancel tap-one-jack-then-the-other patching.
         onPointerLeave={(e) => {
           lensStore.set(null);
+          // The Whole panel button lies over the faceplate: going to it is not leaving.
+          const to = e.relatedTarget;
+          if (to instanceof Element && to.closest('.kys-whole-panel')) return;
           if (pending && e.pointerType === 'mouse') {
             setPending(null);
             setMouse(null);
@@ -795,11 +805,6 @@ export function SynthPanel({
         {areasOn && <AreaLayer def={def} />}
         {zoom > 0 && <Lens view={view} zoom={zoom} source={PANEL_ALL_ID} />}
       </svg>
-      {near.close && (
-        <button type="button" className="kys-whole-panel" onClick={near.whole}>
-          Whole panel <kbd>Esc</kbd>
-        </button>
-      )}
     </>
   );
 }

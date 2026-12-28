@@ -12,10 +12,12 @@ import {
   laneStore,
   lessonAreaStore,
   litStore,
+  moveStore,
   offerStore,
   pendingStore,
   spotStore,
 } from '@/components/app/synth/stores';
+import { afterPress } from '@/components/app/synth/after-press';
 import { lessMovement } from '@/components/app/ui/less-movement';
 import { controlMap, jackMap } from '@/lib/app/synths/lib/patch';
 import type { SynthDef, ViewRect } from '@/lib/app/synths/contract';
@@ -28,6 +30,8 @@ const KNOB_PX = 60;
 /** Room left round a section, as a share of its size. */
 const ROOM = 0.06;
 const GLIDE_MS = 320;
+/** How long after a click the panel takes no other: a double-click's second would land on whatever has moved under it. */
+const SETTLE_MS = 450;
 /** The height the Whole panel button takes at the top of the panel, in px. */
 const BUTTON_PX = 52;
 
@@ -60,22 +64,50 @@ export function closest(def: SynthDef, px: number): number {
   return clamp(KNOB_PX / (usual * (px || 1)), MIN, MAX);
 }
 
-/** The part of the face to show for a click at `p`: the smallest section there, or what is round it. */
+/** The part of the panel's drawing that can be seen, as shares of it: its middle, and its size. */
+interface Seen {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+const ALL: Seen = { x: 0.5, y: 0.5, w: 1, h: 1 };
+
+/** The panel can be drawn bigger than its scroller and the window: what of it is on the screen. */
+function seenOf(svg: SVGSVGElement): Seen {
+  const b = svg.getBoundingClientRect();
+  if (!b.width || !b.height) return ALL;
+  const s = svg.closest('.kys-panel-scroller')?.getBoundingClientRect();
+  const left = Math.max(b.left, s?.left ?? 0, 0);
+  const right = Math.min(b.right, s?.right ?? Infinity, window.innerWidth);
+  const top = Math.max(b.top, s?.top ?? 0, 0);
+  const bottom = Math.min(b.bottom, s?.bottom ?? Infinity, window.innerHeight);
+  if (right <= left || bottom <= top) return ALL;
+  return {
+    x: ((left + right) / 2 - b.left) / b.width,
+    y: ((top + bottom) / 2 - b.top) / b.height,
+    w: (right - left) / b.width,
+    h: (bottom - top) / b.height,
+  };
+}
+
+/** The part of the face to show for a click at `p`: the smallest section there, or what is round it, where it is seen. */
 export function closeUp(
   def: SynthDef,
   face: ViewRect,
   p: { x: number; y: number },
-  most = MAX
+  most = MAX,
+  seen = ALL
 ): ViewRect {
   const rect = sectionAt(def, p) ?? { x: p.x, y: p.y, w: 0, h: 0 };
-  const need = Math.max(rect.w / face.w, rect.h / face.h) * (1 + ROOM * 2);
+  const need = Math.max(rect.w / face.w / seen.w, rect.h / face.h / seen.h) * (1 + ROOM * 2);
   const share = clamp(need, 1 / most, 1 / MIN);
   const w = face.w * share;
   const h = face.h * share;
   // Centred on the section, or where it does not all fit that way, on the pointer.
-  const x = rect.w > w ? p.x : rect.x + rect.w / 2;
-  const y = rect.h > h ? p.y : rect.y + rect.h / 2;
-  return onFace({ x: x - w / 2, y: y - h / 2, w, h }, face);
+  const x = rect.w > w * seen.w ? p.x : rect.x + rect.w / 2;
+  const y = rect.h > h * seen.h ? p.y : rect.y + rect.h / 2;
+  return onFace({ x: x - w * seen.x, y: y - h * seen.y, w, h }, face);
 }
 
 /** The pointer over bare panel: a click there brings the section closer; once it is close, the panel can be dragged. */
@@ -91,11 +123,14 @@ const isBare = (t: EventTarget) =>
   t.closest('[role], .kys-hit') instanceof SVGSVGElement &&
   ['auto', 'default', BARE, NEAR].includes(getComputedStyle(t).cursor);
 
+/** What takes an Escape pressed inside it: the drawers and the lesson card. */
+const OWN_ESCAPE = '.kys-drawer, .kys-card';
+
+/** The last is the sequencer's tools, whose popovers have no role. */
+const OPEN =
+  '[role="menu"], [role="listbox"], [role="dialog"], dialog[open], .kys-seq-tool[aria-expanded="true"]';
 /** What a press or Escape would put away before it is the panel's: a menu, a drawer or a dialog that is showing. */
-const isOpen = () =>
-  [
-    ...document.querySelectorAll('[role="menu"], [role="listbox"], [role="dialog"], dialog[open]'),
-  ].some((el) => !el.closest('[hidden]'));
+const isOpen = () => [...document.querySelectorAll(OPEN)].some((el) => !el.closest('[hidden]'));
 /** The Sound Design strip stays open through some presses on the panel, so it is looked at before and after. */
 const stripOpen = () => document.querySelector('.kys-design[data-open]') !== null;
 
@@ -139,7 +174,9 @@ export function useSectionZoom(
     from: ViewRect;
     moved: boolean;
     strip: boolean;
+    up: boolean;
   } | null>(null);
+  const settled = useRef(0); // when the panel takes clicks again
   const { x, y, w, h } = face;
 
   const draw = useCallback(
@@ -208,6 +245,8 @@ export function useSectionZoom(
       // Turned away behind the routing view, the panel is inert.
       if (isOpen() || svgRef.current?.closest('[inert]')) return;
       if (e.key === 'Escape' && !pendingStore.get()) {
+        // A drawer or card that Escape puts away has it first.
+        if (t instanceof Element && t.closest(OWN_ESCAPE)) return;
         e.preventDefault();
         go(null);
         return;
@@ -227,13 +266,26 @@ export function useSectionZoom(
     const onMark = () => {
       const now = marked(def);
       const r = goal.current;
-      if (r && [...now].some(([id, at]) => !known.has(id) && !holds(r, at))) go(null, false);
-      known = now;
+      if (!r) return;
+      const fresh = [...now].filter(([id]) => !known.has(id));
+      // Pointing at one line of a lesson lights less of what it lit, and coming off it lights it all again: only what
+      // was not marked before counts as new, or marks that are all out of sight.
+      const hidden = now.size > 0 && ![...now.values()].some((at) => holds(r, at));
+      if (hidden || fresh.some(([, at]) => !holds(r, at))) go(null, false);
+      if (fresh.length) known = now;
+    };
+    // A lesson's move turns what it lights, which must be seen.
+    const onMove = () => {
+      const r = goal.current;
+      const ids = moveStore.get()?.ids ?? [];
+      const at = ids.flatMap((id) => controlMap(def)[id] ?? jackMap(def)[id] ?? []);
+      if (r && at.some((c) => !holds(r, c))) go(null, false);
     };
     const off = [
       spotStore.subscribe(() => {
         if (spotStore.get()) go(null, false);
       }),
+      moveStore.subscribe(onMove),
       ...[litStore, offerStore, laneStore, lessonAreaStore].map((s) => s.subscribe(onMark)),
     ];
     // Tab can reach a control that is out of sight: the view moves to it.
@@ -264,13 +316,18 @@ export function useSectionZoom(
     const p = press.current;
     press.current = null;
     const m = svgRef.current?.getScreenCTM();
+    // Not the panel's own either, which would drop a cable that is being held.
+    if (p?.moved || performance.now() < settled.current) {
+      e.stopPropagation();
+      return;
+    }
     // A click that began on a control, ended a drag, puts down a cable or is the second of a double-click is not for this.
-    if (!m || !p || p.moved || e.detail > 1 || pendingStore.get() || !isBare(e.target)) return;
+    if (!m || !p || e.detail > 1 || pendingStore.get() || !isBare(e.target)) return;
     if (p.strip && !stripOpen()) return; // it put the strip away
     const at = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
     // As drawn whole: the panel's own width does not change as it comes closer.
     const px = (m.a * drawn.current.w) / face.w;
-    const to = closeUp(def, face, at, closest(def, px));
+    const to = closeUp(def, face, at, closest(def, px), seenOf(e.currentTarget));
     // The section already shown: back to the whole panel.
     const section = sectionAt(def, at);
     const now = goal.current;
@@ -279,9 +336,15 @@ export function useSectionZoom(
       now &&
       (section ? section === shown.current : Math.hypot(to.x - now.x, to.y - now.y) < now.w * 0.05);
     shown.current = section;
+    settled.current = performance.now() + SETTLE_MS;
     go(again ? null : to);
   };
   const onPointerDown = (e: PointerEvent<SVGSVGElement>) => {
+    if (performance.now() < settled.current) {
+      press.current = null;
+      e.stopPropagation();
+      return;
+    }
     // Not a finger or a pen, which swipe the panel and tap it to put things away; nor a press that puts something away.
     const ours = e.button === 0 && e.pointerType === 'mouse' && isBare(e.target) && !isOpen();
     press.current = ours
@@ -292,15 +355,24 @@ export function useSectionZoom(
           from: goal.current ?? drawn.current,
           moved: false,
           strip: stripOpen(),
+          up: false,
         }
       : null;
+    const p = press.current;
+    if (p) {
+      // It may end off the panel, which hears nothing of it.
+      afterPress(() => {
+        p.up = true;
+      });
+    }
   };
   const onPointerMove = (e: PointerEvent<SVGSVGElement>) => {
     const p = press.current;
-    if (!p || !e.buttons) return;
+    if (!p || p.up || !e.buttons) return;
     const dx = e.clientX - p.x;
     const dy = e.clientY - p.y;
     if (!p.moved && Math.hypot(dx, dy) < SLOP) return;
+    if (!p.moved && goal.current) e.currentTarget.setPointerCapture(e.pointerId); // on past the panel's edge
     p.moved = true;
     const m = svgRef.current?.getScreenCTM();
     if (!m?.a || !goal.current) return;
@@ -316,6 +388,10 @@ export function useSectionZoom(
       ? {
           style: { cursor: close ? NEAR : BARE },
           onClickCapture: onClick,
+          // A control's double-click puts it back to the patch: not when the first click was the zoom's.
+          onDoubleClickCapture: (e) => {
+            if (performance.now() < settled.current) e.stopPropagation();
+          },
           onPointerDownCapture: onPointerDown,
           onPointerMoveCapture: onPointerMove,
         }

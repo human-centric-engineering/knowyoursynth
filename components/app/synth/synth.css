@@ -5454,6 +5454,16 @@ a.kys-link-shot:hover .kys-link-title {
   cursor: default;
 }
 /* Back from a section brought closer (`section-zoom.ts`), on the panel's own corner. */
+/* Held in the corner of what is seen of the panel, where that is bigger than its scroller. */
+.kys-whole-panel-at {
+  position: sticky;
+  top: 0;
+  right: 0;
+  z-index: 5;
+  width: 0;
+  height: 0;
+  margin-left: auto;
+}
 .kys-whole-panel {
   position: absolute;
   top: 10px;
@@ -5469,6 +5479,7 @@ a.kys-link-shot:hover .kys-link-title {
   color: #f4f1e8;
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 .kys-whole-panel kbd {

@@ -14,6 +14,7 @@ import {
   highlightStore,
   laneStore,
   lessonAreaStore,
+  moveStore,
   offerStore,
   pendingStore,
 } from '@/components/app/synth/stores';
@@ -55,7 +56,14 @@ beforeAll(() => {
   }
 });
 // Straight there, with no glide to wait for.
-beforeEach(() => document.documentElement.setAttribute('data-less-movement', ''));
+// Each click comes well after the last, unless a test holds the clock.
+let now = 0;
+beforeEach(() => {
+  document.documentElement.setAttribute('data-less-movement', '');
+  now = performance.now();
+  vi.spyOn(performance, 'now').mockImplementation(() => now);
+});
+afterEach(() => vi.restoreAllMocks());
 afterEach(() => {
   document.documentElement.removeAttribute('data-less-movement');
   findStore.set(null);
@@ -63,6 +71,7 @@ afterEach(() => {
   pendingStore.set(null);
   offerStore.set([]);
   laneStore.set(null);
+  moveStore.set(null);
   lessonAreaStore.set([]);
   document.querySelectorAll('[data-extra]').forEach((el) => el.remove());
 });
@@ -93,6 +102,18 @@ describe('closest', () => {
 });
 
 describe('closeUp', () => {
+  it('puts the section in the part of the panel that is seen', () => {
+    // Drawn twice as wide as its room, scrolled to the left: what is seen is the left half.
+    const seen = { x: 0.25, y: 0.5, w: 0.5, h: 1 };
+    for (const r of modelD.areas.flatMap((a) => a.rects)) {
+      const p = centre(r);
+      if (p.x > face.x + face.w / 2) continue;
+      const to = closeUp(modelD, face, p, 3, seen);
+      expect((p.x - to.x) / to.w).toBeLessThanOrEqual(0.5);
+      expect((p.x - to.x) / to.w).toBeGreaterThanOrEqual(0);
+    }
+  });
+
   it('stays on the face, in its proportions, 1.5 to 3 times closer, on every synth', () => {
     for (const def of SYNTH_DEFS) {
       const f = faceOf(def);
@@ -128,6 +149,7 @@ describe('a click on bare panel', () => {
     const svg = container.querySelector('svg') as SVGSVGElement;
     const mouse = { button: 0, buttons: 1, pointerType: 'mouse', pointerId: 1 };
     const click = (p: { x: number; y: number }, by: object = {}) => {
+      now += 1000;
       const at = { clientX: p.x, clientY: p.y };
       fireEvent.pointerDown(svg, { ...mouse, ...at, ...by });
       fireEvent.click(svg, at);
@@ -164,6 +186,7 @@ describe('a click on bare panel', () => {
     expect(box()).not.toBe(WHOLE);
     expect(box()).not.toBe(first);
 
+    now += 1000;
     const before = box();
     fireEvent.pointerDown(svg, { ...mouse, clientX: 500, clientY: 300 });
     fireEvent.pointerMove(svg, { ...mouse, clientX: 300, clientY: 200 });
@@ -317,6 +340,7 @@ describe('a click on bare panel', () => {
   it('goes a little past the top edge, clear of the Whole panel button, and no further', () => {
     const { svg, mouse, click, box } = drawn();
     click(one);
+    now += 1000;
     fireEvent.pointerDown(svg, { ...mouse, clientX: 300, clientY: 100 });
     fireEvent.pointerMove(svg, { ...mouse, clientX: 300, clientY: 5000 });
     const top = Number((box() ?? '').split(' ')[1]);
@@ -343,5 +367,88 @@ describe('a click on bare panel', () => {
     rerender(<SynthPanel {...props} areasOn />);
     expect(svg.getAttribute('viewBox')).toBe(WHOLE);
     expect(screen.queryByRole('button', { name: /Whole panel/ })).toBeNull();
+  });
+
+  it('takes no other click till it has settled, so a double-click changes nothing', () => {
+    const { click, box } = drawn();
+    onChange.mockClear();
+    click(one);
+    const close = box();
+    const knob = screen.getAllByRole('slider')[0];
+    now += 150;
+    const down = { button: 0, buttons: 1, pointerType: 'mouse', pointerId: 1 };
+    fireEvent.pointerDown(knob, { ...down, clientX: 10, clientY: 200 });
+    fireEvent.pointerMove(knob, { ...down, clientX: 10, clientY: 100 });
+    fireEvent.click(knob, { detail: 2 });
+    fireEvent.doubleClick(knob);
+    expect(onChange).not.toHaveBeenCalled();
+    expect(box()).toBe(close);
+  });
+
+  it('keeps a held cable through a drag and on the way to Whole panel', () => {
+    const { svg, mouse, click } = drawn();
+    click(one);
+    now += 1000;
+    // Picked up from a jack, as a player does.
+    fireEvent.click(screen.getAllByRole('button', { name: /output/i })[0]);
+    const jack = pendingStore.get();
+    expect(jack).not.toBeNull();
+    fireEvent.pointerDown(svg, { ...mouse, clientX: 500, clientY: 300 });
+    fireEvent.pointerMove(svg, { ...mouse, clientX: 300, clientY: 300 });
+    fireEvent.pointerUp(window);
+    fireEvent.click(svg, { clientX: 300, clientY: 300 });
+    expect(pendingStore.get()).toBe(jack);
+    const button = screen.getByRole('button', { name: /Whole panel/ });
+    fireEvent.pointerLeave(svg, { ...mouse, relatedTarget: button });
+    expect(pendingStore.get()).toBe(jack);
+    fireEvent.pointerLeave(svg, { pointerType: 'mouse' });
+    expect(pendingStore.get()).toBeNull();
+  });
+
+  it('forgets a drag that ended off the panel', () => {
+    const { svg, mouse, click, box } = drawn();
+    click(one);
+    now += 1000;
+    fireEvent.pointerDown(svg, { ...mouse, clientX: 500, clientY: 300 });
+    fireEvent.pointerMove(svg, { ...mouse, clientX: 450, clientY: 300 });
+    fireEvent.pointerUp(window);
+    const left = box();
+    fireEvent.pointerMove(svg, { ...mouse, clientX: 100, clientY: 100 });
+    expect(box()).toBe(left);
+  });
+
+  it("stays while a lesson's line is pointed at and left, and goes back for one out of sight or a move", () => {
+    const { click, box } = drawn();
+    click(one);
+    const [x, y, w, h] = (box() ?? '').split(' ').map(Number);
+    const sees = (c: { x: number; y: number }) =>
+      c.x >= x && c.x <= x + w && c.y >= y && c.y <= y + h;
+    const near = modelD.controls.find(sees)?.id ?? '';
+    const far = modelD.controls.find((c) => !sees(c))?.id ?? '';
+    act(() => pendingStore.set(null));
+    click(one);
+    act(() => highlightStore.set([near, far]));
+    click(one);
+    const close = box();
+    act(() => highlightStore.set([near]));
+    act(() => highlightStore.set([near, far]));
+    expect(box()).toBe(close);
+    act(() => highlightStore.set([far]));
+    expect(box()).toBe(WHOLE);
+    act(() => highlightStore.set([near, far]));
+    click(one);
+    act(() => moveStore.set({ id: far, ids: [far] }));
+    expect(box()).toBe(WHOLE);
+  });
+
+  it('leaves an Escape inside a drawer or the lesson card to it', () => {
+    const { click, box } = drawn();
+    click(one);
+    const close = box();
+    const button = beside('<aside class="kys-drawer"><button>x</button></aside>').querySelector(
+      'button'
+    );
+    fireEvent.keyDown(button as HTMLButtonElement, { key: 'Escape' });
+    expect(box()).toBe(close);
   });
 });
