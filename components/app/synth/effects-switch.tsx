@@ -12,7 +12,7 @@ import { Power } from 'lucide-react';
 import { TraySwitch } from '@/components/app/synth/play-deck';
 import { PlayerTip } from '@/components/app/synth/player-tip';
 import type { PatternFx } from '@/lib/app/sequencer/pattern';
-import type { RackFx } from '@/lib/app/synths/audio/fx';
+import { FX_DEFAULT, rackForPatch, type RackFx } from '@/lib/app/synths/audio/fx';
 
 /** The rack's units in the order the sound goes through them, by the names on their cards. */
 export const FX_UNITS = [
@@ -41,9 +41,17 @@ export interface EffectsProps {
   onChange: (fx: RackFx) => void;
 }
 
+/** A rack nobody has touched and no patch has set: as it is in a browser whose patch was chosen before it had effects. */
+const untouched = (fx: RackFx): boolean =>
+  JSON.stringify(fx) === JSON.stringify({ ...FX_DEFAULT, on: false });
+
+/** The rack a press leaves: off, or on as it was left. An untouched one is set to the patch's own effects. */
+const pressed = ({ fx, patchFx }: Pick<EffectsProps, 'fx' | 'patchFx'>): RackFx =>
+  patchFx && untouched(fx) ? rackForPatch(fx, patchFx) : { ...fx, on: !fx.on };
+
 /** What the switch says: the units heard, or those a press would bring back. */
 function said({ fx, patchFx }: Pick<EffectsProps, 'fx' | 'patchFx'>) {
-  const units = rackUnits(fx);
+  const units = rackUnits(fx.on ? fx : pressed({ fx, patchFx }));
   const what = inWords(units) || 'No effect';
   const comes = patchFx ? `This patch comes with ${inWords(patchUnits(patchFx))}. ` : '';
   return {
@@ -52,7 +60,7 @@ function said({ fx, patchFx }: Pick<EffectsProps, 'fx' | 'patchFx'>) {
     help: fx.on
       ? `${comes}Press to hear the synth without effects.`
       : patchFx
-        ? `${comes}Press to hear it with them.`
+        ? `${comes}Press to hear it with ${what === inWords(patchUnits(patchFx)) ? 'them' : what}.`
         : `Press to hear the synth through ${units.length ? what : 'the effects rack'}.`,
   };
 }
@@ -84,7 +92,7 @@ export function EffectsTraySwitch({
           type="button"
           aria-pressed={fx.on}
           aria-label={label}
-          onClick={() => onChange({ ...fx, on: !fx.on })}
+          onClick={() => onChange(pressed(rack))}
           className="kys-fx-power"
         >
           <Power size={15} strokeWidth={2.4} aria-hidden="true" />
@@ -105,7 +113,7 @@ export function EffectsChip(rack: EffectsProps) {
       aria-pressed={fx.on}
       aria-label={label}
       title={help}
-      onClick={() => onChange({ ...fx, on: !fx.on })}
+      onClick={() => onChange(pressed(rack))}
       className="kys-deck-cap kys-fx-chip"
     >
       <span className="kys-deck-led" aria-hidden="true" />

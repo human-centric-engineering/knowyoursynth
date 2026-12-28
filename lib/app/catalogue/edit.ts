@@ -357,7 +357,7 @@ export const SoundEditSchema = z
     steps: z.unknown(),
     context: z.unknown(),
     tweaks: z.unknown(),
-    /** The effects it comes with; `null` takes them away. */
+    /** Its own effects; `null` takes them away, and it then comes with its default pattern's, if that has any. */
     fx: z.unknown(),
   })
   .partial()

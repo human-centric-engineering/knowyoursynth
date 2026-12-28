@@ -57,6 +57,21 @@ describe('EffectsTraySwitch', () => {
     expect(onChange).toHaveBeenCalledExactlyOnceWith(lit);
   });
 
+  it('sets an untouched rack to the patch’s own effects: one from before the patch had them', () => {
+    const { onChange } = show(FX_DEFAULT);
+    expect(power().getAttribute('aria-label')).toBe('Effects: Delay and Reverb');
+    fireEvent.click(power());
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(lit);
+  });
+
+  it('names what the visitor added, and brings that back', () => {
+    const added = { ...lit, on: false, drive: { ...lit.drive, on: true } };
+    const { onChange } = show(added);
+    expect(screen.getByText('Drive · Delay · Reverb')).toBeTruthy();
+    fireEvent.click(power());
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ ...added, on: true });
+  });
+
   it('names nothing with the rack off on a patch that comes with none', () => {
     show({ ...lit, on: false }, null);
     expect(screen.queryByText('Delay · Reverb')).toBeNull();

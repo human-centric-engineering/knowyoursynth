@@ -12,7 +12,8 @@ model for how every synth's patches are voiced.
 - **Why not on the pattern alone:** a pattern may be shared by several synths, and what suits a Model D lead does not
   suit the next synth playing the same song.
 - A family sibling's copy of the sound, a sound made from a template, and a patch played on Home all bring them.
-- The admin API takes `fx` on a sound, and `null` removes it. An edit that does not name it keeps it. The admin form has
+- The admin API takes `fx` on a sound, and `null` removes it: the sound then comes with its
+  default pattern's, if that has any, so a patch meant to be dry needs a pattern without. An edit that does not name it keeps it. The admin form has
   no field for it yet.
 - A sound of the user's own holds no effects: a saved copy starts with the rack off.
 
@@ -51,8 +52,9 @@ Each synth that has them keeps them in `scripts/app/sounds/<id>/effects.ts`, exp
 4. **Keep the loudness.** On and off should differ in character, not level. Run
    `npx tsx scripts/app/sounds/check-effects.ts <id> [soundId…]`: it plays each patch dry and through the real rack in a
    headless Chrome and exits 1 on any more than 3 dB apart. Drive raises the level most (keep it near 0.2 to 0.3);
-   chorus on one low steady tone can cancel it. A patch whose oscillators drift reads up to
-   1.5 dB differently from run to run, so leave it room. Needs Chrome, so it is not in CI.
+   chorus on one low steady tone can cancel it. A long room is what lowers a pad most. Oscillators
+   drift, so one take differs from the next by up to 1.5 dB: a patch near the limit is played five times and judged by
+   the mean. Needs Chrome, so it is not in CI.
 5. **Listen.** None of these checks can say that a patch sounds good.
 
 The reasons a patch is left dry are the four in the Model D's file: it is all low end, it is meant to be tight, its slow

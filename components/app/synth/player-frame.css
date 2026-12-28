@@ -1382,7 +1382,7 @@
       display: none;
     }
     /* The names of the effects that are on, over two short lines, and the rack's power with less round it. */
-    .kys-fx-pair .kys-deck-led {
+    .kys-fx-pair .kys-strip-lamp {
       display: none;
     }
     .kys-fx-pair .kys-tray-switch {

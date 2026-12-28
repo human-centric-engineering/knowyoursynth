@@ -23,11 +23,22 @@ const defaults = new Map(
     .defaults.map((d) => [d.sound, d.pattern])
 );
 const Batch = z.object({
-  patterns: z.array(z.object({ key: z.string(), pattern: z.object({ bpm: z.number() }) })),
+  patterns: z.array(
+    z.object({
+      key: z.string(),
+      pattern: z.object({ bpm: z.number(), fx: z.unknown().optional() }),
+    })
+  ),
 });
 const tempos = new Map(
   readdirSync(join(DATA, 'patterns')).flatMap((f) =>
     Batch.parse(read(`patterns/${f}`)).patterns.map((p) => [p.key, p.pattern.bpm] as const)
+  )
+);
+/** The patterns that bring effects of their own, which a dry patch must not have as its default. */
+const wetPatterns = new Set(
+  readdirSync(join(DATA, 'patterns')).flatMap((f) =>
+    Batch.parse(read(`patterns/${f}`)).patterns.flatMap((p) => (p.pattern.fx ? [p.key] : []))
   )
 );
 /** Every patch's id, and the tempo it plays at: its default pattern's, or its own riff's. */
@@ -46,6 +57,14 @@ describe("the Model D's effects", () => {
     expect(played.size).toBeGreaterThan(200);
     const listed = [...Object.keys(EFFECTS), ...Object.keys(DRY)];
     expect(listed.slice().sort()).toEqual([...played.keys()].sort());
+  });
+
+  it('leaves a dry patch dry: its default pattern brings no effects either', () => {
+    expect(wetPatterns.size).toBeGreaterThan(0);
+    const wet = Object.keys(DRY).filter((id) =>
+      wetPatterns.has(defaults.get(`model-d/${id}`) ?? '')
+    );
+    expect(wet).toEqual([]);
   });
 
   it('gives every lead effects', () => {

@@ -53,7 +53,7 @@ export const EFFECTS: Record<string, PatternFx> = {
   'kids-indie-lead': voiced(123, { chorus: [0.7, 0.6], echo: [0.5, 0.3, 0.18], room: [2, 0.24] }),
   'lane-arcade-trill': voiced(150, { echo: [0.75, 0.32, 0.22] }),
   'lane-blues-bend': voiced(84, {
-    drive: [0.3, 4600],
+    drive: [0.22, 4600],
     echo: [TRIPLET_QUARTER, 0.25, 0.18],
     room: [1.8, 0.22],
   }),
@@ -108,7 +108,7 @@ export const EFFECTS: Record<string, PatternFx> = {
   'steel-swell-lead': voiced(60, {
     chorus: [0.25, 0.35],
     echo: [0.75, 0.4, 0.28],
-    room: [4, 0.38],
+    room: [4, 0.29],
   }),
   'swelling-wail-lead': voiced(90, { echo: [1, 0.42, 0.26], room: [3.4, 0.32] }),
   'telstar-clavioline': voiced(150, { echo: [0.5, 0.35, 0.22], room: [2.4, 0.3] }),
@@ -140,7 +140,7 @@ export const EFFECTS: Record<string, PatternFx> = {
     echo: [0.75, 0.25, 0.14],
     room: [1, 0.16],
   }),
-  'tomita-french-horn': voiced(100, { chorus: [0.25, 0.4], room: [4.2, 0.4] }),
+  'tomita-french-horn': voiced(100, { chorus: [0.25, 0.4], room: [4.2, 0.3] }),
 
   // ── Wind: air round the player, and no pitch wobble ──
   'bansuri-morning': voiced(70, { echo: [0.75, 0.28, 0.16], room: [3.4, 0.34] }),
@@ -162,23 +162,23 @@ export const EFFECTS: Record<string, PatternFx> = {
   // ── Strings: chorus makes one voice a section; a solo player gets the hall alone ──
   'erhu-moon': voiced(60, { room: [3, 0.32] }),
   'feedback-cello': voiced(60, { room: [2.8, 0.32] }),
-  'flight-strings': voiced(60, { chorus: [0.3, 0.5], room: [4, 0.4] }),
+  'flight-strings': voiced(60, { chorus: [0.3, 0.5], room: [4, 0.3] }),
   'fusion-electric-violin': voiced(116, { echo: [0.75, 0.32, 0.22], room: [2, 0.22] }),
   'lane-bowed-cello': voiced(72, { room: [2.6, 0.3] }),
   'plink-plank-pizzicato': voiced(120, { room: [2, 0.28] }),
   'solo-string-line': voiced(66, { chorus: [0.3, 0.5], room: [3.4, 0.36] }),
-  'thin-high-strings': voiced(60, { chorus: [0.35, 0.6], room: [4.2, 0.42] }),
+  'thin-high-strings': voiced(60, { chorus: [0.35, 0.6], room: [4.2, 0.32] }),
 
   // ── Pads and drones: long rooms, slow chorus, and an echo lost in them ──
-  'aguirre-choir': voiced(50, { chorus: [0.25, 0.6], room: [4.8, 0.46] }),
+  'aguirre-choir': voiced(50, { chorus: [0.25, 0.6], room: [4.8, 0.35] }),
   'ascent-swell-pad': voiced(35, { chorus: [0.2, 0.25], echo: [0.5, 0.5, 0.28], room: [5, 0.48] }),
-  'triangle-swell-pad': voiced(48, { chorus: [0.25, 0.6], room: [4.6, 0.44] }),
-  'two-tide-pad': voiced(40, { chorus: [0.2, 0.6], room: [4.6, 0.34] }),
+  'triangle-swell-pad': voiced(48, { chorus: [0.25, 0.6], room: [4.6, 0.27] }),
+  'two-tide-pad': voiced(40, { chorus: [0.2, 0.6], room: [4.6, 0.26] }),
   'creeping-tritone-drone': voiced(40, { room: [4.4, 0.36] }),
   'disintegrating-tape-loop': voiced(50, {
-    chorus: [0.3, 0.2],
-    echo: [0.75, 0.5, 0.26],
-    room: [4.6, 0.44],
+    chorus: [0.3, 0.14],
+    echo: [0.75, 0.5, 0.18],
+    room: [4.6, 0.24],
   }),
   'dungchen-horn': voiced(40, { room: [4.6, 0.36] }),
   'fixed-filter-tone-drone': voiced(40, { room: [4.8, 0.44] }),
@@ -308,7 +308,7 @@ export const EFFECTS: Record<string, PatternFx> = {
   'humpback-whale-song': voiced(40, {
     chorus: [0.2, 0.5],
     echo: [0.5, 0.55, 0.3],
-    room: [5, 0.48],
+    room: [5, 0.36],
   }),
   'inception-braam': voiced(50, { drive: [0.4, 3600], room: [4.6, 0.36] }),
   'khomus-jaw-harp': voiced(116, { room: [1.6, 0.2] }),

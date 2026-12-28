@@ -16,12 +16,15 @@ import { join, resolve } from 'node:path';
 import { build } from 'esbuild';
 import { z } from 'zod';
 import { getSynthDef } from '@/lib/app/synths/defs';
-import { presetState } from '@/lib/app/synths/lib/patch';
+import { cablesToEngine, presetState } from '@/lib/app/synths/lib/patch';
 import { validatePreset } from '@/lib/app/synths/validate';
 import type { EffectsJob } from '@/scripts/app/sounds/effects-page';
 
 /** The most a patch's level may move, in dB either way. */
 const MOST_DB = 3;
+/** One take within this is well inside; one past it is played `MORE_TAKES` times more and judged by the mean. */
+const NEAR_DB = 1.8;
+const MORE_TAKES = 4;
 const ROOT = resolve(import.meta.dirname, '..', '..', '..');
 const CHROME =
   process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -48,12 +51,16 @@ function jobsOf(synthId: string, only: string[]): EffectsJob[] {
         [c.to, true],
       ])
     );
+    // As the page plays it: the cables are routed by the engine, not by `toEngine`.
+    const params = def.toEngine(values, { wheel: 0, patched });
+    params.cables = cablesToEngine(def, cables, values);
+    params.wheel = 0;
     const beat = 60 / s.phrase.bpm;
     const beats = Math.max(...s.phrase.steps.map(([at, , length]) => at + length));
     return [
       {
         id: s.id,
-        params: def.toEngine(values, { wheel: 0, patched }),
+        params,
         fx: s.fx,
         loop: Math.ceil(beats) * beat,
         notes: s.phrase.steps.map(([at, note, length, velocity]) => ({
@@ -129,14 +136,30 @@ async function measure(jobs: EffectsJob[]): Promise<z.infer<typeof ResultsSchema
 async function main([synthId, ...only]: string[]): Promise<number> {
   if (!synthId) throw new Error('Name a synth');
   const jobs = jobsOf(synthId, only);
-  const rows = (await measure(jobs))
-    .map((r) => ({ ...r, db: 20 * Math.log10(r.wet.rms / r.dry.rms) }))
-    .sort((a, b) => b.db - a.db);
+  const takes = new Map<string, z.infer<typeof ResultsSchema>>();
+  const play = async (again: EffectsJob[]): Promise<void> => {
+    for (const r of await measure(again)) takes.set(r.id, [...(takes.get(r.id) ?? []), r]);
+  };
+  const levels = () =>
+    [...takes].map(([id, of]) => ({
+      id,
+      db: of.reduce((sum, r) => sum + 20 * Math.log10(r.wet.rms / r.dry.rms), 0) / of.length,
+      dry: Math.max(...of.map((r) => r.dry.peak)),
+      wet: Math.max(...of.map((r) => r.wet.peak)),
+    }));
+  await play(jobs);
+  // One take is not enough to judge a patch near the limit by: its oscillators drift, so each take differs.
+  const near = new Set(levels().flatMap((r) => (Math.abs(r.db) > NEAR_DB ? [r.id] : [])));
+  if (near.size) {
+    const again = jobs.filter((job) => near.has(job.id));
+    await play(Array.from({ length: MORE_TAKES }, () => again).flat());
+  }
+  const rows = levels().sort((a, b) => b.db - a.db);
   if (rows.length !== jobs.length) throw new Error(`${rows.length} of ${jobs.length} measured`);
   const off = rows.filter((r) => !(Math.abs(r.db) <= MOST_DB));
   for (const r of only.length ? rows : off)
     console.log(
-      `${r.id}: ${r.db > 0 ? '+' : ''}${r.db.toFixed(1)} dB, peak ${r.dry.peak.toFixed(2)} to ${r.wet.peak.toFixed(2)}`
+      `${r.id}: ${r.db > 0 ? '+' : ''}${r.db.toFixed(1)} dB, peak ${r.dry.toFixed(2)} to ${r.wet.toFixed(2)}`
     );
   console.log(`${rows.length} played, ${off.length} more than ${MOST_DB} dB from their dry level`);
   return off.length ? 1 : 0;
