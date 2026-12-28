@@ -2,7 +2,8 @@
 
 `f-patch-effects` (§72). A patch may come with effects: some of the outboard rack's units (drive → chorus → delay →
 reverb, `lib/app/synths/audio/fx.ts`), each at its levels. Choosing the patch turns the rack to them. The Model D is the
-model for how every synth's patches are voiced.
+model for how every synth's patches are voiced; what else a library should hold is
+[`library-blueprint.md`](./library-blueprint.md).
 
 ## Where a patch's effects live
 
