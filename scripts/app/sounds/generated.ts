@@ -6,6 +6,7 @@
  * The Model D's lane sounds are written by its lane kit (`model-d/lane-library.ts`) and follow its specs as PRESETS;
  * its lane and livelier writers write their patterns into the pattern batches (t-350).
  */
+import type { PatternFx } from '@/lib/app/sequencer/pattern';
 import type { Preset, SynthDef } from '@/lib/app/synths/contract';
 import { writeSounds, type SoundSpec } from '@/scripts/app/sounds/lesson-writer';
 
@@ -16,9 +17,11 @@ import { writeSounds, type SoundSpec } from '@/scripts/app/sounds/lesson-writer'
 export interface SpecModule {
   SOUNDS: SoundSpec[];
   PRESETS?: Preset[];
+  /** The effects its sounds come with, by id (`f-patch-effects`): of the specs' and the kit's alike. */
+  EFFECTS?: Record<string, PatternFx>;
 }
 
-/** A synth's library as its spec module writes it; throws on two sounds with one id. */
+/** A synth's library as its spec module writes it; throws on two sounds with one id, or effects for no sound. */
 export function librarySounds(def: SynthDef, mod: SpecModule): Preset[] {
   const sounds = [...writeSounds(def, mod.SOUNDS), ...(mod.PRESETS ?? [])];
   const ids = new Set<string>();
@@ -26,7 +29,10 @@ export function librarySounds(def: SynthDef, mod: SpecModule): Preset[] {
     if (ids.has(s.id)) throw new Error(`${def.id}: two sounds are ${s.id}`);
     ids.add(s.id);
   }
-  return sounds;
+  const effects = mod.EFFECTS ?? {};
+  for (const id of Object.keys(effects))
+    if (!ids.has(id)) throw new Error(`${def.id}: effects for ${id}, which is no sound`);
+  return sounds.map((s) => (effects[s.id] ? { ...s, fx: effects[s.id] } : s));
 }
 
 export const GENERATED: Record<string, () => Promise<SpecModule>> = {

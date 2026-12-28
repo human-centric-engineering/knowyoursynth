@@ -236,7 +236,18 @@
           "try": "Raise to 6 with emphasis at 4",
           "hear": "Each note gets a \"wah\" at the front — moving toward a brass lead."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.579,
+          "feedback": 0.42,
+          "mix": 0.28
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "shine-lead",
@@ -343,7 +354,18 @@
           "try": "Switch Oscillator 3 on at 16’, volume 5",
           "hear": "An octave-down layer turns the solo horn into a bigger section."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.498,
+          "feedback": 0.38,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "gfunk-whistle",
@@ -447,7 +469,22 @@
           "try": "Slow to 4.5",
           "hear": "A lazier, more laid-back wobble."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.298,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "seq-pulse",
@@ -657,7 +694,13 @@
           "try": "Flip to HI",
           "hear": "The bass disappears and only the snarling top is left."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.45,
+          "tone": 0.497
+        }
+      }
     },
     {
       "id": "clang-bell",
@@ -754,7 +797,18 @@
           "try": "Switch on as well",
           "hear": "The filter is modulated at audio rate too, adding a rasp."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.605,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "wind-surf",
@@ -841,7 +895,13 @@
           "try": "Set attack 0, decay 2, sustain 0, white noise",
           "hear": "A snare-like burst — the start of synth percussion."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "stacked-night-bass",
@@ -960,7 +1020,13 @@
           "try": "Raise to 5",
           "hear": "The snap gets more nasal and the low end gets a little lighter."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.4
+        }
+      }
     },
     {
       "id": "open-buzz-bass",
@@ -1076,7 +1142,13 @@
           "try": "Move Oscillator 2 up to 8’",
           "hear": "An octave layer on top makes the line cut through more, like a bass doubled by a lead."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.4
+        }
+      }
     },
     {
       "id": "wavering-saw-lead",
@@ -1189,7 +1261,22 @@
           "try": "Raise to 6",
           "hear": "Slides take most of a second, so short notes never quite reach their pitch."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.32,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "fast-prog-lead",
@@ -1331,7 +1418,18 @@
           "try": "Raise to 5",
           "hear": "The tick on each note gets a sharper, more vocal \"ow\"."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.228,
+          "feedback": 0.22,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "driven-bend-lead",
@@ -1457,7 +1555,22 @@
           "try": "Tune Oscillator 2 up to 7",
           "hear": "A fifth above: every note becomes a two-note power chord."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.25,
+          "tone": 0.717
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.32,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "sliding-round-sub",
@@ -1908,7 +2021,18 @@
           "try": "Set to 4 and change keys",
           "hear": "The running pulse slides to the new pitch over several pulses."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.5,
+          "mix": 0.3
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "dub-siren",
@@ -2018,7 +2142,18 @@
           "try": "Set attack to 6 and decay to 0",
           "hear": "Reversed: the siren starts slow and speeds up over a second, then drops back."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.65,
+          "mix": 0.4
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "filter-kick",
@@ -2242,7 +2377,13 @@
           "try": "Switch Oscillator 1 to square",
           "hear": "A hollower, more organ-like tone under the same tremolo."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "long-sub-boom",
@@ -2495,7 +2636,18 @@
           "try": "Raise to 5",
           "hear": "A sharper, more vocal start to each note."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.386,
+          "feedback": 0.32,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "noise-body-snare",
@@ -2623,7 +2775,13 @@
           "try": "Switch to PINK",
           "hear": "Less hiss and more low rumble: a fatter, looser drum."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "lfo-closed-hats",
@@ -2972,7 +3130,13 @@
           "try": "Raise to 7 and switch to WHITE",
           "hear": "More noise over the falling tone takes it towards an electronic snare."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "square-cowbell",
@@ -3191,7 +3355,18 @@
           "try": "Shorten to 2",
           "hear": "Only the first part of the fall is heard, a short bird-like chirp."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.349,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "round-staccato-bass",
@@ -3424,7 +3599,18 @@
           "try": "Raise to 7",
           "hear": "A whistling, vowel-like peak appears inside the rasp."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.22,
+          "tone": 0.598
+        },
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.25,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "resonant-sweep-lead",
@@ -3544,7 +3730,18 @@
           "try": "Turn down to 0",
           "hear": "The lead loses its weight and the resonant peak dominates."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.492,
+          "feedback": 0.28,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "bubble-wah-lead",
@@ -3652,7 +3849,18 @@
           "try": "Switch to sawtooth",
           "hear": "Brighter and buzzier, less hollow."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.571,
+          "feedback": 0.5,
+          "mix": 0.32
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "slow-fifth-drone",
@@ -3775,7 +3983,17 @@
           "try": "Switch to NOISE and lower MOD DEPTH to 2.5",
           "hear": "Noise shakes the cutoff at random and the drone gets a rough, breathy surface."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.169,
+          "depth": 0.5
+        },
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "noise-torn-solo",
@@ -3904,7 +4122,22 @@
           "try": "Turn up to 7",
           "hear": "The wobble speeds up past 20 Hz into a rough flutter."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.3,
+          "tone": 0.669
+        },
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "popping-pluck",
@@ -4020,7 +4253,18 @@
           "try": "Raise to 3",
           "hear": "Notes ring for a third of a second and the melody starts to overlap."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.25,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "solo-string-line",
@@ -4143,7 +4387,17 @@
           "try": "Lower to −1",
           "hear": "Muted and soft, like strings heard from another room."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.5
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "bubbling-res-bass",
@@ -4397,7 +4651,18 @@
           "try": "Raise to 6.5",
           "hear": "Each pulse gets a resonant \"wow\" and the bass loses some weight."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.181,
+          "feedback": 0.45,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "heavy-slow-bass",
@@ -4522,7 +4787,13 @@
           "try": "Raise to 6.5",
           "hear": "The closing filter says \"yow\" on every note and the weight drops."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.3
+        }
+      }
     },
     {
       "id": "scoop-bend-lead",
@@ -4652,7 +4923,18 @@
           "try": "Raise to 4",
           "hear": "Overlapping notes now take a third of a second to arrive, a long rubbery slur."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.403,
+          "feedback": 0.32,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "singing-filter-lead",
@@ -4777,7 +5059,18 @@
           "try": "Try 0, then 4.5",
           "hear": "At 0 the notes step cleanly. At 4.5 each slide takes 400 ms and the line smears."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.392,
+          "feedback": 0.35,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "nasal-reed-lead",
@@ -4911,7 +5204,18 @@
           "try": "Raise to 4",
           "hear": "Each note starts as a thin click and the body arrives late, like an overblown reed."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.229,
+          "feedback": 0.22,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "growl-filter-lead",
@@ -5049,7 +5353,22 @@
           "try": "Set to 2 and push the mod wheel on long notes",
           "hear": "A mostly clean lead that snarls when you lean on the wheel."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.3,
+          "tone": 0.669
+        },
+        "delay": {
+          "time": 0.26,
+          "feedback": 0.22,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "generator-sweeps",
@@ -5169,7 +5488,18 @@
           "try": "Switch both oscillators to sawtooth",
           "hear": "Buzzier sweeps in which the moving filter peak picks out harmonics as they pass."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.6,
+          "mix": 0.36
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "swoop-up-fill",
@@ -5275,7 +5605,18 @@
           "try": "Set both oscillators to 16’",
           "hear": "The whole swoop drops an octave, closer to a tom fill."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.398,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "gliding-filter-whistle",
@@ -5391,7 +5732,18 @@
           "try": "Switch off",
           "hear": "The keyboard now only moves the whistle a third as far, so an octave on the keys is four semitones of sound."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.5,
+          "mix": 0.3
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "two-note-ostinato",
@@ -5519,7 +5871,18 @@
           "try": "Switch filter modulation off",
           "hear": "Both notes now have the same brightness and the pattern loses its accent."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.48,
+          "mix": 0.28
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "creeping-tritone-drone",
@@ -5650,7 +6013,13 @@
           "try": "Flip to HI",
           "hear": "The weight goes and a thin, glassy version of the same two notes is left."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "dry-blip-pluck",
@@ -5895,7 +6264,22 @@
           "try": "Raise to 2",
           "hear": "Stabs that follow each other closely smear together in pitch, a slurred horn-section fall."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.345,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "swelling-wail-lead",
@@ -6020,7 +6404,18 @@
           "try": "Set to 0",
           "hear": "Notes start at full level with the vibrato already fast, and the pressed-in character goes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.649,
+          "feedback": 0.42,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "muted-house-bass",
@@ -6243,7 +6638,17 @@
           "try": "Move Oscillator 2 up to 8’",
           "hear": "The quiet square now sits an octave above, like a guitar doubling the bass line."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "plain-pulse-lead",
@@ -6353,7 +6758,22 @@
           "try": "Raise to 4",
           "hear": "Notes ring for about 600 ms after release and the tune starts to blur."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.202,
+          "feedback": 0.25,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "chopped-drive-bass",
@@ -6593,7 +7013,22 @@
           "try": "Switch to square",
           "hear": "A hollow, woody tone, closer to a recorder or clarinet."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.525,
+          "feedback": 0.3,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "hard-blip-stab",
@@ -6719,7 +7154,18 @@
           "try": "Switch both oscillators to narrow pulse",
           "hear": "Thinner and more wiry, like a plucked string cut short."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.276,
+          "feedback": 0.42,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "soft-front-deep-bass",
@@ -6955,7 +7401,22 @@
           "try": "Raise to 6",
           "hear": "Each note gets a wet \"pew\", closer to an acid line."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.323,
+          "feedback": 0.4,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "clang-am-lead",
@@ -7070,7 +7531,22 @@
           "try": "Raise to −1 and stop playing",
           "hear": "The filter no longer shuts, and you hear the chopped oscillators droning with no key down. This is why the cutoff rests so low."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.3,
+          "tone": 0.669
+        },
+        "delay": {
+          "time": 0.263,
+          "feedback": 0.25,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "thin-plucked-keys",
@@ -7187,7 +7663,17 @@
           "try": "Raise to 6",
           "hear": "Held notes no longer die away and the harpsichord turns into a thin reed organ."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.45
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "bouncy-two-osc-bass",
@@ -7296,7 +7782,13 @@
           "try": "Raise to 1.5",
           "hear": "The octave jumps are joined by a 45 ms slur, which makes the line sound played by hand."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.35
+        }
+      }
     },
     {
       "id": "slow-growl-bass",
@@ -7420,7 +7912,13 @@
           "try": "Raise to 6",
           "hear": "The swell turns into a vocal \"yow\" and the low end gets a little lighter."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.35
+        }
+      }
     },
     {
       "id": "mellow-drift-lead",
@@ -7541,7 +8039,22 @@
           "try": "Try 2, then 6",
           "hear": "At 2 the notes are only joined. At 6 each slide takes most of a second."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.539,
+          "feedback": 0.38,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "staccato-quack-bass",
@@ -7777,7 +8290,13 @@
           "try": "Set Oscillator 2 to 2’",
           "hear": "The added stop is now two octaves up, which gives a glassy, music-box top."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "ribbon-slide-lead",
@@ -7902,7 +8421,22 @@
           "try": "Switch Oscillator 1 to sawtooth",
           "hear": "A brighter, more string-like line."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.437,
+          "feedback": 0.25,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "triangle-swell-pad",
@@ -8034,7 +8568,17 @@
           "try": "Lower to −2",
           "hear": "The pad drops back to a low hum with the beating still audible."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.224,
+          "depth": 0.6
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.44
+        }
+      }
     },
     {
       "id": "fixed-filter-tone-drone",
@@ -8137,7 +8681,13 @@
           "try": "Switch Oscillator 1 to the triangle-saw position",
           "hear": "The bass gains harmonics, and any of them that fall near the filter tone beat against it."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.955,
+          "mix": 0.44
+        }
+      }
     },
     {
       "id": "tape-wow-keys",
@@ -8272,7 +8822,22 @@
           "try": "Switch Oscillator 3 to square",
           "hear": "The pitch steps between two values: slightly sharp, then slightly flat."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.55
+        },
+        "delay": {
+          "time": 0.378,
+          "feedback": 0.42,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "dark-tail-pluck",
@@ -8379,7 +8944,18 @@
           "try": "Raise to 8",
           "hear": "A five-second ring, so slow phrases overlap into a wash."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.634,
+          "feedback": 0.42,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "slow-breaking-waves",
@@ -8493,7 +9069,13 @@
           "try": "Switch to square",
           "hear": "Only the filter route changes. The cutoff now jumps between dark and bright while the loudness still rises and falls smoothly, because the triangle output jack ignores this switch."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "night-crickets",
@@ -8729,7 +9311,18 @@
           "try": "Turn up to 2.5",
           "hear": "Each note slides in from the last one and the steps blur together."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.48,
+          "mix": 0.3
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "thin-high-strings",
@@ -8841,7 +9434,17 @@
           "try": "Switch both oscillators to sawtooth",
           "hear": "Brighter and more forward, closer to a string machine."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.6
+        },
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.42
+        }
+      }
     },
     {
       "id": "tenor-sax-lead",
@@ -8987,7 +9590,18 @@
           "try": "Take it to 0, then to 0.25",
           "hear": "At 0 the tone is still and synthetic. At 0.25 the beating is fast enough to sound like two players rather than one."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.291,
+          "feedback": 0.18,
+          "mix": 0.1
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "open-trumpet-lead",
@@ -9118,7 +9732,13 @@
           "try": "Step Oscillator 1 to the square",
           "hear": "The even harmonics go and the brass edge with them — the same patch turns hollow."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "hollow-clarinet-lead",
@@ -9249,7 +9869,13 @@
           "try": "Drop Oscillator 1 to 16’",
           "hear": "An octave lower, into the hollow bottom of the instrument, where the square wave sounds most like the real thing."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "reedy-bassoon-solo",
@@ -9383,7 +10009,13 @@
           "try": "Push the mod wheel on the long note",
           "hear": "A slow vibrato arrives late in the note, which is where a wind player puts it."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "treble-recorder-line",
@@ -9524,7 +10156,13 @@
           "try": "Drop Oscillator 1 to 16’",
           "hear": "An octave down, where the same patch reads as a wooden flute rather than a recorder."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "sub-knock",
@@ -9690,7 +10328,18 @@
           "try": "Raise to 6",
           "hear": "A breathy hiss arrives on the front of each ping, like the glass being struck with something soft."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "dry-tick",
@@ -9890,7 +10539,18 @@
           "try": "Raise to 4.5",
           "hear": "The hit rings on and starts to sound like a small broken bell."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.403,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "rising-blip",
@@ -9985,7 +10645,18 @@
           "try": "Raise to 4",
           "hear": "You hear the top of the climb as well, and it turns into a rising whistle."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.378,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "air-chiff",
@@ -10198,7 +10869,22 @@
           "try": "Switch to 16’",
           "hear": "A quiet tone an octave below the note appears: a hollow, wooden knock."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.5
+        },
+        "delay": {
+          "time": 0.539,
+          "feedback": 0.22,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "feedback-cello",
@@ -10314,7 +11000,13 @@
           "try": "Lower to 1",
           "hear": "Each note starts at once, like a hard bow stroke."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "filter-bar-chimes",
@@ -10406,7 +11098,18 @@
           "try": "Turn to 0",
           "hear": "Only the ringing filter is left: a pure sine chime."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.605,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "two-tide-pad",
@@ -10523,7 +11226,17 @@
           "try": "Switch on with MOD DEPTH at 2",
           "hear": "The tides move the pitch too: a seasick, tape-like drift."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.169,
+          "depth": 0.6
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "scooped-shakuhachi",
@@ -10628,7 +11341,18 @@
           "try": "Raise to 5",
           "hear": "A breathier, more airy flute."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.793,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.42
+        }
+      }
     },
     {
       "id": "osc3-vowel-voice",
@@ -10746,7 +11470,13 @@
           "try": "Switch to square",
           "hear": "The vibrato jumps between two pitches: a trill."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "highpass-harmonics",
@@ -10839,7 +11569,22 @@
           "try": "Raise to 7.5",
           "hear": "Long, bell-like rings that overlap."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.4,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "overtone-chant-drone",
@@ -10937,7 +11682,13 @@
           "try": "Raise to 3",
           "hear": "A faster, burbling run up and down the harmonics."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.42
+        }
+      }
     },
     {
       "id": "octave-sequence-bass",
@@ -11060,7 +11811,18 @@
           "try": "Switch off",
           "hear": "The octave jumps now alternate dull and bright, which changes the feel of the groove."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.367,
+          "feedback": 0.3,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "stately-swell-lead",
@@ -11165,7 +11927,22 @@
           "try": "Switch on and set MOD DEPTH to 1.5",
           "hear": "A light vibrato appears and the lead sounds played by a person rather than a machine."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.532,
+          "feedback": 0.25,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "warbling-glide-lead",
@@ -11289,7 +12066,22 @@
           "try": "Raise to 4",
           "hear": "A much bigger \"yow\" on each note, closer to a squelchy clavinet."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.24,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "feedback-chug-bass",
@@ -11410,7 +12202,13 @@
           "try": "Set to 7, a fifth up",
           "hear": "A power chord on every note, rough and heavy."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.35,
+          "tone": 0.628
+        }
+      }
     },
     {
       "id": "steel-swell-lead",
@@ -11534,7 +12332,22 @@
           "try": "Switch Oscillator 1 to sawtooth and raise the cutoff to 1",
           "hear": "A brighter, twangier tone, closer to a steel guitar through an amplifier."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.224,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.4,
+          "mix": 0.28
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "talking-tabla",
@@ -11630,7 +12443,13 @@
           "try": "Lengthen to 4",
           "hear": "Each stroke rings longer and you hear the whole slide."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "concert-timpani",
@@ -11723,7 +12542,13 @@
           "try": "Raise to 5",
           "hear": "The sag becomes an obvious pitch drop, a synth tom rather than a timpano."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "tomita-french-horn",
@@ -11813,7 +12638,17 @@
           "try": "Open to 0",
           "hear": "Brighter, like the horn turned toward you."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.224,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "blues-harp",
@@ -11893,7 +12728,22 @@
           "try": "Raise to 6",
           "hear": "The amp is cranked: a dirty, crunchy harp."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.3,
+          "tone": 0.547
+        },
+        "delay": {
+          "time": 0.093,
+          "feedback": 0.15,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "yidaki-drone",
@@ -11971,7 +12821,13 @@
           "try": "Raise to 8",
           "hear": "A whistling overtone appears over the drone."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "helicopter-spin-up",
@@ -12136,7 +12992,13 @@
           "try": "Raise to 5",
           "hear": "A harder, more metallic mallet."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "walking-upright-bass",
@@ -12224,7 +13086,13 @@
           "try": "Raise to 6",
           "hear": "More finger noise and growl, closer to a slapped rockabilly bass."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "industrial-pump-bass",
@@ -12320,7 +13188,17 @@
           "try": "Lower to 3",
           "hear": "A rounder, less aggressive punch."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.45,
+          "tone": 0.547
+        },
+        "reverb": {
+          "size": 0.023,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "harbour-foghorn",
@@ -12389,7 +13267,18 @@
           "try": "Open to 0",
           "hear": "The horn is close, harsh and buzzing."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.579,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.955,
+          "mix": 0.42
+        }
+      }
     },
     {
       "id": "singing-bowl",
@@ -12470,7 +13359,13 @@
           "try": "Move to 2",
           "hear": "A different overtone, a different bowl."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.955,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "sitar-meend-lead",
@@ -12555,7 +13450,18 @@
           "try": "Lower to 1.5",
           "hear": "Quicker grace-note slides."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.363,
+          "feedback": 0.25,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "steam-train-departure",
@@ -12716,7 +13622,22 @@
           "try": "Raise to 3",
           "hear": "A wide, seasick vibrato."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.5
+        },
+        "delay": {
+          "time": 0.624,
+          "feedback": 0.4,
+          "mix": 0.28
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "jester-fusion-lead",
@@ -12796,7 +13717,18 @@
           "try": "Raise to 5",
           "hear": "A more vocal, whistling edge."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.243,
+          "feedback": 0.25,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "humpback-whale-song",
@@ -12880,7 +13812,22 @@
           "try": "Raise to 7",
           "hear": "Higher, whistling cries."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.169,
+          "depth": 0.5
+        },
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.55,
+          "mix": 0.3
+        },
+        "reverb": {
+          "size": 1,
+          "mix": 0.48
+        }
+      }
     },
     {
       "id": "techno-kick-909",
@@ -13048,7 +13995,13 @@
           "try": "Lower to 3",
           "hear": "A quieter drone, more like practice pipes."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "glass-harmonica",
@@ -13120,7 +14073,13 @@
           "try": "Raise to 0.15",
           "hear": "Faster, more nervous shimmer."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "radiophonic-thunder",
@@ -13197,7 +14156,13 @@
           "try": "Raise to 8",
           "hear": "A violent, crackling storm."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.955,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "mission-oboe",
@@ -13282,7 +14247,13 @@
           "try": "Lower to 0.8",
           "hear": "A straighter, more Baroque tone."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "polka-tuba",
@@ -13453,7 +14424,13 @@
           "try": "Raise to 6",
           "hear": "The player growls into the horn."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "singing-saw",
@@ -13526,7 +14503,18 @@
           "try": "Raise to 7",
           "hear": "Glacial slides; the player is bending the blade slowly."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.451,
+          "feedback": 0.22,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "clay-ocarina",
@@ -13608,7 +14596,13 @@
           "try": "Set to 4'",
           "hear": "A tiny, high pendant ocarina."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "lonely-pan-flute",
@@ -13702,7 +14696,18 @@
           "try": "Raise to 5",
           "hear": "Very breathy, like a cheap bamboo set."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.624,
+          "feedback": 0.32,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "paris-musette",
@@ -13781,7 +14786,13 @@
           "try": "Switch off",
           "hear": "A drier, two-reed accordion."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "jimmy-smith-organ",
@@ -13877,7 +14888,21 @@
           "try": "Lower to 5",
           "hear": "The Leslie on its slow setting."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.25,
+          "tone": 0.669
+        },
+        "chorus": {
+          "rate": 0.983,
+          "depth": 0.12
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "satchidananda-harp",
@@ -13959,7 +14984,13 @@
           "try": "Raise to 5",
           "hear": "A brighter, wire-strung harp."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "tsugaru-shamisen",
@@ -14039,7 +15070,13 @@
           "try": "Lengthen to 5.5",
           "hear": "More ring, like a slower, lyrical piece."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "bluegrass-banjo",
@@ -14124,7 +15161,13 @@
           "try": "Raise to 5.5",
           "hear": "A brighter, more metallic resonator banjo."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "calypso-steel-pan",
@@ -14216,7 +15259,18 @@
           "try": "Lengthen to 6.5",
           "hear": "A ringing, low guitar pan."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.211,
+          "feedback": 0.18,
+          "mix": 0.1
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "plantasia-lead",
@@ -14304,7 +15358,22 @@
           "try": "Raise to 1.5",
           "hear": "A brighter, chirpier plant."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "baroque-hoedown-pluck",
@@ -14378,7 +15447,18 @@
           "try": "Lengthen to 3",
           "hear": "A longer, more vocal \"bwaow\"."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.187,
+          "feedback": 0.25,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "clockwork-funeral-brass",
@@ -14472,7 +15552,13 @@
           "try": "Raise to 2",
           "hear": "A wobblier, more synthetic vibrato."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "reach-for-it-lead",
@@ -14552,7 +15638,18 @@
           "try": "Raise to 3.5",
           "hear": "Lazier, more exaggerated bends."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.298,
+          "feedback": 0.25,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "computer-love-melody",
@@ -14631,7 +15728,22 @@
           "try": "Lengthen to 6",
           "hear": "Notes blur together with longer tails."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.32,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "kids-indie-lead",
@@ -14721,7 +15833,22 @@
           "try": "Lower to 0",
           "hear": "A softer, more nostalgic lead."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.6
+        },
+        "delay": {
+          "time": 0.204,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "nightcall-bass",
@@ -14800,7 +15927,17 @@
           "try": "Raise to 4.5",
           "hear": "A more rubbery, squelchy bass."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "inception-braam",
@@ -14884,7 +16021,17 @@
           "try": "Lengthen to 6.5",
           "hear": "A slower, more ominous build."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.4,
+          "tone": 0.547
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "flying-saucer",
@@ -14958,7 +16105,18 @@
           "try": "Lower to 3.5",
           "hear": "A slow, lumbering mothership."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.45,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "ping-pong-settling",
@@ -15105,7 +16263,18 @@
           "try": "Raise to 3",
           "hear": "The sub is closing in: faster pings."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.5,
+          "mix": 0.3
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.44
+        }
+      }
     },
     {
       "id": "warbling-phone-ring",
@@ -15244,7 +16413,18 @@
           "try": "Raise to 8",
           "hear": "A zingier, more electric shot."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.211,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "speak-to-me-heartbeat",
@@ -15402,7 +16582,18 @@
           "try": "Raise to 9",
           "hear": "Piercing heterodyne whistles."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.4,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "gamelan-gong-ageng",
@@ -15484,7 +16675,13 @@
           "try": "Lower to 0.1",
           "hear": "A calmer, slower beating."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "backwards-guitar-swell",
@@ -15560,7 +16757,18 @@
           "try": "Raise to 5",
           "hear": "A whinier, more psychedelic swell."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.254,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "tanpura-drone",
@@ -15634,7 +16842,13 @@
           "try": "Lengthen to 5",
           "hear": "A slower, dreamier bloom."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "dungchen-horn",
@@ -15720,7 +16934,13 @@
           "try": "Raise to 4",
           "hear": "A shakier, more effortful breath."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "bertoia-wind-chimes",
@@ -15797,7 +17017,13 @@
           "try": "Lengthen to 9.5",
           "hear": "A huge, resonant sculpture."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "ecstasy-soprano",
@@ -15882,7 +17108,18 @@
           "try": "Raise to 6",
           "hear": "A brighter, more nasal \"eh\" vowel."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.525,
+          "feedback": 0.2,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "rockmore-theremin",
@@ -15955,7 +17192,13 @@
           "try": "Raise to 3",
           "hear": "A wild, B-movie wobble."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "khomus-jaw-harp",
@@ -16044,7 +17287,13 @@
           "try": "Raise to 9",
           "hear": "Piercing, whistling overtones."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "dive-klaxon",
@@ -16192,7 +17441,18 @@
           "try": "Raise to 7",
           "hear": "A fast, nervous chatter."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.298,
+          "feedback": 0.5,
+          "mix": 0.3
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "ascent-swell-pad",
@@ -16266,7 +17526,22 @@
           "try": "Raise to 7",
           "hear": "A darker, warmer floor."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.169,
+          "depth": 0.25
+        },
+        "delay": {
+          "time": 0.85,
+          "feedback": 0.5,
+          "mix": 0.28
+        },
+        "reverb": {
+          "size": 1,
+          "mix": 0.48
+        }
+      }
     },
     {
       "id": "flight-strings",
@@ -16355,7 +17630,17 @@
           "try": "Shorten to 3",
           "hear": "A firmer bow."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.5
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "sugar-plum-celesta",
@@ -16434,7 +17719,13 @@
           "try": "Lengthen to 7.5",
           "hear": "A longer, more music-box ring."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "fusion-electric-violin",
@@ -16522,7 +17813,18 @@
           "try": "Raise to 2.5",
           "hear": "More slides, like a gypsy-jazz fiddler."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.356,
+          "feedback": 0.32,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "erhu-moon",
@@ -16609,7 +17911,13 @@
           "try": "Raise to 6.5",
           "hear": "A thinner, more piercing tone."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "duduk-lament",
@@ -16698,7 +18006,13 @@
           "try": "Raise to 3",
           "hear": "A breathier, more intimate duduk."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "bansuri-morning",
@@ -16789,7 +18103,18 @@
           "try": "Set to 16'",
           "hear": "A deep, low bass bansuri."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.624,
+          "feedback": 0.28,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "fretless-continuum",
@@ -16867,7 +18192,17 @@
           "try": "Lower to 1",
           "hear": "Cleaner, more precise slides."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.45
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "tubby-dub-sub",
@@ -17179,7 +18514,22 @@
           "try": "Raise to 4",
           "hear": "A more brassy blip."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.173,
+          "feedback": 0.25,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "vienna-lead",
@@ -17267,7 +18617,22 @@
           "try": "Lower to 1",
           "hear": "A colder, straighter lead."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.539,
+          "feedback": 0.32,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "tycho-awake-pluck",
@@ -17345,7 +18710,22 @@
           "try": "Raise to 0.25",
           "hear": "A warped, sun-faded cassette feel."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.486,
+          "feedback": 0.4,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "looking-glass-marimba",
@@ -17423,7 +18803,18 @@
           "try": "Raise to 5",
           "hear": "A harder, xylophone-like mallet."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.386,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "just-intonation-drone",
@@ -17592,7 +18983,18 @@
           "try": "Lengthen to 2.5",
           "hear": "A more percussive pop at speed."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.398,
+          "feedback": 0.5,
+          "mix": 0.34
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "mbira-nhemamusasa",
@@ -17671,7 +19073,13 @@
           "try": "Lengthen to 7",
           "hear": "A larger, gourd-resonated mbira."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "oldfield-tubular-bells",
@@ -17750,7 +19158,13 @@
           "try": "Shorten to 6.5",
           "hear": "A damped, shorter chime."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "machine-gun-stutter",
@@ -17831,7 +19245,22 @@
           "try": "Raise to 10",
           "hear": "Total, collapsing distortion."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.598
+        },
+        "delay": {
+          "time": 0.38,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "paris-texas-slide",
@@ -17918,7 +19347,18 @@
           "try": "Raise to 5",
           "hear": "A twangier, more metallic string."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.624,
+          "feedback": 0.3,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "harmon-mute-trumpet",
@@ -18004,7 +19444,13 @@
           "try": "Raise to 6",
           "hear": "A more pronounced \"wah\" in the mute."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "feels-so-good-flugelhorn",
@@ -18093,7 +19539,18 @@
           "try": "Lengthen to 4",
           "hear": "A softer, more cushioned entry."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.213,
+          "feedback": 0.18,
+          "mix": 0.1
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "disintegrating-tape-loop",
@@ -18170,7 +19627,22 @@
           "try": "Lower to 1.5",
           "hear": "Long, slow dropouts."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.2
+        },
+        "delay": {
+          "time": 0.895,
+          "feedback": 0.5,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.44
+        }
+      }
     },
     {
       "id": "whatd-i-say-wurlitzer",
@@ -18249,7 +19721,17 @@
           "try": "Lower to 2",
           "hear": "A softer, mellower touch."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.25,
+          "tone": 0.598
+        },
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "plink-plank-pizzicato",
@@ -18335,7 +19817,13 @@
           "try": "Raise to 6",
           "hear": "A harder, snappier pluck."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "irish-tin-whistle",
@@ -18453,7 +19941,13 @@
           "try": "Raise to 1.8",
           "hear": "Lazier slides, more like a low whistle."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "riders-piano-bass",
@@ -18612,7 +20106,18 @@
           "try": "Raise to 5.5",
           "hear": "An even more nasal, reedy tone."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.158,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "invaders-march",
@@ -18772,7 +20277,14 @@
           "try": "Lower to 4",
           "hear": "A slower, more obvious trill."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.263,
+          "feedback": 0.3,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "dawn-chorus-birds",
@@ -18847,7 +20359,18 @@
           "try": "Shorten to 1",
           "hear": "Tiny, clipped chirps, like sparrows."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.263,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "night-frogs",
@@ -18924,7 +20447,13 @@
           "try": "Raise to 8",
           "hear": "A whistling tree frog."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "time-clocks",
@@ -19152,7 +20681,13 @@
           "try": "Lower to 1",
           "hear": "A bowed gong."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "aguirre-choir",
@@ -19240,7 +20775,17 @@
           "try": "Raise to 0.35",
           "hear": "A larger, wider choir."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.224,
+          "depth": 0.6
+        },
+        "reverb": {
+          "size": 0.955,
+          "mix": 0.46
+        }
+      }
     },
     {
       "id": "music-box-lullaby",
@@ -19316,7 +20861,13 @@
           "try": "Lengthen to 8",
           "hear": "A box on a resonant wooden table."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "toccata-pedal-organ",
@@ -19395,7 +20946,13 @@
           "try": "Lower to 0.5",
           "hear": "A flute stop instead of full organ."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 1,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "kaytranada-bounce-bass",
@@ -19555,7 +21112,18 @@
           "try": "Lengthen to 8.5",
           "hear": "A huge, washing ring."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.42,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "radiophonic-gallop-bass",
@@ -19633,7 +21201,18 @@
           "try": "Lengthen to 4",
           "hear": "A longer, more ringing gallop."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "oxygene-lead",
@@ -19717,7 +21296,22 @@
           "try": "Lower to 2",
           "hear": "A very slow, tidal sweep."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.224,
+          "depth": 0.7
+        },
+        "delay": {
+          "time": 0.326,
+          "feedback": 0.45,
+          "mix": 0.3
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "are-you-going-lead",
@@ -19809,7 +21403,18 @@
           "try": "Raise to 4",
           "hear": "A breathier, more intimate horn."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.25,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "lane-acid-walk",
@@ -19919,7 +21524,18 @@
           "try": "Push up to 8",
           "hear": "A bigger, more aggressive squelch on every note."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.669
+        },
+        "delay": {
+          "time": 0.323,
+          "feedback": 0.35,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "lane-berlin-sweep",
@@ -20031,7 +21647,18 @@
           "try": "Set it to 7 (a fifth)",
           "hear": "The sequence plays in fifths, darker and bigger."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.5,
+          "mix": 0.3
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "lane-glide-funk",
@@ -20231,7 +21858,14 @@
           "try": "Turn to 0",
           "hear": "Pure, round sub: felt more than heard."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.587,
+          "feedback": 0.45,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "lane-interval-stabs",
@@ -20323,7 +21957,22 @@
           "try": "Push up to 5",
           "hear": "A nasal, hollow stab."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.336,
+          "feedback": 0.35,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "lane-wave-switch",
@@ -20425,7 +22074,22 @@
           "try": "Drop to 0",
           "hear": "A darker, more distant lead."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.386,
+          "feedback": 0.32,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "lane-breath-flute",
@@ -20534,7 +22198,18 @@
           "try": "Set RANGE to 4'",
           "hear": "A piccolo an octave up."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.22,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "lane-talking-bass",
@@ -20633,7 +22308,18 @@
           "try": "Raise to 5",
           "hear": "A sharper attack on every note."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.669
+        },
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.25,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "lane-trance-gate",
@@ -20748,7 +22434,22 @@
           "try": "Move between 1 and 4",
           "hear": "From a hard gate to a softer, pumping one."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.5
+        },
+        "delay": {
+          "time": 0.291,
+          "feedback": 0.45,
+          "mix": 0.28
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "lane-rate-wobble",
@@ -20850,7 +22551,13 @@
           "try": "Switch the LFO to square",
           "hear": "A choppy, on-off wobble."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.3,
+          "tone": 0.628
+        }
+      }
     },
     {
       "id": "lane-fm-growl",
@@ -20964,7 +22671,17 @@
           "try": "Open to 2",
           "hear": "More of the metallic top end."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.22,
+          "tone": 0.598
+        },
+        "reverb": {
+          "size": 0.045,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "lane-overdrive-riff",
@@ -21073,7 +22790,17 @@
           "try": "Raise to 7",
           "hear": "A heavier, chunkier low end."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.32,
+          "tone": 0.669
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "lane-glass-arp",
@@ -21206,7 +22933,22 @@
           "try": "Push up to 6",
           "hear": "A ringing, synthetic shimmer on every note."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.42,
+          "mix": 0.28
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "lane-garage-sub",
@@ -21478,7 +23220,22 @@
           "try": "Push to 5",
           "hear": "A ringing, glassier pulse."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.224,
+          "depth": 0.5
+        },
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.4,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "lane-pulse-shuffle",
@@ -21572,7 +23329,18 @@
           "try": "Push to 6",
           "hear": "A ringing, bubbling flicker."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.508,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.187,
+          "feedback": 0.25,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "lane-contour-marimba",
@@ -21700,7 +23468,18 @@
           "try": "Raise to 5",
           "hear": "A harder, xylophone-like knock."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "lane-glitch-ratchet",
@@ -21811,7 +23590,18 @@
           "try": "Raise to 6",
           "hear": "A harsher, crackling line."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "lane-theremin-glide",
@@ -21904,7 +23694,18 @@
           "try": "Turn down to 4.5",
           "hear": "A slow, seasick waver."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.665,
+          "feedback": 0.3,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "lane-blues-bend",
@@ -22003,7 +23804,22 @@
           "try": "Push to 6",
           "hear": "A wailing, vocal lead."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.3,
+          "tone": 0.628
+        },
+        "delay": {
+          "time": 0.449,
+          "feedback": 0.25,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "lane-octave-leap",
@@ -22099,7 +23915,14 @@
           "try": "Push to 6",
           "hear": "A ringing, laser-like riff."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.356,
+          "feedback": 0.3,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "lane-noise-kit",
@@ -22201,7 +24024,13 @@
           "try": "Switch to pink",
           "hear": "Softer, darker snares and hats."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.045,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "lane-bowed-cello",
@@ -22305,7 +24134,13 @@
           "try": "Set both RANGE knobs to 16'",
           "hear": "A double bass an octave down."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "lane-shifting-drone",
@@ -22388,7 +24223,17 @@
           "try": "Raise to 8",
           "hear": "A heavier, darker floor."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.169,
+          "depth": 0.5
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.42
+        }
+      }
     },
     {
       "id": "lane-boom-bap",
@@ -22565,7 +24410,14 @@
           "try": "Set to 7",
           "hear": "The bass plays in fifths: heavier, more menacing."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.3,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "lane-night-drive",
@@ -22668,7 +24520,22 @@
           "try": "Lower to 1",
           "hear": "Notes open at once: punchier, less dreamy."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.5
+        },
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.4,
+          "mix": 0.28
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "lane-arcade-trill",
@@ -22762,7 +24629,14 @@
           "try": "Lower to 3",
           "hear": "Notes that fade, like a plucked game sound."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.263,
+          "feedback": 0.32,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "lane-fusion-unison",
@@ -22868,7 +24742,18 @@
           "try": "Raise to 6",
           "hear": "A heavier, darker line."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.28,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "wheel-delayed-vibrato",
@@ -22962,7 +24847,18 @@
           "try": "Set to 0",
           "hear": "The width goes: a plainer, stiller lead."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.35,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "wheel-square-trill",
@@ -23066,7 +24962,13 @@
           "try": "Turn down to 4.5",
           "hear": "A slow, deliberate trill you can count."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "wheel-wah-bass",
@@ -23265,7 +25167,13 @@
           "try": "Switch to the LFO",
           "hear": "The growl turns into a steady wobble."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.25,
+          "tone": 0.547
+        }
+      }
     },
     {
       "id": "wheel-contour-zap",
@@ -23361,7 +25269,14 @@
           "try": "Switch to Oscillator 3",
           "hear": "The zap turns into a metallic clang."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.35,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "wheel-fm-build",
@@ -23469,7 +25384,22 @@
           "try": "Switch to 16",
           "hear": "A deeper, growling FM."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.25,
+          "tone": 0.669
+        },
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.35,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "wheel-bell-strike",
@@ -23571,7 +25501,18 @@
           "try": "Turn up to 8",
           "hear": "The bells ring into each other, a wash."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.38,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "wheel-seasick-breakdown",
@@ -23668,7 +25609,18 @@
           "try": "Switch to square",
           "hear": "The pitch jumps between two places: a dizzy lurch."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.336,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "wheel-siren-riser",
@@ -23772,7 +25724,18 @@
           "try": "Turn up to -3",
           "hear": "A faster, more frantic wail."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.243,
+          "feedback": 0.4,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "wheel-filter-vibrato-funk",
@@ -23868,7 +25831,18 @@
           "try": "Switch on as well",
           "hear": "Pitch and tone shimmer together: a singer’s vibrato."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.27,
+          "feedback": 0.28,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     }
   ]
 }

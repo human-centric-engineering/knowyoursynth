@@ -326,8 +326,14 @@ shows one. Once the client has read both, the page mounts the chosen view alone 
   display: flex;
   min-width: 0;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   padding: 11px 10px 12px;
+}
+/* Under the patch it came with, on a row of its own. */
+.kys-phone-transport .kys-fx-chip {
+  flex: 1 1 100%;
+  min-height: 38px;
 }
 .kys-phone-transport .kys-title-pick.is-compact {
   flex: 1 1 0;
@@ -783,6 +789,7 @@ sideways; the keys under them; and the bar down the left. All of it is on screen
     display: none;
   }
   .kys-phone-transport {
+    flex-wrap: nowrap;
     gap: 8px;
     padding: 0 6px;
     border-bottom: 1px solid var(--kys-line);
@@ -792,6 +799,14 @@ sideways; the keys under them; and the bar down the left. All of it is on screen
   }
   .kys-phone-transport .kys-play {
     height: 42px;
+  }
+  /* In the header's row there is room for its lamp and word alone. */
+  .kys-phone-transport .kys-fx-chip {
+    flex: none;
+    padding: 0 10px;
+  }
+  .kys-phone-transport .kys-fx-names {
+    display: none;
   }
   .kys-phone-picture {
     display: grid;

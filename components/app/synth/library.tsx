@@ -22,6 +22,9 @@
 
 import { memo, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
+import { AudioWaveform } from 'lucide-react';
+
+import { inWords, patchUnits } from '@/components/app/synth/effects-switch';
 import { StarButton } from '@/components/app/synth/favourites';
 import { MySoundsList, type MySoundsListProps } from '@/components/app/synth/my-sounds';
 import type { LessonMark, LessonMarks } from '@/components/app/synth/progress';
@@ -34,6 +37,7 @@ import { PickOne } from '@/components/app/ui/pick-one';
 import { Button } from '@/components/ui/button';
 import type { CatalogueSound } from '@/lib/app/catalogue/read';
 import type { Preset } from '@/lib/app/synths/contract';
+import { soundFx } from '@/lib/app/synths/default-patch';
 
 const LEVELS = ['', 'Beginner', 'Intermediate', 'Advanced'] as const;
 
@@ -147,6 +151,8 @@ const PatchRow = memo(function PatchRow({
   // A patch's reference line, or for the Default patch, which has none, what it is.
   const about = kind ? p.blurb : p.ref;
   const tags = p.tags.slice(1, 3);
+  const fx = soundFx(p);
+  const comes = fx && `Comes with ${inWords(patchUnits(fx))}`;
   return (
     <ListRow
       title={p.name}
@@ -166,7 +172,14 @@ const PatchRow = memo(function PatchRow({
         <>
           <span className="kys-patch-kind">
             {kind ?? kindName(p.tags[0] ?? '')}
-            {!kind && <LevelDots level={p.level} />}
+            <span className="flex items-center gap-1.5">
+              {!kind && <LevelDots level={p.level} />}
+              {comes && (
+                <span role="img" aria-label={comes} title={comes} className="kys-patch-fx">
+                  <AudioWaveform size={13} aria-hidden="true" />
+                </span>
+              )}
+            </span>
           </span>
           {starred !== null && onStar && (
             <StarButton on={starred} name={p.name} size={18} onToggle={() => onStar(id)} />

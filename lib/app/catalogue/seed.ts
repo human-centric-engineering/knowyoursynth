@@ -97,6 +97,8 @@ interface SoundRow {
   steps: Json;
   context: Json;
   tweaks: Json;
+  /** `{}` for a sound with no effects of its own. */
+  fx: Json;
   order: number;
 }
 
@@ -197,6 +199,7 @@ export function planSynthContent(
           steps: toJson(sound.steps),
           context: toJson(sound.context),
           tweaks: toJson(sound.tweaks),
+          fx: toJson(sound.fx ?? {}),
           order,
         });
       });

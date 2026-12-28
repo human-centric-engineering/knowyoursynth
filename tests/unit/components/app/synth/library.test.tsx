@@ -310,6 +310,16 @@ describe('Library and Mine', () => {
   });
 });
 
+describe('Library: patches that come with effects (`f-patch-effects`)', () => {
+  it('marks those, says which effects, and marks no other', () => {
+    const fx = { delay: { time: 0.4, feedback: 0.3, mix: 0.2 }, reverb: { size: 0.4, mix: 0.2 } };
+    const bare = { ...sounds[1], fx: undefined, defaultPattern: undefined };
+    render(<Library presets={[{ ...sounds[0], fx }, bare]} currentId={null} onSelect={vi.fn()} />);
+    const marks = screen.getAllByRole('img', { name: /^Comes with/ });
+    expect(marks.map((m) => m.getAttribute('aria-label'))).toEqual(['Comes with Delay and Reverb']);
+  });
+});
+
 describe('LevelDots', () => {
   it('lights as many dots as the level and names it', () => {
     const { container } = render(<LevelDots level={2} />);

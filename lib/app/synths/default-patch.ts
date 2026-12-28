@@ -47,21 +47,28 @@ export const isDefaultPatch = (id: string | null | undefined): boolean => id ===
 export interface ChosenPatch {
   /** The drums: on Match, or off. */
   drums: 'auto' | 'off';
-  /** The effects its default pattern comes with; none turns the rack off. */
+  /** The effects it comes with (`soundFx`); none turns the rack off. */
   fx: PatternFx | null;
 }
 
 /**
+ * The effects a library sound comes with: its own, or else its default pattern's (`f-patch-effects`). Its own win
+ * whole, not unit by unit, so what a sound names is what is heard.
+ */
+export const soundFx = (sound: Pick<CatalogueSound, 'fx' | 'defaultPattern'>): PatternFx | null =>
+  sound.fx ?? sound.defaultPattern?.fx ?? null;
+
+/**
  * A library sound (or the Default patch) as it is chosen: the drums on Match, except the Default Saw's, which plays
- * its scale with none (t-295); and the rack to the effects its default comes with, or off.
+ * its scale with none (t-295); and the rack to the effects it comes with, or off.
  */
 export const chosenSound = (
   def: SynthDef,
-  sound: Pick<CatalogueSound, 'id' | 'defaultPattern'>
+  sound: Pick<CatalogueSound, 'id' | 'fx' | 'defaultPattern'>
 ): ChosenPatch => ({
   // A Default Saw with a groove of its own plays it with the drums (t-303).
   drums: isDefaultPatch(sound.id) && isSawDefault(def) && !defaultGrooveOf(def.id) ? 'off' : 'auto',
-  fx: sound.defaultPattern?.fx ?? null,
+  fx: soundFx(sound),
 });
 
 /** C3, an octave below middle C: where the scale starts and ends. */

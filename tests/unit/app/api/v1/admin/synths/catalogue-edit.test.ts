@@ -368,6 +368,23 @@ describe('PATCH /api/v1/admin/synths/:id/sounds/:slug', () => {
     expect(writes()).toBe(0);
   });
 
+  it('keeps a sound’s effects through an edit that does not name them, and null removes them', async () => {
+    const fx = { reverb: { size: 0.5, mix: 0.2 } };
+    const slug = String(firstSound().slug);
+    const path = `synths/model-d/sounds/${slug}`;
+    const edit = (body: unknown) =>
+      patchSound(request('PATCH', path, body), {
+        params: Promise.resolve({ id: 'model-d', slug }),
+      });
+    expect((await edit({ fx })).status).toBe(200);
+    expect(firstSound().fx).toEqual(fx);
+    expect((await edit({ name: 'Renamed' })).status).toBe(200);
+    expect(firstSound()).toMatchObject({ name: 'Renamed', fx });
+    expect((await edit({ fx: { reverb: { size: 9, mix: 0.2 } } })).status).toBe(400);
+    expect((await edit({ fx: null })).status).toBe(200);
+    expect(firstSound().fx).toEqual({});
+  });
+
   it('refuses a change to the sound’s id', async () => {
     const res = await patch(String(firstSound().slug), { id: 'renamed' });
     expect(res.status).toBe(400);

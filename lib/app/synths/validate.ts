@@ -17,6 +17,7 @@
  */
 import { z } from 'zod';
 import { controlMap, jackMap, presetState } from '@/lib/app/synths/lib/patch';
+import { PatternFxSchema } from '@/lib/app/sequencer/pattern';
 import { checklistControls, checklistRequired, patternTest } from '@/lib/app/synths/lib/checklist';
 import {
   PRESET_CATEGORIES,
@@ -154,6 +155,7 @@ export const PresetSchema = z.object({
   steps: z.array(PresetStepSchema).min(1),
   context: z.record(z.string(), z.string()).default({}),
   tweaks: z.array(z.object({ id: z.string(), try: z.string(), hear: z.string() })).default([]),
+  fx: PatternFxSchema.optional(),
   ai: z.boolean().optional(),
 });
 

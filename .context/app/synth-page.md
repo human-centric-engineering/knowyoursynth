@@ -244,7 +244,8 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
 - **The foot of the player is the Play deck** (`f-player-frame` t-455, `play-deck.tsx`): a tray, and the bar under it.
   **The tray holds one thing at a time**: Keys (the octave, Hold notes, the wheels, the keys, and the scope beside
   them), the Sequencer (its rack module, [`sequencer.md`](./sequencer.md)), the Effects rack, or the Scope (the wave and
-  the harmonics as the settings predict them, beside the live trace). `useTray` is the one place that says which:
+  the harmonics as the settings predict them, beside the live trace). The Effects switch names what is on and has the
+  rack's power beside it ([`patch-effects.md`](./patch-effects.md)). `useTray` is the one place that says which:
   `open(tray)` opens one and closes the last, `press(tray)` is what its switch does (pressed again it goes back to the
   keys, and Keys pressed again puts the tray away, which gives the panel the most room), and it is kept in this browser
   (`kys.tray`; a browser from before it opens as its `kys.deck` and `kys.harm` say). However tall what is in it, the deck leaves 320 px over it for the header and some of the panel, and the

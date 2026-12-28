@@ -22,7 +22,8 @@ drawn now, and holds where a size or a colour in the design differs from it. The
   other listed synth get it, signed in or not.
 - **Not in it:** the layers over the panel (In use, Sensitive, Live signal, Signal), the tour, Find a control,
   the sequencer and its Pattern picker, the effects rack, the scope and harmonics, MIDI, and patching cables. Each is
-  on the full panel. Play still plays: the patch's riff, or on a synth with its own sequencer (the Subharmonicon) that
+  on the full panel; a patch that comes with effects has their switch under its picker
+  ([`patch-effects.md`](./patch-effects.md)). Play still plays: the patch's riff, or on a synth with its own sequencer (the Subharmonicon) that
   sequencer, as today (`sequencer-synths.md`).
 
 ## When the phone player is chosen

@@ -18,7 +18,7 @@ import { z } from 'zod';
 import modelD from '@/lib/app/synths/defs/model-d';
 import { validatePreset } from '@/lib/app/synths/validate';
 import { phraseOf } from '@/lib/app/patterns/library';
-import { PRESETS, SOUNDS as SPECS } from '@/scripts/app/sounds/model-d/sounds';
+import { EFFECTS, PRESETS, SOUNDS as SPECS } from '@/scripts/app/sounds/model-d/sounds';
 import { librarySounds } from '@/scripts/app/sounds/generated';
 import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
 import { writeModelDSpecs } from '@/scripts/app/sounds/model-d/spec-file';
@@ -116,7 +116,7 @@ for (const b of built) {
 }
 // The whole library written from the specs as they now are, before any file is: a refusal leaves every file as it
 // was. Then the specs and the library first, from what was checked here, and the batch and defaults after them.
-const library = librarySounds(modelD, { SOUNDS: SPECS, PRESETS });
+const library = librarySounds(modelD, { SOUNDS: SPECS, PRESETS, EFFECTS });
 writeModelDSpecs(SPECS);
 writeLibrarySounds(modelD, library);
 

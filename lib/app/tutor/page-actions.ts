@@ -245,6 +245,7 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
   {
     what: 'The effects rack',
     names: [
+      /^Effects: /,
       'Effects off',
       'Effects on',
       'Effects rack off',

@@ -21,7 +21,7 @@ import { buildLaneSet } from '@/scripts/app/sounds/model-d/lane-library';
 import { LANE_SOUNDS } from '@/scripts/app/sounds/model-d/lane-sounds';
 import { WHEEL_SOUNDS } from '@/scripts/app/sounds/model-d/wheel-sounds';
 import { writeLibrarySounds } from '@/scripts/app/sounds/write';
-import { SOUNDS as HAND } from '@/scripts/app/sounds/model-d/sounds';
+import { EFFECTS, SOUNDS as HAND } from '@/scripts/app/sounds/model-d/sounds';
 import { librarySounds } from '@/scripts/app/sounds/generated';
 import modelD from '@/lib/app/synths/defs/model-d';
 
@@ -141,7 +141,7 @@ if (problems.length) throw new Error(problems.join('\n'));
 
 // The whole library as it will be written, before any file is: a refusal there leaves every file as it was. Then
 // the library first, from what was checked here, and the batches and defaults after it.
-const library = librarySounds(modelD, { SOUNDS: HAND, PRESETS: sounds });
+const library = librarySounds(modelD, { SOUNDS: HAND, PRESETS: sounds, EFFECTS });
 writeLibrarySounds(modelD, library);
 
 const replaced = new Set([...ids, ...mineBefore]);

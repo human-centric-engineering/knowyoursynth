@@ -36,6 +36,8 @@ const ALLOWED = (path: string) =>
   // Dev-only: writes each library listed in generated.ts from its specs, and converts one into specs once (t-347).
   path === 'scripts/app/sounds/write.ts' ||
   path === 'scripts/app/sounds/convert-synth.ts' ||
+  // Dev-only: plays each patch dry and through its effects in a headless Chrome, for its level (t-484).
+  path === 'scripts/app/sounds/check-effects.ts' ||
   // Names the seed units as keys for Sunrise's capability parity test, and reads nothing (t-77).
   path === 'lib/app/capability-seed-pairs.ts';
 

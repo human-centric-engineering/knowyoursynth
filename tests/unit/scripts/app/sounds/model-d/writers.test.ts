@@ -13,6 +13,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { z } from 'zod';
+import { EFFECTS } from '@/scripts/app/sounds/model-d/effects';
 
 const written = vi.hoisted(() => new Map<string, string>());
 /** Files a test cannot read, and the error they give. */
@@ -80,7 +81,9 @@ describe('lane-library.ts', () => {
     const sounds = laneSounds();
     expect(sounds.map((s) => s.id)).toEqual(LANE_SETS.flat().map((s) => s.id));
     const lib = Library.parse(disk(join(DATA, 'sounds/model-d.json'))).sounds;
-    expect(sounds).toEqual(lib.slice(lib.length - sounds.length));
+    // the library adds each one's effects, which are kept apart from the kit's
+    const written = sounds.map((s) => (s.id in EFFECTS ? { ...s, fx: EFFECTS[s.id] } : s));
+    expect(written).toEqual(lib.slice(lib.length - sounds.length));
   });
 });
 

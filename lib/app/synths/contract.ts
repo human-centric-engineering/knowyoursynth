@@ -19,6 +19,7 @@
  */
 
 import type { LinkSummary } from '@/lib/app/links/read';
+import type { PatternFx } from '@/lib/app/sequencer/pattern';
 
 // ─── Shared vocabularies ─────────────────────────────────────────────────────
 
@@ -1331,6 +1332,11 @@ export interface Preset {
   /** Control id → what that control is doing in this sound. */
   context: Record<string, string>;
   tweaks: PresetTweak[];
+  /**
+   * The outboard effects the sound comes with, in place of its default pattern's (`soundFx`, `f-patch-effects`). The
+   * hardware has none, so nothing in the lesson may depend on them. Left out: its default pattern's, if any.
+   */
+  fx?: PatternFx;
   /** Set on a sound the AI tutor designed. */
   ai?: boolean;
 }
