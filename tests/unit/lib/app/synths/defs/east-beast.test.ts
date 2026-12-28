@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import type { ControlValues, EngineContext } from '@/lib/app/synths/contract';
 import { gateShare, lfoHz, perClock, quantise } from '@/lib/app/synths/defs/cre8audio-kit';
 import def from '@/lib/app/synths/defs/east-beast';
+import { explainCable } from '@/lib/app/synths/lib/explain';
 import { isShown } from '@/lib/app/synths/lib/patch';
 import { engineOf } from '@/lib/app/synths/lib/predict';
 import { render, rms, type Timed } from '@/tests/unit/lib/app/synths/audio/render';
@@ -32,7 +33,8 @@ describe('East Beast at the Default patch', () => {
     expect(p.filter.cutoff).toBeCloseTo(20000, 6);
     expect(p.env1.a).toBeCloseTo(0.001, 10);
     expect(p.env1.s).toBe(1);
-    expect(p.vca).toEqual({ envSrc: 'env1', bias: 0 });
+    expect(p.vca).toEqual({ envSrc: 'none', bias: 0 });
+    expect(p.normals).toMatchObject({ vcaIn: 'vcf1', amp: 'env1' });
     expect(p.routes).toEqual([]);
     expect(p.poly).toBeUndefined();
     expect(p.trig.retrig).toBe(true);
@@ -100,13 +102,35 @@ describe('East Beast filter, envelope and VCA', () => {
   });
 
   it('takes the envelope off the VCA with a cable in vca mod', () => {
-    expect(run({}, patched('j.vca_mod')).vca.envSrc).toBe('none');
     // a cable that carries nothing leaves it shut
     expect(held({ 'mt.mode': 'quantized' }, [{ from: 'j.multi', to: 'j.vca_mod' }])).toBeLessThan(
       1e-4
     );
     // and the envelope patched back by hand opens it as the wiring did
     expect(held({}, [{ from: 'j.env_out', to: 'j.vca_mod' }])).toBeCloseTo(held({}), 2);
+  });
+
+  it('keeps a cable at the VCA alive with no key down, with hold or the arpeggiator on too', () => {
+    const cables = [{ from: 'j.lfo_out', to: 'j.vca_mod' }];
+    const set = { 'lfo.rate': 10 };
+    expect(held(set, cables, [])).toBeGreaterThan(0.02);
+    expect(held({ ...set, 'ctrl.hold': true }, cables, [])).toBeGreaterThan(0.02);
+    expect(held({ ...set, 'seq.mode': 'arp' }, cables, [])).toBeGreaterThan(0.02);
+  });
+
+  it('is not struck by the keys while a cable plays the envelope', () => {
+    expect(run({}, patched('j.env_in')).env1.free).toBe(true);
+    expect(run().env1.free).toBeUndefined();
+  });
+
+  it('tells the explainer what each cable takes the place of', () => {
+    const says = (from: string, to: string) => {
+      const x = explainCable(def, from, to, def.init, [{ from, to }]);
+      return `${x?.does} ${x?.hear}`;
+    };
+    expect(says('j.lfo_out', 'j.vca_mod')).toContain('follows the LFO instead of the envelope');
+    expect(says('j.lfo_out', 'j.filter_mod')).toContain('fed by the envelope');
+    expect(says('j.osc_out', 'j.vca_in')).toContain('fed by the filter');
   });
 
   it('plays from the clock with no key down once clock out is in env in', () => {

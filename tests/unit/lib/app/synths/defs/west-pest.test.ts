@@ -9,7 +9,9 @@ import { describe, expect, it } from 'vitest';
 import type { ControlValues, EngineContext } from '@/lib/app/synths/contract';
 import eastBeast from '@/lib/app/synths/defs/east-beast';
 import def, { FOLD_FLOOR } from '@/lib/app/synths/defs/west-pest';
+import { explainCable } from '@/lib/app/synths/lib/explain';
 import { engineOf } from '@/lib/app/synths/lib/predict';
+import { waveStory } from '@/lib/app/synths/lib/wavestory';
 import { render, rms, type Timed } from '@/tests/unit/lib/app/synths/audio/render';
 
 const run = (set: ControlValues = {}, ctx: Partial<EngineContext> = {}) =>
@@ -133,11 +135,49 @@ describe('West Pest LFO', () => {
     expect(dst('j.dyn_mod')).toEqual(['linFm2', 'ptnFolds']);
   });
 
+  it('lets the keys set only the pitch while the LFO strikes the gate', () => {
+    const cables = [{ from: 'j.lfo_sqr', to: 'j.dyn_gate' }];
+    const set = { 'dyn.sustain': 0, 'dyn.release': 1, 'lfo.range': 'high', 'lfo.rate': 0 };
+    // at 2 Hz the square stays high for a quarter of a second after its strike, by when that has died away
+    const keyed = sound(set, [[7200, { type: 'noteOn', n: 48, v: 0.8 }]], cables);
+    const quietBefore = rms(sound(set, [], cables), 7200, 10800);
+    expect(rms(keyed, 7200, 10800)).toBeLessThan(Math.max(quietBefore * 3, 0.002));
+  });
+
   it('strikes the gate with no key down once lfo sqr is in dyn gate', () => {
     const cables = [{ from: 'j.lfo_sqr', to: 'j.dyn_gate' }];
     const set = { 'dyn.sustain': 0, 'dyn.release': 2, 'lfo.rate': 10 };
     expect(rms(sound(set, [], cables))).toBeGreaterThan(0.02);
     expect(rms(sound(set, []))).toBe(0);
+  });
+});
+
+describe('West Pest in words', () => {
+  const told = (set: ControlValues, id: string) =>
+    waveStory(def, { ...def.init, ...set }, [], 0).stages.find((x) => x.id === id)?.text ?? '';
+
+  it('says the wave passes with fold at 0, and folds by the knob’s share above that', () => {
+    expect(told({}, 'shape')).toContain('a single wave passes as it is');
+    expect(told({ 'fold.amount': 4 }, 'shape')).toContain('with the folding at 40%');
+    expect(told({ 'fold.mod': 7 }, 'shape')).toContain('the LFO’s triangle moving it from there');
+  });
+
+  it('counts the LFO’s own wiring as movement, with its rate', () => {
+    expect(told({}, 'move')).toContain('Nothing is modulating');
+    const all = told({ 'osc.fm': 5, 'fold.mod': 7, 'dyn.release_mod': 7 }, 'move');
+    expect(all).toContain('the oscillator’s frequency, the folding and the release');
+    expect(all).toContain('0.21 Hz');
+  });
+
+  it('names its own parts, not the PROTON’s', () => {
+    for (const id of ['shape', 'filter', 'amp', 'move'])
+      expect(told({ 'fold.amount': 4, 'fold.mod': 5 }, id)).not.toMatch(/VCF|VCA|FOLDS/);
+  });
+
+  it('names the multi-tool’s random voltage in a cable’s words', () => {
+    const [from, to] = ['j.multi', 'j.dyn_mod'];
+    const set = { ...def.init, 'mt.mode': 'random', 'dyn.release_mod': 5 };
+    expect(explainCable(def, from, to, set, [{ from, to }])?.carries).toContain('stepped random');
   });
 });
 

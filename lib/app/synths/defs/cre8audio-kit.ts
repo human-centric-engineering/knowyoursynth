@@ -899,6 +899,8 @@ export function sharedEngine(
   const hold = v['ctrl.hold'] === true;
   // the arpeggiator and hold need `poly`, whose voice rests between notes, so the LFOs then run on by themselves
   const poly = arp || (hold && keysGate);
+  // a cable in vca mod can open the VCA with no key down, so the voice must not rest then
+  const awake = ctx.patched['j.vca_mod'] === true;
   const decay = Number(v['mt.decay']) / 1000;
   const fm = ctx.patched['j.fm'] ? 0 : fmPerVolt(num(v, 'osc.fm')) * 5;
   return {
@@ -933,7 +935,17 @@ export function sharedEngine(
     trig: { retrig: v['ctrl.retrigger'] === true, drone: false, repeat: false },
     tune: bend,
     ...(bend ? { kbdBend: bend } : {}),
-    ...(poly ? { poly: { voices: 1, stack: 1, mono: true, hold: hold && !arp } } : {}),
+    ...(poly
+      ? {
+          poly: {
+            voices: 1,
+            stack: 1,
+            mono: true,
+            hold: hold && !arp,
+            ...(awake ? { awake } : {}),
+          },
+        }
+      : {}),
     ...(arp
       ? {
           arp: {

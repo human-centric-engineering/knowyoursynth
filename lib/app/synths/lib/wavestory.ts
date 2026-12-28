@@ -1615,8 +1615,21 @@ const ptnCables = (p: StoryParams, dst: string): [src: string, amt: number][] =>
       return [src, /^att[12]$/.test(src) ? amt * (p.att?.[src === 'att1' ? 0 : 1] ?? 0) : amt];
     });
 
-/** What reaches one of its inputs: the cables there that carry anything, or the wiring inside with no cable in. */
-function ptnInto(p: StoryParams, dst: string): string[] {
+/** What a definition sends one of its inputs by `routes`, which add to whatever else is there. */
+const ptnRouted = (p: StoryParams, dst: string): string[] =>
+  Object.entries(p.routes)
+    .filter(([k, amt]) => amt && k.endsWith(`>${dst}`))
+    .map(([k]) => k.slice(0, -dst.length - 1));
+
+/**
+ * What reaches one of its inputs: the cables there that carry anything, or the wiring inside with no cable in, and the
+ * routes.
+ */
+const ptnInto = (p: StoryParams, dst: string): string[] => [
+  ...ptnWired(p, dst),
+  ...ptnRouted(p, dst),
+];
+function ptnWired(p: StoryParams, dst: string): string[] {
   const cabled = ptnCables(p, dst);
   if (cabled.length) return cabled.filter(([, amt]) => amt).map(([src]) => src);
   // the one wire inside that the definition leaves to the engine is VCA 1 to the output
@@ -1673,6 +1686,8 @@ function ptnWalk(p: StoryParams, q: ProtonParams, sig: string, seen: Set<string>
       ...(q.cvMix > 0 ? inputs('ptnCvB') : []),
     ],
     lfoUni: () => ['lfo'],
+    lfoTri: () => ['lfo'],
+    lfoSq: () => ['lfo'],
     lfo2Uni: () => ['lfo2'],
   };
   (from[sig]?.() ?? []).forEach((x) => ptnWalk(p, q, x, seen));
@@ -1753,7 +1768,7 @@ function ptnUsed(p: StoryParams, q: ProtonParams): Set<string> {
   const on = ptnHeard(p, q);
   const dsts = new Set([
     ...Object.keys(p.normals ?? {}),
-    ...Object.keys(p.cables).map((k) => k.split('>')[1]),
+    ...Object.keys({ ...p.cables, ...p.routes }).map((k) => k.split('>')[1]),
   ]);
   for (let before = -1; before !== on.size;) {
     before = on.size;
@@ -1845,11 +1860,22 @@ function ptnShape(def: SynthDef, p: StoryParams, q: ProtonParams): string {
         ? `one source is in the oscillator mix: ${parts[0]}.`
         : `${count(src.length)} sources are added together in the oscillator mix: ${list(parts)}.`
     );
+  // a folder with a floor (the West Pest's) passes the plain wave there, and its knob is what is above it
+  const floor = q.fold.floor ?? 0;
+  const folded = (q.fold.folds - floor) / (1 - floor);
+  const movers = ptnRouted(p, 'ptnFolds');
+  const moved = ptnCables(p, 'ptnFolds').some(([, amt]) => amt)
+    ? ' and a cable moving it from there'
+    : movers.length
+      ? ` and ${list(movers.map((s) => named(def, s)))} moving it from there`
+      : '';
   if (on.has('ptnWf') && q.fold.mode !== 'bypass' && !ptnShut(p, q))
     bits.push(
-      q.fold.mode === 'am'
-        ? 'the wavefolder is on AM, which only sets how loud it lets them on.'
-        : `the wavefolder bends the peaks back on themselves${q.fold.mode === 'half' ? ' at half intensity' : ''}, with FOLDS at ${pct(q.fold.folds)}${ptnCables(p, 'ptnFolds').some(([, amt]) => amt) ? ' and a cable moving it from there' : ''}: the more folds, the more ripples in each cycle.`
+      floor && folded < 0.005 && !moved
+        ? 'the wavefolder is at its lowest, where a single wave passes as it is.'
+        : q.fold.mode === 'am'
+          ? 'the wavefolder is on AM, which only sets how loud it lets them on.'
+          : `the wavefolder bends the peaks back on themselves${q.fold.mode === 'half' ? ' at half intensity' : ''}, with ${def.destNames?.ptnFolds ?? 'FOLDS'} at ${pct(folded)}${moved}: the more folds, the more ripples in each cycle.`
     );
   if (on.has('noise'))
     bits.push(
@@ -1886,7 +1912,7 @@ function ptnFilter(def: SynthDef, p: StoryParams, q: ProtonParams): string {
   const heard = ptnFilters(on);
   const bits = heard.map((n) => {
     const f = q.vcf[n - 1];
-    const own = [`VCF ${n} is ${MODE_WORD[f.mode]} at ${hz(f.cutoff)}.`];
+    const own = [`${cap(named(def, `vcf${n}`))} is ${MODE_WORD[f.mode]} at ${hz(f.cutoff)}.`];
     if (f.res >= 0.98 && !f.soft)
       own.push('Its resonance is high enough to ring by itself, a tone of its own at the cutoff.');
     else if (f.res > 0.25)
@@ -1895,7 +1921,7 @@ function ptnFilter(def: SynthDef, p: StoryParams, q: ProtonParams): string {
       );
     if (f.env)
       own.push(
-        `${envName(def, 'env1')} moves its cutoff by ${Math.abs(f.env).toFixed(1)} octaves ${f.env > 0 ? 'up' : 'down'} on each note.`
+        `${cap(envName(def, 'env1'))} moves its cutoff by ${Math.abs(f.env).toFixed(1)} octaves ${f.env > 0 ? 'up' : 'down'} on each note.`
       );
     return own.join(' ');
   });
@@ -1920,8 +1946,9 @@ function ptnAmp(def: SynthDef, p: StoryParams, q: ProtonParams): string {
     );
   // the last VCA sets the height of the trace; one before it, only what goes on to the next part
   const ends = ptnInto(p, 'delayIn');
-  for (const { sig, name, input, cv, n } of PTN_VCAS) {
+  for (const { sig, input, cv, n } of PTN_VCAS) {
     if (!on.has(sig)) continue;
+    const name = named(def, sig);
     const bias = q.bias[n];
     const last = ends.includes(sig);
     const openers = bias < 1 ? ptnInto(p, cv) : [];
@@ -1985,9 +2012,9 @@ function ptnMove(def: SynthDef, p: StoryParams, q: ProtonParams): string {
   const on = ptnUsed(p, q);
   const moves = new Map<string, string[]>();
   const add = (src: string, what: string) => moves.set(src, [...(moves.get(src) ?? []), what]);
-  for (const [k, amt] of Object.entries(p.cables)) {
+  for (const [k, amt] of Object.entries({ ...p.cables, ...p.routes })) {
     const [src, dst] = k.split('>');
-    const what = PTN_MOVED[dst];
+    const what = def.destNames?.[dst] ?? PTN_MOVED[dst];
     if (what && amt && ptnInto(p, dst).includes(src) && ptnTakes(p, q, dst, on)) add(src, what);
   }
   for (const n of ptnFilters(on))
@@ -2003,7 +2030,7 @@ function ptnMove(def: SynthDef, p: StoryParams, q: ProtonParams): string {
     ['lfo2', p.lfo2?.rate],
   ];
   for (const [sig, rate] of lfos)
-    if (rate && (moves.has(sig) || moves.has(`${sig}Uni`)))
+    if (rate && ['', 'Uni', 'Tri', 'Sq'].some((form) => moves.has(sig + form)))
       bits.push(
         `${named(def, sig)} runs at ${rate.toFixed(2)} Hz, so one sweep takes about ${secs(1 / rate)}.`
       );

@@ -151,7 +151,7 @@
       "lfo": { "keySync": false, "mix": { "tri": 1 }, "rate": 0.20507734567036595 },
       "lfo2": { "mix": { "tri": 1 }, "rate": 2 },
       "noise": { "color": "white", "level": 0 },
-      "normals": { "sum1A": "lfo2Uni" },
+      "normals": { "amp": "env1", "sum1A": "lfo2Uni", "vcaIn": "vcf1" },
       "osc": [
         { "level": 0, "mix": { "saw": 1 }, "semi": 0 },
         { "level": 1, "mix": { "saw": 0.7 }, "pw": 0.5, "semi": 0 }
@@ -160,7 +160,7 @@
       "sh": { "glide": 0, "rate": 8 },
       "trig": { "drone": false, "repeat": false, "retrig": true },
       "tune": 0,
-      "vca": { "bias": 0, "envSrc": "env1" },
+      "vca": { "bias": 0, "envSrc": "none" },
       "volume": 0.5453391388693143
     },
     "osc.fine=-1": {
@@ -503,9 +503,9 @@
     "seq.gate_length=\"30ms\"": {},
     "seq.gate_length=\"70%\"": {},
     "seq.gate_length=\"90%\"": {},
-    "mt.mode=\"quantized\"": { "normals": { "sum1A": ["one", 0] } },
+    "mt.mode=\"quantized\"": { "normals": { "amp": "env1", "sum1A": ["one", 0], "vcaIn": "vcf1" } },
     "mt.mode=\"random\"": { "lfo2": { "mix": { "sh": 1 }, "rate": 8 } },
-    "mt.mode=\"decay\"": { "normals": { "sum1A": "env2" } },
+    "mt.mode=\"decay\"": { "normals": { "amp": "env1", "sum1A": "env2", "vcaIn": "vcf1" } },
     "mt.quantise=\"48\"": {},
     "mt.quantise=\"24\"": {},
     "mt.quantise=\"16\"": {},
@@ -555,13 +555,23 @@
     "patched:j.pitch": {},
     "patched:j.fm": {},
     "patched:j.width_mod": {},
-    "patched:j.filter_mod": {},
+    "patched:j.filter_mod": {
+      "normals": { "amp": "env1", "cutoff": ["env1", 0], "sum1A": "lfo2Uni", "vcaIn": "vcf1" }
+    },
     "patched:j.filter_in": {},
     "patched:j.midi_in": {},
     "patched:j.clock_in": {},
-    "patched:j.env_in": {},
+    "patched:j.env_in": {
+      "env1": {
+        "a": 0.001,
+        "d": 0.17888543819998318,
+        "free": true,
+        "r": 0.039117310741717135,
+        "s": 1
+      }
+    },
     "patched:j.vca_in": {},
-    "patched:j.vca_mod": { "vca": { "bias": 0, "envSrc": "none" } },
+    "patched:j.vca_mod": {},
     "patched:j.midi_out": {},
     "patched:j.clock_out": {},
     "patched:j.midi_pitch": {},
@@ -572,7 +582,16 @@
     "patched:j.filter_out": {},
     "patched:j.osc_out": {},
     "patched:j.lfo_out": {},
-    "patched:*": { "vca": { "bias": 0, "envSrc": "none" } },
+    "patched:*": {
+      "env1": {
+        "a": 0.001,
+        "d": 0.17888543819998318,
+        "free": true,
+        "r": 0.039117310741717135,
+        "s": 1
+      },
+      "normals": { "amp": "env1", "cutoff": ["env1", 0], "sum1A": "lfo2Uni", "vcaIn": "vcf1" }
+    },
     "patched:* osc.fine=-1": {
       "osc": [
         { "level": 0, "mix": { "saw": 1 }, "semi": 0 },
@@ -653,10 +672,18 @@
         "type": "svf"
       }
     },
-    "patched:* vcf.mod=2.5": {},
-    "patched:* vcf.mod=5": {},
-    "patched:* vcf.mod=7.5": {},
-    "patched:* vcf.mod=10": {},
+    "patched:* vcf.mod=2.5": {
+      "normals": { "amp": "env1", "cutoff": ["env1", 2.5], "sum1A": "lfo2Uni", "vcaIn": "vcf1" }
+    },
+    "patched:* vcf.mod=5": {
+      "normals": { "amp": "env1", "cutoff": ["env1", 5], "sum1A": "lfo2Uni", "vcaIn": "vcf1" }
+    },
+    "patched:* vcf.mod=7.5": {
+      "normals": { "amp": "env1", "cutoff": ["env1", 7.5], "sum1A": "lfo2Uni", "vcaIn": "vcf1" }
+    },
+    "patched:* vcf.mod=10": {
+      "normals": { "amp": "env1", "cutoff": ["env1", 10], "sum1A": "lfo2Uni", "vcaIn": "vcf1" }
+    },
     "patched:* vcf.resonance=2.5": {
       "filter": {
         "cutoff": 20000,
@@ -705,6 +732,7 @@
       "env1": {
         "a": 0.008408964152537146,
         "d": 0.17888543819998318,
+        "free": true,
         "r": 0.039117310741717135,
         "s": 1
       }
@@ -713,6 +741,7 @@
       "env1": {
         "a": 0.07071067811865475,
         "d": 0.17888543819998318,
+        "free": true,
         "r": 0.039117310741717135,
         "s": 1
       }
@@ -721,49 +750,106 @@
       "env1": {
         "a": 0.5946035575013606,
         "d": 0.17888543819998318,
+        "free": true,
         "r": 0.039117310741717135,
         "s": 1
       }
     },
     "patched:* env.attack=10": {
-      "env1": { "a": 5, "d": 0.17888543819998318, "r": 0.039117310741717135, "s": 1 }
+      "env1": { "a": 5, "d": 0.17888543819998318, "free": true, "r": 0.039117310741717135, "s": 1 }
     },
     "patched:* env.decay=0": {
-      "env1": { "a": 0.001, "d": 0.004, "r": 0.039117310741717135, "s": 1 }
+      "env1": { "a": 0.001, "d": 0.004, "free": true, "r": 0.039117310741717135, "s": 1 }
     },
     "patched:* env.decay=2.5": {
-      "env1": { "a": 0.001, "d": 0.02674961219905688, "r": 0.039117310741717135, "s": 1 }
+      "env1": {
+        "a": 0.001,
+        "d": 0.02674961219905688,
+        "free": true,
+        "r": 0.039117310741717135,
+        "s": 1
+      }
     },
     "patched:* env.decay=7.5": {
-      "env1": { "a": 0.001, "d": 1.1962790249769764, "r": 0.039117310741717135, "s": 1 }
+      "env1": {
+        "a": 0.001,
+        "d": 1.1962790249769764,
+        "free": true,
+        "r": 0.039117310741717135,
+        "s": 1
+      }
     },
-    "patched:* env.decay=10": { "env1": { "a": 0.001, "d": 8, "r": 0.039117310741717135, "s": 1 } },
+    "patched:* env.decay=10": {
+      "env1": { "a": 0.001, "d": 8, "free": true, "r": 0.039117310741717135, "s": 1 }
+    },
     "patched:* env.sustain=0": {
-      "env1": { "a": 0.001, "d": 0.17888543819998318, "r": 0.039117310741717135, "s": 0 }
+      "env1": {
+        "a": 0.001,
+        "d": 0.17888543819998318,
+        "free": true,
+        "r": 0.039117310741717135,
+        "s": 0
+      }
     },
     "patched:* env.sustain=2.5": {
-      "env1": { "a": 0.001, "d": 0.17888543819998318, "r": 0.039117310741717135, "s": 0.25 }
+      "env1": {
+        "a": 0.001,
+        "d": 0.17888543819998318,
+        "free": true,
+        "r": 0.039117310741717135,
+        "s": 0.25
+      }
     },
     "patched:* env.sustain=5": {
-      "env1": { "a": 0.001, "d": 0.17888543819998318, "r": 0.039117310741717135, "s": 0.5 }
+      "env1": {
+        "a": 0.001,
+        "d": 0.17888543819998318,
+        "free": true,
+        "r": 0.039117310741717135,
+        "s": 0.5
+      }
     },
     "patched:* env.sustain=7.5": {
-      "env1": { "a": 0.001, "d": 0.17888543819998318, "r": 0.039117310741717135, "s": 0.75 }
+      "env1": {
+        "a": 0.001,
+        "d": 0.17888543819998318,
+        "free": true,
+        "r": 0.039117310741717135,
+        "s": 0.75
+      }
     },
     "patched:* env.release=0": {
-      "env1": { "a": 0.001, "d": 0.17888543819998318, "r": 0.004, "s": 1 }
+      "env1": { "a": 0.001, "d": 0.17888543819998318, "free": true, "r": 0.004, "s": 1 }
     },
     "patched:* env.release=2.5": {
-      "env1": { "a": 0.001, "d": 0.17888543819998318, "r": 0.02674961219905688, "s": 1 }
+      "env1": {
+        "a": 0.001,
+        "d": 0.17888543819998318,
+        "free": true,
+        "r": 0.02674961219905688,
+        "s": 1
+      }
     },
     "patched:* env.release=5": {
-      "env1": { "a": 0.001, "d": 0.17888543819998318, "r": 0.17888543819998318, "s": 1 }
+      "env1": {
+        "a": 0.001,
+        "d": 0.17888543819998318,
+        "free": true,
+        "r": 0.17888543819998318,
+        "s": 1
+      }
     },
     "patched:* env.release=7.5": {
-      "env1": { "a": 0.001, "d": 0.17888543819998318, "r": 1.1962790249769764, "s": 1 }
+      "env1": {
+        "a": 0.001,
+        "d": 0.17888543819998318,
+        "free": true,
+        "r": 1.1962790249769764,
+        "s": 1
+      }
     },
     "patched:* env.release=10": {
-      "env1": { "a": 0.001, "d": 0.17888543819998318, "r": 8, "s": 1 }
+      "env1": { "a": 0.001, "d": 0.17888543819998318, "free": true, "r": 8, "s": 1 }
     },
     "patched:* vca.volume=0": { "volume": 0 },
     "patched:* vca.volume=2.5": { "volume": 0.09473228540689989 },
@@ -894,9 +980,13 @@
     "patched:* seq.gate_length=\"30ms\"": {},
     "patched:* seq.gate_length=\"70%\"": {},
     "patched:* seq.gate_length=\"90%\"": {},
-    "patched:* mt.mode=\"quantized\"": { "normals": { "sum1A": ["one", 0] } },
+    "patched:* mt.mode=\"quantized\"": {
+      "normals": { "amp": "env1", "cutoff": ["env1", 0], "sum1A": ["one", 0], "vcaIn": "vcf1" }
+    },
     "patched:* mt.mode=\"random\"": { "lfo2": { "mix": { "sh": 1 }, "rate": 8 } },
-    "patched:* mt.mode=\"decay\"": { "normals": { "sum1A": "env2" } },
+    "patched:* mt.mode=\"decay\"": {
+      "normals": { "amp": "env1", "cutoff": ["env1", 0], "sum1A": "env2", "vcaIn": "vcf1" }
+    },
     "patched:* mt.quantise=\"48\"": {},
     "patched:* mt.quantise=\"24\"": {},
     "patched:* mt.quantise=\"16\"": {},

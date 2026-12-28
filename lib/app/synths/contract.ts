@@ -2381,7 +2381,7 @@ export interface PolyParams {
   hold?: boolean;
   /**
    * The voices are there from the first settings, and one whose dest `gateIn` has a cable (or `multIn`, with `gate1`
-   * normalled to `mult`) keeps running with no key held. So a drone (`vca.bias`) sounds before the first key, and an LFO
+   * normalled to `mult`), or whose `amp` has one, keeps running with no key held. So a drone (`vca.bias`) sounds before the first key, and an LFO
    * firing the envelope goes on after the last (the Grandmother, Model 15 and SH-101). For a one-voice synth.
    */
   awake?: boolean;

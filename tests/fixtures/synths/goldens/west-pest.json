@@ -856,7 +856,9 @@
     "patched:j.clock_in": {},
     "patched:j.dyn_in": {},
     "patched:j.dyn_mod": {},
-    "patched:j.dyn_gate": {},
+    "patched:j.dyn_gate": {
+      "env1": { "a": 0.001, "d": 0.2197121086612236, "free": true, "r": 0.2197121086612236, "s": 1 }
+    },
     "patched:j.midi_out": {},
     "patched:j.clock_out": {},
     "patched:j.midi_pitch": {},
@@ -867,7 +869,9 @@
     "patched:j.osc_out": {},
     "patched:j.lfo_sqr": {},
     "patched:j.lfo_tri": {},
-    "patched:*": {},
+    "patched:*": {
+      "env1": { "a": 0.001, "d": 0.2197121086612236, "free": true, "r": 0.2197121086612236, "s": 1 }
+    },
     "patched:* osc.fine=-1": {
       "osc": [
         { "level": 0, "mix": { "saw": 1 }, "semi": 0 },
@@ -1332,26 +1336,52 @@
       }
     },
     "patched:* dyn.sustain=0": {
-      "env1": { "a": 0.001, "d": 0.2197121086612236, "r": 0.2197121086612236, "s": 0 }
+      "env1": { "a": 0.001, "d": 0.2197121086612236, "free": true, "r": 0.2197121086612236, "s": 0 }
     },
     "patched:* dyn.sustain=2.5": {
-      "env1": { "a": 0.001, "d": 0.2197121086612236, "r": 0.2197121086612236, "s": 0.25 }
+      "env1": {
+        "a": 0.001,
+        "d": 0.2197121086612236,
+        "free": true,
+        "r": 0.2197121086612236,
+        "s": 0.25
+      }
     },
     "patched:* dyn.sustain=5": {
-      "env1": { "a": 0.001, "d": 0.2197121086612236, "r": 0.2197121086612236, "s": 0.5 }
+      "env1": {
+        "a": 0.001,
+        "d": 0.2197121086612236,
+        "free": true,
+        "r": 0.2197121086612236,
+        "s": 0.5
+      }
     },
     "patched:* dyn.sustain=7.5": {
-      "env1": { "a": 0.001, "d": 0.2197121086612236, "r": 0.2197121086612236, "s": 0.75 }
+      "env1": {
+        "a": 0.001,
+        "d": 0.2197121086612236,
+        "free": true,
+        "r": 0.2197121086612236,
+        "s": 0.75
+      }
     },
-    "patched:* dyn.release=0": { "env1": { "a": 0.001, "d": 0.02, "r": 0.02, "s": 1 } },
+    "patched:* dyn.release=0": {
+      "env1": { "a": 0.001, "d": 0.02, "free": true, "r": 0.02, "s": 1 }
+    },
     "patched:* dyn.release=2.5": {
-      "env1": { "a": 0.001, "d": 0.08944271909999159, "r": 0.08944271909999159, "s": 1 }
+      "env1": {
+        "a": 0.001,
+        "d": 0.08944271909999159,
+        "free": true,
+        "r": 0.08944271909999159,
+        "s": 1
+      }
     },
-    "patched:* dyn.release=5": { "env1": { "a": 0.001, "d": 0.4, "r": 0.4, "s": 1 } },
+    "patched:* dyn.release=5": { "env1": { "a": 0.001, "d": 0.4, "free": true, "r": 0.4, "s": 1 } },
     "patched:* dyn.release=7.5": {
-      "env1": { "a": 0.001, "d": 1.788854381999832, "r": 1.788854381999832, "s": 1 }
+      "env1": { "a": 0.001, "d": 1.788854381999832, "free": true, "r": 1.788854381999832, "s": 1 }
     },
-    "patched:* dyn.release=10": { "env1": { "a": 0.001, "d": 8, "r": 8, "s": 1 } },
+    "patched:* dyn.release=10": { "env1": { "a": 0.001, "d": 8, "free": true, "r": 8, "s": 1 } },
     "patched:* dyn.release_mod=2.5": {},
     "patched:* dyn.release_mod=5": {},
     "patched:* dyn.release_mod=7.5": {},

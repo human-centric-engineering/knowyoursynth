@@ -4258,10 +4258,13 @@ function createVoice(
           P.proton &&
           (P.proton.bias[0] > 0 || P.proton.bias[1] > 0 || ptn.gain2() >= 1e-6 || ptn.busy())
         ) &&
-        // a cable in an `awake` synth's trigger input (or the mult its envelope is wired to) may start its envelope with no key
+        // a cable in an `awake` synth's trigger input (or the mult its envelope is wired to) may start its envelope with no
+        // key, and one at its VCA may open that
         !(
           P.poly?.awake &&
-          (cabled[DI.gateIn] || (cabled[DI.multIn] && P.normals?.gate1 === 'mult'))
+          (cabled[DI.gateIn] ||
+            cabled[DI.amp] ||
+            (cabled[DI.multIn] && P.normals?.gate1 === 'mult'))
         ) &&
         // a struck accent still falling would wait, and open the filter for the next note
         !(P.acid?.strike && accEnv > 1e-3) &&

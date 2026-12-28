@@ -489,7 +489,14 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
       envSrc: 'env1',
       kbd: 0,
     },
-    env1: { a: 0.001, d: fall, s: share(num(v, 'dyn.sustain')), r: fall },
+    env1: {
+      a: 0.001,
+      d: fall,
+      s: share(num(v, 'dyn.sustain')),
+      r: fall,
+      // a cable in dyn gate takes over from the keys, new notes included
+      ...(patched['j.dyn_gate'] ? { free: true } : {}),
+    },
     vca: { envSrc: 'none', bias: 0 },
     proton: {
       fold: { mode: 'full', folds: folds(num(v, 'fold.amount')), floor: FOLD_FLOOR, sym: 0 },

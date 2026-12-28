@@ -522,10 +522,14 @@ const areas: Area[] = [
 function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
   const shared = sharedEngine(v, ctx, 'east-beast', 'j.env_in');
   const patched = ctx.patched;
-  const routes: EngineRoute[] = [...shared.routes];
   const sweep = modOct(num(v, 'vcf.mod')) * ENV_V;
-  // the envelope at the filter, until a cable is in filter mod
-  if (sweep && !patched['j.filter_mod']) routes.push({ src: 'env1', dst: 'cutoff', amt: sweep });
+  // The envelope at the filter: a route, which the scope's words follow, until a cable is in filter mod. The normal
+  // then says what the cable took the place of, and is not heard.
+  const taken = patched['j.filter_mod'] === true;
+  const routes: EngineRoute[] = [
+    ...shared.routes,
+    ...(sweep && !taken ? [{ src: 'env1', dst: 'cutoff', amt: sweep }] : []),
+  ];
   const [first, vco] = shared.osc;
   const mode = v['vcf.mode'];
   return {
@@ -555,9 +559,17 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
       d: fallS(num(v, 'env.decay')),
       s: share(num(v, 'env.sustain')),
       r: fallS(num(v, 'env.release')),
+      // a cable in env in takes over from the keys, new notes included
+      ...(patched['j.env_in'] ? { free: true } : {}),
     },
-    // the envelope opens the VCA until a cable is in vca mod
-    vca: { envSrc: patched['j.vca_mod'] ? 'none' : 'env1', bias: 0 },
+    vca: { envSrc: 'none', bias: 0 },
+    // the wiring inside, each until a cable is in its jack
+    normals: {
+      ...shared.normals,
+      vcaIn: 'vcf1',
+      amp: 'env1',
+      ...(taken ? { cutoff: ['env1', sweep] } : {}),
+    },
     routes,
     volume: level10(num(v, 'vca.volume'), 1),
   };
