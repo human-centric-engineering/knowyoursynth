@@ -74,6 +74,14 @@ describe('East Beast oscillator', () => {
     expect(jack.amt({ ...def.init, 'osc.width': 0 }) * 5).toBeCloseTo(0, 10);
   });
 
+  it('keeps a cable in width mod off the pitched noise, whose colour is the key’s', () => {
+    const jack = def.jacks.find((j) => j.id === 'j.width_mod');
+    if (jack?.dir !== 'in' || typeof jack.amt !== 'function') throw new Error('no width mod');
+    const v = { ...def.init, 'osc.width': 10, 'osc.wave': 'pitched_noise' };
+    expect(jack.amt(v)).toBe(0);
+    expect(jack.check?.(v)).toContain('not heard');
+  });
+
   it('is moved by the LFO through fm, until a cable is in fm', () => {
     expect(run({ 'osc.fm': 10 }).routes).toEqual([{ src: 'lfoTri', dst: 'linFm2', amt: 1 }]);
     expect(run({ 'osc.fm': 10 }, patched('j.fm')).routes).toEqual([]);

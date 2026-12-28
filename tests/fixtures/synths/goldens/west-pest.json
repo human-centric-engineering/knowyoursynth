@@ -187,7 +187,7 @@
       },
       "routes": [],
       "sh": { "glide": 0, "rate": 8 },
-      "trig": { "drone": false, "repeat": false, "retrig": true },
+      "trig": { "drone": false, "gateDip": true, "repeat": false, "retrig": true },
       "tune": 0,
       "vca": { "bias": 0, "envSrc": "none" },
       "volume": 0.5453391388693143
@@ -415,12 +415,18 @@
         ]
       }
     },
-    "fold.mod=2.5": { "routes": [{ "amt": 0.125, "dst": "ptnFolds", "src": "lfoTri" }] },
-    "fold.mod=5": { "routes": [{ "amt": 0.25, "dst": "ptnFolds", "src": "lfoTri" }] },
-    "fold.mod=7.5": {
-      "routes": [{ "amt": 0.37500000000000006, "dst": "ptnFolds", "src": "lfoTri" }]
+    "fold.mod=2.5": {
+      "routes": [{ "amt": 0.10714285714285716, "dst": "ptnFolds", "src": "lfoTri" }]
     },
-    "fold.mod=10": { "routes": [{ "amt": 0.5, "dst": "ptnFolds", "src": "lfoTri" }] },
+    "fold.mod=5": {
+      "routes": [{ "amt": 0.21428571428571433, "dst": "ptnFolds", "src": "lfoTri" }]
+    },
+    "fold.mod=7.5": {
+      "routes": [{ "amt": 0.32142857142857145, "dst": "ptnFolds", "src": "lfoTri" }]
+    },
+    "fold.mod=10": {
+      "routes": [{ "amt": 0.42857142857142866, "dst": "ptnFolds", "src": "lfoTri" }]
+    },
     "dyn.resonance=2.5": {
       "filter": {
         "cutoff": 40,
@@ -745,7 +751,9 @@
       "lfo2": { "common": true, "mix": { "tri": 1 }, "rate": 2 },
       "poly": { "hold": true, "mono": true, "stack": 1, "voices": 1 }
     },
-    "ctrl.retrigger=false": { "trig": { "drone": false, "repeat": false, "retrig": false } },
+    "ctrl.retrigger=false": {
+      "trig": { "drone": false, "gateDip": false, "repeat": false, "retrig": false }
+    },
     "lfo.range=\"high\"": {
       "lfo": { "keySync": false, "mix": { "tri": 1 }, "rate": 18.205642030260805 }
     },
@@ -1448,7 +1456,7 @@
     "patched:* panel.blank_tap=true": {},
     "patched:* ctrl.hold=true": {},
     "patched:* ctrl.retrigger=false": {
-      "trig": { "drone": false, "repeat": false, "retrig": false }
+      "trig": { "drone": false, "gateDip": false, "repeat": false, "retrig": false }
     },
     "patched:* lfo.range=\"high\"": {
       "lfo": { "keySync": false, "mix": { "tri": 1 }, "rate": 18.205642030260805 }
@@ -1585,10 +1593,10 @@
     },
     "j.fold_mod": {
       "init": 0,
-      "fold.mod=2.5": 0.025,
-      "fold.mod=5": 0.05,
-      "fold.mod=7.5": 0.07500000000000001,
-      "fold.mod=10": 0.1
+      "fold.mod=2.5": 0.021428571428571432,
+      "fold.mod=5": 0.042857142857142864,
+      "fold.mod=7.5": 0.0642857142857143,
+      "fold.mod=10": 0.08571428571428573
     },
     "j.dyn_mod": {
       "init": 0,

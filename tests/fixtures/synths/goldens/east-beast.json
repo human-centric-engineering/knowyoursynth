@@ -158,7 +158,7 @@
       ],
       "routes": [],
       "sh": { "glide": 0, "rate": 8 },
-      "trig": { "drone": false, "repeat": false, "retrig": true },
+      "trig": { "drone": false, "gateDip": true, "repeat": false, "retrig": true },
       "tune": 0,
       "vca": { "bias": 0, "envSrc": "none" },
       "volume": 0.5453391388693143
@@ -466,7 +466,9 @@
       "lfo2": { "common": true, "mix": { "tri": 1 }, "rate": 2 },
       "poly": { "hold": true, "mono": true, "stack": 1, "voices": 1 }
     },
-    "ctrl.retrigger=false": { "trig": { "drone": false, "repeat": false, "retrig": false } },
+    "ctrl.retrigger=false": {
+      "trig": { "drone": false, "gateDip": false, "repeat": false, "retrig": false }
+    },
     "lfo.range=\"high\"": {
       "lfo": { "keySync": false, "mix": { "tri": 1 }, "rate": 18.205642030260805 }
     },
@@ -947,7 +949,7 @@
     "patched:* vcf.mode_random=true": {},
     "patched:* ctrl.hold=true": {},
     "patched:* ctrl.retrigger=false": {
-      "trig": { "drone": false, "repeat": false, "retrig": false }
+      "trig": { "drone": false, "gateDip": false, "repeat": false, "retrig": false }
     },
     "patched:* lfo.range=\"high\"": {
       "lfo": { "keySync": false, "mix": { "tri": 1 }, "rate": 18.205642030260805 }
@@ -1046,10 +1048,9 @@
       "osc.fm=10": null
     },
     "j.width_mod": {
-      "init": "osc wave has no pulse in it, so its width is not heard. Set it to Pulse.",
+      "init": "osc wave has no plain pulse in it, so its width is not heard. Set it to Pulse.",
       "osc.wave=\"pulse\"": "width is at 0, and with a cable here it is this input’s level. Turn it up.",
-      "osc.wave=\"combination\"": "width is at 0, and with a cable here it is this input’s level. Turn it up.",
-      "osc.wave=\"pitched_noise\"": "width is at 0, and with a cable here it is this input’s level. Turn it up."
+      "osc.wave=\"combination\"": "width is at 0, and with a cable here it is this input’s level. Turn it up."
     },
     "j.filter_mod": {
       "init": "filter mod is at 0, so nothing here moves the filter. Turn it up.",

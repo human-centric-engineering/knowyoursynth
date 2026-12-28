@@ -942,7 +942,13 @@ export function sharedEngine(
     },
     sh: { rate: clock, glide: 0 },
     glide: { time: glideS(num(v, 'osc.glide')), legato: false },
-    trig: { retrig: v['ctrl.retrigger'] === true, drone: false, repeat: false },
+    trig: {
+      retrig: v['ctrl.retrigger'] === true,
+      // a new gate for every note, at the MIDI gate jack as well
+      gateDip: v['ctrl.retrigger'] === true,
+      drone: false,
+      repeat: false,
+    },
     tune: bend,
     ...(bend ? { kbdBend: bend } : {}),
     ...(poly

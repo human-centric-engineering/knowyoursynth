@@ -101,6 +101,16 @@ describe('West Pest dynamics controller', () => {
     expect(rms(sound(PLUCK), SR * 0.9)).toBeLessThan(0.01);
   });
 
+  it('strikes joined notes again through MIDI gate, as through its own wiring', () => {
+    const cables = [{ from: 'j.midi_gate', to: 'j.dyn_gate' }];
+    const joined: Timed[] = [...HELD, [24000, { type: 'noteOn', n: 52, v: 0.8 }]];
+    const second = (set: ControlValues, by: typeof cables) =>
+      rms(sound({ 'dyn.sustain': 0, 'dyn.release': 3, ...set }, joined, by), 24000, 28800);
+    expect(second({}, cables)).toBeCloseTo(second({}, []), 1);
+    expect(second({}, cables)).toBeGreaterThan(0.05);
+    expect(second({ 'ctrl.retrigger': false }, cables)).toBeLessThan(0.005);
+  });
+
   it('gets darker as it gets quieter', () => {
     const out = sound(PLUCK);
     expect(bright(out, 0, 4800)).toBeGreaterThan(bright(out, 14400, 19200) * 2);
@@ -124,7 +134,7 @@ describe('West Pest LFO', () => {
   it('reaches fm, fold mod and dyn mod at once, a rising voltage lengthening the release', () => {
     expect(run(ALL).routes).toEqual([
       { src: 'lfoTri', dst: 'linFm2', amt: 1 },
-      { src: 'lfoTri', dst: 'ptnFolds', amt: 0.5 },
+      { src: 'lfoTri', dst: 'ptnFolds', amt: expect.closeTo(0.5 * (1 - FOLD_FLOOR), 10) },
       { src: 'lfoTri', dst: 'env1DecRate', amt: -2 },
     ]);
   });

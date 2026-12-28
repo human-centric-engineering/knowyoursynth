@@ -72,8 +72,8 @@ const DARK = '#1c1c1e';
 /** The folder's gain, as a share of its most, at which a full wave just reaches its rails and nothing folds. */
 export const FOLD_FLOOR = 1 / 7;
 export const folds = (v: number): number => FOLD_FLOOR + share(v) * (1 - FOLD_FLOOR);
-/** fold mod, share of the folder's travel a volt: the LFO's ±5 V covers all of it at full. */
-const foldPerVolt = (v: number): number => share(v) * 0.1;
+/** fold mod, the folder's gain a volt: the LFO's ±5 V covers all of fold's travel at full. */
+const foldPerVolt = (v: number): number => share(v) * 0.1 * (1 - FOLD_FLOOR);
 /** release: the app's range. */
 const releaseS = (v: number): number => expMap(share(v), 0.02, 8);
 /** release mod, octaves of time a volt. */
@@ -174,7 +174,7 @@ knob({
   y: Y(532),
   r: R,
   cap: LIME,
-  fmt: (v) => `±${(foldPerVolt(v) * 5 * 6).toFixed(1)} folds`,
+  fmt: (v) => `±${(share(v) * 3).toFixed(1)} folds`,
   help: 'How far the LFO moves the folding, or whatever is in the fold mod jack. The readout is the LFO’s reach either side of fold.',
 });
 name(973, 612, 'fold mod');

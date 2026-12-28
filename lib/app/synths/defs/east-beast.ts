@@ -353,10 +353,11 @@ const OWN: Record<string, JackSpec> = {
     label: 'width mod',
     name: 'width mod input',
     dest: 'pw2',
-    amt: (v) => -widthPerVolt(num(v, 'osc.width')),
+    // the engine's pitched noise would take this as a change of colour
+    amt: (v) => (v['osc.wave'] === 'pitched_noise' ? 0 : -widthPerVolt(num(v, 'osc.width'))),
     check: (v) =>
-      !['pulse', 'combination', 'pitched_noise'].includes(String(v['osc.wave']))
-        ? 'osc wave has no pulse in it, so its width is not heard. Set it to Pulse.'
+      !['pulse', 'combination'].includes(String(v['osc.wave']))
+        ? 'osc wave has no plain pulse in it, so its width is not heard. Set it to Pulse.'
         : num(v, 'osc.width') > 0
           ? null
           : 'width is at 0, and with a cable here it is this input’s level. Turn it up.',
