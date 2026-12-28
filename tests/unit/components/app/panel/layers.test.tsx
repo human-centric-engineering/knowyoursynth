@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 
 /**
- * The layers over the faceplate: the Areas view, the search spotlight, the
- * magnifier and the sound-map layers (dimming, sensitivity, "why is it dark?").
+ * The layers over the faceplate: the Areas view, the search spotlight
+ * and the sound-map layers (dimming, sensitivity, "why is it dark?").
  *
  * @see components/app/panel/layers.tsx
  */
@@ -16,7 +16,6 @@ import {
   DoorRings,
   HeatLayer,
   HeatRanks,
-  Lens,
   LessonAreaLayer,
   LessonBadges,
   OfferLayer,
@@ -31,7 +30,6 @@ import {
   focusStore,
   guideStore,
   highlightStore,
-  lensStore,
   lessonAreaStore,
   litStore,
   mapStore,
@@ -47,7 +45,6 @@ import type { ControlValues, PatchCable } from '@/lib/app/synths/contract';
 afterEach(() => {
   focusStore.set(null);
   findStore.set(null);
-  lensStore.set(null);
   highlightStore.set([]);
   mapStore.set(MAP_OFF);
   badgeStore.set([]);
@@ -161,17 +158,6 @@ describe('Locator', () => {
     act(() => findStore.set({ kind, id }));
     const ring = container.querySelector('.kys-pulse > circle');
     expect(Number(ring?.getAttribute('r'))).toBeCloseTo(r);
-  });
-});
-
-describe('Lens', () => {
-  it('draws a magnified copy of the panel at the pointer', () => {
-    const { container } = inSvg(<Lens view={def.view} zoom={2} source="kysPanelAll" />);
-    expect(container.querySelector('use')).toBeNull();
-    act(() => lensStore.set({ x: 100, y: 50 }));
-    expect(container.querySelector('use')?.getAttribute('transform')).toBe(
-      'translate(100 50) scale(2) translate(-100 -50)'
-    );
   });
 });
 

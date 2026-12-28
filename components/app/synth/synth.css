@@ -102,7 +102,7 @@ svg .kys-hit:focus-visible {
  *
  * No `transform`, `filter` or `backdrop-filter` on the player or anything that holds
  * the panel: either makes an element the containing block of its fixed
- * descendants, and the info cards and the magnifier are positioned `fixed`.
+ * descendants, and the info cards are positioned `fixed`.
  */
 
 .kys-player {

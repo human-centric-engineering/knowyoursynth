@@ -156,12 +156,6 @@ export interface GuideLight {
   spot: FindTarget | null;
 }
 
-/** A position in panel units. */
-export interface PanelPoint {
-  x: number;
-  y: number;
-}
-
 /** A sound-map verdict on a control or cable. */
 export type MapCellState = 'on' | 'zero' | 'dead';
 
@@ -214,7 +208,6 @@ export const laneStore = createStore<LaneFocus | null>(null); // the sequencer's
 /** What the tutor's open offer would change (`f-player-drawers`), ringed on the panel until it is applied or put away. */
 export const offerStore = createStore<OfferMark[]>([]);
 export const pendingStore = createStore<string | null>(null); // jack id of a cable the player has started but not yet plugged in
-export const lensStore = createStore<PanelPoint | null>(null); // { x, y } in panel units while the magnifier is over the faceplate
 export const findStore = createStore<FindTarget | null>(null); // { kind: 'control' | 'jack' | 'area', id } the search is pointing at
 /** What the tutor's walkthrough is lighting; `null` with none open. Only the walkthrough writes it. */
 export const guideStore = createStore<GuideLight | null>(null);

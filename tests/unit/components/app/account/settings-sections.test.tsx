@@ -2,7 +2,7 @@
 
 /**
  * The settings page's own parts (`f-account-look` t-472): the look, the MIDI keyboard, the list down the side, and the
- * ways to Sunrise's download and deletion. How hover help, the outline and the magnifier agree with the player is in
+ * ways to Sunrise's download and deletion. How hover help and the outline agree with the player is in
  * `synth-page-account.test.tsx`.
  *
  * @see components/app/account/settings-sections.tsx
@@ -224,7 +224,6 @@ it('has a help note on every setting, and says which stay in this browser', () =
     'Look',
     'Hover help',
     'Draw panels as an outline',
-    'Magnifier',
     'Less movement',
     'Play from the computer keyboard',
     'MIDI keyboard',
@@ -232,7 +231,7 @@ it('has a help note on every setting, and says which stay in this browser', () =
   ])
     expect(screen.getByRole('button', { name: `About ${name}` })).toBeInTheDocument();
   // All but hover help, less movement and the computer keyboard, which go with the account.
-  expect(screen.getAllByText('This browser only.')).toHaveLength(5);
+  expect(screen.getAllByText('This browser only.')).toHaveLength(4);
 });
 
 describe('Privacy and data', () => {

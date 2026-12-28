@@ -412,8 +412,8 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
     user: LOOK,
   },
   {
-    what: 'The magnifier and hover help',
-    names: ['Off', 'On', '2×', '3×', /^Magnifier/, 'Hover help'],
+    what: 'Hover help',
+    names: ['Off', 'On', 'Hover help'],
     user: LOOK,
   },
   {

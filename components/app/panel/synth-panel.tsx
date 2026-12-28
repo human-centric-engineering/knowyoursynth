@@ -48,7 +48,6 @@ import {
   DoorRings,
   HeatLayer,
   HeatRanks,
-  Lens,
   LaneLayer,
   OfferLayer,
   LessonBadges,
@@ -66,7 +65,6 @@ import {
   findStore,
   focusStore,
   guideStore,
-  lensStore,
   lessonCablesStore,
   mapStore,
   pendingStore,
@@ -78,8 +76,8 @@ import type { ControlValues, PatchCable, SynthDef, SynthPress } from '@/lib/app/
 import type { SynthDesign } from '@/lib/app/catalogue/designs';
 
 /**
- * The id of the group holding everything drawn on the faceplate. The magnifier redraws it (`Lens`), and a routing
- * block's card shows a crop of it (`RoutingCard`), both through `<use>`, so neither draws the panel a second time.
+ * The id of the group holding everything drawn on the faceplate. A routing block's card
+ * shows a crop of it (`RoutingCard`) through `<use>`, so the panel is not drawn a second time.
  */
 export const PANEL_ALL_ID = 'kysPanelAll';
 
@@ -127,8 +125,6 @@ export interface SynthPanelProps {
   english?: boolean;
   /** A click on bare panel brings that section closer (`section-zoom.ts`). */
   sectionZoom?: boolean;
-  /** Magnifier zoom; 0 for none. */
-  zoom?: number;
   areasOn?: boolean;
   dimOn?: boolean;
   /** Live signal's glow (`f-live-panel`), over the dimming or without it: what to light and the engine to listen to. Null = none. */
@@ -207,7 +203,6 @@ export function SynthPanel({
   cables,
   outline = false,
   english = false,
-  zoom = 0,
   sectionZoom = false,
   areasOn = false,
   dimOn = false,
@@ -365,10 +360,6 @@ export function SynthPanel({
     dragRef.current = null;
   }, [def]);
   useEffect(() => {
-    if (!zoom) lensStore.set(null);
-    return () => lensStore.set(null);
-  }, [zoom]);
-  useEffect(() => {
     pendingStore.set(pending);
     if (!pending) setMouse(null);
     return () => pendingStore.set(null);
@@ -518,11 +509,6 @@ export function SynthPanel({
 
   const onMove = (e: PointerEvent<SVGSVGElement>) => {
     if (pending) setMouse(toSvg(e));
-    // The lens follows the pointer, but holds still while a mouse button is down so it does not chase a knob drag.
-    if (zoom && (e.pointerType !== 'mouse' || !e.buttons)) {
-      const p = toSvg(e);
-      if (p) lensStore.set({ x: p.x, y: p.y });
-    }
   };
 
   const near = useSectionZoom(svgRef, def, whole, sectionZoom && !areasOn);
@@ -543,12 +529,11 @@ export function SynthPanel({
         className={cn('block h-auto w-full select-none', sectionZoom && 'kys-section-zoom')}
         role="group"
         aria-label={`${def.maker} ${def.name} front panel`}
-        onPointerMove={pending || zoom ? onMove : undefined}
+        onPointerMove={pending ? onMove : undefined}
         onPointerDown={() => findStore.set(null)}
         // Taking the mouse off the faceplate drops a cable that is being held. Mouse only: on a touch screen every
         // lifted finger counts as leaving, and that must not cancel tap-one-jack-then-the-other patching.
         onPointerLeave={(e) => {
-          lensStore.set(null);
           // The Whole panel button lies over the faceplate: going to it is not leaving.
           const to = e.relatedTarget;
           if (to instanceof Element && to.closest('.kys-whole-panel')) return;
@@ -803,7 +788,6 @@ export function SynthPanel({
         {dimOn && !areasOn && <DoorRings def={def} values={values} />}
         <Locator def={def} />
         {areasOn && <AreaLayer def={def} />}
-        {zoom > 0 && <Lens view={view} zoom={zoom} source={PANEL_ALL_ID} />}
       </svg>
     </>
   );

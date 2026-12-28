@@ -13,7 +13,7 @@
  * refits; nothing here sets the panel's size.
  *
  * No `transform`, `filter` or `backdrop-filter`, and no container queries, on
- * anything that holds the panel: its tooltips and lens are positioned `fixed`.
+ * anything that holds the panel: its tooltips are positioned `fixed`.
  */
 
 .kys-framed {

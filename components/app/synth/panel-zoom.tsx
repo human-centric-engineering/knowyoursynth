@@ -5,8 +5,7 @@
  *
  * The panel's SVG fills its frame, so zooming widens the frame inside the horizontal scroller around it. The panel is
  * laid out bigger, not magnified, so its controls keep working at every size, and dragging on bare panel scrolls it.
- * The magnifier lens (`Lens` in `components/app/panel/`) is a different thing and is kept: it enlarges what is under
- * the pointer without moving the page.
+ * Bringing one section closer (`section-zoom.ts` in `components/app/panel/`) is a different thing: the frame stays as it is.
  */
 
 import { useEffect, useId, useLayoutEffect, useRef } from 'react';

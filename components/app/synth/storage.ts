@@ -35,11 +35,6 @@ export const STORAGE_KEYS = {
   /** Info cards on hover. */
   tips: 'kys.tips',
   /**
-   * The magnifier over the panel: off (0), or how many times bigger. Not one of the account's settings: it is about this
-   * screen, so it is kept in this browser only (`f-account-look` t-472).
-   */
-  zoom: 'kys.zoom',
-  /**
    * How loud everything is, 0 to 100 (`volume.ts`). It is about this device, so it is kept in this browser only, never
    * stamped or kept in the account (`f-look-new-things` t-475).
    */
@@ -183,11 +178,6 @@ export const PanelViewSchema: z.ZodType<PanelView> = z.object({
   outline: z.boolean(),
   long: z.boolean(),
 });
-
-/** The magnifier's settings: off, twice the size, three times. */
-export type Zoom = 0 | 2 | 3;
-/** `STORAGE_KEYS.zoom`. */
-export const ZoomSchema: z.ZodType<Zoom> = z.union([z.literal(0), z.literal(2), z.literal(3)]);
 
 /** `STORAGE_KEYS.layouts`: Long / Full chosen (`true`) or not, for each kind of layout a synth can open in. */
 export const LayoutLongSchema = z.object({

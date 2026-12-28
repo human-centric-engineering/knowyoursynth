@@ -272,7 +272,6 @@ import {
   LayoutLongSchema,
   PanelViewSchema,
   STORAGE_KEYS,
-  ZoomSchema,
   fitPanel,
   followStored,
   useStoredPref,
@@ -284,7 +283,7 @@ import {
   useStoredSession,
   writeStored,
 } from '@/components/app/synth/storage';
-import type { Session, Zoom } from '@/components/app/synth/storage';
+import type { Session } from '@/components/app/synth/storage';
 import { usePlayed } from '@/components/app/synth/account-storage';
 import { lessMovement, scrollMotion } from '@/components/app/ui/less-movement';
 import { useAudible } from '@/components/app/synth/volume';
@@ -1064,8 +1063,6 @@ function Synth({
   const [octave, setOctave] = useState(0);
   const [hold, setHold] = useState(false);
   const [engineError, setEngineError] = useState('');
-  // The magnifier: 0 is off, else the enlargement. Kept in the browser, so Settings offers it as well (t-472).
-  const [zoom, setZoom] = useStoredPref<Zoom>(STORAGE_KEYS.zoom, ZoomSchema, 0);
   const [scale, setScale] = useState<PanelScale>(1); // the panel's size: 1 fits the page
   // The phone player or the full panel (`f-phone-player`): `null` until the window and the stored choice are read,
   // while both are in the page and CSS shows one. Hooks that watch the full panel's elements are told when it is put
@@ -4808,7 +4805,6 @@ function Synth({
                                   cables={sess.cables}
                                   outline={view.outline}
                                   english={english}
-                                  zoom={zoom}
                                   sectionZoom={!tourOn}
                                   areasOn={areasOn}
                                   dimOn={look === 'use'}
@@ -4871,8 +4867,6 @@ function Synth({
                               view={view}
                               onView={setView}
                               layout={ownLayout}
-                              zoom={zoom}
-                              onZoom={setZoom}
                               tipsOn={tipsOn}
                               onTips={setTipsOn}
                               language={synthDef.translation?.language}

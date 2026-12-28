@@ -1,6 +1,6 @@
 'use client';
 
-// Layers drawn over the faceplate: the Areas view, the search spotlight and the magnifier.
+// Layers drawn over the faceplate: the Areas view and the search spotlight.
 //
 // Transliterated from the prototype file `prototype/src/panel/layers.jsx` (decision D3): same layers, same order, same drawing.
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -12,7 +12,6 @@ import {
   guideStore,
   laneStore,
   offerStore,
-  lensStore,
   lessonAreaStore,
   litStore,
   mapStore,
@@ -409,46 +408,6 @@ export function Locator({ def }: { def: SynthDef }) {
       />
       <circle ref={ref} cx={p.x} cy={p.y} r={r} fill="none" />
       <MarkCircle cx={p.x} cy={p.y} r={r} w={5} />
-    </g>
-  );
-}
-
-/** Magnifier: a second, enlarged drawing of the faceplate, clipped to a circle centred on the pointer. */
-export function Lens({
-  view,
-  zoom,
-  source,
-}: {
-  view: SynthDef['view'];
-  zoom: number;
-  source: string;
-}) {
-  const p = useStore(lensStore);
-  if (!p) return null;
-  const R = view.w * 0.085;
-  return (
-    <g pointerEvents="none">
-      <clipPath id="kysLensClip">
-        <circle cx={p.x} cy={p.y} r={R} />
-      </clipPath>
-      <circle cx={p.x + 4} cy={p.y + 9} r={R + 4} fill="#000" opacity="0.45" />
-      <circle cx={p.x} cy={p.y} r={R} fill="#0a0b0e" />
-      <g clipPath="url(#kysLensClip)">
-        <use
-          href={`#${source}`}
-          transform={`translate(${p.x} ${p.y}) scale(${zoom}) translate(${-p.x} ${-p.y})`}
-        />
-      </g>
-      <circle cx={p.x} cy={p.y} r={R} fill="none" stroke="#f4f1e8" strokeWidth="5" />
-      <circle
-        cx={p.x}
-        cy={p.y}
-        r={R + 3.5}
-        fill="none"
-        stroke="#000"
-        strokeOpacity="0.6"
-        strokeWidth="2"
-      />
     </g>
   );
 }

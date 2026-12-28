@@ -24,7 +24,6 @@ import {
   MAP_OFF,
   findStore,
   focusStore,
-  lensStore,
   mapStore,
   pendingStore,
 } from '@/components/app/synth/stores';
@@ -60,7 +59,6 @@ beforeAll(() => {
 afterEach(() => {
   focusStore.set(null);
   findStore.set(null);
-  lensStore.set(null);
   mapStore.set(MAP_OFF);
 });
 
@@ -559,21 +557,6 @@ describe('controls', () => {
     const marked = render(<SynthPanel {...props({ target })} />).container;
     expect(plain.querySelectorAll(`path[fill="${MARK}"]`)).toHaveLength(0);
     expect(marked.querySelectorAll(`path[fill="${MARK}"]`)).toHaveLength(1);
-  });
-});
-
-describe('magnifier', () => {
-  it('follows the pointer while zoomed, holds still during a mouse drag, and goes when zoom is off', () => {
-    const { container, rerender } = render(<SynthPanel {...props({ zoom: 2 })} />);
-    const svg = container.querySelector('svg') as SVGSVGElement;
-    fireEvent.pointerMove(svg, { clientX: 400, clientY: 300, pointerType: 'mouse' });
-    expect(lensStore.get()).toEqual({ x: 400, y: 300 });
-    expect(container.querySelector('use[href="#kysPanelAll"]')).not.toBeNull();
-    fireEvent.pointerMove(svg, { clientX: 500, clientY: 300, pointerType: 'mouse', buttons: 1 });
-    expect(lensStore.get()).toEqual({ x: 400, y: 300 });
-
-    rerender(<SynthPanel {...props({ zoom: 0 })} />);
-    expect(lensStore.get()).toBeNull();
   });
 });
 
