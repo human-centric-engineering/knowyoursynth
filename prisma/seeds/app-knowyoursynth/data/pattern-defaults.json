@@ -1,6 +1,4 @@
 {
-  "task": "t-254",
-  "ruling": "Owner ruling, 2026-11-15: a sound whose ref names a song, artist or style, and that a researched pattern of that song, artist or style already names, plays that pattern as its default, without waiting for the owner’s listen. Owner ruling, 2026-11-21 (f-honest-attributions t-294): a default earned under that ruling stands when the sound’s credit later moves to a genre, because the pattern still credits its own work.",
   "defaults": [
     {
       "sound": "0-coast/zc-accent-seq",
@@ -5381,6 +5379,182 @@
     {
       "sound": "model-d/thin-plucked-keys",
       "pattern": "researched:model-d-livelier/thin-plucked-keys"
+    },
+    {
+      "sound": "tb-303/tb-lost-control",
+      "pattern": "researched:tb-303-songs/tb-lost-control"
+    },
+    {
+      "sound": "tb-303/tb-acid-over",
+      "pattern": "researched:tb-303-songs/tb-acid-over"
+    },
+    {
+      "sound": "tb-303/tb-this-is-acid",
+      "pattern": "researched:tb-303-songs/tb-this-is-acid"
+    },
+    {
+      "sound": "tb-303/tb-acieed",
+      "pattern": "researched:tb-303-songs/tb-acieed"
+    },
+    {
+      "sound": "tb-303/tb-spank-spank",
+      "pattern": "researched:tb-303-songs/tb-spank-spank"
+    },
+    {
+      "sound": "tb-303/tb-into-the-nature",
+      "pattern": "researched:tb-303-songs/tb-into-the-nature"
+    },
+    {
+      "sound": "tb-303/tb-sheet-one",
+      "pattern": "researched:tb-303-songs/tb-sheet-one"
+    },
+    {
+      "sound": "tb-303/tb-chemical-beats",
+      "pattern": "researched:tb-303-songs/tb-chemical-beats"
+    },
+    {
+      "sound": "tb-303/tb-dont-laugh",
+      "pattern": "researched:tb-303-songs/tb-dont-laugh"
+    },
+    {
+      "sound": "tb-303/tb-tin-man",
+      "pattern": "researched:tb-303-songs/tb-tin-man"
+    },
+    {
+      "sound": "tb-303/tb-paranoid-jack",
+      "pattern": "researched:tb-303-songs/tb-paranoid-jack"
+    },
+    {
+      "sound": "tb-303/tb-redruth",
+      "pattern": "researched:tb-303-songs/tb-redruth"
+    },
+    {
+      "sound": "tb-303/tb-goa-roller",
+      "pattern": "researched:tb-303-songs/tb-goa-roller"
+    },
+    {
+      "sound": "tb-303/tb-new-beat",
+      "pattern": "researched:tb-303-songs/tb-new-beat"
+    },
+    {
+      "sound": "tb-303/tb-acid-trance",
+      "pattern": "researched:tb-303-songs/tb-acid-trance"
+    },
+    {
+      "sound": "tb-303/tb-acid-thunder",
+      "pattern": "researched:tb-303-songs/tb-acid-thunder"
+    },
+    {
+      "sound": "tb-303/tb-ambient-acid-drift",
+      "pattern": "researched:tb-303-songs/tb-ambient-acid-drift"
+    },
+    {
+      "sound": "tb-303/tb-manchester-acid",
+      "pattern": "researched:tb-303-songs/tb-manchester-acid"
+    },
+    {
+      "sound": "tb-303/tb-dub-drift",
+      "pattern": "researched:tb-303-songs/tb-dub-drift"
+    },
+    {
+      "sound": "tb-303/tb-moondawn-pulse",
+      "pattern": "researched:tb-303-songs/tb-moondawn-pulse"
+    },
+    {
+      "sound": "tb-303/tb-minor-arp",
+      "pattern": "researched:tb-303-songs/tb-minor-arp"
+    },
+    {
+      "sound": "tb-303/tb-dub-techno-pulse",
+      "pattern": "researched:tb-303-songs/tb-dub-techno-pulse"
+    },
+    {
+      "sound": "tb-303/tb-hi-nrg",
+      "pattern": "researched:tb-303-songs/tb-hi-nrg"
+    },
+    {
+      "sound": "tb-303/tb-disco-octave",
+      "pattern": "researched:tb-303-songs/tb-disco-octave"
+    },
+    {
+      "sound": "tb-303/tb-trip-hop-walk",
+      "pattern": "researched:tb-303-songs/tb-trip-hop-walk"
+    },
+    {
+      "sound": "tb-303/tb-electro-funk",
+      "pattern": "researched:tb-303-songs/tb-electro-funk"
+    },
+    {
+      "sound": "tb-303/tb-trance-offbeat",
+      "pattern": "researched:tb-303-songs/tb-trance-offbeat"
+    },
+    {
+      "sound": "tb-303/tb-city-pop",
+      "pattern": "researched:tb-303-songs/tb-city-pop"
+    },
+    {
+      "sound": "tb-303/tb-microhouse",
+      "pattern": "researched:tb-303-songs/tb-microhouse"
+    },
+    {
+      "sound": "tb-303/tb-chicago-jack-bam",
+      "pattern": "researched:tb-303-songs/tb-chicago-jack-bam"
+    },
+    {
+      "sound": "tb-303/tb-deep-house-bass",
+      "pattern": "researched:tb-303-songs/tb-deep-house-bass"
+    },
+    {
+      "sound": "tb-303/tb-surf-bass",
+      "pattern": "researched:tb-303-songs/tb-surf-bass"
+    },
+    {
+      "sound": "tb-303/tb-boom-bap",
+      "pattern": "researched:tb-303-songs/tb-boom-bap"
+    },
+    {
+      "sound": "tb-303/tb-cumbia",
+      "pattern": "researched:tb-303-songs/tb-cumbia"
+    },
+    {
+      "sound": "tb-303/tb-washing-machine",
+      "pattern": "researched:tb-303-songs/tb-washing-machine"
+    },
+    {
+      "sound": "tb-303/tb-dissin",
+      "pattern": "researched:tb-303-songs/tb-dissin"
+    },
+    {
+      "sound": "tb-303/tb-hydraulix",
+      "pattern": "researched:tb-303-songs/tb-hydraulix"
+    },
+    {
+      "sound": "tb-303/tb-machines",
+      "pattern": "researched:tb-303-songs/tb-machines"
+    },
+    {
+      "sound": "tb-303/tb-dmx-electro-acid",
+      "pattern": "researched:tb-303-songs/tb-dmx-electro-acid"
+    },
+    {
+      "sound": "tb-303/tb-slow-chord-arp",
+      "pattern": "researched:tb-303-songs/tb-slow-chord-arp"
+    },
+    {
+      "sound": "tb-303/tb-psy-gallop",
+      "pattern": "researched:tb-303-songs/tb-psy-gallop"
+    },
+    {
+      "sound": "tb-303/tb-adonis-groove",
+      "pattern": "researched:tb-303-songs/tb-adonis-groove"
+    },
+    {
+      "sound": "tb-303/tb-log-drum",
+      "pattern": "researched:tb-303-songs/tb-log-drum"
+    },
+    {
+      "sound": "tb-303/tb-ambient-house-glow",
+      "pattern": "researched:tb-303-songs/tb-ambient-house-glow"
     }
   ],
   "notDefault": [
@@ -5795,11 +5969,6 @@
       "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
     },
     {
-      "sound": "tb-303/tb-sheet-one",
-      "pattern": "researched:plastikman/spastik-pings-low",
-      "reason": "It names Plastikman’s “Sheet One”; the pattern is “Spastik”, which is not on that album."
-    },
-    {
       "sound": "td-3/td-toccata-organ",
       "pattern": "researched:johann-sebastian-bach/toccata-opening",
       "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
@@ -5844,5 +6013,7 @@
       "pattern": "researched:leroy-anderson/plink-plank-plunk-line",
       "reason": "Its Model D original plays a song composed for it (t-304), which names the Model D’s sound only; this copy keeps its own riff, the first loop of that song."
     }
-  ]
+  ],
+  "task": "t-254",
+  "ruling": "Owner ruling, 2026-11-15: a sound whose ref names a song, artist or style, and that a researched pattern of that song, artist or style already names, plays that pattern as its default, without waiting for the owner’s listen. Owner ruling, 2026-11-21 (f-honest-attributions t-294): a default earned under that ruling stands when the sound’s credit later moves to a genre, because the pattern still credits its own work."
 }

@@ -33,6 +33,8 @@ const ALLOWED = (path: string) =>
   // Dev-only: writes the Model D's sounds played by their mod lanes, their batch and defaults into the seed data (t-301).
   path === 'scripts/app/sounds/model-d/write-lane-sounds.ts' ||
   path === 'scripts/app/sounds/model-d/write-livelier-songs.ts' ||
+  // Dev-only: writes a synth's songs for its own riffs, any synth's (t-486).
+  path === 'scripts/app/sounds/write-songs.ts' ||
   // Dev-only: writes each library listed in generated.ts from its specs, and converts one into specs once (t-347).
   path === 'scripts/app/sounds/write.ts' ||
   path === 'scripts/app/sounds/convert-synth.ts' ||
