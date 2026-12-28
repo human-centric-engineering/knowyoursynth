@@ -170,7 +170,7 @@ for values (`cont` → `min/max/def: number`, `enum` → `options/def`, `bool` �
 | `knob`     | cont, enum | `style` picks the cap; `scale` prints numbers or labels; enum options carry angle `a` |
 | `slide`    | enum, bool | 2–6 positions, order top→bottom / left→right; bool `true` is top/left unless `onAt`   |
 | `rocker`   | bool, enum | First option = left/top pressed; three options draw as one three-segment paddle       |
-| `button`   | bool, enum | bool toggles, enum cycles; light it with `lamp`, `capLamp`, or `led` decor            |
+| `button`   | bool, enum | bool toggles, enum cycles; `lamp`, `capLamp` or `led` decor lights it; `round` cap    |
 | `fader`    | cont       | (x, y) is mid-travel; max at top / right, or bottom with `maxAt`; `face: 'block'` cap |
 | `select`   | enum       | One backlit button per option, at its own x, y; `caption` prints on the cap           |
 | `menu`     | enum, cont | One row of a display page; pair with `lcd` decor and `show`                           |
@@ -338,6 +338,8 @@ no new names. Its own `ptn*` destinations have no built-in normals: a definition
 `filter`, `noise.level`, `ext.level` and `vca` do nothing to its sound; `proton.noise` and `proton.ext` go straight into
 both filters. `ptnMod1` / `ptnMod2` take a source at full scale, since `vcf[n].mod` is the depth and `link` is worked
 out in the core. `audio/proton-core.ts` lists what the spec leaves open and the app chose.
+`fold.floor` keeps FOLDS and its voltage from falling below a level, for a folder that passes the plain wave at zero
+rather than going silent: the West Pest's, which also uses VCF 1 and VCA 1 on one envelope as a low-pass gate.
 `matriarch` keeps the fixed voice's oscillators, noise, LFOs, `env1` / `env2` and utilities too, and puts after them a
 mixer whose channels drive, two 24 dB ladders (`mode`: high-pass into low-pass, a low-pass a side, or high-pass plus
 low-pass), two VCAs (`vca`: Envelope 2, one envelope a side, or a drone), two delays (`pingPong` crosses their feedback)
