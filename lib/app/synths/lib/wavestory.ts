@@ -1846,7 +1846,7 @@ function ptnShape(def: SynthDef, p: StoryParams, q: ProtonParams): string {
   const parts = src.map((s) => `${s.name} is ${list(s.words)}`);
   const cabled = PTN_AUDIO.flatMap(([dst, where]): [string[], string][] => {
     const from = ptnCables(p, dst).length && ptnTakes(p, q, dst, on) ? ptnInto(p, dst) : [];
-    return from.length ? [[from, where]] : [];
+    return from.length ? [[from, def.destNames?.[dst] ?? where]] : [];
   });
   const ringing = ptnFilters(on).filter((n) => q.vcf[n - 1].res >= 0.98 && !q.vcf[n - 1].soft);
   const rings = ringing.length
@@ -2014,7 +2014,9 @@ function ptnMove(def: SynthDef, p: StoryParams, q: ProtonParams): string {
   const add = (src: string, what: string) => moves.set(src, [...(moves.get(src) ?? []), what]);
   for (const [k, amt] of Object.entries({ ...p.cables, ...p.routes })) {
     const [src, dst] = k.split('>');
-    const what = def.destNames?.[dst] ?? PTN_MOVED[dst];
+    const what = PTN_AUDIO.some(([d]) => d === dst)
+      ? undefined
+      : (def.destNames?.[dst] ?? PTN_MOVED[dst]);
     if (what && amt && ptnInto(p, dst).includes(src) && ptnTakes(p, q, dst, on)) add(src, what);
   }
   for (const n of ptnFilters(on))

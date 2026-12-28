@@ -35,7 +35,7 @@
     },
     {
       "target": "mt.mode",
-      "text": "The multi-tool is four sources behind one jack: the mod wheel, an LFO in time with the clock, a random voltage or a decay on every note. It is wired to nothing, so it does nothing until you patch multi somewhere."
+      "text": "The multi-tool is four sources behind one jack: the mod wheel, an LFO at the clock’s speed, a random voltage or a decay on every note. It is wired to nothing, so it does nothing until you patch multi somewhere."
     },
     {
       "target": "j.multi",
@@ -67,7 +67,7 @@
       },
       {
         "title": "Where the app differs",
-        "text": "clock out runs all the time here, and stays high for half of each clock; on the hardware it is a 10 ms tick, sent only while the sequencer runs. MIDI pitch counts middle C as 0 V, so lower notes are negative, where the hardware sends 0 to 10 V. The readout on the pitch wheel says two semitones whatever pitch bend is set to."
+        "text": "clock out runs all the time here, and stays high for half of each clock; on the hardware it is a 10 ms tick, sent only while the sequencer runs. The multi-tool’s LFO and random voltage run at the clock’s speed but do not wait for the first note, so their steps can fall inside a note. MIDI pitch counts middle C as 0 V, so lower notes are negative, where the hardware sends 0 to 10 V. The readout on the pitch wheel says two semitones whatever pitch bend is set to."
       },
       {
         "title": "What the manual leaves open",

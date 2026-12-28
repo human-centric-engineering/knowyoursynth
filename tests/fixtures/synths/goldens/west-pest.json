@@ -738,6 +738,8 @@
       ]
     },
     "osc.wave_random=true": {},
+    "panel.blank_edit=true": {},
+    "panel.blank_tap=true": {},
     "ctrl.hold=true": {
       "lfo": { "common": true, "keySync": false, "mix": { "tri": 1 }, "rate": 0.20507734567036595 },
       "lfo2": { "common": true, "mix": { "tri": 1 }, "rate": 2 },
@@ -1442,6 +1444,8 @@
       ]
     },
     "patched:* osc.wave_random=true": {},
+    "patched:* panel.blank_edit=true": {},
+    "patched:* panel.blank_tap=true": {},
     "patched:* ctrl.hold=true": {},
     "patched:* ctrl.retrigger=false": {
       "trig": { "drone": false, "repeat": false, "retrig": false }

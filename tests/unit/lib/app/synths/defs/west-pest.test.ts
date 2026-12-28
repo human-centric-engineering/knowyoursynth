@@ -10,6 +10,7 @@ import type { ControlValues, EngineContext } from '@/lib/app/synths/contract';
 import eastBeast from '@/lib/app/synths/defs/east-beast';
 import def, { FOLD_FLOOR } from '@/lib/app/synths/defs/west-pest';
 import { explainCable } from '@/lib/app/synths/lib/explain';
+import { isShown } from '@/lib/app/synths/lib/patch';
 import { engineOf } from '@/lib/app/synths/lib/predict';
 import { waveStory } from '@/lib/app/synths/lib/wavestory';
 import { render, rms, type Timed } from '@/tests/unit/lib/app/synths/audio/render';
@@ -174,6 +175,14 @@ describe('West Pest in words', () => {
       expect(told({ 'fold.amount': 4, 'fold.mod': 5 }, id)).not.toMatch(/VCF|VCA|FOLDS/);
   });
 
+  it('tells a sound cable as a feed, by the panel’s names, and not as movement', () => {
+    const { stages } = waveStory(def, def.init, [{ from: 'j.osc_out', to: 'j.dyn_in' }], 0);
+    const text = (id: string) => stages.find((x) => x.id === id)?.text ?? '';
+    expect(text('shape')).toContain('feeds the oscillator into the dynamics controller’s input');
+    expect(text('move')).toContain('Nothing is modulating');
+    expect(stages.map((x) => x.text).join(' ')).not.toMatch(/VCF|VCA|FOLDS/);
+  });
+
   it('names the multi-tool’s random voltage in a cable’s words', () => {
     const [from, to] = ['j.multi', 'j.dyn_mod'];
     const set = { ...def.init, 'mt.mode': 'random', 'dyn.release_mod': 5 };
@@ -187,6 +196,18 @@ describe('West Pest panel', () => {
       d.controls.filter((c) => c.type === 'button' && c.id !== 'vcf.mode').map((c) => [c.x, c.y]);
     for (const at of where(def)) expect(where(eastBeast)).toContainEqual(at);
     expect(def.jacks.map((j) => [j.x, j.y])).toEqual(eastBeast.jacks.map((j) => [j.x, j.y]));
+  });
+
+  it('draws all thirteen buttons whichever of Edit and Tap Clock is lit', () => {
+    const xs = new Set(def.controls.filter((c) => c.show).map((c) => `${c.x},${c.y}`));
+    expect(xs.size).toBe(13);
+    for (const edit of [true, false])
+      for (const tap of [true, false]) {
+        const values = { ...def.init, 'panel.edit': edit, 'panel.tap': tap };
+        const shown = def.controls.filter((c) => c.show && isShown(c, values));
+        expect(new Set(shown.map((c) => `${c.x},${c.y}`)).size, `${edit} ${tap}`).toBe(13);
+        expect(shown).toHaveLength(13);
+      }
   });
 
   it('draws sync, which the manual never describes, and leaves it unwired', () => {

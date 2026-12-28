@@ -269,7 +269,7 @@
       "tags": ["seq", "arp", "patched"],
       "level": 3,
       "blurb": "A clockwork arpeggio with a human touch: some notes ring, some barely speak.",
-      "how": "The arpeggiator is exact, which can sound flat. The multi-tool picks a new random voltage on each clock, and dyn mod uses it to stretch the release, so the timing stays strict while the length and brightness of each note is left to chance.",
+      "how": "The arpeggiator is exact, which can sound flat. The multi-tool picks new random voltages as fast as the clock, and dyn mod uses it to stretch the release, so the timing stays strict while the length and brightness of each note is left to chance.",
       "phrase": {
         "bpm": 108,
         "loop": true,
@@ -544,7 +544,7 @@
       "tags": ["perc", "noise", "patched"],
       "level": 2,
       "blurb": "A soft shaker where every stroke is a slightly different grain.",
-      "how": "Noise through a low-pass gate is softer than through an envelope alone, because the top end closes first, as it does with a real shaker. A new random voltage on each clock moves the folder, so the strokes are never quite alike.",
+      "how": "Noise through a low-pass gate is softer than through an envelope alone, because the top end closes first, as it does with a real shaker. Random voltages, as fast as the clock, move the folder, so the strokes are never quite alike.",
       "phrase": {
         "bpm": 116,
         "loop": true,

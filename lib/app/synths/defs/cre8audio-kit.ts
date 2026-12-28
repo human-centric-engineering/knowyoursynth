@@ -388,6 +388,16 @@ export function addButtons(p: Panel, variant: Variant): void {
       help: `Picks a filter type at random for each note. ${HERE}: filter type stays where you set it.`,
     });
   }
+  // the West Pest has no filter type, so its button has only its note
+  else
+    for (const set of ['edit', 'tap'] as const)
+      on(1, set, {
+        id: `panel.blank_${set}`,
+        ...off,
+        label: 'C♯',
+        name: `C♯ button (nothing under ${set === 'edit' ? 'Edit' : 'Tap Clock'})`,
+        help: 'Nothing is printed under this button, so it does nothing with Edit or Tap Clock lit. With neither lit it is a C♯.',
+      });
   // ── D: hold and retrigger ──
   on(2, 'edit', {
     id: 'ctrl.hold',
@@ -571,7 +581,7 @@ export function addButtons(p: Panel, variant: Variant): void {
       ['decay', 'Decay'],
     ]),
     label: 'multi function',
-    help: 'What the multi jack sends, 0 to 5 V: the mod wheel’s voltage, a triangle LFO in time with the clock, a new random voltage in time with the clock, or a decay on every note. It is wired to nothing inside, so it is heard only by a cable.',
+    help: 'What the multi jack sends, 0 to 5 V: the mod wheel’s voltage, a triangle LFO at the clock’s speed, a new random voltage at the clock’s speed, or a decay on every note. It is wired to nothing inside, so it is heard only by a cable.',
   });
   const control = (
     id: string,
