@@ -5448,3 +5448,26 @@ a.kys-link-shot:hover .kys-link-title {
   border-color: var(--kys-line);
   color: var(--kys-text);
 }
+
+/* Back from a section brought closer (`section-zoom.ts`), on the panel's own corner. */
+.kys-whole-panel {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid #ffffff40;
+  border-radius: 6px;
+  background: #101114e6;
+  color: #f4f1e8;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.kys-whole-panel kbd {
+  font-size: 11px;
+  opacity: 0.7;
+}

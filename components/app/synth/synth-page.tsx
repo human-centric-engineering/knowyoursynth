@@ -4788,6 +4788,7 @@ function Synth({
                                   outline={view.outline}
                                   english={english}
                                   zoom={zoom}
+                                  sectionZoom
                                   areasOn={areasOn}
                                   dimOn={look === 'use'}
                                   liveGlow={liveGlow}
