@@ -95,7 +95,18 @@
           "try": "Switch to square",
           "hear": "A hollower, rounder line with the same squelch."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.18,
+          "tone": 0.669
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.3,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "tb-round-bass",
@@ -245,7 +256,18 @@
           "try": "Drop to 2",
           "hear": "The line becomes tight and stabbing, and the slides stand out more."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.22,
+          "tone": 0.694
+        },
+        "delay": {
+          "time": 0.296,
+          "feedback": 0.32,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "tb-dark-rumble",
@@ -323,7 +345,17 @@
           "try": "Raise to 6",
           "hear": "Every note opens and the accents stop standing out."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.25,
+          "tone": 0.438
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "tb-jack-house",
@@ -402,7 +434,17 @@
           "try": "Drop to 1",
           "hear": "The tied notes no longer sweep; they click open and stay dark."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.15,
+          "tone": 0.656
+        },
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "tb-rising-acid",
@@ -511,7 +553,22 @@
           "try": "Raise to 6",
           "hear": "The notes smear together into one rolling squelch."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.717
+        },
+        "delay": {
+          "time": 0.312,
+          "feedback": 0.38,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "tb-dotted-phase",
@@ -590,7 +647,18 @@
           "try": "Raise to 7",
           "hear": "Every note opens, so the accents no longer stand out and the cross-rhythm blurs."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.301,
+          "feedback": 0.42,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "tb-funk-stab",
@@ -761,7 +829,18 @@
           "try": "Turn up to 7",
           "hear": "The hollow, reedy character of the square wave comes through clearly."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.202,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "tb-raga-line",
@@ -856,7 +935,18 @@
           "try": "Set to −5",
           "hear": "The whole melody moves down a fourth, to G."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.326,
+          "feedback": 0.28,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "tb-dub-drift",
@@ -936,7 +1026,18 @@
           "try": "Raise to 5",
           "hear": "The notes stay bright all the way through and the space between them fills up."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.462,
+          "feedback": 0.55,
+          "mix": 0.32
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "tb-blip",
@@ -1012,7 +1113,18 @@
           "try": "Raise to 5",
           "hear": "The blips become longer plucks with a \"wah\"."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.5,
+          "mix": 0.34
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "tb-slow-chord-arp",
@@ -1095,7 +1207,22 @@
           "try": "Switch to square",
           "hear": "A hollower, rounder arpeggio, closer to a soft organ."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.45,
+          "mix": 0.28
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "tb-pad-pulse",
@@ -1176,7 +1303,17 @@
           "try": "Set to 2",
           "hear": "The whole line moves up a tone, from D to E, to fit a different key."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.5
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "tb-chill-glide",
@@ -1256,7 +1393,22 @@
           "try": "Drop to 3",
           "hear": "Each phrase goes dark soon after it starts."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.4,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "tb-minor-arp",
@@ -1354,7 +1506,22 @@
           "try": "Switch to square",
           "hear": "A hollower, quieter sequence."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.451,
+          "feedback": 0.42,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "tb-a3-shuffle",
@@ -1714,7 +1881,18 @@
           "try": "Switch to square",
           "hear": "A rounder line, closer to a blues bass."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.25,
+          "tone": 0.614
+        },
+        "delay": {
+          "time": 0.42,
+          "feedback": 0.25,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "tb-lost-control",
@@ -1788,7 +1966,18 @@
           "try": "Raise to 5",
           "hear": "The line comes out of the dark and starts to sound like a later acid record."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.628
+        },
+        "delay": {
+          "time": 0.22,
+          "feedback": 0.35,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "tb-washing-machine",
@@ -1872,7 +2061,18 @@
           "try": "Drop to 2",
           "hear": "The pattern flattens into an even run of notes."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.3,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "tb-spank-spank",
@@ -1951,7 +2151,17 @@
           "try": "Drop to 3",
           "hear": "The jumps lose their yelp and the line sounds polite."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.28,
+          "tone": 0.643
+        },
+        "reverb": {
+          "size": 0.045,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "tb-acid-over",
@@ -2021,7 +2231,18 @@
           "try": "Drop to 2",
           "hear": "The cheerful bounce turns dark and moody."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "tb-this-is-acid",
@@ -2101,7 +2322,18 @@
           "try": "Drop to 4",
           "hear": "The accents get louder but stop squealing."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.598
+        },
+        "delay": {
+          "time": 0.206,
+          "feedback": 0.28,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "tb-dissin",
@@ -2177,7 +2409,18 @@
           "try": "Raise to 10",
           "hear": "The snaps become shrieks."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.24,
+          "tone": 0.643
+        },
+        "delay": {
+          "time": 0.336,
+          "feedback": 0.28,
+          "mix": 0.15
+        }
+      }
     },
     {
       "id": "tb-machines",
@@ -2263,7 +2506,18 @@
           "try": "Switch to Sawtooth",
           "hear": "Warmer and buzzier, less mechanical."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.079,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "tb-acieed",
@@ -2341,7 +2595,18 @@
           "try": "Raise to 8",
           "hear": "Every note squelches, not just the accents."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.18,
+          "tone": 0.694
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.3,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "tb-acid-eiffel",
@@ -2417,7 +2682,18 @@
           "try": "Raise to 9",
           "hear": "The glassy edge turns into a whistle."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.326,
+          "feedback": 0.45,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "tb-into-the-nature",
@@ -2501,7 +2777,22 @@
           "try": "Raise to 7",
           "hear": "The runs smear into one long squeal."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.22,
+          "tone": 0.656
+        },
+        "delay": {
+          "time": 0.296,
+          "feedback": 0.35,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "tb-sheet-one",
@@ -2569,7 +2860,18 @@
           "try": "Raise to 4",
           "hear": "The pings lose their rubbery depth."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.48,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "tb-revolution-909",
@@ -2636,7 +2938,18 @@
           "try": "Drop to 2",
           "hear": "It sinks under the kick like a filtered loop."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.24,
+          "tone": 0.669
+        },
+        "delay": {
+          "time": 0.196,
+          "feedback": 0.28,
+          "mix": 0.15
+        }
+      }
     },
     {
       "id": "tb-needs-a-303",
@@ -2703,7 +3016,18 @@
           "try": "Drop to 3",
           "hear": "The hook goes politely quiet."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.717
+        },
+        "delay": {
+          "time": 0.326,
+          "feedback": 0.32,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "tb-chemical-beats",
@@ -2770,7 +3094,17 @@
           "try": "Drop to 2",
           "hear": "Tighter, punchier, more techno than big beat."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.32,
+          "tone": 0.669
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "tb-analord",
@@ -2847,7 +3181,22 @@
           "try": "Set to 0",
           "hear": "Back in tune, and the line sounds more ordinary."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.25
+        },
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "tb-dont-laugh",
@@ -2925,7 +3274,18 @@
           "try": "Raise to 6",
           "hear": "Brighter and more frantic."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.26,
+          "tone": 0.682
+        },
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.3,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "tb-tin-man",
@@ -2995,7 +3355,18 @@
           "try": "Raise to 6",
           "hear": "It starts to squelch and the sadness gives way to acid."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.4,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "tb-paranoid-jack",
@@ -3061,7 +3432,18 @@
           "try": "Drop to 5",
           "hear": "Cleaner and less raw."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.628
+        },
+        "delay": {
+          "time": 0.126,
+          "feedback": 0.4,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "tb-ceephax",
@@ -3139,7 +3521,22 @@
           "try": "Switch to Square",
           "hear": "More like an old games console."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.739
+        },
+        "delay": {
+          "time": 0.286,
+          "feedback": 0.32,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "tb-redruth",
@@ -3202,7 +3599,18 @@
           "try": "Raise to 7",
           "hear": "Lazier and more smeared."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.349,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "tb-raga-bhupali",
@@ -3273,7 +3681,18 @@
           "try": "Raise to 9",
           "hear": "More nasal and squelchy, more acid."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.2,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "tb-goa-roller",
@@ -3351,7 +3770,22 @@
           "try": "Drop to 3",
           "hear": "Smoother, more like a trance pluck."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.739
+        },
+        "delay": {
+          "time": 0.274,
+          "feedback": 0.4,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "tb-acid-jungle",
@@ -3418,7 +3852,18 @@
           "try": "Raise to 5",
           "hear": "The notes blur together at this speed."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.669
+        },
+        "delay": {
+          "time": 0.234,
+          "feedback": 0.35,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "tb-new-beat",
@@ -3484,7 +3929,17 @@
           "try": "Raise to 4",
           "hear": "Less sleaze, more bite."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.22,
+          "tone": 0.565
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "tb-berlin-sequence",
@@ -3560,7 +4015,18 @@
           "try": "Drop to 2",
           "hear": "Each note becomes a dry blip and the dreaminess goes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.48,
+          "mix": 0.3
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "tb-moondawn-pulse",
@@ -3640,7 +4106,18 @@
           "try": "Raise to 8",
           "hear": "A little ring creeps in, more like a 303 than a modular."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.323,
+          "feedback": 0.45,
+          "mix": 0.28
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "tb-glass-arpeggio",
@@ -3720,7 +4197,17 @@
           "try": "Switch to Square",
           "hear": "Softer and more like a reed organ."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "tb-pulse-ensemble",
@@ -3807,7 +4294,17 @@
           "try": "Raise to 9",
           "hear": "The accents stab out and the shimmer becomes acid."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "tb-cello-prelude",
@@ -3926,7 +4423,13 @@
           "try": "Drop to 2",
           "hear": "It turns into a harpsichord-like pluck."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "tb-canon-bass",
@@ -4077,7 +4580,13 @@
           "try": "Raise to 7",
           "hear": "Brighter, more like a clarinet."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "tb-greensleeves",
@@ -4141,7 +4650,18 @@
           "try": "Switch to Square",
           "hear": "Hollower, more like a recorder."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.22,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "tb-music-box",
@@ -4219,7 +4739,18 @@
           "try": "Raise to 8",
           "hear": "Each note rings on, more like a vibraphone."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "tb-rain-on-glass",
@@ -4278,7 +4809,18 @@
           "try": "Raise to 5",
           "hear": "The drops turn into bright pings."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.386,
+          "feedback": 0.5,
+          "mix": 0.32
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "tb-ambient-house-glow",
@@ -4336,7 +4878,22 @@
           "try": "Raise to 9",
           "hear": "A singing whistle rides the slides."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.42,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "tb-balearic-bass",
@@ -4395,7 +4952,17 @@
           "try": "Switch to Sawtooth",
           "hear": "A brighter, buzzier bass."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "tb-lofi-bass",
@@ -4504,7 +5071,18 @@
           "try": "Raise to 4",
           "hear": "The haze lifts and you hear the notes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.336,
+          "feedback": 0.55,
+          "mix": 0.36
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "tb-hazy-melody",
@@ -4571,7 +5149,22 @@
           "try": "Set to 0",
           "hear": "In tune, and the nostalgia goes."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.6
+        },
+        "delay": {
+          "time": 0.378,
+          "feedback": 0.42,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "tb-sunrise-arp",
@@ -4681,7 +5274,22 @@
           "try": "Raise to 8",
           "hear": "A glassier shimmer."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.42,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "tb-chip-arp",
@@ -4793,7 +5401,14 @@
           "try": "Drop to 4",
           "hear": "Softer, like a console heard from the next room."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.263,
+          "feedback": 0.3,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "tb-irish-jig",
@@ -4885,7 +5500,13 @@
           "try": "Raise to 9",
           "hear": "The lilt becomes a stomp."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "tb-carpenter-five",
@@ -4971,7 +5592,22 @@
           "try": "Switch to Sawtooth",
           "hear": "Harsher and more menacing."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.183,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "tb-computer-world",
@@ -5035,7 +5671,18 @@
           "try": "Raise to 8",
           "hear": "A squelchier, more acid sequence."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.28,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "tb-feel-love-bass",
@@ -5113,7 +5760,18 @@
           "try": "Raise to 5",
           "hear": "Smoother, less driving."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.071,
+          "feedback": 0.25,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "tb-italo-octaves",
@@ -5191,7 +5849,18 @@
           "try": "Switch to Sawtooth",
           "hear": "Fatter and more like Moroder."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.5
+        },
+        "delay": {
+          "time": 0.349,
+          "feedback": 0.25,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "tb-water-ripple",
@@ -5249,7 +5918,18 @@
           "try": "Drop to 5",
           "hear": "The water dries up into a plain bass."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.624,
+          "feedback": 0.5,
+          "mix": 0.3
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "tb-trip-hop-walk",
@@ -5309,7 +5989,17 @@
           "try": "Raise to 8",
           "hear": "A sinister whistle creeps in."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.18,
+          "tone": 0.507
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "tb-deep-house-bass",
@@ -5565,7 +6255,17 @@
           "try": "Raise to 8",
           "hear": "A rubbery funk “bow”."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "tb-afrobeat",
@@ -5954,7 +6654,22 @@
           "try": "Switch to Square",
           "hear": "Hollower, less like a bass guitar."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.5
+        },
+        "delay": {
+          "time": 0.19,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "tb-synth-pop-pulse",
@@ -6032,7 +6747,17 @@
           "try": "Raise to 8",
           "hear": "More bubble, closer to acid."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.45
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "tb-hi-nrg",
@@ -6100,7 +6825,18 @@
           "try": "Raise to 4",
           "hear": "Fatter, less galloping."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.187,
+          "feedback": 0.2,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "tb-ebm-drive",
@@ -6178,7 +6914,17 @@
           "try": "Switch to Sawtooth",
           "hear": "Even harsher."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.32,
+          "tone": 0.598
+        },
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "tb-electro-funk",
@@ -6239,7 +6985,13 @@
           "try": "Raise to 8",
           "hear": "The bow turns into an acid squelch."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.159,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "tb-miami-bass",
@@ -6616,7 +7368,13 @@
           "try": "Raise to 7",
           "hear": "A wetter, reverb-tank twang."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "tb-motorik",
@@ -6694,7 +7452,18 @@
           "try": "Raise to 6",
           "hear": "Brighter, more like a buzzing guitar."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.152,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "tb-synthwave-pulse",
@@ -6772,7 +7541,22 @@
           "try": "Raise to 4",
           "hear": "Softer and more like a pad pulse."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.55
+        },
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "tb-trance-offbeat",
@@ -6834,7 +7618,17 @@
           "try": "Raise to 7",
           "hear": "A squelchier, acid-trance bass."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "tb-psy-gallop",
@@ -6965,7 +7759,18 @@
           "try": "Raise to 9",
           "hear": "A sonar ping rides each note."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "tb-house-organ-bass",
@@ -7023,7 +7828,17 @@
           "try": "Drop to 3",
           "hear": "Rounder, more like a sub stab."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.537,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "tb-laser-zap",
@@ -7082,7 +7897,18 @@
           "try": "Raise to 6",
           "hear": "The zaps slow into whistling bombs."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.5,
+          "mix": 0.32
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "tb-droid-chatter",
@@ -7152,7 +7978,18 @@
           "try": "Switch to Square",
           "hear": "A buzzier, more electronic droid."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.069,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "tb-klaxon",
@@ -7202,7 +8039,17 @@
           "try": "Switch to Square",
           "hear": "More like an old electronic buzzer."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.598
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "tb-kick",
@@ -7315,7 +8162,13 @@
           "try": "Drop to 3",
           "hear": "The toms lose their tune and turn into thuds."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "tb-cowbell",
@@ -7372,7 +8225,13 @@
           "try": "Raise to 9.5",
           "hear": "More like a hit on a metal pipe."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "tb-bubbles",
@@ -7437,7 +8296,18 @@
           "try": "Raise to 6",
           "hear": "The bubbles become chirps."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.33,
+          "feedback": 0.45,
+          "mix": 0.28
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "tb-morse",
@@ -7615,7 +8485,18 @@
           "try": "Drop to 3",
           "hear": "Distant insects, far across a field."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "tb-shaft-wah",
@@ -7695,7 +8576,18 @@
           "try": "Drop to 3",
           "hear": "Less wah, more plain muted guitar."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.211,
+          "feedback": 0.2,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "tb-clav-funk",
@@ -7760,7 +8652,17 @@
           "try": "Switch to Sawtooth",
           "hear": "Brighter and buzzier, like a clav through a fuzz."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.045,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "tb-jaw-harp",
@@ -7834,7 +8736,13 @@
           "try": "Drop to 5",
           "hear": "The twang goes and it becomes a plain bass."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "tb-didgeridoo",
@@ -7894,7 +8802,13 @@
           "try": "Raise to 10",
           "hear": "More vocal, almost talking."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "tb-tanpura",
@@ -7948,7 +8862,17 @@
           "try": "Raise to 9",
           "hear": "A brighter, buzzier shimmer."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.169,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "tb-banjo-roll",
@@ -8026,7 +8950,13 @@
           "try": "Raise to 5",
           "hear": "More like a harp."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "tb-koto",
@@ -8089,7 +9019,18 @@
           "try": "Switch to Square",
           "hear": "More hollow, more like a shamisen."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "tb-steelpan",
@@ -8153,7 +9094,17 @@
           "try": "Raise to 9",
           "hear": "More of a ping, like a bell."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.508,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "tb-oompah",
@@ -8215,7 +9166,13 @@
           "try": "Raise to 5",
           "hear": "More like a trombone."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "tb-acid-trance",
@@ -8293,7 +9250,22 @@
           "try": "Drop to 2",
           "hear": "A brooding, filtered build."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.18,
+          "tone": 0.759
+        },
+        "delay": {
+          "time": 0.291,
+          "feedback": 0.4,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "tb-hydraulix",
@@ -8371,7 +9343,18 @@
           "try": "Drop to 4",
           "hear": "Less hammer, more roll."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.24,
+          "tone": 0.717
+        },
+        "delay": {
+          "time": 0.281,
+          "feedback": 0.25,
+          "mix": 0.13
+        }
+      }
     },
     {
       "id": "tb-wild-pitch",
@@ -8457,7 +9440,18 @@
           "try": "Turn slowly to 7 while it plays",
           "hear": "The classic long acid build."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.42,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "tb-acid-thunder",
@@ -8521,7 +9515,18 @@
           "try": "Drop to 2",
           "hear": "Tighter, more like a jacking line."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.28,
+          "tone": 0.598
+        },
+        "delay": {
+          "time": 0.211,
+          "feedback": 0.3,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "tb-dmx-electro-acid",
@@ -8581,7 +9586,17 @@
           "try": "Switch to Sawtooth",
           "hear": "Buzzier, more house than electro."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.628
+        },
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "tb-ambient-acid-drift",
@@ -8639,7 +9654,22 @@
           "try": "Raise to 10",
           "hear": "A whistling, singing drift."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.224,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.5,
+          "mix": 0.3
+        },
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "tb-dub-siren",
@@ -8698,7 +9728,18 @@
           "try": "Switch to Sawtooth",
           "hear": "A harsher, more urgent siren."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.571,
+          "feedback": 0.6,
+          "mix": 0.4
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "tb-manchester-acid",
@@ -8760,7 +9801,18 @@
           "try": "Raise to 9",
           "hear": "The accents start to squeal like Chicago acid."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "tb-808-state",
@@ -8827,7 +9879,22 @@
           "try": "Drop to 2.5",
           "hear": "Darker and more underground."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "tb-sheffield-bleep",
@@ -8886,7 +9953,18 @@
           "try": "Raise to 6",
           "hear": "The bleeps get brighter and buzzier."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.4,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "tb-log-drum",
@@ -8945,7 +10023,13 @@
           "try": "Raise to 4",
           "hear": "Longer, boomier logs."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "tb-drill-glide",
@@ -9121,7 +10205,17 @@
           "try": "Raise to 3",
           "hear": "More like a marimba."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.34,
+          "tone": 0.669
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "tb-footwork",
@@ -9301,7 +10395,17 @@
           "try": "Drop to 2",
           "hear": "More like a fingered bass than a slap."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.5
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "tb-witch-house",
@@ -9363,7 +10467,17 @@
           "try": "Set to 0",
           "hear": "Back in tune, and much less eerie."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.3,
+          "tone": 0.463
+        },
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "tb-vaporwave",
@@ -9430,7 +10544,17 @@
           "try": "Turn to −2",
           "hear": "Slower-sounding still, like a warped tape."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.7
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "tb-tumbi",
@@ -9495,7 +10619,18 @@
           "try": "Raise to 9.5",
           "hear": "Even more twang."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.263,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "tb-klezmer",
@@ -9566,7 +10701,13 @@
           "try": "Switch to Sawtooth",
           "hear": "Brighter, more like a violin."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "tb-hijaz",
@@ -9630,7 +10771,18 @@
           "try": "Raise to 8.5",
           "hear": "More nasal, like a mizmar."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "tb-gamelan",
@@ -9695,7 +10847,17 @@
           "try": "Raise to 8",
           "hear": "The bells ring on like gongs."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.537,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "tb-ethio-jazz",
@@ -9757,7 +10919,13 @@
           "try": "Switch to Sawtooth",
           "hear": "Brighter, more like an electric organ bass."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "tb-mbira",
@@ -9835,7 +11003,18 @@
           "try": "Raise to 6",
           "hear": "The keys ring together in a haze."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.386,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "tb-bagpipe",
@@ -9904,7 +11083,13 @@
           "try": "Drop to 3.5",
           "hear": "More like a soft practice chanter."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "tb-theremin",
@@ -9958,7 +11143,18 @@
           "try": "Switch to Sawtooth",
           "hear": "A buzzier, more electronic theremin."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.665,
+          "feedback": 0.28,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "tb-snowfall",
@@ -10010,7 +11206,22 @@
           "try": "Raise to 7",
           "hear": "A glassier, icier fall."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.224,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.825,
+          "feedback": 0.45,
+          "mix": 0.3
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "tb-lullaby-waltz",
@@ -10080,7 +11291,17 @@
           "try": "Switch to Sawtooth",
           "hear": "Brighter, more like a harp."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "tb-dawn-chorus",
@@ -10147,7 +11368,18 @@
           "try": "Switch to Sawtooth",
           "hear": "Rougher, more like a crow or a starling."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "tb-boom-bap",
@@ -10265,7 +11497,18 @@
           "try": "Switch to Sawtooth",
           "hear": "Harsher and more aggressive."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.28,
+          "tone": 0.694
+        },
+        "delay": {
+          "time": 0.2,
+          "feedback": 0.2,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "tb-microhouse",
@@ -10320,7 +11563,18 @@
           "try": "Raise to 3",
           "hear": "Rounder, more like deep house."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "tb-chicago-jack-bam",
@@ -10379,7 +11633,17 @@
           "try": "Raise to 9.5",
           "hear": "An eerie whistle on every note."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.18,
+          "tone": 0.628
+        },
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "tb-adonis-groove",
@@ -10519,7 +11783,17 @@
           "try": "Raise to 4",
           "hear": "Less robot, more rock."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.45
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "tb-cosmic-disco",
@@ -10629,7 +11903,22 @@
           "try": "Raise to 6",
           "hear": "Brighter, like a 1970s space-disco lead."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.349,
+          "feedback": 0.42,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     }
   ]
 }

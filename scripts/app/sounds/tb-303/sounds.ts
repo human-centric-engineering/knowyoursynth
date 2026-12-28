@@ -10663,3 +10663,6 @@ export const SOUNDS: SoundSpec[] = [
     ],
   },
 ];
+
+/** The effects they come with, kept apart from the lessons. */
+export { EFFECTS } from '@/scripts/app/sounds/tb-303/effects';
