@@ -53,7 +53,7 @@ export function cre8audioRouting(variant: Variant): SynthRouting {
         {
           id: 'fold',
           name: 'Waveform contour',
-          module: 'osc',
+          module: 'fx',
           symbol: 'util',
           passes: true,
           controls: ['fold.amount', 'fold.mod'],
