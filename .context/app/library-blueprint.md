@@ -30,8 +30,9 @@ its synth, and says why.
 | Beginner                  | 24%                 | 20–35%  |
 | Advanced                  | 22%                 | 15–30%  |
 
-**Every synth is brought up to these**, whatever the size of its library. In a small one (under about 30 patches) a share
-moves by several points with each patch, so read it as a number of patches.
+**Every synth is brought up to these, with at least 150 patches** (`LIBRARY_SIZE`; owner's ruling, 2026-12-28). A library
+that already has more keeps them. Decide a small library's new patches from its brief, abilities first, and hold its
+shares to the finished 150 and not to what it has today.
 
 ## A synth's brief
 
