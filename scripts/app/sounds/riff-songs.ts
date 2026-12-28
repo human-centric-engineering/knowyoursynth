@@ -13,6 +13,7 @@ import {
   type Step,
 } from '@/lib/app/sequencer/pattern';
 import type { PhraseNote, Preset, SynthDef } from '@/lib/app/synths/contract';
+import { presetState } from '@/lib/app/synths/lib/patch';
 import {
   buildSong,
   cells,
@@ -90,6 +91,13 @@ export function slidesMarked(steps: Step[]): Step[] {
     if (!only || second || next < 0 || only.nudge || only.gate <= next - i) return step;
     return { ...step, notes: [{ ...only, gate: next - i }], slide: true };
   });
+}
+
+/** A patch with a voice to spare: there a note held into the next still rings, or is the other hand, and is no slide. */
+function playsChords(def: SynthDef, sound: Preset): boolean {
+  const { values } = presetState(def, sound, sound.steps.length - 1);
+  const { poly } = def.toEngine(values, { wheel: 0, patched: {} });
+  return !!poly && !poly.mono;
 }
 
 /** Part B with every plain note given `gate`, or as much of it as fits before the next: one written `C2:3`, or that slides on, keeps its own. */
@@ -210,7 +218,8 @@ function partB(a: Pattern, s: RiffSong): { notes: string } | { steps: Step[] } {
 
 export function buildRiffSong(def: SynthDef, sound: Preset, s: RiffSong): Pattern {
   const a = importPhrase(sound.phrase);
-  const steps = slidesMarked(a.parts[0].steps);
+  const riff = a.parts[0].steps;
+  const steps = playsChords(def, sound) ? riff : slidesMarked(riff);
   const lanes = Object.entries(s.lanes ?? {});
   for (const [id] of lanes)
     if (!sound.tweaks.some((t) => tweakNamesLane(t, id)))

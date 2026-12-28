@@ -1588,10 +1588,9 @@
                 "notes": [
                   {
                     "note": 72,
-                    "gate": 4.05
+                    "gate": 7.2
                   }
                 ],
-                "slide": true,
                 "mod": {
                   "vco1.xmod": 3
                 }
@@ -1622,10 +1621,9 @@
                 "notes": [
                   {
                     "note": 79,
-                    "gate": 4.05
+                    "gate": 7.2
                   }
                 ],
-                "slide": true,
                 "mod": {
                   "vco1.xmod": 3.29
                 }
@@ -1656,10 +1654,9 @@
                 "notes": [
                   {
                     "note": 76,
-                    "gate": 4.05
+                    "gate": 7.2
                   }
                 ],
-                "slide": true,
                 "mod": {
                   "vco1.xmod": 4
                 }
@@ -1690,10 +1687,9 @@
                 "notes": [
                   {
                     "note": 84,
-                    "gate": 4.05
+                    "gate": 7.2
                   }
                 ],
-                "slide": true,
                 "mod": {
                   "vco1.xmod": 4.71
                 }
@@ -8160,10 +8156,9 @@
                 "notes": [
                   {
                     "note": 76,
-                    "gate": 4.05
+                    "gate": 7.6
                   }
-                ],
-                "slide": true
+                ]
               },
               {
                 "on": true,
@@ -8182,10 +8177,9 @@
                 "notes": [
                   {
                     "note": 71,
-                    "gate": 4.05
+                    "gate": 7.6
                   }
-                ],
-                "slide": true
+                ]
               },
               {
                 "on": true,
@@ -8204,10 +8198,9 @@
                 "notes": [
                   {
                     "note": 79,
-                    "gate": 4.05
+                    "gate": 7.6
                   }
-                ],
-                "slide": true
+                ]
               },
               {
                 "on": true,
@@ -8226,10 +8219,9 @@
                 "notes": [
                   {
                     "note": 74,
-                    "gate": 4.05
+                    "gate": 7.6
                   }
-                ],
-                "slide": true
+                ]
               },
               {
                 "on": true,
@@ -8248,10 +8240,9 @@
                 "notes": [
                   {
                     "note": 78,
-                    "gate": 4.05
+                    "gate": 7.6
                   }
-                ],
-                "slide": true
+                ]
               },
               {
                 "on": true,
@@ -8270,10 +8261,9 @@
                 "notes": [
                   {
                     "note": 69,
-                    "gate": 4.05
+                    "gate": 7.6
                   }
-                ],
-                "slide": true
+                ]
               },
               {
                 "on": true,
@@ -52441,11 +52431,10 @@
                 "notes": [
                   {
                     "note": 36,
-                    "gate": 2.05,
+                    "gate": 5.6,
                     "velocity": 0.8
                   }
                 ],
-                "slide": true,
                 "mod": {
                   "out.balance": -3
                 }
@@ -52619,11 +52608,10 @@
                 "notes": [
                   {
                     "note": 41,
-                    "gate": 2.05,
+                    "gate": 5.6,
                     "velocity": 0.8
                   }
                 ],
-                "slide": true,
                 "mod": {
                   "out.balance": -1
                 }
@@ -52787,11 +52775,10 @@
                 "notes": [
                   {
                     "note": 34,
-                    "gate": 2.05,
+                    "gate": 5.6,
                     "velocity": 0.8
                   }
                 ],
-                "slide": true,
                 "mod": {
                   "out.balance": 1
                 }
@@ -52965,11 +52952,10 @@
                 "notes": [
                   {
                     "note": 31,
-                    "gate": 2.05,
+                    "gate": 5.6,
                     "velocity": 0.8
                   }
                 ],
-                "slide": true,
                 "mod": {
                   "out.balance": -1
                 }

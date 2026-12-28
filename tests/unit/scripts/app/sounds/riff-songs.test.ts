@@ -109,6 +109,7 @@ describe('chords by the beat', () => {
   const jupiter = getSynthDef('jupiter-8')!;
   const riff = (...lines: string[]) => ({
     ...soundOf('tb-lost-control'),
+    steps: [{ title: 'Init', module: 'osc' as const, why: '', set: {}, listen: '' }],
     id: 'test',
     phrase: { bpm: 100, loop: true, steps: beatRiff(...lines) },
   });
@@ -147,6 +148,22 @@ describe('chords by the beat', () => {
     expect(partB(stabs, { chords: ['F4*2 G4*2'] })).toEqual([
       [0, 65, 0.25],
       [2, 67, 0.25],
+    ]);
+  });
+
+  it('lets a riff’s notes ring over the next, in either hand', () => {
+    const partA = (...lines: string[]) =>
+      buildRiffSong(jupiter, riff(...lines), spec({ chords: ['C4*4'] })).parts[0].steps.flatMap(
+        (s) => s.notes.map((n) => [n.note, Math.round((n.gate / 4) * 10) / 10, !!s.slide])
+      );
+    expect(partA('C5*2~2.8 E5*2~2')).toEqual([
+      [72, 2.8, false],
+      [76, 2, false],
+    ]);
+    expect(partA('C3*4~3', '-*1 E4+G4*3~3')).toEqual([
+      [48, 3, false],
+      [64, 3, false],
+      [67, 3, false],
     ]);
   });
 
