@@ -343,9 +343,9 @@ export const ADVANCED: SoundSpec[] = [
       {
         title: 'Two to a desk',
         module: 'mode',
-        why: 'DUAL puts both halves on every key.',
+        why: 'DUAL puts both halves on every key. The price is the overlap: four notes now take every voice, so each chord ends where the next begins.',
         set: { 'kbd.keyMode': 'dual' },
-        listen: 'the section filling out.',
+        listen: 'the section filling out, and the chords no longer leaning into each other.',
       },
     ],
     context: {
