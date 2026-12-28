@@ -4,10 +4,10 @@
  * The player's tools (`f-player` t-72), beside the switches in `panel-strips.tsx`.
  *
  * - `LayerToggle`: a toggle on the bar under 1024 px (the sequencer, the harmonics): its icon and its word.
- * - `PlayerSettings`: on the panel's foot strip, by the search. Hardware or Outline, Modular or Long, the magnifier and
+ * - `PlayerSettings`: on the panel's foot strip, by the search. Hardware or Outline, Modular or Long, and
  *   the hover help, each named in the panel's lettering with a lamp by each choice, lit for the one in use, as a
- *   hardware selector shows its position. What each does is on hover. On a narrower strip the last two are a switch
- *   each, and on a narrower one still they are all in one Display menu (`mode`).
+ *   hardware selector shows its position. What each does is on hover. On a narrower strip the last is one
+ *   switch, and on a narrower one still they are all in one Display menu (`mode`).
  * - `RailMenu`: the head strip's views as one dropdown, on a phone (t-286).
  *
  * The page owns every state these show; each is told what is true and calls back to change it.
@@ -108,8 +108,6 @@ export function PlayerSettings({
   view,
   onView,
   layout,
-  zoom,
-  onZoom,
   tipsOn,
   onTips,
   language,
@@ -125,8 +123,6 @@ export function PlayerSettings({
   language?: string;
   english?: boolean;
   onEnglish?: (on: boolean) => void;
-  zoom: number;
-  onZoom: (z: 0 | 2 | 3) => void;
   tipsOn: boolean;
   onTips: (on: boolean) => void;
   /** How much of a line the strip has for them (`useStripFit`): every choice, a switch for those with an Off, or one menu. */
@@ -169,37 +165,23 @@ export function PlayerSettings({
       value: view.long,
       onChange: (long) => onView({ ...view, long: long === true }),
     });
-  settings.push(
-    {
-      name: 'Magnifier',
-      help: 'A lens that follows the pointer over the panel.',
-      label: 'Magnifier',
-      options: [
-        [0, 'Off'],
-        [2, '2×'],
-        [3, '3×'],
-      ],
-      value: zoom,
-      onChange: (z) => onZoom(z === 2 || z === 3 ? z : 0),
-    },
-    {
-      name: 'Hover help',
-      help: 'The card that pops up when you point at a knob, switch, jack or cable. The Inspector always explains it.',
-      label: 'Hover help',
-      options: [
-        [true, 'On'],
-        [false, 'Off'],
-      ],
-      value: tipsOn,
-      onChange: (on) => onTips(on === true),
-    }
-  );
+  settings.push({
+    name: 'Hover help',
+    help: 'The card that pops up when you point at a knob, switch, jack or cable. The Inspector always explains it.',
+    label: 'Hover help',
+    options: [
+      [true, 'On'],
+      [false, 'Off'],
+    ],
+    value: tipsOn,
+    onChange: (on) => onTips(on === true),
+  });
   if (mode === 'menu') return <SettingsMenu settings={settings} />;
   const keys = mode === 'keys';
   return (
     <div role="group" aria-label="Panel settings" className="kys-settings">
       {settings
-        .filter((st) => !keys || (st.name !== 'Magnifier' && st.name !== 'Hover help'))
+        .filter((st) => !keys || st.name !== 'Hover help')
         .map((st) => (
           <Setting key={st.label} name={st.name} named={!keys} help={st.help}>
             {(d) => (
@@ -215,13 +197,6 @@ export function PlayerSettings({
         ))}
       {keys && (
         <>
-          {/* Each press takes it to the next: 2×, 3×, then off. */}
-          <StripKey
-            word={zoom ? `Magnifier ${zoom}×` : 'Magnifier'}
-            help="A lens that follows the pointer over the panel. Press again for a stronger one, and again to put it away."
-            on={zoom > 0}
-            onClick={() => onZoom(zoom === 0 ? 2 : zoom === 2 ? 3 : 0)}
-          />
           <StripKey
             word="Hover help"
             help="The card that pops up when you point at a knob, switch, jack or cable. The Inspector always explains it."

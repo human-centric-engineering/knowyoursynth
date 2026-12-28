@@ -13,14 +13,12 @@ import { LayerToggle, PlayerSettings } from '@/components/app/synth/player-tools
 function settings(
   over: {
     layout?: 'modular' | 'compact';
-    zoom?: number;
     view?: { outline: boolean; long: boolean };
     language?: string;
     english?: boolean;
   } = {}
 ) {
   const onView = vi.fn();
-  const onZoom = vi.fn();
   const onTips = vi.fn();
   const onEnglish = vi.fn();
   render(
@@ -28,8 +26,6 @@ function settings(
       view={over.view ?? { outline: false, long: false }}
       onView={onView}
       layout={over.layout ?? null}
-      zoom={over.zoom ?? 0}
-      onZoom={onZoom}
       tipsOn
       onTips={onTips}
       language={over.language}
@@ -38,31 +34,23 @@ function settings(
     />
   );
   const menu = within(screen.getByRole('group', { name: 'Panel settings' }));
-  return { onView, onZoom, onTips, onEnglish, menu };
+  return { onView, onTips, onEnglish, menu };
 }
 
 describe('PlayerSettings', () => {
   it('shows every setting at once, with no button to open them', () => {
     const { menu } = settings({ layout: 'modular' });
     expect(screen.queryByRole('button', { name: 'Panel settings' })).toBeNull();
-    for (const name of ['Panel view', 'Panel layout', 'Magnifier', 'Hover help']) {
+    for (const name of ['Panel view', 'Panel layout', 'Hover help']) {
       expect(menu.getByRole('group', { name })).toBeTruthy();
     }
   });
 
   it('describes each setting by what it does, for a keyboard that cannot reach its name', () => {
     const { menu } = settings();
-    const lens = menu.getByRole('group', { name: 'Magnifier' });
-    expect(lens).toHaveAccessibleDescription('A lens that follows the pointer over the panel.');
-  });
-
-  it('sends the magnifier choice, and Off as 0', () => {
-    const { menu, onZoom } = settings({ zoom: 2 });
-    const lens = within(menu.getByRole('group', { name: 'Magnifier' }));
-    expect(lens.getByRole('button', { name: '2×' }).getAttribute('aria-pressed')).toBe('true');
-    fireEvent.click(lens.getByRole('button', { name: '3×' }));
-    fireEvent.click(lens.getByRole('button', { name: 'Off' }));
-    expect(onZoom.mock.calls).toEqual([[3], [0]]);
+    expect(menu.getByRole('group', { name: 'Panel view' })).toHaveAccessibleDescription(
+      'Hardware is the faceplate; Outline is a plain diagram, easier to read.'
+    );
   });
 
   it('offers no Labels switch for a panel printed in English', () => {

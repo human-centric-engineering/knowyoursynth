@@ -249,14 +249,14 @@ export default function PrivacyPolicyPage() {
           <strong>What the synth page keeps in your browser.</strong> The last synth you opened;
           each synth&apos;s panel as you left it, and the shared patch it was opened from; whether
           panels are drawn as the hardware or an outline, and in which layout; your display choices
-          (hover help, the magnifier, the sound map, live signal, the harmonics strip, how the synth
-          picker lists synths, the effects rack and whether it is open, less movement, what is shown
-          under the panel, where the lesson card stands, English labels, the phone view, and notes
-          you have put away); the volume; whether your computer keyboard plays notes; the
-          sequencer&apos;s metronome and backing; your MIDI choices (whether to reconnect, the
-          devices you send to and take the clock from, and what is sent to each synth); and when and
-          under which account those settings and panels last changed. If you choose dark or light,
-          that is kept there too, and so is what you tick on the checklist in Learn.
+          (hover help, the sound map, live signal, the harmonics strip, how the synth picker lists
+          synths, the effects rack and whether it is open, less movement, what is shown under the
+          panel, where the lesson card stands, English labels, the phone view, and notes you have
+          put away); the volume; whether your computer keyboard plays notes; the sequencer&apos;s
+          metronome and backing; your MIDI choices (whether to reconnect, the devices you send to
+          and take the clock from, and what is sent to each synth); and when and under which account
+          those settings and panels last changed. If you choose dark or light, that is kept there
+          too, and so is what you tick on the checklist in Learn.
         </p>
         <p>
           Signed in, hover help, the sound map, the harmonics strip, the picker&apos;s list, the

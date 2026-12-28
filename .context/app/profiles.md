@@ -123,7 +123,6 @@ setting added later: a `SettingsPart` for a part, a `SettingRow` for a setting, 
 | Dark, light, Match my device    | `hooks/use-theme.tsx` (`theme`)                 | The browser |
 | Hover help                      | `useSettings().tips` (`kys.tips`)               | The account |
 | Draw panels as an outline       | `useStoredPref` on `kys.view`                   | The browser |
-| Magnifier                       | `useStoredPref` on `kys.zoom`                   | The browser |
 | Less movement                   | `useSettings().lessMovement`                    | The account |
 | Play from the computer keyboard | `useSettings().computerKeys`                    | The account |
 | MIDI keyboard                   | `useMidi` with `midiPref` (`kys.midi`)          | The browser |

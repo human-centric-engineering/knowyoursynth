@@ -173,7 +173,7 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
 ├───────────────────────────────────────────────────────────────────────────────────────────────┤
 │     ┌ LOOK ●Panel ○In use ○Signal ○Sensitive ○Sections │ ○Live signal   ↶ ↷ │ Inspect Tour ?┐│ head strip
 │     │                                  the panel                                             ││ stage
-│     └ DRAWN AS ●Hardware ○Outline │ MAGNIFIER … │ HOVER HELP …   ZOOM −[Fit]+ [Find a control]┘│ foot strip
+│     └ DRAWN AS ●Hardware ○Outline │ HOVER HELP …                 ZOOM −[Fit]+ [Find a control]┘│ foot strip
 │                                                                  ┌ LEARN SOUND DESIGN ▴ ┐     │
 ├───────────────────────────────────────────────────────────────────────────────────────────────┤
 │ (the lesson's chapters, while the tab is open)                                                │
@@ -214,7 +214,7 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
 - **The stage is a plain grey, dark by night and near white by day** (`--kys-stage`), so a black panel and a
   cream one both stand off it; the faceplate keeps its own colours. The player's colours are the palette's
   (`frame.md`): `.kys-player` adds only the tint of its hairlines and the shadow under what floats. Nothing
-  that holds the panel may carry `transform`, `filter` or `backdrop-filter`: the info cards, the magnifier
+  that holds the panel may carry `transform`, `filter` or `backdrop-filter`: the info cards
   and the tooltips are `fixed`.
 - **The Sound Design strip teaches the sound** (t-71), over the bar, where a video's chapters are
   (`SoundDesign` in `player.tsx`). From `lg` up its "Learn sound design" tab stands on the deck's top edge at the right,
@@ -338,13 +338,13 @@ BeatBreaker's drummer player is the precedent (`components/app/studio/player/` t
   Redo, Inspect, the tour and help. The head's tips open below it, over the panel (`TipSide`, t-279).
   **The foot** is how the panel is drawn (Hardware or Outline; Layout, on a synth with a layout of its own (below): Modular
   or Long, or Compact or Full; and on a panel printed in another language, its Labels in that language or English,
-  `kys.english`, kept in this browser), the magnifier and Hover help (the card that pops up when you point at a control;
+  `kys.english`, kept in this browser), and Hover help (the card that pops up when you point at a control;
   `kys.tips`), the zoom (not over Signal, which is at no zoom) and Find a control.
   **Each strip is one line at every width** (`useStripFit`): it is measured, not given breakpoints, since it is as wide as
   the panel and not the screen (and not a container query, which would make it the containing block of its fixed tooltips).
   It takes the first step that fits, written on it as `data-step`. The head loses the word Look and says Live, then packs
-  closer, then puts the views in one Look menu. The foot loses its settings' names, the magnifier becoming one switch that
-  goes 2×, 3×, off, and Hover help another, then all of them go into one **Display** menu.
+  closer, then puts the views in one Look menu. The foot loses its settings' names, Hover help becoming one switch,
+  then all of them go into one **Display** menu.
   On a phone (`PHONE_QUERY`, under 640 px; t-286) both menus are always used ("Look at the panel", `RailMenu`; "Display
   settings", `PlayerSettings` with `mode="menu"`) and the search takes a line of its own. The menus' items are drawn only
   while open, so nothing is on the page twice, and into the full-screen player while it is full screen (the body is not
@@ -633,13 +633,18 @@ controls, a view of this same page's state, with the full panel one tap away. Wh
 the note below gives way to a bar leading back to it. `f-phone-and-tablet` t-65 made the panel and keyboard work on
 touch:
 
+- **A section brought closer** (`components/app/panel/section-zoom.ts`): a click on bare panel fills the panel's space with
+  the section there, 1.5× to 3×, and no closer than makes the panel's usual knob 60 px across. Only the SVG's `viewBox` moves, so every control works and nothing round it is laid out
+  again. A drag or the arrow keys move about; the same section, **Whole panel** or Esc goes back, and so does a search,
+  tour, lesson, tutor's offer or mod lane that newly points at something out of sight; Tab moves the view to what it
+  reaches. Escape and a click are left to a menu, drawer or dialog that is open. Bare panel is what has no `role` and no mouse
+  pointer of its own, so a new part that can be clicked must have one of them. Mouse only: a finger or pen swipes the panel. Off in the Areas view and the tour. The page must measure the panel a frame after it marks something on it, once it is whole again.
 - **Under `lg` the panel is fitted as it was before the frame** (from `lg` up see `panel-fit.ts` above). The
   zoom on the panel's foot strip (−, a readout reading Fit or the size, +; t-209) draws the panel at 90% of the fitted width, or up from it in tenths to
   200%, inside its
   horizontal scroller, and keeps the middle of the view in the middle. The panel is drawn bigger,
   not magnified, so every control still works, and a drag on bare panel scrolls the page. Only the
-  controls themselves are `touch-action: none`. The magnifier lens is a separate control and is
-  kept. On a screen under `lg` (a phone, a tablet
+  controls themselves are `touch-action: none`. Bringing a section closer is separate. On a screen under `lg` (a phone, a tablet
   held upright, a narrow window) the fitted panel is drawn no narrower than `--kys-fit-min` (1600 px), or than fills
   the screen's height if that is less, and is swiped or scrolled sideways (t-285, t-287). On a phone the bar's tools are one row, each an icon over a short caption (`.kys-bar-tools`),
   and an open sequencer keeps a 760 px working width, its rack's face scrolling sideways between the ears, sixteen
@@ -719,7 +724,6 @@ when the page comes back to the synth in `kys.synth`; one chosen over another op
 | `kys.session.<id>`     | That synth's panel: sound, lesson step, values, cables, the user's own sound open on it (`soundId`), when it was changed (`savedAt`) and who was signed in then (`owner`). Written 400 ms after the panel goes still, and checked against the definition when read     |
 | `kys.tips`             | Info cards on                                                                                                                                                                                                                                                          |
 | `kys.fx`, `kys.fxOpen` | The effects rack and whether it is unfolded. Set by each patch chosen: its own effects, or off (t-302, `sequencer.md`)                                                                                                                                                 |
-| `kys.zoom`             | The magnifier: 0, 2 or 3. In this browser only (`f-account-look` t-472)                                                                                                                                                                                                |
 | `kys.volume`           | How loud everything is, 0 to 100. About this device, so in this browser only (`f-look-new-things` t-475)                                                                                                                                                               |
 | `kys.midi`             | Reconnect MIDI on the next visit                                                                                                                                                                                                                                       |
 | `kys.dim`, `kys.heat`  | The views In use and Sensitive, each on or off (`lookOf()` reads them as one)                                                                                                                                                                                          |

@@ -412,13 +412,13 @@ export const PAGE_CONTROLS: readonly PageControl[] = [
     user: LOOK,
   },
   {
-    what: 'The magnifier and hover help',
-    names: ['Off', 'On', '2×', '3×', /^Magnifier/, 'Hover help'],
+    what: 'Hover help',
+    names: ['Off', 'On', 'Hover help'],
     user: LOOK,
   },
   {
     what: 'The panel’s size',
-    names: ['Zoom out', 'Zoom in', 'Fit the panel to the page'],
+    names: ['Zoom out', 'Zoom in', 'Fit the panel to the page', /^Whole panel/],
     user: LOOK,
   },
   { what: 'Full screen', names: [/full screen/i], user: LOOK },

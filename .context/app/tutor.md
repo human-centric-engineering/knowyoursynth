@@ -1097,7 +1097,7 @@ already worked that out; it is for `find_patterns` to rank by, and `get_panel` l
 **Left to the learner**, each with its reason in `PAGE_CONTROLS`: saving, sharing, publishing, renaming, deleting and
 reporting; signing in; the sound's switch and MIDI, which a browser gives only to a person's press; choosing a library
 patch or pattern, or another synth; Undo and Redo; the wheels; what notes played do, the arp among it; Fill; and how the page is drawn (Hardware or Outline, zoom, full
-screen, the piano, the harmonics, the magnifier, help).
+screen, the piano, the harmonics, help).
 
 - **Checked twice.** The tool holds the model to `PageActionsSchema`, and the page reads the result with it again
   (`readPageActions`), for this synth at this definition version. Anything else in it drops the whole call.

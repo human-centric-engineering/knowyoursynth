@@ -148,7 +148,6 @@ describe('RailMenu', () => {
 
 function settingsMenu(over: { layout?: 'modular'; language?: string } = {}) {
   const onView = vi.fn();
-  const onZoom = vi.fn();
   const onTips = vi.fn();
   const onEnglish = vi.fn();
   render(
@@ -157,15 +156,13 @@ function settingsMenu(over: { layout?: 'modular'; language?: string } = {}) {
       view={{ outline: false, long: false }}
       onView={onView}
       layout={over.layout ?? null}
-      zoom={2}
-      onZoom={onZoom}
       tipsOn
       onTips={onTips}
       language={over.language}
       onEnglish={onEnglish}
     />
   );
-  return { onView, onZoom, onTips, onEnglish };
+  return { onView, onTips, onEnglish };
 }
 
 describe('PlayerSettings as a menu', () => {
@@ -182,14 +179,13 @@ describe('PlayerSettings as a menu', () => {
     await user.click(screen.getByRole('button', { name: 'Display settings' }));
     const menu = screen.getByRole('menu');
     expect(within(menu).getByText('Drawn as')).toBeInTheDocument();
-    expect(within(menu).getByText('Magnifier')).toBeInTheDocument();
     expect(within(menu).getByText('Hover help')).toBeInTheDocument();
-    const lens = within(menu).getByRole('group', { name: 'Magnifier' });
-    expect(within(lens).getByRole('menuitemradio', { name: '2×' })).toHaveAttribute(
+    const tips = within(menu).getByRole('group', { name: 'Hover help' });
+    expect(within(tips).getByRole('menuitemradio', { name: 'On' })).toHaveAttribute(
       'aria-checked',
       'true'
     );
-    expect(within(lens).getByRole('menuitemradio', { name: 'Off' })).toHaveAttribute(
+    expect(within(tips).getByRole('menuitemradio', { name: 'Off' })).toHaveAttribute(
       'aria-checked',
       'false'
     );
@@ -200,23 +196,19 @@ describe('PlayerSettings as a menu', () => {
     settingsMenu();
     await user.click(screen.getByRole('button', { name: 'Display settings' }));
     // Each group is named by the heading shown over it.
-    expect(
-      within(screen.getByRole('menu')).getByRole('group', { name: 'Drawn as' })
-    ).toBeInTheDocument();
-    const lens = within(screen.getByRole('menu')).getByRole('group', { name: 'Magnifier' });
-    expect(lens).toHaveAccessibleDescription('A lens that follows the pointer over the panel.');
+    const drawn = within(screen.getByRole('menu')).getByRole('group', { name: 'Drawn as' });
+    expect(drawn).toHaveAccessibleDescription(
+      'Hardware is the faceplate; Outline is a plain diagram, easier to read.'
+    );
   });
 
-  it('sends the picked choice as its own value: a flag, a number', async () => {
+  it('sends the picked choice as its own value', async () => {
     const user = userEvent.setup();
-    const { onView, onZoom } = settingsMenu();
+    const { onView } = settingsMenu();
     const open = () => user.click(screen.getByRole('button', { name: 'Display settings' }));
     await open();
     await user.click(screen.getByRole('menuitemradio', { name: 'Outline' }));
     expect(onView).toHaveBeenCalledWith({ outline: true, long: false });
-    await open();
-    await user.click(screen.getByRole('menuitemradio', { name: '3×' }));
-    expect(onZoom).toHaveBeenCalledWith(3);
   });
 
   it('turns hover help off', async () => {

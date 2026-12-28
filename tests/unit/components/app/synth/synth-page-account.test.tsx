@@ -856,9 +856,6 @@ const inSettings = () => ({
   outline: screen
     .getByRole('switch', { name: 'Draw panels as an outline' })
     .getAttribute('aria-checked'),
-  magnifier: within(screen.getByRole('group', { name: 'Magnifier' }))
-    .getAllByRole('button')
-    .find((b) => b.getAttribute('aria-pressed') === 'true')?.textContent,
 });
 
 describe('the settings page and the player', () => {
@@ -870,11 +867,10 @@ describe('the settings page and the player', () => {
   it('shows in the player what was chosen in Settings, and sends hover help to the account', async () => {
     const settings = render(<PlayerParts userId="user-1" />);
     await settle();
-    expect(inSettings()).toEqual({ tips: 'true', outline: 'false', magnifier: 'Off' });
+    expect(inSettings()).toEqual({ tips: 'true', outline: 'false' });
     fireEvent.click(screen.getByRole('switch', { name: 'Hover help' }));
     fireEvent.click(screen.getByRole('switch', { name: 'Draw panels as an outline' }));
-    fireEvent.click(screen.getByRole('button', { name: '3×' }));
-    expect(inSettings()).toEqual({ tips: 'false', outline: 'true', magnifier: '3×' });
+    expect(inSettings()).toEqual({ tips: 'false', outline: 'true' });
     settings.unmount();
     expect(settingsPatches().map((c) => (c[1] as { body: unknown }).body)).toEqual([
       { tips: false },
@@ -884,7 +880,6 @@ describe('the settings page and the player', () => {
     await settle();
     expect(inPlayer('Hover help')).toBe('Off');
     expect(inPlayer('Panel view')).toBe('Outline');
-    expect(inPlayer('Magnifier')).toBe('3×');
   });
 
   it('shows in Settings what was chosen in the player', async () => {
@@ -892,12 +887,11 @@ describe('the settings page and the player', () => {
     await settle();
     chooseInPlayer('Hover help', 'Off');
     chooseInPlayer('Panel view', 'Outline');
-    chooseInPlayer('Magnifier', '2×');
     player.unmount();
 
     render(<PlayerParts userId="user-1" />);
     await settle();
-    expect(inSettings()).toEqual({ tips: 'false', outline: 'true', magnifier: '2×' });
+    expect(inSettings()).toEqual({ tips: 'false', outline: 'true' });
   });
 
   it('takes a change made in another tab while it is open, on either page', async () => {
@@ -906,7 +900,6 @@ describe('the settings page and the player', () => {
       act(async () => {
         fromAnotherTab('kys.tips', false);
         fromAnotherTab('kys.view', { outline: true, long: false });
-        fromAnotherTab('kys.zoom', 2);
       });
     const player = page();
     await settle();
@@ -914,7 +907,6 @@ describe('the settings page and the player', () => {
     await change();
     expect(inPlayer('Hover help')).toBe('Off');
     expect(inPlayer('Panel view')).toBe('Outline');
-    expect(inPlayer('Magnifier')).toBe('2×');
     expect(new URL(window.location.href).searchParams.get('view')).toBe('outline');
     player.unmount();
     // The tab it was changed in tells the account.
@@ -923,9 +915,9 @@ describe('the settings page and the player', () => {
     window.localStorage.clear();
     render(<PlayerParts userId="user-1" />);
     await settle();
-    expect(inSettings()).toEqual({ tips: 'true', outline: 'false', magnifier: 'Off' });
+    expect(inSettings()).toEqual({ tips: 'true', outline: 'false' });
     await change();
-    expect(inSettings()).toEqual({ tips: 'false', outline: 'true', magnifier: '2×' });
+    expect(inSettings()).toEqual({ tips: 'false', outline: 'true' });
   });
 
   it("drops its own older change still waiting to go, and keeps another person's out", async () => {

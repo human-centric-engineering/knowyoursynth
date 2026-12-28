@@ -272,7 +272,6 @@ import {
   LayoutLongSchema,
   PanelViewSchema,
   STORAGE_KEYS,
-  ZoomSchema,
   fitPanel,
   followStored,
   useStoredPref,
@@ -284,7 +283,7 @@ import {
   useStoredSession,
   writeStored,
 } from '@/components/app/synth/storage';
-import type { Session, Zoom } from '@/components/app/synth/storage';
+import type { Session } from '@/components/app/synth/storage';
 import { usePlayed } from '@/components/app/synth/account-storage';
 import { lessMovement, scrollMotion } from '@/components/app/ui/less-movement';
 import { useAudible } from '@/components/app/synth/volume';
@@ -346,6 +345,10 @@ import {
 } from '@/components/app/sharing/shared-sound-strip';
 
 const PANEL_HELP = [
+  [
+    'See a section closer',
+    'With a mouse or trackpad, click the panel where there is no control. Everything still works. Drag the panel or use the arrow keys to move about, click another section to go to it, and click the same one, Whole panel or Esc to go back.',
+  ],
   [
     'Knobs',
     'Drag up or down to turn. Hold Shift for fine moves. Double-click to put it back where the patch had it.',
@@ -1060,8 +1063,6 @@ function Synth({
   const [octave, setOctave] = useState(0);
   const [hold, setHold] = useState(false);
   const [engineError, setEngineError] = useState('');
-  // The magnifier: 0 is off, else the enlargement. Kept in the browser, so Settings offers it as well (t-472).
-  const [zoom, setZoom] = useStoredPref<Zoom>(STORAGE_KEYS.zoom, ZoomSchema, 0);
   const [scale, setScale] = useState<PanelScale>(1); // the panel's size: 1 fits the page
   // The phone player or the full panel (`f-phone-player`): `null` until the window and the stored choice are read,
   // while both are in the page and CSS shows one. Hooks that watch the full panel's elements are told when it is put
@@ -3291,18 +3292,28 @@ function Synth({
   // As each of a step's moves is made (Next step, Replay changes), its control is revealed the same way.
   useEffect(() => {
     if (!small || sheet !== 'lesson' || dockSnap !== 'half') return undefined;
-    return moveStore.subscribe(() => {
+    // A frame on, once a panel with one section brought closer is whole again.
+    let t = 0;
+    const off = moveStore.subscribe(() => {
+      cancelAnimationFrame(t);
       const m = moveStore.get();
-      const svg = frameRef.current?.querySelector('svg');
-      if (m && svg)
-        revealOnPanel({
-          svg,
-          scroller: scrollerRef.current,
-          def,
-          ids: m.ids,
-          sheetTop: window.innerHeight * (1 - HALF_HEIGHT),
-        });
+      if (!m) return;
+      t = requestAnimationFrame(() => {
+        const svg = frameRef.current?.querySelector('svg');
+        if (svg)
+          revealOnPanel({
+            svg,
+            scroller: scrollerRef.current,
+            def,
+            ids: m.ids,
+            sheetTop: window.innerHeight * (1 - HALF_HEIGHT),
+          });
+      });
     });
+    return () => {
+      cancelAnimationFrame(t);
+      off();
+    };
   }, [small, sheet, dockSnap, def, scrollerRef]);
 
   // In the frame the panel has a room of its own, which it is bigger than when it is at its smallest or zoomed: what the
@@ -3327,10 +3338,17 @@ function Synth({
   }, [onLesson, litKey, card, showOnPanel]);
   useEffect(() => {
     if (!onLesson) return undefined;
-    return moveStore.subscribe(() => {
+    // A frame on, as above.
+    let t = 0;
+    const off = moveStore.subscribe(() => {
+      cancelAnimationFrame(t);
       const m = moveStore.get();
-      if (m) showOnPanel(m.ids);
+      if (m) t = requestAnimationFrame(() => showOnPanel(m.ids));
     });
+    return () => {
+      cancelAnimationFrame(t);
+      off();
+    };
   }, [onLesson, showOnPanel]);
 
   // The sequencer's open mod lane rings the control it moves: that is brought into view the same way, as a lane is
@@ -4787,7 +4805,7 @@ function Synth({
                                   cables={sess.cables}
                                   outline={view.outline}
                                   english={english}
-                                  zoom={zoom}
+                                  sectionZoom={!tourOn}
                                   areasOn={areasOn}
                                   dimOn={look === 'use'}
                                   liveGlow={liveGlow}
@@ -4849,8 +4867,6 @@ function Synth({
                               view={view}
                               onView={setView}
                               layout={ownLayout}
-                              zoom={zoom}
-                              onZoom={setZoom}
                               tipsOn={tipsOn}
                               onTips={setTipsOn}
                               language={synthDef.translation?.language}

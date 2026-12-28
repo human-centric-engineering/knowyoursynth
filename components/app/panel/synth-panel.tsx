@@ -48,7 +48,6 @@ import {
   DoorRings,
   HeatLayer,
   HeatRanks,
-  Lens,
   LaneLayer,
   OfferLayer,
   LessonBadges,
@@ -58,13 +57,14 @@ import {
   useLessonDims,
   type WheelUp,
 } from '@/components/app/panel/layers';
+import { cn } from '@/lib/utils';
+import { useSectionZoom } from '@/components/app/panel/section-zoom';
 import { LiveLayer, type LiveGlow } from '@/components/app/panel/live-layer';
 import { LivePointers } from '@/components/app/panel/live-pointer';
 import {
   findStore,
   focusStore,
   guideStore,
-  lensStore,
   lessonCablesStore,
   mapStore,
   pendingStore,
@@ -76,8 +76,8 @@ import type { ControlValues, PatchCable, SynthDef, SynthPress } from '@/lib/app/
 import type { SynthDesign } from '@/lib/app/catalogue/designs';
 
 /**
- * The id of the group holding everything drawn on the faceplate. The magnifier redraws it (`Lens`), and a routing
- * block's card shows a crop of it (`RoutingCard`), both through `<use>`, so neither draws the panel a second time.
+ * The id of the group holding everything drawn on the faceplate. A routing block's card
+ * shows a crop of it (`RoutingCard`) through `<use>`, so the panel is not drawn a second time.
  */
 export const PANEL_ALL_ID = 'kysPanelAll';
 
@@ -123,8 +123,8 @@ export interface SynthPanelProps {
   outline?: boolean;
   /** Print the panel in English, where the definition has a `translation`; otherwise ignored. */
   english?: boolean;
-  /** Magnifier zoom; 0 for none. */
-  zoom?: number;
+  /** A click on bare panel brings that section closer (`section-zoom.ts`). */
+  sectionZoom?: boolean;
   areasOn?: boolean;
   dimOn?: boolean;
   /** Live signal's glow (`f-live-panel`), over the dimming or without it: what to light and the engine to listen to. Null = none. */
@@ -203,7 +203,7 @@ export function SynthPanel({
   cables,
   outline = false,
   english = false,
-  zoom = 0,
+  sectionZoom = false,
   areasOn = false,
   dimOn = false,
   liveGlow = null,
@@ -237,6 +237,10 @@ export function SynthPanel({
   // The front panel only: the end cheeks inside `view.w` are left out of the view, and not drawn.
   const face = faceView(shown);
   const cheekW = face.x;
+  const whole = useMemo(
+    () => ({ x: face.x, y: 0, w: face.w, h: face.h }),
+    [face.x, face.w, face.h]
+  );
   const scale = view.w / 2000;
 
   const table = english ? def.translation?.english : undefined;
@@ -355,10 +359,6 @@ export function SynthPanel({
     setDrag(null);
     dragRef.current = null;
   }, [def]);
-  useEffect(() => {
-    if (!zoom) lensStore.set(null);
-    return () => lensStore.set(null);
-  }, [zoom]);
   useEffect(() => {
     pendingStore.set(pending);
     if (!pending) setMouse(null);
@@ -509,275 +509,286 @@ export function SynthPanel({
 
   const onMove = (e: PointerEvent<SVGSVGElement>) => {
     if (pending) setMouse(toSvg(e));
-    // The lens follows the pointer, but holds still while a mouse button is down so it does not chase a knob drag.
-    if (zoom && (e.pointerType !== 'mouse' || !e.buttons)) {
-      const p = toSvg(e);
-      if (p) lensStore.set({ x: p.x, y: p.y });
-    }
   };
 
+  const near = useSectionZoom(svgRef, def, whole, sectionZoom && !areasOn);
+
   return (
-    <svg
-      ref={svgRef}
-      viewBox={`${face.x} 0 ${face.w} ${face.h}`}
-      className="block h-auto w-full select-none"
-      role="group"
-      aria-label={`${def.maker} ${def.name} front panel`}
-      onPointerMove={pending || zoom ? onMove : undefined}
-      onPointerDown={() => findStore.set(null)}
-      // Taking the mouse off the faceplate drops a cable that is being held. Mouse only: on a touch screen every
-      // lifted finger counts as leaving, and that must not cancel tap-one-jack-then-the-other patching.
-      onPointerLeave={(e) => {
-        lensStore.set(null);
-        if (pending && e.pointerType === 'mouse') {
-          setPending(null);
-          setMouse(null);
-        }
-      }}
-      onClick={() => {
-        if (pending) setPending(null);
-      }}
-    >
-      <PanelDefs />
-      <g id={PANEL_ALL_ID}>
-        {shown.layout ? (
-          <ModularCase layout={shown.layout} view={view} ctx={ctx} />
-        ) : outline ? (
-          <g>
-            <rect x="0" y="0" width={view.w} height={view.h} fill={PAPER} />
-            <rect x="0" y="0" width={view.w} height={view.h} fill="url(#kysGrid)" />
-            <rect
-              x={cheekW + 3}
-              y="3"
-              width={view.w - cheekW * 2 - 6}
-              height={view.h - 6}
-              rx="6"
-              fill="none"
-              stroke={INK}
-              strokeWidth="3"
-            />
-          </g>
-        ) : (
-          <g>
-            <linearGradient id="kysFace" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor={theme.panel} />
-              <stop offset="1" stopColor={theme.panel2 || theme.panel} />
-            </linearGradient>
-            <rect
-              x={cheekW}
-              y="0"
-              width={view.w - cheekW * 2}
-              height={view.h}
-              fill="url(#kysFace)"
-            />
-            <rect
-              x={cheekW}
-              y="0"
-              width={view.w - cheekW * 2}
-              height="3"
-              fill="#fff"
-              opacity="0.12"
-            />
-            <rect
-              x={cheekW}
-              y={view.h - 4}
-              width={view.w - cheekW * 2}
-              height="4"
-              fill="#000"
-              opacity="0.35"
-            />
-          </g>
-        )}
-        <StaticDecor decor={decor} ctx={ctx} />
-        <Leds decor={decor} ctx={ctx} values={values} />
-        {heatOn && !areasOn && <HeatLayer def={shown} values={values} outline={outline} />}
-        <LessonAreaLayer def={shown} quiet={areasOn || lessonDims} />
-        {/* under the controls, so a control inside a mark (the 960 CLOCK's rocker) keeps its own card */}
-        {def.marks?.map((m) => (
-          <Mark key={m.id} m={m} />
-        ))}
-        {def.controls.map((c) => {
-          if (!isShown(c, values)) return null;
-          const value = drawn(c.id);
-          const t = target ? target[c.id] : null;
-          // The second axis of a joystick (`pairOf`) is drawn by the first.
-          if (c.type === 'joystick')
-            return c.pairOf ? null : (
-              <Joystick
-                key={c.id}
-                c={c}
-                value={value}
-                value2={c.pair ? drawn(c.pair) : undefined}
-                target={t}
-                ctx={ctx}
-                onChange={turn}
-              />
-            );
-          if (c.type === 'button' && c.note != null)
-            return <Plate key={c.id} c={c} onNote={onNote} />;
-          // a momentary button: drawn off, and each click is a press, never a value
-          if (c.type === 'button' && c.press) {
-            const name = c.press;
-            return (
-              <Switch
-                key={c.id}
-                c={c}
-                value={false}
-                target={t}
-                ctx={ctx}
-                onChange={() => onPress?.(name)}
-              />
-            );
+    <>
+      {near.close && (
+        <div className={cn('kys-whole-panel-at', near.atRight && 'is-left')}>
+          <button type="button" className="kys-whole-panel" onClick={near.whole}>
+            Whole panel <kbd>Esc</kbd>
+          </button>
+        </div>
+      )}
+      <svg
+        ref={svgRef}
+        {...near.handlers}
+        viewBox={`${face.x} 0 ${face.w} ${face.h}`}
+        className={cn('block h-auto w-full select-none', sectionZoom && 'kys-section-zoom')}
+        role="group"
+        aria-label={`${def.maker} ${def.name} front panel`}
+        onPointerMove={pending ? onMove : undefined}
+        onPointerDown={() => findStore.set(null)}
+        // Taking the mouse off the faceplate drops a cable that is being held. Mouse only: on a touch screen every
+        // lifted finger counts as leaving, and that must not cancel tap-one-jack-then-the-other patching.
+        onPointerLeave={(e) => {
+          // The Whole panel button lies over the faceplate: going to it is not leaving.
+          const to = e.relatedTarget;
+          if (to instanceof Element && to.closest('.kys-whole-panel')) return;
+          if (pending && e.pointerType === 'mouse') {
+            setPending(null);
+            setMouse(null);
           }
-          // const Comp = knob ? Knob : fader ? Fader : select ? Select : menu ? MenuRow : Switch
-          if (c.type === 'knob')
-            return <Knob key={c.id} c={c} value={value} target={t} ctx={ctx} onChange={turn} />;
-          if (c.type === 'fader')
-            return <Fader key={c.id} c={c} value={value} target={t} ctx={ctx} onChange={turn} />;
-          if (c.type === 'select')
-            return (
-              <Select
-                key={c.id}
-                c={c}
-                value={value}
-                target={t}
-                ctx={ctx}
-                // A matrix reads the other controls (the rest keep their memo). Its lamps show the panel's own amounts,
-                // so a click decides on those and sets them outright, never by how far a lane has moved them.
-                onChange={c.matrix ? onChange : turn}
-                values={c.matrix ? values : undefined}
+        }}
+        onClick={() => {
+          if (pending) setPending(null);
+        }}
+      >
+        <PanelDefs />
+        <g id={PANEL_ALL_ID}>
+          {shown.layout ? (
+            <ModularCase layout={shown.layout} view={view} ctx={ctx} />
+          ) : outline ? (
+            <g>
+              <rect x="0" y="0" width={view.w} height={view.h} fill={PAPER} />
+              <rect x="0" y="0" width={view.w} height={view.h} fill="url(#kysGrid)" />
+              <rect
+                x={cheekW + 3}
+                y="3"
+                width={view.w - cheekW * 2 - 6}
+                height={view.h - 6}
+                rx="6"
+                fill="none"
+                stroke={INK}
+                strokeWidth="3"
               />
-            );
-          if (c.type === 'menu')
-            return <MenuRow key={c.id} c={c} value={value} target={t} ctx={ctx} onChange={turn} />;
-          return <Switch key={c.id} c={c} value={value} target={t} ctx={ctx} onChange={turn} />;
-        })}
-        {def.jacks.map((j) =>
-          inMatrix.has(j.id) ? null : (
-            <Jack key={j.id} j={j} ctx={ctx} pending={pending === j.id} onJack={onJack} />
-          )
-        )}
-        {dimOn && !areasOn && (
-          <DimLayer def={def} cables={cables} values={values} outline={outline} />
-        )}
-        {lessonDims && <LessonDim def={shown} outline={outline} />}
-        {liveGlow && !areasOn && (
-          <LiveLayer def={def} live={liveGlow} cables={cables} values={values} />
-        )}
-        {liveGlow && !areasOn && <LivePointers def={def} cables={cables} values={values} />}
-        {wheelUp && !areasOn && (
-          <WheelLayer def={def} up={wheelUp} values={moved ? { ...values, ...moved } : values} />
-        )}
-        {heatOn && !areasOn && <HeatRanks def={shown} values={values} outline={outline} />}
-        {def.matrix && (
-          <Matrix
-            def={def}
-            cables={drawnCables}
-            ctx={ctx}
-            onConnect={onConnect}
-            onRemoveCable={(k) => {
-              const i = patchIndex(drawnCables[k]);
-              if (i >= 0) onRemoveCable(i);
-            }}
-            faded={dimOn && !areasOn && mapState ? (id) => mapState[id] === 'dead' : null}
-          />
-        )}
-        <g>
-          {drawnCables.map((cb) => {
-            if (isPin(cb)) return null;
-            const i = patchIndex(cb);
-            const a = jackById[cb.from];
-            const b = jackById[cb.to];
-            if (!a || !b) return null;
-            const id = `${cb.from}>${cb.to}`;
-            const lifted: CablePoint | null =
-              drag && i >= 0 && drag.i === i
-                ? drag.snap
-                  ? jackById[drag.snap]
-                  : { x: drag.x, y: drag.y, r: 12 }
-                : null;
-            const hover: CableHandlers | null =
-              pending || drag
-                ? null
-                : {
-                    onPointerEnter: (e) => {
-                      if (e.pointerType === 'mouse') focusStore.set(cableFocus(e, cb.from, cb.to));
-                    },
-                    onPointerMove: (e) => {
-                      if (e.pointerType === 'mouse' && !e.buttons)
-                        focusStore.set(cableFocus(e, cb.from, cb.to));
-                    },
-                    onPointerLeave: () =>
-                      focusStore.set((s) => (s && s.id === id ? { ...s, tip: false } : s)),
-                  };
-            // While a new cable is being held, plugs let clicks through to the jack underneath them.
-            return (
-              <Cable
-                key={id}
-                a={lifted && drag && drag.end === 'from' ? lifted : a}
-                b={lifted && drag && drag.end === 'to' ? lifted : b}
-                color={cb.color}
-                scale={scale}
-                active={focusedCable === id || !!guidedCables?.includes(id) || !!lifted}
-                marked={!areasOn && !tutored && lessonCables.includes(id)}
-                faded={
-                  !lifted &&
-                  ((dimOn && !areasOn && !!mapState && mapState[id] === 'dead') ||
-                    (lessonDims && !lessonCables.includes(id)))
-                }
-                hover={hover}
-                plugs={
-                  pending || !onMoveCable || i < 0
-                    ? null
-                    : [plugProps(i, 'from'), plugProps(i, 'to')]
-                }
-                passive={!!pending || i < 0}
-                drop={id === plugged}
-                onRemove={(e) => {
-                  e.stopPropagation();
-                  focusStore.set((s) => (s && s.id === id ? null : s));
-                  if (i >= 0) onRemoveCable(i);
-                }}
+            </g>
+          ) : (
+            <g>
+              <linearGradient id="kysFace" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor={theme.panel} />
+                <stop offset="1" stopColor={theme.panel2 || theme.panel} />
+              </linearGradient>
+              <rect
+                x={cheekW}
+                y="0"
+                width={view.w - cheekW * 2}
+                height={view.h}
+                fill="url(#kysFace)"
               />
-            );
+              <rect
+                x={cheekW}
+                y="0"
+                width={view.w - cheekW * 2}
+                height="3"
+                fill="#fff"
+                opacity="0.12"
+              />
+              <rect
+                x={cheekW}
+                y={view.h - 4}
+                width={view.w - cheekW * 2}
+                height="4"
+                fill="#000"
+                opacity="0.35"
+              />
+            </g>
+          )}
+          <StaticDecor decor={decor} ctx={ctx} />
+          <Leds decor={decor} ctx={ctx} values={values} />
+          {heatOn && !areasOn && <HeatLayer def={shown} values={values} outline={outline} />}
+          <LessonAreaLayer def={shown} quiet={areasOn || lessonDims} />
+          {/* under the controls, so a control inside a mark (the 960 CLOCK's rocker) keeps its own card */}
+          {def.marks?.map((m) => (
+            <Mark key={m.id} m={m} />
+          ))}
+          {def.controls.map((c) => {
+            if (!isShown(c, values)) return null;
+            const value = drawn(c.id);
+            const t = target ? target[c.id] : null;
+            // The second axis of a joystick (`pairOf`) is drawn by the first.
+            if (c.type === 'joystick')
+              return c.pairOf ? null : (
+                <Joystick
+                  key={c.id}
+                  c={c}
+                  value={value}
+                  value2={c.pair ? drawn(c.pair) : undefined}
+                  target={t}
+                  ctx={ctx}
+                  onChange={turn}
+                />
+              );
+            if (c.type === 'button' && c.note != null)
+              return <Plate key={c.id} c={c} onNote={onNote} />;
+            // a momentary button: drawn off, and each click is a press, never a value
+            if (c.type === 'button' && c.press) {
+              const name = c.press;
+              return (
+                <Switch
+                  key={c.id}
+                  c={c}
+                  value={false}
+                  target={t}
+                  ctx={ctx}
+                  onChange={() => onPress?.(name)}
+                />
+              );
+            }
+            // const Comp = knob ? Knob : fader ? Fader : select ? Select : menu ? MenuRow : Switch
+            if (c.type === 'knob')
+              return <Knob key={c.id} c={c} value={value} target={t} ctx={ctx} onChange={turn} />;
+            if (c.type === 'fader')
+              return <Fader key={c.id} c={c} value={value} target={t} ctx={ctx} onChange={turn} />;
+            if (c.type === 'select')
+              return (
+                <Select
+                  key={c.id}
+                  c={c}
+                  value={value}
+                  target={t}
+                  ctx={ctx}
+                  // A matrix reads the other controls (the rest keep their memo). Its lamps show the panel's own amounts,
+                  // so a click decides on those and sets them outright, never by how far a lane has moved them.
+                  onChange={c.matrix ? onChange : turn}
+                  values={c.matrix ? values : undefined}
+                />
+              );
+            if (c.type === 'menu')
+              return (
+                <MenuRow key={c.id} c={c} value={value} target={t} ctx={ctx} onChange={turn} />
+              );
+            return <Switch key={c.id} c={c} value={value} target={t} ctx={ctx} onChange={turn} />;
           })}
-          {drag && drag.snap && jackById[drag.snap] && (
-            <circle
-              className="kys-pulse"
-              cx={jackById[drag.snap].x}
-              cy={jackById[drag.snap].y}
-              r={(jackById[drag.snap].r || 16) * 1.5}
-              fill="none"
-              stroke="#fff"
-              strokeWidth="3"
-              pointerEvents="none"
+          {def.jacks.map((j) =>
+            inMatrix.has(j.id) ? null : (
+              <Jack key={j.id} j={j} ctx={ctx} pending={pending === j.id} onJack={onJack} />
+            )
+          )}
+          {dimOn && !areasOn && (
+            <DimLayer def={def} cables={cables} values={values} outline={outline} />
+          )}
+          {lessonDims && <LessonDim def={shown} outline={outline} />}
+          {liveGlow && !areasOn && (
+            <LiveLayer def={def} live={liveGlow} cables={cables} values={values} />
+          )}
+          {liveGlow && !areasOn && <LivePointers def={def} cables={cables} values={values} />}
+          {wheelUp && !areasOn && (
+            <WheelLayer def={def} up={wheelUp} values={moved ? { ...values, ...moved } : values} />
+          )}
+          {heatOn && !areasOn && <HeatRanks def={shown} values={values} outline={outline} />}
+          {def.matrix && (
+            <Matrix
+              def={def}
+              cables={drawnCables}
+              ctx={ctx}
+              onConnect={onConnect}
+              onRemoveCable={(k) => {
+                const i = patchIndex(drawnCables[k]);
+                if (i >= 0) onRemoveCable(i);
+              }}
+              faded={dimOn && !areasOn && mapState ? (id) => mapState[id] === 'dead' : null}
             />
           )}
-          {leaving.map(({ k, cable }) =>
-            jackById[cable.from] && jackById[cable.to] ? (
-              <FallingCable
-                key={k}
-                a={jackById[cable.from]}
-                b={jackById[cable.to]}
-                color={cable.color}
-                scale={scale}
-                onDone={() => setLeaving((l) => l.filter((x) => x.k !== k))}
+          <g>
+            {drawnCables.map((cb) => {
+              if (isPin(cb)) return null;
+              const i = patchIndex(cb);
+              const a = jackById[cb.from];
+              const b = jackById[cb.to];
+              if (!a || !b) return null;
+              const id = `${cb.from}>${cb.to}`;
+              const lifted: CablePoint | null =
+                drag && i >= 0 && drag.i === i
+                  ? drag.snap
+                    ? jackById[drag.snap]
+                    : { x: drag.x, y: drag.y, r: 12 }
+                  : null;
+              const hover: CableHandlers | null =
+                pending || drag
+                  ? null
+                  : {
+                      onPointerEnter: (e) => {
+                        if (e.pointerType === 'mouse')
+                          focusStore.set(cableFocus(e, cb.from, cb.to));
+                      },
+                      onPointerMove: (e) => {
+                        if (e.pointerType === 'mouse' && !e.buttons)
+                          focusStore.set(cableFocus(e, cb.from, cb.to));
+                      },
+                      onPointerLeave: () =>
+                        focusStore.set((s) => (s && s.id === id ? { ...s, tip: false } : s)),
+                    };
+              // While a new cable is being held, plugs let clicks through to the jack underneath them.
+              return (
+                <Cable
+                  key={id}
+                  a={lifted && drag && drag.end === 'from' ? lifted : a}
+                  b={lifted && drag && drag.end === 'to' ? lifted : b}
+                  color={cb.color}
+                  scale={scale}
+                  active={focusedCable === id || !!guidedCables?.includes(id) || !!lifted}
+                  marked={!areasOn && !tutored && lessonCables.includes(id)}
+                  faded={
+                    !lifted &&
+                    ((dimOn && !areasOn && !!mapState && mapState[id] === 'dead') ||
+                      (lessonDims && !lessonCables.includes(id)))
+                  }
+                  hover={hover}
+                  plugs={
+                    pending || !onMoveCable || i < 0
+                      ? null
+                      : [plugProps(i, 'from'), plugProps(i, 'to')]
+                  }
+                  passive={!!pending || i < 0}
+                  drop={id === plugged}
+                  onRemove={(e) => {
+                    e.stopPropagation();
+                    focusStore.set((s) => (s && s.id === id ? null : s));
+                    if (i >= 0) onRemoveCable(i);
+                  }}
+                />
+              );
+            })}
+            {drag && drag.snap && jackById[drag.snap] && (
+              <circle
+                className="kys-pulse"
+                cx={jackById[drag.snap].x}
+                cy={jackById[drag.snap].y}
+                r={(jackById[drag.snap].r || 16) * 1.5}
+                fill="none"
+                stroke="#fff"
+                strokeWidth="3"
+                pointerEvents="none"
               />
-            ) : null
-          )}
-          {pending && mouse && jackById[pending] && (
-            <Cable a={jackById[pending]} b={mouse} color="#ffffff" scale={scale} ghost />
-          )}
+            )}
+            {leaving.map(({ k, cable }) =>
+              jackById[cable.from] && jackById[cable.to] ? (
+                <FallingCable
+                  key={k}
+                  a={jackById[cable.from]}
+                  b={jackById[cable.to]}
+                  color={cable.color}
+                  scale={scale}
+                  onDone={() => setLeaving((l) => l.filter((x) => x.k !== k))}
+                />
+              ) : null
+            )}
+            {pending && mouse && jackById[pending] && (
+              <Cable a={jackById[pending]} b={mouse} color="#ffffff" scale={scale} ghost />
+            )}
+          </g>
+          {/* Over the cables, so a number is never under one. */}
+          {!areasOn && <LaneLayer def={shown} values={values} />}
+          {!areasOn && <OfferLayer def={shown} values={values} />}
+          {!areasOn && <LessonBadges def={shown} values={values} />}
         </g>
-        {/* Over the cables, so a number is never under one. */}
-        {!areasOn && <LaneLayer def={shown} values={values} />}
-        {!areasOn && <OfferLayer def={shown} values={values} />}
-        {!areasOn && <LessonBadges def={shown} values={values} />}
-      </g>
-      {dimOn && !areasOn && <DoorRings def={def} values={values} />}
-      <Locator def={def} />
-      {areasOn && <AreaLayer def={def} />}
-      {zoom > 0 && <Lens view={view} zoom={zoom} source={PANEL_ALL_ID} />}
-    </svg>
+        {dimOn && !areasOn && <DoorRings def={def} values={values} />}
+        <Locator def={def} />
+        {areasOn && <AreaLayer def={def} />}
+      </svg>
+    </>
   );
 }
