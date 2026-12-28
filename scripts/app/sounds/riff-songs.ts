@@ -5,7 +5,8 @@
  */
 import type { PatternRole } from '@prisma/client';
 import { importPhrase } from '@/lib/app/sequencer/import';
-import type { Pattern, Step } from '@/lib/app/sequencer/pattern';
+import { SLIDE_OVERLAP } from '@/lib/app/sequencer/compile';
+import { ACCENT_VELOCITY, type Pattern, type Step } from '@/lib/app/sequencer/pattern';
 import type { PhraseNote, Preset, SynthDef } from '@/lib/app/synths/contract';
 import {
   buildSong,
@@ -35,15 +36,37 @@ export interface RiffSong {
 export const songKey = (synth: string, sound: string): string =>
   `researched:${synth}-songs/${sound}`;
 
-/** The gate most of a riff's notes have, in steps, to two decimals. */
-function usualGate(a: Pattern): number {
+/** The value most of a list has; undefined for an empty list. */
+function usual(values: number[]): number | undefined {
   const count = new Map<number, number>();
-  for (const step of a.parts[0].steps)
-    for (const n of step.notes) {
-      const gate = Math.round(n.gate * 100) / 100;
-      count.set(gate, (count.get(gate) ?? 0) + 1);
-    }
-  return [...count].sort((x, y) => y[1] - x[1])[0][0];
+  for (const v of values) count.set(v, (count.get(v) ?? 0) + 1);
+  return [...count].sort((x, y) => y[1] - x[1])[0]?.[0];
+}
+
+/** The gate most of a riff's notes have, in steps, to two decimals. */
+const usualGate = (a: Pattern): number =>
+  usual(a.parts[0].steps.flatMap((s) => s.notes.map((n) => Math.round(n.gate * 100) / 100))) ?? 1;
+
+/** The velocity most of a riff's unaccented notes have, so part B is as loud as part A. */
+const usualVelocity = (a: Pattern): number | undefined =>
+  usual(
+    a.parts[0].steps.flatMap((s) =>
+      s.notes.flatMap((n) =>
+        n.velocity === undefined || n.velocity >= ACCENT_VELOCITY ? [] : [n.velocity]
+      )
+    )
+  );
+
+/**
+ * Slid notes held until just past the note they slide to. The sequencer does that for a slide to the very next step, but
+ * a longer one plays its own gate, and one that ended where the next note starts would strike it again and not glide.
+ */
+export function slidesHeld(steps: Step[]): Step[] {
+  return steps.map((step, i) => {
+    const next = steps.findIndex((s, k) => k > i && s.notes.length > 0);
+    if (!step.slide || next - i < 2) return step;
+    return { ...step, notes: step.notes.map((n) => ({ ...n, gate: next - i + SLIDE_OVERLAP })) };
+  });
 }
 
 /**
@@ -100,8 +123,21 @@ export function buildRiffSong(def: SynthDef, sound: Preset, s: RiffSong): Patter
     notes: s.notes,
     key: songKey(def.id, s.sound),
   });
-  if (pattern.lanes?.length) checkHands(def, sound, pattern);
-  return pattern;
+  const velocity = usualVelocity(a);
+  const soft = (step: Step): Step =>
+    velocity === undefined || step.accent
+      ? step
+      : { ...step, notes: step.notes.map((n) => ({ velocity, ...n })) };
+  const [partA, partB] = pattern.parts;
+  const song: Pattern = {
+    ...pattern,
+    parts: [
+      { ...partA, steps: slidesHeld(partA.steps) },
+      { ...partB, steps: slidesHeld(partB.steps).map(soft) },
+    ],
+  };
+  if (song.lanes?.length) checkHands(def, sound, song);
+  return song;
 }
 
 /**

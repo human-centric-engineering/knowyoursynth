@@ -3,6 +3,7 @@
  * slides are marked as slides, and a lane is only on a control the lesson suggests turning.
  */
 import { describe, expect, it } from 'vitest';
+import { compileLoop, seededRng } from '@/lib/app/sequencer/compile';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { wave } from '@/scripts/app/sounds/lane-kit';
 import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
@@ -36,6 +37,28 @@ describe('buildRiffSong', () => {
     const { parts } = buildRiffSong(def, soundOf('tb-dub-drift'), song('tb-dub-drift'));
     const gates = parts[1].steps.flatMap((s) => (s.slide ? [] : s.notes.map((n) => n.gate)));
     expect(gates).toContain(2);
+  });
+
+  it('plays a held slide past the start of the note it slides to, in both parts', () => {
+    const pattern = buildRiffSong(def, soundOf('tb-one-breath'), song('tb-one-breath'));
+    for (const loop of [0, 3]) {
+      const { notes } = compileLoop(pattern, { loop, rng: seededRng(1) });
+      // the first phrase: four notes of two steps, slid together
+      for (const k of [0, 1, 2])
+        expect(notes[k][0] + notes[k][2], `loop ${loop} note ${k}`).toBeGreaterThan(
+          notes[k + 1][0]
+        );
+    }
+  });
+
+  it('plays part B as softly as the riff', () => {
+    const sound = soundOf('tb-snowfall');
+    const { parts } = buildRiffSong(def, sound, song('tb-snowfall'));
+    const riff = new Set(sound.phrase.steps.map((n) => n[3]));
+    const heard = parts[1].steps.flatMap((s) => s.notes.map((n) => n.velocity));
+    expect(heard.length).toBeGreaterThan(0);
+    for (const v of heard) expect(riff).toContain(v);
+    expect(Math.max(...heard.map((v) => v ?? 1))).toBeLessThan(0.8);
   });
 
   it('rides the lane over both parts', () => {
