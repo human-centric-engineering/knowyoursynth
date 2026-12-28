@@ -9,7 +9,14 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { closeUp, closest } from '@/components/app/panel/section-zoom';
 import { SynthPanel } from '@/components/app/panel/synth-panel';
-import { findStore, highlightStore, pendingStore } from '@/components/app/synth/stores';
+import {
+  findStore,
+  highlightStore,
+  laneStore,
+  lessonAreaStore,
+  offerStore,
+  pendingStore,
+} from '@/components/app/synth/stores';
 import { SYNTH_DEFS } from '@/lib/app/synths/defs';
 import modelD from '@/lib/app/synths/defs/model-d';
 import neutron from '@/lib/app/synths/defs/neutron';
@@ -53,7 +60,20 @@ afterEach(() => {
   document.documentElement.removeAttribute('data-less-movement');
   findStore.set(null);
   highlightStore.set([]);
+  pendingStore.set(null);
+  offerStore.set([]);
+  laneStore.set(null);
+  lessonAreaStore.set([]);
+  document.querySelectorAll('[data-extra]').forEach((el) => el.remove());
 });
+/** Something else on the page beside the panel. */
+const beside = (html: string) => {
+  const div = document.createElement('div');
+  div.dataset.extra = '';
+  div.innerHTML = html;
+  document.body.append(div);
+  return div;
+};
 
 describe('closest', () => {
   it('stops where the usual knob is easy to read, so a panel of big knobs comes less close', () => {
@@ -197,5 +217,131 @@ describe('a click on bare panel', () => {
       expect(box()).toBe(WHOLE);
       expect(svg.style.cursor).toBe('');
     }
+  });
+
+  it('has classes of its own for the pointer, and still cannot be selected', () => {
+    const { svg } = drawn();
+    expect(svg.classList.contains('select-none')).toBe(true);
+    expect(svg.classList.contains('kys-section-zoom')).toBe(true);
+  });
+
+  it('hears Escape past a drawer that is put away, and leaves it to one that is open', () => {
+    const { click, box } = drawn();
+    click(one);
+    const close = box();
+    // The Patches drawer is always on the page, hidden.
+    const drawer = beside('<div role="dialog" hidden></div>').firstElementChild;
+    drawer?.removeAttribute('hidden');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(box()).toBe(close);
+    drawer?.setAttribute('hidden', '');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(box()).toBe(WHOLE);
+  });
+
+  it('leaves keys typed in a field, in a dialog or with a modifier alone', () => {
+    const { click, box } = drawn();
+    click(one);
+    const close = box();
+    const field = beside('<input />').firstElementChild as HTMLInputElement;
+    fireEvent.keyDown(field, { key: 'Escape' });
+    for (const key of ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']) {
+      expect(fireEvent.keyDown(window, { key, metaKey: true })).toBe(true);
+      expect(fireEvent.keyDown(window, { key, altKey: true })).toBe(true);
+    }
+    beside('<dialog open></dialog>');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(box()).toBe(close);
+  });
+
+  it('does not zoom for a click that puts a drawer or the strip away', () => {
+    const { svg, mouse, click, box } = drawn();
+    const drawer = beside('<div role="dialog"></div>');
+    click(one);
+    expect(box()).toBe(WHOLE);
+    drawer.remove();
+    const strip = beside('<div class="kys-design" data-open="true"></div>').firstElementChild;
+    fireEvent.pointerDown(svg, { ...mouse, clientX: one.x, clientY: one.y });
+    strip?.removeAttribute('data-open');
+    fireEvent.click(svg, { clientX: one.x, clientY: one.y });
+    expect(box()).toBe(WHOLE);
+    // One that stays open through the press does not stop it.
+    strip?.setAttribute('data-open', 'true');
+    click(one);
+    expect(box()).not.toBe(WHOLE);
+  });
+
+  it('shows the whole panel for an offer, a mod lane or a lesson section out of sight', () => {
+    const { click, box } = drawn();
+    const far = () => {
+      const [x, y, w, h] = (box() ?? '').split(' ').map(Number);
+      const out = (c: { x: number; y: number }) => c.x < x || c.x > x + w || c.y < y || c.y > y + h;
+      return {
+        id: modelD.controls.find(out)?.id ?? '',
+        area: modelD.areas.find((a) => a.rects.every((r) => out(centre(r))))?.id ?? '',
+      };
+    };
+    for (const mark of [
+      () => offerStore.set([{ id: far().id }]),
+      () => laneStore.set({ id: far().id, step: 0 }),
+      () => lessonAreaStore.set([far().area]),
+    ]) {
+      click(one);
+      expect(box()).not.toBe(WHOLE);
+      act(mark);
+      expect(box()).toBe(WHOLE);
+      act(() => {
+        offerStore.set([]);
+        laneStore.set(null);
+      });
+    }
+  });
+
+  it('moves to a control that Tab reaches out of sight', () => {
+    const { click, box } = drawn();
+    click(one);
+    const close = box();
+    const [x, , w] = (close ?? '').split(' ').map(Number);
+    const knob = screen.getAllByRole('slider')[0];
+    const at = (left: number) =>
+      vi.spyOn(knob, 'getBoundingClientRect').mockReturnValue(new DOMRect(left, 200, 40, 40));
+    at(x + w / 2);
+    fireEvent.focusIn(knob);
+    expect(box()).toBe(close);
+    at(x + w + 100 < face.x + face.w ? x + w + 100 : x - 200);
+    fireEvent.focusIn(knob);
+    expect(box()).not.toBe(close);
+    expect(box()).not.toBe(WHOLE);
+  });
+
+  it('goes a little past the top edge, clear of the Whole panel button, and no further', () => {
+    const { svg, mouse, click, box } = drawn();
+    click(one);
+    fireEvent.pointerDown(svg, { ...mouse, clientX: 300, clientY: 100 });
+    fireEvent.pointerMove(svg, { ...mouse, clientX: 300, clientY: 5000 });
+    const top = Number((box() ?? '').split(' ')[1]);
+    expect(top).toBeLessThan(0);
+    expect(top).toBeGreaterThan(-60);
+  });
+
+  it('is shown whole when the Areas view comes on', () => {
+    const props = {
+      def: modelD,
+      values: modelD.init,
+      cables: [],
+      sectionZoom: true,
+      onChange,
+      onConnect: vi.fn(),
+      onRemoveCable: vi.fn(),
+    };
+    const { container, rerender } = render(<SynthPanel {...props} />);
+    const svg = container.querySelector('svg') as SVGSVGElement;
+    const at = { clientX: one.x, clientY: one.y };
+    fireEvent.pointerDown(svg, { button: 0, buttons: 1, pointerType: 'mouse', ...at });
+    fireEvent.click(svg, at);
+    expect(svg.getAttribute('viewBox')).not.toBe(WHOLE);
+    rerender(<SynthPanel {...props} areasOn />);
+    expect(svg.getAttribute('viewBox')).toBe(WHOLE);
+    expect(screen.queryByRole('button', { name: /Whole panel/ })).toBeNull();
   });
 });

@@ -58,6 +58,7 @@ import {
   useLessonDims,
   type WheelUp,
 } from '@/components/app/panel/layers';
+import { cn } from '@/lib/utils';
 import { useSectionZoom } from '@/components/app/panel/section-zoom';
 import { LiveLayer, type LiveGlow } from '@/components/app/panel/live-layer';
 import { LivePointers } from '@/components/app/panel/live-pointer';
@@ -532,7 +533,7 @@ export function SynthPanel({
         ref={svgRef}
         {...near.handlers}
         viewBox={`${face.x} 0 ${face.w} ${face.h}`}
-        className={`block h-auto w-full select-none${sectionZoom ? 'kys-section-zoom' : ''}`}
+        className={cn('block h-auto w-full select-none', sectionZoom && 'kys-section-zoom')}
         role="group"
         aria-label={`${def.maker} ${def.name} front panel`}
         onPointerMove={pending || zoom ? onMove : undefined}
