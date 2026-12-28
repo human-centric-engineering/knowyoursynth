@@ -8,6 +8,7 @@
  * See `.context/app/sound-specs.md`.
  */
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
+import { ADVANCED } from '@/scripts/app/sounds/tb-303/advanced';
 
 export const SOUNDS: SoundSpec[] = [
   {
@@ -10662,4 +10663,8 @@ export const SOUNDS: SoundSpec[] = [
       },
     ],
   },
+  ...ADVANCED,
 ];
+
+/** The effects they come with, kept apart from the lessons. */
+export { EFFECTS } from '@/scripts/app/sounds/tb-303/effects';

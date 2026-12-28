@@ -95,7 +95,14 @@
           "try": "Switch to square",
           "hear": "A hollower, rounder line with the same squelch."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.28,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "td-distorted-acid",
@@ -177,7 +184,18 @@
           "try": "Drop to 2",
           "hear": "Just a little grit; the squelch comes back into focus."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.312,
+          "feedback": 0.28,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "td-round-bass",
@@ -318,7 +336,18 @@
           "try": "Drop to 6",
           "hear": "The pitch goes and only clicks are left."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.349,
+          "feedback": 0.4,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "td-rolling-sixteenths",
@@ -424,7 +453,14 @@
           "try": "Drop to 2",
           "hear": "The line goes darker and the accents become the only bright notes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.296,
+          "feedback": 0.28,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "td-acid-techno",
@@ -513,7 +549,18 @@
           "try": "Push to 10",
           "hear": "The accents start to whistle on their own on top of the distortion."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.274,
+          "feedback": 0.26,
+          "mix": 0.13
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "td-rave-fuzz",
@@ -594,7 +641,13 @@
           "try": "Raise to 8",
           "hear": "A growling squelch appears inside the fuzz on each note."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "td-electro-funk",
@@ -770,7 +823,14 @@
           "try": "Raise to 7",
           "hear": "The square clips into a buzzing fuzz and loses most of its hollowness."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.326,
+          "feedback": 0.3,
+          "mix": 0.15
+        }
+      }
     },
     {
       "id": "td-high-lead",
@@ -862,7 +922,18 @@
           "try": "Switch the distortion off",
           "hear": "A thinner, plainer lead with more of the filter movement showing."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.374,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "td-dub-acid",
@@ -944,7 +1015,18 @@
           "try": "Switch to square",
           "hear": "A hollower, rounder wow that sits lower in the mix."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.48,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "td-res-zaps",
@@ -1023,7 +1105,18 @@
           "try": "Drop to 7",
           "hear": "The zaps lose their pitch and become a plain acid squelch."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.45,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "td-slow-chord-arp",
@@ -1108,7 +1201,22 @@
           "try": "Raise to 6",
           "hear": "Each note gains a soft \"wow\" as the filter moves."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.539,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "td-tape-square-arp",
@@ -1215,7 +1323,22 @@
           "try": "Switch to sawtooth",
           "hear": "A brighter, buzzier arpeggio that sits further forward."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "td-trip-hop-squelch",
@@ -1304,7 +1427,18 @@
           "try": "Switch to square",
           "hear": "A rounder, hollow squelch that sits lower behind the drums."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.3,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "td-res-bells",
@@ -1386,7 +1520,18 @@
           "try": "Switch to sawtooth",
           "hear": "More buzz under the ring, so it sounds less like a bell and more like a synth."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.571,
+          "feedback": 0.42,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "td-country-two-step",
@@ -1563,7 +1708,13 @@
           "try": "Set to −5",
           "hear": "The riff moves down to B, lower and heavier."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "td-gospel-call",
@@ -1653,7 +1804,13 @@
           "try": "Drop to 2",
           "hear": "Shorter, punchier notes; the call and answer sound more clipped."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "td-swamp-burn",
@@ -1743,7 +1900,18 @@
           "try": "Raise to 4.5 once RESONANCE is up",
           "hear": "The squelch gets brighter and moves to the front."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.363,
+          "feedback": 0.25,
+          "mix": 0.13
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "td-rollin-scratchin",
@@ -1832,7 +2000,18 @@
           "try": "Switch off",
           "hear": "You hear how much of the sound is the distortion."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.312,
+          "feedback": 0.22,
+          "mix": 0.11
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "td-london-acid-city",
@@ -1914,7 +2093,18 @@
           "try": "Raise to 10",
           "hear": "A full-on, ear-splitting roar."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.286,
+          "feedback": 0.28,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "td-free-party",
@@ -1996,7 +2186,18 @@
           "try": "Raise to 5",
           "hear": "Brighter and more frantic."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.274,
+          "feedback": 0.28,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "td-gabber-acid",
@@ -2078,7 +2279,18 @@
           "try": "Drop to 3",
           "hear": "Heavier, darker, less piercing."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.213,
+          "feedback": 0.22,
+          "mix": 0.11
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "td-gabber-kick",
@@ -2362,7 +2574,18 @@
           "try": "Raise to 8",
           "hear": "A sharper, more cutting fuzz."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.24,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "td-digital-hardcore",
@@ -2721,7 +2944,13 @@
           "try": "Raise to 6",
           "hear": "A harsher, more ragged roar."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.886,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "td-thrash-chug",
@@ -2870,7 +3099,13 @@
           "try": "Drop to 3",
           "hear": "More like a fuzz bass than a guitar."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "td-blues-harp",
@@ -2940,7 +3175,18 @@
           "try": "Switch off",
           "hear": "An acoustic harmonica instead."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.093,
+          "feedback": 0.25,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "td-fuzz-solo",
@@ -3007,7 +3253,18 @@
           "try": "Drop to 4",
           "hear": "A cleaner, bluesier solo."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.596,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "td-hardcore-rave",
@@ -3075,7 +3332,18 @@
           "try": "Drop to 2",
           "hear": "Darker, more like darkcore."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.274,
+          "feedback": 0.26,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "td-full-on-psy",
@@ -3231,7 +3499,18 @@
           "try": "Raise to 10",
           "hear": "A screaming, alien twist."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.259,
+          "feedback": 0.36,
+          "mix": 0.19
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "td-boys-noize",
@@ -3303,7 +3582,18 @@
           "try": "Drop to 2",
           "hear": "A woollier, darker distortion."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.24,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "td-justice-bass",
@@ -3372,7 +3662,13 @@
           "try": "Switch to Sawtooth",
           "hear": "Even more aggressive."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "td-acid-breaks",
@@ -3443,7 +3739,18 @@
           "try": "Raise to 9",
           "hear": "A nastier, more big-beat fuzz."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.28,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "td-industrial-techno",
@@ -3509,7 +3816,13 @@
           "try": "Raise to 6",
           "hear": "A rougher, crunchier rumble."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "td-squelch-scream-lead",
@@ -3601,7 +3914,18 @@
           "try": "Set to 0",
           "hear": "Back down to a bass line."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.291,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "td-baile-funk",
@@ -3850,7 +4174,18 @@
           "try": "Raise to 9",
           "hear": "The loop turns acid."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.187,
+          "feedback": 0.22,
+          "mix": 0.11
+        },
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "td-bootsy-fuzz",
@@ -3976,7 +4311,22 @@
           "try": "Switch to Sawtooth",
           "hear": "A brassier, less whistle-like whine."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.3,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "td-dancehall-riddim",
@@ -4101,7 +4451,18 @@
           "try": "Raise to 7",
           "hear": "A grittier, digital-dub weight."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.605,
+          "feedback": 0.45,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "td-steppers",
@@ -4167,7 +4528,18 @@
           "try": "Switch to Sawtooth",
           "hear": "A buzzier, more digital steppers bass."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.286,
+          "feedback": 0.42,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "td-can-groove",
@@ -4234,7 +4606,18 @@
           "try": "Raise to 8",
           "hear": "More like a fuzzed-out jam."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.25,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "td-space-rock",
@@ -4316,7 +4699,22 @@
           "try": "Raise to 9",
           "hear": "A thinner, more cutting overload."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.263,
+          "feedback": 0.42,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "td-shoegaze",
@@ -4378,7 +4776,22 @@
           "try": "Set to 0",
           "hear": "In tune, and the haze clears a little."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.55
+        },
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.4,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.955,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "td-new-rave",
@@ -4460,7 +4873,18 @@
           "try": "Raise to 8",
           "hear": "More rave, less indie."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.19,
+          "feedback": 0.24,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "td-liquid-roller",
@@ -4929,7 +5353,18 @@
           "try": "Drop to 3",
           "hear": "Tighter, more like an acid house line."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.48,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "td-detroit-techno-bass",
@@ -4993,7 +5428,22 @@
           "try": "Raise to 8.5",
           "hear": "A darker, acid-tinged pulse."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.312,
+          "feedback": 0.3,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "td-nu-disco",
@@ -5065,7 +5515,17 @@
           "try": "Switch to Square",
           "hear": "Rounder, more like a Juno bass."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "td-ragga-sub",
@@ -5184,7 +5644,18 @@
           "try": "Raise to 8",
           "hear": "A rubberier, funkier bow."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.326,
+          "feedback": 0.26,
+          "mix": 0.13
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "td-cumbia-villera",
@@ -5250,7 +5721,18 @@
           "try": "Switch to Square",
           "hear": "A rounder, more traditional tone."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.298,
+          "feedback": 0.28,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "td-feedback-howl",
@@ -5307,7 +5789,18 @@
           "try": "Drop to 2",
           "hear": "A darker, rumbling feedback."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.539,
+          "feedback": 0.45,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "td-harsh-noise",
@@ -5496,7 +5989,18 @@
           "try": "Raise to 2",
           "hear": "The clicks become little blips."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.42,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "td-sid-lead",
@@ -5586,7 +6090,18 @@
           "try": "Drop to 4",
           "hear": "Softer, like the SID’s filter sweeping down."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.286,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "td-explosion",
@@ -5639,7 +6154,13 @@
           "try": "Turn to −12",
           "hear": "A bigger, deeper blast."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "td-engine-rev",
@@ -5697,7 +6218,13 @@
           "try": "Switch to Square",
           "hear": "A hollower, two-stroke buzz."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "td-helicopter",
@@ -5811,7 +6338,13 @@
           "try": "Raise to 4",
           "hear": "A closer, louder helicopter."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "td-industrial-klaxon",
@@ -5865,7 +6398,18 @@
           "try": "Switch off",
           "hear": "A clean electronic alarm."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.263,
+          "feedback": 0.35,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "td-talking-filter",
@@ -5931,7 +6475,18 @@
           "try": "Drop to 5",
           "hear": "The voice goes quiet."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.326,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "td-rumble-kick",
@@ -5990,7 +6545,13 @@
           "try": "Drop to 1",
           "hear": "A dry, punchy kick without the rumble."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "td-hard-techno-kick",
@@ -6106,7 +6667,13 @@
           "try": "Drop to 3",
           "hear": "A duller, more tom-like hit."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "td-metal-hit",
@@ -6168,7 +6735,18 @@
           "try": "Raise to 5",
           "hear": "Ringing pipes instead of hits."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.378,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "td-sub-drop",
@@ -6281,7 +6859,18 @@
           "try": "Raise to 10",
           "hear": "A screaming riser."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.38,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "td-rave-siren",
@@ -6339,7 +6928,18 @@
           "try": "Turn to −12",
           "hear": "A lower, droning siren."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.286,
+          "feedback": 0.42,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "td-bomb-drop",
@@ -6392,7 +6992,13 @@
           "try": "Switch off",
           "hear": "A cleaner, toy-like bomb."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "td-geiger",
@@ -6642,7 +7248,18 @@
           "try": "Turn to −12",
           "hear": "A baritone-guitar version."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.223,
+          "feedback": 0.28,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "td-spy-twang",
@@ -6712,7 +7329,18 @@
           "try": "Switch to Sawtooth",
           "hear": "A brasher, more aggressive twang."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.123,
+          "feedback": 0.25,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "td-western-whistle",
@@ -6771,7 +7399,18 @@
           "try": "Turn to +12",
           "hear": "A higher, piercing whistle."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.486,
+          "feedback": 0.35,
+          "mix": 0.19
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "td-dial-up",
@@ -6989,7 +7628,18 @@
           "try": "Turn to +12",
           "hear": "An octave up, more like a lead."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.243,
+          "feedback": 0.26,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "td-flying-saucer",
@@ -7052,7 +7702,18 @@
           "try": "Switch on",
           "hear": "An angrier, buzzing saucer."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.624,
+          "feedback": 0.45,
+          "mix": 0.25
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "td-oxygene-sequence",
@@ -7136,7 +7797,22 @@
           "try": "Raise to 8",
           "hear": "A glassier, more liquid ripple."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.326,
+          "feedback": 0.38,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "td-chillwave",
@@ -7205,7 +7881,22 @@
           "try": "Turn to −1",
           "hear": "A seasick, warped tape."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.55
+        },
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.35,
+          "mix": 0.19
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "td-dream-pop-bass",
@@ -7264,7 +7955,17 @@
           "try": "Turn to +12",
           "hear": "A high, melodic bass that sings like a guitar."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.5
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "td-tape-arp",
@@ -7378,7 +8079,22 @@
           "try": "Raise to 6",
           "hear": "A crunchier, more broken tape."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.35,
+          "mix": 0.19
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "td-pentatonic-pluck",
@@ -7428,7 +8144,18 @@
           "try": "Switch to Square",
           "hear": "Softer and more like a kalimba."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.571,
+          "feedback": 0.38,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "td-cosmic-harp",
@@ -7539,7 +8266,22 @@
           "try": "Drop to 2",
           "hear": "Drier, more like a guitar."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.42,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "td-sitar-yaman",
@@ -7608,7 +8350,13 @@
           "try": "Drop to 4",
           "hear": "Less buzz, more like a sarod."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "td-erhu",
@@ -7670,7 +8418,13 @@
           "try": "Raise to 8.5",
           "hear": "A sharper, more piercing fiddle."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "td-shakuhachi",
@@ -7725,7 +8479,18 @@
           "try": "Raise to 6",
           "hear": "A brighter, more forceful breath."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.25,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "td-pan-flute",
@@ -7778,7 +8543,18 @@
           "try": "Turn to −12",
           "hear": "A lower, deeper flute."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.25,
+          "mix": 0.13
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "td-slow-air",
@@ -7842,7 +8618,13 @@
           "try": "Raise to 5",
           "hear": "A reedier, pipe-like tone."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "td-amazing-grace",
@@ -7905,7 +8687,13 @@
           "try": "Switch on",
           "hear": "A gospel organ through a cranked amp."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "td-ode-to-joy",
@@ -7974,7 +8762,13 @@
           "try": "Switch to Square",
           "hear": "Softer, like a clarinet."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "td-fur-elise",
@@ -8048,7 +8842,13 @@
           "try": "Raise to 8",
           "hear": "The notes ring like a piano with the pedal down."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "td-moonlight",
@@ -8135,7 +8935,13 @@
           "try": "Raise to 6",
           "hear": "Brighter, like a harpsichord."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "td-toccata-organ",
@@ -8201,7 +9007,13 @@
           "try": "Switch off",
           "hear": "A cleaner, church-like organ."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 1,
+          "mix": 0.42
+        }
+      }
     },
     {
       "id": "td-mountain-king",
@@ -8277,7 +9089,13 @@
           "try": "Raise to 9",
           "hear": "A heavy-metal Mountain King."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "td-bumblebee",
@@ -8375,7 +9193,13 @@
           "try": "Turn to −12",
           "hear": "A big, slow bumblebee."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "td-habanera",
@@ -8433,7 +9257,13 @@
           "try": "Switch to Square",
           "hear": "A woodier, clarinet-like habanera."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "td-air-bass",
@@ -8504,7 +9334,13 @@
           "try": "Switch to Sawtooth",
           "hear": "More like a bowed cello and bass."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "td-scarborough",
@@ -8559,7 +9395,13 @@
           "try": "Switch to Sawtooth",
           "hear": "Reedier, like a hurdy-gurdy."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "td-sakura",
@@ -8620,7 +9462,18 @@
           "try": "Raise to 8",
           "hear": "The plucks ring and blur like a harp."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.605,
+          "feedback": 0.28,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "td-rising-sun",
@@ -8718,7 +9571,17 @@
           "try": "Raise to 7",
           "hear": "A heavier, organ-and-amp version."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "td-winter-strings",
@@ -8805,7 +9668,17 @@
           "try": "Drop to 2.5",
           "hear": "Muted strings, played with a mute on."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.45
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "td-pastoral-flute",
@@ -8867,7 +9740,13 @@
           "try": "Turn to +12",
           "hear": "A piccolo greeting the dawn."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "td-mbaqanga-bass",
@@ -9006,7 +9885,18 @@
           "try": "Raise to 5",
           "hear": "Brighter and more urgent."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.298,
+          "feedback": 0.32,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "td-surgeon",
@@ -9068,7 +9958,18 @@
           "try": "Switch to Sawtooth",
           "hear": "Even rawer."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.286,
+          "feedback": 0.3,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "td-red-techno",
@@ -9136,7 +10037,18 @@
           "try": "Drop to 3",
           "hear": "Smoother, less funky."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.296,
+          "feedback": 0.28,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "td-analogue-bubblebath",
@@ -9215,7 +10127,22 @@
           "try": "Raise to 10",
           "hear": "Wetter, more like water drops."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.4,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "td-acid-revival",
@@ -9290,7 +10217,18 @@
           "try": "Raise to 7",
           "hear": "A dirtier, more 1990s acid."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.28,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "td-hard-trance",
@@ -9454,7 +10392,18 @@
           "try": "Set to 0",
           "hear": "Down to a rolling bass."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.281,
+          "feedback": 0.4,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "td-freestyle",
@@ -9602,7 +10551,18 @@
           "try": "Raise to 8",
           "hear": "A harsher, trashier pulse."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.263,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "td-coldwave",
@@ -9657,7 +10617,22 @@
           "try": "Switch on",
           "hear": "A gritty, post-punk coldwave."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.5
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.3,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "td-hyperpop",
@@ -9734,7 +10709,18 @@
           "try": "Set to 0",
           "hear": "Lower and heavier."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.158,
+          "feedback": 0.24,
+          "mix": 0.13
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "td-trap-metal",
@@ -9975,7 +10961,13 @@
           "try": "Raise to 8.5",
           "hear": "A wetter, more organ-like warble."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "td-speed-garage",
@@ -10031,7 +11023,18 @@
           "try": "Drop to 3",
           "hear": "Less bow, more plain sub."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.24,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.159,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "td-nu-skool-breaks",
@@ -10095,7 +11098,18 @@
           "try": "Switch to Square",
           "hear": "A hollower, more electro breaks bass."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.24,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.159,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "td-electro-industrial",
@@ -10167,7 +11181,18 @@
           "try": "Drop to 2",
           "hear": "A muffled, darker grind."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.18,
+          "feedback": 0.25,
+          "mix": 0.13
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "td-chicago-blues",
@@ -10227,7 +11252,13 @@
           "try": "Raise to 9",
           "hear": "Blues rock, louder and dirtier."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "td-funk-rock",
@@ -10377,7 +11408,17 @@
           "try": "Turn to −7",
           "hear": "Heavier still, nearly sludge metal."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "td-math-rock",
@@ -10452,7 +11493,17 @@
           "try": "Switch to Square",
           "hear": "A softer, marimba-like riff."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "td-two-tone-ska",
@@ -10531,7 +11582,7 @@
       "ref": "A fast bass driving on every beat with walking pick-ups, the stomp of a Northern soul floor-filler",
       "artist": "Northern soul",
       "tags": ["bass", "soul", "northern soul", "60s"],
-      "level": 2,
+      "level": 1,
       "blurb": "A fast, stomping, four-to-the-floor soul bass line.",
       "how": "Northern soul DJs played fast, stomping Motown-style records. The bass drives on every beat with walking pickups.",
       "phrase": {
@@ -10637,7 +11688,17 @@
           "try": "Raise to 8",
           "hear": "A singing overtone hovers over the drone."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.224,
+          "depth": 0.45
+        },
+        "reverb": {
+          "size": 1,
+          "mix": 0.42
+        }
+      }
     },
     {
       "id": "td-film-ostinato",
@@ -10719,7 +11780,13 @@
           "try": "Raise to 9",
           "hear": "Harder, more percussive accents."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "td-survive-arp",
@@ -10833,7 +11900,22 @@
           "try": "Drop to 2",
           "hear": "Darker, more menacing."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "td-sunset-acid",
@@ -10896,7 +11978,18 @@
           "try": "Raise to 9.5",
           "hear": "A singing, whistling sunset."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.38,
+          "mix": 0.21
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "td-silver-apples",
@@ -10978,7 +12071,18 @@
           "try": "Switch to Sawtooth",
           "hear": "A harsher, brighter buzz."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.19,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "td-acid-waltz",
@@ -11041,7 +12145,988 @@
           "try": "Switch on",
           "hear": "A warm, slightly broken waltz."
         }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.298,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.26
+        }
+      }
+    },
+    {
+      "id": "td-clean-to-torn",
+      "name": "Clean to Torn",
+      "ref": "One sequence that never changes, arranged entirely with the DISTORTION knob",
+      "artist": "Techno",
+      "tags": ["seq", "techno", "distorted", "hypnotic"],
+      "level": 3,
+      "blurb": "A plain two-bar sequence whose verse, build and drop are all one knob.",
+      "how": "A sequence can be arranged without touching a note. With DISTORTION low the line is clear and pitched; turned up, the same notes thicken, level out and tear. The filter stays fairly open so there is something for the distortion to work on, and the accents are light, because a hard drive would flatten them anyway.",
+      "phrase": {
+        "bpm": 128,
+        "loop": true,
+        "steps": [
+          [0, 33, 0.1375, 0.8],
+          [0.25, 40, 0.1375, 0.8],
+          [0.5, 45, 0.1375, 0.8],
+          [0.75, 40, 0.1375, 0.8],
+          [1, 43, 0.1375, 0.8],
+          [1.25, 40, 0.1375, 0.8],
+          [1.5, 33, 0.1375, 0.8],
+          [1.75, 36, 0.1375, 0.8],
+          [2, 33, 0.1375, 0.8],
+          [2.25, 40, 0.1375, 0.8],
+          [2.5, 45, 0.1375, 0.8],
+          [2.75, 40, 0.1375, 0.8],
+          [3, 43, 0.1375, 0.8],
+          [3.25, 45, 0.1375, 0.8],
+          [3.5, 40, 0.1375, 0.8],
+          [3.75, 38, 0.1375, 0.8],
+          [4, 33, 0.1375, 0.8],
+          [4.25, 40, 0.1375, 0.8],
+          [4.5, 45, 0.1375, 0.8],
+          [4.75, 40, 0.1375, 0.8],
+          [5, 43, 0.1375, 0.8],
+          [5.25, 40, 0.1375, 0.8],
+          [5.5, 33, 0.1375, 0.8],
+          [5.75, 36, 0.1375, 0.8],
+          [6, 29, 0.1375, 0.8],
+          [6.25, 36, 0.1375, 0.8],
+          [6.5, 41, 0.1375, 0.8],
+          [6.75, 36, 0.1375, 0.8],
+          [7, 31, 0.1375, 0.8],
+          [7.25, 38, 0.1375, 0.8],
+          [7.5, 43, 0.1375, 0.8],
+          [7.75, 40, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A clear sequence",
+          "module": "osc",
+          "why": "A sawtooth with the filter half open and a gentle peak, so every pitch can be followed.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 821 Hz\n- RESONANCE 4\n- ENVELOPE (env mod) 3\n- DECAY 3 · 400 ms\n- Listen for: the notes, plain.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 4,
+            "filter.res": 4,
+            "filter.envMod": 3,
+            "env.decay": 3
+          }
+        },
+        {
+          "title": "Light accents",
+          "module": "env",
+          "why": "A little ACCENT for life. Most of it disappears once the distortion is working.\n- ACCENT (amp) 3\n- Listen for: hardly any change.",
+          "set": {
+            "amp.accent": 3
+          }
+        },
+        {
+          "title": "Switch it on, low",
+          "module": "fx",
+          "why": "DISTORTION on but barely driven, with TONE in the middle: the edge of a clean sound.\n- DISTORTION OFF/ON on\n- DISTORTION (drive) 2\n- Distortion TONE 5\n- Listen for: a little hair on the notes. Now turn DISTORTION and hear the arrangement.",
+          "set": {
+            "dist.on": true,
+            "dist.drive": 2,
+            "dist.tone": 5
+          }
+        }
+      ],
+      "context": {
+        "dist.drive": "The arrangement. Low for the verse, high for the drop.",
+        "dist.tone": "Whether the torn end is dark or bright.",
+        "filter.cutoff": "Open enough to feed the distortion."
+      },
+      "tweaks": [
+        {
+          "id": "dist.drive",
+          "try": "Turn it from 1 to 9 over eight bars",
+          "hear": "The same notes go from clear to torn."
+        },
+        {
+          "id": "dist.tone",
+          "try": "Drop to 2 with the drive high",
+          "hear": "A wall instead of a blade."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.32,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.16
+        }
+      }
+    },
+    {
+      "id": "td-on-the-edge",
+      "name": "On the Edge",
+      "ref": "Drive set so that ordinary notes stay clean and only the accents break up",
+      "artist": "Acid techno",
+      "tags": ["seq", "acid", "techno", "dynamic"],
+      "level": 3,
+      "blurb": "Clean until it is hit: the accents tip the distortion over and the rest slip under it.",
+      "how": "The distortion comes after the amplifier, so a louder note hits it harder. DISTORTION is set just below where the ordinary notes would break up. An accent is louder and brighter, and that pushes it over the edge. The accents pick out a second line, in another voice.",
+      "phrase": {
+        "bpm": 130,
+        "loop": true,
+        "steps": [
+          [0, 38, 0.1375, 0.8],
+          [0.25, 38, 0.1375, 0.8],
+          [0.5, 41, 0.1375, 1],
+          [0.75, 38, 0.1375, 0.8],
+          [1, 33, 0.1375, 0.8],
+          [1.25, 38, 0.1375, 0.8],
+          [1.5, 48, 0.1375, 1],
+          [1.75, 38, 0.1375, 0.8],
+          [2, 38, 0.1375, 0.8],
+          [2.25, 41, 0.1375, 0.8],
+          [2.5, 38, 0.1375, 0.8],
+          [2.75, 45, 0.1375, 1],
+          [3, 38, 0.1375, 0.8],
+          [3.25, 36, 0.1375, 0.8],
+          [3.5, 33, 0.1375, 0.8],
+          [3.75, 38, 0.1375, 0.8],
+          [4, 38, 0.1375, 0.8],
+          [4.25, 38, 0.1375, 0.8],
+          [4.5, 41, 0.1375, 1],
+          [4.75, 38, 0.1375, 0.8],
+          [5, 33, 0.1375, 0.8],
+          [5.25, 38, 0.1375, 0.8],
+          [5.5, 50, 0.1375, 1],
+          [5.75, 38, 0.1375, 0.8],
+          [6, 36, 0.1375, 0.8],
+          [6.25, 40, 0.1375, 0.8],
+          [6.5, 36, 0.1375, 0.8],
+          [6.75, 43, 0.1375, 1],
+          [7, 36, 0.1375, 0.8],
+          [7.25, 35, 0.1375, 1],
+          [7.5, 33, 0.1375, 0.8],
+          [7.75, 36, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A line with room above it",
+          "module": "osc",
+          "why": "A sawtooth and a lowish filter, so the ordinary notes are modest.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 579 Hz\n- RESONANCE 7\n- ENVELOPE (env mod) 3\n- DECAY 2.5 · 360 ms\n- Listen for: an even, quiet sequence.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 3,
+            "filter.res": 7,
+            "filter.envMod": 3,
+            "env.decay": 2.5
+          }
+        },
+        {
+          "title": "Strong accents",
+          "module": "env",
+          "why": "ACCENT high makes the marked notes louder as well as brighter. The loudness is what counts here.\n- ACCENT (amp) 9\n- Listen for: four or five notes leaping out.",
+          "set": {
+            "amp.accent": 9
+          }
+        },
+        {
+          "title": "Find the edge",
+          "module": "fx",
+          "why": "Bring DISTORTION up slowly and stop when the accents crackle and the others do not.\n- DISTORTION OFF/ON on\n- DISTORTION (drive) 2.5\n- Distortion TONE 6\n- Listen for: clean notes with torn ones among them.",
+          "set": {
+            "dist.on": true,
+            "dist.drive": 2.5,
+            "dist.tone": 6
+          }
+        }
+      ],
+      "context": {
+        "dist.drive": "Where the edge is. A little more and everything breaks up.",
+        "amp.accent": "How far the accents go past it."
+      },
+      "tweaks": [
+        {
+          "id": "dist.drive",
+          "try": "Move it between 1 and 6",
+          "hear": "First nothing breaks up, then the accents, then all of it."
+        },
+        {
+          "id": "amp.accent",
+          "try": "Lower to 2",
+          "hear": "The torn notes slip back among the clean ones."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.312,
+          "feedback": 0.32,
+          "mix": 0.17
+        }
+      }
+    },
+    {
+      "id": "td-tone-tune",
+      "name": "Second Filter",
+      "ref": "The TONE knob swept after the distortion, like a second filter",
+      "artist": "Industrial techno",
+      "tags": ["seq", "industrial", "techno", "distorted"],
+      "level": 3,
+      "blurb": "A grinding sequence shaped twice: once before the distortion and once after it.",
+      "how": "CUT OFF FREQ decides what goes into the distortion, and TONE decides how much of the result you hear. They do not sound alike. Closing the filter makes the distortion simpler, and closing TONE leaves it just as torn but heard through a wall. Leave the filter still and ride TONE.",
+      "phrase": {
+        "bpm": 134,
+        "loop": true,
+        "steps": [
+          [0, 28, 0.1375, 0.8],
+          [0.25, 28, 0.1375, 0.8],
+          [0.5, 40, 0.1375, 0.8],
+          [0.75, 28, 0.1375, 0.8],
+          [1, 29, 0.1375, 0.8],
+          [1.25, 28, 0.1375, 0.8],
+          [1.5, 31, 0.1375, 0.8],
+          [1.75, 28, 0.1375, 0.8],
+          [2, 28, 0.1375, 0.8],
+          [2.25, 28, 0.1375, 0.8],
+          [2.5, 40, 0.1375, 0.8],
+          [2.75, 28, 0.1375, 0.8],
+          [3, 34, 0.1375, 0.8],
+          [3.25, 33, 0.1375, 0.8],
+          [3.5, 31, 0.1375, 0.8],
+          [3.75, 29, 0.1375, 0.8],
+          [4, 28, 0.1375, 0.8],
+          [4.25, 28, 0.1375, 0.8],
+          [4.5, 40, 0.1375, 0.8],
+          [4.75, 28, 0.1375, 0.8],
+          [5, 29, 0.1375, 0.8],
+          [5.25, 28, 0.1375, 0.8],
+          [5.5, 31, 0.1375, 0.8],
+          [5.75, 28, 0.1375, 0.8],
+          [6, 26, 0.1375, 0.8],
+          [6.25, 26, 0.1375, 0.8],
+          [6.5, 38, 0.1375, 0.8],
+          [6.75, 26, 0.1375, 0.8],
+          [7, 29, 0.1375, 0.8],
+          [7.25, 31, 0.1375, 0.8],
+          [7.5, 34, 0.1375, 0.8],
+          [7.75, 35, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Feed it well",
+          "module": "filter",
+          "why": "The filter is fairly open, so the distortion has plenty of harmonics to chew.\n- WAVEFORM Sawtooth\n- CUTOFF 4.5 · 977 Hz\n- RESONANCE 5\n- ENVELOPE (env mod) 3\n- DECAY 2 · 320 ms\n- Listen for: a bright, busy line.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 4.5,
+            "filter.res": 5,
+            "filter.envMod": 3,
+            "env.decay": 2
+          }
+        },
+        {
+          "title": "Tear it up",
+          "module": "fx",
+          "why": "DISTORTION high. Every note is now the same size and full of new harmonics.\n- DISTORTION OFF/ON on\n- DISTORTION (drive) 8\n- Distortion TONE 6\n- Listen for: a solid grind.",
+          "set": {
+            "dist.on": true,
+            "dist.drive": 8,
+            "dist.tone": 6
+          }
+        },
+        {
+          "title": "Close the second filter",
+          "module": "fx",
+          "why": "TONE low hides the top without making the sound any cleaner. This is where the ride starts.\n- Distortion TONE 3\n- ACCENT (amp) 0\n- Listen for: the same grind from the next room.",
+          "set": {
+            "dist.tone": 3,
+            "amp.accent": 0
+          }
+        }
+      ],
+      "context": {
+        "dist.tone": "The second filter, and the knob to ride.",
+        "filter.cutoff": "The first filter. Leave it alone and hear how much TONE does by itself.",
+        "dist.drive": "High, so there is always something for TONE to uncover."
+      },
+      "tweaks": [
+        {
+          "id": "dist.tone",
+          "try": "Sweep from 1 to 9 over four bars",
+          "hear": "A door opening on a machine."
+        },
+        {
+          "id": "filter.cutoff",
+          "try": "Now lower it to 2 with TONE at 9",
+          "hear": "A different darkness: fewer notes in the grind."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.22
+        }
+      }
+    },
+    {
+      "id": "td-seven-steps",
+      "name": "Seven Steps",
+      "ref": "A seven-note figure circling against four beats to the bar",
+      "artist": "Hypnotic techno",
+      "tags": ["seq", "hypnotic", "techno", "polyrhythmic"],
+      "level": 3,
+      "blurb": "Seven notes going round over a straight beat, so the figure never lands in the same place twice running.",
+      "how": "The figure is seven sixteenths long and the bar is sixteen, so each time round it starts somewhere new against the drums. RESONANCE marks the top note, which then drifts across the beat. The accent is always on the same note of the figure, never on the beat.",
+      "phrase": {
+        "bpm": 126,
+        "loop": true,
+        "steps": [
+          [0, 31, 0.1375, 0.8],
+          [0.25, 43, 0.1375, 0.8],
+          [0.5, 38, 0.1375, 0.8],
+          [0.75, 41, 0.1375, 1],
+          [1, 31, 0.1375, 0.8],
+          [1.25, 34, 0.1375, 0.8],
+          [1.5, 38, 0.1375, 0.8],
+          [1.75, 31, 0.1375, 0.8],
+          [2, 43, 0.1375, 0.8],
+          [2.25, 38, 0.1375, 0.8],
+          [2.5, 41, 0.1375, 1],
+          [2.75, 31, 0.1375, 0.8],
+          [3, 34, 0.1375, 0.8],
+          [3.25, 38, 0.1375, 0.8],
+          [3.5, 31, 0.1375, 0.8],
+          [3.75, 43, 0.1375, 0.8],
+          [4, 38, 0.1375, 0.8],
+          [4.25, 41, 0.1375, 1],
+          [4.5, 31, 0.1375, 0.8],
+          [4.75, 34, 0.1375, 0.8],
+          [5, 38, 0.1375, 0.8],
+          [5.25, 31, 0.1375, 0.8],
+          [5.5, 43, 0.1375, 0.8],
+          [5.75, 38, 0.1375, 0.8],
+          [6, 41, 0.1375, 1],
+          [6.25, 31, 0.1375, 0.8],
+          [6.5, 34, 0.1375, 0.8],
+          [6.75, 38, 0.1375, 0.8],
+          [7, 31, 0.1375, 0.8],
+          [7.25, 43, 0.1375, 0.8],
+          [7.5, 38, 0.1375, 0.8],
+          [7.75, 41, 0.1375, 1]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Seven even notes",
+          "module": "osc",
+          "why": "A square wave and a steady filter, so no note but the accent stands out.\n- WAVEFORM Square\n- CUTOFF 3.5 · 690 Hz\n- RESONANCE 6.5\n- ENVELOPE (env mod) 3.5\n- DECAY 2.5 · 360 ms\n- Listen for: a rolling, uneven circle.",
+          "set": {
+            "osc.wave": "sq",
+            "filter.cutoff": 3.5,
+            "filter.res": 6.5,
+            "filter.envMod": 3.5,
+            "env.decay": 2.5
+          }
+        },
+        {
+          "title": "Mark one of them",
+          "module": "env",
+          "why": "The F is accented each time it comes round. Follow it and the figure’s length becomes clear.\n- ACCENT (amp) 7\n- Listen for: the bright note arriving later and later in the bar.",
+          "set": {
+            "amp.accent": 7
+          }
+        },
+        {
+          "title": "A little dirt",
+          "module": "fx",
+          "why": "Light distortion joins the notes together so the circle rolls.\n- DISTORTION OFF/ON on\n- DISTORTION (drive) 3\n- Distortion TONE 4\n- Listen for: a thicker, smoother wheel.",
+          "set": {
+            "dist.on": true,
+            "dist.drive": 3,
+            "dist.tone": 4
+          }
+        }
+      ],
+      "context": {
+        "amp.accent": "How plainly the seven is heard.",
+        "filter.res": "The knob to ride: it gives the figure a second voice."
+      },
+      "tweaks": [
+        {
+          "id": "filter.res",
+          "try": "Turn it slowly from 3 to 9 and back",
+          "hear": "The figure starts to whistle its own rhythm."
+        },
+        {
+          "id": "amp.accent",
+          "try": "Lower to 0",
+          "hear": "You lose count at once."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.323,
+          "feedback": 0.38,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.2
+        }
+      }
+    },
+    {
+      "id": "td-whistle-fuzz",
+      "name": "Torn Whistle",
+      "ref": "A nearly self-oscillating filter driven into the distortion",
+      "artist": "Experimental techno",
+      "tags": ["seq", "experimental", "acid", "noise"],
+      "level": 3,
+      "blurb": "A whistling filter fed to a distortion that turns the whistle and the note into something else.",
+      "how": "At high RESONANCE there are two pitches at once: the note, and the whistle at the cutoff. Distortion mixes any two pitches it is given and adds the sums and differences. As the filter moves, those extra tones slide in every direction, some of them downwards while the whistle goes up. It sounds like a radio being tuned.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 36, 0.5, 0.8],
+          [0.75, 36, 0.1375, 0.8],
+          [1.25, 39, 0.1375, 0.8],
+          [2, 36, 0.5, 0.8],
+          [2.5, 31, 0.1375, 0.8],
+          [3.25, 34, 0.28, 0.8],
+          [3.5, 36, 0.1375, 0.8],
+          [4, 36, 0.5, 0.8],
+          [4.75, 36, 0.1375, 0.8],
+          [5.25, 41, 0.1375, 0.8],
+          [6, 32, 0.5, 0.8],
+          [6.5, 32, 0.1375, 0.8],
+          [7, 31, 0.1375, 0.8],
+          [7.5, 34, 0.28, 0.8],
+          [7.75, 35, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two pitches",
+          "module": "filter",
+          "why": "RESONANCE nearly full, so the filter whistles over the note.\n- WAVEFORM Sawtooth\n- CUTOFF 4.5 · 977 Hz\n- RESONANCE 9.6\n- Listen for: a note with a whistle on it.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 4.5,
+            "filter.res": 9.6
+          }
+        },
+        {
+          "title": "Hold the whistle steady",
+          "module": "filter",
+          "why": "Little ENV MOD and a slow DECAY, so the whistle moves slowly enough to hear what the distortion does with it.\n- ENVELOPE (env mod) 2\n- DECAY 7 · 1.0 s\n- ACCENT (amp) 0\n- Listen for: the whistle easing down on each note.",
+          "set": {
+            "filter.envMod": 2,
+            "env.decay": 7,
+            "amp.accent": 0
+          }
+        },
+        {
+          "title": "Let them collide",
+          "module": "fx",
+          "why": "DISTORTION makes new tones out of the two. Move CUT OFF FREQ a hair and they rearrange themselves.\n- DISTORTION OFF/ON on\n- DISTORTION (drive) 6\n- Distortion TONE 5\n- Listen for: growls and ghost notes beneath the whistle.",
+          "set": {
+            "dist.on": true,
+            "dist.drive": 6,
+            "dist.tone": 5
+          }
+        }
+      ],
+      "context": {
+        "filter.cutoff": "Tunes the collision. Tiny moves matter.",
+        "dist.drive": "How loud the extra tones are.",
+        "filter.res": "Below about 8 the second pitch goes, and the ghosts with it."
+      },
+      "tweaks": [
+        {
+          "id": "filter.cutoff",
+          "try": "Turn it very slowly from 3 to 6",
+          "hear": "The ghost notes slide past each other like a radio dial."
+        },
+        {
+          "id": "dist.drive",
+          "try": "Lower to 1",
+          "hear": "The ghosts go and the whistle is clean."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.4,
+          "mix": 0.21
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.26
+        }
+      }
+    },
+    {
+      "id": "td-dead-string",
+      "name": "Dead String",
+      "ref": "A palm-muted guitar: a short, dark note driven hard",
+      "artist": "Post-punk",
+      "tags": ["pluck", "post-punk", "distorted", "guitar"],
+      "level": 3,
+      "blurb": "A muted, chugging pluck, like a guitarist’s palm resting on the strings.",
+      "how": "A palm mute is a bright attack that dies at once. ENV MOD high and DECAY at its shortest give the filter that shape, and the distortion lifts the thud so it speaks as loudly as an open note would. The occasional held note, with no palm on it, is what makes the rest sound muted.",
+      "phrase": {
+        "bpm": 132,
+        "loop": true,
+        "steps": [
+          [0, 40, 0.1375, 0.8],
+          [0.5, 40, 0.1375, 0.8],
+          [0.75, 40, 0.1375, 0.8],
+          [1.25, 40, 0.1375, 0.8],
+          [1.5, 43, 0.5, 0.8],
+          [2, 40, 0.1375, 0.8],
+          [2.5, 40, 0.1375, 0.8],
+          [2.75, 40, 0.1375, 0.8],
+          [3.25, 38, 0.1375, 0.8],
+          [3.5, 35, 0.5, 0.8],
+          [4, 40, 0.1375, 0.8],
+          [4.5, 40, 0.1375, 0.8],
+          [4.75, 40, 0.1375, 0.8],
+          [5.25, 40, 0.1375, 0.8],
+          [5.5, 45, 0.5, 0.8],
+          [6, 43, 0.1375, 0.8],
+          [6.5, 43, 0.1375, 0.8],
+          [6.75, 42, 0.1375, 0.8],
+          [7.25, 38, 0.1375, 0.8],
+          [7.5, 35, 0.28, 0.8],
+          [7.75, 38, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A bright snap",
+          "module": "filter",
+          "why": "A low filter with a deep, very short envelope: all attack.\n- WAVEFORM Sawtooth\n- CUTOFF 2.2 · 439 Hz\n- RESONANCE 2.5\n- ENVELOPE (env mod) 7\n- DECAY 0.5 · 220 ms\n- Listen for: a dry tick with a thud behind it.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 2.2,
+            "filter.res": 2.5,
+            "filter.envMod": 7,
+            "env.decay": 0.5
+          }
+        },
+        {
+          "title": "Through the amplifier",
+          "module": "fx",
+          "why": "DISTORTION brings the thud up level with the tick, as a guitar amplifier would.\n- DISTORTION OFF/ON on\n- DISTORTION (drive) 6.5\n- Distortion TONE 5.5\n- Listen for: chugging strings.",
+          "set": {
+            "dist.on": true,
+            "dist.drive": 6.5,
+            "dist.tone": 5.5
+          }
+        },
+        {
+          "title": "Even hands",
+          "module": "env",
+          "why": "No accents: the held notes do that job.\n- ACCENT (amp) 0\n- Listen for: muted, muted, open.",
+          "set": {
+            "amp.accent": 0
+          }
+        }
+      ],
+      "context": {
+        "env.decay": "The palm. Longer and it lifts off the strings.",
+        "filter.envMod": "The pick.",
+        "dist.drive": "The amplifier."
+      },
+      "tweaks": [
+        {
+          "id": "env.decay",
+          "try": "Move it between 0 and 4",
+          "hear": "The palm lifts and the strings ring."
+        },
+        {
+          "id": "dist.tone",
+          "try": "Raise to 8",
+          "hear": "A cheaper, brighter amplifier."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.26,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.18
+        }
+      }
+    },
+    {
+      "id": "td-bent-string",
+      "name": "Bent String",
+      "ref": "Plucked notes bent up to pitch by slides, with the distortion holding them",
+      "artist": "Blues rock",
+      "tags": ["pluck", "blues", "guitar", "expressive"],
+      "level": 3,
+      "blurb": "A plucked line full of bends, each one struck below the note and pushed up to it.",
+      "how": "A bend is one pluck with two pitches, which is just what a slide is: the second note arrives without a new attack. Strike a step below the note you want and slide up. Distortion evens out the level, so the note you arrive at is as strong as the one you left, as it is on an electric guitar.",
+      "phrase": {
+        "bpm": 90,
+        "loop": true,
+        "steps": [
+          [0, 43, 0.28, 0.8],
+          [0.25, 45, 0.75, 0.8],
+          [1.25, 48, 0.1375, 0.8],
+          [1.5, 45, 0.1375, 0.8],
+          [1.75, 43, 0.1375, 0.8],
+          [2, 40, 0.28, 0.8],
+          [2.25, 43, 0.75, 0.8],
+          [3.5, 38, 0.28, 0.8],
+          [3.75, 40, 0.1375, 0.8],
+          [4, 43, 0.28, 0.8],
+          [4.25, 45, 0.75, 0.8],
+          [5.25, 48, 0.28, 0.8],
+          [5.5, 50, 0.5, 0.8],
+          [6, 48, 0.1375, 0.8],
+          [6.25, 45, 0.1375, 0.8],
+          [6.5, 43, 0.28, 0.8],
+          [6.75, 40, 0.1375, 0.8],
+          [7, 38, 0.1375, 0.8],
+          [7.5, 31, 0.28, 0.8],
+          [7.75, 33, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A plucked string",
+          "module": "osc",
+          "why": "A sawtooth with a middling filter and a clear envelope: a pick, then a ring.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 821 Hz\n- RESONANCE 3\n- ENVELOPE (env mod) 4.5\n- DECAY 5.5 · 710 ms\n- Listen for: a plain electric pluck.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 4,
+            "filter.res": 3,
+            "filter.envMod": 4.5,
+            "env.decay": 5.5
+          }
+        },
+        {
+          "title": "Make it last",
+          "module": "fx",
+          "why": "DISTORTION evens out the note, so the bend finishes as strongly as it starts.\n- DISTORTION OFF/ON on\n- DISTORTION (drive) 5.5\n- Distortion TONE 4.5\n- Listen for: the pitch rising with no second pluck.",
+          "set": {
+            "dist.on": true,
+            "dist.drive": 5.5,
+            "dist.tone": 4.5
+          }
+        },
+        {
+          "title": "No extra attack",
+          "module": "env",
+          "why": "ACCENT off, so the only gesture is the bend.\n- ACCENT (amp) 0\n- Listen for: a guitarist leaning on the string.",
+          "set": {
+            "amp.accent": 0
+          }
+        }
+      ],
+      "context": {
+        "env.decay": "How long the string rings.",
+        "dist.drive": "Holds the note up through the bend."
+      },
+      "tweaks": [
+        {
+          "id": "dist.drive",
+          "try": "Move it between 2 and 8",
+          "hear": "From a clean pick-up to a stack."
+        },
+        {
+          "id": "env.decay",
+          "try": "Lower to 2",
+          "hear": "The bend has gone dark before it arrives."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.298,
+          "feedback": 0.28,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.24
+        }
+      }
+    },
+    {
+      "id": "td-rebuilt",
+      "name": "Rebuilt Harmonics",
+      "ref": "A filter shut almost to nothing, with the distortion putting the top back",
+      "artist": "Dark techno",
+      "tags": ["bass", "dark", "techno", "distorted"],
+      "level": 3,
+      "blurb": "A bass with its harmonics filtered off and then made again from scratch.",
+      "how": "With the filter nearly shut the sawtooth is close to a plain round wave. Drive that hard and the distortion squares it off, making a new set of harmonics that depend on the drive and not on the oscillator. It is why this fuzz is smooth where fuzz on an open filter is ragged.",
+      "phrase": {
+        "bpm": 122,
+        "loop": true,
+        "steps": [
+          [0, 28, 0.5, 0.8],
+          [0.75, 28, 0.1375, 0.8],
+          [1.5, 31, 0.1375, 0.8],
+          [2, 28, 0.5, 0.8],
+          [2.75, 26, 0.1375, 0.8],
+          [3.25, 28, 0.1375, 0.8],
+          [4, 28, 0.5, 0.8],
+          [4.75, 28, 0.1375, 0.8],
+          [5.5, 33, 0.1375, 0.8],
+          [6, 31, 0.5, 0.8],
+          [6.75, 29, 0.1375, 0.8],
+          [7.25, 28, 0.1375, 0.8],
+          [7.5, 26, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Take everything off",
+          "module": "filter",
+          "why": "The filter nearly shut with no envelope, so only the bottom of the note is left.\n- WAVEFORM Sawtooth\n- CUTOFF 1.3 · 321 Hz\n- RESONANCE 0\n- ENVELOPE (env mod) 0\n- DECAY 8 · 1.3 s\n- Listen for: a dull hum.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 1.3,
+            "filter.res": 0,
+            "filter.envMod": 0,
+            "env.decay": 8
+          }
+        },
+        {
+          "title": "Build it again",
+          "module": "fx",
+          "why": "DISTORTION high squares the round wave and makes a new top for it. TONE decides how much of that you keep.\n- DISTORTION OFF/ON on\n- DISTORTION (drive) 8.5\n- Distortion TONE 4\n- Listen for: a thick, even fuzz with nothing ragged in it.",
+          "set": {
+            "dist.on": true,
+            "dist.drive": 8.5,
+            "dist.tone": 4
+          }
+        },
+        {
+          "title": "Leave it level",
+          "module": "env",
+          "why": "ACCENT off: this sound works by being the same every time.\n- ACCENT (amp) 0\n- Listen for: a solid, unmoving bass.",
+          "set": {
+            "amp.accent": 0
+          }
+        }
+      ],
+      "context": {
+        "filter.cutoff": "Keep it shut. Opening it feeds the distortion more, and the smoothness goes.",
+        "dist.drive": "How much new top is made.",
+        "dist.tone": "How much of it you hear."
+      },
+      "tweaks": [
+        {
+          "id": "dist.drive",
+          "try": "Turn it from 2 to 10 over eight bars",
+          "hear": "A hum grows a top end that was never in the oscillator’s share."
+        },
+        {
+          "id": "filter.cutoff",
+          "try": "Open to 5",
+          "hear": "The fuzz turns ragged and busy."
+        }
       ]
+    },
+    {
+      "id": "td-long-bow",
+      "name": "One Long Bow",
+      "ref": "A bass line slid from end to end, with the distortion as its bow",
+      "artist": "Doom jazz",
+      "tags": ["bass", "dark", "slow", "expressive"],
+      "level": 3,
+      "blurb": "A slow bass where every phrase is one stroke, held at full strength by the drive.",
+      "how": "Slid notes do not strike the envelope again, so a long phrase would normally fade into the dark. The distortion works against that: as the note gets quieter it is still pushed up to the same level. The phrase only changes colour, like a bow slowing on the string.",
+      "phrase": {
+        "bpm": 66,
+        "loop": true,
+        "steps": [
+          [0, 38, 0.53, 0.8],
+          [0.5, 36, 0.53, 0.8],
+          [1, 33, 1, 0.8],
+          [2, 29, 0.53, 0.8],
+          [2.5, 31, 0.53, 0.8],
+          [3, 33, 0.75, 0.8],
+          [4, 38, 0.53, 0.8],
+          [4.5, 41, 0.53, 0.8],
+          [5, 40, 1, 0.8],
+          [6, 36, 0.53, 0.8],
+          [6.5, 34, 0.53, 0.8],
+          [7, 33, 0.53, 0.8],
+          [7.5, 36, 0.5, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A dark string",
+          "module": "osc",
+          "why": "A square wave under a low filter for the hollow sound of a low string.\n- WAVEFORM Square\n- CUTOFF 3 · 579 Hz\n- RESONANCE 3.5\n- Listen for: a hollow, gliding bass.",
+          "set": {
+            "osc.wave": "sq",
+            "filter.cutoff": 3,
+            "filter.res": 3.5
+          }
+        },
+        {
+          "title": "One stroke per phrase",
+          "module": "env",
+          "why": "A long DECAY and some ENV MOD. Only the first note of a phrase opens the filter, and the rest use up what is left.\n- ENVELOPE (env mod) 4\n- DECAY 9 · 1.6 s\n- ACCENT (amp) 0\n- Listen for: each phrase starting brighter than it ends.",
+          "set": {
+            "filter.envMod": 4,
+            "env.decay": 9,
+            "amp.accent": 0
+          }
+        },
+        {
+          "title": "Put a bow to it",
+          "module": "fx",
+          "why": "DISTORTION holds the level up while the colour fades.\n- DISTORTION OFF/ON on\n- DISTORTION (drive) 6\n- Distortion TONE 3\n- Listen for: phrases that darken without getting weaker.",
+          "set": {
+            "dist.on": true,
+            "dist.drive": 6,
+            "dist.tone": 3
+          }
+        }
+      ],
+      "context": {
+        "env.decay": "The length of the stroke.",
+        "dist.drive": "The weight on the bow.",
+        "dist.tone": "Keep it low, or the bow turns to a saw."
+      },
+      "tweaks": [
+        {
+          "id": "dist.drive",
+          "try": "Move it between 3 and 8",
+          "hear": "The player leans in and eases off."
+        },
+        {
+          "id": "env.decay",
+          "try": "Lower to 3",
+          "hear": "The colour is gone by the second note."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.34
+        }
+      }
+    },
+    {
+      "id": "td-late-accent",
+      "name": "Late Accent",
+      "ref": "A straight bassline with every accent one sixteenth after the beat",
+      "artist": "Swung acid",
+      "tags": ["bass", "acid", "house", "syncopated"],
+      "level": 3,
+      "blurb": "A bassline that sounds as if it is always just catching up.",
+      "how": "The loud notes in a bassline tell your body where the beat is. Here every one of them comes a sixteenth late, with a quiet note where the beat falls. Against a kick drum it pulls back and swings; on its own you may hear the beat in the wrong place until the slide at the end gives it away.",
+      "phrase": {
+        "bpm": 124,
+        "loop": true,
+        "steps": [
+          [0, 33, 0.1375, 0.8],
+          [0.25, 45, 0.1375, 1],
+          [0.5, 33, 0.1375, 0.8],
+          [1, 33, 0.1375, 0.8],
+          [1.25, 43, 0.1375, 1],
+          [1.5, 33, 0.1375, 0.8],
+          [1.75, 36, 0.1375, 0.8],
+          [2, 33, 0.1375, 0.8],
+          [2.25, 45, 0.1375, 1],
+          [2.5, 33, 0.1375, 0.8],
+          [3, 38, 0.1375, 0.8],
+          [3.25, 40, 0.1375, 1],
+          [3.5, 36, 0.1375, 0.8],
+          [3.75, 33, 0.1375, 0.8],
+          [4, 33, 0.1375, 0.8],
+          [4.25, 45, 0.1375, 1],
+          [4.5, 33, 0.1375, 0.8],
+          [5, 33, 0.1375, 0.8],
+          [5.25, 43, 0.1375, 1],
+          [5.5, 33, 0.1375, 0.8],
+          [5.75, 36, 0.1375, 0.8],
+          [6, 29, 0.1375, 0.8],
+          [6.25, 41, 0.1375, 1],
+          [6.5, 29, 0.1375, 0.8],
+          [7, 31, 0.1375, 0.8],
+          [7.25, 40, 0.1375, 1],
+          [7.5, 31, 0.28, 0.8],
+          [7.75, 32, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A dark start to each beat",
+          "module": "filter",
+          "why": "A low filter, so the quiet note on the beat is felt more than heard.\n- WAVEFORM Sawtooth\n- CUTOFF 2.6 · 504 Hz\n- RESONANCE 8\n- ENVELOPE (env mod) 4\n- DECAY 3 · 400 ms\n- Listen for: a rolling, low line.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 2.6,
+            "filter.res": 8,
+            "filter.envMod": 4,
+            "env.decay": 3
+          }
+        },
+        {
+          "title": "Hit the late one",
+          "module": "env",
+          "why": "ACCENT high lights up the note after the beat, an octave up.\n- ACCENT (amp) 9\n- Listen for: the loud note always behind the beat.",
+          "set": {
+            "amp.accent": 9
+          }
+        },
+        {
+          "title": "Rough it up",
+          "module": "fx",
+          "why": "A little DISTORTION makes the accents bark.\n- DISTORTION OFF/ON on\n- DISTORTION (drive) 3.5\n- Distortion TONE 5.5\n- Listen for: a line leaning back on its heels.",
+          "set": {
+            "dist.on": true,
+            "dist.drive": 3.5,
+            "dist.tone": 5.5
+          }
+        }
+      ],
+      "context": {
+        "amp.accent": "How hard it pulls against the beat.",
+        "filter.cutoff": "Keep it low, so the note on the beat stays hidden."
+      },
+      "tweaks": [
+        {
+          "id": "amp.accent",
+          "try": "Turn it from 0 to 10 over eight bars",
+          "hear": "A straight line slowly falls behind itself."
+        },
+        {
+          "id": "filter.cutoff",
+          "try": "Move it between 2 and 5",
+          "hear": "The hidden beat comes up to the surface."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.28,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.159,
+          "mix": 0.12
+        }
+      }
     }
   ]
 }

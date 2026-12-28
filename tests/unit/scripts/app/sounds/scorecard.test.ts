@@ -21,10 +21,12 @@ import { BRIEF as MODEL_D } from '@/scripts/app/sounds/model-d/brief';
 import { SOUNDS } from '@/scripts/app/sounds/model-d/sounds';
 import { score } from '@/scripts/app/sounds/scorecard';
 import { BRIEF as TB_303 } from '@/scripts/app/sounds/tb-303/brief';
+import { BRIEF as TD_3 } from '@/scripts/app/sounds/td-3/brief';
 
 const BRIEFS: Record<string, Brief> = {
   'model-d': MODEL_D,
   'tb-303': TB_303,
+  'td-3': TD_3,
   'jupiter-8': JUPITER_8,
 };
 const [written] = writeSounds(modelD, SOUNDS.slice(0, 1));
@@ -129,6 +131,12 @@ describe('the briefs', () => {
     const squelch = { 'filter.res': 8, 'filter.envMod': 6, 'env.decay': 3 };
     expect(uses(TB_303, 'The squelch', squelch)).toBe(true);
     expect(uses(TB_303, 'The squelch', { ...squelch, 'env.decay': 10 })).toBe(false);
+  });
+
+  it('count the TD-3’s distortion only when it is switched on', () => {
+    const driven = { 'dist.drive': 8, 'dist.on': false };
+    expect(uses(TD_3, 'Its own distortion', driven)).toBe(false);
+    expect(uses(TD_3, 'Its own distortion', { ...driven, 'dist.on': true })).toBe(true);
   });
 
   it('are all tested here', () => {

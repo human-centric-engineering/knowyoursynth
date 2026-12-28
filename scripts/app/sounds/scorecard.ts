@@ -18,6 +18,7 @@ import { validatePreset } from '@/lib/app/synths/validate';
 import {
   isSong,
   LEAST_PATCHES,
+  LIBRARY_SIZE,
   TARGETS,
   type Brief,
   type Played,
@@ -162,7 +163,10 @@ async function main([only]: string[]): Promise<void> {
     const brief = await briefOf(only);
     const library = libraryOf(only, patterns);
     const s = score(library, brief);
-    console.log(`${only}: ${library.length} patches${brief ? '' : ', no brief yet'}\n`);
+    const toWrite = Math.max(0, LIBRARY_SIZE - library.length);
+    console.log(
+      `${only}: ${library.length} patches${toWrite ? `, ${toWrite} short of ${LIBRARY_SIZE}` : ''}${brief ? '' : ', no brief yet'}\n`
+    );
     s.shares.forEach((l) => console.log(show(l)));
     if (!brief) return;
     console.log('\nKinds of sound');

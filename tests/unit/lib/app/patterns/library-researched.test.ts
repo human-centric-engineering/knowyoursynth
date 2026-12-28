@@ -515,12 +515,13 @@ describe('the research batches', () => {
    * sounds are credited to a genre that sounds on other synths share, so an artist roster cannot hold them: each is
    * checked below, pattern by sound, instead.
    */
-  const composed = ['t-301', 't-304', 't-312'];
+  const composed = ['t-301', 't-304', 't-312', 't-486'];
   /**
    * The composed batches whose songs need no lanes (`f-livelier-patterns` t-304): new songs for sounds already in the
-   * library, which chain two parts and move a control only where the song is better for it.
+   * library, which chain two parts and move a control only where the song is better for it. The TB-303's (t-486) are the
+   * same.
    */
-  const lanesOptional = ['t-304'];
+  const lanesOptional = ['t-304', 't-486'];
 
   it('has a roster for every researched batch, so none goes unchecked below', () => {
     expect(
@@ -534,7 +535,8 @@ describe('the research batches', () => {
   it('gives each composed pattern one sound, which plays it by default, with mod lanes a hand could play and a part B (t-301)', () => {
     const defaults = new Map(loadPatternDefaults().defaults.map((d) => [d.sound, d.pattern]));
     const made = batches.filter((b) => composed.includes(b.task));
-    expect(made.map((b) => b.task)).toEqual(composed);
+    // One task can write the songs of more than one synth (t-486), a batch each.
+    expect([...new Set(made.map((b) => b.task))]).toEqual(composed);
     for (const b of made) {
       expect(b.patterns.length, b.task).toBeGreaterThan(0);
       expect(b.notRecreated, b.task).toEqual([]);
