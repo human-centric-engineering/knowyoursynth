@@ -63,7 +63,7 @@ font import of its own, and fetches a face only when text on it is set in it.
 | `kys-name`          | the place's                  | a synth's name, or a strip's       |
 
 The classes are unlayered, so a size utility beside one does nothing: pick the class for the job. Reading text is 17 on
-28, the interface 15 on 22, small print 13.5 on 20. **Nothing is under 12 px**, which
+28, the interface 15 on 22, small print 13.5 on 20. **Nothing is under 10 px** (12 until the owner's ruling, 2026-12-28), which
 `tests/unit/app/type-size.test.ts` holds for the stylesheets and the components. What is printed on a faceplate is
 drawn at the panel's own scale and is left out.
 
