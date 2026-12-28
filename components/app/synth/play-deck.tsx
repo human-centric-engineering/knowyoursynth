@@ -92,7 +92,7 @@ export function TraySwitch({
 }: {
   name: string;
   /** What is printed, where it says more than the name. */
-  word?: string;
+  word?: ReactNode;
   help: string;
   on: boolean;
   onPress: () => void;

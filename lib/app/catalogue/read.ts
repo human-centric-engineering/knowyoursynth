@@ -98,7 +98,7 @@ export type CatalogueEntry = CatalogueSynth | ComingSoonSynth;
  * goes by for the riff (t-267); absent for a work or a synth. `played` marks a default that plays more than its riff
  * (a chained part B, or mod lanes: `playedDefault`, t-300), which the page loads into the sequencer as the sound is
  * picked, so Play plays it whole; absent otherwise. `fx` is the effects the default comes with (t-302), which the rack
- * is turned to as the sound is chosen; absent for one that brings none, when the rack is turned off.
+ * is turned to as the sound is chosen unless the sound has its own (`Preset.fx`, `soundFx`); absent for one that brings none.
  */
 export type CatalogueSound = Preset & {
   version: number;
@@ -415,6 +415,7 @@ function carriedSound(
     blurb: source.blurb,
     how: source.how,
     phrase: source.phrase,
+    ...(source.fx ? { fx: source.fx } : {}),
     steps: [
       {
         title: `Set the panel as it was on the ${from.name}`,

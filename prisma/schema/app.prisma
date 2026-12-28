@@ -124,6 +124,9 @@ model SynthSound {
   context           Json
   /// `PresetTweak[]`.
   tweaks            Json
+  /// `PatternFx`: the effects the sound comes with, in place of its default pattern's (`f-patch-effects`). `{}` is
+  /// none of its own.
+  fx                Json      @default("{}")
   /// Position in the synth's library, lowest first.
   order             Int
   /// Whether guests see this sound while the site is in try-me mode and its synth is live (`f-try-me`). Operator-owned:

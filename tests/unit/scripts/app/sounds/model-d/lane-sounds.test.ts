@@ -23,6 +23,7 @@ import {
   type LaneSoundSpec,
 } from '@/scripts/app/sounds/lane-kit';
 import { LANE_SOUNDS, lfoAt, onWheel, READOUTS } from '@/scripts/app/sounds/model-d/lane-sounds';
+import { EFFECTS } from '@/scripts/app/sounds/model-d/effects';
 import { WHEEL_SOUNDS } from '@/scripts/app/sounds/model-d/wheel-sounds';
 
 const DATA = join(process.cwd(), 'prisma/seeds/app-knowyoursynth/data');
@@ -61,7 +62,9 @@ describe.each([
 
   it('puts the lesson each spec writes in the library, playable by hand', () => {
     sounds.forEach((s, k) => {
-      expect(library.get(s.id), s.id).toEqual(s);
+      // the library adds its effects (`effects.ts`), kept apart from the kit's
+      const written = s.id in EFFECTS ? { ...s, fx: EFFECTS[s.id] } : s;
+      expect(library.get(s.id), s.id).toEqual(written);
       expect(() => checkHands(modelD, s, built[k].pattern)).not.toThrow();
     });
   });

@@ -223,6 +223,8 @@ export interface PhonePlayerProps {
   onFullPanel: () => void;
   /** The patch picker and Play. */
   transport: ReactNode;
+  /** The effects' switch: nothing for a patch that comes with none. */
+  effects?: ReactNode;
   keyboard: ReactNode;
   undo: () => void;
   canUndo: boolean;
@@ -249,6 +251,7 @@ export function PhonePlayer({
   onAbout,
   onFullPanel,
   transport,
+  effects,
   keyboard,
   undo,
   canUndo,
@@ -445,7 +448,10 @@ export function PhonePlayer({
         />
       )}
 
-      <div className="kys-phone-transport">{transport}</div>
+      <div className="kys-phone-transport">
+        {transport}
+        {effects}
+      </div>
       {upright ? [sent, tray] : [tray, sent]}
 
       {!step && (

@@ -73,6 +73,7 @@ import {
   lessonState,
   startStep,
   type ChosenPatch,
+  soundFx,
 } from '@/lib/app/synths/default-patch';
 import { rackForPatch, type RackFx } from '@/lib/app/synths/audio/fx';
 import { SynthPanel } from '@/components/app/panel/synth-panel';
@@ -161,6 +162,7 @@ import {
 } from '@/components/app/sequencer/use-backing';
 import { useRankedPatterns } from '@/components/app/synth/use-ranked-patterns';
 import { useFavourites } from '@/components/app/synth/favourites';
+import { EffectsChip, EffectsTraySwitch } from '@/components/app/synth/effects-switch';
 import { FxRack } from '@/components/app/synth/fx-rack';
 import { Inspector, Tooltip } from '@/components/app/synth/inspector';
 import { QWERTY } from '@/components/app/play/computer-keys';
@@ -4556,6 +4558,10 @@ function Synth({
     designed && !openSound && 'from the tutor',
     sibling && !openSound && `made on the ${sibling.fromName}`,
   ].filter((mark): mark is string => typeof mark === 'string');
+  // The rack, and the effects the library patch on the panel comes with: one of the user's own, a shared one or a
+  // design of the tutor's comes with none.
+  const comesFrom = libraryPreset ?? siblingOn;
+  const effects = { fx, patchFx: comesFrom ? soundFx(comesFrom) : null, onChange: changeRack };
   const movedSaid = changed > 0 && `${changed} control${changed === 1 ? '' : 's'} moved`;
   // The patch's own moves, for Make it yours: a library sound's, or a lesson of the user's own. None under a sound of
   // the user's own or a shared sound with no lesson, whose library sound underneath is not what is on the panel.
@@ -4948,6 +4954,8 @@ function Synth({
                                 </span>
                               )}
                             </p>
+                            {/* What the patch comes with, by its name, and a press to hear it without (`f-patch-effects`). */}
+                            <EffectsChip {...effects} />
                             {/* Not while a shared sound is on the panel either: saving it is Save a copy, which credits it. */}
                             {!keepingUnknown && !sharedPanel && (
                               <SoundActions
@@ -5064,7 +5072,7 @@ function Synth({
                             <Sequencer {...seqProps} rack keyboard={keyboardAs('strip')} />
                           </SequencerRack>
                         }
-                        effects={<FxRack fx={fx} onChange={changeRack} deck />}
+                        effects={<FxRack {...effects} deck />}
                         scope={
                           <div className="kys-deck-row">
                             {harmonics(true)}
@@ -5117,11 +5125,9 @@ function Synth({
                             {/* A pattern playing with the sequencer closed still shows on the bar, step by step (t-225). */}
                             {sequencerLamp}
                           </TraySwitch>
-                          <TraySwitch
-                            name="Effects"
-                            word={fx.on ? 'Effects on' : 'Effects'}
-                            help="Drive, chorus, delay and reverb after the synth."
-                            on={tray === 'effects'}
+                          <EffectsTraySwitch
+                            {...effects}
+                            open={tray === 'effects'}
                             onPress={() => pressTray('effects')}
                           />
                           <TraySwitch
@@ -5190,7 +5196,7 @@ function Synth({
                         {keyboardAs(false)}
                         <div className="h-28 min-w-0">{scopeBox(false)}</div>
                       </div>
-                      <FxRack fx={fx} onChange={changeRack} />
+                      <FxRack {...effects} />
                     </div>
                   )}
                 </div>
@@ -5261,6 +5267,7 @@ function Synth({
               {playButton}
             </>
           }
+          effects={<EffectsChip {...effects} />}
           keyboard={keyboardAs('phone')}
           undo={undo}
           canUndo={canUndo}

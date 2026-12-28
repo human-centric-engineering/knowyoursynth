@@ -100,6 +100,16 @@ describe('what it answers with', () => {
     expect(await patch()).toMatchObject({ pattern: null, fx: null });
   });
 
+  it('has the sound’s own effects over its default pattern’s (`f-patch-effects`)', async () => {
+    const own = { reverb: { size: 0.5, mix: 0.2 } };
+    const patterns = { delay: { time: 0.4, feedback: 0.3, mix: 0.25 } };
+    const pattern = { ...PatternSchema.parse(riff), fx: patterns };
+    holds({ patterns: [place(pattern)] });
+    expect((await patch()).fx).toEqual(patterns);
+    holds({ sound: { fx: own }, patterns: [place(pattern)] });
+    expect((await patch()).fx).toEqual(own);
+  });
+
   it('is revalidated by ETag, and kept by no shared cache', async () => {
     const res = await ask();
     const etag = res.headers.get('ETag')!;

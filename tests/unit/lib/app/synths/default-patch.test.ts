@@ -25,6 +25,7 @@ import {
   SCALE_PATTERN,
   SCALE_PATTERN_VIEW,
   SCALE_PHRASE,
+  soundFx,
 } from '@/lib/app/synths/default-patch';
 import { SYNTH_DEFS } from '@/lib/app/synths/defs';
 import buchlaEasel from '@/lib/app/synths/defs/buchla-easel';
@@ -335,5 +336,21 @@ describe('every synth’s Default patch sounds', () => {
     const { defaultPatch: _own, ...fallback } = vcs3!;
 
     expect(defaultPatchRms(fallback)).toBeLessThan(SILENT);
+  });
+});
+
+describe('the effects a sound comes with (`f-patch-effects`)', () => {
+  const own = { reverb: { size: 0.5, mix: 0.2 } };
+  const patterns = { delay: { time: 0.4, feedback: 0.3, mix: 0.25 } };
+  const defaultPattern = { id: 'p', name: 'P', fx: patterns };
+
+  it('are its own, whole, over its default pattern’s; else the pattern’s; else none', () => {
+    expect(soundFx({ fx: own, defaultPattern })).toEqual(own);
+    expect(soundFx({ defaultPattern })).toEqual(patterns);
+    expect(soundFx({})).toBeNull();
+  });
+
+  it('are what choosing it turns the rack to', () => {
+    expect(chosenSound(modelD, { ...defaultPatchSound(modelD), fx: own }).fx).toEqual(own);
   });
 });

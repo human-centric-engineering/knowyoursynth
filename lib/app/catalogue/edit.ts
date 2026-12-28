@@ -21,6 +21,7 @@ import { getSynthDef, type AppSynthDef } from '@/lib/app/synths/defs';
 import { validatePreset, type SoundProblem } from '@/lib/app/synths/validate';
 import { LineageFileSchema, noteKey, noteTargets } from '@/lib/app/catalogue/data';
 import { sameValue } from '@/lib/app/catalogue/seed';
+import { storedFx } from '@/lib/app/catalogue/stored-fx';
 import { listSynthDesigns, type AdminSynthDesign } from '@/lib/app/catalogue/designs';
 import { riffImportProblem } from '@/lib/app/patterns/library-facts';
 import {
@@ -270,6 +271,7 @@ const soundOf = (s: SoundRow) => ({
   steps: s.steps,
   context: s.context,
   tweaks: s.tweaks,
+  ...storedFx(s.fx),
 });
 
 /** Why the public page would leave a stored sound out, as `read.ts` decides it. */
@@ -355,6 +357,8 @@ export const SoundEditSchema = z
     steps: z.unknown(),
     context: z.unknown(),
     tweaks: z.unknown(),
+    /** Its own effects; `null` takes them away, and it then comes with its default pattern's, if that has any. */
+    fx: z.unknown(),
   })
   .partial()
   .strict()
@@ -391,6 +395,7 @@ const soundColumns = (p: Preset) => ({
   steps: toJson(p.steps),
   context: toJson(p.context),
   tweaks: toJson(p.tweaks),
+  fx: toJson(p.fx ?? {}),
 });
 
 /**
@@ -424,9 +429,10 @@ export async function editSound(
       ]);
     const before = soundOf(row);
     const edits = Object.fromEntries(Object.entries(input).filter(([, v]) => v !== undefined));
-    const sound = checkSound(def, { ...before, ...edits });
+    const { fx, ...rest } = { ...before, ...edits };
+    const sound = checkSound(def, { ...rest, ...(fx === null ? {} : { fx }) });
     // An edit that changes nothing is not an edit: the row stays the seed's.
-    const { id: _slug, ...stored } = before;
+    const { id: _slug, ...stored } = { ...before, fx: row.fx };
     const columns = soundColumns(sound);
     if (sameValue(columns, stored)) return { before, after: before, library: [] };
     const riffChanged = !sameValue(columns.phrase, stored.phrase);

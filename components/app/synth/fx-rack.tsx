@@ -12,6 +12,8 @@ import { useId } from 'react';
 import { z } from 'zod';
 import { FX_DEFAULT } from '@/lib/app/synths/audio/fx';
 import type { RackFx } from '@/lib/app/synths/audio/fx';
+import type { PatternFx } from '@/lib/app/sequencer/pattern';
+import { inWords, patchUnits, rackUnits } from '@/components/app/synth/effects-switch';
 import { STORAGE_KEYS, useStoredPref } from '@/components/app/synth/storage';
 
 type Unit = 'drive' | 'chorus' | 'delay' | 'reverb';
@@ -123,10 +125,13 @@ const OpenSchema = z.boolean();
  */
 export function FxRack({
   fx,
+  patchFx = null,
   onChange,
   deck = false,
 }: {
   fx: RackFx;
+  /** The effects the patch on the panel comes with, if any. */
+  patchFx?: PatternFx | null;
   onChange: (fx: RackFx) => void;
   deck?: boolean;
 }) {
@@ -134,7 +139,8 @@ export function FxRack({
   const open = deck || stored;
   const setUnit = (id: Unit, patch: Record<string, number | boolean>) =>
     onChange({ ...fx, [id]: { ...fx[id], ...patch } });
-  const active = UNITS.filter((u) => fx[u.id].on).map((u) => u.name);
+  const active = rackUnits(fx);
+  const comes = patchFx ? inWords(patchUnits(patchFx)) : null;
   return (
     <section
       aria-labelledby="fx-h"
@@ -178,7 +184,9 @@ export function FxRack({
                       ? active.length
                         ? active.join(' · ')
                         : 'no effects switched on'
-                      : 'off'}
+                      : comes
+                        ? `off · this patch comes with ${comes}`
+                        : 'off'}
                   </span>
                 )}
               </button>
@@ -186,6 +194,7 @@ export function FxRack({
           )}
           {open && (
             <p className="text-xs text-(--kys-faint)">
+              {comes && `This patch comes with ${comes}. `}
               Pedals after the synth. Your hardware does not have these, so the panel settings still
               copy across as they are.
             </p>

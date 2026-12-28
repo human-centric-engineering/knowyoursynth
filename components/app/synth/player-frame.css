@@ -673,6 +673,55 @@
     0 0 8px color-mix(in srgb, var(--kys-lamp) 85%, transparent);
 }
 
+/* The effects' switch (`f-patch-effects`): on the deck's bar, the rack's power joined to the switch that opens it, with
+   what is on named in small type; on its own under 1024 px. */
+.kys-fx-names {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--kys-accent-text);
+}
+.kys-fx-pair {
+  display: flex;
+  flex: none;
+}
+.kys-fx-pair .kys-tray-switch {
+  border-radius: 7px 0 0 7px;
+}
+.kys-fx-word {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+.kys-fx-power {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  min-height: 40px;
+  border-radius: 0 7px 7px 0;
+  color: var(--kys-faint);
+  background: var(--kys-raised);
+  box-shadow:
+    inset 0 1px 0 var(--kys-hi),
+    inset 0 0 0 1px var(--kys-line),
+    0 1px 0 var(--kys-lo);
+}
+.kys-fx-power:hover {
+  color: var(--kys-text);
+}
+.kys-fx-power[aria-pressed='true'] {
+  color: var(--kys-accent-text);
+}
+/* Off: the patch still has them, so they are still named. */
+:is(.kys-fx-pair:not([data-on]), .kys-fx-chip[aria-pressed='false']) .kys-fx-names {
+  color: var(--kys-faint);
+  text-decoration: line-through;
+}
+.kys-patch-fx {
+  color: var(--kys-muted);
+}
+
 @media (min-width: 1024px) {
   .kys-deck-hint {
     font-size: 12.5px;
@@ -910,7 +959,9 @@
     align-items: center;
     gap: 8px;
   }
+  /* The patch's name gives way to the switches, never the switches to it: they would run into MIDI. */
   .kys-deck-switches {
+    flex: none;
     margin-left: 8px;
   }
   .kys-deck-end {
@@ -1326,6 +1377,29 @@
     .kys-deck-switches {
       gap: 5px;
       margin-left: 2px;
+    }
+    .kys-deck-bar .kys-tempo > span {
+      display: none;
+    }
+    /* The names of the effects that are on, over two short lines, and the rack's power with less round it. */
+    .kys-fx-pair .kys-strip-lamp {
+      display: none;
+    }
+    .kys-fx-pair .kys-tray-switch {
+      padding: 0 8px;
+    }
+    .kys-fx-pair .kys-fx-word {
+      gap: 2px;
+      font-size: 12.5px;
+    }
+    .kys-fx-pair .kys-fx-names {
+      max-width: 82px;
+      font-size: 10px;
+      text-align: left;
+      white-space: normal;
+    }
+    .kys-fx-power {
+      width: 28px;
     }
     /* Its arrow alone, with its name in its tip: the bar has no room for the words beside the volume. */
     .kys-deck-end .kys-restore > span {

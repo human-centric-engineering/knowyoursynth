@@ -13,6 +13,7 @@
 import { z } from 'zod';
 import { prisma } from '@/lib/db/client';
 import { getSynthDef } from '@/lib/app/synths/defs';
+import { storedFx } from '@/lib/app/catalogue/stored-fx';
 import { SynthContentSchema, type SynthContent } from '@/lib/app/catalogue/data';
 
 /** The JSON Schema of one synth's content object. */
@@ -67,6 +68,7 @@ export async function getSynthContentTemplate(id: string): Promise<SynthContentT
       steps: s.steps,
       context: s.context,
       tweaks: s.tweaks,
+      ...storedFx(s.fx),
     })),
     ...(synth.lineage
       ? {

@@ -25412,3 +25412,6 @@ export const SOUNDS: SoundSpec[] = [
 
 /** Written by the lane kit, not `lesson-writer.ts`: last in the library. */
 export const PRESETS: Preset[] = laneSounds();
+
+/** The effects they come with, kept apart since a writer writes this file whole. */
+export { EFFECTS } from '@/scripts/app/sounds/model-d/effects';

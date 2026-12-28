@@ -1,5 +1,5 @@
 /**
- * Nothing the app writes is under 12 px (`f-look-foundations` t-451), and headings, labels and names each take their
+ * Nothing the app writes is under 10 px (12 until the owner's ruling of 2026-12-28; `f-look-foundations` t-451), and headings, labels and names each take their
  * own face from `components/app/shell/type.css`.
  *
  * What a faceplate prints is left out: it is drawn at the panel's scale, in the panel's units.
@@ -11,7 +11,7 @@ import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const ROOT = process.cwd();
-const SMALLEST = 12;
+const SMALLEST = 10;
 /** Drawn in a panel's units, not the page's pixels. */
 const PANEL_DRAWINGS = ['components/app/panel/', 'components/app/sharing/generated/'];
 
@@ -42,7 +42,7 @@ function sizes(source: string): [number, string][] {
 }
 
 describe('the smallest text', () => {
-  it('is 12 px in every stylesheet and component of the app', () => {
+  it('is 10 px in every stylesheet and component of the app', () => {
     const small = [
       ...files('components/app', /\.(css|tsx)$/),
       ...files('components/brand', /\.tsx$/),
@@ -58,12 +58,12 @@ describe('the smallest text', () => {
 
   it('would be caught in any of the ways it can be written', () => {
     for (const written of [
-      'font-size: 11.5px;',
-      'font: 600 11px/1 Archivo;',
-      'font-size: 0.7rem;',
-      'text-[11px]',
-      'text-[0.7rem]',
-      'fontSize: 11,',
+      'font-size: 9.5px;',
+      'font: 600 9px/1 Archivo;',
+      'font-size: 0.6rem;',
+      'text-[9px]',
+      'text-[0.6rem]',
+      'fontSize: 9,',
     ])
       expect(
         sizes(written).some(([px]) => px < SMALLEST),

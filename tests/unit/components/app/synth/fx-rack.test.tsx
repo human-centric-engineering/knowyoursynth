@@ -70,6 +70,12 @@ describe('FxRack collapsed summary', () => {
     expect(header().textContent).toContain('no effects switched on');
   });
 
+  it('says what the patch comes with while the rack is off', () => {
+    const patchFx = { delay: { time: 0.4, feedback: 0.3, mix: 0.2 } };
+    render(<FxRack fx={fxWith({ on: false })} patchFx={patchFx} onChange={vi.fn()} />);
+    expect(header().textContent).toContain('off · this patch comes with Delay');
+  });
+
   it('keeps the cards hidden while folded', () => {
     setup();
     expect(screen.queryByText('Drive')).toBeNull();

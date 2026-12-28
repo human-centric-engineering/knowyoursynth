@@ -24,7 +24,7 @@ export interface PatchToPlay {
   phrase: Phrase;
   /** Its default pattern, where that plays more than its riff (a part B, or mod lanes: `playedDefault`). */
   pattern: Pattern | null;
-  /** The effects its default pattern comes with. */
+  /** The effects it comes with: its own, or its default pattern's. */
   fx: PatternFx | null;
 }
 
@@ -50,6 +50,6 @@ export async function getPatchToPlay(
     panel: presetState(def, preset),
     phrase: preset.phrase,
     pattern: head && playedDefault(head) ? head : null,
-    fx: head?.fx ?? null,
+    fx: preset.fx ?? head?.fx ?? null,
   };
 }

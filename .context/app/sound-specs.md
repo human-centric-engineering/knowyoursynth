@@ -28,6 +28,7 @@ A spec module may also export `PRESETS`: sounds a kit of its own writes, which f
 library. The Model D's lane and wheel sounds are these, built by `model-d/lane-library.ts`; its lane
 and livelier writers (`model-d/write-*.ts`) write their patterns into the pattern batches, the livelier
 writer its composed songs' riffs into the Model D's specs, and both write the library with `write.ts`.
+The effects a patch comes with are kept apart from its spec, in `effects.ts`: [`patch-effects.md`](./patch-effects.md).
 
 A synth's specs are its `scripts/app/sounds/<id>/sounds.ts`, which exports `SOUNDS`: written out in
 full, as a converted library's are, or put together from a kit, as the DFAM's

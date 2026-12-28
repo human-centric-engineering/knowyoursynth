@@ -1035,6 +1035,7 @@ nothing of a style); the sound's own riff goes by its default pattern's, which t
 is **not a standing setting** (owner ruling, 2026-11-22): every patch chosen or created starts with it off, unless the
 patch comes with effects of its own.
 
+- **A sound may carry its own `fx`** too, and then the pattern's are not used: [`patch-effects.md`](./patch-effects.md).
 - **A pattern may carry `fx`** (`PatternFxSchema`): the units it wants, each at its levels (0..1, the rack's own). A
   unit it names is switched on, every other off, and the rack on. Most patterns have none.
 - **A sound's default brings them.** The catalogue sends the default's effects as `defaultPattern.fx`, and choosing

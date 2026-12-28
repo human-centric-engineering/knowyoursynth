@@ -223,6 +223,19 @@ describe('getSynthDetail: sibling sounds', () => {
     ).toBeUndefined();
   });
 
+  it('comes with its own effects, as on its own synth (`f-patch-effects`)', async () => {
+    const fx = { delay: { time: 0.4, feedback: 0.3, mix: 0.25 } };
+    const [first, ...rest] = soundRowsOf(tb303, 'tb-303');
+    vi.mocked(prisma.synthSound.findMany).mockResolvedValueOnce([
+      { ...first, fx },
+      { ...rest[0], fx: {} },
+    ] as never);
+    const detail = await getSynthDetail('td-3', FULL_CATALOGUE);
+    const byId = new Map(detail?.siblingSounds.map((x) => [x.id, x]));
+    expect(byId.get(first.slug)?.fx).toEqual(fx);
+    expect(byId.get(rest[0].slug)).not.toHaveProperty('fx');
+  });
+
   it('leaves out, and logs, a sibling sound that fails validation once carried', async () => {
     const control = td3Def.controls.find((c) => c.kind === 'cont' && !c.ui);
     if (!control) throw new Error('fixture: the TD-3 has a knob');

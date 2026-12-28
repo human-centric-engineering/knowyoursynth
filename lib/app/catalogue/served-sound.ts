@@ -16,6 +16,7 @@ import {
   soundServed,
   type CatalogueScope,
 } from '@/lib/app/catalogue/scope';
+import { storedFx } from '@/lib/app/catalogue/stored-fx';
 import type { Preset } from '@/lib/app/synths/contract';
 import { getSynthDef, type AppSynthDef } from '@/lib/app/synths/defs';
 import { validatePreset } from '@/lib/app/synths/validate';
@@ -36,6 +37,7 @@ export const SOUND_COLUMNS = {
   steps: true,
   context: true,
   tweaks: true,
+  fx: true,
 } satisfies Prisma.SynthSoundSelect;
 
 type SoundRow = Omit<Prisma.SynthSoundGetPayload<{ select: typeof SOUND_COLUMNS }>, 'synthId'>;
@@ -70,6 +72,7 @@ export function validSound(def: AppSynthDef, s: SoundRow, quiet = false): Preset
     steps: s.steps,
     context: s.context,
     tweaks: s.tweaks,
+    ...storedFx(s.fx),
   });
   if (!result.ok) {
     report('catalogue: stored sound fails validation, not served', {
