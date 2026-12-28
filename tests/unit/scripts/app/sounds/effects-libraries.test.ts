@@ -47,7 +47,7 @@ const synths = readdirSync(SPECS).filter((d) => existsSync(join(SPECS, d, 'effec
 
 describe('the effects files', () => {
   it('are found', () => {
-    expect(synths).toEqual(expect.arrayContaining(['model-d', 'tb-303', 'td-3']));
+    expect(synths).toEqual(expect.arrayContaining(['jupiter-8', 'model-d', 'tb-303', 'td-3']));
   });
 
   describe.each(synths)('%s', (id) => {

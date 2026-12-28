@@ -6,12 +6,18 @@
 import type { PatternRole } from '@prisma/client';
 import { importPhrase } from '@/lib/app/sequencer/import';
 import { SLIDE_OVERLAP } from '@/lib/app/sequencer/compile';
-import { ACCENT_VELOCITY, type Pattern, type Step } from '@/lib/app/sequencer/pattern';
+import {
+  ACCENT_VELOCITY,
+  stepsPerBeat,
+  type Pattern,
+  type Step,
+} from '@/lib/app/sequencer/pattern';
 import type { PhraseNote, Preset, SynthDef } from '@/lib/app/synths/contract';
 import {
   buildSong,
   cells,
   checkHands,
+  midi,
   tweakNamesLane,
   type Lane,
 } from '@/scripts/app/sounds/lane-kit';
@@ -24,7 +30,11 @@ export interface RiffSong {
   /** A genre, era or tradition, which the drums' Match goes by; never a person. */
   genre: string;
   /** Part B, in the kit's tokens, as long as the riff. A plain note is cut to the riff's own usual length. */
-  b: string;
+  b?: string;
+  /** Part B as chords (`beatLine`), a line for each hand, in place of `b`. */
+  chords?: string[];
+  /** Part B as the riff's own rhythm on other chords, each lasting its beats, in place of `b`. */
+  rhythm?: string;
   /** Control id → its lane over part A, then over part B. The control is one the sound's lesson suggests turning. */
   lanes?: Record<string, [a: Lane, b: Lane]>;
   /** The order the parts play in, at most eight bars. */
@@ -96,6 +106,108 @@ function gated(text: string, gate: number): string {
     .join(' ');
 }
 
+interface BeatNote {
+  at: number;
+  beats: number;
+  notes: number[];
+  /** Held this many beats, where it is written. */
+  held?: number;
+}
+
+/**
+ * Chords and lines by the beat, for a synth that plays more than one note: `A3+C4+E4*4 F4*1.5 -*0.5 G4*2~0.3` is a
+ * chord of four beats, a note of one and a half, half a beat's rest, and a note with two beats of room, held for 0.3.
+ */
+export function beatLine(text: string): BeatNote[] {
+  let at = 0;
+  return text
+    .split(/\s+/)
+    .filter((t) => t && t !== '|')
+    .flatMap((token) => {
+      const m = /^([^*~]+)\*(\d*\.?\d+)(?:~(\d*\.?\d+))?$/.exec(token);
+      if (!m) throw new Error(`not a chord and its beats: ${token}`);
+      const start = at;
+      at += Number(m[2]);
+      if (m[1] === '-') return [];
+      return [
+        {
+          at: start,
+          beats: Number(m[2]),
+          notes: m[1].split('+').map(midi),
+          ...(m[3] && { held: Number(m[3]) }),
+        },
+      ];
+    });
+}
+
+/** Throws on a line of chords that is not as long as the part it is for. */
+function mustFill(text: string, beats: number): void {
+  const long = text
+    .split(/\s+/)
+    .reduce((sum, token) => sum + Number(/\*(\d*\.?\d+)/.exec(token)?.[1] ?? 0), 0);
+  if (Math.abs(long - beats) > 1e-9)
+    throw new Error(`a line of ${long} beats in a part of ${beats}: ${text}`);
+}
+
+/** The gap a legato chord leaves before the next, in beats. */
+const GAP = 0.1;
+
+/** A sound's riff from `beatLine`, a line for each hand. */
+export const beatRiff = (...lines: string[]): PhraseNote[] =>
+  lines
+    .flatMap((line) =>
+      beatLine(line).flatMap((c) =>
+        c.notes.map((n): PhraseNote => [c.at, n, c.held ?? c.beats - GAP, 0.8])
+      )
+    )
+    .sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+
+/** Part B from chords: held as the riff holds its own, or right through where the riff is legato or has two hands. */
+function chordSteps(a: Pattern, lines: string[]): Step[] {
+  const per = stepsPerBeat(a);
+  const riff = a.parts[0].steps;
+  const starts = riff.flatMap((s, i) => (s.notes.length ? [i] : []));
+  const fill = usual(
+    starts.map((i, k) => {
+      const room = (starts[k + 1] ?? riff.length) - i;
+      return Math.round((riff[i].notes[0].gate / room) * 10) / 10;
+    })
+  );
+  for (const line of lines) mustFill(line, riff.length / per);
+  const legato = lines.length > 1 || (fill ?? 1) >= 0.8;
+  const steps = riff.map((): Step => ({ on: true, notes: [] }));
+  for (const c of lines.flatMap(beatLine)) {
+    const i = c.at * per;
+    if (!Number.isInteger(i) || i >= steps.length)
+      throw new Error(`a chord at beat ${c.at} is off the riff's steps`);
+    const room = c.beats * per;
+    const gate = c.held ? c.held * per : legato ? room - GAP * per : Math.min(usualGate(a), room);
+    steps[i].notes.push(...c.notes.map((note) => ({ note, gate: Math.round(gate * 1000) / 1000 })));
+  }
+  return steps;
+}
+
+/** Part B as the riff's rhythm, lengths and velocities, each chord in place of the one there. */
+function rhythmSteps(a: Pattern, text: string): Step[] {
+  const per = stepsPerBeat(a);
+  mustFill(text, a.parts[0].steps.length / per);
+  const chords = beatLine(text);
+  return a.parts[0].steps.map((step, i) => {
+    if (!step.notes.length) return step;
+    const chord = chords.find((c) => i / per >= c.at && i / per < c.at + c.beats);
+    if (!chord) throw new Error(`no chord at beat ${i / per}`);
+    return { ...step, notes: chord.notes.map((note) => ({ ...step.notes[0], note })) };
+  });
+}
+
+/** Part B, however the song writes it. */
+function partB(a: Pattern, s: RiffSong): { notes: string } | { steps: Step[] } {
+  if (s.b) return { notes: gated(s.b, usualGate(a)) };
+  if (s.chords) return { steps: chordSteps(a, s.chords) };
+  if (s.rhythm) return { steps: rhythmSteps(a, s.rhythm) };
+  throw new Error(`${s.sound}: no part B`);
+}
+
 export function buildRiffSong(def: SynthDef, sound: Preset, s: RiffSong): Pattern {
   const a = importPhrase(sound.phrase);
   const steps = slidesMarked(a.parts[0].steps);
@@ -114,10 +226,7 @@ export function buildRiffSong(def: SynthDef, sound: Preset, s: RiffSong): Patter
     len: steps.length,
     parts: [
       { steps, lanes: Object.fromEntries(lanes.map(([id, [over]]) => [id, over])) },
-      {
-        notes: gated(s.b, usualGate(a)),
-        lanes: Object.fromEntries(lanes.map(([id, [, over]]) => [id, over])),
-      },
+      { ...partB(a, s), lanes: Object.fromEntries(lanes.map(([id, [, over]]) => [id, over])) },
     ],
     chain: s.chain,
     notes: s.notes,
@@ -128,12 +237,12 @@ export function buildRiffSong(def: SynthDef, sound: Preset, s: RiffSong): Patter
     velocity === undefined || step.accent
       ? step
       : { ...step, notes: step.notes.map((n) => ({ velocity, ...n })) };
-  const [partA, partB] = pattern.parts;
+  const [first, second] = pattern.parts;
   const song: Pattern = {
     ...pattern,
     parts: [
-      { ...partA, steps: slidesHeld(partA.steps) },
-      { ...partB, steps: slidesHeld(partB.steps).map(soft) },
+      { ...first, steps: slidesHeld(first.steps) },
+      { ...second, steps: slidesHeld(second.steps).map(soft) },
     ],
   };
   if (song.lanes?.length) checkHands(def, sound, song);

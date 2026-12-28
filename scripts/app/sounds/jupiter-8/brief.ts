@@ -50,4 +50,7 @@ export const BRIEF: Brief = {
   ownEffects: [],
   rides: ['vcf.cutoff', 'vcf.res', 'pwm.amount', 'hpf.cutoff'],
   leaveOut: ['Acid lines and sub basses: other synths here do them better.'],
+  // Its riffs are progressions of two or four bars, so where a Model D patch has a longer pattern, one of these has a
+  // part B.
+  targets: { twoPart: [0.25, 0.6] },
 };

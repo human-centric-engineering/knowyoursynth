@@ -7,7 +7,10 @@
  *
  * See `.context/app/sound-specs.md`.
  */
+import { ADVANCED } from '@/scripts/app/sounds/jupiter-8/advanced';
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
+
+export { EFFECTS } from '@/scripts/app/sounds/jupiter-8/effects';
 
 export const SOUNDS: SoundSpec[] = [
   {
@@ -12739,4 +12742,5 @@ export const SOUNDS: SoundSpec[] = [
       },
     ],
   },
+  ...ADVANCED,
 ];
