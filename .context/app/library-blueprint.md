@@ -115,13 +115,17 @@ rest of its set is written.
   `tests/unit/scripts/app/sounds/arpeggio-tempo.test.ts`.
 - **A patch named after a record has to play that record's part**, with the drums it would have. Listen to all of it
   together: each piece can be right and the whole not hang together.
-- **A riff ends on the beat its last note reaches.** A last chord cut short makes an odd-length loop.
+- **A riff ends on the beat its last note reaches.** A last chord cut short makes an odd-length loop. Thirteen of the Poly
+  D's did, at 5, 7 or 14 beats: check the lengths before writing songs, since part B has to match.
+- **A patch whose modulation waits on the wheel is silent about it in the render**, which keeps the wheel down. Render it
+  with the wheel up before believing its lesson.
 - **A chord patch's notes may ring over each other.** Do not cut them short as if they were slides.
 
 ## Every synth, in this order
 
 All 76 other libraries are brought up to the blueprint, each with its own brief. The TB-303 and TD-3 (t-486) and the
-Jupiter-8 (t-487) are done, and this page is corrected from them (t-488). The rest follow in groups of like synths, on the
+Jupiter-8 (t-487) are done, and this page is corrected from them (t-488). The Minimoog Model D (t-489), the D MINI (t-510) and the
+Poly D (t-507) are done since. The rest follow in groups of like synths, on the
 Hub under §73.
 
 **One synth is one PR**, sized L, so the owner can listen to each as it lands. Two share a PR, sized XL, only where

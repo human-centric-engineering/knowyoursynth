@@ -43,8 +43,6 @@ const patterns = new Map(
     Batch.parse(read(`patterns/${f}`)).patterns.map((p) => [p.key, p.pattern] as const)
   )
 );
-/** Libraries still being voiced, with the task that finishes each: a missing patch is allowed until none is missing. */
-const IN_PROGRESS: Record<string, string> = { 'poly-d': 't-507' };
 const synths = readdirSync(SPECS).filter((d) => existsSync(join(SPECS, d, 'effects.ts')));
 
 describe('the effects files', () => {
@@ -66,13 +64,7 @@ describe('the effects files', () => {
     it('accounts for every patch once: with effects, or dry with a reason', async () => {
       const { EFFECTS, DRY, sounds } = await load();
       const listed = [...Object.keys(EFFECTS), ...Object.keys(DRY)].sort();
-      const ids = sounds.map((s) => s.id).sort();
-      if (id in IN_PROGRESS) {
-        expect(new Set(listed).size).toBe(listed.length);
-        expect(listed.filter((sound) => !ids.includes(sound))).toEqual([]);
-        // Once every patch is listed this fails: take the synth out of IN_PROGRESS.
-        expect(listed.length).toBeLessThan(ids.length);
-      } else expect(listed).toEqual(ids);
+      expect(listed).toEqual(sounds.map((s) => s.id).sort());
       expect(Object.values(DRY).filter((why) => why.length < 10)).toEqual([]);
     });
 

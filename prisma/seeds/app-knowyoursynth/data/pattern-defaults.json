@@ -7187,6 +7187,506 @@
     {
       "sound": "d-mini/dmini-robot-gossip",
       "pattern": "researched:d-mini-songs/dmini-robot-gossip"
+    },
+    {
+      "sound": "poly-d/pd-poly-brass",
+      "pattern": "researched:poly-d-songs/pd-poly-brass"
+    },
+    {
+      "sound": "poly-d/pd-organ-keys",
+      "pattern": "researched:poly-d-songs/pd-organ-keys"
+    },
+    {
+      "sound": "poly-d/pd-poly-pluck",
+      "pattern": "researched:poly-d-songs/pd-poly-pluck"
+    },
+    {
+      "sound": "poly-d/pd-glass-keys",
+      "pattern": "researched:poly-d-songs/pd-glass-keys"
+    },
+    {
+      "sound": "poly-d/pd-hanging-chords",
+      "pattern": "researched:poly-d-songs/pd-hanging-chords"
+    },
+    {
+      "sound": "poly-d/pd-dist-chords",
+      "pattern": "researched:poly-d-songs/pd-dist-chords"
+    },
+    {
+      "sound": "poly-d/pd-feedback-chords",
+      "pattern": "researched:poly-d-songs/pd-feedback-chords"
+    },
+    {
+      "sound": "poly-d/pd-dancing-own-chords",
+      "pattern": "researched:poly-d-songs/pd-dancing-own-chords"
+    },
+    {
+      "sound": "poly-d/pd-bedroom-chords",
+      "pattern": "researched:poly-d-songs/pd-bedroom-chords"
+    },
+    {
+      "sound": "poly-d/pd-melancholy-hill-chords",
+      "pattern": "researched:poly-d-songs/pd-melancholy-hill-chords"
+    },
+    {
+      "sound": "poly-d/pd-sleepyhead-chords",
+      "pattern": "researched:poly-d-songs/pd-sleepyhead-chords"
+    },
+    {
+      "sound": "poly-d/pd-zouk-stabs",
+      "pattern": "researched:poly-d-songs/pd-zouk-stabs"
+    },
+    {
+      "sound": "poly-d/pd-dub-techno-chord",
+      "pattern": "researched:poly-d-songs/pd-dub-techno-chord"
+    },
+    {
+      "sound": "poly-d/pd-montara-vibes",
+      "pattern": "researched:poly-d-songs/pd-montara-vibes"
+    },
+    {
+      "sound": "poly-d/pd-street-life-keys",
+      "pattern": "researched:poly-d-songs/pd-street-life-keys"
+    },
+    {
+      "sound": "poly-d/pd-qawwali-harmonium",
+      "pattern": "researched:poly-d-songs/pd-qawwali-harmonium"
+    },
+    {
+      "sound": "poly-d/pd-gospel-organ",
+      "pattern": "researched:poly-d-songs/pd-gospel-organ"
+    },
+    {
+      "sound": "poly-d/pd-machine-gun-clav",
+      "pattern": "researched:poly-d-songs/pd-machine-gun-clav"
+    },
+    {
+      "sound": "poly-d/pd-nuvole-keys",
+      "pattern": "researched:poly-d-songs/pd-nuvole-keys"
+    },
+    {
+      "sound": "poly-d/pd-watering-flower-keys",
+      "pattern": "researched:poly-d-songs/pd-watering-flower-keys"
+    },
+    {
+      "sound": "poly-d/pd-chorus-pad",
+      "pattern": "researched:poly-d-songs/pd-chorus-pad"
+    },
+    {
+      "sound": "poly-d/pd-string-pad",
+      "pattern": "researched:poly-d-songs/pd-string-pad"
+    },
+    {
+      "sound": "poly-d/pd-drone-chords",
+      "pattern": "researched:poly-d-songs/pd-drone-chords"
+    },
+    {
+      "sound": "poly-d/pd-octave-voicing",
+      "pattern": "researched:poly-d-songs/pd-octave-voicing"
+    },
+    {
+      "sound": "poly-d/pd-airy-hp-chords",
+      "pattern": "researched:poly-d-songs/pd-airy-hp-chords"
+    },
+    {
+      "sound": "poly-d/pd-silver-cloud-pad",
+      "pattern": "researched:poly-d-songs/pd-silver-cloud-pad"
+    },
+    {
+      "sound": "poly-d/pd-chillwave-pad",
+      "pattern": "researched:poly-d-songs/pd-chillwave-pad"
+    },
+    {
+      "sound": "poly-d/pd-lights-music-pad",
+      "pattern": "researched:poly-d-songs/pd-lights-music-pad"
+    },
+    {
+      "sound": "poly-d/pd-chill-out-pad",
+      "pattern": "researched:poly-d-songs/pd-chill-out-pad"
+    },
+    {
+      "sound": "poly-d/pd-photosynthesis-pad",
+      "pattern": "researched:poly-d-songs/pd-photosynthesis-pad"
+    },
+    {
+      "sound": "poly-d/pd-passion-pad",
+      "pattern": "researched:poly-d-songs/pd-passion-pad"
+    },
+    {
+      "sound": "poly-d/pd-static-king-pad",
+      "pattern": "researched:poly-d-songs/pd-static-king-pad"
+    },
+    {
+      "sound": "poly-d/pd-novus-pad",
+      "pattern": "researched:poly-d-songs/pd-novus-pad"
+    },
+    {
+      "sound": "poly-d/pd-planetary-pad",
+      "pattern": "researched:poly-d-songs/pd-planetary-pad"
+    },
+    {
+      "sound": "poly-d/pd-philly-strings",
+      "pattern": "researched:poly-d-songs/pd-philly-strings"
+    },
+    {
+      "sound": "poly-d/pd-loves-theme-strings",
+      "pattern": "researched:poly-d-songs/pd-loves-theme-strings"
+    },
+    {
+      "sound": "poly-d/pd-out-of-africa-strings",
+      "pattern": "researched:poly-d-songs/pd-out-of-africa-strings"
+    },
+    {
+      "sound": "poly-d/pd-enta-omri-strings",
+      "pattern": "researched:poly-d-songs/pd-enta-omri-strings"
+    },
+    {
+      "sound": "poly-d/pd-cajun-fiddle",
+      "pattern": "researched:poly-d-songs/pd-cajun-fiddle"
+    },
+    {
+      "sound": "poly-d/pd-world-of-echo-cello",
+      "pattern": "researched:poly-d-songs/pd-world-of-echo-cello"
+    },
+    {
+      "sound": "poly-d/pd-arp-chords",
+      "pattern": "researched:poly-d-songs/pd-arp-chords"
+    },
+    {
+      "sound": "poly-d/pd-arp-bass",
+      "pattern": "researched:poly-d-songs/pd-arp-bass"
+    },
+    {
+      "sound": "poly-d/pd-rotating-arp",
+      "pattern": "researched:poly-d-songs/pd-rotating-arp"
+    },
+    {
+      "sound": "poly-d/pd-sparkle-arp",
+      "pattern": "researched:poly-d-songs/pd-sparkle-arp"
+    },
+    {
+      "sound": "poly-d/pd-supernature-arp",
+      "pattern": "researched:poly-d-songs/pd-supernature-arp"
+    },
+    {
+      "sound": "poly-d/pd-heart-of-glass-seq",
+      "pattern": "researched:poly-d-songs/pd-heart-of-glass-seq"
+    },
+    {
+      "sound": "poly-d/pd-number-one-arp",
+      "pattern": "researched:poly-d-songs/pd-number-one-arp"
+    },
+    {
+      "sound": "poly-d/pd-sunset-arp",
+      "pattern": "researched:poly-d-songs/pd-sunset-arp"
+    },
+    {
+      "sound": "poly-d/pd-chip-meditation-arp",
+      "pattern": "researched:poly-d-songs/pd-chip-meditation-arp"
+    },
+    {
+      "sound": "poly-d/pd-dirty-talk-seq",
+      "pattern": "researched:poly-d-songs/pd-dirty-talk-seq"
+    },
+    {
+      "sound": "poly-d/pd-sky-was-pink-arp",
+      "pattern": "researched:poly-d-songs/pd-sky-was-pink-arp"
+    },
+    {
+      "sound": "poly-d/pd-chromium-echoes-seq",
+      "pattern": "researched:poly-d-songs/pd-chromium-echoes-seq"
+    },
+    {
+      "sound": "poly-d/pd-round-robin",
+      "pattern": "researched:poly-d-songs/pd-round-robin"
+    },
+    {
+      "sound": "poly-d/pd-kora-pluck",
+      "pattern": "researched:poly-d-songs/pd-kora-pluck"
+    },
+    {
+      "sound": "poly-d/pd-oud-pluck",
+      "pattern": "researched:poly-d-songs/pd-oud-pluck"
+    },
+    {
+      "sound": "poly-d/pd-guzheng-pluck",
+      "pattern": "researched:poly-d-songs/pd-guzheng-pluck"
+    },
+    {
+      "sound": "poly-d/pd-steel-guitar-pluck",
+      "pattern": "researched:poly-d-songs/pd-steel-guitar-pluck"
+    },
+    {
+      "sound": "poly-d/pd-american-beauty-pluck",
+      "pattern": "researched:poly-d-songs/pd-american-beauty-pluck"
+    },
+    {
+      "sound": "poly-d/pd-celtic-harp",
+      "pattern": "researched:poly-d-songs/pd-celtic-harp"
+    },
+    {
+      "sound": "poly-d/pd-sitar-buzz",
+      "pattern": "researched:poly-d-songs/pd-sitar-buzz"
+    },
+    {
+      "sound": "poly-d/pd-mandolin-tremolo",
+      "pattern": "researched:poly-d-songs/pd-mandolin-tremolo"
+    },
+    {
+      "sound": "poly-d/pd-dist-lead",
+      "pattern": "researched:poly-d-songs/pd-dist-lead"
+    },
+    {
+      "sound": "poly-d/pd-uni-duo-lead",
+      "pattern": "researched:poly-d-songs/pd-uni-duo-lead"
+    },
+    {
+      "sound": "poly-d/pd-rave-stab",
+      "pattern": "researched:poly-d-songs/pd-rave-stab"
+    },
+    {
+      "sound": "poly-d/pd-reed-lead",
+      "pattern": "researched:poly-d-songs/pd-reed-lead"
+    },
+    {
+      "sound": "poly-d/pd-french-disko-lead",
+      "pattern": "researched:poly-d-songs/pd-french-disko-lead"
+    },
+    {
+      "sound": "poly-d/pd-funky-worm-lead",
+      "pattern": "researched:poly-d-songs/pd-funky-worm-lead"
+    },
+    {
+      "sound": "poly-d/pd-summer-madness-lead",
+      "pattern": "researched:poly-d-songs/pd-summer-madness-lead"
+    },
+    {
+      "sound": "poly-d/pd-expansions-lead",
+      "pattern": "researched:poly-d-songs/pd-expansions-lead"
+    },
+    {
+      "sound": "poly-d/pd-magic-fly-lead",
+      "pattern": "researched:poly-d-songs/pd-magic-fly-lead"
+    },
+    {
+      "sound": "poly-d/pd-wayward-lead",
+      "pattern": "researched:poly-d-songs/pd-wayward-lead"
+    },
+    {
+      "sound": "poly-d/pd-bulletproof-lead",
+      "pattern": "researched:poly-d-songs/pd-bulletproof-lead"
+    },
+    {
+      "sound": "poly-d/pd-polish-girl-lead",
+      "pattern": "researched:poly-d-songs/pd-polish-girl-lead"
+    },
+    {
+      "sound": "poly-d/pd-over-and-over-riff",
+      "pattern": "researched:poly-d-songs/pd-over-and-over-riff"
+    },
+    {
+      "sound": "poly-d/pd-gaita-drone",
+      "pattern": "researched:poly-d-songs/pd-gaita-drone"
+    },
+    {
+      "sound": "poly-d/pd-stratus-feedback-lead",
+      "pattern": "researched:poly-d-songs/pd-stratus-feedback-lead"
+    },
+    {
+      "sound": "poly-d/pd-hari-meru-lead",
+      "pattern": "researched:poly-d-songs/pd-hari-meru-lead"
+    },
+    {
+      "sound": "poly-d/pd-donence-lead",
+      "pattern": "researched:poly-d-songs/pd-donence-lead"
+    },
+    {
+      "sound": "poly-d/pd-rai-lead",
+      "pattern": "researched:poly-d-songs/pd-rai-lead"
+    },
+    {
+      "sound": "poly-d/pd-rhayader-lead",
+      "pattern": "researched:poly-d-songs/pd-rhayader-lead"
+    },
+    {
+      "sound": "poly-d/pd-morning-sunrise-lead",
+      "pattern": "researched:poly-d-songs/pd-morning-sunrise-lead"
+    },
+    {
+      "sound": "poly-d/pd-lucifer-lead",
+      "pattern": "researched:poly-d-songs/pd-lucifer-lead"
+    },
+    {
+      "sound": "poly-d/pd-musette-accordion",
+      "pattern": "researched:poly-d-songs/pd-musette-accordion"
+    },
+    {
+      "sound": "poly-d/pd-tin-whistle",
+      "pattern": "researched:poly-d-songs/pd-tin-whistle"
+    },
+    {
+      "sound": "poly-d/pd-ney-flute",
+      "pattern": "researched:poly-d-songs/pd-ney-flute"
+    },
+    {
+      "sound": "poly-d/pd-morning-mood-flute",
+      "pattern": "researched:poly-d-songs/pd-morning-mood-flute"
+    },
+    {
+      "sound": "poly-d/pd-ocarina",
+      "pattern": "researched:poly-d-songs/pd-ocarina"
+    },
+    {
+      "sound": "poly-d/pd-bansuri",
+      "pattern": "researched:poly-d-songs/pd-bansuri"
+    },
+    {
+      "sound": "poly-d/pd-mariachi-trumpets",
+      "pattern": "researched:poly-d-songs/pd-mariachi-trumpets"
+    },
+    {
+      "sound": "poly-d/pd-funk-horn-section",
+      "pattern": "researched:poly-d-songs/pd-funk-horn-section"
+    },
+    {
+      "sound": "poly-d/pd-rock-horn-riff",
+      "pattern": "researched:poly-d-songs/pd-rock-horn-riff"
+    },
+    {
+      "sound": "poly-d/pd-banda-tuba",
+      "pattern": "researched:poly-d-songs/pd-banda-tuba"
+    },
+    {
+      "sound": "poly-d/pd-valkyries-brass",
+      "pattern": "researched:poly-d-songs/pd-valkyries-brass"
+    },
+    {
+      "sound": "poly-d/pd-ska-horns",
+      "pattern": "researched:poly-d-songs/pd-ska-horns"
+    },
+    {
+      "sound": "poly-d/pd-unison-bass",
+      "pattern": "researched:poly-d-songs/pd-unison-bass"
+    },
+    {
+      "sound": "poly-d/pd-acid-bass",
+      "pattern": "researched:poly-d-songs/pd-acid-bass"
+    },
+    {
+      "sound": "poly-d/pd-sub-bass",
+      "pattern": "researched:poly-d-songs/pd-sub-bass"
+    },
+    {
+      "sound": "poly-d/pd-feedback-growl",
+      "pattern": "researched:poly-d-songs/pd-feedback-growl"
+    },
+    {
+      "sound": "poly-d/pd-osc4-wobble",
+      "pattern": "researched:poly-d-songs/pd-osc4-wobble"
+    },
+    {
+      "sound": "poly-d/pd-sunshine-bass",
+      "pattern": "researched:poly-d-songs/pd-sunshine-bass"
+    },
+    {
+      "sound": "poly-d/pd-between-sheets-bass",
+      "pattern": "researched:poly-d-songs/pd-between-sheets-bass"
+    },
+    {
+      "sound": "poly-d/pd-outstanding-bass",
+      "pattern": "researched:poly-d-songs/pd-outstanding-bass"
+    },
+    {
+      "sound": "poly-d/pd-jealous-bass",
+      "pattern": "researched:poly-d-songs/pd-jealous-bass"
+    },
+    {
+      "sound": "poly-d/pd-deep-house-bass",
+      "pattern": "researched:poly-d-songs/pd-deep-house-bass"
+    },
+    {
+      "sound": "poly-d/pd-reese-bass",
+      "pattern": "researched:poly-d-songs/pd-reese-bass"
+    },
+    {
+      "sound": "poly-d/pd-fantastic-voyage-bass",
+      "pattern": "researched:poly-d-songs/pd-fantastic-voyage-bass"
+    },
+    {
+      "sound": "poly-d/pd-drill-slide-bass",
+      "pattern": "researched:poly-d-songs/pd-drill-slide-bass"
+    },
+    {
+      "sound": "poly-d/pd-ninos-parque-bass",
+      "pattern": "researched:poly-d-songs/pd-ninos-parque-bass"
+    },
+    {
+      "sound": "poly-d/pd-hollywood-octave-bass",
+      "pattern": "researched:poly-d-songs/pd-hollywood-octave-bass"
+    },
+    {
+      "sound": "poly-d/pd-haboglabotribin-bass",
+      "pattern": "researched:poly-d-songs/pd-haboglabotribin-bass"
+    },
+    {
+      "sound": "poly-d/pd-agenda-bass",
+      "pattern": "researched:poly-d-songs/pd-agenda-bass"
+    },
+    {
+      "sound": "poly-d/pd-bass-pedals",
+      "pattern": "researched:poly-d-songs/pd-bass-pedals"
+    },
+    {
+      "sound": "poly-d/pd-bells-on-the-wheel",
+      "pattern": "researched:poly-d-songs/pd-bells-on-the-wheel"
+    },
+    {
+      "sound": "poly-d/pd-gravel-bass",
+      "pattern": "researched:poly-d-songs/pd-gravel-bass"
+    },
+    {
+      "sound": "poly-d/pd-shutter-chords",
+      "pattern": "researched:poly-d-songs/pd-shutter-chords"
+    },
+    {
+      "sound": "poly-d/pd-two-tone-siren",
+      "pattern": "researched:poly-d-songs/pd-two-tone-siren"
+    },
+    {
+      "sound": "poly-d/pd-two-clocks",
+      "pattern": "researched:poly-d-songs/pd-two-clocks"
+    },
+    {
+      "sound": "poly-d/pd-tissue-strings",
+      "pattern": "researched:poly-d-songs/pd-tissue-strings"
+    },
+    {
+      "sound": "poly-d/pd-icicle-arp",
+      "pattern": "researched:poly-d-songs/pd-icicle-arp"
+    },
+    {
+      "sound": "poly-d/pd-floor-gives-way",
+      "pattern": "researched:poly-d-songs/pd-floor-gives-way"
+    },
+    {
+      "sound": "poly-d/pd-one-becomes-four",
+      "pattern": "researched:poly-d-songs/pd-one-becomes-four"
+    },
+    {
+      "sound": "poly-d/pd-root-and-fifth",
+      "pattern": "researched:poly-d-songs/pd-root-and-fifth"
+    },
+    {
+      "sound": "poly-d/pd-garage-fuzz-organ",
+      "pattern": "researched:poly-d-songs/pd-garage-fuzz-organ"
+    },
+    {
+      "sound": "poly-d/pd-four-singers",
+      "pattern": "researched:poly-d-songs/pd-four-singers"
+    },
+    {
+      "sound": "poly-d/pd-first-chords",
+      "pattern": "researched:poly-d-songs/pd-first-chords"
     }
   ],
   "notDefault": [

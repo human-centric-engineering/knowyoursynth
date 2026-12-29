@@ -517,13 +517,13 @@ describe('the research batches', () => {
    * sounds are credited to a genre that sounds on other synths share, so an artist roster cannot hold them: each is
    * checked below, pattern by sound, instead.
    */
-  const composed = ['t-301', 't-304', 't-312', 't-486', 't-487', 't-489', 't-510'];
+  const composed = ['t-301', 't-304', 't-312', 't-486', 't-487', 't-489', 't-507', 't-510'];
   /**
    * The composed batches whose songs need no lanes (`f-livelier-patterns` t-304): new songs for sounds already in the
    * library, which chain two parts and move a control only where the song is better for it. The TB-303's (t-486) are the
    * same.
    */
-  const lanesOptional = ['t-304', 't-486', 't-487', 't-489', 't-510'];
+  const lanesOptional = ['t-304', 't-486', 't-487', 't-489', 't-507', 't-510'];
 
   it('has a roster for every researched batch, so none goes unchecked below', () => {
     expect(
@@ -658,8 +658,9 @@ describe('the research batches', () => {
     const def = SYNTH_DEFS.find((d) => d.id === s.split('/')[0])!;
     const values = Object.assign({}, def.init, ...sounds.get(s)!.steps.map((st) => st.set ?? {}));
     const { poly, oscAssign, osc } = def.toEngine(values, { wheel: 0, patched: {} });
-    // An oscillator to a key (the D MINI's POLY) shares notes out as voices do.
-    return poly ?? (oscAssign?.mode === 'poly' ? { mono: false, voices: osc.length } : undefined);
+    // An oscillator to a key (the D MINI's POLY) shares notes out as voices do, whatever its one filter counts as (the
+    // Poly D's is a mono voice).
+    return oscAssign?.mode === 'poly' ? { mono: false, voices: osc.length } : poly;
   };
 
   it('gives a mono line to every sound whose own riff plays no chords', () => {

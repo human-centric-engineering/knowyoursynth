@@ -82,4 +82,7 @@ export const BRIEF: Brief = {
     'Chords of more than four notes: it has four oscillators.',
     'Modulation that is always on: the mod wheel is its only depth, and starts at rest.',
   ],
+  // Eight researched parts suit its patches, where the other libraries have thirty or more, so nearly all its library
+  // patterns are songs written for it; and the mod wheel is its only modulation, heard only where a lane moves it
+  targets: { twoPart: [0.5, 0.8], lanes: [0.25, 0.5] },
 };
