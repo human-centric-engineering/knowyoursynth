@@ -11,6 +11,8 @@ import modelD from '@/lib/app/synths/defs/model-d';
 import {
   accentsOf,
   chordOf,
+  isArpeggiating,
+  isPlainChords,
   slidesOf,
   type Brief,
   type Played,
@@ -36,6 +38,7 @@ const played = (over: Partial<Played> = {}, steps?: Notes): Played => ({
   values: {},
   cables: 0,
   pattern: null,
+  arpeggiating: false,
   ...over,
 });
 const riff = importPhrase(written.phrase);
@@ -59,7 +62,7 @@ describe('score', () => {
   it('tells a two-part song from a loop, and a lane from none', () => {
     const two = { ...riff, parts: [riff.parts[0], riff.parts[0]] };
     const library = [played({ pattern: two }), played({ pattern: { ...riff, lanes: ['a.b'] } })];
-    expect(one('Two-part song', library)).toMatchObject({ count: 1, verdict: 'high' });
+    expect(one('Two-part song', library)).toMatchObject({ count: 1, verdict: 'ok' });
     expect(one('Mod lanes', library)).toMatchObject({ count: 1 });
   });
 
@@ -112,6 +115,53 @@ describe('what a riff holds', () => {
 
   it('hears no accent where every note is as loud', () => {
     expect(accentsOf(played({}, [[0, 36, 0.1, 1]]))).toBe(0);
+  });
+});
+
+describe('plain chords', () => {
+  const chord = (at: number, len: number): Notes => [48, 52, 55].map((n) => [at, n, len, 0.8]);
+  const slow = [...chord(0, 4), ...chord(4, 4)];
+
+  it('are slow block chords and nothing else', () => {
+    expect(isPlainChords(played({}, slow))).toBe(true);
+  });
+
+  it('are not a tune over the chords, a voice that enters late, or a rhythm', () => {
+    expect(isPlainChords(played({}, [...slow, [2, 72, 1, 0.8]]))).toBe(false);
+    expect(isPlainChords(played({}, [...chord(0, 1), ...chord(1.5, 1), ...chord(3, 1)]))).toBe(
+      false
+    );
+    const stabs = [...chord(0, 1), ...chord(1.5, 1), ...chord(5, 1), ...chord(6, 2)];
+    expect(isPlainChords(played({}, stabs))).toBe(false);
+    expect(isPlainChords(played({}, [[0, 36, 8, 0.8]]))).toBe(false);
+  });
+
+  it('are not chords the arpeggiator breaks up', () => {
+    expect(isPlainChords(played({ arpeggiating: true }, slow))).toBe(false);
+  });
+
+  it.each([
+    ['jupiter-8', 'arp.mode', 'up', 'off'],
+    ['buchla-easel', 'kbd.arp', 'up', 'none'],
+  ])('hears the %s’s arpeggiator', (id, control, on, off) => {
+    const def = getSynthDef(id)!;
+    const heard = (v: string) =>
+      isArpeggiating(def.toEngine({ ...def.init, [control]: v }, { wheel: 0, patched: {} }));
+    expect([heard(on), heard(off)]).toEqual([true, false]);
+  });
+
+  it('are not a song whose second part moves', () => {
+    const notes = [48, 52, 55].map((note) => ({ note, gate: 1 }));
+    const held = {
+      steps: [{ on: true, notes }, ...Array.from({ length: 15 }, () => ({ on: false, notes: [] }))],
+    };
+    const tune = {
+      steps: held.steps.map((s, i) => (i === 8 ? { on: true, notes: notes.slice(0, 1) } : s)),
+    };
+    const song = (b: typeof held) =>
+      played({ pattern: { ...riff, chain: [0, 1], parts: [held, b] } });
+    expect(isPlainChords(song(held))).toBe(true);
+    expect(isPlainChords(song(tune))).toBe(false);
   });
 });
 
