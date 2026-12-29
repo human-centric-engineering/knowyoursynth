@@ -8600,7 +8600,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A vast, bright, choir-like pad that swells like voices in a cathedral.',
     how: 'POLY sawtooths with a little emphasis on a slowly opening filter give a vowel-like, choral swell. Slow contours make each chord rise like a choir drawing breath, and both chorus buttons make it vast.',
     bpm: 56,
-    riff: beatRiff('E3*8 F3*8', '-*1 B3*7 -*1 C4*7', '-*2 E4*6 -*2 E4*6', '-*3 G4*5 -*3 A4*5'),
+    riff: beatRiff('E3+B3+E4+G4*6 -*2 F3+C4+E4+A4*6 -*2'),
     steps: [
       {
         title: 'Voices',
@@ -13622,7 +13622,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A huge, slow, unfolding pad of space, with a low drone underneath.',
     how: 'OSC 4 CONTROL off makes Oscillator 4 a low drone that never moves, while POLY gives the three other oscillators slow chords above it. Very slow contours and both chorus buttons make it unfold like space.',
     bpm: 50,
-    riff: beatRiff('D3*8 F3*8', '-*2 A3*6 -*2 C4*6', '-*4 D4*4 -*4 E4*4'),
+    riff: beatRiff('D3+A3+D4*6 -*2 F3+C4+E4*6 -*2'),
     steps: [
       {
         title: 'Chords over a drone',
@@ -14122,11 +14122,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A soft, choral pad of looping voices, airy and luminous.',
     how: 'Layered, looping voices become a luminous haze. POLY triangles with a soft vowel from the filter’s emphasis, slow swells, a little pink noise for breath and both chorus buttons blur into a choral pad.',
     bpm: 60,
-    riff: beatRiff(
-      'C4*3 D4*1 C4*4 A3*3 B3*1 A3*4',
-      '-*1 G4*3 E4*4 -*1 E4*3 G4*4',
-      '-*2 B4*6 -*2 C5*6'
-    ),
+    riff: beatRiff('C4+G4+B4*2.5 -*1.5 D4+G4+B4*2.5 -*1.5 A3+E4+C5*2.5 -*1.5 C4+E4+G4*2.5 -*1.5'),
     steps: [
       {
         title: 'Voices',
