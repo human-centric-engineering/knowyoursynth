@@ -37,7 +37,7 @@ describe('the patches carried from the Model D', () => {
       expect(s.name === name, s.id).toBe(!RENAMED.includes(s.id));
       if (NEW_RIFF.includes(s.id)) continue;
       const by = OCTAVE_DOWN.includes(s.id) ? 12 : 0;
-      const back = s.riff.map(([at, note, ...rest]) => [at, note + by, ...rest]);
+      const back = s.riff?.map(([at, note, ...rest]) => [at, note + by, ...rest]);
       expect(back, s.id).toEqual(riff);
     }
   });
@@ -59,7 +59,7 @@ describe('the patches carried from the Model D', () => {
 describe('the lessons that count on the LFO', () => {
   it('put Two for One’s notes an octave apart, both inside an eighth note', () => {
     const { lfo, routes } = engineOf('dmini-two-for-one');
-    const depth = routes.find((r) => r.src === 'lfo' && r.dst === 'pitchAll')!.amt;
+    const depth = routes?.find((r) => r.src === 'lfo' && r.dst === 'pitchAll')!.amt;
     expect(2 * depth).toBeCloseTo(12, 1);
     const eighth = 60 / written.get('dmini-two-for-one')!.phrase.bpm / 2;
     expect(1 / lfo.rate / eighth).toBeCloseTo(1, 1);
@@ -82,14 +82,14 @@ describe('the lessons that count on the LFO', () => {
 
   it('ring Somebody at the Door a major third apart', () => {
     const { routes } = engineOf('dmini-somebody-at-the-door');
-    const depth = routes.find((r) => r.src === 'lfo' && r.dst === 'pitchAll')!.amt;
+    const depth = routes?.find((r) => r.src === 'lfo' && r.dst === 'pitchAll')!.amt;
     expect(2 * depth).toBeCloseTo(4, 1);
   });
 
   it('leave the vibrato and the trill to the mod wheel', () => {
     for (const id of ['dmini-held-breath', 'dmini-finger-trills'])
       expect(
-        engineOf(id).routes.filter((r) => r.src === 'lfo'),
+        (engineOf(id).routes ?? []).filter((r) => r.src === 'lfo'),
         id
       ).toEqual([]);
   });
