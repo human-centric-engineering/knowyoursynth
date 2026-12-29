@@ -109,35 +109,37 @@
     {
       "id": "jp8-prayer-arp",
       "name": "Glassy Arpeggio",
-      "ref": "A held chord broken into soft, glassy notes climbing two octaves, as in Duran Duran’s “Save a Prayer”",
+      "ref": "The soft, glassy sequence and the held line over it that open Duran Duran’s “Save a Prayer”",
       "artist": "Duran Duran",
       "tags": ["seq", "new wave", "80s"],
       "level": 1,
-      "blurb": "A held chord turned into a soft, ringing arpeggio climbing two octaves.",
-      "how": "The arpeggio plays the held chord one note at a time, upwards over two octaves. Each note is a soft pluck: the filter rests low with a little resonance and ENV-1 opens it briefly, while ENV-2 lets each note ring on into the next. VCO-2 an octave up on a pulse wave adds the glassy top.",
+      "blurb": "Soft, ringing plucks that run in even notes, with a line held above them.",
+      "how": "A sequence plays a broken chord in even notes, and a slow line is held over it on the same sound. The Jupiter-8’s eight voices let both ring at once. Each note is a soft pluck: the filter rests low with a little resonance and ENV-1 opens it briefly, while ENV-2 lets each note ring on into the next. VCO-2 an octave up on a pulse wave adds the glassy top.",
       "phrase": {
-        "bpm": 100,
+        "bpm": 113,
         "loop": true,
         "steps": [
-          [0, 57, 3.9],
-          [0, 60, 3.9],
-          [0, 64, 3.9],
-          [4, 53, 3.9],
-          [4, 57, 3.9],
-          [4, 60, 3.9]
+          [0, 62, 0.5],
+          [0, 81, 3.8],
+          [0.5, 65, 0.5],
+          [1, 69, 0.5],
+          [1.5, 72, 0.5],
+          [2, 74, 0.5],
+          [2.5, 72, 0.5],
+          [3, 69, 0.5],
+          [3.5, 65, 0.5],
+          [4, 60, 0.5],
+          [4, 79, 3.8],
+          [4.5, 64, 0.5],
+          [5, 67, 0.5],
+          [5.5, 72, 0.5],
+          [6, 76, 0.5],
+          [6.5, 72, 0.5],
+          [7, 67, 0.5],
+          [7.5, 64, 0.5]
         ]
       },
       "steps": [
-        {
-          "title": "Start the arpeggio",
-          "module": "mode",
-          "why": "The arpeggio turns a held chord into a run of single notes.\n- Arpeggio mode UP: the notes play from the bottom up. Press it again to stop.\n- Arpeggio range 2 octaves: after the first octave the pattern repeats an octave higher.\n- Arpeggio rate 6.5 · 7.01 Hz: a steady sixteenth-note pulse at about 105 BPM.\n- Listen for: a bright saw arpeggio. The next steps soften it into a pluck.",
-          "set": {
-            "arp.mode": "up",
-            "arp.range": 2,
-            "arp.rate": 6.5
-          }
-        },
         {
           "title": "A glassy top octave",
           "module": "osc",
@@ -168,30 +170,30 @@
         {
           "title": "Let the notes ring",
           "module": "amp",
-          "why": "ENV-2 sets how each note fades. A short decay to a low sustain with a longer release lets notes overlap into a shimmer.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 6 · 700 ms: notes keep ringing after the next one starts.\n- ENV-2 sustain 3 · 30 %\n- ENV-2 release 6 · 700 ms: each note falls away to a quiet tail.\n- Listen for: the arpeggio blurring softly into itself. Shorten R to 3 for a dry, clipped run.",
+          "why": "ENV-2 sets how each note fades. The decay falls to half level, so a pluck fades and a held note stays, and a longer release lets the notes overlap into a shimmer.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 6 · 700 ms: notes keep ringing after the next one starts.\n- ENV-2 sustain 5 · 50 %\n- ENV-2 release 6 · 700 ms: each note falls away to a quiet tail.\n- Listen for: the run blurring softly into itself. Shorten R to 3 for a dry, clipped run.",
           "set": {
             "env2.attack": 0,
             "env2.decay": 6,
-            "env2.sustain": 3,
+            "env2.sustain": 5,
             "env2.release": 6
           }
         }
       ],
       "context": {
-        "arp.rate": "In this sound: the speed of the run. 6.5 is about 105 BPM in sixteenths.",
+        "env2.sustain": "In this sound: how much of the held line stays. The quick notes are over before it matters.",
         "env2.release": "In this sound: how much the notes overlap. Longer gives a wash, shorter a dry run.",
         "vcf.res": "In this sound: the ring on each pluck."
       },
       "tweaks": [
         {
-          "id": "arp.range",
-          "try": "Press 1, then 4",
-          "hear": "A tight figure at 1, a sweeping run across four octaves at 4."
+          "id": "env2.release",
+          "try": "Lower to 2, then raise to 8",
+          "hear": "A dry run of separate notes at 2, a wash that blurs the chord at 8."
         },
         {
-          "id": "arp.mode",
-          "try": "Press RANDOM",
-          "hear": "The same notes in a new order every time round."
+          "id": "vcf.res",
+          "try": "Raise to 6",
+          "hear": "Every pluck gets a small whistle, more ice than glass."
         }
       ],
       "fx": {
@@ -1416,11 +1418,11 @@
         {
           "title": "Random over three octaves",
           "module": "mode",
-          "why": "RANDOM picks a held note at random on each step.\n- Arpeggio mode RANDOM\n- Arpeggio range 3 octaves\n- Arpeggio rate 7 · 8.14 Hz\n- Listen for: a scattered, changing pattern.",
+          "why": "RANDOM picks a held note at random on each step.\n- Arpeggio mode RANDOM\n- Arpeggio range 3 octaves\n- Arpeggio rate 6.65 · 7.33 Hz\n- Listen for: a scattered, changing pattern.",
           "set": {
             "arp.mode": "random",
             "arp.range": 3,
-            "arp.rate": 7
+            "arp.rate": 6.65
           }
         },
         {
@@ -2308,11 +2310,11 @@
         {
           "title": "Up and down",
           "module": "mode",
-          "why": "The arpeggio U&D over two octaves at sixteenths.\n- Arpeggio mode U&D\n- Arpeggio range 2 octaves\n- Arpeggio rate 7.1 · 8.39 Hz\n- Listen for: chords bouncing up and down.",
+          "why": "The arpeggio U&D over two octaves at sixteenths.\n- Arpeggio mode U&D\n- Arpeggio range 2 octaves\n- Arpeggio rate 7.02 · 8.19 Hz\n- Listen for: chords bouncing up and down.",
           "set": {
             "arp.mode": "updown",
             "arp.range": 2,
-            "arp.rate": 7.1
+            "arp.rate": 7.02
           }
         },
         {
@@ -12717,11 +12719,11 @@
         {
           "title": "Long",
           "module": "mode",
-          "why": "U&D over three octaves at sixteenths.\n- Arpeggio mode U&D\n- Arpeggio range 3 octaves\n- Arpeggio rate 7.05 · 8.26 Hz\n- Listen for: a long rising and falling arpeggio.",
+          "why": "U&D over three octaves at sixteenths.\n- Arpeggio mode U&D\n- Arpeggio range 3 octaves\n- Arpeggio rate 6.33 · 6.66 Hz\n- Listen for: a long rising and falling arpeggio.",
           "set": {
             "arp.mode": "updown",
             "arp.range": 3,
-            "arp.rate": 7.05
+            "arp.rate": 6.33
           }
         },
         {
