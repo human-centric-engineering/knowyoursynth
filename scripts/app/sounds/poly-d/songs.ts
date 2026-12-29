@@ -242,7 +242,8 @@ export const SONGS: RiffSong[] = [
     name: 'Clav-like funk keys: the four chord',
     role: 'chord_stabs',
     genre: 'Funk',
-    b: 'F3 . G#3 F3 | . A#3 F3 . | C4 . D#4 C4 | . A#3 G#3 .',
+    rhythm:
+      'F3+C4*0.5 G#3*0.25 F3+C4*0.5 A#3*0.25 F3+C4*0.5 C4*0.5 D#4*0.25 C4*0.5 A#3*0.25 G#3*0.5',
     lanes: late('filter.emphasis', 4, 5.4, 6.4),
     chain: LONG,
     notes: 'C minor, then the same chop on F. EMPHASIS quacks at the end of each bar.',
@@ -304,7 +305,7 @@ export const SONGS: RiffSong[] = [
     name: 'Chords over a drone: further away',
     role: 'ambient',
     genre: 'Drone',
-    chords: ['A#3+D4*2 C4+F4*2 A3+E4*4', 'F4*1 G4*1 A4*1.5 G4*0.5 A4*2 G4*1 E4*1'],
+    chords: ['A#3+D4*2 C4+F4*2 A3+E4*4', 'F4*1 G4*1 A4*1.5 G4*0.5 A4*2 G4*1 C4*1'],
     chain: AAAB,
     notes:
       'The low note never moves. Over it, B flat, F and A minor go further from it than before. No lane.',
@@ -341,7 +342,7 @@ export const SONGS: RiffSong[] = [
     role: 'chord_changes',
     genre: 'Krautrock',
     chords: [
-      'B3+D4+F#4*4 E3+G#3+B3*4 A3+C#4+E4*4 E3+G#3+B3*4',
+      'B3+D4*4 E3+G#3+B3*4 A3+C#4*4 E3+G#3+B3*4',
       'F#4*1 A4*1 B4*1 A4*1 G#4*1.5 F#4*0.5 E4*2 E4*1 A4*1 C#5*1 E5*1 D5*1 B4*1 G#4*2',
     ],
     lanes: build('filter.cutoff', 0.8, 1.4, 2),
@@ -1406,7 +1407,7 @@ export const SONGS: RiffSong[] = [
     name: 'Tissue-paper strings: held to the light',
     role: 'chord_changes',
     genre: 'Disco',
-    chords: ['A3+C4*4 B3+D4*4', 'F4*2 A4*1 G4*1 G4*2 F4*1 D4*1'],
+    chords: ['A3+C4*4 G3+B3*4', 'F4*2 A4*1 G4*1 G4*2 F4*1 D4*1'],
     lanes: twice('filter.cutoff', 0.4, 1.4, 2.2),
     chain: AAAB,
     notes:

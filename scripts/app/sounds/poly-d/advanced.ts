@@ -184,7 +184,7 @@ export const ADVANCED: SoundSpec[] = [
       'Held chords that start to flicker, as if someone were working a shutter in front of them.',
     how: 'POLY plays a chord on Oscillators 1 to 3, and Oscillator 4 is slowed until it is an LFO. Its square wave jumps the filter between two places, so a held chord turns into a pulse. The mod wheel is the depth: down, the chord is still; up, it flickers. The price is a note: with Oscillator 4 busy, the most you can play is three.',
     bpm: 128,
-    riff: beatRiff('A2*4 F2*4', 'E4*3 C4*1 A3*2 C4*2', '-*0.5 C4*3.5 -*0.5 C4*1.5 E4*2'),
+    riff: beatRiff('A2*4 F2*4', 'E4*3 D4*1 A3*2 C4*2', '-*0.5 C4*3.5 -*0.5 C4*1.5 E4*2'),
     steps: [
       {
         title: 'Three voices, one helper',

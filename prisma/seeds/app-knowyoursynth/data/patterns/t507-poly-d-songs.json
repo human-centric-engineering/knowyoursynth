@@ -3045,7 +3045,10 @@
             "steps": [
               {
                 "on": true,
-                "notes": [{ "note": 53, "gate": 0.8 }],
+                "notes": [
+                  { "note": 53, "gate": 0.8 },
+                  { "note": 60, "gate": 0.8 }
+                ],
                 "mod": { "filter.emphasis": 4 }
               },
               { "on": true, "notes": [], "mod": { "filter.emphasis": 4 } },
@@ -3056,7 +3059,10 @@
               },
               {
                 "on": true,
-                "notes": [{ "note": 53, "gate": 0.8 }],
+                "notes": [
+                  { "note": 53, "gate": 0.8 },
+                  { "note": 60, "gate": 0.8 }
+                ],
                 "mod": { "filter.emphasis": 4 }
               },
               { "on": true, "notes": [], "mod": { "filter.emphasis": 4 } },
@@ -3067,7 +3073,10 @@
               },
               {
                 "on": true,
-                "notes": [{ "note": 53, "gate": 0.8 }],
+                "notes": [
+                  { "note": 53, "gate": 0.8 },
+                  { "note": 60, "gate": 0.8 }
+                ],
                 "mod": { "filter.emphasis": 4 }
               },
               { "on": true, "notes": [], "mod": { "filter.emphasis": 4 } },
@@ -3771,7 +3780,7 @@
               { "on": true, "notes": [] },
               { "on": true, "notes": [] },
               { "on": true, "notes": [] },
-              { "on": true, "notes": [{ "velocity": 0.8, "note": 64, "gate": 3.6 }] },
+              { "on": true, "notes": [{ "velocity": 0.8, "note": 60, "gate": 3.6 }] },
               { "on": true, "notes": [] },
               { "on": true, "notes": [] },
               { "on": true, "notes": [] }
@@ -4332,7 +4341,6 @@
                 "notes": [
                   { "velocity": 0.8, "note": 59, "gate": 15.6 },
                   { "velocity": 0.8, "note": 62, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 66, "gate": 15.6 },
                   { "velocity": 0.8, "note": 66, "gate": 3.6 }
                 ],
                 "mod": { "filter.cutoff": 1.4 }
@@ -4402,7 +4410,6 @@
                 "notes": [
                   { "velocity": 0.8, "note": 57, "gate": 15.6 },
                   { "velocity": 0.8, "note": 61, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 64, "gate": 15.6 },
                   { "velocity": 0.8, "note": 64, "gate": 3.6 }
                 ],
                 "mod": { "filter.cutoff": 1.78 }
@@ -16691,7 +16698,7 @@
               { "on": true, "notes": [], "mod": { "@wheel": 0.1065 } },
               {
                 "on": true,
-                "notes": [{ "note": 60, "gate": 3.6, "velocity": 0.8 }],
+                "notes": [{ "note": 62, "gate": 3.6, "velocity": 0.8 }],
                 "mod": { "@wheel": 0.1161 }
               },
               { "on": true, "notes": [], "mod": { "@wheel": 0.1258 } },
@@ -17222,8 +17229,8 @@
               {
                 "on": true,
                 "notes": [
+                  { "velocity": 0.8, "note": 55, "gate": 15.6 },
                   { "velocity": 0.8, "note": 59, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 62, "gate": 15.6 },
                   { "velocity": 0.8, "note": 67, "gate": 7.6 }
                 ],
                 "mod": { "filter.cutoff": 0.4 }
