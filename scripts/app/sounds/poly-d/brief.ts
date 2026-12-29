@@ -9,9 +9,13 @@ const mode = (p: Played, is: string): boolean => p.values['voice.mode'] === is;
 
 const OSCS = [1, 2, 3, 4];
 
-/** Whether the oscillators that sound differ in wave or octave, so each note of a line has its own tone. */
+/**
+ * Whether the oscillators that sound differ in wave or octave, so each note of a line has its own tone.
+ * With OSC 4 CONTROL off, oscillator 4 is a drone and never takes a key.
+ */
 const mixedOscillators = (p: Played): boolean => {
-  const on = OSCS.filter((n) => p.values[`mix.osc${n}On`] === true && num(p, `mix.osc${n}`) > 0);
+  const keyed = OSCS.filter((n) => n < 4 || p.values['osc4.kbd'] !== false);
+  const on = keyed.filter((n) => p.values[`mix.osc${n}On`] === true && num(p, `mix.osc${n}`) > 0);
   const tones = on.map((n) => `${p.values[`osc${n}.wave`]}/${p.values[`osc${n}.range`]}`);
   return new Set(tones).size > 1;
 };
@@ -28,7 +32,7 @@ export const BRIEF: Brief = {
     {
       name: 'Four notes through one filter',
       why: 'POLY gives each key an oscillator, and one ladder filter and contour open for them all: a chord that speaks as one voice.',
-      used: (p) => mode(p, 'poly') && chordOf(p) >= 4,
+      used: (p) => mode(p, 'poly') && !p.arpeggiating && chordOf(p) >= 4,
     },
     {
       name: 'A different oscillator for every note',

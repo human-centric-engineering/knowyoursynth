@@ -224,6 +224,9 @@ describe('the briefs', () => {
     expect(uses(POLY_D, name, { ...poly, ...osc(2, 'tri', true) })).toBe(true);
     expect(uses(POLY_D, name, { ...poly, ...osc(2, 'tri', false) })).toBe(false);
     expect(uses(POLY_D, name, { ...poly, ...osc(2, 'saw', true) })).toBe(false);
+    const four = { ...poly, ...osc(4, 'tri', true) };
+    expect(uses(POLY_D, name, { ...four, 'osc4.kbd': true })).toBe(true);
+    expect(uses(POLY_D, name, { ...four, 'osc4.kbd': false })).toBe(false);
   });
 
   it('do not take the Poly D’s oscillator 4 for a modulator until the wheel is moved', () => {
@@ -243,6 +246,8 @@ describe('the briefs', () => {
     expect(used(four, { values: { 'voice.mode': 'poly' } }, chord(4))).toBe(true);
     expect(used(four, { values: { 'voice.mode': 'poly' } }, chord(3))).toBe(false);
     expect(used(four, { values: { 'voice.mode': 'uni' } }, chord(4))).toBe(false);
+    const arp = { values: { 'voice.mode': 'poly' }, arpeggiating: true };
+    expect(used(four, arp, chord(4))).toBe(false);
     expect(used('Unison that splits', { values: { 'voice.mode': 'uni' } })).toBe(true);
     expect(used('Unison that splits', { values: { 'voice.mode': 'mono' } })).toBe(false);
     expect(used('The arpeggiator', { arpeggiating: true })).toBe(true);
