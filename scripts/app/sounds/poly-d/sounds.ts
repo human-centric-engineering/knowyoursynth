@@ -8,13 +8,16 @@
  * See `.context/app/sound-specs.md`.
  */
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
+import { beatRiff } from '@/scripts/app/sounds/riff-songs';
+
+export { EFFECTS } from '@/scripts/app/sounds/poly-d/effects';
 
 export const SOUNDS: SoundSpec[] = [
   {
     id: 'pd-poly-brass',
     name: 'Four-Note Brass',
     ref: 'Four sawtooths opening and closing as one block: the bright brass stab of early-1980s synth-pop',
-    artist: 'Classic technique',
+    artist: '1980s synth-pop',
     tags: ['brass', 'poly', '80s'],
     level: 1,
     blurb: 'Bright sawtooth chords that bloom open on every stab.',
@@ -183,7 +186,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'pd-unison-bass',
     name: 'Four-Saw Unison Bass',
     ref: 'Four detuned sawtooths piled on one note, as wide and heavy as a 1990s rave bass',
-    artist: 'Classic technique',
+    artist: '1990s rave',
     tags: ['bass', 'unison', '90s'],
     level: 1,
     blurb: 'Four detuned sawtooths on one note: a wide, heavy bass.',
@@ -341,22 +344,18 @@ export const SOUNDS: SoundSpec[] = [
     id: 'pd-chorus-pad',
     name: 'Chorus Pad',
     ref: 'Soft, slow sawtooth chords made wide and moving by chorus, as on 1980s Juno string pads',
-    artist: 'Classic technique',
+    artist: '1980s string synths',
     tags: ['pad', 'poly', '80s'],
     level: 1,
     blurb: 'Slow, soft chords spread wide by the chorus.',
     how: 'Four sawtooths in POLY play the chord, a low cutoff softens them and slow attack and decay make each chord swell and fade. The chorus is the sound: its swept delays turn four plain oscillators into a wide, moving pad.',
     bpm: 70,
-    riff: [
-      [0, 57, 3.8],
-      [0, 60, 3.8],
-      [0, 64, 3.8],
-      [0, 67, 3.8],
-      [4, 53, 3.8],
-      [4, 57, 3.8],
-      [4, 60, 3.8],
-      [4, 64, 3.8],
-    ],
+    riff: beatRiff(
+      'A3*4 F3*4',
+      '-*0.5 E4*3.5 -*0.5 C4*3.5',
+      '-*1 C4*3 -*1 A3*3',
+      '-*1.5 G4*1 B4*0.5 A4*1 -*1.5 E4*1 G4*1.5'
+    ),
     steps: [
       {
         title: 'Matching sawtooths',
@@ -498,7 +497,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'pd-dist-lead',
     name: 'Fuzz Lead',
     ref: 'A singing, gliding mono lead driven through fuzz, the kind 1970s prog keyboard players soloed with',
-    artist: 'Classic technique',
+    artist: '1970s prog rock',
     tags: ['lead', 'prog', 'distortion'],
     level: 2,
     blurb: 'A singing mono lead with glide, driven through the distortion.',
@@ -655,7 +654,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'pd-arp-chords',
     name: 'Arpeggio Chords',
     ref: 'Hold a chord and it comes back as a bright, bouncing arpeggio, a mainstay of 1980s synth-pop',
-    artist: 'Classic technique',
+    artist: '1980s synth-pop',
     tags: ['seq', 'arp', '80s'],
     level: 2,
     blurb: 'Hold a chord and the arpeggiator plays it as a bright, bouncing line.',
@@ -750,7 +749,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The arpeggiator plays the keys you hold one after another, as sixteenth notes at the TEMPO rate. Hold a chord and it becomes a bouncing line.',
         set: {
           'arp.on': true,
-          'arp.tempo': 5.2,
+          'arp.tempo': 5.65,
           'arp.order': 'updown',
         },
         notes: {
@@ -809,7 +808,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'pd-fifth-stab',
     name: 'One-Finger Chord Stab',
     ref: 'Short, hollow minor chords from single keys, the stab early Detroit techno was built on',
-    artist: 'Classic technique',
+    artist: 'Detroit techno',
     tags: ['keys', 'techno', 'stab'],
     level: 2,
     blurb: 'A whole minor chord from one key, with a short, hollow stab.',
@@ -961,8 +960,8 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'pd-round-robin',
     name: 'Rotating Oscillators',
-    ref: 'The POLY mode’s oscillator rotation, used as an effect',
-    artist: 'Classic technique',
+    ref: 'A plain line that changes voice on every note, as each key takes the next of four different oscillators',
+    artist: 'Experimental electronics',
     tags: ['seq', 'poly', 'experimental'],
     level: 3,
     blurb:
@@ -1102,7 +1101,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'pd-noise-surf',
     name: 'Pink Noise Surf',
     ref: 'Pink noise swelling and ebbing like surf, a stock atmosphere of 1970s film and TV',
-    artist: 'Classic technique',
+    artist: '1970s film and TV',
     tags: ['fx', 'noise', 'ambient'],
     level: 1,
     blurb: 'No oscillators at all: filtered pink noise that swells like waves.',
@@ -1555,22 +1554,13 @@ export const SOUNDS: SoundSpec[] = [
     id: 'pd-string-pad',
     name: 'Slow String Chords',
     ref: 'Plain sawtooth chords turned into a slow, soft ensemble, the way late-1970s string machines did it',
-    artist: 'Classic technique',
+    artist: '1970s string machines',
     tags: ['strings', 'pad', '70s'],
     level: 2,
     blurb: 'Soft, slow chords with the chorus turning them into an ensemble.',
     how: 'Four sawtooths in POLY, a filter set bright but not harsh, and slow contours. The chorus with both buttons pressed gives the fast, shallow shimmer of the string machines of the time, which turns four single oscillators into something like a section.',
     bpm: 66,
-    riff: [
-      [0, 55, 3.8],
-      [0, 59, 3.8],
-      [0, 62, 3.8],
-      [0, 67, 3.8],
-      [4, 52, 3.8],
-      [4, 55, 3.8],
-      [4, 60, 3.8],
-      [4, 64, 3.8],
-    ],
+    riff: beatRiff('G3*2 F#3*2 E3*2 D3*2', 'B3+D4+G4*4 C4+E4+G4*4'),
     steps: [
       {
         title: 'Four matching sawtooths',
@@ -1690,7 +1680,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'pd-organ-keys',
     name: 'Combo Organ',
     ref: 'Hollow square-wave chords that start and stop dead, a synth take on the 1960s combo organ',
-    artist: 'Classic technique',
+    artist: '1960s combo organ',
     tags: ['keys', 'organ', '60s'],
     level: 2,
     blurb: 'Hollow square-wave chords that start and stop like an organ.',
@@ -1835,7 +1825,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'pd-poly-pluck',
     name: 'Plucked Chords',
     ref: 'Bright chords plucked and left to ring out, a staple of 1980s synth-pop',
-    artist: 'Classic technique',
+    artist: '1980s synth-pop',
     tags: ['pluck', 'poly', '80s'],
     level: 1,
     blurb: 'Short, bright chord plucks that ring out and fade.',
@@ -1971,7 +1961,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'pd-acid-bass',
     name: 'Driven Acid Line',
     ref: 'A lone sawtooth with high emphasis, slides and grit: a squelching late-1980s acid house line',
-    artist: 'Classic technique',
+    artist: 'Acid house',
     tags: ['bass', 'acid', 'resonant'],
     level: 2,
     blurb: 'One sawtooth, high emphasis, glide and the distortion switched in.',
@@ -2108,7 +2098,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'pd-sub-bass',
     name: 'Clean Sub Bass',
     ref: 'An almost pure low tone to feel rather than hear, the sub bass under modern pop and hip-hop',
-    artist: 'Classic technique',
+    artist: 'Modern pop and hip-hop',
     tags: ['bass', 'sub', 'modern'],
     level: 1,
     blurb: 'An almost pure low tone, felt as much as heard.',
@@ -2218,7 +2208,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'pd-rave-stab',
     name: 'Unison Rave Stab',
     ref: 'Detuned, chorused and driven chord hits, made for an early-1990s rave',
-    artist: 'Classic technique',
+    artist: '1990s rave',
     tags: ['lead', 'rave', '90s'],
     level: 2,
     blurb: 'Four detuned oscillators on each note, chorused and driven.',
@@ -2350,8 +2340,8 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'pd-reed-lead',
     name: 'Thin Reed Lead',
-    ref: 'The high-pass filter mode used for a lead',
-    artist: 'Classic technique',
+    ref: 'A thin, nasal line with its low end taken out, like a small reed pipe',
+    artist: 'Electronic reeds',
     tags: ['lead', 'high-pass', 'reedy'],
     level: 2,
     blurb: 'A nasal lead with the bass taken away by the high-pass filter.',
@@ -2456,7 +2446,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'pd-noise-snare',
     name: 'Noise Snare',
     ref: 'Filtered white noise snapping over a short tone, the snare early drum machines made',
-    artist: 'Classic technique',
+    artist: 'Early drum machines',
     tags: ['perc', 'noise', 'drums'],
     level: 1,
     blurb: 'A short burst of filtered white noise with a tone under it.',
@@ -2553,8 +2543,8 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'pd-feedback-growl',
     name: 'Feedback Growl',
-    ref: 'The Minimoog feedback trick',
-    artist: 'Classic technique',
+    ref: 'A bass fed back into its own mixer until it growls, a trick Minimoog players did with one cable',
+    artist: '1970s funk and prog',
     tags: ['bass', 'feedback', 'distortion'],
     level: 3,
     blurb: 'A thick, overdriven bass made by feeding the output back into the mixer.',
@@ -2678,7 +2668,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'pd-arp-bass',
     name: 'Latched Arpeggio Bass',
     ref: 'One held chord running as a two-octave bass line, the bouncing octave pulse of Italo disco',
-    artist: 'Classic technique',
+    artist: 'Italo disco',
     tags: ['seq', 'bass', 'disco'],
     level: 2,
     blurb: 'Hold one chord and the arpeggiator runs a two-octave bass line on its own.',
@@ -2752,7 +2742,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.on': true,
           'arp.order': 'up2',
           'arp.hold': true,
-          'arp.tempo': 5,
+          'arp.tempo': 6.04,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -2786,7 +2776,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'pd-glass-keys',
     name: 'Glass Keys',
     ref: 'Bright chords that ring and fade like struck glass, a 1980s digital-keys sound',
-    artist: 'Classic technique',
+    artist: '1980s digital keys',
     tags: ['keys', 'bell', '80s'],
     level: 2,
     blurb: 'Bright, glassy chords that ring and fade like struck glass.',
@@ -2916,24 +2906,14 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'pd-drone-chords',
     name: 'Chords over a Drone',
-    ref: 'OSC 4 CONTROL off: a fixed drone under three-note chords',
-    artist: 'Poly D technique',
+    ref: 'Three-note chords moving over one low note that never changes, like a harmonium over its drone',
+    artist: 'Drone music',
     tags: ['pad', 'drone', 'poly'],
     level: 3,
     blurb: 'Oscillator 4 holds one low note while the other three play your chords above it.',
     how: 'With OSC 4 CONTROL off, Oscillator 4 ignores the keys and is left out of the POLY sharing, so the other three oscillators play up to three-note chords while Oscillator 4 sits on a fixed pitch underneath. Its FREQUENCY knob tunes the drone. It shares the filter and contours, so it swells with every chord.',
     bpm: 72,
-    riff: [
-      [0, 62, 1.9],
-      [0, 65, 1.9],
-      [0, 69, 1.9],
-      [2, 60, 1.9],
-      [2, 64, 1.9],
-      [2, 67, 1.9],
-      [4, 62, 3.8],
-      [4, 67, 3.8],
-      [4, 70, 3.8],
-    ],
+    riff: beatRiff('D4+F4*2 C4+E4*2 D4+G4*4', 'A4*1 C5*1 G4*1.5 A4*0.5 A#4*2 A4*1 F4*1'),
     steps: [
       {
         title: 'Three matching oscillators for the chords',
@@ -3051,23 +3031,14 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'pd-hanging-chords',
     name: 'Hanging Chords',
-    ref: 'AUTO DAMP off: let-go notes ring on',
-    artist: 'Poly D technique',
+    ref: 'Chords that hang in the air after the fingers lift, until the next note clears them',
+    artist: 'Ambient keys',
     tags: ['keys', 'poly', 'paraphonic'],
     level: 2,
     blurb: 'Lift fingers one at a time and the chord stays whole until the next new note.',
     how: 'With AUTO DAMP off, a note you let go keeps sounding for as long as any key is held, and stops only when you play a new note. So you can strike a chord, lift all but one finger and still hear the whole chord, then play a melody note to clear it. The phrase does exactly that.',
     bpm: 84,
-    riff: [
-      [0, 60, 0.5],
-      [0, 64, 0.5],
-      [0, 67, 0.5],
-      [0, 48, 1.9],
-      [2, 62, 0.5],
-      [2, 65, 0.5],
-      [2, 69, 0.5],
-      [2, 50, 1.9],
-    ],
+    riff: beatRiff('C3*4 D3*4', 'C4+E4+G4*2~0.5 B4*1 G4*1 D4+F4+A4*2~0.5 C5*1 A4*1'),
     steps: [
       {
         title: 'Four matching oscillators',
@@ -3179,8 +3150,8 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'pd-uni-duo-lead',
     name: 'Unison Duo Lead',
-    ref: 'UNI with two keys: two detuned oscillators each',
-    artist: 'Poly D technique',
+    ref: 'A huge one-note lead that splits into two thinner voices when a second key goes down',
+    artist: 'Twin leads',
     tags: ['lead', 'unison', 'paraphonic'],
     level: 2,
     blurb: 'Play in thirds and sixths: each of the two notes gets its own detuned pair.',
@@ -3302,23 +3273,14 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'pd-octave-voicing',
     name: 'Spread Octave Chords',
-    ref: 'POLY with two oscillators an octave down',
-    artist: 'Poly D technique',
+    ref: 'Close chords thrown wide, with every other note an octave lower than it is played',
+    artist: 'Film score chords',
     tags: ['pad', 'poly', 'voicing'],
     level: 3,
     blurb: 'Every other note of a chord drops an octave, so close chords play as wide voicings.',
     how: 'In POLY each note of a chord lands on the next oscillator. Setting Oscillators 2 and 4 an octave lower than 1 and 3 means the second and fourth notes of each chord drop down, which spreads a close chord shape into a wide one. It is a quirk of sharing oscillators that a fully polyphonic synth cannot do.',
     bpm: 70,
-    riff: [
-      [0, 60, 1.9],
-      [0, 64, 1.9],
-      [0, 67, 1.9],
-      [0, 71, 1.9],
-      [2, 62, 1.9],
-      [2, 65, 1.9],
-      [2, 69, 1.9],
-      [2, 72, 1.9],
-    ],
+    riff: beatRiff('C4+E4+G4+B4*1.5 D4+F4+A4+C5*2.5 E4+G4+B4+D5*1.5 F4+A4+C5+E5*1.5 D4+F4+A4+C5*1'),
     steps: [
       {
         title: 'Alternate octaves',
@@ -3417,8 +3379,8 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'pd-rotating-arp',
     name: 'Rotating Arpeggio',
-    ref: 'The arpeggiator in POLY, stepping round four different oscillators',
-    artist: 'Poly D technique',
+    ref: 'A three-note arpeggio stepping round four different oscillators, so its colours take twelve steps to come round',
+    artist: 'Experimental electronics',
     tags: ['seq', 'arp', 'experimental'],
     level: 3,
     blurb:
@@ -3505,7 +3467,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.on': true,
           'arp.order': 'up',
           'arp.hold': true,
-          'arp.tempo': 5.3,
+          'arp.tempo': 5.75,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -3552,8 +3514,8 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'pd-sparkle-arp',
     name: 'Chorus Sparkle Arp',
-    ref: 'The arpeggiator in two octaves with both chorus buttons',
-    artist: 'Poly D technique',
+    ref: 'A high, glassy arpeggio over two octaves, shimmering at the edges',
+    artist: 'Ambient electronics',
     tags: ['seq', 'arp', 'ambient'],
     level: 2,
     blurb: 'A high, glassy two-octave arpeggio with the fast chorus shimmer.',
@@ -3632,7 +3594,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'arp.on': true,
           'arp.order': 'updown2',
-          'arp.tempo': 5.6,
+          'arp.tempo': 5.1,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -3678,8 +3640,8 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'pd-dist-chords',
     name: 'Distorted Chords',
-    ref: 'Paraphonic chords through the distortion',
-    artist: 'Poly D technique',
+    ref: 'Chords ground together in one distortion, so their notes growl against each other',
+    artist: 'Industrial rock',
     tags: ['keys', 'distortion', 'poly'],
     level: 2,
     blurb: 'Chords driven hard, so the notes grind against each other.',
@@ -3800,23 +3762,19 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'pd-airy-hp-chords',
     name: 'Airy High-Pass Chords',
-    ref: 'Paraphonic chords through the high-pass filter',
-    artist: 'Poly D technique',
+    ref: 'Thin chords that are mostly air, with the bottom taken out of every note',
+    artist: 'Ambient electronics',
     tags: ['pad', 'high-pass', 'poly'],
     level: 2,
     blurb: 'Thin, breathy chords with the bass taken away and a little noise added.',
     how: 'FILTER MODE on HI makes the ladder filter a high-pass: it removes the low part of every note of the chord. A touch of noise adds breath, and the filter contour sweeping downward opens the chord up as it holds.',
     bpm: 68,
-    riff: [
-      [0, 64, 3.8],
-      [0, 67, 3.8],
-      [0, 71, 3.8],
-      [0, 74, 3.8],
-      [4, 62, 3.8],
-      [4, 65, 3.8],
-      [4, 69, 3.8],
-      [4, 72, 3.8],
-    ],
+    riff: beatRiff(
+      'E4*4 D4*4',
+      '-*0.5 G4*3.5 -*0.5 F4*3.5',
+      '-*1 B4*3 -*1 A4*3',
+      '-*1.5 D5*2.5 -*1.5 C5*1.5 E5*1'
+    ),
     steps: [
       {
         title: 'Four triangles and some noise',
@@ -3921,8 +3879,8 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'pd-osc4-wobble',
     name: 'Oscillator 4 Wobble Bass',
-    ref: 'OSC 4 as a second LFO, brought in with the mod wheel',
-    artist: 'Minimoog technique',
+    ref: 'A bass that starts to wobble as the mod wheel comes up, from an oscillator slowed until it is an LFO',
+    artist: '1970s funk and prog',
     tags: ['bass', 'modulation', 'wheel'],
     level: 3,
     blurb:
@@ -4058,21 +4016,14 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'pd-feedback-chords',
     name: 'Feedback Chord Grit',
-    ref: 'The EXT IN feedback loop under paraphonic chords',
-    artist: 'Poly D technique',
+    ref: 'Heavy open chords thickened by feeding the synth back into itself',
+    artist: 'Industrial rock',
     tags: ['keys', 'feedback', 'poly'],
     level: 3,
     blurb: 'Chords that thicken and saturate as the output is fed back into the mixer.',
     how: 'With EXT IN switched on, this app feeds the synth’s own output back into the mixer (as Minimoog players did with a cable). Under chords, the loop saturates the ladder filter with all the notes at once, which compresses them into a dense, slightly unstable block.',
     bpm: 80,
-    riff: [
-      [0, 50, 1.9],
-      [0, 57, 1.9],
-      [0, 62, 1.9],
-      [2, 48, 1.9],
-      [2, 55, 1.9],
-      [2, 60, 1.9],
-    ],
+    riff: beatRiff('D3+A3+D4*1.5 C3+G3+C4*0.5 D3+A3+D4*2 F3+C4+F4*1.5 G3+D4+G4*0.5 C3+G3+C4*2'),
     steps: [
       {
         title: 'Four sawtooths, low',
@@ -5543,7 +5494,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'arp.on': true,
           'arp.order': 'up',
-          'arp.tempo': 6.2,
+          'arp.tempo': 6.13,
           'voice.mode': 'mono',
         },
         notes: {
@@ -5819,24 +5770,10 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'Bright, shimmering paraphonic chords that ring out over a steady beat.',
     how: 'POLY gives each held key one of the four oscillators, so four-note chords take all of them. Sawtooths through a fairly open filter, with both chorus buttons, make the chords shimmer like light on metal.',
     bpm: 112,
-    riff: [
-      [0, 57, 3.8],
-      [0, 61, 3.8],
-      [0, 64, 3.8],
-      [0, 69, 3.8],
-      [4, 54, 3.8],
-      [4, 57, 3.8],
-      [4, 61, 3.8],
-      [4, 66, 3.8],
-      [8, 50, 3.8],
-      [8, 54, 3.8],
-      [8, 57, 3.8],
-      [8, 62, 3.8],
-      [12, 52, 3.8],
-      [12, 56, 3.8],
-      [12, 59, 3.8],
-      [12, 64, 3.8],
-    ],
+    riff: beatRiff(
+      'A3+C#4+E4*4 F#3+A3+C#4*4 D3+F#3+A3*4 E3+G#3+B3*4',
+      'A4*1 C#5*1 B4*0.5 A4*0.5 C#5*1 A4*1.5 F#4*0.5 C#5*2 D4*1 F#4*1 E4*0.5 D4*0.5 A4*1 B4*1.5 G#4*0.5 E4*2'
+    ),
     steps: [
       {
         title: 'Four keys, four oscillators',
@@ -6046,7 +5983,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'arp.on': true,
           'arp.order': 'random',
-          'arp.tempo': 2.8,
+          'arp.tempo': 3.3,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -6150,7 +6087,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'arp.on': true,
           'arp.order': 'updown',
-          'arp.tempo': 5.8,
+          'arp.tempo': 5.75,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -6246,7 +6183,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'arp.on': true,
           'arp.order': 'up2',
-          'arp.tempo': 6.6,
+          'arp.tempo': 6.5,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -6333,7 +6270,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'arp.on': true,
           'arp.order': 'played',
-          'arp.tempo': 5.4,
+          'arp.tempo': 6.13,
           'voice.mode': 'mono',
         },
         notes: {
@@ -6455,7 +6392,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'arp.on': true,
           'arp.order': 'down2',
-          'arp.tempo': 5,
+          'arp.tempo': 5.1,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -6706,24 +6643,9 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'Soft, wobbly, slightly seasick chords from a cheap synth in a bedroom.',
     how: 'POLY chords of soft triangles and squares, with CHORUS II on its own for a fast, deep wobble, sound like a worn keyboard. A dark filter and a soft attack keep them dreamy.',
     bpm: 80,
-    riff: [
-      [0, 50, 3.8],
-      [0, 54, 3.8],
-      [0, 57, 3.8],
-      [0, 61, 3.8],
-      [4, 49, 3.8],
-      [4, 52, 3.8],
-      [4, 56, 3.8],
-      [4, 59, 3.8],
-      [8, 47, 3.8],
-      [8, 50, 3.8],
-      [8, 54, 3.8],
-      [8, 57, 3.8],
-      [12, 45, 3.8],
-      [12, 49, 3.8],
-      [12, 52, 3.8],
-      [12, 56, 3.8],
-    ],
+    riff: beatRiff(
+      'D3+F#3+A3+C#4*1.5 D3+F#3+A3+C#4*2.5 C#3+E3+G#3+B3*1.5 C#3+E3+G#3+B3*2.5 B2+D3+F#3+A3*1.5 B2+D3+F#3+A3*2.5 A2+C#3+E3+G#3*1.5 A2+C#3+E3+G#3*2.5'
+    ),
     steps: [
       {
         title: 'Soft chords',
@@ -7003,24 +6925,10 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A warm, hazy pad of soft chords with a slow chorus.',
     how: 'POLY chords of sawtooths through a dark filter, with a slow attack and CHORUS I, make a warm, hazy bed. Pink noise adds a soft hiss behind them.',
     bpm: 90,
-    riff: [
-      [0, 50, 3.8],
-      [0, 53, 3.8],
-      [0, 57, 3.8],
-      [0, 60, 3.8],
-      [4, 48, 3.8],
-      [4, 52, 3.8],
-      [4, 55, 3.8],
-      [4, 59, 3.8],
-      [8, 46, 3.8],
-      [8, 50, 3.8],
-      [8, 53, 3.8],
-      [8, 57, 3.8],
-      [12, 45, 3.8],
-      [12, 48, 3.8],
-      [12, 52, 3.8],
-      [12, 55, 3.8],
-    ],
+    riff: beatRiff(
+      'D2*1.5 D2*0.5 A2*2 C2*1.5 C2*0.5 G2*2 A#1*1.5 A#1*0.5 F2*2 A1*1.5 A1*0.5 E2*2',
+      'F3+A3+C4*4 E3+G3+B3*4 D3+F3+A3*4 C3+E3+G3*4'
+    ),
     steps: [
       {
         title: 'Warm chords',
@@ -7187,16 +7095,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A bright, wide pad that swells and shimmers over a driving beat.',
     how: 'POLY chords of sawtooths, a slow filter contour that makes them swell brighter, and both chorus buttons for a fast shimmer give a big, euphoric pad.',
     bpm: 124,
-    riff: [
-      [0, 52, 7.8],
-      [0, 56, 7.8],
-      [0, 59, 7.8],
-      [0, 63, 7.8],
-      [8, 49, 7.8],
-      [8, 52, 7.8],
-      [8, 56, 7.8],
-      [8, 61, 7.8],
-    ],
+    riff: beatRiff('E3+G#3+B3*8 C#3+E3+G#3*8', 'D#4*3 E4*1 D#4*2 F#4*2 C#4*3 D#4*1 C#4*4'),
     steps: [
       {
         title: 'Chords',
@@ -8380,24 +8279,10 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'Lush, silky string chords that swell and sweep, for sweet soul.',
     how: 'POLY sawtooths through a soft filter, with a slow attack and both chorus buttons, make a silky string section. A long decay with the DECAY switch on lets the chords sweep into each other.',
     bpm: 104,
-    riff: [
-      [0, 57, 3.8],
-      [0, 60, 3.8],
-      [0, 64, 3.8],
-      [0, 67, 3.8],
-      [4, 55, 3.8],
-      [4, 59, 3.8],
-      [4, 62, 3.8],
-      [4, 67, 3.8],
-      [8, 53, 3.8],
-      [8, 57, 3.8],
-      [8, 60, 3.8],
-      [8, 65, 3.8],
-      [12, 52, 3.8],
-      [12, 56, 3.8],
-      [12, 59, 3.8],
-      [12, 64, 3.8],
-    ],
+    riff: beatRiff(
+      'A3+C4+E4*4 G3+B3+D4*4 F3+A3+C4*4 E3+G#3+B3*4',
+      'G4*3 A4*1 G4*2 D5*2 C5*2 A4*1 F4*1 E4*4'
+    ),
     steps: [
       {
         title: 'A section',
@@ -8715,16 +8600,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A vast, bright, choir-like pad that swells like voices in a cathedral.',
     how: 'POLY sawtooths with a little emphasis on a slowly opening filter give a vowel-like, choral swell. Slow contours make each chord rise like a choir drawing breath, and both chorus buttons make it vast.',
     bpm: 56,
-    riff: [
-      [0, 52, 7.8],
-      [0, 59, 7.8],
-      [0, 64, 7.8],
-      [0, 67, 7.8],
-      [8, 53, 7.8],
-      [8, 60, 7.8],
-      [8, 64, 7.8],
-      [8, 69, 7.8],
-    ],
+    riff: beatRiff('E3*8 F3*8', '-*1 B3*7 -*1 C4*7', '-*2 E4*6 -*2 E4*6', '-*3 G4*5 -*3 A4*5'),
     steps: [
       {
         title: 'Voices',
@@ -8809,16 +8685,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A warm, drifting pad with a faint haze, like dawn after the rave.',
     how: 'POLY sawtooths through a soft filter, with pink noise for a faint haze and CHORUS II for a slow wobble, drift by. Slow contours let one chord melt into the next.',
     bpm: 60,
-    riff: [
-      [0, 48, 7.8],
-      [0, 55, 7.8],
-      [0, 60, 7.8],
-      [0, 64, 7.8],
-      [8, 45, 7.8],
-      [8, 52, 7.8],
-      [8, 57, 7.8],
-      [8, 60, 7.8],
-    ],
+    riff: beatRiff('C3+G3*8 A2+E3*8', '-*2 E4*3 D4*1 C4*2 -*2 C4*2 B3*1 A3*1 G3*2'),
     steps: [
       {
         title: 'Chords and haze',
@@ -9353,24 +9220,10 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A warm, full organ chord that swells and shouts, with a wide vibrato on the wheel.',
     how: 'A church organ is full chords with every note sustained. POLY squares and sawtooths at two footages give a full organ, the filter is fairly open, and the LFO is routed to pitch for a rotary-like vibrato on the mod wheel.',
     bpm: 72,
-    riff: [
-      [0, 55, 1.9],
-      [0, 59, 1.9],
-      [0, 62, 1.9],
-      [0, 67, 1.9],
-      [2, 57, 1.9],
-      [2, 60, 1.9],
-      [2, 64, 1.9],
-      [2, 69, 1.9],
-      [4, 59, 1.9],
-      [4, 62, 1.9],
-      [4, 65, 1.9],
-      [4, 71, 1.9],
-      [6, 60, 1.9],
-      [6, 64, 1.9],
-      [6, 67, 1.9],
-      [6, 72, 1.9],
-    ],
+    riff: beatRiff(
+      'G2*1 A2*1 B2*1 G2*1 C3*1 B2*1 C3*2',
+      'B3+D4+G4*1.5 C4+E4+G4*0.5 B3+D4+G4*1 B3+D4+F4*1 C4+E4+A4*1.5 B3+D4+G4*0.5 C4+E4+G4*2'
+    ),
     steps: [
       {
         title: 'A full organ',
@@ -9502,7 +9355,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'arp.on': true,
           'arp.order': 'updown2',
-          'arp.tempo': 5.2,
+          'arp.tempo': 5.54,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -10002,24 +9855,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'Lush, sweeping string chords that soar over a disco groove.',
     how: 'POLY sawtooths, each slightly detuned, through a soft filter that opens as each chord swells, with both chorus buttons, make a lush section. A medium attack lets the chords sweep in.',
     bpm: 112,
-    riff: [
-      [0, 60, 1.9],
-      [0, 64, 1.9],
-      [0, 67, 1.9],
-      [0, 72, 1.9],
-      [2, 62, 1.9],
-      [2, 65, 1.9],
-      [2, 69, 1.9],
-      [2, 74, 1.9],
-      [4, 64, 1.9],
-      [4, 67, 1.9],
-      [4, 71, 1.9],
-      [4, 76, 1.9],
-      [6, 65, 1.9],
-      [6, 69, 1.9],
-      [6, 72, 1.9],
-      [6, 77, 1.9],
-    ],
+    riff: beatRiff('C4+E4+G4*4 D4+F4+A4*4', 'C5*1 B4*0.5 C5*0.5 E5*2 D5*1 C5*0.5 D5*0.5 F5*2'),
     steps: [
       {
         title: 'A section',
@@ -10092,24 +9928,10 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'Warm, broad, slow string chords for a sweeping film theme.',
     how: 'POLY sawtooths an octave down, through a warm filter, with a slow attack and a long decay, give a broad, warm, slow section, and CHORUS I widens it like a big orchestra.',
     bpm: 60,
-    riff: [
-      [0, 49, 3.8],
-      [0, 56, 3.8],
-      [0, 61, 3.8],
-      [0, 65, 3.8],
-      [4, 46, 3.8],
-      [4, 53, 3.8],
-      [4, 58, 3.8],
-      [4, 61, 3.8],
-      [8, 42, 3.8],
-      [8, 54, 3.8],
-      [8, 57, 3.8],
-      [8, 61, 3.8],
-      [12, 44, 3.8],
-      [12, 56, 3.8],
-      [12, 60, 3.8],
-      [12, 63, 3.8],
-    ],
+    riff: beatRiff(
+      'C#3+G#3+C#4*4 A#2+F3+A#3*4 F#2+C#3+F#3*4 G#2+D#3+G#3*4',
+      'F4*2 G#4*1 F4*1 C#4*3 D#4*1 F4*1.5 C#4*0.5 A#3*2 C4*3 D#4*1'
+    ),
     steps: [
       {
         title: 'Broad',
@@ -11531,7 +11353,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'arp.on': true,
           'arp.order': 'updown',
-          'arp.tempo': 5,
+          'arp.tempo': 5.75,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -11633,7 +11455,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'arp.on': true,
           'arp.order': 'up2',
-          'arp.tempo': 6,
+          'arp.tempo': 6.04,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -11736,7 +11558,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'arp.on': true,
           'arp.order': 'updown2',
-          'arp.tempo': 6,
+          'arp.tempo': 6.13,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -12036,16 +11858,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A warm, deep, glowing pad with a soft vowel, slow and organic.',
     how: 'POLY triangles and sawtooths through a soft filter with a little emphasis give a warm, vowel-like glow. Slow contours and CHORUS II make it breathe and wobble organically.',
     bpm: 72,
-    riff: [
-      [0, 45, 7.8],
-      [0, 52, 7.8],
-      [0, 57, 7.8],
-      [0, 60, 7.8],
-      [8, 43, 7.8],
-      [8, 50, 7.8],
-      [8, 55, 7.8],
-      [8, 59, 7.8],
-    ],
+    riff: beatRiff('A2+E3+A3*8 G2+D3+G3*8', '-*1 C4*2 B3*1 C4*1 E4*3 -*1 B3*2 A3*1 B3*1 D4*3'),
     steps: [
       {
         title: 'Warm',
@@ -12118,16 +11931,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A dark, aching, open pad of fifths that hangs over a desert.',
     how: 'POLY plays open fifths and octaves an octave down, dark and wide, with a slow swell and both chorus buttons. Open fifths without thirds sound ancient and unresolved.',
     bpm: 56,
-    riff: [
-      [0, 38, 7.8],
-      [0, 45, 7.8],
-      [0, 50, 7.8],
-      [0, 57, 7.8],
-      [8, 36, 7.8],
-      [8, 43, 7.8],
-      [8, 48, 7.8],
-      [8, 55, 7.8],
-    ],
+    riff: beatRiff('D2+A2+D3*8 C2+G2+C3*8', 'A3*3 A#3*1 A3*4 G3*3 A3*0.5 F3*0.5 G3*4'),
     steps: [
       {
         title: 'Open fifths, low',
@@ -13402,7 +13206,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'arp.on': true,
           'arp.order': 'updown',
-          'arp.tempo': 6.2,
+          'arp.tempo': 6.3,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -13497,7 +13301,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'arp.on': true,
           'arp.order': 'updown2',
-          'arp.tempo': 6.2,
+          'arp.tempo': 6.3,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -13675,7 +13479,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'arp.on': true,
           'arp.order': 'random',
-          'arp.tempo': 8.5,
+          'arp.tempo': 8.4,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -13818,14 +13622,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A huge, slow, unfolding pad of space, with a low drone underneath.',
     how: 'OSC 4 CONTROL off makes Oscillator 4 a low drone that never moves, while POLY gives the three other oscillators slow chords above it. Very slow contours and both chorus buttons make it unfold like space.',
     bpm: 50,
-    riff: [
-      [0, 50, 7.8],
-      [0, 57, 7.8],
-      [0, 62, 7.8],
-      [8, 53, 7.8],
-      [8, 60, 7.8],
-      [8, 64, 7.8],
-    ],
+    riff: beatRiff('D3*8 F3*8', '-*2 A3*6 -*2 C4*6', '-*4 D4*4 -*4 E4*4'),
     steps: [
       {
         title: 'Chords over a drone',
@@ -14325,16 +14122,11 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A soft, choral pad of looping voices, airy and luminous.',
     how: 'Layered, looping voices become a luminous haze. POLY triangles with a soft vowel from the filter’s emphasis, slow swells, a little pink noise for breath and both chorus buttons blur into a choral pad.',
     bpm: 60,
-    riff: [
-      [0, 60, 7.8],
-      [0, 64, 7.8],
-      [0, 67, 7.8],
-      [0, 71, 7.8],
-      [8, 57, 7.8],
-      [8, 60, 7.8],
-      [8, 64, 7.8],
-      [8, 67, 7.8],
-    ],
+    riff: beatRiff(
+      'C4*3 D4*1 C4*4 A3*3 B3*1 A3*4',
+      '-*1 G4*3 E4*4 -*1 E4*3 G4*4',
+      '-*2 B4*6 -*2 C5*6'
+    ),
     steps: [
       {
         title: 'Voices',
@@ -14411,16 +14203,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A slow, grave, bowed pad that swells and fades like a requiem.',
     how: 'POLY sawtooths an octave down through a dark filter, each slightly off, swell very slowly like bowed strings in a large hall. CHORUS I widens them, and a long fade lets each chord die away.',
     bpm: 48,
-    riff: [
-      [0, 41, 7.8],
-      [0, 48, 7.8],
-      [0, 53, 7.8],
-      [0, 56, 7.8],
-      [8, 39, 7.8],
-      [8, 46, 7.8],
-      [8, 51, 7.8],
-      [8, 55, 7.8],
-    ],
+    riff: beatRiff('F2+C3+G#3*8 D#2+A#2+G3*8', '-*2 C4*3 C#4*1 C4*2 -*2 A#3*3 C4*1 A#3*2'),
     steps: [
       {
         title: 'Grave',
@@ -14528,7 +14311,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'arp.on': true,
           'arp.order': 'down2',
-          'arp.tempo': 3.5,
+          'arp.tempo': 3.3,
         },
         notes: {
           'arp.on': 'starts it.',

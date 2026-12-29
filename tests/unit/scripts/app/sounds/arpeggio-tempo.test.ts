@@ -7,7 +7,8 @@ import { describe, expect, it } from 'vitest';
 import type { Pattern } from '@/lib/app/sequencer/pattern';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
-import { SOUNDS } from '@/scripts/app/sounds/jupiter-8/sounds';
+import { SOUNDS as JUPITER_8 } from '@/scripts/app/sounds/jupiter-8/sounds';
+import { SOUNDS as POLY_D } from '@/scripts/app/sounds/poly-d/sounds';
 
 const DATA = 'prisma/seeds/app-knowyoursynth/data';
 const read = <T>(path: string) => JSON.parse(readFileSync(`${DATA}/${path}`, 'utf8')) as T;
@@ -26,12 +27,15 @@ const defaults = new Map(
   )
 );
 
-describe('the Jupiter-8’s arpeggios', () => {
-  const def = getSynthDef('jupiter-8')!;
-  const playing = writeSounds(def, SOUNDS).flatMap((sound) => {
+describe.each([
+  ['jupiter-8', JUPITER_8],
+  ['poly-d', POLY_D],
+])('the %s’s arpeggios', (id, sounds) => {
+  const def = getSynthDef(id)!;
+  const playing = writeSounds(def, sounds).flatMap((sound) => {
     const values = Object.assign({}, def.init, ...sound.steps.map((s) => s.set ?? {}));
     const { arp } = def.toEngine(values, { wheel: 0, patched: {} });
-    const pattern = patterns.get(defaults.get(`jupiter-8/${sound.id}`) ?? '');
+    const pattern = patterns.get(defaults.get(`${id}/${sound.id}`) ?? '');
     return arp?.on ? [{ id: sound.id, sixteenths: arp.bpm, pattern, riff: sound.phrase }] : [];
   });
 
