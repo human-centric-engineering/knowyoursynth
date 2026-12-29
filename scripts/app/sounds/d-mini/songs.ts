@@ -284,7 +284,7 @@ export const SONGS: RiffSong[] = [
     name: 'Undertow: further out',
     role: 'bass_line',
     genre: 'Dark ambient',
-    chords: ['D2*4 A#1*2 E2*2'],
+    chords: ['D2*4 A#2*2 E2*2'],
     lanes: { 'osc.detune': [wave(0.8, 1.6, 32), wave(0.8, 2.4, 32)] },
     chain: AAAB,
     notes: 'A, F and G, then D, B flat and E. DETUNE quickens the tide and slows it again.',
@@ -310,7 +310,7 @@ export const SONGS: RiffSong[] = [
     chords: [heldThrough('F4*0.5 A4*0.5 C5*1 B4*0.5 A4*0.5 G#4*1 B4*0.5 D5*0.5 E5*3')],
     lanes: {
       '@wheel': [
-        moves({ 0: 0, 5: 0, 7: 0.0833, 11: 0.0833, 12: 0, 21: 0, 23: 0.0833, 26: 0.0833, 28: 0 }),
+        moves({ 0: 0, 5: 0, 7: 0.0833, 11: 0.0833, 12: 0, 17: 0, 19: 0.0833, 23: 0.0833, 24: 0 }),
         moves({ 0: 0, 21: 0, 24: 0.0833, 30: 0.0833, 31: 0 }),
       ],
     },
@@ -436,11 +436,11 @@ export const SONGS: RiffSong[] = [
     name: 'Northern lights: the lower sky',
     role: 'chord_changes',
     genre: 'Ambient',
-    chords: ['G3*4 F3*4', 'D4*2 B3*2 C4*2 A3*2'],
+    chords: ['D4*4 F4*4', 'G3*2 A3*2 A3*2 C4*2'],
     lanes: { 'osc.detune': [wave(0.3, 0.9, 32), wave(0.3, 1.6, 32)] },
     chain: AAAB,
     notes:
-      'One line holds A while the other moves, then the held note moves too. DETUNE ripples the curtain.',
+      'The top line holds E while the lower one climbs towards it, then the held note moves too. DETUNE ripples the curtain.',
   },
   {
     sound: 'dmini-two-hums',
@@ -486,9 +486,9 @@ export const SONGS: RiffSong[] = [
     name: 'Somebody at the door: they try again',
     role: 'held',
     genre: 'Domestic sound effects',
-    chords: ['C5*2~1 C5*2~1 G4*2~2'],
+    chords: ['C5*2~2 C5*2~2 G4*2~2'],
     chain: [0, 1],
-    notes: 'Two polite rings, then two short ones and a low one. No lane.',
+    notes: 'Two polite rings, then three with no pause between them, the last one low. No lane.',
   },
   {
     sound: 'dmini-red-alert',

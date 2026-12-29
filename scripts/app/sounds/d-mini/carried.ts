@@ -494,8 +494,8 @@ const CARRIED: Record<string, Rewritten> = {
       {
         title: 'A firm square',
         module: 'mode',
-        why: 'MODE on UNI, WAVEFORM on the square and SCALE at 16′.',
-        set: { 'voice.mode': 'uni', 'osc.wave': 'sq', 'osc.scale': '16' },
+        why: 'MODE on UNI and WAVEFORM on the square. SCALE stays at 8′, as the keys are low already.',
+        set: { 'voice.mode': 'uni', 'osc.wave': 'sq' },
         listen: 'a steady, hollow low note.',
       },
       {
@@ -772,7 +772,7 @@ const CARRIED: Record<string, Rewritten> = {
       {
         id: 'contour.decay',
         try: 'Turn DECAY up to 4.6',
-        hear: 'The steps ring into each other like a glockenspiel.',
+        hear: 'Each step rings right up to the next, like a toy glockenspiel.',
       },
     ],
   },
@@ -780,7 +780,7 @@ const CARRIED: Record<string, Rewritten> = {
   // ── Plucks ──
   'tycho-awake-pluck': {
     riff: octaveDown('tycho-awake-pluck'),
-    how: 'The glow comes from DETUNE and the softness from the ramp wave. A quick contour makes it a pluck, but DECAY is long enough for each note to hang over the next, so a simple line turns into a haze.',
+    how: 'The glow comes from DETUNE and the softness from the ramp wave. A quick contour makes it a pluck, but DECAY is long enough for each note to glow right up to the next, so a simple line has no gaps in it. The haze that hangs over from note to note is the echo on the outboard rack.',
     steps: [
       {
         title: 'A warm wave, spread',
@@ -801,7 +801,7 @@ const CARRIED: Record<string, Rewritten> = {
         module: 'env',
         why: 'DECAY past half a second to a very low SUSTAIN.',
         set: { 'contour.attack': 0.8, 'contour.decay': 5, 'contour.sustain': 1 },
-        listen: 'each note glowing behind the next.',
+        listen: 'each note still glowing when the next one takes its place.',
       },
     ],
     context: { 'osc.detune': 'In this sound: the sunlight. It is a slow shimmer, never a wobble.' },
@@ -1040,7 +1040,7 @@ const CARRIED: Record<string, Rewritten> = {
       {
         id: 'contour.decay',
         try: 'Turn DECAY up to 5.8',
-        hear: 'The patterns overlap and the inner tunes come out.',
+        hear: 'The tines ring right up to the next note, and the pattern joins into one long line.',
       },
     ],
   },
@@ -1292,9 +1292,9 @@ const CARRIED: Record<string, Rewritten> = {
       {
         title: 'Multiply',
         module: 'mode',
-        why: 'MODE on RING and WAVEFORM on the ramp. The ring modulator gives the sum of the two pitches, so in tune it plays an octave above the key.',
+        why: 'MODE on RING and WAVEFORM on the ramp. The ring modulator gives the sum and the difference of everything in the two waves.',
         set: { 'voice.mode': 'ring', 'osc.wave': 'shark' },
-        listen: 'a hard, clear tone an octave up.',
+        listen: 'a hard, hollow tone, not a bell yet.',
       },
       {
         title: 'Bend the metal',
@@ -1662,8 +1662,8 @@ const CARRIED: Record<string, Rewritten> = {
       {
         title: 'Turn the tape round',
         module: 'env',
-        why: 'ATTACK at over half a second, SUSTAIN full, and CONTOUR DECAY off for the dead stop.',
-        set: { 'contour.attack': 6, 'contour.sustain': 10, 'contour.decayOn': false },
+        why: 'ATTACK at about a quarter of a second, SUSTAIN full, and CONTOUR DECAY off for the dead stop.',
+        set: { 'contour.attack': 4.8, 'contour.sustain': 10, 'contour.decayOn': false },
         listen: 'a note that is sucked in and cut off.',
       },
     ],
@@ -1671,8 +1671,8 @@ const CARRIED: Record<string, Rewritten> = {
     tweaks: [
       {
         id: 'contour.attack',
-        try: 'Turn ATTACK down to 5',
-        hear: 'Quicker gulps, for faster lines.',
+        try: 'Turn ATTACK up to 6',
+        hear: 'Longer gulps, for long notes only: a short one is cut off before it arrives.',
       },
       {
         id: 'contour.decayOn',

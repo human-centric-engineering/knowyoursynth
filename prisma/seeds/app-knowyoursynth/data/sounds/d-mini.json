@@ -1856,11 +1856,10 @@
         {
           "title": "A firm square",
           "module": "mode",
-          "why": "MODE on UNI, WAVEFORM on the square and SCALE at 16′.\n- Mode UNI\n- Waveform Square\n- Scale 16′\n- Listen for: a steady, hollow low note.",
+          "why": "MODE on UNI and WAVEFORM on the square. SCALE stays at 8′, as the keys are low already.\n- Mode UNI\n- Waveform Square\n- Listen for: a steady, hollow low note.",
           "set": {
             "voice.mode": "uni",
-            "osc.wave": "sq",
-            "osc.scale": "16"
+            "osc.wave": "sq"
           }
         },
         {
@@ -2405,7 +2404,7 @@
         {
           "id": "contour.decay",
           "try": "Turn DECAY up to 4.6",
-          "hear": "The steps ring into each other like a glockenspiel."
+          "hear": "Each step rings right up to the next, like a toy glockenspiel."
         }
       ],
       "fx": {
@@ -2428,7 +2427,7 @@
       "tags": ["pluck", "chillwave", "downtempo", "2010s"],
       "level": 1,
       "blurb": "A warm, soft pluck with a gentle glow, made for bright, flowing melodies.",
-      "how": "The glow comes from DETUNE and the softness from the ramp wave. A quick contour makes it a pluck, but DECAY is long enough for each note to hang over the next, so a simple line turns into a haze.",
+      "how": "The glow comes from DETUNE and the softness from the ramp wave. A quick contour makes it a pluck, but DECAY is long enough for each note to glow right up to the next, so a simple line has no gaps in it. The haze that hangs over from note to note is the echo on the outboard rack.",
       "phrase": {
         "bpm": 110,
         "loop": true,
@@ -2466,7 +2465,7 @@
         {
           "title": "Leave a haze",
           "module": "env",
-          "why": "DECAY past half a second to a very low SUSTAIN.\n- ATTACK 0.8 · 3 ms\n- DECAY 5 · 600 ms\n- SUSTAIN 1\n- Listen for: each note glowing behind the next.",
+          "why": "DECAY past half a second to a very low SUSTAIN.\n- ATTACK 0.8 · 3 ms\n- DECAY 5 · 600 ms\n- SUSTAIN 1\n- Listen for: each note still glowing when the next one takes its place.",
           "set": {
             "contour.attack": 0.8,
             "contour.decay": 5,
@@ -2967,7 +2966,7 @@
         {
           "id": "contour.decay",
           "try": "Turn DECAY up to 5.8",
-          "hear": "The patterns overlap and the inner tunes come out."
+          "hear": "The tines ring right up to the next note, and the pattern joins into one long line."
         }
       ],
       "fx": {
@@ -3465,7 +3464,7 @@
         {
           "title": "Multiply",
           "module": "mode",
-          "why": "MODE on RING and WAVEFORM on the ramp. The ring modulator gives the sum of the two pitches, so in tune it plays an octave above the key.\n- Mode RING\n- Waveform Ramp\n- Listen for: a hard, clear tone an octave up.",
+          "why": "MODE on RING and WAVEFORM on the ramp. The ring modulator gives the sum and the difference of everything in the two waves.\n- Mode RING\n- Waveform Ramp\n- Listen for: a hard, hollow tone, not a bell yet.",
           "set": {
             "voice.mode": "ring",
             "osc.wave": "shark"
@@ -4196,9 +4195,9 @@
         {
           "title": "Turn the tape round",
           "module": "env",
-          "why": "ATTACK at over half a second, SUSTAIN full, and CONTOUR DECAY off for the dead stop.\n- ATTACK 6 · 600 ms\n- SUSTAIN 10\n- Contour decay off\n- Listen for: a note that is sucked in and cut off.",
+          "why": "ATTACK at about a quarter of a second, SUSTAIN full, and CONTOUR DECAY off for the dead stop.\n- ATTACK 4.8 · 260 ms\n- SUSTAIN 10\n- Contour decay off\n- Listen for: a note that is sucked in and cut off.",
           "set": {
-            "contour.attack": 6,
+            "contour.attack": 4.8,
             "contour.sustain": 10,
             "contour.decayOn": false
           }
@@ -4210,8 +4209,8 @@
       "tweaks": [
         {
           "id": "contour.attack",
-          "try": "Turn ATTACK down to 5",
-          "hear": "Quicker gulps, for faster lines."
+          "try": "Turn ATTACK up to 6",
+          "hear": "Longer gulps, for long notes only: a short one is cut off before it arrives."
         },
         {
           "id": "contour.decayOn",
@@ -5933,7 +5932,7 @@
       "tags": ["seq", "ring-mod", "motion"],
       "level": 3,
       "blurb": "A small metal machine that goes wrong as you turn DETUNE.",
-      "how": "In RING the two VCOs play the same key and are multiplied. While they agree, the result is a clean note an octave up. DETUNE makes them disagree, and the product churns faster and faster the further apart they get. On short notes there is no time for the churn to come round, so each tick lands at a different point of it: loud, thin, or hardly there.",
+      "how": "In RING the two VCOs play the same key and are multiplied. While they agree, the result stands still. DETUNE makes them disagree, and the product churns faster and faster the further apart they get. On short notes there is no time for the churn to come round, so each tick lands at a different point of it: loud, thin, or hardly there.",
       "phrase": {
         "bpm": 118,
         "loop": true,
@@ -5954,10 +5953,11 @@
         {
           "title": "Two into one",
           "module": "mode",
-          "why": "MODE on RING with WAVEFORM on the medium pulse.\n- Mode RING\n- Waveform Medium pulse\n- Listen for: a hard, bright note an octave above the key.",
+          "why": "MODE on RING with WAVEFORM on the medium pulse. DETUNE starts near the centre, where the machine still works.\n- Mode RING\n- Waveform Medium pulse\n- DETUNE 0.6 · +0.1 st\n- Listen for: hold a key: a hard, thin buzz that slowly changes shape.",
           "set": {
             "voice.mode": "ring",
-            "osc.wave": "wide"
+            "osc.wave": "wide",
+            "osc.detune": 0.6
           }
         },
         {
@@ -5973,11 +5973,10 @@
         {
           "title": "Tick",
           "module": "env",
-          "why": "No SUSTAIN and a very short DECAY. DETUNE starts near the centre, where the machine still works.\n- DECAY 3.2 · 150 ms\n- SUSTAIN 0\n- DETUNE 0.6 · +0.1 st\n- Listen for: a neat little ticking.",
+          "why": "No SUSTAIN and a very short DECAY.\n- DECAY 3.2 · 150 ms\n- SUSTAIN 0\n- Listen for: a neat little ticking.",
           "set": {
             "contour.decay": 3.2,
-            "contour.sustain": 0,
-            "osc.detune": 0.6
+            "contour.sustain": 0
           }
         }
       ],
@@ -6170,7 +6169,7 @@
       "tags": ["bass", "ring-mod", "slow"],
       "level": 3,
       "blurb": "A low note that pulls out and rolls back in, over and over.",
-      "how": "Multiply two notes that are almost the same and you get two things: their sum, an octave up, and their difference, which here is a movement so slow that you hear it as a swell. DETUNE sets how slow. No LFO is running. The tide is only the two VCOs falling in and out of step.",
+      "how": "Multiply two notes that are almost the same and the result fills out as they fall into step and thins as they fall out again, here so slowly that you hear it as a swell. DETUNE sets how slow. No LFO is running. The tide is only the two VCOs falling in and out of step.",
       "phrase": {
         "bpm": 60,
         "loop": true,
@@ -6184,10 +6183,10 @@
         {
           "title": "Two almost the same",
           "module": "mode",
-          "why": "MODE on RING, SCALE at 32′ to make up for the octave it adds, and a very little DETUNE.\n- Mode RING\n- Scale 32′\n- DETUNE 1.2 · +0.1 st\n- Listen for: a low tone that comes and goes.",
+          "why": "MODE on RING, SCALE at 16′ and a little DETUNE.\n- Mode RING\n- Scale 16′\n- DETUNE 1.2 · +0.1 st\n- Listen for: a low tone that comes and goes.",
           "set": {
             "voice.mode": "ring",
-            "osc.scale": "32",
+            "osc.scale": "16",
             "osc.detune": 1.2
           }
         },
@@ -7167,24 +7166,24 @@
       "tags": ["pad", "ring-mod", "drifting"],
       "level": 3,
       "blurb": "A cold, shifting pad made from pairs of notes you never quite hear.",
-      "how": "In RING POLY you play two notes and hear neither, only their sum and their difference. Move one finger a step and both of those move, in opposite directions: one climbs as the other sinks. Two slow lines make two more that you did not write. DETUNE bends the pair, and since the ring modulator hears that too, everything drifts.",
+      "how": "In RING POLY you play two notes and hear neither, only their sum and their difference. Hold the top key and move the lower one up a step, and those two move in opposite directions: the sum climbs as the difference sinks. Two slow lines make two more that you did not write. DETUNE bends the pair, and since the ring modulator hears that too, everything drifts.",
       "phrase": {
         "bpm": 54,
         "loop": true,
         "steps": [
-          [0, 57, 3.9, 0.8],
-          [0, 64, 1.9, 0.8],
-          [2, 62, 1.9, 0.8],
-          [4, 57, 3.9, 0.8],
+          [0, 57, 1.9, 0.8],
+          [0, 64, 3.9, 0.8],
+          [2, 59, 1.9, 0.8],
           [4, 60, 1.9, 0.8],
-          [6, 64, 1.9, 0.8]
+          [4, 64, 3.9, 0.8],
+          [6, 57, 1.9, 0.8]
         ]
       },
       "steps": [
         {
           "title": "Two fingers, two ghosts",
           "module": "mode",
-          "why": "MODE on RING POLY and WAVEFORM on the triangle.\n- Mode RING POLY\n- Waveform Triangle\n- Listen for: hold one key and move the other: two notes slide apart, and neither is yours.",
+          "why": "MODE on RING POLY and WAVEFORM on the triangle.\n- Mode RING POLY\n- Waveform Triangle\n- Listen for: hold a key and walk another up towards it: one note climbs, one sinks, and neither is yours.",
           "set": {
             "voice.mode": "ringPoly",
             "osc.wave": "tri"
@@ -7465,7 +7464,7 @@
       "tags": ["fx", "trigger-sync", "bell"],
       "level": 2,
       "blurb": "Press a key: ding-dong.",
-      "how": "One key, two notes. The square LFO holds the pitch up for half its cycle and down for the other half, TRIGGER SYNC makes sure “ding” comes first, and MOD DEPTH sets the gap: two semitones each way, which is a major third. LFO RATE is once a second, so each note gets half of one. Let go before it comes round again, or you will have to answer it.",
+      "how": "One key, two notes. The square LFO holds the pitch up for half its cycle and down for the other half, TRIGGER SYNC makes sure “ding” comes first, CONTOUR DECAY is off so the bell stops when you let go, and MOD DEPTH sets the gap: two semitones each way, which is a major third. LFO RATE is once a second, so each note gets half of one. Let go before it comes round again, or you will have to answer it.",
       "phrase": {
         "bpm": 120,
         "loop": true,
@@ -7499,10 +7498,11 @@
         {
           "title": "A plastic box in the hall",
           "module": "env",
-          "why": "A long DECAY to a low SUSTAIN, and CUTOFF a little down.\n- DECAY 6 · 1.2 s\n- SUSTAIN 3\n- CUTOFF 1.4 · 1.7 kHz\n- Listen for: the second note quieter than the first.",
+          "why": "A long DECAY to a low SUSTAIN, and CUTOFF a little down. CONTOUR DECAY goes off: a tail would last into the next “ding”.\n- DECAY 6 · 1.2 s\n- SUSTAIN 3\n- Contour decay off\n- CUTOFF 1.4 · 1.7 kHz\n- Listen for: the second note quieter than the first.",
           "set": {
             "contour.decay": 6,
             "contour.sustain": 3,
+            "contour.decayOn": false,
             "filter.cutoff": 1.4
           }
         }

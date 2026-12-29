@@ -3852,7 +3852,7 @@
               { "on": true, "notes": [], "mod": { "osc.detune": 2.38 } },
               {
                 "on": true,
-                "notes": [{ "velocity": 0.8, "note": 34, "gate": 7.6 }],
+                "notes": [{ "velocity": 0.8, "note": 46, "gate": 7.6 }],
                 "mod": { "osc.detune": 2.4 }
               },
               { "on": true, "notes": [], "mod": { "osc.detune": 2.38 } },
@@ -4101,24 +4101,24 @@
                 "mod": { "@wheel": 0 }
               },
               { "on": true, "notes": [], "mod": { "@wheel": 0 } },
-              { "on": true, "notes": [], "mod": { "@wheel": 0 } },
-              { "on": true, "notes": [], "mod": { "@wheel": 0 } },
-              { "on": true, "notes": [], "mod": { "@wheel": 0 } },
-              { "on": true, "notes": [], "mod": { "@wheel": 0 } },
               { "on": true, "notes": [], "mod": { "@wheel": 0.0417 } },
+              { "on": true, "notes": [], "mod": { "@wheel": 0.0833 } },
+              { "on": true, "notes": [], "mod": { "@wheel": 0.0833 } },
+              { "on": true, "notes": [], "mod": { "@wheel": 0.0833 } },
+              { "on": true, "notes": [], "mod": { "@wheel": 0.0833 } },
               { "on": true, "notes": [], "mod": { "@wheel": 0.0833 } },
               {
                 "on": true,
                 "notes": [{ "note": 64, "gate": 1.6, "velocity": 0.8 }],
-                "mod": { "@wheel": 0.0833 }
+                "mod": { "@wheel": 0 }
               },
-              { "on": true, "notes": [], "mod": { "@wheel": 0.0833 } },
+              { "on": true, "notes": [], "mod": { "@wheel": 0 } },
               {
                 "on": true,
                 "notes": [{ "note": 62, "gate": 1.6, "velocity": 0.8 }],
-                "mod": { "@wheel": 0.0833 }
+                "mod": { "@wheel": 0 }
               },
-              { "on": true, "notes": [], "mod": { "@wheel": 0.0417 } },
+              { "on": true, "notes": [], "mod": { "@wheel": 0 } },
               {
                 "on": true,
                 "notes": [{ "note": 64, "gate": 3.6, "velocity": 0.8 }],
@@ -6031,8 +6031,8 @@
               {
                 "on": true,
                 "notes": [
-                  { "note": 57, "gate": 15.6, "velocity": 0.8 },
-                  { "note": 64, "gate": 7.6, "velocity": 0.8 }
+                  { "note": 57, "gate": 7.6, "velocity": 0.8 },
+                  { "note": 64, "gate": 15.6, "velocity": 0.8 }
                 ],
                 "mod": { "osc.detune": 0.3 }
               },
@@ -6045,7 +6045,7 @@
               { "on": true, "notes": [], "mod": { "osc.detune": 0.54 } },
               {
                 "on": true,
-                "notes": [{ "note": 62, "gate": 7.6, "velocity": 0.8 }],
+                "notes": [{ "note": 59, "gate": 7.6, "velocity": 0.8 }],
                 "mod": { "osc.detune": 0.6 }
               },
               { "on": true, "notes": [], "mod": { "osc.detune": 0.66 } },
@@ -6058,8 +6058,8 @@
               {
                 "on": true,
                 "notes": [
-                  { "note": 57, "gate": 15.6, "velocity": 0.8 },
-                  { "note": 60, "gate": 7.6, "velocity": 0.8 }
+                  { "note": 60, "gate": 7.6, "velocity": 0.8 },
+                  { "note": 64, "gate": 15.6, "velocity": 0.8 }
                 ],
                 "mod": { "osc.detune": 0.9 }
               },
@@ -6072,7 +6072,7 @@
               { "on": true, "notes": [], "mod": { "osc.detune": 0.66 } },
               {
                 "on": true,
-                "notes": [{ "note": 64, "gate": 7.6, "velocity": 0.8 }],
+                "notes": [{ "note": 57, "gate": 7.6, "velocity": 0.8 }],
                 "mod": { "osc.detune": 0.6 }
               },
               { "on": true, "notes": [], "mod": { "osc.detune": 0.54 } },
@@ -6089,8 +6089,8 @@
               {
                 "on": true,
                 "notes": [
-                  { "velocity": 0.8, "note": 55, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 62, "gate": 7.6 }
+                  { "velocity": 0.8, "note": 62, "gate": 15.6 },
+                  { "velocity": 0.8, "note": 55, "gate": 7.6 }
                 ],
                 "mod": { "osc.detune": 0.3 }
               },
@@ -6103,7 +6103,7 @@
               { "on": true, "notes": [], "mod": { "osc.detune": 0.82 } },
               {
                 "on": true,
-                "notes": [{ "velocity": 0.8, "note": 59, "gate": 7.6 }],
+                "notes": [{ "velocity": 0.8, "note": 57, "gate": 7.6 }],
                 "mod": { "osc.detune": 0.95 }
               },
               { "on": true, "notes": [], "mod": { "osc.detune": 1.08 } },
@@ -6116,8 +6116,8 @@
               {
                 "on": true,
                 "notes": [
-                  { "velocity": 0.8, "note": 53, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 60, "gate": 7.6 }
+                  { "velocity": 0.8, "note": 65, "gate": 15.6 },
+                  { "velocity": 0.8, "note": 57, "gate": 7.6 }
                 ],
                 "mod": { "osc.detune": 1.6 }
               },
@@ -6130,7 +6130,7 @@
               { "on": true, "notes": [], "mod": { "osc.detune": 1.08 } },
               {
                 "on": true,
-                "notes": [{ "velocity": 0.8, "note": 57, "gate": 7.6 }],
+                "notes": [{ "velocity": 0.8, "note": 60, "gate": 7.6 }],
                 "mod": { "osc.detune": 0.95 }
               },
               { "on": true, "notes": [], "mod": { "osc.detune": 0.82 } },
@@ -6153,7 +6153,7 @@
         "originalKey": null,
         "originalBpm": null,
         "leads": [],
-        "notes": "One line holds A while the other moves, then the held note moves too. DETUNE ripples the curtain. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
+        "notes": "The top line holds E while the lower one climbs towards it, then the held note moves too. DETUNE ripples the curtain. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
         "listenedAt": null
       }
     },
@@ -6712,7 +6712,7 @@
           },
           {
             "steps": [
-              { "on": true, "notes": [{ "velocity": 0.8, "note": 72, "gate": 4 }] },
+              { "on": true, "notes": [{ "velocity": 0.8, "note": 72, "gate": 8 }] },
               { "on": true, "notes": [] },
               { "on": true, "notes": [] },
               { "on": true, "notes": [] },
@@ -6720,7 +6720,7 @@
               { "on": true, "notes": [] },
               { "on": true, "notes": [] },
               { "on": true, "notes": [] },
-              { "on": true, "notes": [{ "velocity": 0.8, "note": 72, "gate": 4 }] },
+              { "on": true, "notes": [{ "velocity": 0.8, "note": 72, "gate": 8 }] },
               { "on": true, "notes": [] },
               { "on": true, "notes": [] },
               { "on": true, "notes": [] },
@@ -6748,7 +6748,7 @@
         "originalKey": null,
         "originalBpm": null,
         "leads": [],
-        "notes": "Two polite rings, then two short ones and a low one. No lane. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
+        "notes": "Two polite rings, then three with no pause between them, the last one low. No lane. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
         "listenedAt": null
       }
     },

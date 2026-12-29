@@ -101,6 +101,20 @@ describe('the lessons that count on the LFO', () => {
   });
 });
 
+describe('a song on the mod wheel', () => {
+  it('trills only the notes held for a beat or more', () => {
+    const song = SONGS.find((s) => s.sound === 'dmini-finger-trills')!;
+    const { parts } = buildRiffSong(dMini, written.get(song.sound)!, song);
+    for (const { steps } of parts) {
+      let gate = 0;
+      steps.forEach((step, i) => {
+        gate = step.notes[0]?.gate ?? gate;
+        if (Number(step.mod?.['@wheel'] ?? 0) > 0) expect(gate, `step ${i + 1}`).toBeGreaterThan(4);
+      });
+    }
+  });
+});
+
 describe('a song in POLY', () => {
   it('holds its low note under the tune, and takes neither for a slide', () => {
     const song = SONGS.find((s) => s.sound === 'dmini-anchor-and-kite')!;

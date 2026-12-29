@@ -221,16 +221,17 @@ export const TEXTURES: SoundSpec[] = [
     tags: ['pad', 'ring-mod', 'drifting'],
     level: 3,
     blurb: 'A cold, shifting pad made from pairs of notes you never quite hear.',
-    how: 'In RING POLY you play two notes and hear neither, only their sum and their difference. Move one finger a step and both of those move, in opposite directions: one climbs as the other sinks. Two slow lines make two more that you did not write. DETUNE bends the pair, and since the ring modulator hears that too, everything drifts.',
+    how: 'In RING POLY you play two notes and hear neither, only their sum and their difference. Hold the top key and move the lower one up a step, and those two move in opposite directions: the sum climbs as the difference sinks. Two slow lines make two more that you did not write. DETUNE bends the pair, and since the ring modulator hears that too, everything drifts.',
     bpm: 54,
-    riff: beatRiff('A3*4 A3*4', 'E4*2 D4*2 C4*2 E4*2'),
+    riff: beatRiff('E4*4 E4*4', 'A3*2 B3*2 C4*2 A3*2'),
     steps: [
       {
         title: 'Two fingers, two ghosts',
         module: 'mode',
         why: 'MODE on RING POLY and WAVEFORM on the triangle.',
         set: { 'voice.mode': 'ringPoly', 'osc.wave': 'tri' },
-        listen: 'hold one key and move the other: two notes slide apart, and neither is yours.',
+        listen:
+          'hold a key and walk another up towards it: one note climbs, one sinks, and neither is yours.',
       },
       {
         title: 'Let it drift',
@@ -435,7 +436,7 @@ export const TEXTURES: SoundSpec[] = [
     tags: ['fx', 'trigger-sync', 'bell'],
     level: 2,
     blurb: 'Press a key: ding-dong.',
-    how: 'One key, two notes. The square LFO holds the pitch up for half its cycle and down for the other half, TRIGGER SYNC makes sure “ding” comes first, and MOD DEPTH sets the gap: two semitones each way, which is a major third. LFO RATE is once a second, so each note gets half of one. Let go before it comes round again, or you will have to answer it.',
+    how: 'One key, two notes. The square LFO holds the pitch up for half its cycle and down for the other half, TRIGGER SYNC makes sure “ding” comes first, CONTOUR DECAY is off so the bell stops when you let go, and MOD DEPTH sets the gap: two semitones each way, which is a major third. LFO RATE is once a second, so each note gets half of one. Let go before it comes round again, or you will have to answer it.',
     bpm: 120,
     riff: beatRiff('C5*4~2 A4*2~2'),
     steps: [
@@ -463,8 +464,13 @@ export const TEXTURES: SoundSpec[] = [
       {
         title: 'A plastic box in the hall',
         module: 'env',
-        why: 'A long DECAY to a low SUSTAIN, and CUTOFF a little down.',
-        set: { 'contour.decay': 6, 'contour.sustain': 3, 'filter.cutoff': 1.4 },
+        why: 'A long DECAY to a low SUSTAIN, and CUTOFF a little down. CONTOUR DECAY goes off: a tail would last into the next “ding”.',
+        set: {
+          'contour.decay': 6,
+          'contour.sustain': 3,
+          'contour.decayOn': false,
+          'filter.cutoff': 1.4,
+        },
         listen: 'the second note quieter than the first.',
       },
     ],

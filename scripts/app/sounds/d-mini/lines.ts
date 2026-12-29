@@ -232,16 +232,16 @@ export const LINES: SoundSpec[] = [
     tags: ['seq', 'ring-mod', 'motion'],
     level: 3,
     blurb: 'A small metal machine that goes wrong as you turn DETUNE.',
-    how: 'In RING the two VCOs play the same key and are multiplied. While they agree, the result is a clean note an octave up. DETUNE makes them disagree, and the product churns faster and faster the further apart they get. On short notes there is no time for the churn to come round, so each tick lands at a different point of it: loud, thin, or hardly there.',
+    how: 'In RING the two VCOs play the same key and are multiplied. While they agree, the result stands still. DETUNE makes them disagree, and the product churns faster and faster the further apart they get. On short notes there is no time for the churn to come round, so each tick lands at a different point of it: loud, thin, or hardly there.',
     bpm: 118,
     riff: riffLine('E3 . E3 B3', '. E3 G3 .', 'E3 . D4 .', 'B3 E3 . F#3'),
     steps: [
       {
         title: 'Two into one',
         module: 'mode',
-        why: 'MODE on RING with WAVEFORM on the medium pulse.',
-        set: { 'voice.mode': 'ring', 'osc.wave': 'wide' },
-        listen: 'a hard, bright note an octave above the key.',
+        why: 'MODE on RING with WAVEFORM on the medium pulse. DETUNE starts near the centre, where the machine still works.',
+        set: { 'voice.mode': 'ring', 'osc.wave': 'wide', 'osc.detune': 0.6 },
+        listen: 'hold a key: a hard, thin buzz that slowly changes shape.',
       },
       {
         title: 'Tin',
@@ -253,8 +253,8 @@ export const LINES: SoundSpec[] = [
       {
         title: 'Tick',
         module: 'env',
-        why: 'No SUSTAIN and a very short DECAY. DETUNE starts near the centre, where the machine still works.',
-        set: { 'contour.decay': 3.2, 'contour.sustain': 0, 'osc.detune': 0.6 },
+        why: 'No SUSTAIN and a very short DECAY.',
+        set: { 'contour.decay': 3.2, 'contour.sustain': 0 },
         listen: 'a neat little ticking.',
       },
     ],
@@ -394,15 +394,15 @@ export const LINES: SoundSpec[] = [
     tags: ['bass', 'ring-mod', 'slow'],
     level: 3,
     blurb: 'A low note that pulls out and rolls back in, over and over.',
-    how: 'Multiply two notes that are almost the same and you get two things: their sum, an octave up, and their difference, which here is a movement so slow that you hear it as a swell. DETUNE sets how slow. No LFO is running. The tide is only the two VCOs falling in and out of step.',
+    how: 'Multiply two notes that are almost the same and the result fills out as they fall into step and thins as they fall out again, here so slowly that you hear it as a swell. DETUNE sets how slow. No LFO is running. The tide is only the two VCOs falling in and out of step.',
     bpm: 60,
     riff: beatRiff('A2*4 F2*2 G2*2'),
     steps: [
       {
         title: 'Two almost the same',
         module: 'mode',
-        why: 'MODE on RING, SCALE at 32′ to make up for the octave it adds, and a very little DETUNE.',
-        set: { 'voice.mode': 'ring', 'osc.scale': '32', 'osc.detune': 1.2 },
+        why: 'MODE on RING, SCALE at 16′ and a little DETUNE.',
+        set: { 'voice.mode': 'ring', 'osc.scale': '16', 'osc.detune': 1.2 },
         listen: 'a low tone that comes and goes.',
       },
       {
