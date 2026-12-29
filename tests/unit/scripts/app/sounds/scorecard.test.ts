@@ -24,6 +24,7 @@ import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
 import { BRIEF as MINIMOOG } from '@/scripts/app/sounds/minimoog-model-d/brief';
 import { BRIEF as MODEL_D } from '@/scripts/app/sounds/model-d/brief';
 import { SOUNDS } from '@/scripts/app/sounds/model-d/sounds';
+import { BRIEF as POLY_D } from '@/scripts/app/sounds/poly-d/brief';
 import { score } from '@/scripts/app/sounds/scorecard';
 import { BRIEF as TB_303 } from '@/scripts/app/sounds/tb-303/brief';
 import { BRIEF as TD_3 } from '@/scripts/app/sounds/td-3/brief';
@@ -35,6 +36,7 @@ const BRIEFS: Record<string, Brief> = {
   'jupiter-8': JUPITER_8,
   'minimoog-model-d': MINIMOOG,
   'd-mini': D_MINI,
+  'poly-d': POLY_D,
 };
 const [written] = writeSounds(modelD, SOUNDS.slice(0, 1));
 type Notes = Played['sound']['phrase']['steps'];
@@ -208,6 +210,52 @@ describe('the briefs', () => {
     expect(uses(D_MINI, 'Random steps', rand)).toBe(false);
     expect(uses(D_MINI, 'Random steps', { ...rand, 'mod.toFilter': true })).toBe(true);
     expect(uses(D_MINI, 'Random steps', { 'lfo.shape': 'rand', 'mod.toFilter': true })).toBe(false);
+  });
+
+  it('do not count a Poly D oscillator that is switched off as another tone', () => {
+    const name = 'A different oscillator for every note';
+    const osc = (n: number, wave: string, on: boolean) => ({
+      [`osc${n}.wave`]: wave,
+      [`osc${n}.range`]: '8',
+      [`mix.osc${n}`]: 6,
+      [`mix.osc${n}On`]: on,
+    });
+    const poly = { 'voice.mode': 'poly', ...osc(1, 'saw', true) };
+    expect(uses(POLY_D, name, { ...poly, ...osc(2, 'tri', true) })).toBe(true);
+    expect(uses(POLY_D, name, { ...poly, ...osc(2, 'tri', false) })).toBe(false);
+    expect(uses(POLY_D, name, { ...poly, ...osc(2, 'saw', true) })).toBe(false);
+    const four = { ...poly, ...osc(4, 'tri', true) };
+    expect(uses(POLY_D, name, { ...four, 'osc4.kbd': true })).toBe(true);
+    expect(uses(POLY_D, name, { ...four, 'osc4.kbd': false })).toBe(false);
+  });
+
+  it('do not take the Poly D’s oscillator 4 for a modulator until the wheel is moved', () => {
+    const { used } = POLY_D.abilities.find((a) => a.name === 'Oscillator 4 as a modulator')!;
+    const values = { 'mod.srcA': 'osc4', 'mod.mix': 0, 'mod.toFilter': true };
+    expect(used(played({ values }))).toBe(false);
+    expect(used(played({ values, pattern: { ...riff, lanes: ['@wheel'] } }))).toBe(true);
+  });
+
+  it('count the Poly D’s modes, distortion, high-pass and arpeggiator only where they are on', () => {
+    const { steps } = written.phrase;
+    const chord = (size: number): Notes =>
+      [48, 52, 55, 59].slice(0, size).map((midi) => [0, midi, 1, 0.8]);
+    const used = (name: string, over: Partial<Played>, notes: Notes = steps) =>
+      POLY_D.abilities.find((a) => a.name === name)!.used(played(over, notes));
+    const four = 'Four notes through one filter';
+    expect(used(four, { values: { 'voice.mode': 'poly' } }, chord(4))).toBe(true);
+    expect(used(four, { values: { 'voice.mode': 'poly' } }, chord(3))).toBe(false);
+    expect(used(four, { values: { 'voice.mode': 'uni' } }, chord(4))).toBe(false);
+    const arp = { values: { 'voice.mode': 'poly' }, arpeggiating: true };
+    expect(used(four, arp, chord(4))).toBe(false);
+    expect(used('Unison that splits', { values: { 'voice.mode': 'uni' } })).toBe(true);
+    expect(used('Unison that splits', { values: { 'voice.mode': 'mono' } })).toBe(false);
+    expect(used('The arpeggiator', { arpeggiating: true })).toBe(true);
+    expect(used('The arpeggiator', {})).toBe(false);
+    expect(used('Its own distortion', { values: { 'fx.distOn': true } })).toBe(true);
+    expect(used('Its own distortion', { values: { 'fx.distOn': false } })).toBe(false);
+    expect(used('The high-pass ladder', { values: { 'filter.mode': 'hp' } })).toBe(true);
+    expect(used('The high-pass ladder', { values: { 'filter.mode': 'lp' } })).toBe(false);
   });
 
   it('are all tested here', () => {

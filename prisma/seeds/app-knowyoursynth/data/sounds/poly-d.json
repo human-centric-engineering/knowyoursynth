@@ -6,7 +6,7 @@
       "id": "pd-poly-brass",
       "name": "Four-Note Brass",
       "ref": "Four sawtooths opening and closing as one block: the bright brass stab of early-1980s synth-pop",
-      "artist": "Classic technique",
+      "artist": "1980s synth-pop",
       "tags": ["brass", "poly", "80s"],
       "level": 1,
       "blurb": "Bright sawtooth chords that bloom open on every stab.",
@@ -127,7 +127,7 @@
       "id": "pd-unison-bass",
       "name": "Four-Saw Unison Bass",
       "ref": "Four detuned sawtooths piled on one note, as wide and heavy as a 1990s rave bass",
-      "artist": "Classic technique",
+      "artist": "1990s rave",
       "tags": ["bass", "unison", "90s"],
       "level": 1,
       "blurb": "Four detuned sawtooths on one note: a wide, heavy bass.",
@@ -243,7 +243,7 @@
       "id": "pd-chorus-pad",
       "name": "Chorus Pad",
       "ref": "Soft, slow sawtooth chords made wide and moving by chorus, as on 1980s Juno string pads",
-      "artist": "Classic technique",
+      "artist": "1980s string synths",
       "tags": ["pad", "poly", "80s"],
       "level": 1,
       "blurb": "Slow, soft chords spread wide by the chorus.",
@@ -252,14 +252,17 @@
         "bpm": 70,
         "loop": true,
         "steps": [
-          [0, 57, 3.8],
-          [0, 60, 3.8],
-          [0, 64, 3.8],
-          [0, 67, 3.8],
-          [4, 53, 3.8],
-          [4, 57, 3.8],
-          [4, 60, 3.8],
-          [4, 64, 3.8]
+          [0, 57, 3.9, 0.8],
+          [0.5, 64, 3.4, 0.8],
+          [1, 60, 2.9, 0.8],
+          [1.5, 67, 0.9, 0.8],
+          [2.5, 71, 0.4, 0.8],
+          [3, 69, 0.9, 0.8],
+          [4, 53, 3.9, 0.8],
+          [4.5, 60, 3.4, 0.8],
+          [5, 57, 2.9, 0.8],
+          [5.5, 64, 0.9, 0.8],
+          [6.5, 67, 1.4, 0.8]
         ]
       },
       "steps": [
@@ -354,13 +357,19 @@
           "try": "Raise to 1.5",
           "hear": "A brighter, string-like pad."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "pd-dist-lead",
       "name": "Fuzz Lead",
       "ref": "A singing, gliding mono lead driven through fuzz, the kind 1970s prog keyboard players soloed with",
-      "artist": "Classic technique",
+      "artist": "1970s prog rock",
       "tags": ["lead", "prog", "distortion"],
       "level": 2,
       "blurb": "A singing mono lead with glide, driven through the distortion.",
@@ -475,7 +484,7 @@
       "id": "pd-arp-chords",
       "name": "Arpeggio Chords",
       "ref": "Hold a chord and it comes back as a bright, bouncing arpeggio, a mainstay of 1980s synth-pop",
-      "artist": "Classic technique",
+      "artist": "1980s synth-pop",
       "tags": ["seq", "arp", "80s"],
       "level": 2,
       "blurb": "Hold a chord and the arpeggiator plays it as a bright, bouncing line.",
@@ -543,10 +552,10 @@
         {
           "title": "Start the arpeggiator",
           "module": "util",
-          "why": "The arpeggiator plays the keys you hold one after another, as sixteenth notes at the TEMPO rate. Hold a chord and it becomes a bouncing line.\n- ARP (arpeggiator on) lit: starts it. Switch it off to hear the chords themselves (as a single note in MONO).\n- TEMPO/GATE LENGTH 5.2 · 102 BPM: the speed of the line, in sixteenth notes.\n- STEP (arpeggio order) UP/DOWN: climbs through the held notes and back down. Each press of STEP moves to the next of the eight orders, shown on the LOCATION lamps.\n- Listen for: hold a three- or four-note chord. The notes run up and down. Change the chord and the line follows.",
+          "why": "The arpeggiator plays the keys you hold one after another, as sixteenth notes at the TEMPO rate. Hold a chord and it becomes a bouncing line.\n- ARP (arpeggiator on) lit: starts it. Switch it off to hear the chords themselves (as a single note in MONO).\n- TEMPO/GATE LENGTH 5.65 · 110 BPM: the speed of the line, in sixteenth notes.\n- STEP (arpeggio order) UP/DOWN: climbs through the held notes and back down. Each press of STEP moves to the next of the eight orders, shown on the LOCATION lamps.\n- Listen for: hold a three- or four-note chord. The notes run up and down. Change the chord and the line follows.",
           "set": {
             "arp.on": true,
-            "arp.tempo": 5.2,
+            "arp.tempo": 5.65,
             "arp.order": "updown"
           }
         },
@@ -588,7 +597,7 @@
       "id": "pd-fifth-stab",
       "name": "One-Finger Chord Stab",
       "ref": "Short, hollow minor chords from single keys, the stab early Detroit techno was built on",
-      "artist": "Classic technique",
+      "artist": "Detroit techno",
       "tags": ["keys", "techno", "stab"],
       "level": 2,
       "blurb": "A whole minor chord from one key, with a short, hollow stab.",
@@ -702,8 +711,8 @@
     {
       "id": "pd-round-robin",
       "name": "Rotating Oscillators",
-      "ref": "The POLY mode’s oscillator rotation, used as an effect",
-      "artist": "Classic technique",
+      "ref": "A plain line that changes voice on every note, as each key takes the next of four different oscillators",
+      "artist": "Experimental electronics",
       "tags": ["seq", "poly", "experimental"],
       "level": 3,
       "blurb": "Each new note lands on the next oscillator, so a plain line changes colour note by note.",
@@ -805,13 +814,24 @@
           "try": "Switch to UNI",
           "hear": "All four oscillators play every note: one thick, fixed timbre."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.349,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "pd-noise-surf",
       "name": "Pink Noise Surf",
       "ref": "Pink noise swelling and ebbing like surf, a stock atmosphere of 1970s film and TV",
-      "artist": "Classic technique",
+      "artist": "1970s film and TV",
       "tags": ["fx", "noise", "ambient"],
       "level": 1,
       "blurb": "No oscillators at all: filtered pink noise that swells like waves.",
@@ -1159,7 +1179,7 @@
       "id": "pd-string-pad",
       "name": "Slow String Chords",
       "ref": "Plain sawtooth chords turned into a slow, soft ensemble, the way late-1970s string machines did it",
-      "artist": "Classic technique",
+      "artist": "1970s string machines",
       "tags": ["strings", "pad", "70s"],
       "level": 2,
       "blurb": "Soft, slow chords with the chorus turning them into an ensemble.",
@@ -1168,14 +1188,16 @@
         "bpm": 66,
         "loop": true,
         "steps": [
-          [0, 55, 3.8],
-          [0, 59, 3.8],
-          [0, 62, 3.8],
-          [0, 67, 3.8],
-          [4, 52, 3.8],
-          [4, 55, 3.8],
-          [4, 60, 3.8],
-          [4, 64, 3.8]
+          [0, 55, 1.9, 0.8],
+          [0, 59, 3.9, 0.8],
+          [0, 62, 3.9, 0.8],
+          [0, 67, 3.9, 0.8],
+          [2, 54, 1.9, 0.8],
+          [4, 52, 1.9, 0.8],
+          [4, 60, 3.9, 0.8],
+          [4, 64, 3.9, 0.8],
+          [4, 67, 3.9, 0.8],
+          [6, 50, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -1264,7 +1286,7 @@
       "id": "pd-organ-keys",
       "name": "Combo Organ",
       "ref": "Hollow square-wave chords that start and stop dead, a synth take on the 1960s combo organ",
-      "artist": "Classic technique",
+      "artist": "1960s combo organ",
       "tags": ["keys", "organ", "60s"],
       "level": 2,
       "blurb": "Hollow square-wave chords that start and stop like an organ.",
@@ -1375,7 +1397,7 @@
       "id": "pd-poly-pluck",
       "name": "Plucked Chords",
       "ref": "Bright chords plucked and left to ring out, a staple of 1980s synth-pop",
-      "artist": "Classic technique",
+      "artist": "1980s synth-pop",
       "tags": ["pluck", "poly", "80s"],
       "level": 1,
       "blurb": "Short, bright chord plucks that ring out and fade.",
@@ -1485,7 +1507,7 @@
       "id": "pd-acid-bass",
       "name": "Driven Acid Line",
       "ref": "A lone sawtooth with high emphasis, slides and grit: a squelching late-1980s acid house line",
-      "artist": "Classic technique",
+      "artist": "Acid house",
       "tags": ["bass", "acid", "resonant"],
       "level": 2,
       "blurb": "One sawtooth, high emphasis, glide and the distortion switched in.",
@@ -1587,7 +1609,7 @@
       "id": "pd-sub-bass",
       "name": "Clean Sub Bass",
       "ref": "An almost pure low tone to feel rather than hear, the sub bass under modern pop and hip-hop",
-      "artist": "Classic technique",
+      "artist": "Modern pop and hip-hop",
       "tags": ["bass", "sub", "modern"],
       "level": 1,
       "blurb": "An almost pure low tone, felt as much as heard.",
@@ -1672,7 +1694,7 @@
       "id": "pd-rave-stab",
       "name": "Unison Rave Stab",
       "ref": "Detuned, chorused and driven chord hits, made for an early-1990s rave",
-      "artist": "Classic technique",
+      "artist": "1990s rave",
       "tags": ["lead", "rave", "90s"],
       "level": 2,
       "blurb": "Four detuned oscillators on each note, chorused and driven.",
@@ -1774,8 +1796,8 @@
     {
       "id": "pd-reed-lead",
       "name": "Thin Reed Lead",
-      "ref": "The high-pass filter mode used for a lead",
-      "artist": "Classic technique",
+      "ref": "A thin, nasal line with its low end taken out, like a small reed pipe",
+      "artist": "Electronic reeds",
       "tags": ["lead", "high-pass", "reedy"],
       "level": 2,
       "blurb": "A nasal lead with the bass taken away by the high-pass filter.",
@@ -1856,7 +1878,7 @@
       "id": "pd-noise-snare",
       "name": "Noise Snare",
       "ref": "Filtered white noise snapping over a short tone, the snare early drum machines made",
-      "artist": "Classic technique",
+      "artist": "Early drum machines",
       "tags": ["perc", "noise", "drums"],
       "level": 1,
       "blurb": "A short burst of filtered white noise with a tone under it.",
@@ -1934,8 +1956,8 @@
     {
       "id": "pd-feedback-growl",
       "name": "Feedback Growl",
-      "ref": "The Minimoog feedback trick",
-      "artist": "Classic technique",
+      "ref": "A bass fed back into its own mixer until it growls, a trick Minimoog players did with one cable",
+      "artist": "1970s funk and prog",
       "tags": ["bass", "feedback", "distortion"],
       "level": 3,
       "blurb": "A thick, overdriven bass made by feeding the output back into the mixer.",
@@ -2029,7 +2051,7 @@
       "id": "pd-arp-bass",
       "name": "Latched Arpeggio Bass",
       "ref": "One held chord running as a two-octave bass line, the bouncing octave pulse of Italo disco",
-      "artist": "Classic technique",
+      "artist": "Italo disco",
       "tags": ["seq", "bass", "disco"],
       "level": 2,
       "blurb": "Hold one chord and the arpeggiator runs a two-octave bass line on its own.",
@@ -2084,12 +2106,12 @@
         {
           "title": "Arpeggiator, two octaves up, latched",
           "module": "util",
-          "why": "The arpeggiator plays the keys you hold one after another, as sixteenth notes at the TEMPO rate. UP 2 OCT climbs the held notes, then repeats them an octave higher: the Italo-disco octave bass.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP 2 OCT: two held notes become a four-step line. The LOCATION lamps show the chosen order.\n- HOLD (arpeggiator latch) lit: keeps the line going after you let go. A new chord replaces the old one.\n- TEMPO/GATE LENGTH 5 · 98 BPM: the speed of the line.\n- Listen for: hold one low note, let go and the octave line keeps running. Add a second note to hear it become four steps.",
+          "why": "The arpeggiator plays the keys you hold one after another, as sixteenth notes at the TEMPO rate. UP 2 OCT climbs the held notes, then repeats them an octave higher: the Italo-disco octave bass.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP 2 OCT: two held notes become a four-step line. The LOCATION lamps show the chosen order.\n- HOLD (arpeggiator latch) lit: keeps the line going after you let go. A new chord replaces the old one.\n- TEMPO/GATE LENGTH 6.04 · 118 BPM: the speed of the line.\n- Listen for: hold one low note, let go and the octave line keeps running. Add a second note to hear it become four steps.",
           "set": {
             "arp.on": true,
             "arp.order": "up2",
             "arp.hold": true,
-            "arp.tempo": 5
+            "arp.tempo": 6.04
           }
         }
       ],
@@ -2114,7 +2136,7 @@
       "id": "pd-glass-keys",
       "name": "Glass Keys",
       "ref": "Bright chords that ring and fade like struck glass, a 1980s digital-keys sound",
-      "artist": "Classic technique",
+      "artist": "1980s digital keys",
       "tags": ["keys", "bell", "80s"],
       "level": 2,
       "blurb": "Bright, glassy chords that ring and fade like struck glass.",
@@ -2218,8 +2240,8 @@
     {
       "id": "pd-drone-chords",
       "name": "Chords over a Drone",
-      "ref": "OSC 4 CONTROL off: a fixed drone under three-note chords",
-      "artist": "Poly D technique",
+      "ref": "Three-note chords moving over one low note that never changes, like a harmonium over its drone",
+      "artist": "Drone music",
       "tags": ["pad", "drone", "poly"],
       "level": 3,
       "blurb": "Oscillator 4 holds one low note while the other three play your chords above it.",
@@ -2228,15 +2250,19 @@
         "bpm": 72,
         "loop": true,
         "steps": [
-          [0, 62, 1.9],
-          [0, 65, 1.9],
-          [0, 69, 1.9],
-          [2, 60, 1.9],
-          [2, 64, 1.9],
-          [2, 67, 1.9],
-          [4, 62, 3.8],
-          [4, 67, 3.8],
-          [4, 70, 3.8]
+          [0, 62, 1.9, 0.8],
+          [0, 65, 1.9, 0.8],
+          [0, 69, 0.9, 0.8],
+          [1, 72, 0.9, 0.8],
+          [2, 60, 1.9, 0.8],
+          [2, 64, 1.9, 0.8],
+          [2, 67, 1.4, 0.8],
+          [3.5, 69, 0.4, 0.8],
+          [4, 62, 3.9, 0.8],
+          [4, 67, 3.9, 0.8],
+          [4, 70, 1.9, 0.8],
+          [6, 69, 0.9, 0.8],
+          [7, 65, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -2323,8 +2349,8 @@
     {
       "id": "pd-hanging-chords",
       "name": "Hanging Chords",
-      "ref": "AUTO DAMP off: let-go notes ring on",
-      "artist": "Poly D technique",
+      "ref": "Chords that hang in the air after the fingers lift, until the next note clears them",
+      "artist": "Ambient keys",
       "tags": ["keys", "poly", "paraphonic"],
       "level": 2,
       "blurb": "Lift fingers one at a time and the chord stays whole until the next new note.",
@@ -2333,14 +2359,18 @@
         "bpm": 84,
         "loop": true,
         "steps": [
-          [0, 60, 0.5],
-          [0, 64, 0.5],
-          [0, 67, 0.5],
-          [0, 48, 1.9],
-          [2, 62, 0.5],
-          [2, 65, 0.5],
-          [2, 69, 0.5],
-          [2, 50, 1.9]
+          [0, 48, 3.9, 0.8],
+          [0, 60, 0.5, 0.8],
+          [0, 64, 0.5, 0.8],
+          [0, 67, 0.5, 0.8],
+          [2, 71, 0.9, 0.8],
+          [3, 67, 0.9, 0.8],
+          [4, 50, 3.9, 0.8],
+          [4, 62, 0.5, 0.8],
+          [4, 65, 0.5, 0.8],
+          [4, 69, 0.5, 0.8],
+          [6, 72, 0.9, 0.8],
+          [7, 69, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -2420,13 +2450,24 @@
           "try": "Lower to 3",
           "hear": "The held chord fades away underneath the bass."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "pd-uni-duo-lead",
       "name": "Unison Duo Lead",
-      "ref": "UNI with two keys: two detuned oscillators each",
-      "artist": "Poly D technique",
+      "ref": "A huge one-note lead that splits into two thinner voices when a second key goes down",
+      "artist": "Twin leads",
       "tags": ["lead", "unison", "paraphonic"],
       "level": 2,
       "blurb": "Play in thirds and sixths: each of the two notes gets its own detuned pair.",
@@ -2519,13 +2560,24 @@
           "try": "Switch the distortion on with DIST at 5",
           "hear": "The two notes intermodulate into a gritty, organ-like chord."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.462,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-octave-voicing",
       "name": "Spread Octave Chords",
-      "ref": "POLY with two oscillators an octave down",
-      "artist": "Poly D technique",
+      "ref": "Close chords thrown wide, with every other note an octave lower than it is played",
+      "artist": "Film score chords",
       "tags": ["pad", "poly", "voicing"],
       "level": 3,
       "blurb": "Every other note of a chord drops an octave, so close chords play as wide voicings.",
@@ -2534,14 +2586,26 @@
         "bpm": 70,
         "loop": true,
         "steps": [
-          [0, 60, 1.9],
-          [0, 64, 1.9],
-          [0, 67, 1.9],
-          [0, 71, 1.9],
-          [2, 62, 1.9],
-          [2, 65, 1.9],
-          [2, 69, 1.9],
-          [2, 72, 1.9]
+          [0, 60, 1.4, 0.8],
+          [0, 64, 1.4, 0.8],
+          [0, 67, 1.4, 0.8],
+          [0, 71, 1.4, 0.8],
+          [1.5, 62, 2.4, 0.8],
+          [1.5, 65, 2.4, 0.8],
+          [1.5, 69, 2.4, 0.8],
+          [1.5, 72, 2.4, 0.8],
+          [4, 64, 1.4, 0.8],
+          [4, 67, 1.4, 0.8],
+          [4, 71, 1.4, 0.8],
+          [4, 74, 1.4, 0.8],
+          [5.5, 65, 1.4, 0.8],
+          [5.5, 69, 1.4, 0.8],
+          [5.5, 72, 1.4, 0.8],
+          [5.5, 76, 1.4, 0.8],
+          [7, 62, 0.9, 0.8],
+          [7, 65, 0.9, 0.8],
+          [7, 69, 0.9, 0.8],
+          [7, 72, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -2619,8 +2683,8 @@
     {
       "id": "pd-rotating-arp",
       "name": "Rotating Arpeggio",
-      "ref": "The arpeggiator in POLY, stepping round four different oscillators",
-      "artist": "Poly D technique",
+      "ref": "A three-note arpeggio stepping round four different oscillators, so its colours take twelve steps to come round",
+      "artist": "Experimental electronics",
       "tags": ["seq", "arp", "experimental"],
       "level": 3,
       "blurb": "Each arpeggio step lands on the next oscillator, so the line cycles through four colours.",
@@ -2685,12 +2749,12 @@
         {
           "title": "Arpeggiator up, latched",
           "module": "util",
-          "why": "The arpeggiator plays the keys you hold one after another, as sixteenth notes at the TEMPO rate. Against the oscillator rotation, a three-note chord over four oscillators takes twelve steps to repeat its colours.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP: climbs through the held notes and starts again. Try RANDOM and the colours and notes shuffle independently.\n- HOLD (arpeggiator latch) lit: the line keeps going after you let go.\n- TEMPO/GATE LENGTH 5.3 · 103 BPM: the speed of the line.\n- Listen for: hold a three-note chord and let go. The notes repeat every three steps, but the colours every twelve.",
+          "why": "The arpeggiator plays the keys you hold one after another, as sixteenth notes at the TEMPO rate. Against the oscillator rotation, a three-note chord over four oscillators takes twelve steps to repeat its colours.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP: climbs through the held notes and starts again. Try RANDOM and the colours and notes shuffle independently.\n- HOLD (arpeggiator latch) lit: the line keeps going after you let go.\n- TEMPO/GATE LENGTH 5.75 · 112 BPM: the speed of the line.\n- Listen for: hold a three-note chord and let go. The notes repeat every three steps, but the colours every twelve.",
           "set": {
             "arp.on": true,
             "arp.order": "up",
             "arp.hold": true,
-            "arp.tempo": 5.3
+            "arp.tempo": 5.75
           }
         },
         {
@@ -2718,13 +2782,24 @@
           "try": "Switch Oscillator 2 off",
           "hear": "Every fourth step is silent, so the line gets a moving gap."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.38,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-sparkle-arp",
       "name": "Chorus Sparkle Arp",
-      "ref": "The arpeggiator in two octaves with both chorus buttons",
-      "artist": "Poly D technique",
+      "ref": "A high, glassy arpeggio over two octaves, shimmering at the edges",
+      "artist": "Ambient electronics",
       "tags": ["seq", "arp", "ambient"],
       "level": 2,
       "blurb": "A high, glassy two-octave arpeggio with the fast chorus shimmer.",
@@ -2784,11 +2859,11 @@
         {
           "title": "Two-octave arpeggio",
           "module": "util",
-          "why": "The arpeggiator plays the keys you hold one after another, as sixteenth notes at the TEMPO rate. UP/DOWN 2 OCT runs the chord up over two octaves and back down.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP/DOWN 2 OCT: the held notes, then the same an octave higher, and back. The LOCATION lamps show the order.\n- TEMPO/GATE LENGTH 5.6 · 109 BPM: a lively speed.\n- Listen for: hold a chord and it sweeps up and down two octaves.",
+          "why": "The arpeggiator plays the keys you hold one after another, as sixteenth notes at the TEMPO rate. UP/DOWN 2 OCT runs the chord up over two octaves and back down.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP/DOWN 2 OCT: the held notes, then the same an octave higher, and back. The LOCATION lamps show the order.\n- TEMPO/GATE LENGTH 5.1 · 100 BPM: a lively speed.\n- Listen for: hold a chord and it sweeps up and down two octaves.",
           "set": {
             "arp.on": true,
             "arp.order": "updown2",
-            "arp.tempo": 5.6
+            "arp.tempo": 5.1
           }
         },
         {
@@ -2822,8 +2897,8 @@
     {
       "id": "pd-dist-chords",
       "name": "Distorted Chords",
-      "ref": "Paraphonic chords through the distortion",
-      "artist": "Poly D technique",
+      "ref": "Chords ground together in one distortion, so their notes growl against each other",
+      "artist": "Industrial rock",
       "tags": ["keys", "distortion", "poly"],
       "level": 2,
       "blurb": "Chords driven hard, so the notes grind against each other.",
@@ -2918,13 +2993,19 @@
           "try": "Switch the chorus on with II",
           "hear": "A wide, swirling wall of distorted chords."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-airy-hp-chords",
       "name": "Airy High-Pass Chords",
-      "ref": "Paraphonic chords through the high-pass filter",
-      "artist": "Poly D technique",
+      "ref": "Thin chords that are mostly air, with the bottom taken out of every note",
+      "artist": "Ambient electronics",
       "tags": ["pad", "high-pass", "poly"],
       "level": 2,
       "blurb": "Thin, breathy chords with the bass taken away and a little noise added.",
@@ -2933,14 +3014,15 @@
         "bpm": 68,
         "loop": true,
         "steps": [
-          [0, 64, 3.8],
-          [0, 67, 3.8],
-          [0, 71, 3.8],
-          [0, 74, 3.8],
-          [4, 62, 3.8],
-          [4, 65, 3.8],
-          [4, 69, 3.8],
-          [4, 72, 3.8]
+          [0, 64, 3.9, 0.8],
+          [0.5, 67, 3.4, 0.8],
+          [1, 71, 2.9, 0.8],
+          [1.5, 74, 2.4, 0.8],
+          [4, 62, 3.9, 0.8],
+          [4.5, 65, 3.4, 0.8],
+          [5, 69, 2.9, 0.8],
+          [5.5, 72, 1.4, 0.8],
+          [7, 76, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -3017,13 +3099,24 @@
           "try": "Raise to 7",
           "hear": "More wind than chord."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.644,
+          "feedback": 0.35,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "pd-osc4-wobble",
       "name": "Oscillator 4 Wobble Bass",
-      "ref": "OSC 4 as a second LFO, brought in with the mod wheel",
-      "artist": "Minimoog technique",
+      "ref": "A bass that starts to wobble as the mod wheel comes up, from an oscillator slowed until it is an LFO",
+      "artist": "1970s funk and prog",
       "tags": ["bass", "modulation", "wheel"],
       "level": 3,
       "blurb": "Three oscillators play the bass while Oscillator 4, slowed to LO, wobbles the filter under the mod wheel.",
@@ -3116,13 +3209,23 @@
           "try": "Set Oscillator 4 to 32’",
           "hear": "Now it modulates at audio rate: a rough, clangy growl on the filter."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.547
+        },
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "pd-feedback-chords",
       "name": "Feedback Chord Grit",
-      "ref": "The EXT IN feedback loop under paraphonic chords",
-      "artist": "Poly D technique",
+      "ref": "Heavy open chords thickened by feeding the synth back into itself",
+      "artist": "Industrial rock",
       "tags": ["keys", "feedback", "poly"],
       "level": 3,
       "blurb": "Chords that thicken and saturate as the output is fed back into the mixer.",
@@ -3131,12 +3234,24 @@
         "bpm": 80,
         "loop": true,
         "steps": [
-          [0, 50, 1.9],
-          [0, 57, 1.9],
-          [0, 62, 1.9],
-          [2, 48, 1.9],
-          [2, 55, 1.9],
-          [2, 60, 1.9]
+          [0, 50, 1.4, 0.8],
+          [0, 57, 1.4, 0.8],
+          [0, 62, 1.4, 0.8],
+          [1.5, 48, 0.4, 0.8],
+          [1.5, 55, 0.4, 0.8],
+          [1.5, 60, 0.4, 0.8],
+          [2, 50, 1.9, 0.8],
+          [2, 57, 1.9, 0.8],
+          [2, 62, 1.9, 0.8],
+          [4, 53, 1.4, 0.8],
+          [4, 60, 1.4, 0.8],
+          [4, 65, 1.4, 0.8],
+          [5.5, 55, 0.4, 0.8],
+          [5.5, 62, 0.4, 0.8],
+          [5.5, 67, 0.4, 0.8],
+          [6, 48, 1.9, 0.8],
+          [6, 55, 1.9, 0.8],
+          [6, 60, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -4296,11 +4411,11 @@
         {
           "title": "The arpeggiator",
           "module": "mode",
-          "why": "The arpeggiator plays the held keys one after another, as sixteenth notes.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP: from the bottom up.\n- TEMPO/GATE LENGTH 6.2 · 121 BPM: about the groove’s speed.\n- MODE MONO: every oscillator on each step.\n- Listen for: a steady stream of notes.",
+          "why": "The arpeggiator plays the held keys one after another, as sixteenth notes.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP: from the bottom up.\n- TEMPO/GATE LENGTH 6.13 · 120 BPM: about the groove’s speed.\n- MODE MONO: every oscillator on each step.\n- Listen for: a steady stream of notes.",
           "set": {
             "arp.on": true,
             "arp.order": "up",
-            "arp.tempo": 6.2,
+            "arp.tempo": 6.13,
             "voice.mode": "mono"
           }
         },
@@ -4519,22 +4634,34 @@
         "bpm": 112,
         "loop": true,
         "steps": [
-          [0, 57, 3.8],
-          [0, 61, 3.8],
-          [0, 64, 3.8],
-          [0, 69, 3.8],
-          [4, 54, 3.8],
-          [4, 57, 3.8],
-          [4, 61, 3.8],
-          [4, 66, 3.8],
-          [8, 50, 3.8],
-          [8, 54, 3.8],
-          [8, 57, 3.8],
-          [8, 62, 3.8],
-          [12, 52, 3.8],
-          [12, 56, 3.8],
-          [12, 59, 3.8],
-          [12, 64, 3.8]
+          [0, 57, 3.9, 0.8],
+          [0, 61, 3.9, 0.8],
+          [0, 64, 3.9, 0.8],
+          [0, 69, 0.9, 0.8],
+          [1, 73, 0.9, 0.8],
+          [2, 71, 0.4, 0.8],
+          [2.5, 69, 0.4, 0.8],
+          [3, 73, 0.9, 0.8],
+          [4, 54, 3.9, 0.8],
+          [4, 57, 3.9, 0.8],
+          [4, 61, 3.9, 0.8],
+          [4, 69, 1.4, 0.8],
+          [5.5, 66, 0.4, 0.8],
+          [6, 73, 1.9, 0.8],
+          [8, 50, 3.9, 0.8],
+          [8, 54, 3.9, 0.8],
+          [8, 57, 3.9, 0.8],
+          [8, 62, 0.9, 0.8],
+          [9, 66, 0.9, 0.8],
+          [10, 64, 0.4, 0.8],
+          [10.5, 62, 0.4, 0.8],
+          [11, 69, 0.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 56, 3.9, 0.8],
+          [12, 59, 3.9, 0.8],
+          [12, 71, 1.4, 0.8],
+          [13.5, 68, 0.4, 0.8],
+          [14, 64, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -4705,11 +4832,11 @@
         {
           "title": "Wander",
           "module": "mode",
-          "why": "The arpeggiator in RANDOM order, slowly.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) RANDOM: the next note by chance.\n- TEMPO/GATE LENGTH 2.8 · 66 BPM: slow.\n- Listen for: a line that wanders through the chord.",
+          "why": "The arpeggiator in RANDOM order, slowly.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) RANDOM: the next note by chance.\n- TEMPO/GATE LENGTH 3.3 · 72 BPM: slow.\n- Listen for: a line that wanders through the chord.",
           "set": {
             "arp.on": true,
             "arp.order": "random",
-            "arp.tempo": 2.8
+            "arp.tempo": 3.3
           }
         },
         {
@@ -4789,11 +4916,11 @@
         {
           "title": "Rock up and down",
           "module": "mode",
-          "why": "The arpeggiator in UP/DOWN.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP/DOWN: up through the chord and back.\n- TEMPO/GATE LENGTH 5.8 · 113 BPM: a disco pace.\n- Listen for: a rocking stream of notes.",
+          "why": "The arpeggiator in UP/DOWN.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP/DOWN: up through the chord and back.\n- TEMPO/GATE LENGTH 5.75 · 112 BPM: a disco pace.\n- Listen for: a rocking stream of notes.",
           "set": {
             "arp.on": true,
             "arp.order": "updown",
-            "arp.tempo": 5.8
+            "arp.tempo": 5.75
           }
         },
         {
@@ -4829,7 +4956,22 @@
           "try": "Move between 2 and 6.5",
           "hear": "From a soft bubble to a squelchy one."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "pd-number-one-arp",
@@ -4867,11 +5009,11 @@
         {
           "title": "Climb",
           "module": "mode",
-          "why": "The arpeggiator climbs two octaves.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP 2 OCT: the chord, then the same an octave up, then round again.\n- TEMPO/GATE LENGTH 6.6 · 131 BPM: fast.\n- Listen for: a climbing stream.",
+          "why": "The arpeggiator climbs two octaves.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP 2 OCT: the chord, then the same an octave up, then round again.\n- TEMPO/GATE LENGTH 6.5 · 128 BPM: fast.\n- Listen for: a climbing stream.",
           "set": {
             "arp.on": true,
             "arp.order": "up2",
-            "arp.tempo": 6.6
+            "arp.tempo": 6.5
           }
         },
         {
@@ -4941,11 +5083,11 @@
         {
           "title": "In the order played",
           "module": "mode",
-          "why": "The arpeggiator in AS PLAYED order.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) AS PLAYED: the notes in the order they went down.\n- TEMPO/GATE LENGTH 5.4 · 105 BPM: a steady pulse.\n- MODE MONO: every oscillator on each step.\n- Listen for: a falling pulse, because each chord was pressed from the top.",
+          "why": "The arpeggiator in AS PLAYED order.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) AS PLAYED: the notes in the order they went down.\n- TEMPO/GATE LENGTH 6.13 · 120 BPM: a steady pulse.\n- MODE MONO: every oscillator on each step.\n- Listen for: a falling pulse, because each chord was pressed from the top.",
           "set": {
             "arp.on": true,
             "arp.order": "played",
-            "arp.tempo": 5.4,
+            "arp.tempo": 6.13,
             "voice.mode": "mono"
           }
         },
@@ -5035,11 +5177,11 @@
         {
           "title": "Pour down",
           "module": "mode",
-          "why": "The arpeggiator falls two octaves.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) DOWN 2 OCT: from the top down, two octaves.\n- TEMPO/GATE LENGTH 5 · 98 BPM: a relaxed pace.\n- Listen for: a pouring, falling line.",
+          "why": "The arpeggiator falls two octaves.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) DOWN 2 OCT: from the top down, two octaves.\n- TEMPO/GATE LENGTH 5.1 · 100 BPM: a relaxed pace.\n- Listen for: a pouring, falling line.",
           "set": {
             "arp.on": true,
             "arp.order": "down2",
-            "arp.tempo": 5
+            "arp.tempo": 5.1
           }
         },
         {
@@ -5254,22 +5396,38 @@
         "bpm": 80,
         "loop": true,
         "steps": [
-          [0, 50, 3.8],
-          [0, 54, 3.8],
-          [0, 57, 3.8],
-          [0, 61, 3.8],
-          [4, 49, 3.8],
-          [4, 52, 3.8],
-          [4, 56, 3.8],
-          [4, 59, 3.8],
-          [8, 47, 3.8],
-          [8, 50, 3.8],
-          [8, 54, 3.8],
-          [8, 57, 3.8],
-          [12, 45, 3.8],
-          [12, 49, 3.8],
-          [12, 52, 3.8],
-          [12, 56, 3.8]
+          [0, 50, 1.4, 0.8],
+          [0, 54, 1.4, 0.8],
+          [0, 57, 1.4, 0.8],
+          [0, 61, 1.4, 0.8],
+          [1.5, 50, 2.4, 0.8],
+          [1.5, 54, 2.4, 0.8],
+          [1.5, 57, 2.4, 0.8],
+          [1.5, 61, 2.4, 0.8],
+          [4, 49, 1.4, 0.8],
+          [4, 52, 1.4, 0.8],
+          [4, 56, 1.4, 0.8],
+          [4, 59, 1.4, 0.8],
+          [5.5, 49, 2.4, 0.8],
+          [5.5, 52, 2.4, 0.8],
+          [5.5, 56, 2.4, 0.8],
+          [5.5, 59, 2.4, 0.8],
+          [8, 47, 1.4, 0.8],
+          [8, 50, 1.4, 0.8],
+          [8, 54, 1.4, 0.8],
+          [8, 57, 1.4, 0.8],
+          [9.5, 47, 2.4, 0.8],
+          [9.5, 50, 2.4, 0.8],
+          [9.5, 54, 2.4, 0.8],
+          [9.5, 57, 2.4, 0.8],
+          [12, 45, 1.4, 0.8],
+          [12, 49, 1.4, 0.8],
+          [12, 52, 1.4, 0.8],
+          [12, 56, 1.4, 0.8],
+          [13.5, 45, 2.4, 0.8],
+          [13.5, 49, 2.4, 0.8],
+          [13.5, 52, 2.4, 0.8],
+          [13.5, 56, 2.4, 0.8]
         ]
       },
       "steps": [
@@ -5507,22 +5665,30 @@
         "bpm": 90,
         "loop": true,
         "steps": [
-          [0, 50, 3.8],
-          [0, 53, 3.8],
-          [0, 57, 3.8],
-          [0, 60, 3.8],
-          [4, 48, 3.8],
-          [4, 52, 3.8],
-          [4, 55, 3.8],
-          [4, 59, 3.8],
-          [8, 46, 3.8],
-          [8, 50, 3.8],
-          [8, 53, 3.8],
-          [8, 57, 3.8],
-          [12, 45, 3.8],
-          [12, 48, 3.8],
-          [12, 52, 3.8],
-          [12, 55, 3.8]
+          [0, 38, 1.4, 0.8],
+          [0, 53, 3.9, 0.8],
+          [0, 57, 3.9, 0.8],
+          [0, 60, 3.9, 0.8],
+          [1.5, 38, 0.4, 0.8],
+          [2, 45, 1.9, 0.8],
+          [4, 36, 1.4, 0.8],
+          [4, 52, 3.9, 0.8],
+          [4, 55, 3.9, 0.8],
+          [4, 59, 3.9, 0.8],
+          [5.5, 36, 0.4, 0.8],
+          [6, 43, 1.9, 0.8],
+          [8, 34, 1.4, 0.8],
+          [8, 50, 3.9, 0.8],
+          [8, 53, 3.9, 0.8],
+          [8, 57, 3.9, 0.8],
+          [9.5, 34, 0.4, 0.8],
+          [10, 41, 1.9, 0.8],
+          [12, 33, 1.4, 0.8],
+          [12, 48, 3.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 55, 3.9, 0.8],
+          [13.5, 33, 0.4, 0.8],
+          [14, 40, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -5661,14 +5827,19 @@
         "bpm": 124,
         "loop": true,
         "steps": [
-          [0, 52, 7.8],
-          [0, 56, 7.8],
-          [0, 59, 7.8],
-          [0, 63, 7.8],
-          [8, 49, 7.8],
-          [8, 52, 7.8],
-          [8, 56, 7.8],
-          [8, 61, 7.8]
+          [0, 52, 7.9, 0.8],
+          [0, 56, 7.9, 0.8],
+          [0, 59, 7.9, 0.8],
+          [0, 63, 2.9, 0.8],
+          [3, 64, 0.9, 0.8],
+          [4, 63, 1.9, 0.8],
+          [6, 66, 1.9, 0.8],
+          [8, 49, 7.9, 0.8],
+          [8, 52, 7.9, 0.8],
+          [8, 56, 7.9, 0.8],
+          [8, 61, 2.9, 0.8],
+          [11, 63, 0.9, 0.8],
+          [12, 61, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -6658,22 +6829,26 @@
         "bpm": 104,
         "loop": true,
         "steps": [
-          [0, 57, 3.8],
-          [0, 60, 3.8],
-          [0, 64, 3.8],
-          [0, 67, 3.8],
-          [4, 55, 3.8],
-          [4, 59, 3.8],
-          [4, 62, 3.8],
-          [4, 67, 3.8],
-          [8, 53, 3.8],
-          [8, 57, 3.8],
-          [8, 60, 3.8],
-          [8, 65, 3.8],
-          [12, 52, 3.8],
-          [12, 56, 3.8],
-          [12, 59, 3.8],
-          [12, 64, 3.8]
+          [0, 57, 3.9, 0.8],
+          [0, 60, 3.9, 0.8],
+          [0, 64, 3.9, 0.8],
+          [0, 67, 2.9, 0.8],
+          [3, 69, 0.9, 0.8],
+          [4, 55, 3.9, 0.8],
+          [4, 59, 3.9, 0.8],
+          [4, 62, 3.9, 0.8],
+          [4, 67, 1.9, 0.8],
+          [6, 74, 1.9, 0.8],
+          [8, 53, 3.9, 0.8],
+          [8, 57, 3.9, 0.8],
+          [8, 60, 3.9, 0.8],
+          [8, 72, 1.9, 0.8],
+          [10, 69, 0.9, 0.8],
+          [11, 65, 0.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 56, 3.9, 0.8],
+          [12, 59, 3.9, 0.8],
+          [12, 64, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -6945,14 +7120,14 @@
         "bpm": 56,
         "loop": true,
         "steps": [
-          [0, 52, 7.8],
-          [0, 59, 7.8],
-          [0, 64, 7.8],
-          [0, 67, 7.8],
-          [8, 53, 7.8],
-          [8, 60, 7.8],
-          [8, 64, 7.8],
-          [8, 69, 7.8]
+          [0, 52, 5.9, 0.8],
+          [0, 59, 5.9, 0.8],
+          [0, 64, 5.9, 0.8],
+          [0, 67, 5.9, 0.8],
+          [8, 53, 5.9, 0.8],
+          [8, 60, 5.9, 0.8],
+          [8, 64, 5.9, 0.8],
+          [8, 69, 5.9, 0.8]
         ]
       },
       "steps": [
@@ -7024,14 +7199,17 @@
         "bpm": 60,
         "loop": true,
         "steps": [
-          [0, 48, 7.8],
-          [0, 55, 7.8],
-          [0, 60, 7.8],
-          [0, 64, 7.8],
-          [8, 45, 7.8],
-          [8, 52, 7.8],
-          [8, 57, 7.8],
-          [8, 60, 7.8]
+          [0, 48, 7.9, 0.8],
+          [0, 55, 7.9, 0.8],
+          [2, 64, 2.9, 0.8],
+          [5, 62, 0.9, 0.8],
+          [6, 60, 1.9, 0.8],
+          [8, 45, 7.9, 0.8],
+          [8, 52, 7.9, 0.8],
+          [10, 60, 1.9, 0.8],
+          [12, 59, 0.9, 0.8],
+          [13, 57, 0.9, 0.8],
+          [14, 55, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -7486,22 +7664,34 @@
         "bpm": 72,
         "loop": true,
         "steps": [
-          [0, 55, 1.9],
-          [0, 59, 1.9],
-          [0, 62, 1.9],
-          [0, 67, 1.9],
-          [2, 57, 1.9],
-          [2, 60, 1.9],
-          [2, 64, 1.9],
-          [2, 69, 1.9],
-          [4, 59, 1.9],
-          [4, 62, 1.9],
-          [4, 65, 1.9],
-          [4, 71, 1.9],
-          [6, 60, 1.9],
-          [6, 64, 1.9],
-          [6, 67, 1.9],
-          [6, 72, 1.9]
+          [0, 43, 0.9, 0.8],
+          [0, 59, 1.4, 0.8],
+          [0, 62, 1.4, 0.8],
+          [0, 67, 1.4, 0.8],
+          [1, 45, 0.9, 0.8],
+          [1.5, 60, 0.4, 0.8],
+          [1.5, 64, 0.4, 0.8],
+          [1.5, 67, 0.4, 0.8],
+          [2, 47, 0.9, 0.8],
+          [2, 59, 0.9, 0.8],
+          [2, 62, 0.9, 0.8],
+          [2, 67, 0.9, 0.8],
+          [3, 43, 0.9, 0.8],
+          [3, 59, 0.9, 0.8],
+          [3, 62, 0.9, 0.8],
+          [3, 65, 0.9, 0.8],
+          [4, 48, 0.9, 0.8],
+          [4, 60, 1.4, 0.8],
+          [4, 64, 1.4, 0.8],
+          [4, 69, 1.4, 0.8],
+          [5, 47, 0.9, 0.8],
+          [5.5, 59, 0.4, 0.8],
+          [5.5, 62, 0.4, 0.8],
+          [5.5, 67, 0.4, 0.8],
+          [6, 48, 1.9, 0.8],
+          [6, 60, 1.9, 0.8],
+          [6, 64, 1.9, 0.8],
+          [6, 67, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -7556,7 +7746,13 @@
           "try": "Raise to 2",
           "hear": "A brighter, shouting organ."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "pd-silhouettes-arp",
@@ -7608,11 +7804,11 @@
         {
           "title": "Ripple",
           "module": "mode",
-          "why": "The arpeggiator, up and down two octaves.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP/DOWN 2 OCT: up and down, two octaves.\n- TEMPO/GATE LENGTH 5.2 · 102 BPM: a flowing pace.\n- Listen for: a rippling stream.",
+          "why": "The arpeggiator, up and down two octaves.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP/DOWN 2 OCT: up and down, two octaves.\n- TEMPO/GATE LENGTH 5.54 · 108 BPM: a flowing pace.\n- Listen for: a rippling stream.",
           "set": {
             "arp.on": true,
             "arp.order": "updown2",
-            "arp.tempo": 5.2
+            "arp.tempo": 5.54
           }
         },
         {
@@ -8035,22 +8231,20 @@
         "bpm": 112,
         "loop": true,
         "steps": [
-          [0, 60, 1.9],
-          [0, 64, 1.9],
-          [0, 67, 1.9],
-          [0, 72, 1.9],
-          [2, 62, 1.9],
-          [2, 65, 1.9],
-          [2, 69, 1.9],
-          [2, 74, 1.9],
-          [4, 64, 1.9],
-          [4, 67, 1.9],
-          [4, 71, 1.9],
-          [4, 76, 1.9],
-          [6, 65, 1.9],
-          [6, 69, 1.9],
-          [6, 72, 1.9],
-          [6, 77, 1.9]
+          [0, 60, 3.9, 0.8],
+          [0, 64, 3.9, 0.8],
+          [0, 67, 3.9, 0.8],
+          [0, 72, 0.9, 0.8],
+          [1, 71, 0.4, 0.8],
+          [1.5, 72, 0.4, 0.8],
+          [2, 76, 1.9, 0.8],
+          [4, 62, 3.9, 0.8],
+          [4, 65, 3.9, 0.8],
+          [4, 69, 3.9, 0.8],
+          [4, 74, 0.9, 0.8],
+          [5, 72, 0.4, 0.8],
+          [5.5, 74, 0.4, 0.8],
+          [6, 77, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -8114,22 +8308,28 @@
         "bpm": 60,
         "loop": true,
         "steps": [
-          [0, 49, 3.8],
-          [0, 56, 3.8],
-          [0, 61, 3.8],
-          [0, 65, 3.8],
-          [4, 46, 3.8],
-          [4, 53, 3.8],
-          [4, 58, 3.8],
-          [4, 61, 3.8],
-          [8, 42, 3.8],
-          [8, 54, 3.8],
-          [8, 57, 3.8],
-          [8, 61, 3.8],
-          [12, 44, 3.8],
-          [12, 56, 3.8],
-          [12, 60, 3.8],
-          [12, 63, 3.8]
+          [0, 49, 3.9, 0.8],
+          [0, 56, 3.9, 0.8],
+          [0, 61, 3.9, 0.8],
+          [0, 65, 1.9, 0.8],
+          [2, 68, 0.9, 0.8],
+          [3, 65, 0.9, 0.8],
+          [4, 46, 3.9, 0.8],
+          [4, 53, 3.9, 0.8],
+          [4, 58, 3.9, 0.8],
+          [4, 61, 2.9, 0.8],
+          [7, 63, 0.9, 0.8],
+          [8, 42, 3.9, 0.8],
+          [8, 49, 3.9, 0.8],
+          [8, 54, 3.9, 0.8],
+          [8, 65, 1.4, 0.8],
+          [9.5, 61, 0.4, 0.8],
+          [10, 58, 1.9, 0.8],
+          [12, 44, 3.9, 0.8],
+          [12, 51, 3.9, 0.8],
+          [12, 56, 3.9, 0.8],
+          [12, 60, 2.9, 0.8],
+          [15, 63, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -9313,11 +9513,11 @@
         {
           "title": "Ripple",
           "module": "mode",
-          "why": "The arpeggiator, up and back.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP/DOWN: up through the chord and back.\n- TEMPO/GATE LENGTH 5 · 98 BPM: a calm pace.\n- Listen for: a rippling stream.",
+          "why": "The arpeggiator, up and back.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP/DOWN: up through the chord and back.\n- TEMPO/GATE LENGTH 5.75 · 112 BPM: a calm pace.\n- Listen for: a rippling stream.",
           "set": {
             "arp.on": true,
             "arp.order": "updown",
-            "arp.tempo": 5
+            "arp.tempo": 5.75
           }
         },
         {
@@ -9398,11 +9598,11 @@
         {
           "title": "Climb",
           "module": "mode",
-          "why": "The arpeggiator climbs two octaves.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP 2 OCT: up two octaves, then round again.\n- TEMPO/GATE LENGTH 6 · 117 BPM: a driving pace.\n- Listen for: a climbing stream.",
+          "why": "The arpeggiator climbs two octaves.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP 2 OCT: up two octaves, then round again.\n- TEMPO/GATE LENGTH 6.04 · 118 BPM: a driving pace.\n- Listen for: a climbing stream.",
           "set": {
             "arp.on": true,
             "arp.order": "up2",
-            "arp.tempo": 6
+            "arp.tempo": 6.04
           }
         },
         {
@@ -9480,11 +9680,11 @@
         {
           "title": "Run",
           "module": "mode",
-          "why": "The arpeggiator, up and down two octaves.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP/DOWN 2 OCT: up and down two octaves.\n- TEMPO/GATE LENGTH 6 · 117 BPM: a dance pace.\n- Listen for: a bouncing low sequence.",
+          "why": "The arpeggiator, up and down two octaves.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP/DOWN 2 OCT: up and down two octaves.\n- TEMPO/GATE LENGTH 6.13 · 120 BPM: a dance pace.\n- Listen for: a bouncing low sequence.",
           "set": {
             "arp.on": true,
             "arp.order": "updown2",
-            "arp.tempo": 6
+            "arp.tempo": 6.13
           }
         },
         {
@@ -9739,14 +9939,20 @@
         "bpm": 72,
         "loop": true,
         "steps": [
-          [0, 45, 7.8],
-          [0, 52, 7.8],
-          [0, 57, 7.8],
-          [0, 60, 7.8],
-          [8, 43, 7.8],
-          [8, 50, 7.8],
-          [8, 55, 7.8],
-          [8, 59, 7.8]
+          [0, 45, 7.9, 0.8],
+          [0, 52, 7.9, 0.8],
+          [0, 57, 7.9, 0.8],
+          [1, 60, 1.9, 0.8],
+          [3, 59, 0.9, 0.8],
+          [4, 60, 0.9, 0.8],
+          [5, 64, 2.9, 0.8],
+          [8, 43, 7.9, 0.8],
+          [8, 50, 7.9, 0.8],
+          [8, 55, 7.9, 0.8],
+          [9, 59, 1.9, 0.8],
+          [11, 57, 0.9, 0.8],
+          [12, 59, 0.9, 0.8],
+          [13, 62, 2.9, 0.8]
         ]
       },
       "steps": [
@@ -9809,14 +10015,19 @@
         "bpm": 56,
         "loop": true,
         "steps": [
-          [0, 38, 7.8],
-          [0, 45, 7.8],
-          [0, 50, 7.8],
-          [0, 57, 7.8],
-          [8, 36, 7.8],
-          [8, 43, 7.8],
-          [8, 48, 7.8],
-          [8, 55, 7.8]
+          [0, 38, 7.9, 0.8],
+          [0, 45, 7.9, 0.8],
+          [0, 50, 7.9, 0.8],
+          [0, 57, 2.9, 0.8],
+          [3, 58, 0.9, 0.8],
+          [4, 57, 3.9, 0.8],
+          [8, 36, 7.9, 0.8],
+          [8, 43, 7.9, 0.8],
+          [8, 48, 7.9, 0.8],
+          [8, 55, 2.9, 0.8],
+          [11, 57, 0.4, 0.8],
+          [11.5, 53, 0.4, 0.8],
+          [12, 55, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -10896,11 +11107,11 @@
         {
           "title": "Bubble",
           "module": "mode",
-          "why": "The arpeggiator, up and back.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP/DOWN: up and back through the chord.\n- TEMPO/GATE LENGTH 6.2 · 121 BPM: a bright pace.\n- Listen for: a bouncing sequence.",
+          "why": "The arpeggiator, up and back.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP/DOWN: up and back through the chord.\n- TEMPO/GATE LENGTH 6.3 · 124 BPM: a bright pace.\n- Listen for: a bouncing sequence.",
           "set": {
             "arp.on": true,
             "arp.order": "updown",
-            "arp.tempo": 6.2
+            "arp.tempo": 6.3
           }
         },
         {
@@ -10973,11 +11184,11 @@
         {
           "title": "Hypnotic",
           "module": "mode",
-          "why": "The arpeggiator, up and down two octaves.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP/DOWN 2 OCT: up and down two octaves.\n- TEMPO/GATE LENGTH 6.2 · 121 BPM: a steady pace.\n- Listen for: a long, hypnotic line.",
+          "why": "The arpeggiator, up and down two octaves.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) UP/DOWN 2 OCT: up and down two octaves.\n- TEMPO/GATE LENGTH 6.3 · 124 BPM: a steady pace.\n- Listen for: a long, hypnotic line.",
           "set": {
             "arp.on": true,
             "arp.order": "updown2",
-            "arp.tempo": 6.2
+            "arp.tempo": 6.3
           }
         },
         {
@@ -11122,11 +11333,11 @@
         {
           "title": "Chatter",
           "module": "mode",
-          "why": "The arpeggiator in RANDOM, very fast.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) RANDOM: the next note by chance.\n- TEMPO/GATE LENGTH 8.5 · 183 BPM: very fast.\n- Listen for: random, chattering bleeps.",
+          "why": "The arpeggiator in RANDOM, very fast.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) RANDOM: the next note by chance.\n- TEMPO/GATE LENGTH 8.4 · 180 BPM: very fast.\n- Listen for: random, chattering bleeps.",
           "set": {
             "arp.on": true,
             "arp.order": "random",
-            "arp.tempo": 8.5
+            "arp.tempo": 8.4
           }
         },
         {
@@ -11246,12 +11457,12 @@
         "bpm": 50,
         "loop": true,
         "steps": [
-          [0, 50, 7.8],
-          [0, 57, 7.8],
-          [0, 62, 7.8],
-          [8, 53, 7.8],
-          [8, 60, 7.8],
-          [8, 64, 7.8]
+          [0, 50, 5.9, 0.8],
+          [0, 57, 5.9, 0.8],
+          [0, 62, 5.9, 0.8],
+          [8, 53, 5.9, 0.8],
+          [8, 60, 5.9, 0.8],
+          [8, 64, 5.9, 0.8]
         ]
       },
       "steps": [
@@ -11676,14 +11887,18 @@
         "bpm": 60,
         "loop": true,
         "steps": [
-          [0, 60, 7.8],
-          [0, 64, 7.8],
-          [0, 67, 7.8],
-          [0, 71, 7.8],
-          [8, 57, 7.8],
-          [8, 60, 7.8],
-          [8, 64, 7.8],
-          [8, 67, 7.8]
+          [0, 60, 2.4, 0.8],
+          [0, 67, 2.4, 0.8],
+          [0, 71, 2.4, 0.8],
+          [4, 62, 2.4, 0.8],
+          [4, 67, 2.4, 0.8],
+          [4, 71, 2.4, 0.8],
+          [8, 57, 2.4, 0.8],
+          [8, 64, 2.4, 0.8],
+          [8, 72, 2.4, 0.8],
+          [12, 60, 2.4, 0.8],
+          [12, 64, 2.4, 0.8],
+          [12, 67, 2.4, 0.8]
         ]
       },
       "steps": [
@@ -11749,14 +11964,18 @@
         "bpm": 48,
         "loop": true,
         "steps": [
-          [0, 41, 7.8],
-          [0, 48, 7.8],
-          [0, 53, 7.8],
-          [0, 56, 7.8],
-          [8, 39, 7.8],
-          [8, 46, 7.8],
-          [8, 51, 7.8],
-          [8, 55, 7.8]
+          [0, 41, 7.9, 0.8],
+          [0, 48, 7.9, 0.8],
+          [0, 56, 7.9, 0.8],
+          [2, 60, 2.9, 0.8],
+          [5, 61, 0.9, 0.8],
+          [6, 60, 1.9, 0.8],
+          [8, 39, 7.9, 0.8],
+          [8, 46, 7.9, 0.8],
+          [8, 55, 7.9, 0.8],
+          [10, 58, 2.9, 0.8],
+          [13, 60, 0.9, 0.8],
+          [14, 58, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -11845,11 +12064,11 @@
         {
           "title": "Fall slowly",
           "module": "mode",
-          "why": "The arpeggiator falls two octaves, slowly.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) DOWN 2 OCT: from the top down, two octaves.\n- TEMPO/GATE LENGTH 3.5 · 75 BPM: slow.\n- Listen for: a slow, falling line.",
+          "why": "The arpeggiator falls two octaves, slowly.\n- ARP (arpeggiator on) lit: starts it.\n- STEP (arpeggio order) DOWN 2 OCT: from the top down, two octaves.\n- TEMPO/GATE LENGTH 3.3 · 72 BPM: slow.\n- Listen for: a slow, falling line.",
           "set": {
             "arp.on": true,
             "arp.order": "down2",
-            "arp.tempo": 3.5
+            "arp.tempo": 3.3
           }
         },
         {
