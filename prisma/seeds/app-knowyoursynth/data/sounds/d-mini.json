@@ -7007,7 +7007,7 @@
       "tags": ["pad", "paraphonic", "trigger-sync"],
       "level": 2,
       "blurb": "Three notes that arrive one by one and take a breath each time.",
-      "how": "The triangle LFO opens and closes the filter once every four beats, and TRIGGER SYNC starts it afresh with each key. So a note is never only added to the chord: the whole chord breathes in to make room for it. Let the voices enter one at a time and give each of them a breath.",
+      "how": "The triangle LFO opens and closes the filter once every two beats, and TRIGGER SYNC starts it afresh with each key. So a note is never only added to the chord: the whole chord breathes in to make room for it. Let the voices enter one at a time and give each of them a breath.",
       "phrase": {
         "bpm": 60,
         "loop": true,
@@ -7041,14 +7041,14 @@
         {
           "title": "Breathe",
           "module": "lfo",
-          "why": "CUTOFF low, and the triangle LFO to open it, once in four seconds. TRIGGER SYNC lit.\n- CUTOFF −1 · 317 Hz\n- EMPHASIS 2.5\n- FILTER MODULATION on\n- MOD DEPTH 5\n- LFO wave TRI\n- LFO RATE 1.68 · 0.25 Hz\n- TRIGGER SYNC lit\n- Listen for: in with every new note, and out again.",
+          "why": "CUTOFF low, and the triangle LFO to open it, once in two seconds. TRIGGER SYNC lit.\n- CUTOFF −1 · 317 Hz\n- EMPHASIS 2.5\n- FILTER MODULATION on\n- MOD DEPTH 5\n- LFO wave TRI\n- LFO RATE 2.54 · 0.50 Hz\n- TRIGGER SYNC lit\n- Listen for: in with every new note, and out again.",
           "set": {
             "filter.cutoff": -1,
             "filter.emphasis": 2.5,
             "mod.toFilter": true,
             "mod.depth": 5,
             "lfo.shape": "tri",
-            "lfo.rate": 1.68,
+            "lfo.rate": 2.54,
             "lfo.keySync": true
           }
         }

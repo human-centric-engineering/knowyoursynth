@@ -73,6 +73,7 @@ describe('the lessons that count on the LFO', () => {
     ['dmini-every-note-yawns', 90, 1],
     ['dmini-wobble-on-cue', 140, 1 / 2],
     ['dmini-somebody-at-the-door', 120, 2],
+    ['dmini-slow-lungs', 60, 2],
   ])('start %s’s LFO with the key, in time at %i bpm', (id, bpm, beats) => {
     const { lfo } = engineOf(id);
     expect((lfo.rate * 60 * beats) / bpm).toBeCloseTo(1, 1);

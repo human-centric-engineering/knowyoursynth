@@ -121,7 +121,7 @@ export const TEXTURES: SoundSpec[] = [
     tags: ['pad', 'paraphonic', 'trigger-sync'],
     level: 2,
     blurb: 'Three notes that arrive one by one and take a breath each time.',
-    how: 'The triangle LFO opens and closes the filter once every four beats, and TRIGGER SYNC starts it afresh with each key. So a note is never only added to the chord: the whole chord breathes in to make room for it. Let the voices enter one at a time and give each of them a breath.',
+    how: 'The triangle LFO opens and closes the filter once every two beats, and TRIGGER SYNC starts it afresh with each key. So a note is never only added to the chord: the whole chord breathes in to make room for it. Let the voices enter one at a time and give each of them a breath.',
     bpm: 60,
     riff: beatRiff('A3*8', '-*2 E4*6', '-*4 C5*2 B4*2'),
     steps: [
@@ -142,14 +142,14 @@ export const TEXTURES: SoundSpec[] = [
       {
         title: 'Breathe',
         module: 'lfo',
-        why: 'CUTOFF low, and the triangle LFO to open it, once in four seconds. TRIGGER SYNC lit.',
+        why: 'CUTOFF low, and the triangle LFO to open it, once in two seconds. TRIGGER SYNC lit.',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 2.5,
           'mod.toFilter': true,
           'mod.depth': 5,
           'lfo.shape': 'tri',
-          'lfo.rate': 1.68,
+          'lfo.rate': 2.54,
           'lfo.keySync': true,
         },
         listen: 'in with every new note, and out again.',
