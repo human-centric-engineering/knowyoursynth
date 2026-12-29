@@ -50,7 +50,7 @@ const EXPORTED: {
   { id: 'kobol', sounds: 150, timeline: 5, relatives: 3, unusual: 16, limits: 4 },
   { id: 'cat', sounds: 150, timeline: 4, relatives: 2, unusual: 20, limits: 5 },
   { id: 'wasp-deluxe', sounds: 150, timeline: 4, relatives: 2, unusual: 17, limits: 5 },
-  { id: 'poly-d', sounds: 150, timeline: 5, relatives: 5, unusual: 29, limits: 5 },
+  { id: 'poly-d', sounds: 163, timeline: 5, relatives: 5, unusual: 29, limits: 5 },
   { id: 'pro-800', sounds: 150, timeline: 4, relatives: 3, unusual: 21, limits: 5 },
   { id: 'ems-vcs3', sounds: 150, timeline: 6, relatives: 3, unusual: 19, limits: 6 },
   { id: 'buchla-easel', sounds: 150, timeline: 5, relatives: 4, unusual: 16, limits: 6 },
