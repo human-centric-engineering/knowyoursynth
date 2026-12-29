@@ -491,6 +491,7 @@
         "take-5/t5-i-feel-love-bass",
         "model-d/seq-pulse",
         "minimoog-model-d/seq-pulse",
+        "d-mini/seq-pulse",
         "grandmother/gm-feel-love-pulse"
       ],
       "research": {
@@ -1984,6 +1985,7 @@
         "take-5/t5-popcorn",
         "model-d/popping-pluck",
         "minimoog-model-d/popping-pluck",
+        "d-mini/popping-pluck",
         "malevolent/mal-popcorn-pluck",
         "grandmother/gm-popcorn-pluck"
       ],

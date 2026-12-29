@@ -52,6 +52,8 @@ export interface Brief {
   rides: string[];
   /** What it does badly, and is not given. */
   leaveOut: string[];
+  /** The fewest patches it wants, where that is not `LIBRARY_SIZE`. */
+  size?: number;
   /** Where its targets differ from `TARGETS`. */
   targets?: Partial<Targets>;
 }
@@ -70,7 +72,7 @@ export const TARGETS: Targets = {
   plainChords: [0, 0.15],
 };
 
-/** The fewest patches a synth's library holds (owner's ruling, 2026-12-28). */
+/** The fewest patches a synth's library holds, unless its brief says otherwise (owner's ruling, 2026-12-28). */
 export const LIBRARY_SIZE = 150;
 
 /** The fewest patches a signature ability should have. It needs a song as well. */

@@ -36,7 +36,7 @@ brief changes any that do not suit its synth, and says why.
 Two-part songs and lanes started at the Model D's 25–40% and 15–30%. All three synths after it went past the first, with
 short riffs that wanted a part B, and two went past the second.
 
-**Every synth is brought up to these, with at least 150 patches** (`LIBRARY_SIZE`; owner's ruling, 2026-12-28). A library
+**Every synth is brought up to these, with at least 150 patches** (`LIBRARY_SIZE`; owner's ruling, 2026-12-28), unless its brief gives another `size`: the D MINI's is 100 (owner's ruling, 2026-12-29). A library
 that already has more keeps them. Decide a small library's new patches from its brief, abilities first, and hold its
 shares to the finished 150 and not to what it has today.
 

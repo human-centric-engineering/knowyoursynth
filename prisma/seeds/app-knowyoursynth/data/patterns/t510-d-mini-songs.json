@@ -1,0 +1,1083 @@
+{
+  "task": "t-510",
+  "researchedBy": "Claude Opus 5.6 (Claude Code), composed for the sound",
+  "researchedAt": "2026-12-29",
+  "patterns": [
+    {
+      "key": "researched:d-mini-songs/dmini-anchor-and-kite",
+      "name": "Anchor and kite: a change of ground",
+      "role": "lead_line",
+      "tempo": { "min": 78, "max": 106 },
+      "inspiredBy": { "kind": "genre", "label": "Folk" },
+      "fidelity": "in_the_style_of",
+      "sources": [],
+      "pattern": {
+        "version": 1,
+        "bpm": 92,
+        "stepSize": "1/16",
+        "loop": true,
+        "direction": "forward",
+        "swing": 50,
+        "transpose": 0,
+        "root": 0,
+        "scale": "chromatic",
+        "parts": [
+          {
+            "steps": [
+              {
+                "on": true,
+                "notes": [
+                  { "note": 45, "gate": 15.6, "velocity": 0.8 },
+                  { "note": 64, "gate": 1.6, "velocity": 0.8 }
+                ],
+                "mod": { "contour.decay": 4.2 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.25 } },
+              {
+                "on": true,
+                "notes": [{ "note": 69, "gate": 1.6, "velocity": 0.8 }],
+                "mod": { "contour.decay": 4.41 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.63 } },
+              {
+                "on": true,
+                "notes": [{ "note": 72, "gate": 3.6, "velocity": 0.8 }],
+                "mod": { "contour.decay": 4.9 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.17 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.39 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.55 } },
+              {
+                "on": true,
+                "notes": [{ "note": 71, "gate": 1.6, "velocity": 0.8 }],
+                "mod": { "contour.decay": 5.6 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.55 } },
+              {
+                "on": true,
+                "notes": [{ "note": 69, "gate": 1.6, "velocity": 0.8 }],
+                "mod": { "contour.decay": 5.39 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.17 } },
+              {
+                "on": true,
+                "notes": [{ "note": 67, "gate": 3.6, "velocity": 0.8 }],
+                "mod": { "contour.decay": 4.9 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.63 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.41 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.25 } },
+              {
+                "on": true,
+                "notes": [
+                  { "note": 41, "gate": 15.6, "velocity": 0.8 },
+                  { "note": 65, "gate": 1.6, "velocity": 0.8 }
+                ],
+                "mod": { "contour.decay": 4.2 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.25 } },
+              {
+                "on": true,
+                "notes": [{ "note": 69, "gate": 1.6, "velocity": 0.8 }],
+                "mod": { "contour.decay": 4.41 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.63 } },
+              {
+                "on": true,
+                "notes": [{ "note": 72, "gate": 3.6, "velocity": 0.8 }],
+                "mod": { "contour.decay": 4.9 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.17 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.39 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.55 } },
+              {
+                "on": true,
+                "notes": [{ "note": 74, "gate": 1.6, "velocity": 0.8 }],
+                "mod": { "contour.decay": 5.6 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.55 } },
+              {
+                "on": true,
+                "notes": [{ "note": 72, "gate": 1.6, "velocity": 0.8 }],
+                "mod": { "contour.decay": 5.39 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.17 } },
+              {
+                "on": true,
+                "notes": [{ "note": 69, "gate": 3.6, "velocity": 0.8 }],
+                "mod": { "contour.decay": 4.9 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.63 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.41 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.25 } }
+            ]
+          },
+          {
+            "steps": [
+              {
+                "on": true,
+                "notes": [
+                  { "velocity": 0.8, "note": 38, "gate": 15.6 },
+                  { "velocity": 0.8, "note": 62, "gate": 1.6 }
+                ],
+                "mod": { "contour.decay": 4.2 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.28 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 65, "gate": 1.6 }],
+                "mod": { "contour.decay": 4.51 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.85 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 69, "gate": 3.6 }],
+                "mod": { "contour.decay": 5.25 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.65 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.99 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.22 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 67, "gate": 1.6 }],
+                "mod": { "contour.decay": 6.3 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.22 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 65, "gate": 1.6 }],
+                "mod": { "contour.decay": 5.99 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.65 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 64, "gate": 3.6 }],
+                "mod": { "contour.decay": 5.25 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.85 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.51 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.28 } },
+              {
+                "on": true,
+                "notes": [
+                  { "velocity": 0.8, "note": 40, "gate": 15.6 },
+                  { "velocity": 0.8, "note": 64, "gate": 1.6 }
+                ],
+                "mod": { "contour.decay": 4.2 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.28 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 68, "gate": 1.6 }],
+                "mod": { "contour.decay": 4.51 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.85 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 71, "gate": 3.6 }],
+                "mod": { "contour.decay": 5.25 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.65 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.99 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.22 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 74, "gate": 1.6 }],
+                "mod": { "contour.decay": 6.3 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.22 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 71, "gate": 1.6 }],
+                "mod": { "contour.decay": 5.99 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.65 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 68, "gate": 3.6 }],
+                "mod": { "contour.decay": 5.25 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.85 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.51 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.28 } }
+            ]
+          }
+        ],
+        "chain": [0, 0, 0, 1],
+        "lanes": ["contour.decay"]
+      },
+      "sounds": ["d-mini/dmini-anchor-and-kite"],
+      "research": {
+        "work": "An original pattern, written for the sound",
+        "part": "The whole song: parts AAAB, with contour.decay on mod lanes",
+        "originalKey": null,
+        "originalBpm": null,
+        "leads": [],
+        "notes": "The low note goes from A and F to D and E, and the tune follows. DECAY goes from plucked to sung and back once in each part. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
+        "listenedAt": null
+      }
+    },
+    {
+      "key": "researched:d-mini-songs/dmini-side-door",
+      "name": "Side door: two more chords",
+      "role": "chord_stabs",
+      "tempo": { "min": 105, "max": 143 },
+      "inspiredBy": { "kind": "genre", "label": "House" },
+      "fidelity": "in_the_style_of",
+      "sources": [],
+      "pattern": {
+        "version": 1,
+        "bpm": 124,
+        "stepSize": "1/16",
+        "loop": true,
+        "direction": "forward",
+        "swing": 50,
+        "transpose": 0,
+        "root": 0,
+        "scale": "chromatic",
+        "parts": [
+          {
+            "steps": [
+              { "on": true, "notes": [], "mod": { "contour.decay": 3 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 3.05 } },
+              {
+                "on": true,
+                "notes": [
+                  { "note": 60, "gate": 0.8, "velocity": 0.8 },
+                  { "note": 63, "gate": 0.8, "velocity": 0.8 },
+                  { "note": 67, "gate": 0.8, "velocity": 0.8 }
+                ],
+                "mod": { "contour.decay": 3.21 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 3.43 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 3.7 } },
+              {
+                "on": true,
+                "notes": [
+                  { "note": 60, "gate": 0.8, "velocity": 0.8 },
+                  { "note": 63, "gate": 0.8, "velocity": 0.8 },
+                  { "note": 67, "gate": 0.8, "velocity": 0.8 }
+                ],
+                "mod": { "contour.decay": 3.97 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.19 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.35 } },
+              {
+                "on": true,
+                "notes": [
+                  { "note": 58, "gate": 0.8, "velocity": 0.8 },
+                  { "note": 62, "gate": 0.8, "velocity": 0.8 },
+                  { "note": 65, "gate": 0.8, "velocity": 0.8 }
+                ],
+                "mod": { "contour.decay": 4.4 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.35 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.19 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 3.97 } },
+              {
+                "on": true,
+                "notes": [
+                  { "note": 60, "gate": 1.2, "velocity": 0.8 },
+                  { "note": 63, "gate": 1.2, "velocity": 0.8 },
+                  { "note": 67, "gate": 1.2, "velocity": 0.8 }
+                ],
+                "mod": { "contour.decay": 3.7 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 3.43 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 3.21 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 3.05 } }
+            ]
+          },
+          {
+            "steps": [
+              { "on": true, "notes": [], "mod": { "contour.decay": 3 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 3.08 } },
+              {
+                "on": true,
+                "notes": [
+                  { "velocity": 0.8, "note": 56, "gate": 0.8 },
+                  { "velocity": 0.8, "note": 60, "gate": 0.8 },
+                  { "velocity": 0.8, "note": 63, "gate": 0.8 }
+                ],
+                "mod": { "contour.decay": 3.32 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 3.68 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.1 } },
+              {
+                "on": true,
+                "notes": [
+                  { "velocity": 0.8, "note": 56, "gate": 0.8 },
+                  { "velocity": 0.8, "note": 60, "gate": 0.8 },
+                  { "velocity": 0.8, "note": 63, "gate": 0.8 }
+                ],
+                "mod": { "contour.decay": 4.52 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.88 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.12 } },
+              {
+                "on": true,
+                "notes": [
+                  { "velocity": 0.8, "note": 58, "gate": 0.8 },
+                  { "velocity": 0.8, "note": 62, "gate": 0.8 },
+                  { "velocity": 0.8, "note": 65, "gate": 0.8 }
+                ],
+                "mod": { "contour.decay": 5.2 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.12 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.88 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 4.52 } },
+              {
+                "on": true,
+                "notes": [
+                  { "velocity": 0.8, "note": 55, "gate": 1.2 },
+                  { "velocity": 0.8, "note": 58, "gate": 1.2 },
+                  { "velocity": 0.8, "note": 62, "gate": 1.2 }
+                ],
+                "mod": { "contour.decay": 4.1 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 3.68 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 3.32 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 3.08 } }
+            ]
+          }
+        ],
+        "chain": [0, 0, 0, 1, 0, 0, 0, 1],
+        "lanes": ["contour.decay"]
+      },
+      "sounds": ["d-mini/dmini-side-door"],
+      "research": {
+        "work": "An original pattern, written for the sound",
+        "part": "The whole song: parts AAABAAAB, with contour.decay on mod lanes",
+        "originalKey": null,
+        "originalBpm": null,
+        "leads": [],
+        "notes": "C minor for three bars, then A flat, B flat and G minor in the same rhythm. DECAY lets the chords ring for longer in the middle of each bar. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
+        "listenedAt": null
+      }
+    },
+    {
+      "key": "researched:d-mini-songs/dmini-one-finger-riff",
+      "name": "One-finger riff: the chorus",
+      "role": "lead_line",
+      "tempo": { "min": 112, "max": 152 },
+      "inspiredBy": { "kind": "genre", "label": "Hard rock" },
+      "fidelity": "in_the_style_of",
+      "sources": [],
+      "pattern": {
+        "version": 1,
+        "bpm": 132,
+        "stepSize": "1/16",
+        "loop": true,
+        "direction": "forward",
+        "swing": 50,
+        "transpose": 0,
+        "root": 0,
+        "scale": "chromatic",
+        "parts": [
+          {
+            "steps": [
+              { "on": true, "notes": [{ "note": 52, "gate": 0.8, "velocity": 0.8 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [{ "note": 52, "gate": 0.8, "velocity": 0.8 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [{ "note": 55, "gate": 3.6, "velocity": 0.8 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [{ "note": 52, "gate": 0.8, "velocity": 0.8 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [{ "note": 57, "gate": 3.6, "velocity": 0.8 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [{ "note": 55, "gate": 1.6, "velocity": 0.8 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [{ "note": 52, "gate": 0.8, "velocity": 0.8 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [{ "note": 52, "gate": 0.8, "velocity": 0.8 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [{ "note": 59, "gate": 3.6, "velocity": 0.8 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [{ "note": 57, "gate": 1.6, "velocity": 0.8 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [{ "note": 55, "gate": 1.6, "velocity": 0.8 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [{ "note": 50, "gate": 3.6, "velocity": 0.8 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] }
+            ]
+          },
+          {
+            "steps": [
+              { "on": true, "notes": [{ "velocity": 0.8, "note": 60, "gate": 5.6 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [{ "velocity": 0.8, "note": 59, "gate": 1.6 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [{ "velocity": 0.8, "note": 55, "gate": 7.6 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [{ "velocity": 0.8, "note": 57, "gate": 5.6 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [{ "velocity": 0.8, "note": 55, "gate": 1.6 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [{ "velocity": 0.8, "note": 50, "gate": 3.6 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [{ "velocity": 0.8, "note": 52, "gate": 3.6 }] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] },
+              { "on": true, "notes": [] }
+            ]
+          }
+        ],
+        "chain": [0, 0, 0, 1]
+      },
+      "sounds": ["d-mini/dmini-one-finger-riff"],
+      "research": {
+        "work": "An original pattern, written for the sound",
+        "part": "The whole song: parts AAAB",
+        "originalKey": null,
+        "originalBpm": null,
+        "leads": [],
+        "notes": "Three times round the muted riff, then long open chords from C. No lane. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
+        "listenedAt": null
+      }
+    },
+    {
+      "key": "researched:d-mini-songs/dmini-sweet-and-sour",
+      "name": "Sweet and sour: sour first",
+      "role": "chord_changes",
+      "tempo": { "min": 71, "max": 97 },
+      "inspiredBy": { "kind": "genre", "label": "Electronic" },
+      "fidelity": "in_the_style_of",
+      "sources": [],
+      "pattern": {
+        "version": 1,
+        "bpm": 84,
+        "stepSize": "1/16",
+        "loop": true,
+        "direction": "forward",
+        "swing": 50,
+        "transpose": 0,
+        "root": 0,
+        "scale": "chromatic",
+        "parts": [
+          {
+            "steps": [
+              {
+                "on": true,
+                "notes": [
+                  { "note": 64, "gate": 5.6, "velocity": 0.8 },
+                  { "note": 71, "gate": 5.6, "velocity": 0.8 }
+                ],
+                "mod": { "contour.decay": 5 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.05 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.21 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.43 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.7 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.97 } },
+              {
+                "on": true,
+                "notes": [
+                  { "note": 62, "gate": 1.6, "velocity": 0.8 },
+                  { "note": 69, "gate": 1.6, "velocity": 0.8 }
+                ],
+                "mod": { "contour.decay": 6.19 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.35 } },
+              {
+                "on": true,
+                "notes": [
+                  { "note": 67, "gate": 7.6, "velocity": 0.8 },
+                  { "note": 74, "gate": 7.6, "velocity": 0.8 }
+                ],
+                "mod": { "contour.decay": 6.4 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.35 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.19 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.97 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.7 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.43 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.21 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.05 } },
+              {
+                "on": true,
+                "notes": [
+                  { "note": 65, "gate": 7.6, "velocity": 0.8 },
+                  { "note": 71, "gate": 7.6, "velocity": 0.8 }
+                ],
+                "mod": { "contour.decay": 5 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.05 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.21 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.43 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.7 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.97 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.19 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.35 } },
+              {
+                "on": true,
+                "notes": [
+                  { "note": 64, "gate": 7.6, "velocity": 0.8 },
+                  { "note": 71, "gate": 7.6, "velocity": 0.8 }
+                ],
+                "mod": { "contour.decay": 6.4 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.35 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.19 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.97 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.7 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.43 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.21 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.05 } }
+            ]
+          },
+          {
+            "steps": [
+              {
+                "on": true,
+                "notes": [
+                  { "velocity": 0.8, "note": 60, "gate": 5.6 },
+                  { "velocity": 0.8, "note": 66, "gate": 5.6 }
+                ],
+                "mod": { "contour.decay": 5 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.08 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.29 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.62 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.38 } },
+              {
+                "on": true,
+                "notes": [
+                  { "velocity": 0.8, "note": 62, "gate": 1.6 },
+                  { "velocity": 0.8, "note": 68, "gate": 1.6 }
+                ],
+                "mod": { "contour.decay": 6.71 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.92 } },
+              {
+                "on": true,
+                "notes": [
+                  { "velocity": 0.8, "note": 64, "gate": 7.6 },
+                  { "velocity": 0.8, "note": 71, "gate": 7.6 }
+                ],
+                "mod": { "contour.decay": 7 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.92 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.71 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.38 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.62 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.29 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.08 } },
+              {
+                "on": true,
+                "notes": [
+                  { "velocity": 0.8, "note": 57, "gate": 7.6 },
+                  { "velocity": 0.8, "note": 64, "gate": 7.6 }
+                ],
+                "mod": { "contour.decay": 5 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.08 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.29 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.62 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.38 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.71 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.92 } },
+              {
+                "on": true,
+                "notes": [
+                  { "velocity": 0.8, "note": 67, "gate": 7.6 },
+                  { "velocity": 0.8, "note": 74, "gate": 7.6 }
+                ],
+                "mod": { "contour.decay": 7 }
+              },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.92 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.71 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6.38 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 6 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.62 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.29 } },
+              { "on": true, "notes": [], "mod": { "contour.decay": 5.08 } }
+            ]
+          }
+        ],
+        "chain": [0, 0, 0, 1],
+        "lanes": ["contour.decay"]
+      },
+      "sounds": ["d-mini/dmini-sweet-and-sour"],
+      "research": {
+        "work": "An original pattern, written for the sound",
+        "part": "The whole song: parts AAAB, with contour.decay on mod lanes",
+        "originalKey": null,
+        "originalBpm": null,
+        "leads": [],
+        "notes": "Part B starts on two tritones and comes home by fifths. DECAY makes the bells grow and shrink. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
+        "listenedAt": null
+      }
+    },
+    {
+      "key": "researched:d-mini-songs/dmini-loaded-dice",
+      "name": "Loaded dice: raise the stakes",
+      "role": "chord_changes",
+      "tempo": { "min": 102, "max": 138 },
+      "inspiredBy": { "kind": "genre", "label": "IDM" },
+      "fidelity": "in_the_style_of",
+      "sources": [],
+      "pattern": {
+        "version": 1,
+        "bpm": 120,
+        "stepSize": "1/16",
+        "loop": true,
+        "direction": "forward",
+        "swing": 50,
+        "transpose": 0,
+        "root": 0,
+        "scale": "chromatic",
+        "parts": [
+          {
+            "steps": [
+              {
+                "on": true,
+                "notes": [{ "note": 45, "gate": 31.6, "velocity": 0.8 }],
+                "mod": { "mod.depth": 2.5 }
+              },
+              { "on": true, "notes": [], "mod": { "mod.depth": 2.61 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 2.94 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 3.43 } },
+              {
+                "on": true,
+                "notes": [
+                  { "note": 60, "gate": 11.6, "velocity": 0.8 },
+                  { "note": 64, "gate": 11.6, "velocity": 0.8 }
+                ],
+                "mod": { "mod.depth": 4 }
+              },
+              { "on": true, "notes": [], "mod": { "mod.depth": 4.57 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.06 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.39 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.5 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.39 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.06 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 4.57 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 4 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 3.43 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 2.94 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 2.61 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 2.5 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 2.61 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 2.94 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 3.43 } },
+              {
+                "on": true,
+                "notes": [
+                  { "note": 59, "gate": 11.6, "velocity": 0.8 },
+                  { "note": 62, "gate": 11.6, "velocity": 0.8 }
+                ],
+                "mod": { "mod.depth": 4 }
+              },
+              { "on": true, "notes": [], "mod": { "mod.depth": 4.57 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.06 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.39 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.5 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.39 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.06 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 4.57 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 4 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 3.43 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 2.94 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 2.61 } }
+            ]
+          },
+          {
+            "steps": [
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 41, "gate": 31.6 }],
+                "mod": { "mod.depth": 3 }
+              },
+              { "on": true, "notes": [], "mod": { "mod.depth": 3.13 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 3.51 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 4.08 } },
+              {
+                "on": true,
+                "notes": [
+                  { "velocity": 0.8, "note": 57, "gate": 11.6 },
+                  { "velocity": 0.8, "note": 60, "gate": 11.6 }
+                ],
+                "mod": { "mod.depth": 4.75 }
+              },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.42 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.99 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 6.37 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 6.5 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 6.37 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.99 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.42 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 4.75 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 4.08 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 3.51 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 3.13 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 3 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 3.13 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 3.51 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 4.08 } },
+              {
+                "on": true,
+                "notes": [
+                  { "velocity": 0.8, "note": 55, "gate": 11.6 },
+                  { "velocity": 0.8, "note": 59, "gate": 11.6 }
+                ],
+                "mod": { "mod.depth": 4.75 }
+              },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.42 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.99 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 6.37 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 6.5 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 6.37 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.99 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 5.42 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 4.75 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 4.08 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 3.51 } },
+              { "on": true, "notes": [], "mod": { "mod.depth": 3.13 } }
+            ]
+          }
+        ],
+        "chain": [0, 0, 0, 1],
+        "lanes": ["mod.depth"]
+      },
+      "sounds": ["d-mini/dmini-loaded-dice"],
+      "research": {
+        "work": "An original pattern, written for the sound",
+        "part": "The whole song: parts AAAB, with mod.depth on mod lanes",
+        "originalKey": null,
+        "originalBpm": null,
+        "leads": [],
+        "notes": "A, then F. MOD DEPTH decides how wild the throws are, and part B throws furthest. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
+        "listenedAt": null
+      }
+    },
+    {
+      "key": "researched:d-mini-songs/dmini-two-for-one",
+      "name": "Two for one: down to F",
+      "role": "bass_line",
+      "tempo": { "min": 102, "max": 138 },
+      "inspiredBy": { "kind": "genre", "label": "Italo disco" },
+      "fidelity": "in_the_style_of",
+      "sources": [],
+      "pattern": {
+        "version": 1,
+        "bpm": 120,
+        "stepSize": "1/16",
+        "loop": true,
+        "direction": "forward",
+        "swing": 50,
+        "transpose": 0,
+        "root": 0,
+        "scale": "chromatic",
+        "parts": [
+          {
+            "steps": [
+              {
+                "on": true,
+                "notes": [{ "note": 39, "gate": 1.6, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -2.2 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -1.94 } },
+              {
+                "on": true,
+                "notes": [{ "note": 39, "gate": 1.6, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -1.3 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -0.66 } },
+              {
+                "on": true,
+                "notes": [{ "note": 39, "gate": 1.6, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -0.4 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -0.66 } },
+              {
+                "on": true,
+                "notes": [{ "note": 42, "gate": 1.6, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -1.3 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -1.94 } },
+              {
+                "on": true,
+                "notes": [{ "note": 39, "gate": 1.6, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -2.2 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -1.94 } },
+              {
+                "on": true,
+                "notes": [{ "note": 39, "gate": 1.6, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -1.3 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -0.66 } },
+              {
+                "on": true,
+                "notes": [{ "note": 37, "gate": 1.6, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -0.4 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -0.66 } },
+              {
+                "on": true,
+                "notes": [{ "note": 34, "gate": 1.6, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -1.3 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -1.94 } }
+            ]
+          },
+          {
+            "steps": [
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 35, "gate": 1.6 }],
+                "mod": { "filter.cutoff": -2.2 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -1.79 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 35, "gate": 1.6 }],
+                "mod": { "filter.cutoff": -0.8 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": 0.19 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 35, "gate": 1.6 }],
+                "mod": { "filter.cutoff": 0.6 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": 0.19 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 39, "gate": 1.6 }],
+                "mod": { "filter.cutoff": -0.8 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -1.79 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 37, "gate": 1.6 }],
+                "mod": { "filter.cutoff": -2.2 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -1.79 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 37, "gate": 1.6 }],
+                "mod": { "filter.cutoff": -0.8 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": 0.19 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 37, "gate": 1.6 }],
+                "mod": { "filter.cutoff": 0.6 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": 0.19 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 41, "gate": 1.6 }],
+                "mod": { "filter.cutoff": -0.8 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -1.79 } }
+            ]
+          }
+        ],
+        "chain": [0, 0, 0, 1, 0, 0, 0, 1],
+        "lanes": ["filter.cutoff"]
+      },
+      "sounds": ["d-mini/dmini-two-for-one"],
+      "research": {
+        "work": "An original pattern, written for the sound",
+        "part": "The whole song: parts AAABAAAB, with filter.cutoff on mod lanes",
+        "originalKey": null,
+        "originalBpm": null,
+        "leads": [],
+        "notes": "What sounds is A for three bars, then F and G, six semitones from the keys pressed. CUTOFF opens and shuts once a bar. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
+        "listenedAt": null
+      }
+    },
+    {
+      "key": "researched:d-mini-songs/dmini-turned-while-recording",
+      "name": "Turned while recording: both hands",
+      "role": "bass_line",
+      "tempo": { "min": 104, "max": 140 },
+      "inspiredBy": { "kind": "genre", "label": "Minimal techno" },
+      "fidelity": "in_the_style_of",
+      "sources": [],
+      "pattern": {
+        "version": 1,
+        "bpm": 122,
+        "stepSize": "1/16",
+        "loop": true,
+        "direction": "forward",
+        "swing": 50,
+        "transpose": 0,
+        "root": 0,
+        "scale": "chromatic",
+        "parts": [
+          {
+            "steps": [
+              {
+                "on": true,
+                "notes": [{ "note": 48, "gate": 0.55, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -2.6, "contour.decay": 3.4 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -2.52, "contour.decay": 3.36 } },
+              {
+                "on": true,
+                "notes": [{ "note": 48, "gate": 0.55, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -2.31, "contour.decay": 3.25 }
+              },
+              {
+                "on": true,
+                "notes": [{ "note": 55, "gate": 0.55, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -1.98, "contour.decay": 3.09 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -1.6, "contour.decay": 2.9 } },
+              {
+                "on": true,
+                "notes": [{ "note": 48, "gate": 0.55, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -1.22, "contour.decay": 2.71 }
+              },
+              {
+                "on": true,
+                "notes": [{ "note": 51, "gate": 0.55, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -0.89, "contour.decay": 2.55 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -0.68, "contour.decay": 2.44 } },
+              {
+                "on": true,
+                "notes": [{ "note": 48, "gate": 0.55, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -0.6, "contour.decay": 2.4 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -0.68, "contour.decay": 2.44 } },
+              {
+                "on": true,
+                "notes": [{ "note": 58, "gate": 0.55, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -0.89, "contour.decay": 2.55 }
+              },
+              {
+                "on": true,
+                "notes": [{ "note": 48, "gate": 0.55, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -1.22, "contour.decay": 2.71 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -1.6, "contour.decay": 2.9 } },
+              {
+                "on": true,
+                "notes": [{ "note": 55, "gate": 0.55, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -1.98, "contour.decay": 3.09 }
+              },
+              {
+                "on": true,
+                "notes": [{ "note": 53, "gate": 0.55, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -2.31, "contour.decay": 3.25 }
+              },
+              {
+                "on": true,
+                "notes": [{ "note": 51, "gate": 0.55, "velocity": 0.8 }],
+                "mod": { "filter.cutoff": -2.52, "contour.decay": 3.36 }
+              }
+            ]
+          },
+          {
+            "steps": [
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 44, "gate": 0.55 }],
+                "mod": { "filter.cutoff": -2.6, "contour.decay": 3.4 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -2.47, "contour.decay": 3.53 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 44, "gate": 0.55 }],
+                "mod": { "filter.cutoff": -2.1, "contour.decay": 3.65 }
+              },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 51, "gate": 0.55 }],
+                "mod": { "filter.cutoff": -1.55, "contour.decay": 3.78 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -0.9, "contour.decay": 3.9 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 44, "gate": 0.55 }],
+                "mod": { "filter.cutoff": -0.25, "contour.decay": 4.03 }
+              },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 48, "gate": 0.55 }],
+                "mod": { "filter.cutoff": 0.3, "contour.decay": 4.15 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": 0.67, "contour.decay": 4.28 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 46, "gate": 0.55 }],
+                "mod": { "filter.cutoff": 0.8, "contour.decay": 4.4 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": 0.67, "contour.decay": 4.26 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 46, "gate": 0.55 }],
+                "mod": { "filter.cutoff": 0.3, "contour.decay": 4.11 }
+              },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 53, "gate": 0.55 }],
+                "mod": { "filter.cutoff": -0.25, "contour.decay": 3.97 }
+              },
+              { "on": true, "notes": [], "mod": { "filter.cutoff": -0.9, "contour.decay": 3.83 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 50, "gate": 0.55 }],
+                "mod": { "filter.cutoff": -1.55, "contour.decay": 3.69 }
+              },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 46, "gate": 0.55 }],
+                "mod": { "filter.cutoff": -2.1, "contour.decay": 3.54 }
+              },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 43, "gate": 0.55 }],
+                "mod": { "filter.cutoff": -2.47, "contour.decay": 3.4 }
+              }
+            ]
+          }
+        ],
+        "chain": [0, 0, 0, 1, 0, 0, 0, 1],
+        "lanes": ["filter.cutoff", "contour.decay"]
+      },
+      "sounds": ["d-mini/dmini-turned-while-recording"],
+      "research": {
+        "work": "An original pattern, written for the sound",
+        "part": "The whole song: parts AAABAAAB, with filter.cutoff and contour.decay on mod lanes",
+        "originalKey": null,
+        "originalBpm": null,
+        "leads": [],
+        "notes": "C minor, then A flat and B flat. The hands go opposite ways in part A, and up together in part B. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
+        "listenedAt": null
+      }
+    }
+  ],
+  "notRecreated": []
+}

@@ -19010,7 +19010,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/kids-indie-lead", "jupiter-6/jp6-kids-hook"],
+      "sounds": ["model-d/kids-indie-lead", "d-mini/kids-indie-lead", "jupiter-6/jp6-kids-hook"],
       "research": {
         "work": "MGMT, “Kids”, Oracular Spectacular, 2007",
         "part": "The keyboard riff: A, B, C♯, E; F♯, G♯, F♯, E, and a long C♯.",

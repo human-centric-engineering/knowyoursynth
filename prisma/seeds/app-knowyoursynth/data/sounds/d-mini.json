@@ -131,7 +131,18 @@
           "try": "Lower DECAY to 2",
           "hear": "Shorter, tighter blips."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.656
+        },
+        "delay": {
+          "time": 0.323,
+          "feedback": 0.3,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "dmini-fifths-lead",
@@ -203,7 +214,18 @@
           "try": "Turn MOD DEPTH to 0",
           "hear": "A straight tone with no vibrato."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.32,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "dmini-unison-lead",
@@ -253,7 +275,18 @@
           "try": "Turn DETUNE fully right",
           "hear": "The VCOs a half semitone apart: sour and wild."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.403,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "dmini-three-note-pad",
@@ -325,7 +358,17 @@
           "try": "Lower ATTACK to 2",
           "hear": "Chords that start at once, like an organ."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.45
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "dmini-sweeping-pad",
@@ -392,7 +435,17 @@
           "try": "Turn LFO RATE up to 5",
           "hear": "A faster, wah-like wobble."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.224,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "dmini-octave-organ",
@@ -442,7 +495,17 @@
           "try": "Switch OSC MOD on and turn MOD DEPTH to 1 with LFO RATE at 6",
           "hear": "A fast vibrato, like a rotary speaker."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.955,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "dmini-poly-pluck",
@@ -503,7 +566,22 @@
           "try": "Switch CONTOUR DECAY off",
           "hear": "Each chord cut off the moment you let go."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.349,
+          "feedback": 0.32,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "dmini-ring-bells",
@@ -558,7 +636,18 @@
           "try": "Set WAVEFORM to the sawtooth",
           "hear": "A harsher, buzzier clang, like scrap metal."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.539,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "dmini-ring-growl",
@@ -609,7 +698,17 @@
           "try": "Turn DETUNE back towards the centre",
           "hear": "The pulse slowing until the growl is a still tone an octave up."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.25,
+          "tone": 0.598
+        },
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "dmini-random-bleeps",
@@ -667,7 +766,18 @@
           "try": "Switch OSC MOD on as well",
           "hear": "The pitch jumping with the filter: classic random-note bleeps."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.4,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "dmini-saw-zap",
@@ -720,7 +830,18 @@
           "try": "Press SQUARE (key 43)",
           "hear": "The pitch leaping between two notes instead of sweeping."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.4,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "dmini-breathy-flute",
@@ -783,7 +904,13 @@
           "try": "Turn NOISE up to 6",
           "hear": "More air than tone, like an overblown pan pipe."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "dmini-brass-swell",
@@ -838,7 +965,861 @@
           "try": "Turn DETUNE to 1",
           "hear": "A looser section, as if several players."
         }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
+    },
+    {
+      "id": "seq-pulse",
+      "name": "Sequencer Pulse Bass",
+      "ref": "Tight, clicky bass for fast repeating patterns, the sequenced engine of Donna Summer’s \"I Feel Love\"",
+      "artist": "Giorgio Moroder",
+      "tags": ["seq", "bass", "disco", "70s"],
+      "level": 2,
+      "blurb": "Tight, clicky bass made for fast repeating patterns.",
+      "how": "A sequence like this needs notes that start and stop quickly. MODE on OCT puts three sawtooths on each key, the note with an octave above and an octave below, so a one-note line has both a floor and an edge. The D MINI has one contour for the filter and the loudness, and that suits it here: with no SUSTAIN and a short DECAY they shut together, and every note is the same small blip.",
+      "phrase": {
+        "bpm": 126,
+        "loop": true,
+        "steps": [
+          [0, 36, 0.2],
+          [0.25, 36, 0.2],
+          [0.5, 48, 0.2],
+          [0.75, 36, 0.2],
+          [1, 43, 0.2],
+          [1.25, 36, 0.2],
+          [1.5, 46, 0.2],
+          [1.75, 48, 0.2],
+          [2, 36, 0.2],
+          [2.25, 36, 0.2],
+          [2.5, 48, 0.2],
+          [2.75, 36, 0.2],
+          [3, 43, 0.2],
+          [3.25, 46, 0.2],
+          [3.5, 43, 0.2],
+          [3.75, 41, 0.2]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Three octaves of sawtooth",
+          "module": "mode",
+          "why": "MODE on OCT stacks the three VCOs (voltage-controlled oscillators, which make the raw tone) an octave apart, and SCALE at 16′ moves the whole stack down an octave.\n- Mode OCT\n- Scale 16′: the lowest of the three is now two octaves under the key\n- Listen for: a huge, bright buzz, low and high at once.",
+          "set": {
+            "voice.mode": "oct",
+            "osc.scale": "16"
+          }
+        },
+        {
+          "title": "Shut the filter most of the way",
+          "module": "filter",
+          "why": "The low-pass filter takes the highs off. CUTOFF low leaves a dark body, and EMPHASIS puts a tick on the edge of it.\n- CUTOFF −2.2 · 138 Hz\n- EMPHASIS 4.2\n- Listen for: a dark, slightly nasal tone.",
+          "set": {
+            "filter.cutoff": -2.2,
+            "filter.emphasis": 4.2
+          }
+        },
+        {
+          "title": "One short blip a note",
+          "module": "env",
+          "why": "CNTR AMT opens the filter at the start of each note. SUSTAIN at 0 and a short DECAY close the filter and the loudness together.\n- Contour amount 5.2\n- DECAY 3.2 · 150 ms\n- SUSTAIN 0\n- Listen for: tight, even blips, however long you hold the key.",
+          "set": {
+            "filter.contour": 5.2,
+            "contour.decay": 3.2,
+            "contour.sustain": 0
+          }
+        }
+      ],
+      "context": {
+        "voice.mode": "In this sound: OCT. The top VCO gives each blip its click and the bottom one its weight."
+      },
+      "tweaks": [
+        {
+          "id": "contour.decay",
+          "try": "Turn DECAY slowly up to 4.5 and back while it plays",
+          "hear": "The blips open into a rolling, wetter line, then tighten again."
+        },
+        {
+          "id": "voice.mode",
+          "try": "Set MODE to UNI",
+          "hear": "One octave in place of three: leaner, and the floor drops out."
+        }
       ]
+    },
+    {
+      "id": "popping-pluck",
+      "name": "Popping Pluck",
+      "ref": "A very short, hollow \"pop\" on every note, the bouncing melody of Hot Butter’s \"Popcorn\"",
+      "artist": "Hot Butter",
+      "tags": ["pluck", "pop", "70s"],
+      "level": 1,
+      "blurb": "A very short, hollow \"pop\" on every note, made for quick, bouncing melodies.",
+      "how": "A pop is a note that is nearly all attack. The contour starts at once, has no SUSTAIN and is over in about a tenth of a second, and because it moves the filter as well as the loudness, the brightness goes with the note. The square wave makes it hollow, and OCT at 4′ puts two more squares above and below, so the pop has a high click and a wooden body.",
+      "phrase": {
+        "bpm": 132,
+        "loop": true,
+        "steps": [
+          [0, 69, 0.2],
+          [0.5, 76, 0.2],
+          [1, 72, 0.2],
+          [1.5, 76, 0.2],
+          [2, 67, 0.2],
+          [2.5, 74, 0.2],
+          [3, 71, 0.2],
+          [3.25, 72, 0.2],
+          [3.5, 74, 0.2],
+          [4, 69, 0.2],
+          [4.5, 76, 0.2],
+          [5, 72, 0.2],
+          [5.5, 81, 0.2],
+          [6, 79, 0.2],
+          [6.5, 76, 0.2],
+          [7, 72, 0.2],
+          [7.5, 69, 0.4]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Hollow squares, up high",
+          "module": "mode",
+          "why": "WAVEFORM on the square, MODE on OCT and SCALE at 4′: the lowest of the three VCOs plays the key’s own pitch and the others sit one and two octaves above.\n- Mode OCT\n- Scale 4′\n- Waveform Square\n- Listen for: a bright, hollow, whistling tone.",
+          "set": {
+            "voice.mode": "oct",
+            "osc.scale": "4",
+            "osc.wave": "sq"
+          }
+        },
+        {
+          "title": "Cut it to a pop",
+          "module": "env",
+          "why": "SUSTAIN at 0 and a very short DECAY leave only the front of each note.\n- DECAY 2.9 · 110 ms\n- SUSTAIN 0\n- Listen for: a dry tick at each key.",
+          "set": {
+            "contour.decay": 2.9,
+            "contour.sustain": 0
+          }
+        },
+        {
+          "title": "Give the tick a mouth",
+          "module": "filter",
+          "why": "CUTOFF half way, with CNTR AMT to open it on each note and some EMPHASIS to round the movement into a pop.\n- CUTOFF −0.4 · 480 Hz\n- EMPHASIS 4.5\n- Contour amount 4\n- Listen for: a short, rubbery pop, like a cork.",
+          "set": {
+            "filter.cutoff": -0.4,
+            "filter.emphasis": 4.5,
+            "filter.contour": 4
+          }
+        }
+      ],
+      "context": {
+        "contour.decay": "In this sound: about a tenth of a second. It is the length of the pop, and holding a key longer changes nothing."
+      },
+      "tweaks": [
+        {
+          "id": "contour.decay",
+          "try": "Turn DECAY up to 4",
+          "hear": "The pops turn into little bells that run into each other."
+        },
+        {
+          "id": "filter.emphasis",
+          "try": "Turn EMPHASIS up to 7.5",
+          "hear": "Wetter and rounder, like drips."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.25,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.16
+        }
+      }
+    },
+    {
+      "id": "kids-indie-lead",
+      "name": "Wide Indie Lead",
+      "ref": "A bright, wide, slightly wobbly lead for a sing-along hook, the synth line of MGMT’s \"Kids\"",
+      "artist": "MGMT",
+      "tags": ["lead", "indie", "synth-pop", "2000s"],
+      "level": 1,
+      "blurb": "A bright, wide, slightly wobbly lead for a sing-along hook.",
+      "how": "Indie synth hooks like \"Kids\" are bright, simple and slightly wonky. OCT gives the sawtooth an octave above and an octave below on one key. DETUNE pulls the three apart so they rub, and a light vibrato leans on the pitch the whole time.",
+      "phrase": {
+        "bpm": 122,
+        "loop": true,
+        "steps": [
+          [0, 76, 0.5],
+          [0.5, 74, 0.5],
+          [1, 72, 0.5],
+          [1.5, 74, 0.5],
+          [2, 76, 1],
+          [3, 79, 1],
+          [4, 77, 0.5],
+          [4.5, 76, 0.5],
+          [5, 74, 1],
+          [6, 72, 2]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Sawtooths in octaves, rubbing",
+          "module": "mode",
+          "why": "MODE on OCT for the width, and a little DETUNE so the octaves are not quite true.\n- Mode OCT\n- DETUNE 0.9 · +0.1 st: past “in tune”, well short of “wrong”\n- Listen for: a wide, bright buzz that shimmers as you hold it.",
+          "set": {
+            "voice.mode": "oct",
+            "osc.detune": 0.9
+          }
+        },
+        {
+          "title": "Leave it open",
+          "module": "filter",
+          "why": "CUTOFF well up, with a touch of EMPHASIS to put a shine on the top.\n- CUTOFF 1.7 · 2.0 kHz\n- EMPHASIS 2\n- Listen for: the fizz comes off and the tune stays bright.",
+          "set": {
+            "filter.cutoff": 1.7,
+            "filter.emphasis": 2
+          }
+        },
+        {
+          "title": "Soft edges and a wobble",
+          "module": "mod",
+          "why": "A small ATTACK rounds the start of each note. OSC MOD sends the LFO (low-frequency oscillator, a slow wave that moves other controls) to the pitch, with MOD DEPTH barely up.\n- ATTACK 1.6 · 11 ms\n- DECAY 3.6 · 210 ms\n- OSC MOD on\n- MOD DEPTH 1.2\n- LFO RATE 5.4 · 4.97 Hz\n- Listen for: a slightly seasick lead you want to sing along with.",
+          "set": {
+            "contour.attack": 1.6,
+            "contour.decay": 3.6,
+            "mod.toOsc": true,
+            "mod.depth": 1.2,
+            "lfo.rate": 5.4
+          }
+        }
+      ],
+      "context": {
+        "osc.detune": "In this sound: DETUNE is the wonkiness. It moves two of the VCOs, one up and one down."
+      },
+      "tweaks": [
+        {
+          "id": "mod.depth",
+          "try": "Turn MOD DEPTH up to 2.2",
+          "hear": "The wobble grows from charming to unwell."
+        },
+        {
+          "id": "osc.detune",
+          "try": "Turn DETUNE to 0",
+          "hear": "The octaves lock together: cleaner, and rather plain."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.332,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
+    },
+    {
+      "id": "dmini-anchor-and-kite",
+      "name": "Anchor and Kite",
+      "ref": "One long low note with a tune over it, the held note struck again by every note of the tune",
+      "artist": "Folk",
+      "tags": ["keys", "paraphonic", "two-hands"],
+      "level": 2,
+      "blurb": "A low note held by one hand, breathing in time with the tune in the other.",
+      "how": "In POLY each key gets a VCO of its own, but all of them go through one filter and one contour, and every new key starts that contour again. So the low note you hold does not sit still: each note of the tune strikes it afresh. On a synth with a contour for each note the bass would fade behind the melody. Here the two hands move as one.",
+      "phrase": {
+        "bpm": 92,
+        "loop": true,
+        "steps": [
+          [0, 45, 3.9, 0.8],
+          [0, 64, 0.4, 0.8],
+          [0.5, 69, 0.4, 0.8],
+          [1, 72, 0.9, 0.8],
+          [2, 71, 0.4, 0.8],
+          [2.5, 69, 0.4, 0.8],
+          [3, 67, 0.9, 0.8],
+          [4, 41, 3.9, 0.8],
+          [4, 65, 0.4, 0.8],
+          [4.5, 69, 0.4, 0.8],
+          [5, 72, 0.9, 0.8],
+          [6, 74, 0.4, 0.8],
+          [6.5, 72, 0.4, 0.8],
+          [7, 69, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A key each",
+          "module": "mode",
+          "why": "MODE on POLY, so a held low note keeps its own VCO while the tune takes the other two. A little DETUNE keeps the hands from sounding like one instrument.\n- Mode POLY\n- DETUNE 0.4 · 0 st\n- Listen for: hold a low A and play above it: two notes, both plain and buzzing.",
+          "set": {
+            "voice.mode": "poly",
+            "osc.detune": 0.4
+          }
+        },
+        {
+          "title": "Warm the sawtooth",
+          "module": "filter",
+          "why": "CUTOFF below the middle, and CNTR AMT to brighten the start of each note.\n- CUTOFF −0.8 · 364 Hz\n- EMPHASIS 1.5\n- Contour amount 3.5\n- Listen for: a duller, rounder pair of notes.",
+          "set": {
+            "filter.cutoff": -0.8,
+            "filter.emphasis": 1.5,
+            "filter.contour": 3.5
+          }
+        },
+        {
+          "title": "A contour they share",
+          "module": "env",
+          "why": "DECAY at about half a second and SUSTAIN half way, so each strike falls back but never to nothing.\n- ATTACK 0.8 · 3 ms\n- DECAY 4.8 · 520 ms\n- SUSTAIN 4.5\n- Listen for: keep the low note down: it swells again every time the other hand plays.",
+          "set": {
+            "contour.attack": 0.8,
+            "contour.decay": 4.8,
+            "contour.sustain": 4.5
+          }
+        }
+      ],
+      "context": {
+        "voice.mode": "In this sound: POLY. Three VCOs and one contour, which is why the held note moves with the tune."
+      },
+      "tweaks": [
+        {
+          "id": "contour.decay",
+          "try": "Turn DECAY down to 3.5, then up to 6.5",
+          "hear": "Short, it is a plucked lute. Long, the notes run together like an accordion."
+        },
+        {
+          "id": "contour.sustain",
+          "try": "Turn SUSTAIN up to 10",
+          "hear": "The strikes vanish and the low note stands still, like an organ."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.26
+        }
+      }
+    },
+    {
+      "id": "dmini-side-door",
+      "name": "Side Door",
+      "ref": "Clipped three-note minor chords that never land on the first beat",
+      "artist": "House",
+      "tags": ["keys", "stab", "chords"],
+      "level": 1,
+      "blurb": "Short minor chords, all of them just off the beat.",
+      "how": "Three keys, three VCOs, one filter. A house stab is usually a chord sampled from a record and played back whole, so its notes open and shut as one. The D MINI does that by nature, since its three notes share a contour. DECAY is the knob to play: a little more of it and the chord stops knocking and starts to sing.",
+      "phrase": {
+        "bpm": 124,
+        "loop": true,
+        "steps": [
+          [0.5, 60, 0.2, 0.8],
+          [0.5, 63, 0.2, 0.8],
+          [0.5, 67, 0.2, 0.8],
+          [1.25, 60, 0.2, 0.8],
+          [1.25, 63, 0.2, 0.8],
+          [1.25, 67, 0.2, 0.8],
+          [2, 58, 0.2, 0.8],
+          [2, 62, 0.2, 0.8],
+          [2, 65, 0.2, 0.8],
+          [3, 60, 0.3, 0.8],
+          [3, 63, 0.3, 0.8],
+          [3, 67, 0.3, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Three saws, not quite together",
+          "module": "osc",
+          "why": "MODE stays on POLY and WAVEFORM on the sawtooth. DETUNE a little up roughens the chord.\n- DETUNE 0.7 · +0.1 st\n- Listen for: hold three keys: a bright, slightly sour chord.",
+          "set": {
+            "osc.detune": 0.7
+          }
+        },
+        {
+          "title": "Knock, and shut",
+          "module": "env",
+          "why": "SUSTAIN at 0 and a short DECAY, so the chord is gone almost before your hand is.\n- DECAY 3.6 · 210 ms\n- SUSTAIN 0\n- Listen for: a chord that knocks and stops.",
+          "set": {
+            "contour.decay": 3.6,
+            "contour.sustain": 0
+          }
+        },
+        {
+          "title": "Round the front off",
+          "module": "filter",
+          "why": "CUTOFF down, CNTR AMT up to open it on each chord, and some EMPHASIS for the vowel in the middle.\n- CUTOFF −1.4 · 240 Hz\n- EMPHASIS 3.5\n- Contour amount 5\n- Listen for: a warm “dup” where the buzz was.",
+          "set": {
+            "filter.cutoff": -1.4,
+            "filter.emphasis": 3.5,
+            "filter.contour": 5
+          }
+        }
+      ],
+      "context": {
+        "contour.decay": "In this sound: DECAY is the length and the brightness at once, since one contour does both."
+      },
+      "tweaks": [
+        {
+          "id": "contour.decay",
+          "try": "Turn DECAY slowly between 3 and 5.2 while it plays",
+          "hear": "The chords open out from a knock to a ring, and close again."
+        },
+        {
+          "id": "osc.wave",
+          "try": "Set WAVEFORM to the square",
+          "hear": "Hollower and more like an organ."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.38,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
+    },
+    {
+      "id": "dmini-one-finger-riff",
+      "name": "One-Finger Riff",
+      "ref": "A palm-muted riff in power chords, played with a single finger",
+      "artist": "Hard rock",
+      "tags": ["lead", "fifths", "riff"],
+      "level": 1,
+      "blurb": "A crunching rock riff in power chords, a whole chord to each key.",
+      "how": "A power chord is a note, the fifth above it and an octave: no third, so it is neither major nor minor and takes any amount of dirt. 5TH tunes the VCOs to exactly that, a fifth above the key and an octave below it. Whatever line one finger plays comes out as chords. Short notes sound muted and long ones ring, so the riff is all in how long you hold.",
+      "phrase": {
+        "bpm": 132,
+        "loop": true,
+        "steps": [
+          [0, 52, 0.2, 0.8],
+          [0.5, 52, 0.2, 0.8],
+          [1, 55, 0.9, 0.8],
+          [2, 52, 0.2, 0.8],
+          [2.5, 57, 0.9, 0.8],
+          [3.5, 55, 0.4, 0.8],
+          [4, 52, 0.2, 0.8],
+          [4.5, 52, 0.2, 0.8],
+          [5, 59, 0.9, 0.8],
+          [6, 57, 0.4, 0.8],
+          [6.5, 55, 0.4, 0.8],
+          [7, 50, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A chord on every key",
+          "module": "mode",
+          "why": "MODE on 5TH, with a touch of DETUNE to thicken it like a second guitar.\n- Mode 5TH\n- DETUNE 0.5 · +0.1 st\n- Listen for: press one key: a full, open chord.",
+          "set": {
+            "voice.mode": "fifth",
+            "osc.detune": 0.5
+          }
+        },
+        {
+          "title": "Take it off the top",
+          "module": "filter",
+          "why": "CUTOFF near the middle with a little EMPHASIS, and CNTR AMT to put a pick on the front of each note.\n- CUTOFF 0.2 · 726 Hz\n- EMPHASIS 2.5\n- Contour amount 3\n- Listen for: thicker and darker, with a scrape at the start.",
+          "set": {
+            "filter.cutoff": 0.2,
+            "filter.emphasis": 2.5,
+            "filter.contour": 3
+          }
+        },
+        {
+          "title": "Let the hand do the muting",
+          "module": "env",
+          "why": "A short DECAY and SUSTAIN well up: the chord holds while you hold and stops soon after you let go.\n- DECAY 3 · 120 ms\n- SUSTAIN 7\n- Listen for: tap a key, then hold it: a chug, then a chord.",
+          "set": {
+            "contour.decay": 3,
+            "contour.sustain": 7
+          }
+        }
+      ],
+      "context": {
+        "voice.mode": "In this sound: 5TH. On a Minimoog this is three oscillators tuned by ear; here it is one click."
+      },
+      "tweaks": [
+        {
+          "id": "voice.mode",
+          "try": "Set MODE to UNI",
+          "hear": "The same riff with the chords taken out. It is a bass line now."
+        },
+        {
+          "id": "osc.wave",
+          "try": "Set WAVEFORM to the narrow pulse",
+          "hear": "Thin and wiry, like a guitar plugged straight into the desk."
+        }
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.3,
+          "tone": 0.565
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.16
+        }
+      }
+    },
+    {
+      "id": "dmini-sweet-and-sour",
+      "name": "Sweet and Sour Bells",
+      "ref": "Two-note chords multiplied together: fifths that ring true, and one tritone that does not",
+      "artist": "Electronic",
+      "tags": ["keys", "ring-mod", "bell"],
+      "level": 3,
+      "blurb": "Bells that chime sweetly on some pairs of keys and clang on others.",
+      "how": "A ring modulator multiplies two notes and gives you their sum and their difference, and neither of the notes you played. Play a fifth and its two pitches are as two to three: the difference is one, an octave under the lower key, and the sum is five, a major third high above. All of it belongs to one chord, so it rings sweet. A tritone has no such simple ratio, so its sum and difference belong to nothing, and it clangs. RING POLY lets your fingers choose.",
+      "phrase": {
+        "bpm": 84,
+        "loop": true,
+        "steps": [
+          [0, 64, 1.4, 0.8],
+          [0, 71, 1.4, 0.8],
+          [1.5, 62, 0.4, 0.8],
+          [1.5, 69, 0.4, 0.8],
+          [2, 67, 1.9, 0.8],
+          [2, 74, 1.9, 0.8],
+          [4, 65, 1.9, 0.8],
+          [4, 71, 1.9, 0.8],
+          [6, 64, 1.9, 0.8],
+          [6, 71, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Multiply two keys",
+          "module": "mode",
+          "why": "MODE on RING POLY gives the first two keys a VCO each and sends only their product on. WAVEFORM on the triangle keeps it clean enough to hear why.\n- Mode RING POLY\n- Waveform Triangle\n- Listen for: hold E and the B above it, then F and the same B: a chord, then an argument.",
+          "set": {
+            "voice.mode": "ringPoly",
+            "osc.wave": "tri"
+          }
+        },
+        {
+          "title": "Strike it",
+          "module": "env",
+          "why": "No SUSTAIN and a long DECAY, so each pair is hit once and rings away. DECAY is the size of the bell.\n- DECAY 6 · 1.2 s\n- SUSTAIN 0\n- Listen for: a chime that fades over a second or so.",
+          "set": {
+            "contour.decay": 6,
+            "contour.sustain": 0
+          }
+        },
+        {
+          "title": "Let the clang fade first",
+          "module": "filter",
+          "why": "In a real bell the high partials die before the low ones. CUTOFF part way down with CNTR AMT opening it does the same.\n- CUTOFF 0.6 · 957 Hz\n- Contour amount 3\n- Listen for: a bright strike that mellows as it rings.",
+          "set": {
+            "filter.cutoff": 0.6,
+            "filter.contour": 3
+          }
+        }
+      ],
+      "context": {
+        "voice.mode": "In this sound: RING POLY. It needs two keys down. Try every interval you know, since each is its own bell."
+      },
+      "tweaks": [
+        {
+          "id": "contour.decay",
+          "try": "Turn DECAY down to 4.5, then up to 7",
+          "hear": "From a toy glockenspiel to a church."
+        },
+        {
+          "id": "osc.wave",
+          "try": "Set WAVEFORM to the square",
+          "hear": "Every harmonic is multiplied as well: the sweet bells turn sour too."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.3,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.36
+        }
+      }
+    },
+    {
+      "id": "dmini-loaded-dice",
+      "name": "Loaded Dice",
+      "ref": "Held chords whose brightness is thrown to a new random place on every sixteenth note",
+      "artist": "IDM",
+      "tags": ["seq", "sample-and-hold", "chords"],
+      "level": 2,
+      "blurb": "Held chords that flicker at random, exactly in time.",
+      "how": "RAND makes the LFO a sample and hold: it jumps to a random level, waits, and jumps again. Sent to the filter, it rolls a new brightness for the chord each time. What makes it music is the timing. LFO RATE is set to eight jumps a second, which is sixteenth notes at this tempo, and TRIGGER SYNC starts the count again at each key, so the dice always land on the beat.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 45, 7.9, 0.8],
+          [1, 60, 2.9, 0.8],
+          [1, 64, 2.9, 0.8],
+          [5, 59, 2.9, 0.8],
+          [5, 62, 2.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A chord with something to flicker",
+          "module": "filter",
+          "why": "MODE stays on POLY. CUTOFF near the middle and EMPHASIS well up, so a small move of the filter is easy to hear.\n- CUTOFF −0.6 · 418 Hz\n- EMPHASIS 5.5\n- Listen for: a nasal, held chord.",
+          "set": {
+            "filter.cutoff": -0.6,
+            "filter.emphasis": 5.5
+          }
+        },
+        {
+          "title": "Roll the dice",
+          "module": "lfo",
+          "why": "Press RAND, and send the LFO (low-frequency oscillator, a slow wave that moves other controls) to the cutoff with FILTER MODULATION and MOD DEPTH.\n- LFO wave RAND\n- FILTER MODULATION on\n- MOD DEPTH 5.5\n- Listen for: the chord’s brightness jumping about, out of time.",
+          "set": {
+            "lfo.shape": "rand",
+            "mod.toFilter": true,
+            "mod.depth": 5.5
+          }
+        },
+        {
+          "title": "Load them",
+          "module": "lfo",
+          "why": "LFO RATE sets how often it jumps, and TRIGGER SYNC lines the jumps up with your playing.\n- LFO RATE 5.99 · 7.99 Hz: sixteenth notes at 120 beats a minute\n- TRIGGER SYNC lit\n- Listen for: random colours, in strict time.",
+          "set": {
+            "lfo.rate": 5.99,
+            "lfo.keySync": true
+          }
+        },
+        {
+          "title": "Hold it up",
+          "module": "env",
+          "why": "SUSTAIN high, so the chord stays while the dice roll, and a soft start and end.\n- ATTACK 1.5 · 9 ms\n- DECAY 4.5 · 420 ms\n- SUSTAIN 8\n- Listen for: a chord that never stops moving and never moves the same way twice.",
+          "set": {
+            "contour.attack": 1.5,
+            "contour.decay": 4.5,
+            "contour.sustain": 8
+          }
+        }
+      ],
+      "context": {
+        "lfo.shape": "In this sound: RAND. A Minimoog has nothing like it on its panel; here it is one key."
+      },
+      "tweaks": [
+        {
+          "id": "mod.depth",
+          "try": "Turn MOD DEPTH slowly from 2.5 to 6.5 while it plays",
+          "hear": "From a candle to a faulty strip light."
+        },
+        {
+          "id": "lfo.keySync",
+          "try": "Press TRIGGER SYNC to turn it off",
+          "hear": "The jumps slip off the beat, and it stops being a rhythm."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.4,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
+    },
+    {
+      "id": "dmini-two-for-one",
+      "name": "Two for One",
+      "ref": "An octave-jumping disco bass where every key plays two notes, the high one first",
+      "artist": "Italo disco",
+      "tags": ["bass", "octaves", "lfo"],
+      "level": 3,
+      "blurb": "Press one key and get two bass notes, an octave apart.",
+      "how": "The square LFO is not a wobble here but a second player. It holds the pitch six semitones above the key for the first half of its cycle and six below for the second, and those two notes are an octave apart. TRIGGER SYNC starts the cycle at each key, so the high note is always first, and LFO RATE makes one cycle last an eighth note at this tempo. The price: no VCO ever plays the key you press. Press D♯ and you hear two As.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 39, 0.4, 0.8],
+          [0.5, 39, 0.4, 0.8],
+          [1, 39, 0.4, 0.8],
+          [1.5, 42, 0.4, 0.8],
+          [2, 39, 0.4, 0.8],
+          [2.5, 39, 0.4, 0.8],
+          [3, 37, 0.4, 0.8],
+          [3.5, 34, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "One solid note",
+          "module": "mode",
+          "why": "MODE on UNI, so all three VCOs move together, with the plain sawtooth.\n- Mode UNI\n- Listen for: a hard, plain bass note.",
+          "set": {
+            "voice.mode": "uni"
+          }
+        },
+        {
+          "title": "Split it in two",
+          "module": "lfo",
+          "why": "Press SQUARE and switch OSC MOD on, so the LFO (low-frequency oscillator, a slow wave that moves other controls) throws the pitch up and down. MOD DEPTH sets how far: this position is six semitones each way.\n- LFO wave SQUARE\n- OSC MOD on\n- MOD DEPTH 7.07: a hair either side and the octave is out of tune\n- Listen for: hold a key: two notes an octave apart, taking turns.",
+          "set": {
+            "lfo.shape": "sq",
+            "mod.toOsc": true,
+            "mod.depth": 7.07
+          }
+        },
+        {
+          "title": "Lock it to your fingers",
+          "module": "lfo",
+          "why": "TRIGGER SYNC lit starts every key on the high note, and LFO RATE fits both notes into an eighth.\n- TRIGGER SYNC lit\n- LFO RATE 5.13 · 4.00 Hz: one high, one low, in each eighth note at 120 beats a minute\n- Listen for: play steady eighths: sixteenths come out.",
+          "set": {
+            "lfo.keySync": true,
+            "lfo.rate": 5.13
+          }
+        },
+        {
+          "title": "Shape it as a bass",
+          "module": "filter",
+          "why": "CUTOFF low with some EMPHASIS, and a short contour to give each key a push.\n- CUTOFF −1.2 · 276 Hz\n- EMPHASIS 3.5\n- Contour amount 3.5\n- DECAY 3.4 · 180 ms\n- SUSTAIN 4.5\n- Listen for: a galloping disco bass.",
+          "set": {
+            "filter.cutoff": -1.2,
+            "filter.emphasis": 3.5,
+            "filter.contour": 3.5,
+            "contour.decay": 3.4,
+            "contour.sustain": 4.5
+          }
+        }
+      ],
+      "context": {
+        "lfo.keySync": "In this sound: TRIGGER SYNC does the work. Without it the two notes come round when they like."
+      },
+      "tweaks": [
+        {
+          "id": "filter.cutoff",
+          "try": "Turn CUTOFF slowly between −2.2 and 0.6 while it plays",
+          "hear": "The gallop goes under a blanket and comes out again."
+        },
+        {
+          "id": "lfo.rate",
+          "try": "Turn LFO RATE up to 6",
+          "hear": "Four notes to a key: high, low, high, low."
+        }
+      ]
+    },
+    {
+      "id": "dmini-turned-while-recording",
+      "name": "Turned While Recording",
+      "ref": "A sixteen-step line that repeats exactly while its CUTOFF and DECAY do not",
+      "artist": "Minimal techno",
+      "tags": ["seq", "motion", "mono"],
+      "level": 2,
+      "blurb": "A plain little sequence brought to life by two knobs.",
+      "how": "The notes here are nothing much, and they never change. The D MINI’s sequencer records knob moves along with the steps (it calls them MOTION), so a loop like this is finished with the hands: one on CUTOFF, one on DECAY. Here the two hands are the sequencer’s mod lanes. When both knobs are up the line floods, and when both are down it is only a tick.",
+      "phrase": {
+        "bpm": 122,
+        "loop": true,
+        "steps": [
+          [0, 48, 0.1375, 0.8],
+          [0.5, 48, 0.1375, 0.8],
+          [0.75, 55, 0.1375, 0.8],
+          [1.25, 48, 0.1375, 0.8],
+          [1.5, 51, 0.1375, 0.8],
+          [2, 48, 0.1375, 0.8],
+          [2.5, 58, 0.1375, 0.8],
+          [2.75, 48, 0.1375, 0.8],
+          [3.25, 55, 0.1375, 0.8],
+          [3.5, 53, 0.1375, 0.8],
+          [3.75, 51, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A square, an octave down",
+          "module": "mode",
+          "why": "MODE on UNI for one solid note, WAVEFORM on the square and SCALE at 16′.\n- Mode UNI\n- Waveform Square\n- Scale 16′\n- Listen for: a hollow, low tone.",
+          "set": {
+            "voice.mode": "uni",
+            "osc.wave": "sq",
+            "osc.scale": "16"
+          }
+        },
+        {
+          "title": "Give the knobs something to do",
+          "module": "filter",
+          "why": "CUTOFF low, EMPHASIS well up and CNTR AMT half way: now a small turn of CUTOFF or DECAY changes the line a lot.\n- CUTOFF −2 · 159 Hz\n- EMPHASIS 5.8\n- Contour amount 4.5\n- Listen for: a wet chirp at the front of each note.",
+          "set": {
+            "filter.cutoff": -2,
+            "filter.emphasis": 5.8,
+            "filter.contour": 4.5
+          }
+        },
+        {
+          "title": "Start from a tick",
+          "module": "env",
+          "why": "No SUSTAIN, and DECAY short. This is where the line rests before the hands get to it.\n- DECAY 2.8 · 100 ms\n- SUSTAIN 0\n- Listen for: a small, dry, ticking line.",
+          "set": {
+            "contour.decay": 2.8,
+            "contour.sustain": 0
+          }
+        }
+      ],
+      "context": {
+        "filter.cutoff": "In this sound: one hand’s knob. It swells and sinks once a bar.",
+        "contour.decay": "In this sound: the other hand’s. It lengthens the notes over a longer stretch."
+      },
+      "tweaks": [
+        {
+          "id": "filter.cutoff",
+          "try": "In the sequencer’s Mod lanes, draw the CUTOFF lane to climb for a whole bar and drop at the end",
+          "hear": "A build and a release, from the same sixteen notes."
+        },
+        {
+          "id": "contour.decay",
+          "try": "Clear the DECAY lane and leave DECAY at 2.8",
+          "hear": "The brightness still moves, but the line stays dry and small."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.336,
+          "feedback": 0.38,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     }
   ]
 }

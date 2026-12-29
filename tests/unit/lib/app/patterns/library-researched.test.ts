@@ -325,7 +325,7 @@ describe('the research batches', () => {
         'Thom Yorke',
         'U2',
       ],
-      161,
+      162,
     ],
     [
       't-165',
@@ -368,7 +368,7 @@ describe('the research batches', () => {
         'Robin S',
         'Second Phase',
       ],
-      184,
+      186,
     ],
     [
       't-166',
@@ -517,13 +517,13 @@ describe('the research batches', () => {
    * sounds are credited to a genre that sounds on other synths share, so an artist roster cannot hold them: each is
    * checked below, pattern by sound, instead.
    */
-  const composed = ['t-301', 't-304', 't-312', 't-486', 't-487', 't-489'];
+  const composed = ['t-301', 't-304', 't-312', 't-486', 't-487', 't-489', 't-510'];
   /**
    * The composed batches whose songs need no lanes (`f-livelier-patterns` t-304): new songs for sounds already in the
    * library, which chain two parts and move a control only where the song is better for it. The TB-303's (t-486) are the
    * same.
    */
-  const lanesOptional = ['t-304', 't-486', 't-487', 't-489'];
+  const lanesOptional = ['t-304', 't-486', 't-487', 't-489', 't-510'];
 
   it('has a roster for every researched batch, so none goes unchecked below', () => {
     expect(

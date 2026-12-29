@@ -6823,6 +6823,46 @@
     {
       "sound": "minimoog-model-d/kaytranada-bounce-bass",
       "pattern": "researched:minimoog-model-d-songs/kaytranada-bounce-bass"
+    },
+    {
+      "sound": "d-mini/seq-pulse",
+      "pattern": "researched:giorgio-moroder/i-feel-love-bass"
+    },
+    {
+      "sound": "d-mini/popping-pluck",
+      "pattern": "researched:hot-butter/popcorn-theme"
+    },
+    {
+      "sound": "d-mini/kids-indie-lead",
+      "pattern": "researched:mgmt/kids-keyboard-riff"
+    },
+    {
+      "sound": "d-mini/dmini-anchor-and-kite",
+      "pattern": "researched:d-mini-songs/dmini-anchor-and-kite"
+    },
+    {
+      "sound": "d-mini/dmini-side-door",
+      "pattern": "researched:d-mini-songs/dmini-side-door"
+    },
+    {
+      "sound": "d-mini/dmini-one-finger-riff",
+      "pattern": "researched:d-mini-songs/dmini-one-finger-riff"
+    },
+    {
+      "sound": "d-mini/dmini-sweet-and-sour",
+      "pattern": "researched:d-mini-songs/dmini-sweet-and-sour"
+    },
+    {
+      "sound": "d-mini/dmini-loaded-dice",
+      "pattern": "researched:d-mini-songs/dmini-loaded-dice"
+    },
+    {
+      "sound": "d-mini/dmini-two-for-one",
+      "pattern": "researched:d-mini-songs/dmini-two-for-one"
+    },
+    {
+      "sound": "d-mini/dmini-turned-while-recording",
+      "pattern": "researched:d-mini-songs/dmini-turned-while-recording"
     }
   ],
   "notDefault": [
