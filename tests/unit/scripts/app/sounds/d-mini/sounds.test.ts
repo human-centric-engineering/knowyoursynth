@@ -21,11 +21,22 @@ const engineOf = (id: string): EngineParams => {
 };
 
 describe('the patches carried from the Model D', () => {
+  /** The name it has in place of the Model D's, which counts the oscillators. */
+  const RENAMED = ['bouncy-two-osc-bass'];
+  /** A riff of its own: the line the record plays, or one POLY can hold. */
+  const NEW_RIFF = ['nightcall-bass', 'tanpura-drone'];
+  const OCTAVE_DOWN = ['muted-house-bass', 'tycho-awake-pluck'];
+
   it('keep its name, credit, tempo and riff', () => {
     expect(FROM_MODEL_D.length).toBeGreaterThan(0);
     for (const s of FROM_MODEL_D) {
       const { name, artist, bpm, riff } = MODEL_D.find((m) => m.id === s.id)!;
-      expect(s, s.id).toMatchObject({ name, artist, bpm, riff });
+      expect(s, s.id).toMatchObject({ artist, bpm });
+      expect(s.name === name, s.id).toBe(!RENAMED.includes(s.id));
+      if (NEW_RIFF.includes(s.id)) continue;
+      const by = OCTAVE_DOWN.includes(s.id) ? 12 : 0;
+      const back = s.riff.map(([at, note, ...rest]) => [at, note + by, ...rest]);
+      expect(back, s.id).toEqual(riff);
     }
   });
 
@@ -51,6 +62,33 @@ describe('the lessons that count on the LFO', () => {
     const eighth = 60 / written.get('dmini-two-for-one')!.phrase.bpm / 2;
     expect(1 / lfo.rate / eighth).toBeCloseTo(1, 1);
     expect(lfo.keySync).toBe(true);
+  });
+
+  it.each([
+    // [sound, the tempo it plays at, beats to a cycle]
+    ['chopped-drive-bass', 122, 1 / 4],
+    ['berlin-lfo-pulse', 120, 1 / 4],
+    ['dmini-every-note-yawns', 90, 1],
+    ['dmini-wobble-on-cue', 140, 1 / 2],
+    ['dmini-somebody-at-the-door', 120, 2],
+  ])('start %s’s LFO with the key, in time at %i bpm', (id, bpm, beats) => {
+    const { lfo } = engineOf(id);
+    expect((lfo.rate * 60 * beats) / bpm).toBeCloseTo(1, 1);
+    expect(lfo.keySync).toBe(true);
+  });
+
+  it('ring Somebody at the Door a major third apart', () => {
+    const { routes } = engineOf('dmini-somebody-at-the-door');
+    const depth = routes.find((r) => r.src === 'lfo' && r.dst === 'pitchAll')!.amt;
+    expect(2 * depth).toBeCloseTo(4, 1);
+  });
+
+  it('leave the vibrato and the trill to the mod wheel', () => {
+    for (const id of ['dmini-held-breath', 'dmini-finger-trills'])
+      expect(
+        engineOf(id).routes.filter((r) => r.src === 'lfo'),
+        id
+      ).toEqual([]);
   });
 
   it('throw Loaded Dice on every sixteenth note', () => {

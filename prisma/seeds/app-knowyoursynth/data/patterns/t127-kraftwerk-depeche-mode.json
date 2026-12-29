@@ -381,7 +381,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/plain-pulse-lead", "take-5/t5-model-lead"],
+      "sounds": ["model-d/plain-pulse-lead", "d-mini/plain-pulse-lead", "take-5/t5-model-lead"],
       "research": {
         "work": "Kraftwerk, “The Model” (Das Model), The Man-Machine, 1978",
         "part": "The slow synth counter-line over the chorus: C, B–A, G, then C, B, E. Eight bars.",
@@ -1594,6 +1594,7 @@
       },
       "sounds": [
         "model-d/computer-love-melody",
+        "d-mini/computer-love-melody",
         "minimoog-model-d/computer-love-melody",
         "poly-d/pd-clean-melody",
         "super-gemini/sg-computer-love",
@@ -3411,7 +3412,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/stately-swell-lead", "malevolent/mal-tee-lead"],
+      "sounds": [
+        "model-d/stately-swell-lead",
+        "d-mini/stately-swell-lead",
+        "malevolent/mal-tee-lead"
+      ],
       "research": {
         "work": "Kraftwerk, “Trans-Europe Express”, Trans-Europe Express, 1977",
         "part": "The slow lead after the opening chord: F♯, E, then a long D♯. Four bars.",
@@ -5684,7 +5689,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/chopped-drive-bass"],
+      "sounds": ["model-d/chopped-drive-bass", "d-mini/chopped-drive-bass"],
       "research": {
         "work": "Depeche Mode, “Behind the Wheel”, Music for the Masses, 1987",
         "part": "The driving sixteenth-note bass of the intro: two bars on B, two on D, with a gap near the end of each bar.",

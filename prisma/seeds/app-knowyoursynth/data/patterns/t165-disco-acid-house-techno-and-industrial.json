@@ -7747,6 +7747,7 @@
       },
       "sounds": [
         "model-d/industrial-pump-bass",
+        "d-mini/industrial-pump-bass",
         "b2600/nin-grind-bass",
         "mantis/mantis-industrial-clang",
         "grandmother/gm-closer-fm-growl",
@@ -15590,7 +15591,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/planet-rock-bass", "polivoks/pv-electro-pluck"],
+      "sounds": [
+        "model-d/planet-rock-bass",
+        "d-mini/planet-rock-bass",
+        "polivoks/pv-electro-pluck"
+      ],
       "research": {
         "work": "Afrika Bambaataa & the Soulsonic Force, “Planet Rock”, 1982",
         "part": "A two-bar syncopated bass on E.",

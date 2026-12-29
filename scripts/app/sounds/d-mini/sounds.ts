@@ -3,7 +3,8 @@
  * these are written from what its panel does: the three VCOs stacked by MODE (unison, octaves, fifths), dealt out as
  * three-note chords in POLY, multiplied in the RING modes, and the one contour and four-wave LFO over them. The Model
  * D's and the Minimoog's libraries are listed beside them as sibling sounds. The first fourteen are here, the Model D's
- * that were written again for this panel in `carried.ts`, and the rest of its own in `own.ts` (t-510). After an edit, write
+ * that were written again for this panel in `carried.ts`, and the rest of its own in
+ * `own.ts`, `lines.ts` and `textures.ts` (t-510). After an edit, write
  * the library again and run its check:
  *
  *   npx tsx scripts/app/sounds/write.ts d-mini
@@ -12,7 +13,9 @@
  * See `.context/app/sound-specs.md`.
  */
 import { FROM_MODEL_D } from '@/scripts/app/sounds/d-mini/carried';
+import { LINES } from '@/scripts/app/sounds/d-mini/lines';
 import { OWN } from '@/scripts/app/sounds/d-mini/own';
+import { TEXTURES } from '@/scripts/app/sounds/d-mini/textures';
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
 
 export { EFFECTS } from '@/scripts/app/sounds/d-mini/effects';
@@ -737,4 +740,4 @@ const FIRST: SoundSpec[] = [
   },
 ];
 
-export const SOUNDS: SoundSpec[] = [...FIRST, ...FROM_MODEL_D, ...OWN];
+export const SOUNDS: SoundSpec[] = [...FIRST, ...FROM_MODEL_D, ...OWN, ...LINES, ...TEXTURES];

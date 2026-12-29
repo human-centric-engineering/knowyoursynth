@@ -811,6 +811,7 @@
       },
       "sounds": [
         "model-d/baroque-line-voice",
+        "d-mini/baroque-line-voice",
         "minimoog-model-d/baroque-line-voice",
         "solar-42n/solar-switched-on-bach",
         "malevolent/mal-switched-on-bach",
@@ -4733,7 +4734,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/tomita-french-horn", "minimoog-model-d/tomita-french-horn"],
+      "sounds": [
+        "model-d/tomita-french-horn",
+        "d-mini/tomita-french-horn",
+        "minimoog-model-d/tomita-french-horn"
+      ],
       "research": {
         "work": "Isao Tomita, “Jupiter, the Bringer of Jollity” (Gustav Holst, The Planets), The Planets, 1976",
         "part": "The tune of the Andante maestoso, eight bars of 3/4, the one later sung as “I Vow to Thee, My Country”.",
@@ -5118,6 +5123,7 @@
       },
       "sounds": [
         "model-d/radiophonic-gallop-bass",
+        "d-mini/radiophonic-gallop-bass",
         "minimoog-model-d/radiophonic-gallop-bass",
         "solar-42n/solar-galloping-bass",
         "mantis/mantis-gallop-bass",
@@ -8755,7 +8761,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/receding-arpeggio", "minimoog-model-d/receding-arpeggio"],
+      "sounds": [
+        "model-d/receding-arpeggio",
+        "d-mini/receding-arpeggio",
+        "minimoog-model-d/receding-arpeggio"
+      ],
       "research": {
         "work": "Klaus Schulze, “Crystal Lake”, Mirage, 1977",
         "part": "C minor seventh up three octaves and back, then A♭ major seventh: the high notes are where the sound fades.",
@@ -9725,6 +9735,7 @@
       },
       "sounds": [
         "model-d/rainbow-organ-arp",
+        "d-mini/rainbow-organ-arp",
         "minimoog-model-d/rainbow-organ-arp",
         "syntrx-ii/syntrx-riley",
         "donner-b1/b1-rainbow-curved"
@@ -11834,6 +11845,7 @@
       },
       "sounds": [
         "model-d/expanding-universe-pluck",
+        "d-mini/expanding-universe-pluck",
         "minimoog-model-d/expanding-universe-pluck",
         "syntrx-ii/syntrx-spiegel"
       ],
@@ -12812,6 +12824,7 @@
       },
       "sounds": [
         "model-d/baroque-hoedown-pluck",
+        "d-mini/baroque-hoedown-pluck",
         "minimoog-model-d/baroque-hoedown-pluck",
         "take-5/t5-baroque-hoedown",
         "malevolent/mal-hoedown-blip",
@@ -13622,7 +13635,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/aguirre-choir"],
+      "sounds": ["model-d/aguirre-choir", "d-mini/aguirre-choir"],
       "research": {
         "work": "Popol Vuh, “Aguirre I”, Aguirre, 1975",
         "part": "D, E, F and back, a note or two a bar: Florian Fricke’s choir organ, an instrument, not singers.",

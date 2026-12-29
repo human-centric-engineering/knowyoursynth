@@ -6104,6 +6104,7 @@
       "sounds": [
         "take-5/t5-backwards-swell",
         "model-d/backwards-guitar-swell",
+        "d-mini/backwards-guitar-swell",
         "minimoog-model-d/backwards-guitar-swell",
         "0-coast/zc-reverse-swell"
       ],
@@ -9583,7 +9584,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/fast-prog-lead", "polivoks/pv-fm-rasp"],
+      "sounds": ["model-d/fast-prog-lead", "d-mini/fast-prog-lead", "polivoks/pv-fm-rasp"],
       "research": {
         "work": "Yes, “Close to the Edge”, Close to the Edge, 1972",
         "part": "The top of Wakeman’s Minimoog chords before the chorus, in 6/4: E four times, G, F♯; D four times, F, E.",
@@ -13324,6 +13325,7 @@
       },
       "sounds": [
         "model-d/riders-piano-bass",
+        "d-mini/riders-piano-bass",
         "minimoog-model-d/riders-piano-bass",
         "deepmind-12d/rhodes-bass"
       ],
@@ -19518,6 +19520,7 @@
       },
       "sounds": [
         "model-d/oldfield-tubular-bells",
+        "d-mini/oldfield-tubular-bells",
         "minimoog-model-d/oldfield-tubular-bells",
         "take-5/t5-tubular-bells",
         "grandmother/gm-tubular-bells-motif"
@@ -21998,6 +22001,7 @@
       },
       "sounds": [
         "model-d/telstar-clavioline",
+        "d-mini/telstar-clavioline",
         "jupiter-4/j4-telstar-lead",
         "cat/cat-telstar-lead",
         "minimoog-model-d/telstar-clavioline"

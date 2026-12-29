@@ -4059,7 +4059,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/octave-sequence-bass"],
+      "sounds": ["model-d/octave-sequence-bass", "d-mini/octave-sequence-bass"],
       "research": {
         "work": "Daft Punk, “Giorgio by Moroder”, Random Access Memories, 2013",
         "part": "The first four bars of the modular synth’s sixteenth-note sequence, A minor to E minor, with the root bouncing an octave below.",
@@ -4894,7 +4894,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/muted-house-bass"],
+      "sounds": ["model-d/muted-house-bass", "d-mini/muted-house-bass"],
       "research": {
         "work": "Daft Punk, “Around the World”, Homework, 1997",
         "part": "The four-bar bass line: A, C and E each pushed off the beat, then the run down from F♯ to G.",
@@ -15851,7 +15851,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/berlin-lfo-pulse", "polivoks/pv-phaedra-sweep"],
+      "sounds": [
+        "model-d/berlin-lfo-pulse",
+        "d-mini/berlin-lfo-pulse",
+        "polivoks/pv-phaedra-sweep"
+      ],
       "research": {
         "work": "Tangerine Dream, “Phaedra”, Phaedra, 1974",
         "part": "Eight bars of held keys for a pulse the patch plays itself: A for four bars, F for two and G for two.",

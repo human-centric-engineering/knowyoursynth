@@ -16342,7 +16342,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/tycho-awake-pluck", "donner-b1/b1-tycho"],
+      "sounds": ["model-d/tycho-awake-pluck", "d-mini/tycho-awake-pluck", "donner-b1/b1-tycho"],
       "research": {
         "work": "Tycho, “Awake”, Awake, 2014",
         "part": "The guitar melody over C♯: up to B♭, then F, A♭ and back to C♯.",

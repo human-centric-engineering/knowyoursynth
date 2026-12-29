@@ -1,5 +1,5 @@
 /**
- * Patches that are the D MINI's own (`f-library-blueprint` t-510), written from its brief: what MODE does with three VCOs,
+ * The first patches that are the D MINI's own (`f-library-blueprint` t-510), one or two for each ability in its brief: what MODE does with three VCOs,
  * the ring modulator, the random LFO, the LFO each key restarts, and knobs played into the sequence. Their songs are in
  * `songs.ts`, with these riffs as part A.
  */
