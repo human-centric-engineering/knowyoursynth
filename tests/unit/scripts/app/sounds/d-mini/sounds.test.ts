@@ -6,12 +6,14 @@ import { describe, expect, it } from 'vitest';
 import type { EngineParams } from '@/lib/app/synths/contract';
 import dMini from '@/lib/app/synths/defs/d-mini';
 import { presetState } from '@/lib/app/synths/lib/patch';
+import { BRIEF } from '@/scripts/app/sounds/d-mini/brief';
 import { carry, FROM_MODEL_D } from '@/scripts/app/sounds/d-mini/carried';
 import { SONGS } from '@/scripts/app/sounds/d-mini/songs';
 import { SOUNDS } from '@/scripts/app/sounds/d-mini/sounds';
 import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
 import { SOUNDS as MODEL_D } from '@/scripts/app/sounds/model-d/sounds';
 import { buildRiffSong } from '@/scripts/app/sounds/riff-songs';
+import { score } from '@/scripts/app/sounds/scorecard';
 
 const written = new Map(writeSounds(dMini, SOUNDS).map((s) => [s.id, s]));
 const engineOf = (id: string): EngineParams => {
@@ -107,5 +109,40 @@ describe('a song in POLY', () => {
       expect(steps.some((s) => s.slide)).toBe(false);
       expect(Math.max(...steps[0].notes.map((n) => n.gate))).toBeGreaterThan(6);
     }
+  });
+});
+
+describe('the library against its brief', () => {
+  const library = [...written.values()].map((sound) => {
+    const song = SONGS.find((s) => s.sound === sound.id);
+    return {
+      sound,
+      values: presetState(dMini, sound, sound.steps.length - 1).values,
+      cables: 0,
+      pattern: song ? buildRiffSong(dMini, sound, song) : null,
+      arpeggiating: false,
+    };
+  });
+
+  it('is the size the owner asked for', () => {
+    expect(BRIEF.size).toBe(100);
+    expect(library).toHaveLength(100);
+  });
+
+  it('uses every ability in three patches or more, one of them a song', () => {
+    expect(score(library, BRIEF).abilities.filter((a) => a.short)).toEqual([]);
+  });
+
+  it('counts an ability only where the panel is set to it', () => {
+    const uses = (id: string) =>
+      BRIEF.abilities
+        .filter((a) => a.used(library.find((p) => p.sound.id === id)!))
+        .map((a) => a.name);
+    expect(uses('plain-pulse-lead')).toEqual([]);
+    expect(uses('dmini-round-for-three')).toContain('Three notes at once');
+    // RAND is lit, and heard: the pitch and the filter both take it.
+    expect(uses('dmini-robot-gossip')).toContain('Random steps');
+    // Its depth is 0 on the panel, and the mod wheel plays it.
+    expect(uses('dmini-finger-trills')).toContain('An LFO each key restarts');
   });
 });
