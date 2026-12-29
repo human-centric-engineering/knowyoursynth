@@ -48,6 +48,13 @@ A sound left out only because its modulation is always on can come over with it 
 song whose lane is the wheel, and puts the rest of the panel through the same port. Its own sounds are in `left-hand.ts`
 and `two-hands.ts`.
 
+Where two panels have too little in common for a port, a patch can be carried over by hand. The D MINI's `carried.ts`
+(t-510) does that for 51 of the Model D's: each keeps its id, credit and tempo, and all but a few their name and riff,
+while the explanation, steps and tweaks are written for the D MINI (one waveform, one contour, no glide). They share the
+researched patterns on the same terms as a port. An edit to a Model D sound's name, credit, tempo or riff reaches the
+D MINI's copy, so write both libraries; its panel does not. The D MINI's own sounds are in `sounds.ts` (the first
+fourteen), `own.ts`, `lines.ts` and `textures.ts`.
+
 ## What a spec says, and what the writer adds
 
 A `SoundSpec` is a sound with its `phrase` as `bpm`, `riff` and `loop` (left out: it loops), and

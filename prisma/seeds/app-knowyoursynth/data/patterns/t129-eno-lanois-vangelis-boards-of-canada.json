@@ -9122,7 +9122,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/dark-tail-pluck"],
+      "sounds": ["model-d/dark-tail-pluck", "d-mini/dark-tail-pluck"],
       "research": {
         "work": "Vangelis, “La Petite Fille de la Mer”, L’Apocalypse des animaux, 1973",
         "part": "Eight bars of 6/8 in C♯ minor, a plucked arpeggio over the TheoryTab’s i, iv and v: two bars each of C♯m, F♯m, C♯m and G♯m.",
@@ -21114,7 +21114,8 @@
       "sounds": [
         "mantis/mantis-ascent-swell",
         "minilogue-xd/mxd-ascent-pad",
-        "nymphes/nym-ethereal-pad"
+        "nymphes/nym-ethereal-pad",
+        "d-mini/ascent-swell-pad"
       ],
       "research": {
         "work": "Brian Eno, “An Ending (Ascent)”, Apollo: Atmospheres and Soundtracks, 1983",

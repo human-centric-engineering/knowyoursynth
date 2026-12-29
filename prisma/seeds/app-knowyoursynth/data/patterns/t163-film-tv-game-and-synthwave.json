@@ -7575,6 +7575,7 @@
       },
       "sounds": [
         "model-d/nightcall-bass",
+        "d-mini/nightcall-bass",
         "super-gemini/sg-nightcall-bass",
         "take-5/t5-nightcall-bass",
         "mantis/mantis-nightcall-bass",
@@ -14236,6 +14237,7 @@
       },
       "sounds": [
         "model-d/clay-ocarina",
+        "d-mini/clay-ocarina",
         "minimoog-model-d/clay-ocarina",
         "cat/cat-zelda-ocarina",
         "0-coast/zc-square-chip"
@@ -15959,6 +15961,7 @@
       },
       "sounds": [
         "model-d/paris-musette",
+        "d-mini/paris-musette",
         "minimoog-model-d/paris-musette",
         "take-5/t5-amelie-toy-piano",
         "jupiter-6/jp6-amelie-waltz"
@@ -18804,7 +18807,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/flight-strings"],
+      "sounds": ["model-d/flight-strings", "d-mini/flight-strings"],
       "research": {
         "work": "Jóhann Jóhannsson, “Flight from the City”, Orphée, 2016",
         "part": "A slow four-bar string line around D.",

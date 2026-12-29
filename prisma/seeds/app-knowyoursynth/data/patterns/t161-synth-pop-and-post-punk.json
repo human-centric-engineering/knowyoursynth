@@ -6903,6 +6903,7 @@
       },
       "sounds": [
         "model-d/enola-gay-lead",
+        "d-mini/enola-gay-lead",
         "minimoog-model-d/enola-gay-lead",
         "jupiter-6/jp6-enola-hook",
         "grandmother/gm-enola-lead"
@@ -8154,6 +8155,7 @@
       },
       "sounds": [
         "model-d/heavy-slow-bass",
+        "d-mini/heavy-slow-bass",
         "donner-b1/b1-human-league",
         "grandmother/gm-being-boiled"
       ],
@@ -10313,7 +10315,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/bright-seq-arp", "minimoog-model-d/bright-seq-arp"],
+      "sounds": [
+        "model-d/bright-seq-arp",
+        "minimoog-model-d/bright-seq-arp",
+        "d-mini/bright-seq-arp"
+      ],
       "research": {
         "work": "Yazoo, “Only You”, Upstairs at Eric’s, 1982",
         "part": "Four bars of the verse arpeggio in eighths, over A, A♭, F♯, E, D and E.",
@@ -18452,7 +18458,8 @@
       "sounds": [
         "donner-b1/b1-blue-monday",
         "jupiter-6/jp6-blue-monday-bass",
-        "cat/cat-blue-monday-bass"
+        "cat/cat-blue-monday-bass",
+        "d-mini/octave-seq-bass"
       ],
       "research": {
         "work": "New Order, “Blue Monday”, single, 1983",

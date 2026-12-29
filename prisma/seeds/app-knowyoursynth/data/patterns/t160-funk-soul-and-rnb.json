@@ -10000,6 +10000,7 @@
       "sounds": [
         "deepmind-12d/wurli-tremolo",
         "model-d/whatd-i-say-wurlitzer",
+        "d-mini/whatd-i-say-wurlitzer",
         "minimoog-model-d/whatd-i-say-wurlitzer"
       ],
       "research": {
@@ -13597,6 +13598,7 @@
       },
       "sounds": [
         "model-d/jimmy-smith-organ",
+        "d-mini/jimmy-smith-organ",
         "take-5/t5-jimmy-smith-organ",
         "jp-8080/jp-jimmy-smith-organ"
       ],

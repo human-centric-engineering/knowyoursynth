@@ -6823,6 +6823,370 @@
     {
       "sound": "minimoog-model-d/kaytranada-bounce-bass",
       "pattern": "researched:minimoog-model-d-songs/kaytranada-bounce-bass"
+    },
+    {
+      "sound": "d-mini/seq-pulse",
+      "pattern": "researched:giorgio-moroder/i-feel-love-bass"
+    },
+    {
+      "sound": "d-mini/popping-pluck",
+      "pattern": "researched:hot-butter/popcorn-theme"
+    },
+    {
+      "sound": "d-mini/kids-indie-lead",
+      "pattern": "researched:mgmt/kids-keyboard-riff"
+    },
+    {
+      "sound": "d-mini/planet-rock-bass",
+      "pattern": "researched:afrika-bambaataa/planet-rock-bass"
+    },
+    {
+      "sound": "d-mini/nightcall-bass",
+      "pattern": "researched:kavinsky/nightcall-bass"
+    },
+    {
+      "sound": "d-mini/riders-piano-bass",
+      "pattern": "researched:the-doors/riders-on-the-storm-bass"
+    },
+    {
+      "sound": "d-mini/muted-house-bass",
+      "pattern": "researched:daft-punk/around-the-world-bass"
+    },
+    {
+      "sound": "d-mini/industrial-pump-bass",
+      "pattern": "researched:nine-inch-nails/closer-bass"
+    },
+    {
+      "sound": "d-mini/bouncy-two-osc-bass",
+      "pattern": "researched:howard-jones/what-is-love-bass"
+    },
+    {
+      "sound": "d-mini/heavy-slow-bass",
+      "pattern": "researched:the-human-league/being-boiled-bass"
+    },
+    {
+      "sound": "d-mini/radiophonic-gallop-bass",
+      "pattern": "researched:bbc-radiophonic-workshop/doctor-who-gallop"
+    },
+    {
+      "sound": "d-mini/octave-seq-bass",
+      "pattern": "researched:new-order/blue-monday-bass-low"
+    },
+    {
+      "sound": "d-mini/octave-sequence-bass",
+      "pattern": "researched:daft-punk/giorgio-by-moroder-sequence"
+    },
+    {
+      "sound": "d-mini/receding-arpeggio",
+      "pattern": "researched:klaus-schulze/crystal-lake-arpeggio"
+    },
+    {
+      "sound": "d-mini/rainbow-organ-arp",
+      "pattern": "researched:terry-riley/rainbow-run"
+    },
+    {
+      "sound": "d-mini/chopped-drive-bass",
+      "pattern": "researched:depeche-mode/behind-the-wheel-pulse"
+    },
+    {
+      "sound": "d-mini/berlin-lfo-pulse",
+      "pattern": "researched:tangerine-dream/phaedra-pulse-keys"
+    },
+    {
+      "sound": "d-mini/tycho-awake-pluck",
+      "pattern": "researched:tycho/awake-melody"
+    },
+    {
+      "sound": "d-mini/satchidananda-harp",
+      "pattern": "researched:alice-coltrane/satchidananda-cascade"
+    },
+    {
+      "sound": "d-mini/tsugaru-shamisen",
+      "pattern": "researched:yoshida-brothers/rising-riff"
+    },
+    {
+      "sound": "d-mini/bluegrass-banjo",
+      "pattern": "researched:earl-scruggs/foggy-mountain-breakdown-roll"
+    },
+    {
+      "sound": "d-mini/baroque-hoedown-pluck",
+      "pattern": "researched:perrey-and-kingsley/baroque-hoedown"
+    },
+    {
+      "sound": "d-mini/expanding-universe-pluck",
+      "pattern": "researched:laurie-spiegel/expanding-universe-pattern"
+    },
+    {
+      "sound": "d-mini/mbira-nhemamusasa",
+      "pattern": "researched:shona-mbira-tradition/nhemamusasa-pattern"
+    },
+    {
+      "sound": "d-mini/dark-tail-pluck",
+      "pattern": "researched:vangelis/la-petite-fille-de-la-mer-pluck"
+    },
+    {
+      "sound": "d-mini/looking-glass-marimba",
+      "pattern": "researched:midori-takada/looking-glass-pattern"
+    },
+    {
+      "sound": "d-mini/sugar-plum-celesta",
+      "pattern": "researched:tchaikovsky/sugar-plum-fairy-theme"
+    },
+    {
+      "sound": "d-mini/whatd-i-say-wurlitzer",
+      "pattern": "researched:ray-charles/whatd-i-say-riff"
+    },
+    {
+      "sound": "d-mini/paris-musette",
+      "pattern": "researched:yann-tiersen/la-valse-damelie-melody"
+    },
+    {
+      "sound": "d-mini/jimmy-smith-organ",
+      "pattern": "researched:jimmy-smith/organ-blues-lick"
+    },
+    {
+      "sound": "d-mini/oldfield-tubular-bells",
+      "pattern": "researched:mike-oldfield/tubular-bells-ostinato"
+    },
+    {
+      "sound": "d-mini/baroque-line-voice",
+      "pattern": "researched:wendy-carlos/invention-in-f-subject"
+    },
+    {
+      "sound": "d-mini/glass-harmonica",
+      "pattern": "researched:mozart/glass-harmonica-adagio"
+    },
+    {
+      "sound": "d-mini/plain-pulse-lead",
+      "pattern": "researched:kraftwerk/the-model-counter-line"
+    },
+    {
+      "sound": "d-mini/enola-gay-lead",
+      "pattern": "researched:omd/enola-gay-theme"
+    },
+    {
+      "sound": "d-mini/computer-love-melody",
+      "pattern": "researched:kraftwerk/computer-love-melody"
+    },
+    {
+      "sound": "d-mini/telstar-clavioline",
+      "pattern": "researched:the-tornados/telstar-melody"
+    },
+    {
+      "sound": "d-mini/stately-swell-lead",
+      "pattern": "researched:kraftwerk/trans-europe-express-descent"
+    },
+    {
+      "sound": "d-mini/fast-prog-lead",
+      "pattern": "researched:rick-wakeman/close-to-the-edge-chords-top"
+    },
+    {
+      "sound": "d-mini/backwards-guitar-swell",
+      "pattern": "researched:the-beatles/im-only-sleeping-backwards-guitar"
+    },
+    {
+      "sound": "d-mini/clay-ocarina",
+      "pattern": "researched:koji-kondo/song-of-storms-melody"
+    },
+    {
+      "sound": "d-mini/tomita-french-horn",
+      "pattern": "researched:isao-tomita/jupiter-tune"
+    },
+    {
+      "sound": "d-mini/flight-strings",
+      "pattern": "researched:johann-johannsson/flight-from-the-city-strings"
+    },
+    {
+      "sound": "d-mini/ascent-swell-pad",
+      "pattern": "researched:brian-eno/an-ending-ascent-melody-low"
+    },
+    {
+      "sound": "d-mini/aguirre-choir",
+      "pattern": "researched:popol-vuh/aguirre-choir"
+    },
+    {
+      "sound": "d-mini/triangle-swell-pad",
+      "pattern": "researched:steve-roach/structures-from-silence-line"
+    },
+    {
+      "sound": "d-mini/dmini-anchor-and-kite",
+      "pattern": "researched:d-mini-songs/dmini-anchor-and-kite"
+    },
+    {
+      "sound": "d-mini/dmini-side-door",
+      "pattern": "researched:d-mini-songs/dmini-side-door"
+    },
+    {
+      "sound": "d-mini/dmini-one-finger-riff",
+      "pattern": "researched:d-mini-songs/dmini-one-finger-riff"
+    },
+    {
+      "sound": "d-mini/dmini-sweet-and-sour",
+      "pattern": "researched:d-mini-songs/dmini-sweet-and-sour"
+    },
+    {
+      "sound": "d-mini/dmini-loaded-dice",
+      "pattern": "researched:d-mini-songs/dmini-loaded-dice"
+    },
+    {
+      "sound": "d-mini/dmini-two-for-one",
+      "pattern": "researched:d-mini-songs/dmini-two-for-one"
+    },
+    {
+      "sound": "d-mini/dmini-turned-while-recording",
+      "pattern": "researched:d-mini-songs/dmini-turned-while-recording"
+    },
+    {
+      "sound": "d-mini/dmini-unison-bass",
+      "pattern": "researched:d-mini-songs/dmini-unison-bass"
+    },
+    {
+      "sound": "d-mini/dmini-squelch-line",
+      "pattern": "researched:d-mini-songs/dmini-squelch-line"
+    },
+    {
+      "sound": "d-mini/dmini-fifths-lead",
+      "pattern": "researched:d-mini-songs/dmini-fifths-lead"
+    },
+    {
+      "sound": "d-mini/dmini-three-note-pad",
+      "pattern": "researched:d-mini-songs/dmini-three-note-pad"
+    },
+    {
+      "sound": "d-mini/dmini-octave-organ",
+      "pattern": "researched:d-mini-songs/dmini-octave-organ"
+    },
+    {
+      "sound": "d-mini/dmini-poly-pluck",
+      "pattern": "researched:d-mini-songs/dmini-poly-pluck"
+    },
+    {
+      "sound": "d-mini/dmini-breathy-flute",
+      "pattern": "researched:d-mini-songs/dmini-breathy-flute"
+    },
+    {
+      "sound": "d-mini/bright-seq-arp",
+      "pattern": "researched:d-mini-songs/bright-seq-arp"
+    },
+    {
+      "sound": "d-mini/tanpura-drone",
+      "pattern": "researched:d-mini-songs/tanpura-drone"
+    },
+    {
+      "sound": "d-mini/invaders-march",
+      "pattern": "researched:d-mini-songs/invaders-march"
+    },
+    {
+      "sound": "d-mini/dmini-round-for-three",
+      "pattern": "researched:d-mini-songs/dmini-round-for-three"
+    },
+    {
+      "sound": "d-mini/dmini-shuffled-deck",
+      "pattern": "researched:d-mini-songs/dmini-shuffled-deck"
+    },
+    {
+      "sound": "d-mini/dmini-every-note-yawns",
+      "pattern": "researched:d-mini-songs/dmini-every-note-yawns"
+    },
+    {
+      "sound": "d-mini/dmini-stacked-sixteenths",
+      "pattern": "researched:d-mini-songs/dmini-stacked-sixteenths"
+    },
+    {
+      "sound": "d-mini/dmini-bent-tin-clockwork",
+      "pattern": "researched:d-mini-songs/dmini-bent-tin-clockwork"
+    },
+    {
+      "sound": "d-mini/dmini-three-floors-down",
+      "pattern": "researched:d-mini-songs/dmini-three-floors-down"
+    },
+    {
+      "sound": "d-mini/dmini-wobble-on-cue",
+      "pattern": "researched:d-mini-songs/dmini-wobble-on-cue"
+    },
+    {
+      "sound": "d-mini/dmini-undertow",
+      "pattern": "researched:d-mini-songs/dmini-undertow"
+    },
+    {
+      "sound": "d-mini/dmini-grit-under-the-nails",
+      "pattern": "researched:d-mini-songs/dmini-grit-under-the-nails"
+    },
+    {
+      "sound": "d-mini/dmini-finger-trills",
+      "pattern": "researched:d-mini-songs/dmini-finger-trills"
+    },
+    {
+      "sound": "d-mini/dmini-twin-leads",
+      "pattern": "researched:d-mini-songs/dmini-twin-leads"
+    },
+    {
+      "sound": "d-mini/dmini-held-breath",
+      "pattern": "researched:d-mini-songs/dmini-held-breath"
+    },
+    {
+      "sound": "d-mini/dmini-double-stops",
+      "pattern": "researched:d-mini-songs/dmini-double-stops"
+    },
+    {
+      "sound": "d-mini/dmini-rusty-music-box",
+      "pattern": "researched:d-mini-songs/dmini-rusty-music-box"
+    },
+    {
+      "sound": "d-mini/dmini-open-strings",
+      "pattern": "researched:d-mini-songs/dmini-open-strings"
+    },
+    {
+      "sound": "d-mini/dmini-small-hours",
+      "pattern": "researched:d-mini-songs/dmini-small-hours"
+    },
+    {
+      "sound": "d-mini/dmini-pocket-fairground",
+      "pattern": "researched:d-mini-songs/dmini-pocket-fairground"
+    },
+    {
+      "sound": "d-mini/dmini-slow-lungs",
+      "pattern": "researched:d-mini-songs/dmini-slow-lungs"
+    },
+    {
+      "sound": "d-mini/dmini-one-key-cathedral",
+      "pattern": "researched:d-mini-songs/dmini-one-key-cathedral"
+    },
+    {
+      "sound": "d-mini/dmini-northern-lights",
+      "pattern": "researched:d-mini-songs/dmini-northern-lights"
+    },
+    {
+      "sound": "d-mini/dmini-two-hums",
+      "pattern": "researched:d-mini-songs/dmini-two-hums"
+    },
+    {
+      "sound": "d-mini/dmini-biscuit-tin",
+      "pattern": "researched:d-mini-songs/dmini-biscuit-tin"
+    },
+    {
+      "sound": "d-mini/dmini-storm-door",
+      "pattern": "researched:d-mini-songs/dmini-storm-door"
+    },
+    {
+      "sound": "d-mini/dmini-somebody-at-the-door",
+      "pattern": "researched:d-mini-songs/dmini-somebody-at-the-door"
+    },
+    {
+      "sound": "d-mini/dmini-red-alert",
+      "pattern": "researched:d-mini-songs/dmini-red-alert"
+    },
+    {
+      "sound": "d-mini/dmini-numbers-station",
+      "pattern": "researched:d-mini-songs/dmini-numbers-station"
+    },
+    {
+      "sound": "d-mini/dmini-generator-room",
+      "pattern": "researched:d-mini-songs/dmini-generator-room"
+    },
+    {
+      "sound": "d-mini/dmini-robot-gossip",
+      "pattern": "researched:d-mini-songs/dmini-robot-gossip"
     }
   ],
   "notDefault": [

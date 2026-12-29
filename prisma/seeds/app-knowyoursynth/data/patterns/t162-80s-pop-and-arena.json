@@ -10725,7 +10725,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/bouncy-two-osc-bass"],
+      "sounds": ["model-d/bouncy-two-osc-bass", "d-mini/bouncy-two-osc-bass"],
       "research": {
         "work": "Howard Jones, “What Is Love?”, Human’s Lib, 1984",
         "part": "The two-bar verse bass: C, B♭, F and C, each bouncing to its octave.",

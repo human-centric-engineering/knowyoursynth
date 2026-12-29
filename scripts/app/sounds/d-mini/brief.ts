@@ -1,6 +1,9 @@
 /**
  * The D MINI's brief (`f-library-blueprint` t-510): what MODE does with three VCOs, and an LFO each key can restart. It
  * is in the Minimoog's family but holds few of its patches: one waveform, one contour, no glide, no keyboard tracking.
+ *
+ * The owner set its size at about 100 patches, being the small one of the family, and asked for the Model D's to be used
+ * again wherever they work (2026-12-29): those are `carried.ts`.
  */
 import { chordOf, num, rides, type Brief, type Played } from '@/scripts/app/sounds/brief-kit';
 
@@ -13,6 +16,7 @@ const lfoHeard = (p: Played): boolean =>
   (num(p, 'mod.depth') > 0 || rides(p, 'mod.depth', '@wheel'));
 
 export const BRIEF: Brief = {
+  size: 100,
   abilities: [
     {
       name: 'Three notes at once',

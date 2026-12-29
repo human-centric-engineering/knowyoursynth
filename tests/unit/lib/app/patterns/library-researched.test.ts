@@ -129,9 +129,9 @@ describe('the research batches', () => {
    * sounds by a batch's artist places each one (a pattern, or a reason it has none) and raises the count.
    */
   const rosters: [string, string[], number][] = [
-    ['t-127', ['Kraftwerk', 'Depeche Mode'], 68],
-    ['t-128', ['Daft Punk', 'Jean-Michel Jarre', 'Tangerine Dream'], 116],
-    ['t-129', ['Brian Eno', 'Daniel Lanois', 'Vangelis', 'Boards of Canada'], 112],
+    ['t-127', ['Kraftwerk', 'Depeche Mode'], 72],
+    ['t-128', ['Daft Punk', 'Jean-Michel Jarre', 'Tangerine Dream'], 119],
+    ['t-129', ['Brian Eno', 'Daniel Lanois', 'Vangelis', 'Boards of Canada'], 114],
     [
       't-160',
       [
@@ -167,7 +167,7 @@ describe('the research batches', () => {
         'Public Enemy',
         'Whitney Houston',
       ],
-      174,
+      176,
     ],
     [
       't-161',
@@ -202,7 +202,7 @@ describe('the research batches', () => {
         'The Cure',
         'Tubeway Army',
       ],
-      121,
+      125,
     ],
     [
       't-162',
@@ -238,7 +238,7 @@ describe('the research batches', () => {
         'Wham!',
         'Yello',
       ],
-      147,
+      148,
     ],
     [
       't-163',
@@ -276,7 +276,7 @@ describe('the research batches', () => {
         'Walter Murch',
         'Yann Tiersen',
       ],
-      170,
+      174,
     ],
     [
       't-164',
@@ -325,7 +325,7 @@ describe('the research batches', () => {
         'Thom Yorke',
         'U2',
       ],
-      161,
+      167,
     ],
     [
       't-165',
@@ -368,7 +368,7 @@ describe('the research batches', () => {
         'Robin S',
         'Second Phase',
       ],
-      184,
+      188,
     ],
     [
       't-166',
@@ -409,7 +409,7 @@ describe('the research batches', () => {
         'Ulrich Schnauss',
         'Wiley',
       ],
-      176,
+      177,
     ],
     [
       't-167',
@@ -448,7 +448,7 @@ describe('the research batches', () => {
         'Popol Vuh',
         'Roger Payne',
       ],
-      213,
+      221,
     ],
     [
       't-168',
@@ -508,7 +508,7 @@ describe('the research batches', () => {
         'Yo-Yo Ma',
         'Yoshida Brothers',
       ],
-      252,
+      260,
     ],
   ];
 
@@ -517,13 +517,13 @@ describe('the research batches', () => {
    * sounds are credited to a genre that sounds on other synths share, so an artist roster cannot hold them: each is
    * checked below, pattern by sound, instead.
    */
-  const composed = ['t-301', 't-304', 't-312', 't-486', 't-487', 't-489'];
+  const composed = ['t-301', 't-304', 't-312', 't-486', 't-487', 't-489', 't-510'];
   /**
    * The composed batches whose songs need no lanes (`f-livelier-patterns` t-304): new songs for sounds already in the
    * library, which chain two parts and move a control only where the song is better for it. The TB-303's (t-486) are the
    * same.
    */
-  const lanesOptional = ['t-304', 't-486', 't-487', 't-489'];
+  const lanesOptional = ['t-304', 't-486', 't-487', 't-489', 't-510'];
 
   it('has a roster for every researched batch, so none goes unchecked below', () => {
     expect(
@@ -657,7 +657,9 @@ describe('the research batches', () => {
   const polyOf = (s: string) => {
     const def = SYNTH_DEFS.find((d) => d.id === s.split('/')[0])!;
     const values = Object.assign({}, def.init, ...sounds.get(s)!.steps.map((st) => st.set ?? {}));
-    return def.toEngine(values, { wheel: 0, patched: {} }).poly;
+    const { poly, oscAssign, osc } = def.toEngine(values, { wheel: 0, patched: {} });
+    // An oscillator to a key (the D MINI's POLY) shares notes out as voices do.
+    return poly ?? (oscAssign?.mode === 'poly' ? { mono: false, voices: osc.length } : undefined);
   };
 
   it('gives a mono line to every sound whose own riff plays no chords', () => {

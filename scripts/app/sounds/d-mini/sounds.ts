@@ -2,21 +2,29 @@
  * The Behringer D MINI's library sounds, as specs for `lesson-writer.ts` (t-387). Its spec has no example patches, so
  * these are written from what its panel does: the three VCOs stacked by MODE (unison, octaves, fifths), dealt out as
  * three-note chords in POLY, multiplied in the RING modes, and the one contour and four-wave LFO over them. The Model
- * D's and the Minimoog's libraries are listed beside them as sibling sounds. After an edit, write the library again
- * and run its check:
+ * D's and the Minimoog's libraries are listed beside them as sibling sounds. The first fourteen are here, the Model D's
+ * that were written again for this panel in `carried.ts`, and the rest of its own in
+ * `own.ts`, `lines.ts` and `textures.ts` (t-510). After an edit, write
+ * the library again and run its check:
  *
  *   npx tsx scripts/app/sounds/write.ts d-mini
  *   npm run check:synths -- d-mini --compare
  *
  * See `.context/app/sound-specs.md`.
  */
+import { FROM_MODEL_D } from '@/scripts/app/sounds/d-mini/carried';
+import { LINES } from '@/scripts/app/sounds/d-mini/lines';
+import { OWN } from '@/scripts/app/sounds/d-mini/own';
+import { TEXTURES } from '@/scripts/app/sounds/d-mini/textures';
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
+
+export { EFFECTS } from '@/scripts/app/sounds/d-mini/effects';
 
 /** A three-note chord at `beat`: each note a VCO of its own in POLY. */
 const chord = (beat: number, notes: number[], len: number): [number, number, number][] =>
   notes.map((n) => [beat, n, len]);
 
-export const SOUNDS: SoundSpec[] = [
+const FIRST: SoundSpec[] = [
   {
     id: 'dmini-unison-bass',
     name: 'Unison Bass',
@@ -731,3 +739,5 @@ export const SOUNDS: SoundSpec[] = [
     ],
   },
 ];
+
+export const SOUNDS: SoundSpec[] = [...FIRST, ...FROM_MODEL_D, ...OWN, ...LINES, ...TEXTURES];

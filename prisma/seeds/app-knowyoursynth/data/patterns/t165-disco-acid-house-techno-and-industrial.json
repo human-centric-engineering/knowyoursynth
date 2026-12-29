@@ -491,6 +491,7 @@
         "take-5/t5-i-feel-love-bass",
         "model-d/seq-pulse",
         "minimoog-model-d/seq-pulse",
+        "d-mini/seq-pulse",
         "grandmother/gm-feel-love-pulse"
       ],
       "research": {
@@ -1984,6 +1985,7 @@
         "take-5/t5-popcorn",
         "model-d/popping-pluck",
         "minimoog-model-d/popping-pluck",
+        "d-mini/popping-pluck",
         "malevolent/mal-popcorn-pluck",
         "grandmother/gm-popcorn-pluck"
       ],
@@ -7745,6 +7747,7 @@
       },
       "sounds": [
         "model-d/industrial-pump-bass",
+        "d-mini/industrial-pump-bass",
         "b2600/nin-grind-bass",
         "mantis/mantis-industrial-clang",
         "grandmother/gm-closer-fm-growl",
@@ -15588,7 +15591,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/planet-rock-bass", "polivoks/pv-electro-pluck"],
+      "sounds": [
+        "model-d/planet-rock-bass",
+        "d-mini/planet-rock-bass",
+        "polivoks/pv-electro-pluck"
+      ],
       "research": {
         "work": "Afrika Bambaataa & the Soulsonic Force, “Planet Rock”, 1982",
         "part": "A two-bar syncopated bass on E.",

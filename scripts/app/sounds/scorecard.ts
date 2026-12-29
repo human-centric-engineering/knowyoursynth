@@ -169,9 +169,10 @@ async function main([only]: string[]): Promise<void> {
     const library = libraryOf(only, patterns);
     const s = score(library, brief);
     const plain = library.filter(isPlainChords).map((p) => p.sound.id);
-    const toWrite = Math.max(0, LIBRARY_SIZE - library.length);
+    const size = brief?.size ?? LIBRARY_SIZE;
+    const toWrite = Math.max(0, size - library.length);
     console.log(
-      `${only}: ${library.length} patches${toWrite ? `, ${toWrite} short of ${LIBRARY_SIZE}` : ''}${brief ? '' : ', no brief yet'}\n`
+      `${only}: ${library.length} patches${toWrite ? `, ${toWrite} short of ${size}` : ''}${brief ? '' : ', no brief yet'}\n`
     );
     s.shares.forEach((l) => console.log(show(l)));
     if (plain.length) console.log(`\nOnly slow block chords: ${plain.join(', ')}`);
