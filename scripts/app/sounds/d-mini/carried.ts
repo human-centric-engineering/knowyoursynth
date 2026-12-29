@@ -25,8 +25,11 @@ export function carry(
 }
 
 /** A Model D riff an octave down, nearer to where the sound's library pattern plays. */
-const octaveDown = (id: string): PhraseNote[] =>
-  MODEL_D.find((s) => s.id === id)!.riff.map(([at, note, ...rest]) => [at, note - 12, ...rest]);
+const octaveDown = (id: string): PhraseNote[] => {
+  const riff = MODEL_D.find((s) => s.id === id)?.riff;
+  if (!riff) throw new Error(`${id}: no riff in the Model D's library`);
+  return riff.map(([at, note, ...rest]) => [at, note - 12, ...rest]);
+};
 
 const CARRIED: Record<string, Rewritten> = {
   'seq-pulse': {
