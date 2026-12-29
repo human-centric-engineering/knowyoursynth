@@ -17,7 +17,8 @@
  * becomes "the Minimoog".
  *
  * Pure: `sounds.ts` hands the Model D's specs in, and `write.ts` writes what comes out. The Model D's lane and wheel
- * sounds are not ported: their patterns are written by the Model D's own writers. Every Model D sound that does not port
+ * sounds are not ported: their patterns are written by the Model D's own writers. A sound left out for its modulation
+ * alone may come over by `wheel-ports.ts`, with it on the mod wheel. Every Model D sound that does not port
  * still reaches the Minimoog's library as a sibling sound; one that does is served once, as the Minimoog's own
  * (`synth-families.md`).
  */

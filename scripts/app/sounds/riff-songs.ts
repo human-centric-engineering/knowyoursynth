@@ -160,6 +160,15 @@ function mustFill(text: string, beats: number): void {
 /** The gap a legato chord leaves before the next, in beats. */
 const GAP = 0.1;
 
+/**
+ * A part B line with every note held for as long as it is written, whatever the riff's usual length: for an answer that
+ * mixes short notes and long ones, whose long ones would be cut to the riff's shortest.
+ */
+export const heldThrough = (line: string): string =>
+  line.replace(/([^\s*~-][^\s*~]*)\*(\d*\.?\d+)(?=\s|$)/g, (token, _notes, beats: string) =>
+    Number(beats) > GAP ? `${token}~${Math.round((Number(beats) - GAP) * 1000) / 1000}` : token
+  );
+
 /** A sound's riff from `beatLine`, a line for each hand. */
 export const beatRiff = (...lines: string[]): PhraseNote[] =>
   lines

@@ -2131,7 +2131,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/shine-lead", "minilogue-xd/mxd-tape-echo-lead"],
+      "sounds": [
+        "model-d/shine-lead",
+        "minilogue-xd/mxd-tape-echo-lead",
+        "minimoog-model-d/shine-lead"
+      ],
       "research": {
         "work": "Pink Floyd, “Shine On You Crazy Diamond (Parts I–V)”, Wish You Were Here, 1975",
         "part": "Richard Wright’s Minimoog line in Part I: G held, then B♭, A, G, D; C held; B♭, F and G held two bars; then B♭ falling to A, twice.",
@@ -6802,7 +6806,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/ribbon-slide-lead"],
+      "sounds": ["model-d/ribbon-slide-lead", "minimoog-model-d/ribbon-slide-lead"],
       "research": {
         "work": "The Beatles, “Here Comes the Sun”, Abbey Road, 1969",
         "part": "The Moog line in the second verse, around A and C♯: C♯, A, B, C♯, A; C♯, B, A, F♯; A, B, A, F♯; G♯, F♯, G♯, A, B.",
@@ -8968,7 +8972,12 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/lucky-lead", "take-5/t5-lucky-man-lead", "e7/e7-lucky-lead"],
+      "sounds": [
+        "model-d/lucky-lead",
+        "take-5/t5-lucky-man-lead",
+        "e7/e7-lucky-lead",
+        "minimoog-model-d/lucky-lead"
+      ],
       "research": {
         "work": "Emerson, Lake & Palmer, “Lucky Man”, Emerson, Lake & Palmer, 1970",
         "part": "Eight bars of the closing Moog solo in 6/8: a leap from D to high D, a fast run down, then held A, E and D, a climb and two pairs of repeated notes.",
@@ -9371,7 +9380,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/growl-filter-lead"],
+      "sounds": ["model-d/growl-filter-lead", "minimoog-model-d/growl-filter-lead"],
       "research": {
         "work": "Emerson, Lake & Palmer, “Tarkus” (“Eruption”), Tarkus, 1971",
         "part": "The Moog figure in “Eruption”: a low G, then G, F, G and a held B♭, then the same ending on C, twice.",
@@ -19335,7 +19344,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/singing-filter-lead"],
+      "sounds": ["model-d/singing-filter-lead", "minimoog-model-d/singing-filter-lead"],
       "research": {
         "work": "Manfred Mann’s Earth Band, “Blinded by the Light”, The Roaring Silence, 1976",
         "part": "The synth in the chorus: repeated eighths on D, then C, D, E, D, C, then B♭ and C.",
@@ -21987,7 +21996,12 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/telstar-clavioline", "jupiter-4/j4-telstar-lead", "cat/cat-telstar-lead"],
+      "sounds": [
+        "model-d/telstar-clavioline",
+        "jupiter-4/j4-telstar-lead",
+        "cat/cat-telstar-lead",
+        "minimoog-model-d/telstar-clavioline"
+      ],
       "research": {
         "work": "The Tornados, “Telstar”, single, 1962",
         "part": "The tune: A held, E, F♯, E, A, D, C♯, B, A, B, E, A, D, C♯, B, A, B, E, and a long high E.",
@@ -23378,7 +23392,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/dream-weaver-lead", "cat/cat-dream-weaver"],
+      "sounds": [
+        "model-d/dream-weaver-lead",
+        "cat/cat-dream-weaver",
+        "minimoog-model-d/dream-weaver-lead"
+      ],
       "research": {
         "work": "Gary Wright, “Dream Weaver”, The Dream Weaver, 1975",
         "part": "A slow, floating four-bar line around E.",

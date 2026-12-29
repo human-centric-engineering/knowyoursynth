@@ -130,7 +130,7 @@ describe('the research batches', () => {
    */
   const rosters: [string, string[], number][] = [
     ['t-127', ['Kraftwerk', 'Depeche Mode'], 68],
-    ['t-128', ['Daft Punk', 'Jean-Michel Jarre', 'Tangerine Dream'], 115],
+    ['t-128', ['Daft Punk', 'Jean-Michel Jarre', 'Tangerine Dream'], 116],
     ['t-129', ['Brian Eno', 'Daniel Lanois', 'Vangelis', 'Boards of Canada'], 112],
     [
       't-160',
@@ -167,7 +167,7 @@ describe('the research batches', () => {
         'Public Enemy',
         'Whitney Houston',
       ],
-      170,
+      174,
     ],
     [
       't-161',
@@ -202,7 +202,7 @@ describe('the research batches', () => {
         'The Cure',
         'Tubeway Army',
       ],
-      119,
+      121,
     ],
     [
       't-162',
@@ -238,7 +238,7 @@ describe('the research batches', () => {
         'Wham!',
         'Yello',
       ],
-      146,
+      147,
     ],
     [
       't-163',
@@ -325,7 +325,7 @@ describe('the research batches', () => {
         'Thom Yorke',
         'U2',
       ],
-      154,
+      161,
     ],
     [
       't-165',
@@ -409,7 +409,7 @@ describe('the research batches', () => {
         'Ulrich Schnauss',
         'Wiley',
       ],
-      175,
+      176,
     ],
     [
       't-167',
@@ -448,7 +448,7 @@ describe('the research batches', () => {
         'Popol Vuh',
         'Roger Payne',
       ],
-      209,
+      213,
     ],
     [
       't-168',

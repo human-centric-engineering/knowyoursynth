@@ -18515,7 +18515,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/mellow-drift-lead", "neutron/mellow-glide-delay-lead"],
+      "sounds": [
+        "model-d/mellow-drift-lead",
+        "neutron/mellow-glide-delay-lead",
+        "minimoog-model-d/mellow-drift-lead"
+      ],
       "research": {
         "work": "Zero 7, “Destiny”, Simple Things, 2001",
         "part": "A slow, gliding line on G minor, rising to C and settling back on G.",

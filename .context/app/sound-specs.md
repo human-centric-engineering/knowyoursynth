@@ -43,6 +43,11 @@ researched pattern its Model D original does: the research batches name both, an
 the default. A song composed for one Model D sound (t-304) stays that sound's alone, so its Minimoog copy keeps its own
 riff, which is that song's first loop. Edit the Model D's specs, then write both libraries.
 
+A sound left out only because its modulation is always on can come over with it on the mod wheel:
+`minimoog-model-d/wheel-ports.ts` (t-489) gives 45 of them a rewritten explanation and modulation step, a new riff, and a
+song whose lane is the wheel, and puts the rest of the panel through the same port. Its own sounds are in `left-hand.ts`
+and `two-hands.ts`.
+
 ## What a spec says, and what the writer adds
 
 A `SoundSpec` is a sound with its `phrase` as `bpm`, `riff` and `loop` (left out: it loops), and

@@ -6000,7 +6000,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/breathy-flute-lead"],
+      "sounds": ["model-d/breathy-flute-lead", "minimoog-model-d/breathy-flute-lead"],
       "research": {
         "work": "Duran Duran, “The Chauffeur”, Rio, 1982",
         "part": "Four bars of 2/4 in eighths: F♯, F♯, D, F♯; G, G, D, G; D♯, D♯, B, D♯; E, E, the E above, E.",

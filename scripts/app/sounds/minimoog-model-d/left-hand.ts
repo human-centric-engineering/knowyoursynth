@@ -9,7 +9,7 @@ import { lfoAt, lfoSync } from '@/scripts/app/sounds/model-d/lane-sounds';
 import { beatRiff } from '@/scripts/app/sounds/riff-songs';
 
 /** A line whose notes are struck at the given strengths in turn, for a patch that hears touch. */
-const touched = (line: string, strengths: number[]): PhraseNote[] =>
+export const touched = (line: string, strengths: number[]): PhraseNote[] =>
   beatRiff(line).map(([at, note, len], i) => [at, note, len, strengths[i % strengths.length]]);
 
 export const LEFT_HAND: SoundSpec[] = [

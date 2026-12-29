@@ -8730,7 +8730,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/oxygene-lead", "e7/e7-jarre-lead"],
+      "sounds": ["model-d/oxygene-lead", "e7/e7-jarre-lead", "minimoog-model-d/oxygene-lead"],
       "research": {
         "work": "Jean-Michel Jarre, “Oxygène (Part IV)”, Oxygène, 1976",
         "part": "Four bars of the triplet arpeggio under the melody: F, then C minor.",
@@ -9621,7 +9621,8 @@
         "model-d/oxygene-lead",
         "e7/e7-jarre-lead",
         "b2600/jarre-oxygene-whistle",
-        "malevolent/mal-oxygene-lead"
+        "malevolent/mal-oxygene-lead",
+        "minimoog-model-d/oxygene-lead"
       ],
       "research": {
         "work": "Jean-Michel Jarre, “Oxygène (Part IV)”, Oxygène, 1976",
