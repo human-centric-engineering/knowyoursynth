@@ -96,9 +96,11 @@ async function main([id]: string[]): Promise<void> {
       listenedAt: null,
     },
   }));
+  // Written without line breaks, so prettier keeps each note and step on one line: with them it keeps every one, and the
+  // file is twice the size.
   writeFileSync(
     batch,
-    `${JSON.stringify({ task: made.task, researchedBy: 'Claude Opus 5.6 (Claude Code), composed for the sound', researchedAt: made.at, patterns, notRecreated: [] }, null, 2)}\n`
+    `${JSON.stringify({ task: made.task, researchedBy: 'Claude Opus 5.6 (Claude Code), composed for the sound', researchedAt: made.at, patterns, notRecreated: [] })}\n`
   );
   writeFileSync(
     DEFAULTS,
