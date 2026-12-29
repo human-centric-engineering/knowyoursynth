@@ -337,6 +337,13 @@ describe('a mod wheel lane (t-312)', () => {
     expect(tweakNamesLane(laneTweak('mod.depth', 'redraw it.', 'Wider.'), '@wheel')).toBe(false);
   });
 
+  it('knows the pitch wheel from the mod wheel', () => {
+    const t = laneTweak('filter.emphasis', 'raise it and lean on the pitch wheel.', 'It squeals.');
+    expect(laneInWords('@bend')).toBe('the pitch wheel');
+    expect(tweakNamesLane(t, '@bend')).toBe(true);
+    expect(tweakNamesLane(t, '@wheel')).toBe(false);
+  });
+
   it('writes a lesson that says the wheel plays it', () => {
     expect(wheelWordsProblems(wheelSpec())).toEqual([]);
     expect(() => write(wheelSpec())).not.toThrow();

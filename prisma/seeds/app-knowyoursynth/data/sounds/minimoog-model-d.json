@@ -330,7 +330,17 @@
           "try": "Move Oscillator 2 up to 8’",
           "hear": "An octave layer on top makes the line cut through more, like a bass doubled by a lead."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "round-staccato-bass",
@@ -5220,6 +5230,817 @@
           "hear": "A longer, more ringing gallop."
         }
       ]
+    },
+    {
+      "id": "mm-late-bloom",
+      "name": "Late Bloom",
+      "ref": "A singing two-oscillator lead whose vibrato arrives late in each long note, on the mod wheel",
+      "artist": "Progressive rock",
+      "tags": ["lead", "prog", "mod-wheel", "70s"],
+      "level": 1,
+      "blurb": "A warm solo voice. Each long note starts still and begins to sing just before it ends.",
+      "how": "Two sawtooths a hair apart make the warmth, and a little glide joins the notes. The LFO is already pointed at the pitch, but nothing wobbles, because the mod wheel decides how much of it gets through. Push the wheel up late in a long note and the vibrato blooms, as a singer’s does. Pull it back before the next.",
+      "phrase": {
+        "bpm": 76,
+        "loop": true,
+        "steps": [
+          [0, 62, 1.4, 0.8],
+          [1.5, 60, 0.4, 0.8],
+          [2, 65, 1.9, 0.8],
+          [4, 69, 1.4, 0.8],
+          [5.5, 67, 0.4, 0.8],
+          [6, 64, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two sawtooths, nearly in tune",
+          "module": "osc",
+          "why": "Oscillator 2 a hair sharp, so the pair drift against each other. Oscillator 3 stays out.\n- Osc 1 waveform Sawtooth\n- Osc 2 waveform Sawtooth\n- Osc 2 frequency 0.08 · +0.1 st\n- VOLUME (mixer osc 1) 7\n- Osc 2 on\n- VOLUME (mixer osc 2) 6\n- Listen for: a wide tone with a slow shimmer in it.",
+          "set": {
+            "osc1.wave": "saw",
+            "osc2.wave": "saw",
+            "osc2.freq": 0.08,
+            "mix.osc1": 7,
+            "mix.osc2On": true,
+            "mix.osc2": 6
+          }
+        },
+        {
+          "title": "Round it, and join the notes",
+          "module": "filter",
+          "why": "The filter takes the edge off and the contour lets each note open a little. A short GLIDE leans one note into the next.\n- GLIDE (ctl) 2 · 80 ms / oct\n- CUTOFF FREQUENCY 0.5 · 893 Hz\n- EMPHASIS 2.5\n- AMOUNT OF CONTOUR 3\n- Keyboard control 1 on\n- ATTACK TIME (filter env) 1 · 24 ms\n- DECAY TIME (filter env) 5 · 770 ms\n- SUSTAIN LEVEL (filter env) 5\n- ATTACK TIME (loudness env) 0.4 · 7 ms\n- DECAY TIME (loudness env) 3 · 350 ms\n- SUSTAIN LEVEL (loudness env) 9\n- Listen for: a warm, steady lead, with no wobble in it yet.",
+          "set": {
+            "ctl.glide": 2,
+            "filter.cutoff": 0.5,
+            "filter.emphasis": 2.5,
+            "filter.contour": 3,
+            "filter.kbd1": true,
+            "fenv.attack": 1,
+            "fenv.decay": 5,
+            "fenv.sustain": 5,
+            "aenv.attack": 0.4,
+            "aenv.decay": 3,
+            "aenv.sustain": 9
+          }
+        },
+        {
+          "title": "Vibrato, waiting on the wheel",
+          "module": "mod",
+          "why": "OSCILLATOR MODULATION on, with the triangle LFO at a singer’s speed. Nothing changes until the mod wheel moves.\n- OSCILLATOR MODULATION on\n- MODULATION MIX 10\n- Mod source B LFO\n- LFO wave shape (LFO RATE pushed or pulled) Triangle (pushed down)\n- LFO RATE 5.65 · 5.42 Hz\n- Listen for: hold a note and push the mod wheel up a very little. It starts to sing.",
+          "set": {
+            "mod.toOsc": true,
+            "mod.mix": 10,
+            "mod.srcB": "lfo",
+            "lfo.shape": "tri",
+            "lfo.rate": 5.65
+          }
+        }
+      ],
+      "context": {
+        "lfo.rate": "About five and a half wobbles a second, a singer’s vibrato.",
+        "ctl.glide": "Short enough to lean into a note and not to swoop."
+      },
+      "tweaks": [
+        {
+          "id": "lfo.rate",
+          "try": "Slow the LFO to 5, then bring the mod wheel up",
+          "hear": "A lazier, wider sway."
+        },
+        {
+          "id": "osc2.freq",
+          "try": "Set Oscillator 2 dead in tune",
+          "hear": "The shimmer stops, and the lead sounds smaller."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.571,
+          "feedback": 0.34,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.26
+        }
+      }
+    },
+    {
+      "id": "mm-talking-bass",
+      "name": "Talking Bass",
+      "ref": "A heavy low bass that starts to speak as the mod wheel opens an LFO onto its filter",
+      "artist": "Dubstep",
+      "tags": ["bass", "dubstep", "wobble", "mod-wheel"],
+      "level": 2,
+      "blurb": "A dark, slow bass. Raise the wheel and it begins to say \"wow, wow, wow\".",
+      "how": "Everything here is set up for a wobble that you cannot hear at first. The filter is almost shut, its emphasis is up, and the LFO is pointed at it in time with the beat. The mod wheel opens the way. A little gives a murmur, a lot makes the bass talk, and dropping the wheel leaves the plain weight of the notes.",
+      "phrase": {
+        "bpm": 140,
+        "loop": true,
+        "steps": [
+          [0, 41, 1.4, 0.8],
+          [1.5, 41, 0.4, 0.8],
+          [2, 44, 1.9, 0.8],
+          [4, 41, 1.4, 0.8],
+          [5.5, 39, 0.4, 0.8],
+          [6, 36, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Weight, from two octaves",
+          "module": "osc",
+          "why": "A sawtooth at the note and a square an octave under it.\n- Osc 1 range 8'\n- Osc 1 waveform Sawtooth\n- Osc 2 range 16'\n- Osc 2 waveform Square\n- VOLUME (mixer osc 1) 7\n- Osc 2 on\n- VOLUME (mixer osc 2) 7\n- Listen for: a wide, bright buzz with a floor under it.",
+          "set": {
+            "osc1.range": "8",
+            "osc1.wave": "saw",
+            "osc2.range": "16",
+            "osc2.wave": "sq",
+            "mix.osc1": 7,
+            "mix.osc2On": true,
+            "mix.osc2": 7
+          }
+        },
+        {
+          "title": "Shut the filter",
+          "module": "filter",
+          "why": "CUTOFF well down so only the weight is left, and EMPHASIS up so any movement will sound like a vowel.\n- CUTOFF FREQUENCY −1.8 · 182 Hz\n- EMPHASIS 5\n- AMOUNT OF CONTOUR 1\n- DECAY TIME (loudness env) 3 · 350 ms\n- SUSTAIN LEVEL (loudness env) 9\n- Listen for: a dark, plain bass.",
+          "set": {
+            "filter.cutoff": -1.8,
+            "filter.emphasis": 5,
+            "filter.contour": 1,
+            "aenv.decay": 3,
+            "aenv.sustain": 9
+          }
+        },
+        {
+          "title": "Point the LFO at it",
+          "module": "mod",
+          "why": "FILTER MODULATION on, and the LFO at two wobbles a beat. The mod wheel sets how far it opens the filter.\n- Filter modulation on\n- MODULATION MIX 10\n- Mod source B LFO\n- LFO wave shape (LFO RATE pushed or pulled) Triangle (pushed down)\n- LFO RATE 5.47 · 4.67 Hz\n- Listen for: nothing, until you raise the mod wheel. Then it talks.",
+          "set": {
+            "mod.toFilter": true,
+            "mod.mix": 10,
+            "mod.srcB": "lfo",
+            "lfo.shape": "tri",
+            "lfo.rate": 5.47
+          }
+        }
+      ],
+      "context": {
+        "filter.emphasis": "Turns the wobble from a fade into a vowel.",
+        "lfo.rate": "Two wobbles to a beat at this song’s speed."
+      },
+      "tweaks": [
+        {
+          "id": "lfo.rate",
+          "try": "Raise the mod wheel half way and move LFO RATE while a note holds",
+          "hear": "The word changing speed, from a yawn to a chatter."
+        },
+        {
+          "id": "lfo.shape",
+          "try": "Change the LFO to a square, with the mod wheel up",
+          "hear": "Open, shut, open, shut, with nothing in between."
+        }
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.582
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.12
+        }
+      }
+    },
+    {
+      "id": "mm-glass-to-iron",
+      "name": "Glass to Iron",
+      "ref": "Soft triangle notes that turn to bells and then to metal as the wheel lets Oscillator 3 into the pitch",
+      "artist": "Electronic",
+      "tags": ["keys", "fm", "mod-wheel", "bell"],
+      "level": 3,
+      "blurb": "A gentle, round pluck at rest. Raise the wheel and it hardens into struck metal.",
+      "how": "Oscillator 3 is never heard here. It follows the keys an octave above and feeds the pitch of Oscillator 1, which is what an FM synth does. With the mod wheel down you hear one soft triangle. As the wheel rises Oscillator 3 shakes it faster than you can hear as a wobble, and new overtones appear: first glass, then bells, then iron.",
+      "phrase": {
+        "bpm": 104,
+        "loop": true,
+        "steps": [
+          [0, 60, 0.4, 0.8],
+          [0.5, 67, 0.4, 0.8],
+          [1, 72, 0.4, 0.8],
+          [1.5, 67, 0.4, 0.8],
+          [2, 63, 0.4, 0.8],
+          [2.5, 67, 0.4, 0.8],
+          [3, 70, 0.4, 0.8],
+          [3.5, 67, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "One soft triangle",
+          "module": "osc",
+          "why": "The smoothest wave there is, with nothing in it to hide what comes next.\n- Osc 1 waveform Triangle\n- Osc 1 range 8'\n- VOLUME (mixer osc 1) 7.5\n- Listen for: a plain, flute-like tone.",
+          "set": {
+            "osc1.wave": "tri",
+            "osc1.range": "8",
+            "mix.osc1": 7.5
+          }
+        },
+        {
+          "title": "Strike it and let it ring",
+          "module": "env",
+          "why": "No sustain, so every note is struck and dies away. DECAY on lets it ring after the key.\n- CUTOFF FREQUENCY 3.5 · 7.1 kHz\n- ATTACK TIME (loudness env) 0 · 3 ms\n- DECAY TIME (loudness env) 4.2 · 630 ms\n- SUSTAIN LEVEL (loudness env) 0\n- DECAY on\n- Listen for: round, soft plucks.",
+          "set": {
+            "filter.cutoff": 3.5,
+            "aenv.attack": 0,
+            "aenv.decay": 4.2,
+            "aenv.sustain": 0,
+            "env.decay": true
+          }
+        },
+        {
+          "title": "Oscillator 3 into the pitch",
+          "module": "mod",
+          "why": "MODULATION MIX fully left on OSC. 3, which plays an octave up and stays out of the mixer. The mod wheel sets how hard it shakes Oscillator 1.\n- Osc 3 range 4'\n- Osc 3 waveform Triangle\n- OSC. 3 CONTROL on\n- Osc 3 off\n- MODULATION MIX 0\n- Mod source A OSC. 3\n- OSCILLATOR MODULATION on\n- Listen for: raise the mod wheel slowly while it plays, and hear the glass turn to iron.",
+          "set": {
+            "osc3.range": "4",
+            "osc3.wave": "tri",
+            "osc3.kbd": true,
+            "mix.osc3On": false,
+            "mod.mix": 0,
+            "mod.srcA": "osc3",
+            "mod.toOsc": true
+          }
+        }
+      ],
+      "context": {
+        "osc3.range": "An octave above the note, so the new overtones agree with it.",
+        "mod.mix": "All the way over to Oscillator 3. The LFO plays no part."
+      },
+      "tweaks": [
+        {
+          "id": "osc3.freq",
+          "try": "Raise the mod wheel half way and turn Oscillator 3’s FREQUENCY to 5",
+          "hear": "The overtones stop agreeing with the note, and the bell cracks."
+        },
+        {
+          "id": "aenv.decay",
+          "try": "Lengthen DECAY TIME to 6",
+          "hear": "Notes that ring into each other like a peal."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.403,
+          "feedback": 0.38,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.28
+        }
+      }
+    },
+    {
+      "id": "mm-falling-drums",
+      "name": "Falling Drums",
+      "ref": "Tuned electronic toms whose drop in pitch gets deeper as the mod wheel rises",
+      "artist": "Electro-funk",
+      "tags": ["perc", "electro", "mod-wheel", "80s"],
+      "level": 2,
+      "blurb": "Flat little thuds that turn into big diving toms as you push the wheel.",
+      "how": "The filter contour does a second job here. MODULATION MIX sends it to the pitch, so each hit starts high and falls to its note. How far it falls is the mod wheel. Down, you get a dry thud. Up, the same key gives the long dive of an electronic tom, and a fill can grow from one to the other.",
+      "phrase": {
+        "bpm": 112,
+        "loop": true,
+        "steps": [
+          [0, 48, 0.65, 0.8],
+          [0.75, 48, 0.4, 0.8],
+          [1.25, 43, 0.15, 0.8],
+          [1.5, 48, 0.4, 0.8],
+          [2, 48, 0.4, 0.8],
+          [2.5, 43, 0.4, 0.8],
+          [3, 40, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A round thud",
+          "module": "osc",
+          "why": "A triangle for the skin of the drum, with a little pink noise for the stick.\n- Osc 1 waveform Triangle\n- Osc 1 range 8'\n- VOLUME (mixer osc 1) 9\n- Noise on\n- NOISE VOLUME 3\n- Noise colour PINK",
+          "set": {
+            "osc1.wave": "tri",
+            "osc1.range": "8",
+            "mix.osc1": 9,
+            "mix.noiseOn": true,
+            "mix.noise": 3,
+            "noise.colour": "pink"
+          }
+        },
+        {
+          "title": "Hit it",
+          "module": "env",
+          "why": "Both contours start at once and fall to nothing. The filter closes over the noise first.\n- CUTOFF FREQUENCY −0.5 · 448 Hz\n- AMOUNT OF CONTOUR 4\n- ATTACK TIME (filter env) 0 · 3 ms\n- DECAY TIME (filter env) 2.8 · 310 ms\n- SUSTAIN LEVEL (filter env) 0\n- ATTACK TIME (loudness env) 0 · 3 ms\n- DECAY TIME (loudness env) 3.6 · 480 ms\n- SUSTAIN LEVEL (loudness env) 0\n- Listen for: a short, dry thud on each key.",
+          "set": {
+            "filter.cutoff": -0.5,
+            "filter.contour": 4,
+            "fenv.attack": 0,
+            "fenv.decay": 2.8,
+            "fenv.sustain": 0,
+            "aenv.attack": 0,
+            "aenv.decay": 3.6,
+            "aenv.sustain": 0
+          }
+        },
+        {
+          "title": "Let the contour push the pitch",
+          "module": "mod",
+          "why": "The left source to FILTER EG and MODULATION MIX fully left. The mod wheel sets how high each hit starts.\n- Mod source A FILTER EG\n- MODULATION MIX 0\n- OSCILLATOR MODULATION on\n- Listen for: raise the mod wheel and the thuds become diving toms.",
+          "set": {
+            "mod.srcA": "eg",
+            "mod.mix": 0,
+            "mod.toOsc": true
+          }
+        }
+      ],
+      "context": {
+        "mod.srcA": "The filter’s own contour, so the pitch falls as fast as the filter shuts.",
+        "fenv.decay": "How long the dive takes."
+      },
+      "tweaks": [
+        {
+          "id": "fenv.decay",
+          "try": "Lengthen the filter’s DECAY TIME to 5, with the mod wheel up",
+          "hear": "Slow, cartoonish falls."
+        },
+        {
+          "id": "mix.noise",
+          "try": "Turn NOISE to 7",
+          "hear": "More snare than tom."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.22
+        }
+      }
+    },
+    {
+      "id": "mm-string-bender",
+      "name": "String Bender",
+      "ref": "A biting solo lead that bends up to its notes on the pitch wheel, like a guitarist pushing a string",
+      "artist": "Blues rock",
+      "tags": ["lead", "blues", "pitch-wheel", "70s"],
+      "level": 2,
+      "blurb": "A sharp, throaty lead that leans up into its long notes.",
+      "how": "The bends are the whole point, so the tone is kept simple: a square and a sawtooth through a filter that barks at each note. The left hand is on the pitch wheel. It strikes the note below and pushes up a whole tone, then lets go. The Minimoog’s wheel reaches a fifth, so a tone is only a small push, and it takes practice to stop in tune.",
+      "phrase": {
+        "bpm": 108,
+        "loop": true,
+        "steps": [
+          [0, 62, 1.4, 0.8],
+          [1.5, 60, 0.024999999999999994, 0.8],
+          [1.625, 62, 0.275, 0.8],
+          [2, 57, 1.9, 0.8],
+          [4, 67, 1.4, 0.8],
+          [5.5, 64, 0.4, 0.8],
+          [6, 62, 0.65, 0.8],
+          [6.75, 60, 0.15, 0.8],
+          [7, 57, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A throaty tone",
+          "module": "osc",
+          "why": "A sawtooth for the bite and a square an octave down for the throat.\n- Osc 1 range 8'\n- Osc 1 waveform Sawtooth\n- Osc 2 range 16'\n- Osc 2 waveform Square\n- Osc 2 frequency 0.05 · +0.1 st\n- VOLUME (mixer osc 1) 8\n- Osc 2 on\n- VOLUME (mixer osc 2) 5.5",
+          "set": {
+            "osc1.range": "8",
+            "osc1.wave": "saw",
+            "osc2.range": "16",
+            "osc2.wave": "sq",
+            "osc2.freq": 0.05,
+            "mix.osc1": 8,
+            "mix.osc2On": true,
+            "mix.osc2": 5.5
+          }
+        },
+        {
+          "title": "Bark at the front of the note",
+          "module": "filter",
+          "why": "The contour throws the filter open and drops it back to a held, nasal tone.\n- CUTOFF FREQUENCY −0.3 · 514 Hz\n- EMPHASIS 4\n- AMOUNT OF CONTOUR 5\n- Keyboard control 1 on\n- ATTACK TIME (filter env) 0.3 · 6 ms\n- DECAY TIME (filter env) 4 · 600 ms\n- SUSTAIN LEVEL (filter env) 4\n- DECAY TIME (loudness env) 3 · 350 ms\n- SUSTAIN LEVEL (loudness env) 8.5\n- GLIDE (ctl) 0 · off\n- Listen for: play D and push the pitch wheel up until it sounds as E.",
+          "set": {
+            "filter.cutoff": -0.3,
+            "filter.emphasis": 4,
+            "filter.contour": 5,
+            "filter.kbd1": true,
+            "fenv.attack": 0.3,
+            "fenv.decay": 4,
+            "fenv.sustain": 4,
+            "aenv.decay": 3,
+            "aenv.sustain": 8.5,
+            "ctl.glide": 0
+          }
+        }
+      ],
+      "context": {
+        "ctl.glide": "At 0. The pitch wheel does the sliding, and glide would blur it.",
+        "filter.emphasis": "Gives the bend a vowel to carry."
+      },
+      "tweaks": [
+        {
+          "id": "filter.emphasis",
+          "try": "Raise EMPHASIS to 6 and lean on the pitch wheel",
+          "hear": "The bend squeals like feedback from a guitar amp."
+        },
+        {
+          "id": "mix.osc2",
+          "try": "Take Oscillator 2 out",
+          "hear": "A thinner lead, closer to a single string."
+        }
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.25,
+          "tone": 0.656
+        },
+        "delay": {
+          "time": 0.24,
+          "feedback": 0.28,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
+    },
+    {
+      "id": "mm-slip-and-land",
+      "name": "Slip and Land",
+      "ref": "A funk bass that slides into one note of the bar and lands clean on the rest, with GLIDE switched by hand",
+      "artist": "Funk",
+      "tags": ["bass", "funk", "glide", "70s"],
+      "level": 2,
+      "blurb": "A tight, rubbery bass with one long slide in the bar.",
+      "how": "Leave glide on all the time and a busy bass turns to soup. Here the GLIDE time is set long and the GLIDE switch, beside the keys, does the playing. It goes on for one note and off again. That one note swoops an octave and everything round it stays tight, which is why the swoop is funny.",
+      "phrase": {
+        "bpm": 102,
+        "loop": true,
+        "steps": [
+          [0, 36, 0.4, 0.8],
+          [0.75, 36, 0.25, 0.8],
+          [1.25, 48, 0.65, 0.8],
+          [2, 46, 0.3, 0.8],
+          [2.5, 43, 0.3, 0.8],
+          [3, 39, 0.3, 0.8],
+          [3.5, 41, 0.3, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Three oscillators, one bass",
+          "module": "osc",
+          "why": "Two sawtooths and a square an octave down, each a shade apart.\n- Osc 1 range 8'\n- Osc 1 waveform Sawtooth\n- Osc 2 range 8'\n- Osc 2 waveform Sawtooth\n- Osc 2 frequency 0.06 · +0.1 st\n- Osc 3 range 16'\n- Osc 3 waveform Square\n- Osc 3 frequency −0.05 · 0 st\n- VOLUME (mixer osc 1) 6.5\n- Osc 2 on\n- VOLUME (mixer osc 2) 6\n- Osc 3 on\n- VOLUME (mixer osc 3) 6\n- Listen for: a thick, buzzing low note.",
+          "set": {
+            "osc1.range": "8",
+            "osc1.wave": "saw",
+            "osc2.range": "8",
+            "osc2.wave": "saw",
+            "osc2.freq": 0.06,
+            "osc3.range": "16",
+            "osc3.wave": "sq",
+            "osc3.freq": -0.05,
+            "mix.osc1": 6.5,
+            "mix.osc2On": true,
+            "mix.osc2": 6,
+            "mix.osc3On": true,
+            "mix.osc3": 6
+          }
+        },
+        {
+          "title": "Rubber",
+          "module": "filter",
+          "why": "The filter opens and shuts quickly on every note.\n- CUTOFF FREQUENCY −1.8 · 182 Hz\n- EMPHASIS 4\n- AMOUNT OF CONTOUR 5\n- ATTACK TIME (filter env) 0 · 3 ms\n- DECAY TIME (filter env) 2.8 · 310 ms\n- SUSTAIN LEVEL (filter env) 2\n- DECAY TIME (loudness env) 2 · 200 ms\n- SUSTAIN LEVEL (loudness env) 8\n- Listen for: a round \"bow\" on every note.",
+          "set": {
+            "filter.cutoff": -1.8,
+            "filter.emphasis": 4,
+            "filter.contour": 5,
+            "fenv.attack": 0,
+            "fenv.decay": 2.8,
+            "fenv.sustain": 2,
+            "aenv.decay": 2,
+            "aenv.sustain": 8
+          }
+        },
+        {
+          "title": "A long glide, switched off",
+          "module": "glide",
+          "why": "GLIDE time well up, then its switch off. Flick the switch on just before the note you want to slide.\n- GLIDE (ctl) 3.6 · 470 ms / oct\n- GLIDE (ctl) off\n- Listen for: clean notes until the switch goes on, then a swoop.",
+          "set": {
+            "ctl.glide": 3.6,
+            "ctl.glideOn": false
+          }
+        }
+      ],
+      "context": {
+        "ctl.glide": "Long, because only one or two notes in the bar will hear it.",
+        "ctl.glideOn": "Off at rest. Your left hand flicks it on for the slide."
+      },
+      "tweaks": [
+        {
+          "id": "ctl.glideOn",
+          "try": "Leave the GLIDE switch on throughout",
+          "hear": "Every note slides, and the groove melts."
+        },
+        {
+          "id": "ctl.glide",
+          "try": "Turn GLIDE up to 5",
+          "hear": "The slide takes the whole note to arrive."
+        }
+      ]
+    },
+    {
+      "id": "mm-light-touch",
+      "name": "Light Touch",
+      "ref": "A clavinet-like bass that opens up when the keys are struck harder, by one cable from VELOCITY to FILTER",
+      "artist": "Funk",
+      "tags": ["bass", "funk", "touch", "patched"],
+      "level": 3,
+      "blurb": "Soft notes murmur and hard notes snap, from the same patch.",
+      "how": "An original Minimoog cannot tell a soft key from a hard one. This one can, but it only offers the fact as a voltage on the VELOCITY socket. One cable takes it to the filter, so the harder the key is struck the further the filter opens. Ghost notes stay dark and accents jump out, and you play the line’s shape with your fingers.",
+      "phrase": {
+        "bpm": 98,
+        "loop": true,
+        "steps": [
+          [0, 40, 0.3, 1],
+          [0.5, 40, 0.15, 0.35],
+          [0.75, 52, 0.2, 0.9],
+          [1, 50, 0.3, 0.6],
+          [1.5, 40, 0.15, 0.35],
+          [1.75, 43, 0.2, 0.75],
+          [2, 45, 0.35, 1],
+          [2.5, 45, 0.15, 0.35],
+          [2.75, 40, 0.15, 0.4],
+          [3, 43, 0.3, 0.7],
+          [3.5, 47, 0.2, 0.55],
+          [3.75, 50, 0.2, 0.95]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A narrow, plucky wave",
+          "module": "osc",
+          "why": "The narrow pulse is the nearest wave to a struck string, with a sawtooth an octave down to give it a body.\n- Osc 1 range 8'\n- Osc 1 waveform Narrow pulse\n- Osc 2 range 16'\n- Osc 2 waveform Sawtooth\n- VOLUME (mixer osc 1) 8\n- Osc 2 on\n- VOLUME (mixer osc 2) 5\n- Listen for: a thin, wiry tone.",
+          "set": {
+            "osc1.range": "8",
+            "osc1.wave": "narrow",
+            "osc2.range": "16",
+            "osc2.wave": "saw",
+            "mix.osc1": 8,
+            "mix.osc2On": true,
+            "mix.osc2": 5
+          }
+        },
+        {
+          "title": "Shut the filter further than sounds right",
+          "module": "filter",
+          "why": "CUTOFF very low. On its own this is a mumble, and it leaves room for the cable to open it.\n- CUTOFF FREQUENCY −3.4 · 60 Hz\n- EMPHASIS 3\n- AMOUNT OF CONTOUR 2.5\n- ATTACK TIME (filter env) 0 · 3 ms\n- DECAY TIME (filter env) 2.6 · 280 ms\n- SUSTAIN LEVEL (filter env) 2\n- DECAY TIME (loudness env) 3 · 350 ms\n- SUSTAIN LEVEL (loudness env) 6\n- Listen for: almost nothing but thump.",
+          "set": {
+            "filter.cutoff": -3.4,
+            "filter.emphasis": 3,
+            "filter.contour": 2.5,
+            "fenv.attack": 0,
+            "fenv.decay": 2.6,
+            "fenv.sustain": 2,
+            "aenv.decay": 3,
+            "aenv.sustain": 6
+          }
+        },
+        {
+          "title": "One cable for touch",
+          "module": "patch",
+          "why": "On the top panel, patch VELOCITY into FILTER. Each key now opens the filter as far as it was struck.\n- Patch VELOCITY OUT to FILTER input\n- Listen for: soft and hard notes no longer sounding alike.",
+          "cables": [["j.velOut", "j.cutCv"]]
+        }
+      ],
+      "context": {
+        "filter.cutoff": "Where the softest note sits. The cable only adds to it.",
+        "filter.contour": "A small pluck on every note, whatever the touch."
+      },
+      "tweaks": [
+        {
+          "id": "filter.cutoff",
+          "try": "Raise CUTOFF FREQUENCY to −2",
+          "hear": "The soft notes brighten and the difference between touches shrinks."
+        },
+        {
+          "id": "filter.emphasis",
+          "try": "Raise EMPHASIS to 6",
+          "hear": "Hard notes quack, and soft ones only hum."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.14
+        }
+      }
+    },
+    {
+      "id": "mm-own-medicine",
+      "name": "Own Medicine",
+      "ref": "A rock bass fed back into its own mixer, from a firm push to a ragged growl on one knob",
+      "artist": "Hard rock",
+      "tags": ["bass", "rock", "feedback", "70s"],
+      "level": 2,
+      "blurb": "A solid bass that gets angrier the more of itself it is given.",
+      "how": "With nothing plugged into EXT. SIGNAL, the external input takes the Minimoog’s own output. So its volume knob mixes the finished sound back in with the oscillators, and the filter is pushed harder and harder. A little thickens the note, and more tears it. The main VOLUME feeds this path too, so it stays at 6 to leave room.",
+      "phrase": {
+        "bpm": 118,
+        "loop": true,
+        "steps": [
+          [0, 40, 0.4, 0.8],
+          [0.5, 40, 0.4, 0.8],
+          [1, 43, 0.4, 0.8],
+          [1.5, 40, 0.4, 0.8],
+          [2, 45, 0.6, 0.8],
+          [2.75, 43, 0.2, 0.8],
+          [3, 40, 0.8, 0.8],
+          [4, 40, 0.4, 0.8],
+          [4.5, 40, 0.4, 0.8],
+          [5, 38, 0.4, 0.8],
+          [5.5, 40, 0.4, 0.8],
+          [6, 47, 0.6, 0.8],
+          [6.75, 45, 0.2, 0.8],
+          [7, 43, 0.8, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two plain sawtooths",
+          "module": "osc",
+          "why": "The note and an octave below, a shade apart. VOLUME at 6, because it also sets how strong the feedback is.\n- Osc 1 range 8'\n- Osc 1 waveform Sawtooth\n- Osc 2 range 16'\n- Osc 2 waveform Sawtooth\n- Osc 2 frequency 0.06 · +0.1 st\n- VOLUME (mixer osc 1) 6\n- Osc 2 on\n- VOLUME (mixer osc 2) 6\n- VOLUME (out) 6\n- Listen for: a clean, bright bass.",
+          "set": {
+            "osc1.range": "8",
+            "osc1.wave": "saw",
+            "osc2.range": "16",
+            "osc2.wave": "saw",
+            "osc2.freq": 0.06,
+            "mix.osc1": 6,
+            "mix.osc2On": true,
+            "mix.osc2": 6,
+            "out.volume": 6
+          }
+        },
+        {
+          "title": "Darken it",
+          "module": "filter",
+          "why": "A filter part closed keeps the growl low and stops it fizzing.\n- CUTOFF FREQUENCY −0.6 · 418 Hz\n- EMPHASIS 1.5\n- AMOUNT OF CONTOUR 2.5\n- DECAY TIME (filter env) 3.5 · 460 ms\n- SUSTAIN LEVEL (filter env) 3\n- DECAY TIME (loudness env) 2 · 200 ms\n- SUSTAIN LEVEL (loudness env) 9",
+          "set": {
+            "filter.cutoff": -0.6,
+            "filter.emphasis": 1.5,
+            "filter.contour": 2.5,
+            "fenv.decay": 3.5,
+            "fenv.sustain": 3,
+            "aenv.decay": 2,
+            "aenv.sustain": 9
+          }
+        },
+        {
+          "title": "Feed it back",
+          "module": "mixer",
+          "why": "EXTERNAL INPUT on, with no cable in its socket, and its volume part way up.\n- External input on\n- EXTERNAL INPUT VOLUME 3\n- Listen for: the same bass, thicker and closer.",
+          "set": {
+            "mix.extOn": true,
+            "mix.ext": 3
+          }
+        }
+      ],
+      "context": {
+        "mix.ext": "The size of the dose. Past 6 the note starts to break up.",
+        "out.volume": "Part of the feedback path, so turning it down also cleans up the sound."
+      },
+      "tweaks": [
+        {
+          "id": "mix.ext",
+          "try": "Turn EXTERNAL INPUT VOLUME from 0 to 8 while it plays",
+          "hear": "Clean, then thick, then torn."
+        },
+        {
+          "id": "mix.osc1",
+          "try": "Pull both oscillators down to 3 and leave the feedback up",
+          "hear": "The feedback takes over, and the note wavers and howls."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
+    },
+    {
+      "id": "mm-one-finger-anthem",
+      "name": "One-Finger Anthem",
+      "ref": "Three oscillators tuned to a root, a fifth and an octave below, so a single line marches like a brass band",
+      "artist": "Progressive rock",
+      "tags": ["brass", "prog", "fifths", "70s"],
+      "level": 1,
+      "blurb": "A big, square-shouldered fanfare from one finger.",
+      "how": "Each oscillator has its own FREQUENCY, so they need not agree. Oscillator 2 is a fifth above the key and Oscillator 3 an octave below. One finger plays all three, and since they always move together a simple tune comes out as a parade. The filter opens a moment after each note, as brass does.",
+      "phrase": {
+        "bpm": 126,
+        "loop": true,
+        "steps": [
+          [0, 60, 0.65, 0.8],
+          [0.75, 60, 0.15, 0.8],
+          [1, 67, 0.9, 0.8],
+          [2, 65, 0.4, 0.8],
+          [2.5, 63, 0.4, 0.8],
+          [3, 65, 0.9, 0.8],
+          [4, 63, 0.65, 0.8],
+          [4.75, 62, 0.15, 0.8],
+          [5, 60, 0.9, 0.8],
+          [6, 58, 0.4, 0.8],
+          [6.5, 62, 0.4, 0.8],
+          [7, 60, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Root, fifth, octave below",
+          "module": "osc",
+          "why": "Oscillator 2’s FREQUENCY up seven semitones and Oscillator 3 at 16’.\n- Osc 1 waveform Sawtooth\n- Osc 2 waveform Sawtooth\n- Osc 2 frequency 7 · +7 st\n- Osc 3 range 16'\n- Osc 3 waveform Sawtooth\n- Osc 3 frequency 0.06 · +0.1 st\n- VOLUME (mixer osc 1) 6.5\n- Osc 2 on\n- VOLUME (mixer osc 2) 5\n- Osc 3 on\n- VOLUME (mixer osc 3) 6.5\n- Listen for: a power chord from every key.",
+          "set": {
+            "osc1.wave": "saw",
+            "osc2.wave": "saw",
+            "osc2.freq": 7,
+            "osc3.range": "16",
+            "osc3.wave": "saw",
+            "osc3.freq": 0.06,
+            "mix.osc1": 6.5,
+            "mix.osc2On": true,
+            "mix.osc2": 5,
+            "mix.osc3On": true,
+            "mix.osc3": 6.5
+          }
+        },
+        {
+          "title": "Open like brass",
+          "module": "env",
+          "why": "The filter takes a moment to open and settles a little darker.\n- CUTOFF FREQUENCY −0.8 · 364 Hz\n- EMPHASIS 1\n- AMOUNT OF CONTOUR 4.5\n- Keyboard control 1 on\n- ATTACK TIME (filter env) 1.2 · 37 ms\n- DECAY TIME (filter env) 4 · 600 ms\n- SUSTAIN LEVEL (filter env) 5\n- ATTACK TIME (loudness env) 0.5 · 9 ms\n- DECAY TIME (loudness env) 2 · 200 ms\n- SUSTAIN LEVEL (loudness env) 9\n- Listen for: a \"bwah\" at the front of every note.",
+          "set": {
+            "filter.cutoff": -0.8,
+            "filter.emphasis": 1,
+            "filter.contour": 4.5,
+            "filter.kbd1": true,
+            "fenv.attack": 1.2,
+            "fenv.decay": 4,
+            "fenv.sustain": 5,
+            "aenv.attack": 0.5,
+            "aenv.decay": 2,
+            "aenv.sustain": 9
+          }
+        }
+      ],
+      "context": {
+        "osc2.freq": "Exactly a fifth. A little off, and the band goes sour.",
+        "fenv.attack": "The breath before the brass speaks."
+      },
+      "tweaks": [
+        {
+          "id": "osc2.freq",
+          "try": "Turn Oscillator 2’s FREQUENCY to 5",
+          "hear": "A fourth in place of the fifth: more suspense, less triumph."
+        },
+        {
+          "id": "filter.contour",
+          "try": "Turn AMOUNT OF CONTOUR to 7",
+          "hear": "The band plays louder without the volume moving."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.26
+        }
+      }
     }
   ]
 }

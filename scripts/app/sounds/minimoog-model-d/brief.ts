@@ -22,10 +22,7 @@ export const BRIEF: Brief = {
     {
       name: 'Oscillator 3 or the filter EG on the wheel',
       why: 'The left side of MODULATION MIX: FM clang, a second LFO, or a pitch drop on every note, faded in by hand.',
-      used: (p) =>
-        modulates(p) &&
-        num(p, 'mod.mix') < 10 &&
-        (p.values['mod.srcA'] === 'eg' || p.values['osc3.kbd'] === false),
+      used: (p) => modulates(p) && num(p, 'mod.mix') < 10,
     },
     {
       name: 'The pitch wheel',

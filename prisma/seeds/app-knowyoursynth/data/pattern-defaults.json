@@ -6471,6 +6471,46 @@
     {
       "sound": "jupiter-8/jp8-gospel-organ",
       "pattern": "researched:jupiter-8-songs/jp8-gospel-organ"
+    },
+    {
+      "sound": "minimoog-model-d/mm-late-bloom",
+      "pattern": "researched:minimoog-model-d-songs/mm-late-bloom"
+    },
+    {
+      "sound": "minimoog-model-d/mm-talking-bass",
+      "pattern": "researched:minimoog-model-d-songs/mm-talking-bass"
+    },
+    {
+      "sound": "minimoog-model-d/mm-glass-to-iron",
+      "pattern": "researched:minimoog-model-d-songs/mm-glass-to-iron"
+    },
+    {
+      "sound": "minimoog-model-d/mm-falling-drums",
+      "pattern": "researched:minimoog-model-d-songs/mm-falling-drums"
+    },
+    {
+      "sound": "minimoog-model-d/mm-string-bender",
+      "pattern": "researched:minimoog-model-d-songs/mm-string-bender"
+    },
+    {
+      "sound": "minimoog-model-d/mm-slip-and-land",
+      "pattern": "researched:minimoog-model-d-songs/mm-slip-and-land"
+    },
+    {
+      "sound": "minimoog-model-d/mm-light-touch",
+      "pattern": "researched:minimoog-model-d-songs/mm-light-touch"
+    },
+    {
+      "sound": "minimoog-model-d/mm-own-medicine",
+      "pattern": "researched:minimoog-model-d-songs/mm-own-medicine"
+    },
+    {
+      "sound": "minimoog-model-d/mm-one-finger-anthem",
+      "pattern": "researched:minimoog-model-d-songs/mm-one-finger-anthem"
+    },
+    {
+      "sound": "minimoog-model-d/open-buzz-bass",
+      "pattern": "researched:minimoog-model-d-songs/open-buzz-bass"
     }
   ],
   "notDefault": [
