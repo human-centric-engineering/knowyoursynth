@@ -233,6 +233,26 @@ describe('the briefs', () => {
     expect(used(played({ values, pattern: { ...riff, lanes: ['@wheel'] } }))).toBe(true);
   });
 
+  it('count the Poly D’s modes, distortion, high-pass and arpeggiator only where they are on', () => {
+    const { steps } = written.phrase;
+    const chord = (size: number): Notes =>
+      [48, 52, 55, 59].slice(0, size).map((midi) => [0, midi, 1, 0.8]);
+    const used = (name: string, over: Partial<Played>, notes: Notes = steps) =>
+      POLY_D.abilities.find((a) => a.name === name)!.used(played(over, notes));
+    const four = 'Four notes through one filter';
+    expect(used(four, { values: { 'voice.mode': 'poly' } }, chord(4))).toBe(true);
+    expect(used(four, { values: { 'voice.mode': 'poly' } }, chord(3))).toBe(false);
+    expect(used(four, { values: { 'voice.mode': 'uni' } }, chord(4))).toBe(false);
+    expect(used('Unison that splits', { values: { 'voice.mode': 'uni' } })).toBe(true);
+    expect(used('Unison that splits', { values: { 'voice.mode': 'mono' } })).toBe(false);
+    expect(used('The arpeggiator', { arpeggiating: true })).toBe(true);
+    expect(used('The arpeggiator', {})).toBe(false);
+    expect(used('Its own distortion', { values: { 'fx.distOn': true } })).toBe(true);
+    expect(used('Its own distortion', { values: { 'fx.distOn': false } })).toBe(false);
+    expect(used('The high-pass ladder', { values: { 'filter.mode': 'hp' } })).toBe(true);
+    expect(used('The high-pass ladder', { values: { 'filter.mode': 'lp' } })).toBe(false);
+  });
+
   it('are all tested here', () => {
     const dir = join(process.cwd(), 'scripts/app/sounds');
     const found = readdirSync(dir).filter((d) => existsSync(join(dir, d, 'brief.ts')));
