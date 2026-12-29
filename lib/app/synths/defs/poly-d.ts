@@ -1435,6 +1435,8 @@ const polyD: SynthDef & { version: number } = {
     ],
     values: { 'filter.cutoff': 5, 'aenv.decay': 1 },
   },
+  // The mod wheel is the Poly D's only modulation depth (`toEngine` above). MIDI's own number for a mod wheel is CC 1.
+  performance: { wheel: { cc: 1 } },
   toEngine,
 };
 
