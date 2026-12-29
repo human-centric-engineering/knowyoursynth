@@ -8,6 +8,7 @@
  * See `.context/app/sound-specs.md`.
  */
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
+import { ADVANCED } from '@/scripts/app/sounds/poly-d/advanced';
 import { beatRiff } from '@/scripts/app/sounds/riff-songs';
 
 export { EFFECTS } from '@/scripts/app/sounds/poly-d/effects';
@@ -2347,14 +2348,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A nasal lead with the bass taken away by the high-pass filter.',
     how: 'The FILTER MODE switch set to HI turns the ladder filter into a high-pass: it takes away the low part of the sound instead of the top. With a narrow pulse and some emphasis at the cutoff, what is left is thin and reedy, like an oboe played through a small speaker.',
     bpm: 92,
-    riff: [
-      [0, 67, 0.9],
-      [1, 69, 0.4],
-      [1.5, 71, 0.4],
-      [2, 74, 1.4],
-      [3.5, 72, 0.4],
-      [4, 71, 1.8],
-    ],
+    riff: beatRiff('G4*1 A4*0.5 B4*0.5 D5*1.5 C5*0.5 B4*2 A4*1 D4*1'),
     steps: [
       {
         title: 'A narrow pulse',
@@ -4002,6 +3996,11 @@ export const SOUNDS: SoundSpec[] = [
     },
     tweaks: [
       {
+        id: 'mod.mix',
+        try: 'Leave the knob fully left and push the mod wheel up on the long notes, then pull it down',
+        hear: 'The wobble comes in and out under your hand, as it does in the song.',
+      },
+      {
         id: 'osc4.wave',
         try: 'Switch Oscillator 4 to square',
         hear: 'The wobble jumps between two filter settings instead of sweeping.',
@@ -4925,7 +4924,7 @@ export const SOUNDS: SoundSpec[] = [
       [3, 77, 0.9],
       [4, 79, 0.45],
       [4.5, 84, 0.45],
-      [5, 86, 1.9],
+      [5, 86, 2.9],
     ],
     steps: [
       {
@@ -6745,10 +6744,10 @@ export const SOUNDS: SoundSpec[] = [
       [5.5, 59, 0.4],
       [5.5, 66, 0.4],
       [5.5, 68, 0.4],
-      [6, 56, 0.9],
-      [6, 59, 0.9],
-      [6, 66, 0.9],
-      [6, 68, 0.9],
+      [6, 56, 1.4],
+      [6, 59, 1.4],
+      [6, 66, 1.4],
+      [6, 68, 1.4],
     ],
     steps: [
       {
@@ -7905,9 +7904,9 @@ export const SOUNDS: SoundSpec[] = [
       [2.5, 53, 0.3],
       [2.5, 56, 0.3],
       [2.5, 60, 0.3],
-      [3.75, 53, 0.3],
-      [3.75, 56, 0.3],
-      [3.75, 60, 0.3],
+      [3.75, 53, 0.2],
+      [3.75, 56, 0.2],
+      [3.75, 60, 0.2],
     ],
     steps: [
       {
@@ -7920,11 +7919,13 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.wave': 'saw',
           'osc3.wave': 'saw',
           'mix.osc4On': false,
+          'osc4.kbd': false,
         },
         notes: {
           'voice.mode': 'one note per oscillator.',
           'osc3.wave': 'sawtooths.',
           'mix.osc4On': 'Osc 4 is not needed for three notes.',
+          'osc4.kbd': 'off, so it takes no key and no note goes missing.',
         },
         listen: 'a three-note chord.',
       },
@@ -8600,7 +8601,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A vast, bright, choir-like pad that swells like voices in a cathedral.',
     how: 'POLY sawtooths with a little emphasis on a slowly opening filter give a vowel-like, choral swell. Slow contours make each chord rise like a choir drawing breath, and both chorus buttons make it vast.',
     bpm: 56,
-    riff: beatRiff('E3+B3+E4+G4*6 -*2 F3+C4+E4+A4*6 -*2'),
+    riff: beatRiff('E3+B3+E4+G4*8~6 F3+C4+E4+A4*8~7.2'),
     steps: [
       {
         title: 'Voices',
@@ -9045,7 +9046,7 @@ export const SOUNDS: SoundSpec[] = [
       [2, 74, 0.9],
       [2.5, 77, 0.9],
       [3, 81, 0.9],
-      [3.5, 77, 0.9],
+      [3.5, 77, 0.5],
     ],
     steps: [
       {
@@ -9420,7 +9421,7 @@ export const SOUNDS: SoundSpec[] = [
     bpm: 40,
     riff: [
       [0, 57, 0.4],
-      [6, 52, 0.4],
+      [6, 52, 1.4],
     ],
     steps: [
       {
@@ -9510,7 +9511,7 @@ export const SOUNDS: SoundSpec[] = [
       [6, 67, 1.9],
       [8, 66, 0.9],
       [9, 63, 0.9],
-      [10, 62, 3.9],
+      [10, 62, 5.9],
     ],
     steps: [
       {
@@ -9623,11 +9624,13 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.freq': 0.08,
           'osc3.freq': -0.08,
           'mix.osc4On': false,
+          'osc4.kbd': false,
         },
         notes: {
           'voice.mode': 'one note per oscillator.',
           'osc3.freq': 'each a hair off, like separate players.',
           'mix.osc4On': 'three horns, three oscillators.',
+          'osc4.kbd': 'off, so it takes no key and no note goes missing.',
         },
         listen: 'a three-note chord.',
       },
@@ -11038,7 +11041,7 @@ export const SOUNDS: SoundSpec[] = [
       [3, 70, 0.9],
       [4, 69, 0.45],
       [4.5, 66, 0.45],
-      [5, 69, 1.9],
+      [5, 69, 2.9],
     ],
     steps: [
       {
@@ -11233,7 +11236,7 @@ export const SOUNDS: SoundSpec[] = [
       [3.5, 67, 0.45],
       [4, 65, 0.45],
       [4.5, 67, 0.45],
-      [5, 69, 1.9],
+      [5, 69, 2.9],
     ],
     steps: [
       {
@@ -12196,7 +12199,7 @@ export const SOUNDS: SoundSpec[] = [
       [3.5, 67, 0.2],
       [3.625, 64, 0.2],
       [3.75, 62, 0.2],
-      [3.875, 60, 0.2],
+      [3.875, 60, 0.12],
     ],
     steps: [
       {
@@ -12813,7 +12816,7 @@ export const SOUNDS: SoundSpec[] = [
       [3.5, 78, 0.45],
       [4, 76, 0.45],
       [4.5, 74, 0.45],
-      [5, 76, 1.4],
+      [5, 76, 2.4],
     ],
     steps: [
       {
@@ -13374,8 +13377,8 @@ export const SOUNDS: SoundSpec[] = [
       [2, 62, 0.6],
       [2.75, 54, 0.2],
       [2.75, 66, 0.2],
-      [3, 59, 1.9],
-      [3, 71, 1.9],
+      [3, 59, 0.9],
+      [3, 71, 0.9],
     ],
     steps: [
       {
@@ -13622,7 +13625,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A huge, slow, unfolding pad of space, with a low drone underneath.',
     how: 'OSC 4 CONTROL off makes Oscillator 4 a low drone that never moves, while POLY gives the three other oscillators slow chords above it. Very slow contours and both chorus buttons make it unfold like space.',
     bpm: 50,
-    riff: beatRiff('D3+A3+D4*6 -*2 F3+C4+E4*6 -*2'),
+    riff: beatRiff('D3+A3+D4*8~6 F3+C4+E4*8~7.2'),
     steps: [
       {
         title: 'Chords over a drone',
@@ -13986,6 +13989,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.wave': 'sq',
           'osc3.wave': 'narrow',
           'mix.osc4On': false,
+          'osc4.kbd': false,
           'mix.noiseOn': true,
           'mix.noise': 1,
         },
@@ -13993,6 +13997,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'one note per oscillator.',
           'osc3.wave': 'reedy.',
           'mix.osc4On': 'three notes, three oscillators.',
+          'osc4.kbd': 'off, so it takes no key and no note goes missing.',
           'mix.noise': 'a little air from the bellows.',
         },
         listen: 'a reedy chord.',
@@ -14122,7 +14127,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A soft, choral pad of looping voices, airy and luminous.',
     how: 'Layered, looping voices become a luminous haze. POLY triangles with a soft vowel from the filter’s emphasis, slow swells, a little pink noise for breath and both chorus buttons blur into a choral pad.',
     bpm: 60,
-    riff: beatRiff('C4+G4+B4*2.5 -*1.5 D4+G4+B4*2.5 -*1.5 A3+E4+C5*2.5 -*1.5 C4+E4+G4*2.5 -*1.5'),
+    riff: beatRiff('C4+G4+B4*4~2.5 D4+G4+B4*4~2.5 A3+E4+C5*4~2.5 C4+E4+G4*4~3.2'),
     steps: [
       {
         title: 'Voices',
@@ -14645,7 +14650,7 @@ export const SOUNDS: SoundSpec[] = [
       [3, 67, 0.9],
       [4, 66, 0.45],
       [4.5, 63, 0.45],
-      [5, 62, 1.9],
+      [5, 62, 2.9],
     ],
     steps: [
       {
@@ -14901,7 +14906,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'osc',
         why: 'Oscillator 4 holds a fixed tone; noise is the wind. Oscillator 4 ignores the keys.',
         set: {
-          'voice.mode': 'poly',
+          'voice.mode': 'mono',
           'osc1.wave': 'tri',
           'mix.osc2On': false,
           'mix.osc3On': false,
@@ -14914,7 +14919,7 @@ export const SOUNDS: SoundSpec[] = [
           'noise.colour': 'pink',
         },
         notes: {
-          'voice.mode': 'the held key takes Oscillator 1.',
+          'voice.mode': 'the key you play sounds on Oscillator 1.',
           'osc1.wave': 'a triangle.',
           'osc4.kbd': 'off.',
           'osc4.wave': 'a sawtooth an octave down.',
@@ -14970,4 +14975,5 @@ export const SOUNDS: SoundSpec[] = [
       },
     ],
   },
+  ...ADVANCED,
 ];

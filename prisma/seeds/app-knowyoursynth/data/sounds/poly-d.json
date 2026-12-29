@@ -121,7 +121,18 @@
           "try": "Add chorus II",
           "hear": "A deeper, faster sweep: wider but less steady."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.386,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "pd-unison-bass",
@@ -478,7 +489,18 @@
           "try": "Raise to 7",
           "hear": "A more nasal, wah-like lead."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "pd-arp-chords",
@@ -591,7 +613,18 @@
           "try": "Switch to POLY",
           "hear": "Each arpeggio note now gets the next oscillator in turn, so only one of them sounds per step and the line thins out."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.378,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "pd-fifth-stab",
@@ -706,7 +739,18 @@
           "try": "Try POLY",
           "hear": "The chord falls apart: each key now gets one oscillator, so successive notes step through root, third, fifth and octave."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.42,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "pd-round-robin",
@@ -914,7 +958,13 @@
           "try": "Switch on, set LFO RATE to 1.5 and push the mod wheel",
           "hear": "The LFO rolls the cutoff up and down as well."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "pd-funk-bass",
@@ -1088,7 +1138,17 @@
           "try": "Lower to 0",
           "hear": "Softer and further back in a mix."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-autobahn-bass",
@@ -1280,7 +1340,13 @@
           "try": "Lower to −1",
           "hear": "Darker, more like a distant section."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "pd-organ-keys",
@@ -1391,7 +1457,13 @@
           "try": "Set Oscillator 4 to 4’",
           "hear": "Every fourth note jumps an octave: a reminder that each key gets its own oscillator."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "pd-poly-pluck",
@@ -1501,7 +1573,18 @@
           "try": "Raise to 6",
           "hear": "A glassier, more resonant pluck."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.36,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.205,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "pd-acid-bass",
@@ -1603,7 +1686,18 @@
           "try": "Raise to 4",
           "hear": "Longer, wetter squelches."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.323,
+          "feedback": 0.32,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "pd-sub-bass",
@@ -1791,7 +1885,18 @@
           "try": "Switch off",
           "hear": "Cleaner and softer."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-reed-lead",
@@ -1806,12 +1911,14 @@
         "bpm": 92,
         "loop": true,
         "steps": [
-          [0, 67, 0.9],
-          [1, 69, 0.4],
-          [1.5, 71, 0.4],
-          [2, 74, 1.4],
-          [3.5, 72, 0.4],
-          [4, 71, 1.8]
+          [0, 67, 0.9, 0.8],
+          [1, 69, 0.4, 0.8],
+          [1.5, 71, 0.4, 0.8],
+          [2, 74, 1.4, 0.8],
+          [3.5, 72, 0.4, 0.8],
+          [4, 71, 1.9, 0.8],
+          [6, 69, 0.9, 0.8],
+          [7, 62, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -1872,7 +1979,18 @@
           "try": "Switch the chorus on with I",
           "hear": "A wider, softer reed."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.462,
+          "feedback": 0.28,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-noise-snare",
@@ -2130,7 +2248,18 @@
           "try": "Raise slowly to 4 while it runs",
           "hear": "The line opens up from ticks to full notes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.349,
+          "feedback": 0.24,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "pd-glass-keys",
@@ -2235,7 +2364,18 @@
           "try": "Switch Oscillator 1 to sawtooth",
           "hear": "Only the notes that land on it get brighter: every fourth note changes colour."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "pd-drone-chords",
@@ -2344,7 +2484,13 @@
           "try": "Switch OSC 4 CONTROL back on",
           "hear": "The drone becomes a fourth chord note, an octave or two down."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "pd-hanging-chords",
@@ -2678,7 +2824,13 @@
           "try": "Switch to MONO",
           "hear": "One key now plays all four: an octave-doubled single note."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "pd-rotating-arp",
@@ -2892,7 +3044,18 @@
           "try": "Release I, leaving II",
           "hear": "A slower, deeper, more seasick sweep."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.42,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "pd-dist-chords",
@@ -3200,6 +3363,11 @@
       },
       "tweaks": [
         {
+          "id": "mod.mix",
+          "try": "Leave the knob fully left and push the mod wheel up on the long notes, then pull it down",
+          "hear": "The wobble comes in and out under your hand, as it does in the song."
+        },
+        {
           "id": "osc4.wave",
           "try": "Switch Oscillator 4 to square",
           "hear": "The wobble jumps between two filter settings instead of sweeping."
@@ -3324,7 +3492,13 @@
           "try": "Switch the chorus on with I",
           "hear": "The grit spreads out into a wide, rough pad."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-gliding-solo",
@@ -3448,7 +3622,18 @@
           "try": "Lower to 1",
           "hear": "A smoother, flatter lead that sings less."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.326,
+          "feedback": 0.32,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "pd-clean-melody",
@@ -3558,7 +3743,18 @@
           "try": "Raise to 5",
           "hear": "The notes ring on into each other."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.194,
+          "feedback": 0.28,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "pd-squelch-glide-lead",
@@ -3676,7 +3872,18 @@
           "try": "Switch on, set LFO RATE to 6 and push the mod wheel a little on the long note",
           "hear": "A wobbly vibrato on the held note."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.403,
+          "feedback": 0.24,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "pd-sonar-drone-pad",
@@ -3798,7 +4005,18 @@
           "try": "Switch on, set LFO RATE to 1 and push the mod wheel halfway",
           "hear": "The whole sound slowly darkens and brightens."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.4,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "pd-steel-swell-duo",
@@ -3920,7 +4138,18 @@
           "try": "Switch on, set LFO RATE to 5 and push the mod wheel a little",
           "hear": "A light vibrato on the held notes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.665,
+          "feedback": 0.4,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "pd-funky-worm-lead",
@@ -3943,7 +4172,7 @@
           [3, 77, 0.9],
           [4, 79, 0.45],
           [4.5, 84, 0.45],
-          [5, 86, 1.9]
+          [5, 86, 2.9]
         ]
       },
       "steps": [
@@ -4008,7 +4237,18 @@
           "try": "Move between 2 and 6",
           "hear": "From a quick scoop to slow, lazy slides."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.251,
+          "feedback": 0.26,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "pd-sunshine-bass",
@@ -4162,7 +4402,18 @@
           "try": "Switch off",
           "hear": "The line narrows to the middle."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.605,
+          "feedback": 0.38,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "pd-between-sheets-bass",
@@ -4384,7 +4635,18 @@
           "try": "Raise to 5.5",
           "hear": "Long, swooping slides."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.486,
+          "feedback": 0.45,
+          "mix": 0.28
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "pd-supernature-arp",
@@ -4452,7 +4714,18 @@
           "try": "Raise to 7",
           "hear": "A squealing, more menacing pulse."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.28,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "pd-magic-fly-lead",
@@ -4534,7 +4807,18 @@
           "try": "Lower to −0.5",
           "hear": "A darker, mellower lead."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.483,
+          "feedback": 0.36,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "pd-wayward-lead",
@@ -4619,7 +4903,18 @@
           "try": "Switch on",
           "hear": "The notes slide into each other."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.28,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-silver-cloud-pad",
@@ -4715,7 +5010,18 @@
           "try": "Lower to −1",
           "hear": "Softer, darker chords."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.32,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "pd-jealous-bass",
@@ -4873,7 +5179,18 @@
           "try": "Move between 4 and 6.5",
           "hear": "From short drops to a ringing haze."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.605,
+          "feedback": 0.45,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "pd-heart-of-glass-seq",
@@ -5050,7 +5367,22 @@
           "try": "Move between 5.5 and 7.5",
           "hear": "From a steady climb to a frantic one."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-smalltown-arp",
@@ -5134,7 +5466,22 @@
           "try": "Raise to 0.5",
           "hear": "A brighter pulse."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "pd-sunset-arp",
@@ -5217,7 +5564,18 @@
           "try": "Raise to 5.5",
           "hear": "The notes ring into a haze."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "pd-dancing-own-chords",
@@ -5310,7 +5668,22 @@
           "try": "Switch on",
           "hear": "Wider chords, with CHORUS I lit."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.352,
+          "feedback": 0.25,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "pd-bulletproof-lead",
@@ -5381,7 +5754,18 @@
           "try": "Lower to −0.5",
           "hear": "A rounder, softer hook."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.26,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "pd-bedroom-chords",
@@ -5480,7 +5864,13 @@
           "try": "Raise to 0.5",
           "hear": "Brighter, closer chords."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "pd-melancholy-hill-chords",
@@ -5515,10 +5905,10 @@
           [5.5, 59, 0.4],
           [5.5, 66, 0.4],
           [5.5, 68, 0.4],
-          [6, 56, 0.9],
-          [6, 59, 0.9],
-          [6, 66, 0.9],
-          [6, 68, 0.9]
+          [6, 56, 1.4],
+          [6, 59, 1.4],
+          [6, 66, 1.4],
+          [6, 68, 1.4]
         ]
       },
       "steps": [
@@ -5571,7 +5961,18 @@
           "try": "Set to 8’ on all four",
           "hear": "An octave down: warmer, less toy-like."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.211,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "pd-polish-girl-lead",
@@ -5650,7 +6051,18 @@
           "try": "Switch off",
           "hear": "The wobble goes; the lead is steady."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.42,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "pd-chillwave-pad",
@@ -5733,7 +6145,18 @@
           "try": "Move between −2 and 0",
           "hear": "From muffled to clear."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.25,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "pd-over-and-over-riff",
@@ -5812,7 +6235,18 @@
           "try": "Move between 3 and 8",
           "hear": "From a dark, woolly fuzz to a sharp one."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.073,
+          "feedback": 0.2,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.045,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "pd-lights-music-pad",
@@ -5896,7 +6330,18 @@
           "try": "Lower to 2",
           "hear": "A gentler swell."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.3,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "pd-sleepyhead-chords",
@@ -5979,7 +6424,22 @@
           "try": "Raise to 6",
           "hear": "The chords hold: more organ than pluck."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.508,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.38,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-french-disko-lead",
@@ -6049,7 +6509,17 @@
           "try": "Set to LO",
           "hear": "Back to low-pass: the body returns."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.22,
+          "tone": 0.582
+        },
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "pd-gaita-drone",
@@ -6132,7 +6602,13 @@
           "try": "Move between 2 and 8",
           "hear": "From a faint drone to one that fills the room."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-nuvole-keys",
@@ -6209,7 +6685,17 @@
           "try": "Raise to 7",
           "hear": "Longer-ringing notes."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.15
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "pd-detroit-hats",
@@ -6429,7 +6915,18 @@
           "try": "Raise to 3",
           "hear": "Longer slides between notes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.28,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "pd-deep-house-bass",
@@ -6520,22 +7017,23 @@
           [2.5, 53, 0.3],
           [2.5, 56, 0.3],
           [2.5, 60, 0.3],
-          [3.75, 53, 0.3],
-          [3.75, 56, 0.3],
-          [3.75, 60, 0.3]
+          [3.75, 53, 0.2],
+          [3.75, 56, 0.2],
+          [3.75, 60, 0.2]
         ]
       },
       "steps": [
         {
           "title": "Three notes",
           "module": "mode",
-          "why": "POLY plays the chord on three oscillators.\n- MODE POLY: one note per oscillator.\n- Osc 1 waveform Sawtooth\n- Osc 2 waveform Sawtooth\n- Osc 3 waveform Sawtooth: sawtooths.\n- Osc 4 off: Osc 4 is not needed for three notes.\n- Listen for: a three-note chord.",
+          "why": "POLY plays the chord on three oscillators.\n- MODE POLY: one note per oscillator.\n- Osc 1 waveform Sawtooth\n- Osc 2 waveform Sawtooth\n- Osc 3 waveform Sawtooth: sawtooths.\n- Osc 4 off: Osc 4 is not needed for three notes.\n- OSC 4 CONTROL off: off, so it takes no key and no note goes missing.\n- Listen for: a three-note chord.",
           "set": {
             "voice.mode": "poly",
             "osc1.wave": "saw",
             "osc2.wave": "saw",
             "osc3.wave": "saw",
-            "mix.osc4On": false
+            "mix.osc4On": false,
+            "osc4.kbd": false
           }
         },
         {
@@ -6579,7 +7077,18 @@
           "try": "Raise to 5.5",
           "hear": "The chord rings into the next one."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.62,
+          "mix": 0.36
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "pd-reese-bass",
@@ -6730,7 +7239,13 @@
           "try": "Set to 2’ on both",
           "hear": "An octave higher: a piccolo."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-mariachi-trumpets",
@@ -6814,7 +7329,13 @@
           "try": "Set to POLY",
           "hear": "One oscillator per note: thinner trumpets."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-philly-strings",
@@ -6901,7 +7422,13 @@
           "try": "Raise to 1.5",
           "hear": "Brighter, closer strings."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "pd-feedback-howl",
@@ -6961,7 +7488,18 @@
           "try": "Sweep slowly",
           "hear": "The howl moves pitch like a voice."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.5,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "pd-somnium-pad",
@@ -7036,7 +7574,13 @@
           "try": "Set to sawtooth on all four",
           "hear": "A richer, buzzier pad under the dark filter."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 1,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "pd-silence-answer-pad",
@@ -7105,7 +7649,13 @@
           "try": "Move between −1.5 and 1",
           "hear": "From a distant hum to a clear, bright pad."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "pd-novus-pad",
@@ -7120,14 +7670,14 @@
         "bpm": 56,
         "loop": true,
         "steps": [
-          [0, 52, 5.9, 0.8],
-          [0, 59, 5.9, 0.8],
-          [0, 64, 5.9, 0.8],
-          [0, 67, 5.9, 0.8],
-          [8, 53, 5.9, 0.8],
-          [8, 60, 5.9, 0.8],
-          [8, 64, 5.9, 0.8],
-          [8, 69, 5.9, 0.8]
+          [0, 52, 6, 0.8],
+          [0, 59, 6, 0.8],
+          [0, 64, 6, 0.8],
+          [0, 67, 6, 0.8],
+          [8, 53, 7.2, 0.8],
+          [8, 60, 7.2, 0.8],
+          [8, 64, 7.2, 0.8],
+          [8, 69, 7.2, 0.8]
         ]
       },
       "steps": [
@@ -7184,7 +7734,13 @@
           "try": "Lower to 4.5",
           "hear": "The choir opens sooner."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 1,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "pd-chill-out-pad",
@@ -7254,7 +7810,18 @@
           "try": "Switch off and CHORUS I on",
           "hear": "A slower, gentler sweep."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.42,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "pd-kora-pluck",
@@ -7334,7 +7901,13 @@
           "try": "Raise to 5",
           "hear": "A brighter, more twangy string."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-oud-pluck",
@@ -7407,7 +7980,13 @@
           "try": "Raise to −0.5",
           "hear": "A brighter, more twangy string."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-guzheng-pluck",
@@ -7489,7 +8068,18 @@
           "try": "Move between 2 and 6",
           "hear": "From a soft pluck to a sharp twang."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.22,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "pd-watering-flower-keys",
@@ -7511,7 +8101,7 @@
           [2, 74, 0.9],
           [2.5, 77, 0.9],
           [3, 81, 0.9],
-          [3.5, 77, 0.9]
+          [3.5, 77, 0.5]
         ]
       },
       "steps": [
@@ -7564,7 +8154,18 @@
           "try": "Set to square on all four",
           "hear": "A hollower, more woody tone."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.462,
+          "feedback": 0.4,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "pd-zouk-stabs",
@@ -7649,7 +8250,18 @@
           "try": "Switch off",
           "hear": "Drier, tighter stabs."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.202,
+          "feedback": 0.2,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "pd-gospel-organ",
@@ -7844,7 +8456,18 @@
           "try": "Raise to 5.5",
           "hear": "The notes ring into a haze."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.386,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "pd-singing-bowl",
@@ -7860,7 +8483,7 @@
         "loop": true,
         "steps": [
           [0, 57, 0.4],
-          [6, 52, 0.4]
+          [6, 52, 1.4]
         ]
       },
       "steps": [
@@ -7915,7 +8538,13 @@
           "try": "Lower to 6",
           "hear": "A smaller bowl, or a gong struck and damped."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "pd-ney-flute",
@@ -7936,7 +8565,7 @@
           [6, 67, 1.9],
           [8, 66, 0.9],
           [9, 63, 0.9],
-          [10, 62, 3.9]
+          [10, 62, 5.9]
         ]
       },
       "steps": [
@@ -7990,7 +8619,13 @@
           "try": "Move between 2 and 5",
           "hear": "From a slight scoop to a long, sighing slide."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "pd-funk-horn-section",
@@ -8029,12 +8664,13 @@
         {
           "title": "Three horns",
           "module": "mode",
-          "why": "POLY gives each note its own oscillator.\n- MODE POLY: one note per oscillator.\n- Osc 2 frequency 0.08 · +0.1 st\n- Osc 3 frequency −0.08 · -0.1 st: each a hair off, like separate players.\n- Osc 4 off: three horns, three oscillators.\n- Listen for: a three-note chord.",
+          "why": "POLY gives each note its own oscillator.\n- MODE POLY: one note per oscillator.\n- Osc 2 frequency 0.08 · +0.1 st\n- Osc 3 frequency −0.08 · -0.1 st: each a hair off, like separate players.\n- Osc 4 off: three horns, three oscillators.\n- OSC 4 CONTROL off: off, so it takes no key and no note goes missing.\n- Listen for: a three-note chord.",
           "set": {
             "voice.mode": "poly",
             "osc2.freq": 0.08,
             "osc3.freq": -0.08,
-            "mix.osc4On": false
+            "mix.osc4On": false,
+            "osc4.kbd": false
           }
         },
         {
@@ -8069,7 +8705,13 @@
           "try": "Raise to 2",
           "hear": "A softer, swelling attack, like horns leaning in."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "pd-rock-horn-riff",
@@ -8145,7 +8787,13 @@
           "try": "Raise to 1",
           "hear": "Brighter, more piercing trumpets."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "pd-banda-tuba",
@@ -8293,7 +8941,13 @@
           "try": "Raise to 4",
           "hear": "The strings brighten more as they swell."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "pd-out-of-africa-strings",
@@ -8378,7 +9032,13 @@
           "try": "Set to 8’ on all four",
           "hear": "An octave up: violins rather than cellos."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "pd-enta-omri-strings",
@@ -8447,7 +9107,13 @@
           "try": "Raise to 0.2",
           "hear": "A wider, more chorused section."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "pd-morning-mood-flute",
@@ -8524,7 +9190,13 @@
           "try": "Move between 0.5 and 3.5",
           "hear": "From a tongued note to a soft, breathy swell."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "pd-invader-march",
@@ -8656,7 +9328,13 @@
           "try": "Set to WHITE",
           "hear": "A hissier, closer shore."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "pd-glide-whistle",
@@ -8789,7 +9467,18 @@
           "try": "Move between 5 and 9",
           "hear": "From a thud to a ringing, singing drum."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.349,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "pd-new-jack-snare",
@@ -8939,7 +9628,18 @@
           "try": "Move between 5 and 7",
           "hear": "From a short pluck to a long, singing ring."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.386,
+          "feedback": 0.3,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "pd-fantastic-voyage-bass",
@@ -9163,7 +9863,18 @@
           "try": "Switch on",
           "hear": "A harsher, more industrial bass."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.18,
+          "tone": 0.547
+        },
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.22,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "pd-hollywood-octave-bass",
@@ -9236,7 +9947,13 @@
           "try": "Switch off",
           "hear": "A drier, more centred bass."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "pd-hari-meru-lead",
@@ -9259,7 +9976,7 @@
           [3, 70, 0.9],
           [4, 69, 0.45],
           [4.5, 66, 0.45],
-          [5, 69, 1.9]
+          [5, 69, 2.9]
         ]
       },
       "steps": [
@@ -9311,7 +10028,18 @@
           "try": "Raise to 3",
           "hear": "Longer slides between notes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.167,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "pd-donence-lead",
@@ -9393,7 +10121,18 @@
           "try": "Switch on",
           "hear": "The notes slide into each other."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.263,
+          "feedback": 0.34,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-rai-lead",
@@ -9419,7 +10158,7 @@
           [3.5, 67, 0.45],
           [4, 65, 0.45],
           [4.5, 67, 0.45],
-          [5, 69, 1.9]
+          [5, 69, 2.9]
         ]
       },
       "steps": [
@@ -9468,7 +10207,18 @@
           "try": "Set to sawtooth",
           "hear": "Less nasal, more like a brass lead."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.32,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "pd-chip-meditation-arp",
@@ -9554,7 +10304,18 @@
           "try": "Move between 3.5 and 6",
           "hear": "From crisp drops to a ringing shimmer."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.4,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "pd-overdrive-arp",
@@ -9641,7 +10402,18 @@
           "try": "Move between 1 and 6",
           "hear": "From soft plucks to squealing ones."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.349,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-dirty-talk-seq",
@@ -9719,7 +10491,18 @@
           "try": "Raise to 6",
           "hear": "A squelchier, acid-tinged run."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.28,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "pd-organ-drone",
@@ -9785,7 +10568,13 @@
           "try": "Move between −1 and 2",
           "hear": "From a soft hum to a blazing organ."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "pd-samba-shaker",
@@ -9924,7 +10713,13 @@
           "try": "Lower to 3",
           "hear": "A gentler rise."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "pd-photosynthesis-pad",
@@ -10000,7 +10795,18 @@
           "try": "Switch off and CHORUS I on",
           "hear": "A slower, steadier sweep."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.825,
+          "feedback": 0.38,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "pd-passion-pad",
@@ -10080,7 +10886,13 @@
           "try": "Set to 8’ on all four",
           "hear": "An octave up: lighter, more like strings."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "pd-namlook-air-pad",
@@ -10154,7 +10966,18 @@
           "try": "Raise to 3",
           "hear": "More air around the chords."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.904,
+          "feedback": 0.45,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "pd-american-beauty-pluck",
@@ -10226,7 +11049,18 @@
           "try": "Set to 4’ on all four",
           "hear": "An octave up: a glockenspiel."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.28,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "pd-soul-harp",
@@ -10257,7 +11091,7 @@
           [3.5, 67, 0.2],
           [3.625, 64, 0.2],
           [3.75, 62, 0.2],
-          [3.875, 60, 0.2]
+          [3.875, 60, 0.12]
         ]
       },
       "steps": [
@@ -10304,7 +11138,13 @@
           "try": "Raise to 1",
           "hear": "A brighter, more metallic harp."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "pd-mandolin-tremolo",
@@ -10392,7 +11232,13 @@
           "try": "Set to 0",
           "hear": "One clean string in place of the pair."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "pd-montara-vibes",
@@ -10469,7 +11315,13 @@
           "try": "Move between 4 and 6.5",
           "hear": "From a short marimba to a long, singing vibe."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "pd-street-life-keys",
@@ -10553,7 +11405,18 @@
           "try": "Switch on as well",
           "hear": "A faster shimmer, like a vibrato on the amp."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.403,
+          "feedback": 0.22,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "pd-musette-accordion",
@@ -10623,7 +11486,13 @@
           "try": "Set to square on all three",
           "hear": "A rounder, harmonium-like tone."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "pd-bansuri",
@@ -10695,7 +11564,18 @@
           "try": "Move between 1 and 4",
           "hear": "From a clear tone to a breathy one."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "pd-heresy-drone",
@@ -10761,7 +11641,13 @@
           "try": "Move between 0 and 1",
           "hear": "From a slow churn to an anxious, fast beat."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 1,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "pd-rhayader-lead",
@@ -10785,7 +11671,7 @@
           [3.5, 78, 0.45],
           [4, 76, 0.45],
           [4.5, 74, 0.45],
-          [5, 76, 1.4]
+          [5, 76, 2.4]
         ]
       },
       "steps": [
@@ -10841,7 +11727,18 @@
           "try": "Set to sawtooth",
           "hear": "A brighter, more reedy lead."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.28,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "pd-morning-sunrise-lead",
@@ -10917,7 +11814,18 @@
           "try": "Move between 1 and 4",
           "hear": "From a quick scoop to slow, soulful bends."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.28,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "pd-haboglabotribin-bass",
@@ -11148,7 +12056,22 @@
           "try": "Move between 2 and 6",
           "hear": "From soft plucks to squelchy bubbles."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "pd-sky-was-pink-arp",
@@ -11223,7 +12146,22 @@
           "try": "Move between 5 and 8.5",
           "hear": "From a quick bloom to a long build."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.224,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.48,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "pd-valkyries-brass",
@@ -11248,8 +12186,8 @@
           [2, 62, 0.6],
           [2.75, 54, 0.2],
           [2.75, 66, 0.2],
-          [3, 59, 1.9],
-          [3, 71, 1.9]
+          [3, 59, 0.9],
+          [3, 71, 0.9]
         ]
       },
       "steps": [
@@ -11295,7 +12233,13 @@
           "try": "Move between 3 and 7",
           "hear": "From warm horns to blazing trumpets."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "pd-computer-chatter",
@@ -11368,7 +12312,18 @@
           "try": "Set to UP 2 OCT",
           "hear": "Ordered scans in place of chatter."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "pd-cajun-fiddle",
@@ -11442,7 +12397,13 @@
           "try": "Lower to −0.5",
           "hear": "A darker, viola-like tone."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "pd-planetary-pad",
@@ -11457,12 +12418,12 @@
         "bpm": 50,
         "loop": true,
         "steps": [
-          [0, 50, 5.9, 0.8],
-          [0, 57, 5.9, 0.8],
-          [0, 62, 5.9, 0.8],
-          [8, 53, 5.9, 0.8],
-          [8, 60, 5.9, 0.8],
-          [8, 64, 5.9, 0.8]
+          [0, 50, 6, 0.8],
+          [0, 57, 6, 0.8],
+          [0, 62, 6, 0.8],
+          [8, 53, 7.2, 0.8],
+          [8, 60, 7.2, 0.8],
+          [8, 64, 7.2, 0.8]
         ]
       },
       "steps": [
@@ -11513,7 +12474,13 @@
           "try": "Move between 0 and 9",
           "hear": "From no drone to one that fills the floor."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 1,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "pd-machine-gun-clav",
@@ -11661,7 +12628,13 @@
           "try": "Move between 2.5 and 4.5",
           "hear": "From a tight tom to a long, booming one."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "pd-lucifer-lead",
@@ -11732,7 +12705,22 @@
           "try": "Switch on",
           "hear": "The riff slides between notes."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.32,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "pd-qawwali-harmonium",
@@ -11768,13 +12756,14 @@
         {
           "title": "Reeds",
           "module": "osc",
-          "why": "Narrow pulses and squares, one per note, with a little air.\n- MODE POLY: one note per oscillator.\n- Osc 1 waveform Narrow pulse\n- Osc 2 waveform Square\n- Osc 3 waveform Narrow pulse: reedy.\n- Osc 4 off: three notes, three oscillators.\n- Noise on\n- NOISE VOLUME 1: a little air from the bellows.\n- Listen for: a reedy chord.",
+          "why": "Narrow pulses and squares, one per note, with a little air.\n- MODE POLY: one note per oscillator.\n- Osc 1 waveform Narrow pulse\n- Osc 2 waveform Square\n- Osc 3 waveform Narrow pulse: reedy.\n- Osc 4 off: three notes, three oscillators.\n- OSC 4 CONTROL off: off, so it takes no key and no note goes missing.\n- Noise on\n- NOISE VOLUME 1: a little air from the bellows.\n- Listen for: a reedy chord.",
           "set": {
             "voice.mode": "poly",
             "osc1.wave": "narrow",
             "osc2.wave": "sq",
             "osc3.wave": "narrow",
             "mix.osc4On": false,
+            "osc4.kbd": false,
             "mix.noiseOn": true,
             "mix.noise": 1
           }
@@ -11807,7 +12796,13 @@
           "try": "Switch on",
           "hear": "A wider harmonium, with CHORUS I lit."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "pd-bass-pedals",
@@ -11887,18 +12882,18 @@
         "bpm": 60,
         "loop": true,
         "steps": [
-          [0, 60, 2.4, 0.8],
-          [0, 67, 2.4, 0.8],
-          [0, 71, 2.4, 0.8],
-          [4, 62, 2.4, 0.8],
-          [4, 67, 2.4, 0.8],
-          [4, 71, 2.4, 0.8],
-          [8, 57, 2.4, 0.8],
-          [8, 64, 2.4, 0.8],
-          [8, 72, 2.4, 0.8],
-          [12, 60, 2.4, 0.8],
-          [12, 64, 2.4, 0.8],
-          [12, 67, 2.4, 0.8]
+          [0, 60, 2.5, 0.8],
+          [0, 67, 2.5, 0.8],
+          [0, 71, 2.5, 0.8],
+          [4, 62, 2.5, 0.8],
+          [4, 67, 2.5, 0.8],
+          [4, 71, 2.5, 0.8],
+          [8, 57, 2.5, 0.8],
+          [8, 64, 2.5, 0.8],
+          [8, 72, 2.5, 0.8],
+          [12, 60, 3.2, 0.8],
+          [12, 64, 3.2, 0.8],
+          [12, 67, 3.2, 0.8]
         ]
       },
       "steps": [
@@ -11949,7 +12944,18 @@
           "try": "Move between 0 and 3",
           "hear": "From pure tones to breathy voices."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 1,
+          "feedback": 0.5,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.955,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "pd-static-king-pad",
@@ -12027,7 +13033,13 @@
           "try": "Raise to 0",
           "hear": "Brighter, closer strings."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "pd-chromium-echoes-seq",
@@ -12105,7 +13117,18 @@
           "try": "Set to UP/DOWN 2 OCT",
           "hear": "The line rises and falls."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.605,
+          "feedback": 0.55,
+          "mix": 0.32
+        },
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "pd-ska-horns",
@@ -12175,7 +13198,18 @@
           "try": "Set to POLY",
           "hear": "One oscillator per horn: thinner and cleaner."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.276,
+          "feedback": 0.24,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "pd-fly-like-eagle-whoosh",
@@ -12243,7 +13277,18 @@
           "try": "Move between 4 and 7.5",
           "hear": "From a quick swoosh to a long, slow flight."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.5,
+          "mix": 0.28
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "pd-world-of-echo-cello",
@@ -12324,7 +13369,18 @@
           "try": "Move between 0 and 3",
           "hear": "From clean notes to sliding ones."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.665,
+          "feedback": 0.45,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "pd-sitar-buzz",
@@ -12347,7 +13403,7 @@
           [3, 67, 0.9],
           [4, 66, 0.45],
           [4.5, 63, 0.45],
-          [5, 62, 1.9]
+          [5, 62, 2.9]
         ]
       },
       "steps": [
@@ -12401,7 +13457,18 @@
           "try": "Move between 1 and 4",
           "hear": "From a slight bend to a long, pulled meend."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.539,
+          "feedback": 0.28,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "pd-celtic-harp",
@@ -12469,7 +13536,13 @@
           "try": "Raise to 1",
           "hear": "A brighter, wire-strung harp."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "pd-ocarina",
@@ -12540,7 +13613,13 @@
           "try": "Move between 0 and 3",
           "hear": "From pure to breathy."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "pd-aeolian-drone",
@@ -12563,9 +13642,9 @@
         {
           "title": "Wind and a fixed string",
           "module": "osc",
-          "why": "Oscillator 4 holds a fixed tone; noise is the wind. Oscillator 4 ignores the keys.\n- MODE POLY: the held key takes Oscillator 1.\n- Osc 1 waveform Triangle: a triangle.\n- Osc 2 off\n- Osc 3 off\n- OSC 4 CONTROL off: off.\n- Osc 4 range 16'\n- Osc 4 waveform Sawtooth: a sawtooth an octave down.\n- Osc 4 frequency 0 · 0 st: the fixed string.\n- Noise on\n- NOISE VOLUME 5: the wind.\n- Noise colour PINK: pink.\n- Listen for: wind over a fixed, low tone.",
+          "why": "Oscillator 4 holds a fixed tone; noise is the wind. Oscillator 4 ignores the keys.\n- MODE MONO: the key you play sounds on Oscillator 1.\n- Osc 1 waveform Triangle: a triangle.\n- Osc 2 off\n- Osc 3 off\n- OSC 4 CONTROL off: off.\n- Osc 4 range 16'\n- Osc 4 waveform Sawtooth: a sawtooth an octave down.\n- Osc 4 frequency 0 · 0 st: the fixed string.\n- Noise on\n- NOISE VOLUME 5: the wind.\n- Noise colour PINK: pink.\n- Listen for: wind over a fixed, low tone.",
           "set": {
-            "voice.mode": "poly",
+            "voice.mode": "mono",
             "osc1.wave": "tri",
             "mix.osc2On": false,
             "mix.osc3On": false,
@@ -12612,7 +13691,1207 @@
           "try": "Move slowly",
           "hear": "The fixed string retunes."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.32
+        }
+      }
+    },
+    {
+      "id": "pd-bells-on-the-wheel",
+      "name": "Bells on the Wheel",
+      "ref": "A soft pluck that turns to a clanging bell as one oscillator shakes the pitch of the others",
+      "artist": "Experimental electronics",
+      "tags": ["pluck", "bell", "modulation"],
+      "level": 3,
+      "blurb": "With the mod wheel down it is a soft pluck. Push it up and the pluck turns to metal.",
+      "how": "Oscillator 4 is left at audio pitch and taken out of the mixer, so you never hear it. It moves the pitch of the other oscillators hundreds of times a second instead, and that makes new tones that are not in the harmonic series: the sound of a bell. The mod wheel sets how much. Because Oscillator 4 follows the keys, the bell keeps its character up and down the keyboard.",
+      "phrase": {
+        "bpm": 96,
+        "loop": true,
+        "steps": [
+          [0, 64, 0.9, 0.8],
+          [1, 71, 0.4, 0.8],
+          [1.5, 67, 0.4, 0.8],
+          [2, 74, 0.9, 0.8],
+          [3, 71, 0.4, 0.8],
+          [3.5, 69, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two soft oscillators",
+          "module": "osc",
+          "why": "MONO stacks the oscillators on one key. Two triangles an octave apart leave plenty of room for the modulation to add to.\n- MODE MONO\n- Osc 1 waveform Triangle\n- Osc 1 range 8'\n- Osc 2 waveform Triangle\n- Osc 2 range 4'\n- VOLUME (mixer osc 1) 8\n- VOLUME (mixer osc 2) 5\n- Osc 3 off\n- Listen for: a plain, flute-like tone.",
+          "set": {
+            "voice.mode": "mono",
+            "osc1.wave": "tri",
+            "osc1.range": "8",
+            "osc2.wave": "tri",
+            "osc2.range": "4",
+            "mix.osc1": 8,
+            "mix.osc2": 5,
+            "mix.osc3On": false
+          }
+        },
+        {
+          "title": "Struck, then left to ring",
+          "module": "amp",
+          "why": "No sustain, so every note dies away like a bell, and a filter open enough to let the metal through.\n- CUTOFF FREQUENCY 2.5 · 3.6 kHz\n- AMOUNT OF CONTOUR 1.5\n- DECAY (filter env) 4 · 600 ms\n- SUSTAIN (filter env) 0\n- DECAY (loudness env) 5.4 · 860 ms\n- SUSTAIN (loudness env) 0\n- Listen for: a soft pluck with a long tail.",
+          "set": {
+            "filter.cutoff": 2.5,
+            "filter.contour": 1.5,
+            "fenv.decay": 4,
+            "fenv.sustain": 0,
+            "aenv.decay": 5.4,
+            "aenv.sustain": 0
+          }
+        },
+        {
+          "title": "Let Oscillator 4 shake the pitch",
+          "module": "mod",
+          "why": "Out of the mixer and on to the modulation bus, tuned away from the others so the new tones clash. Nothing happens until the mod wheel comes up.\n- Osc 4 off\n- Osc 4 waveform Triangle\n- Osc 4 range 8'\n- Osc 4 frequency 5.4 · +5.4 st\n- OSC 4 / FILTER EG OSC 4\n- MODULATION MIX 0\n- OSCILLATOR MODULATION on\n- Listen for: play a note, then push the mod wheel up a little: the pluck becomes a bell.",
+          "set": {
+            "mix.osc4On": false,
+            "osc4.wave": "tri",
+            "osc4.range": "8",
+            "osc4.freq": 5.4,
+            "mod.srcA": "osc4",
+            "mod.mix": 0,
+            "mod.toOsc": true
+          }
+        }
+      ],
+      "context": {
+        "osc4.freq": "In this sound: which bell it is. It tunes the clash, not the note.",
+        "mod.mix": "In this sound: fully left, so only Oscillator 4 is on the bus."
+      },
+      "tweaks": [
+        {
+          "id": "mod.mix",
+          "try": "Leave it fully left and move the mod wheel slowly from the bottom to halfway",
+          "hear": "A pluck, a bell, then broken glass."
+        },
+        {
+          "id": "osc4.freq",
+          "try": "Set it to 0, then to 7",
+          "hear": "In tune the clang almost goes. A fifth up it is a sweeter bell."
+        },
+        {
+          "id": "aenv.decay",
+          "try": "Bring it down to 3",
+          "hear": "The bell becomes a wood block."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.35,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.28
+        }
+      }
+    },
+    {
+      "id": "pd-gravel-bass",
+      "name": "Gravel Bass",
+      "ref": "A smooth bass that roughens as one oscillator rattles the filter at audio speed",
+      "artist": "Bass music",
+      "tags": ["bass", "growl", "modulation"],
+      "level": 3,
+      "blurb": "A round bass with gravel in its throat, and the mod wheel decides how much.",
+      "how": "Most wobbles are slow. Here Oscillator 4 moves the filter at the pitch of a low note, far too fast to hear as a wobble, so it is heard as grit. Oscillator 4 follows the keys, so the grit stays in tune with the bass. The mod wheel brings it in.",
+      "phrase": {
+        "bpm": 140,
+        "loop": true,
+        "steps": [
+          [0, 28, 1.4, 0.8],
+          [1.5, 28, 0.4, 0.8],
+          [2, 31, 0.9, 0.8],
+          [3, 28, 0.4, 0.8],
+          [3.5, 26, 0.4, 0.8],
+          [4, 28, 2.9, 0.8],
+          [7, 35, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Three oscillators for the bass",
+          "module": "osc",
+          "why": "Two sawtooths and a square, low, on one key.\n- MODE MONO\n- Osc 1 waveform Sawtooth\n- Osc 1 range 8'\n- Osc 2 waveform Sawtooth\n- Osc 2 range 8'\n- Osc 2 frequency 0.08 · +0.1 st\n- Osc 3 waveform Square\n- Osc 3 range 16'\n- VOLUME (mixer osc 1) 7\n- VOLUME (mixer osc 2) 6\n- VOLUME (mixer osc 3) 6\n- Listen for: a wide, plain bass.",
+          "set": {
+            "voice.mode": "mono",
+            "osc1.wave": "saw",
+            "osc1.range": "8",
+            "osc2.wave": "saw",
+            "osc2.range": "8",
+            "osc2.freq": 0.08,
+            "osc3.wave": "sq",
+            "osc3.range": "16",
+            "mix.osc1": 7,
+            "mix.osc2": 6,
+            "mix.osc3": 6
+          }
+        },
+        {
+          "title": "Close the filter",
+          "module": "filter",
+          "why": "Low, with some emphasis, so there is an edge for the modulation to move.\n- CUTOFF FREQUENCY −1.6 · 209 Hz\n- EMPHASIS 4\n- AMOUNT OF CONTOUR 1.5\n- DECAY (filter env) 3.5 · 460 ms\n- SUSTAIN (filter env) 4\n- DECAY (loudness env) 2.6 · 280 ms\n- SUSTAIN (loudness env) 10\n- Listen for: round and dark.",
+          "set": {
+            "filter.cutoff": -1.6,
+            "filter.emphasis": 4,
+            "filter.contour": 1.5,
+            "fenv.decay": 3.5,
+            "fenv.sustain": 4,
+            "aenv.decay": 2.6,
+            "aenv.sustain": 10
+          }
+        },
+        {
+          "title": "Put gravel in it",
+          "module": "mod",
+          "why": "Oscillator 4 goes to the cutoff at audio pitch, an octave under the sawtooths. It is out of the mixer, so all you hear is what it does.\n- Osc 4 off\n- Osc 4 waveform Sawtooth\n- Osc 4 range 16'\n- OSC 4 / FILTER EG OSC 4\n- MODULATION MIX 0\n- Filter modulation on\n- Listen for: hold a note and raise the mod wheel: smooth, then hoarse, then tearing.",
+          "set": {
+            "mix.osc4On": false,
+            "osc4.wave": "saw",
+            "osc4.range": "16",
+            "mod.srcA": "osc4",
+            "mod.mix": 0,
+            "mod.toFilter": true
+          }
+        }
+      ],
+      "context": {
+        "osc4.range": "In this sound: how coarse the gravel is.",
+        "mod.toFilter": "In this sound: Oscillator 4 to the cutoff, as deep as the mod wheel is high."
+      },
+      "tweaks": [
+        {
+          "id": "mod.toFilter",
+          "try": "With it on, ride the mod wheel up through each long note",
+          "hear": "The note starts clean and ends in a snarl."
+        },
+        {
+          "id": "osc4.range",
+          "try": "Set it to 32’, then to 4’",
+          "hear": "A slow, loose rattle, then a tight buzz."
+        },
+        {
+          "id": "filter.cutoff",
+          "try": "Move between -3 and 0",
+          "hear": "From a rumble to a roar."
+        }
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.598
+        },
+        "reverb": {
+          "size": 0.045,
+          "mix": 0.08
+        }
+      }
+    },
+    {
+      "id": "pd-shutter-chords",
+      "name": "Shutter Chords",
+      "ref": "Three-note chords chopped open and shut by a square wave on the filter",
+      "artist": "Trance",
+      "tags": ["keys", "trance", "modulation", "90s"],
+      "level": 3,
+      "blurb": "Held chords that start to flicker, as if someone were working a shutter in front of them.",
+      "how": "POLY plays a chord on Oscillators 1 to 3, and Oscillator 4 is slowed until it is an LFO. Its square wave jumps the filter between two places, so a held chord turns into a pulse. The mod wheel is the depth: down, the chord is still; up, it flickers. The price is a note: with Oscillator 4 busy, the most you can play is three.",
+      "phrase": {
+        "bpm": 128,
+        "loop": true,
+        "steps": [
+          [0, 45, 3.9, 0.8],
+          [0, 64, 2.9, 0.8],
+          [0.5, 60, 3.4, 0.8],
+          [3, 62, 0.9, 0.8],
+          [4, 41, 3.9, 0.8],
+          [4, 57, 1.9, 0.8],
+          [4.5, 60, 1.4, 0.8],
+          [6, 60, 1.9, 0.8],
+          [6, 64, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Three voices, one helper",
+          "module": "osc",
+          "why": "Three sawtooths for three notes. Oscillator 4 leaves the keyboard and the mixer.\n- MODE POLY\n- Osc 4 range LO\n- Osc 4 waveform Square\n- Osc 4 frequency 2.48 · +2.5 st\n- OSC 4 CONTROL off\n- Osc 4 off\n- OSC 4 / FILTER EG OSC 4\n- MODULATION MIX 0\n- VOLUME (mixer osc 1) 7\n- VOLUME (mixer osc 2) 7\n- VOLUME (mixer osc 3) 7\n- Listen for: a plain three-note chord. A fourth key steals the oldest note.",
+          "set": {
+            "voice.mode": "poly",
+            "osc4.range": "lo",
+            "osc4.wave": "sq",
+            "osc4.freq": 2.48,
+            "osc4.kbd": false,
+            "mix.osc4On": false,
+            "mod.srcA": "osc4",
+            "mod.mix": 0,
+            "mix.osc1": 7,
+            "mix.osc2": 7,
+            "mix.osc3": 7
+          }
+        },
+        {
+          "title": "Give the shutter something to cut",
+          "module": "filter",
+          "why": "Half shut, so a jump of the cutoff is the difference between dull and bright.\n- Filter modulation on\n- CUTOFF FREQUENCY −1 · 317 Hz\n- EMPHASIS 2.5\n- AMOUNT OF CONTOUR 1.5\n- DECAY (filter env) 5 · 770 ms\n- SUSTAIN (filter env) 6\n- ATTACK (loudness env) 0.4 · 3 ms\n- DECAY (loudness env) 4 · 600 ms\n- SUSTAIN (loudness env) 10\n- Listen for: hold a chord and push the mod wheel up. It starts to flicker.",
+          "set": {
+            "mod.toFilter": true,
+            "filter.cutoff": -1,
+            "filter.emphasis": 2.5,
+            "filter.contour": 1.5,
+            "fenv.decay": 5,
+            "fenv.sustain": 6,
+            "aenv.attack": 0.4,
+            "aenv.decay": 4,
+            "aenv.sustain": 10
+          }
+        },
+        {
+          "title": "Widen it",
+          "module": "fx",
+          "why": "The slow chorus smooths the edges of the pulse without hiding it.\n- Chorus on\n- Chorus I lit\n- Listen for: the flicker spreading to both sides.",
+          "set": {
+            "fx.chorusOn": true,
+            "fx.chorus1": true
+          }
+        }
+      ],
+      "context": {
+        "osc4.freq": "In this sound: the speed of the shutter, set to sixteenths at the song’s tempo.",
+        "mod.toFilter": "In this sound: lets Oscillator 4 at the cutoff, as far as the mod wheel is up."
+      },
+      "tweaks": [
+        {
+          "id": "mod.toFilter",
+          "try": "Hold a chord and bring the mod wheel up over two bars",
+          "hear": "A still chord slowly breaking into pieces."
+        },
+        {
+          "id": "osc4.freq",
+          "try": "Move between 1 and 4",
+          "hear": "From a slow wink to a blur."
+        },
+        {
+          "id": "osc4.wave",
+          "try": "Switch to the triangle",
+          "hear": "The hard shutter becomes a soft wave."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.38,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
+    },
+    {
+      "id": "pd-two-tone-siren",
+      "name": "Two-Tone Siren",
+      "ref": "A two-note alarm made by a slow square wave on the pitch",
+      "artist": "Dub sirens",
+      "tags": ["fx", "dub", "modulation"],
+      "level": 2,
+      "blurb": "One held key, two notes: a siren whose jump you set with the mod wheel.",
+      "how": "A slow square wave has only two values. Send it to the pitch and one held key plays two notes in turn. Here that wave is Oscillator 4, slowed right down. The mod wheel sets how far apart the two notes are, so the same patch goes from a nervous tremble to an air raid.",
+      "phrase": {
+        "bpm": 72,
+        "loop": true,
+        "steps": [
+          [0, 69, 2.9, 0.8],
+          [4, 72, 3.5, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A hard, single tone",
+          "module": "osc",
+          "why": "One square wave with a second a touch sharp behind it.\n- MODE MONO\n- Osc 1 waveform Square\n- Osc 2 waveform Square\n- Osc 2 frequency 0.1 · +0.1 st\n- VOLUME (mixer osc 1) 8\n- VOLUME (mixer osc 2) 5\n- Osc 3 off\n- CUTOFF FREQUENCY 1.5 · 1.8 kHz\n- EMPHASIS 2\n- ATTACK (loudness env) 0.6 · 5 ms\n- DECAY (loudness env) 3.5 · 460 ms\n- SUSTAIN (loudness env) 10\n- Listen for: a plain test tone.",
+          "set": {
+            "voice.mode": "mono",
+            "osc1.wave": "sq",
+            "osc2.wave": "sq",
+            "osc2.freq": 0.1,
+            "mix.osc1": 8,
+            "mix.osc2": 5,
+            "mix.osc3On": false,
+            "filter.cutoff": 1.5,
+            "filter.emphasis": 2,
+            "aenv.attack": 0.6,
+            "aenv.decay": 3.5,
+            "aenv.sustain": 10
+          }
+        },
+        {
+          "title": "Two notes from one key",
+          "module": "mod",
+          "why": "Oscillator 4 at LO with a square wave, off the keys and out of the mixer, sent to the pitch.\n- Osc 4 range LO\n- Osc 4 waveform Square\n- Osc 4 frequency −4 · -4 st\n- OSC 4 CONTROL off\n- Osc 4 off\n- OSC 4 / FILTER EG OSC 4\n- MODULATION MIX 0\n- OSCILLATOR MODULATION on\n- Listen for: hold a key and raise the mod wheel. The note splits in two and the gap widens.",
+          "set": {
+            "osc4.range": "lo",
+            "osc4.wave": "sq",
+            "osc4.freq": -4,
+            "osc4.kbd": false,
+            "mix.osc4On": false,
+            "mod.srcA": "osc4",
+            "mod.mix": 0,
+            "mod.toOsc": true
+          }
+        }
+      ],
+      "context": {
+        "osc4.freq": "In this sound: how fast the siren switches.",
+        "mod.toOsc": "In this sound: Oscillator 4 to the pitch, as deep as the mod wheel is high."
+      },
+      "tweaks": [
+        {
+          "id": "mod.toOsc",
+          "try": "Hold one key and pull the mod wheel up and down slowly",
+          "hear": "The two notes pulling apart and closing up."
+        },
+        {
+          "id": "osc4.wave",
+          "try": "Switch to the triangle",
+          "hear": "The two-tone turns into a wailing sweep."
+        },
+        {
+          "id": "osc4.freq",
+          "try": "Move between -6 and 0",
+          "hear": "From an ambulance far off to an arcade alarm."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.605,
+          "feedback": 0.6,
+          "mix": 0.34
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
+    },
+    {
+      "id": "pd-two-clocks",
+      "name": "Two Clocks",
+      "ref": "A lead with a quick vibrato inside a slow sway, from two modulators at once",
+      "artist": "Psychedelic rock",
+      "tags": ["lead", "psychedelic", "modulation"],
+      "level": 3,
+      "blurb": "A lead that shivers and sways at the same time, each at its own speed.",
+      "how": "A Model D gives up one of its three oscillators to get a sweep like this. Here the LFO gives the quick shiver and Oscillator 4 the slow sway, MODULATION MIX blends the two, and three oscillators are still playing the note. The mod wheel brings both in together.",
+      "phrase": {
+        "bpm": 88,
+        "loop": true,
+        "steps": [
+          [0, 62, 1.4, 0.8],
+          [1.5, 65, 0.4, 0.8],
+          [2, 67, 1.9, 0.8],
+          [4, 69, 0.9, 0.8],
+          [5, 67, 0.4, 0.8],
+          [5.5, 65, 0.4, 0.8],
+          [6, 62, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A thick lead",
+          "module": "osc",
+          "why": "Two sawtooths and a square an octave down on one key, with a little glide.\n- MODE MONO\n- Osc 1 waveform Sawtooth\n- Osc 2 waveform Sawtooth\n- Osc 2 frequency 0.09 · +0.1 st\n- Osc 3 waveform Square\n- Osc 3 range 16'\n- VOLUME (mixer osc 1) 7\n- VOLUME (mixer osc 2) 7\n- VOLUME (mixer osc 3) 4\n- GLIDE (on) on\n- GLIDE (ctl) 2 · 80 ms\n- Listen for: a full, steady lead.",
+          "set": {
+            "voice.mode": "mono",
+            "osc1.wave": "saw",
+            "osc2.wave": "saw",
+            "osc2.freq": 0.09,
+            "osc3.wave": "sq",
+            "osc3.range": "16",
+            "mix.osc1": 7,
+            "mix.osc2": 7,
+            "mix.osc3": 4,
+            "glide.on": true,
+            "ctl.glide": 2
+          }
+        },
+        {
+          "title": "A singing filter",
+          "module": "filter",
+          "why": "Enough emphasis for the slow sway to be heard as a vowel.\n- CUTOFF FREQUENCY −0.4 · 480 Hz\n- EMPHASIS 4.5\n- AMOUNT OF CONTOUR 2\n- DECAY (filter env) 4.5 · 680 ms\n- SUSTAIN (filter env) 6\n- ATTACK (loudness env) 0.4 · 3 ms\n- DECAY (loudness env) 3.5 · 460 ms\n- SUSTAIN (loudness env) 10\n- Listen for: rounder, with a vowel at the front.",
+          "set": {
+            "filter.cutoff": -0.4,
+            "filter.emphasis": 4.5,
+            "filter.contour": 2,
+            "fenv.decay": 4.5,
+            "fenv.sustain": 6,
+            "aenv.attack": 0.4,
+            "aenv.decay": 3.5,
+            "aenv.sustain": 10
+          }
+        },
+        {
+          "title": "Start both clocks",
+          "module": "mod",
+          "why": "Oscillator 4 slow on the left, the LFO quick on the right, both sent to the filter, and MODULATION MIX between them.\n- Osc 4 range LO\n- Osc 4 waveform Triangle\n- Osc 4 frequency −5 · -5 st\n- OSC 4 CONTROL off\n- Osc 4 off\n- OSC 4 / FILTER EG OSC 4\n- MODULATION MIX 4\n- NOISE / LFO LFO\n- LFO wave shape Triangle\n- LFO RATE 5.7 · 5.65 Hz\n- Filter modulation on\n- Listen for: hold a note, raise the mod wheel, then turn MODULATION MIX from end to end.",
+          "set": {
+            "osc4.range": "lo",
+            "osc4.wave": "tri",
+            "osc4.freq": -5,
+            "osc4.kbd": false,
+            "mix.osc4On": false,
+            "mod.srcA": "osc4",
+            "mod.mix": 4,
+            "mod.srcB": "lfo",
+            "lfo.shape": "tri",
+            "lfo.rate": 5.7,
+            "mod.toFilter": true
+          }
+        }
+      ],
+      "context": {
+        "mod.mix": "In this sound: left for the slow sway, right for the quick shiver.",
+        "lfo.rate": "In this sound: the quick clock.",
+        "osc4.freq": "In this sound: the slow clock."
+      },
+      "tweaks": [
+        {
+          "id": "mod.mix",
+          "try": "With the mod wheel halfway up, turn it slowly from left to right",
+          "hear": "The sway hands over to the shiver."
+        },
+        {
+          "id": "osc4.freq",
+          "try": "Move between -7 and -2",
+          "hear": "The slow clock nearly stops, then runs after the quick one."
+        },
+        {
+          "id": "filter.emphasis",
+          "try": "Move between 2 and 7",
+          "hear": "From a murmur to a cry."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.486,
+          "feedback": 0.38,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
+    },
+    {
+      "id": "pd-tissue-strings",
+      "name": "Tissue-Paper Strings",
+      "ref": "Thin, silvery string chords with the bottom taken out, to sit above a mix",
+      "artist": "1970s string machines",
+      "tags": ["strings", "high-pass", "70s"],
+      "level": 2,
+      "blurb": "Strings so thin you can see through them, made to float over everything else.",
+      "how": "A low-pass filter makes strings darker. Turned over to high-pass, the same ladder takes the bottom away and leaves the hiss of the bows. On its own that is too thin. Over a bass and drums it is just right, because it leaves them their space.",
+      "phrase": {
+        "bpm": 104,
+        "loop": true,
+        "steps": [
+          [0, 60, 3.9, 0.8],
+          [0, 64, 3.9, 0.8],
+          [0, 67, 1.9, 0.8],
+          [2, 71, 0.9, 0.8],
+          [3, 69, 0.9, 0.8],
+          [4, 57, 3.9, 0.8],
+          [4, 64, 3.9, 0.8],
+          [4, 72, 2.9, 0.8],
+          [7, 71, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Four bows",
+          "module": "osc",
+          "why": "POLY gives each key a sawtooth, each a hair out of tune with the next.\n- MODE POLY\n- Osc 2 frequency 0.06 · +0.1 st\n- Osc 3 frequency −0.07 · -0.1 st\n- Osc 4 frequency 0.09 · +0.1 st\n- Listen for: four plain sawtooths.",
+          "set": {
+            "voice.mode": "poly",
+            "osc2.freq": 0.06,
+            "osc3.freq": -0.07,
+            "osc4.freq": 0.09
+          }
+        },
+        {
+          "title": "Turn the filter over",
+          "module": "filter",
+          "why": "FILTER MODE to high-pass. Now CUTOFF is the point below which everything goes.\n- Filter mode HI\n- CUTOFF FREQUENCY 0.8 · 1.1 kHz\n- EMPHASIS 2\n- AMOUNT OF CONTOUR 0\n- Listen for: the body going and the air staying.",
+          "set": {
+            "filter.mode": "hp",
+            "filter.cutoff": 0.8,
+            "filter.emphasis": 2,
+            "filter.contour": 0
+          }
+        },
+        {
+          "title": "Slow bows and an ensemble",
+          "module": "amp",
+          "why": "A gentle start and a soft fade, then both chorus buttons to turn four players into forty.\n- ATTACK (loudness env) 3 · 350 ms\n- DECAY (loudness env) 5.2 · 820 ms\n- SUSTAIN (loudness env) 10\n- Chorus on\n- Chorus I lit\n- Chorus II lit\n- Listen for: a silver shimmer with no weight in it.",
+          "set": {
+            "aenv.attack": 3,
+            "aenv.decay": 5.2,
+            "aenv.sustain": 10,
+            "fx.chorusOn": true,
+            "fx.chorus1": true,
+            "fx.chorus2": true
+          }
+        }
+      ],
+      "context": {
+        "filter.cutoff": "In this sound: how much of the bottom is thrown away."
+      },
+      "tweaks": [
+        {
+          "id": "filter.cutoff",
+          "try": "Sweep between -1 and 3",
+          "hear": "Full strings thinning to a whisper."
+        },
+        {
+          "id": "filter.mode",
+          "try": "Switch to low-pass",
+          "hear": "The same notes, suddenly heavy and dull."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.26
+        }
+      }
+    },
+    {
+      "id": "pd-icicle-arp",
+      "name": "Icicle Arpeggio",
+      "ref": "A brittle high arpeggio with no bottom end, dripping over two octaves",
+      "artist": "Ambient electronics",
+      "tags": ["seq", "high-pass", "arp"],
+      "level": 2,
+      "blurb": "A brittle, glittering arpeggio that is all edges.",
+      "how": "The arpeggiator runs a held chord up and down two octaves, and the high-pass filter takes away everything but the tips of the notes. With emphasis up, the filter rings just where it cuts, which puts a little whistle on each drip.",
+      "phrase": {
+        "bpm": 108,
+        "loop": true,
+        "steps": [
+          [0, 64, 3.9, 0.8],
+          [0, 67, 3.9, 0.8],
+          [0, 71, 3.9, 0.8],
+          [4, 62, 3.9, 0.8],
+          [4, 66, 3.9, 0.8],
+          [4, 69, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Thin waves",
+          "module": "osc",
+          "why": "Narrow pulses have little bottom to begin with.\n- MODE MONO\n- Osc 1 waveform Narrow pulse\n- Osc 2 waveform Narrow pulse\n- Osc 2 range 4'\n- Osc 2 frequency 0.07 · +0.1 st\n- VOLUME (mixer osc 1) 7\n- VOLUME (mixer osc 2) 6\n- Osc 3 off\n- Osc 4 off\n- Listen for: a reedy, pinched tone.",
+          "set": {
+            "voice.mode": "mono",
+            "osc1.wave": "narrow",
+            "osc2.wave": "narrow",
+            "osc2.range": "4",
+            "osc2.freq": 0.07,
+            "mix.osc1": 7,
+            "mix.osc2": 6,
+            "mix.osc3On": false,
+            "mix.osc4On": false
+          }
+        },
+        {
+          "title": "Keep only the tips",
+          "module": "filter",
+          "why": "High-pass, with emphasis for a ring at the cutoff.\n- Filter mode HI\n- CUTOFF FREQUENCY 1 · 1.3 kHz\n- EMPHASIS 5\n- AMOUNT OF CONTOUR 2\n- DECAY (filter env) 2.5 · 260 ms\n- SUSTAIN (filter env) 0\n- DECAY (loudness env) 3.6 · 480 ms\n- SUSTAIN (loudness env) 0\n- Listen for: short, glassy ticks with a pitch in them.",
+          "set": {
+            "filter.mode": "hp",
+            "filter.cutoff": 1,
+            "filter.emphasis": 5,
+            "filter.contour": 2,
+            "fenv.decay": 2.5,
+            "fenv.sustain": 0,
+            "aenv.decay": 3.6,
+            "aenv.sustain": 0
+          }
+        },
+        {
+          "title": "Let it drip",
+          "module": "util",
+          "why": "Up and down over two octaves, in time with the song.\n- ARP (arpeggiator on) lit\n- STEP (arpeggio order) UP/DOWN 2 OCT\n- TEMPO/GATE LENGTH 5.54 · 108 BPM\n- Listen for: hold three keys and let it run.",
+          "set": {
+            "arp.on": true,
+            "arp.order": "updown2",
+            "arp.tempo": 5.54
+          }
+        }
+      ],
+      "context": {
+        "arp.tempo": "In this sound: 108, the tempo of the song, so it runs in sixteenths.",
+        "filter.emphasis": "In this sound: the whistle on each drip."
+      },
+      "tweaks": [
+        {
+          "id": "filter.cutoff",
+          "try": "Sweep between -1 and 2.5",
+          "hear": "Glass, then ice, then almost nothing."
+        },
+        {
+          "id": "arp.order",
+          "try": "Change to RANDOM",
+          "hear": "The drips stop keeping step."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.25
+        },
+        "delay": {
+          "time": 0.386,
+          "feedback": 0.42,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.3
+        }
+      }
+    },
+    {
+      "id": "pd-floor-gives-way",
+      "name": "The Floor Gives Way",
+      "ref": "A dance riff whose bottom end is swept out and dropped back in",
+      "artist": "French house",
+      "tags": ["lead", "high-pass", "house", "90s"],
+      "level": 2,
+      "blurb": "Take the bottom out of a big riff, make the room wait, and drop it back in.",
+      "how": "DJs do this with a mixer: turn the bass away before the drop, so its return feels twice as big. Here the ladder does it. In high-pass mode, CUTOFF fully down lets the whole unison riff through, and turning it up lifts the floor out from under it.",
+      "phrase": {
+        "bpm": 124,
+        "loop": true,
+        "steps": [
+          [0, 41, 0.4, 0.8],
+          [0.5, 53, 0.2, 0.8],
+          [0.75, 41, 0.2, 0.8],
+          [1, 44, 0.4, 0.8],
+          [1.5, 41, 0.4, 0.8],
+          [2, 46, 0.4, 0.8],
+          [2.5, 44, 0.2, 0.8],
+          [2.75, 41, 0.2, 0.8],
+          [3, 39, 0.4, 0.8],
+          [3.5, 48, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "All four on one key",
+          "module": "osc",
+          "why": "UNI stacks four sawtooths. Two are an octave down, so there is a floor to take away.\n- MODE UNI\n- Osc 2 frequency 0.1 · +0.1 st\n- Osc 3 range 16'\n- Osc 3 frequency −0.08 · -0.1 st\n- Osc 4 range 16'\n- Osc 4 frequency 0.06 · +0.1 st\n- Listen for: a huge, plain riff.",
+          "set": {
+            "voice.mode": "uni",
+            "osc2.freq": 0.1,
+            "osc3.range": "16",
+            "osc3.freq": -0.08,
+            "osc4.range": "16",
+            "osc4.freq": 0.06
+          }
+        },
+        {
+          "title": "Tight, so it dances",
+          "module": "amp",
+          "why": "No attack and a short fade.\n- DECAY (loudness env) 2.6 · 280 ms\n- SUSTAIN (loudness env) 7\n- Listen for: gaps between the notes.",
+          "set": {
+            "aenv.decay": 2.6,
+            "aenv.sustain": 7
+          }
+        },
+        {
+          "title": "Turn the ladder over",
+          "module": "filter",
+          "why": "High-pass with CUTOFF low: almost everything still comes through, until you turn it up.\n- Filter mode HI\n- CUTOFF FREQUENCY −3.5 · 56 Hz\n- EMPHASIS 3\n- AMOUNT OF CONTOUR 0\n- Listen for: turn CUTOFF up over a bar, then snap it back down.",
+          "set": {
+            "filter.mode": "hp",
+            "filter.cutoff": -3.5,
+            "filter.emphasis": 3,
+            "filter.contour": 0
+          }
+        }
+      ],
+      "context": {
+        "filter.cutoff": "In this sound: the floor. Low, and it is there; high, and it is gone."
+      },
+      "tweaks": [
+        {
+          "id": "filter.cutoff",
+          "try": "Turn it from -3.5 to 2 over two bars, then back in one beat",
+          "hear": "The bottom drains away, then lands."
+        },
+        {
+          "id": "filter.emphasis",
+          "try": "Move between 0 and 6",
+          "hear": "A plain sweep, then one that whistles."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.12
+        }
+      }
+    },
+    {
+      "id": "pd-one-becomes-four",
+      "name": "One Becomes Four",
+      "ref": "A brass line in unison that opens out into harmony without a hand leaving the keys",
+      "artist": "Big band brass",
+      "tags": ["brass", "unison", "paraphonic"],
+      "level": 3,
+      "blurb": "One note is a whole section. Add keys, and the section divides into parts.",
+      "how": "In UNI the four oscillators share out whatever is held. One key has all four, two keys have a pair each, and four keys have one apiece. An arranger does the same with four players: everyone on the tune, then divided into harmony. The total stays the same, so the chord is wider than the note but no louder.",
+      "phrase": {
+        "bpm": 100,
+        "loop": true,
+        "steps": [
+          [0, 60, 0.9, 0.8],
+          [1, 63, 0.4, 0.8],
+          [1.5, 65, 0.4, 0.8],
+          [2, 63, 1.4, 0.8],
+          [2, 67, 1.4, 0.8],
+          [3.5, 62, 0.4, 0.8],
+          [3.5, 65, 0.4, 0.8],
+          [4, 60, 2.6, 0.8],
+          [4, 63, 2.6, 0.8],
+          [4, 67, 2.6, 0.8],
+          [4, 70, 2.6, 0.8],
+          [7, 55, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Four players",
+          "module": "osc",
+          "why": "UNI, with four sawtooths a little apart, as four people would be.\n- MODE UNI\n- Osc 2 frequency 0.08 · +0.1 st\n- Osc 3 frequency −0.07 · -0.1 st\n- Osc 4 frequency 0.12 · +0.1 st\n- Listen for: play one key, then two, then four, and count the players on each.",
+          "set": {
+            "voice.mode": "uni",
+            "osc2.freq": 0.08,
+            "osc3.freq": -0.07,
+            "osc4.freq": 0.12
+          }
+        },
+        {
+          "title": "Blow",
+          "module": "filter",
+          "why": "The filter opens after the note starts, the way a brass note does.\n- CUTOFF FREQUENCY −1.4 · 240 Hz\n- EMPHASIS 1\n- AMOUNT OF CONTOUR 4.6\n- ATTACK (filter env) 1.6 · 69 ms\n- DECAY (filter env) 4.5 · 680 ms\n- SUSTAIN (filter env) 6\n- ATTACK (loudness env) 0.5 · 4 ms\n- DECAY (loudness env) 2.8 · 310 ms\n- SUSTAIN (loudness env) 10\n- Listen for: a swell at the front of every note.",
+          "set": {
+            "filter.cutoff": -1.4,
+            "filter.emphasis": 1,
+            "filter.contour": 4.6,
+            "fenv.attack": 1.6,
+            "fenv.decay": 4.5,
+            "fenv.sustain": 6,
+            "aenv.attack": 0.5,
+            "aenv.decay": 2.8,
+            "aenv.sustain": 10
+          }
+        }
+      ],
+      "context": {
+        "voice.mode": "In this sound: UNI shares the four oscillators out among the keys you hold."
+      },
+      "tweaks": [
+        {
+          "id": "voice.mode",
+          "try": "Switch to POLY and play the same line",
+          "hear": "The single notes shrink to one player."
+        },
+        {
+          "id": "filter.contour",
+          "try": "Move between 3 and 6.5",
+          "hear": "From muted to blazing."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.24
+        }
+      }
+    },
+    {
+      "id": "pd-root-and-fifth",
+      "name": "Root and Fifth",
+      "ref": "A bass that is one huge note, then a power chord, from the same four sawtooths",
+      "artist": "Synth rock",
+      "tags": ["bass", "unison", "rock"],
+      "level": 2,
+      "blurb": "A bass line that throws in power chords, and never changes its settings.",
+      "how": "In UNI a single key has all four sawtooths, so the root notes are thick. Add the fifth and each note keeps two, which is a power chord. The distortion comes after both, so the two notes grind together as they would in one guitar amplifier.",
+      "phrase": {
+        "bpm": 116,
+        "loop": true,
+        "steps": [
+          [0, 33, 0.4, 0.8],
+          [0.5, 33, 0.4, 0.8],
+          [1, 33, 0.8, 0.8],
+          [1, 40, 0.8, 0.8],
+          [2, 33, 0.4, 0.8],
+          [2.5, 36, 0.4, 0.8],
+          [2.5, 43, 0.4, 0.8],
+          [3, 38, 0.8, 0.8],
+          [3, 45, 0.8, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Four sawtooths, two octaves",
+          "module": "osc",
+          "why": "UNI, in pairs: an octave down for weight, and normal pitch for edge.\n- MODE UNI\n- Osc 2 frequency 0.07 · +0.1 st\n- Osc 3 range 16'\n- Osc 4 range 16'\n- Osc 4 frequency −0.06 · -0.1 st\n- Listen for: one key, then two: thick, then wide.",
+          "set": {
+            "voice.mode": "uni",
+            "osc2.freq": 0.07,
+            "osc3.range": "16",
+            "osc4.range": "16",
+            "osc4.freq": -0.06
+          }
+        },
+        {
+          "title": "Shut it down a little",
+          "module": "filter",
+          "why": "A quick contour for the pick, over a filter low enough to leave room for the grit.\n- CUTOFF FREQUENCY −1.2 · 276 Hz\n- EMPHASIS 1.5\n- AMOUNT OF CONTOUR 3\n- DECAY (filter env) 2.8 · 310 ms\n- SUSTAIN (filter env) 3\n- DECAY (loudness env) 2.4 · 250 ms\n- SUSTAIN (loudness env) 9\n- Listen for: a pick at the front of each note.",
+          "set": {
+            "filter.cutoff": -1.2,
+            "filter.emphasis": 1.5,
+            "filter.contour": 3,
+            "fenv.decay": 2.8,
+            "fenv.sustain": 3,
+            "aenv.decay": 2.4,
+            "aenv.sustain": 9
+          }
+        },
+        {
+          "title": "One amplifier for both notes",
+          "module": "fx",
+          "why": "The distortion sits after everything, so the notes of a chord fight in it.\n- Distortion on\n- DIST 3.5\n- TONE 5\n- LEVEL 4.4\n- Listen for: single notes sing, and fifths growl.",
+          "set": {
+            "fx.distOn": true,
+            "fx.dist": 3.5,
+            "fx.tone": 5,
+            "fx.level": 4.4
+          }
+        }
+      ],
+      "context": {
+        "fx.dist": "In this sound: how hard the two notes grind."
+      },
+      "tweaks": [
+        {
+          "id": "fx.dist",
+          "try": "Move between 2 and 7",
+          "hear": "From warm to torn."
+        },
+        {
+          "id": "filter.cutoff",
+          "try": "Move between -2.5 and 0.5",
+          "hear": "The amplifier goes from the next room to this one."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.12
+        }
+      }
+    },
+    {
+      "id": "pd-garage-fuzz-organ",
+      "name": "Garage Fuzz Organ",
+      "ref": "A cheap organ through a cheap amplifier, turned up",
+      "artist": "1960s garage rock",
+      "tags": ["keys", "garage rock", "distortion", "60s"],
+      "level": 1,
+      "blurb": "Two-note organ chops through a fuzz box, loud and rude.",
+      "how": "Square waves sound like an organ: hollow, and either on or off. The distortion after them adds the cheap amplifier. Play two notes at a time and they buzz against each other. Play more and it turns to mud, which is why old records with this sound keep it simple.",
+      "phrase": {
+        "bpm": 136,
+        "loop": true,
+        "steps": [
+          [0, 64, 0.3, 0.8],
+          [0, 69, 0.3, 0.8],
+          [0.5, 64, 0.3, 0.8],
+          [0.5, 69, 0.3, 0.8],
+          [1, 67, 0.8, 0.8],
+          [1, 72, 0.8, 0.8],
+          [2, 64, 0.3, 0.8],
+          [2, 69, 0.3, 0.8],
+          [2.5, 62, 0.3, 0.8],
+          [2.5, 67, 0.3, 0.8],
+          [3, 64, 0.8, 0.8],
+          [3, 69, 0.8, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A square wave for every key",
+          "module": "osc",
+          "why": "POLY gives each key one oscillator, all set to square.\n- MODE POLY\n- Osc 1 waveform Square\n- Osc 2 waveform Square\n- Osc 3 waveform Square\n- Osc 4 waveform Square\n- Listen for: a hollow, toy-like organ.",
+          "set": {
+            "voice.mode": "poly",
+            "osc1.wave": "sq",
+            "osc2.wave": "sq",
+            "osc3.wave": "sq",
+            "osc4.wave": "sq"
+          }
+        },
+        {
+          "title": "On and off",
+          "module": "amp",
+          "why": "An organ has no fade: full while the key is down, gone when it is up.\n- CUTOFF FREQUENCY 1.2 · 1.4 kHz\n- ATTACK (loudness env) 0 · 1 ms\n- DECAY (loudness env) 1.5 · 75 ms\n- SUSTAIN (loudness env) 10\n- Decay off\n- Listen for: clean, square edges.",
+          "set": {
+            "filter.cutoff": 1.2,
+            "aenv.attack": 0,
+            "aenv.decay": 1.5,
+            "aenv.sustain": 10,
+            "env.decay": false
+          }
+        },
+        {
+          "title": "Now turn it up",
+          "module": "fx",
+          "why": "The distortion takes both notes at once.\n- Distortion on\n- DIST 4.5\n- TONE 5.5\n- LEVEL 4\n- Listen for: a buzz between the two notes that is in neither of them.",
+          "set": {
+            "fx.distOn": true,
+            "fx.dist": 4.5,
+            "fx.tone": 5.5,
+            "fx.level": 4
+          }
+        }
+      ],
+      "context": {
+        "fx.dist": "In this sound: how cheap the amplifier is."
+      },
+      "tweaks": [
+        {
+          "id": "fx.dist",
+          "try": "Move between 2 and 7",
+          "hear": "From a rude organ to a chainsaw."
+        },
+        {
+          "id": "fx.tone",
+          "try": "Move between 3 and 8",
+          "hear": "A blanket over the speaker, then none."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.2
+        }
+      }
+    },
+    {
+      "id": "pd-four-singers",
+      "name": "Four Singers in Turn",
+      "ref": "One melody passed between four different voices, a note each",
+      "artist": "Minimalist electronics",
+      "tags": ["lead", "minimalism", "poly"],
+      "level": 3,
+      "blurb": "One tune, four singers: each note comes from somebody else.",
+      "how": "In POLY every new key goes to the next oscillator round. Give the four different waves and octaves, and a melody is passed along a line of singers. The tune here has seven notes against four oscillators, so the same note is sung by a different voice each time it comes round.",
+      "phrase": {
+        "bpm": 100,
+        "loop": true,
+        "steps": [
+          [0, 57, 0.4, 0.8],
+          [0.5, 60, 0.4, 0.8],
+          [1, 64, 0.4, 0.8],
+          [1.5, 62, 0.9, 0.8],
+          [2.5, 67, 0.4, 0.8],
+          [3, 64, 0.4, 0.8],
+          [3.5, 60, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Cast the four",
+          "module": "osc",
+          "why": "A reed, a flute an octave up, a horn and a low hum. No two alike.\n- MODE POLY\n- Osc 1 waveform Narrow pulse\n- Osc 2 waveform Triangle\n- Osc 2 range 4'\n- Osc 3 waveform Sawtooth\n- Osc 4 waveform Square\n- Osc 4 range 16'\n- Listen for: play one key over and over. It is never the same twice.",
+          "set": {
+            "voice.mode": "poly",
+            "osc1.wave": "narrow",
+            "osc2.wave": "tri",
+            "osc2.range": "4",
+            "osc3.wave": "saw",
+            "osc4.wave": "sq",
+            "osc4.range": "16"
+          }
+        },
+        {
+          "title": "Balance them",
+          "module": "mixer",
+          "why": "The flute is the softest wave, so it gets the most help.\n- VOLUME (mixer osc 1) 5\n- VOLUME (mixer osc 2) 9\n- VOLUME (mixer osc 3) 5\n- VOLUME (mixer osc4) 6\n- Listen for: four voices at one level.",
+          "set": {
+            "mix.osc1": 5,
+            "mix.osc2": 9,
+            "mix.osc3": 5,
+            "mix.osc4": 6
+          }
+        },
+        {
+          "title": "One breath for all",
+          "module": "filter",
+          "why": "The shared filter makes them sound as if they were in one room.\n- CUTOFF FREQUENCY 0 · 632 Hz\n- EMPHASIS 2.5\n- AMOUNT OF CONTOUR 2.5\n- DECAY (filter env) 3.6 · 480 ms\n- SUSTAIN (filter env) 2\n- ATTACK (loudness env) 0.3 · 2 ms\n- DECAY (loudness env) 4 · 600 ms\n- SUSTAIN (loudness env) 5\n- Listen for: the tune staying put while the colours go round.",
+          "set": {
+            "filter.cutoff": 0,
+            "filter.emphasis": 2.5,
+            "filter.contour": 2.5,
+            "fenv.decay": 3.6,
+            "fenv.sustain": 2,
+            "aenv.attack": 0.3,
+            "aenv.decay": 4,
+            "aenv.sustain": 5
+          }
+        }
+      ],
+      "context": {
+        "voice.mode": "In this sound: POLY is what passes the tune along. MONO would have all four sing every note."
+      },
+      "tweaks": [
+        {
+          "id": "mix.osc4On",
+          "try": "Switch it off",
+          "hear": "Every fourth note goes missing: the singer has left, but the turn still comes round."
+        },
+        {
+          "id": "filter.cutoff",
+          "try": "Move between -1.5 and 1.5",
+          "hear": "The singers draw together, then stand apart."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.22
+        }
+      }
+    },
+    {
+      "id": "pd-first-chords",
+      "name": "First Chords",
+      "ref": "A friendly, plain chord sound for learning what POLY does",
+      "artist": "Synth-pop",
+      "tags": ["keys", "synth-pop", "poly"],
+      "level": 1,
+      "blurb": "Four settings and you have a playable chord sound. Start here.",
+      "how": "The Poly D’s party trick is chords on a synth that looks as if it could only play one note. POLY hands each key an oscillator, up to four. The chorus does the rest. There is very little else going on, so it is a good patch to take apart.",
+      "phrase": {
+        "bpm": 104,
+        "loop": true,
+        "steps": [
+          [0, 48, 1.4, 0.8],
+          [0.5, 64, 0.5, 0.8],
+          [0.5, 67, 0.5, 0.8],
+          [1.5, 55, 0.4, 0.8],
+          [1.5, 64, 0.5, 0.8],
+          [1.5, 67, 0.5, 0.8],
+          [2, 48, 1.9, 0.8],
+          [2.5, 67, 1.2, 0.8],
+          [2.5, 72, 1.2, 0.8],
+          [4, 45, 1.4, 0.8],
+          [4.5, 60, 0.5, 0.8],
+          [4.5, 64, 0.5, 0.8],
+          [5.5, 52, 0.4, 0.8],
+          [5.5, 60, 0.5, 0.8],
+          [5.5, 64, 0.5, 0.8],
+          [6, 45, 1.9, 0.8],
+          [6.5, 64, 1.2, 0.8],
+          [6.5, 69, 1.2, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "An oscillator for each key",
+          "module": "mode",
+          "why": "POLY is all it takes. Hold one key, then add three more.\n- MODE POLY\n- Listen for: one note, then two, then a whole chord.",
+          "set": {
+            "voice.mode": "poly"
+          }
+        },
+        {
+          "title": "Take the edge off",
+          "module": "filter",
+          "why": "Sawtooths are bright. The filter starts lower and opens a little on each note.\n- CUTOFF FREQUENCY −0.8 · 364 Hz\n- EMPHASIS 1\n- AMOUNT OF CONTOUR 3\n- DECAY (filter env) 3.6 · 480 ms\n- SUSTAIN (filter env) 3\n- DECAY (loudness env) 3.6 · 480 ms\n- SUSTAIN (loudness env) 7\n- Listen for: softer, with a small “wah” at the front.",
+          "set": {
+            "filter.cutoff": -0.8,
+            "filter.emphasis": 1,
+            "filter.contour": 3,
+            "fenv.decay": 3.6,
+            "fenv.sustain": 3,
+            "aenv.decay": 3.6,
+            "aenv.sustain": 7
+          }
+        },
+        {
+          "title": "Switch the chorus on",
+          "module": "fx",
+          "why": "One button and the sound is as wide as the speakers.\n- Chorus on\n- Chorus I lit\n- Listen for: switch it off and on again.",
+          "set": {
+            "fx.chorusOn": true,
+            "fx.chorus1": true
+          }
+        }
+      ],
+      "context": {
+        "voice.mode": "In this sound: POLY is what lets you play a chord at all."
+      },
+      "tweaks": [
+        {
+          "id": "filter.cutoff",
+          "try": "Sweep between -2 and 2",
+          "hear": "From mellow to bright."
+        },
+        {
+          "id": "voice.mode",
+          "try": "Switch to MONO and play the same chord",
+          "hear": "Only one note, but four times as thick."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.403,
+          "feedback": 0.24,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     }
   ]
 }
