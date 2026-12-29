@@ -684,10 +684,13 @@ export const ADVANCED: SoundSpec[] = [
     artist: 'Ambient',
     tags: ['brass', 'ambient', 'warm', 'slow'],
     level: 3,
-    blurb: 'French horns at a distance: round, slow and warm.',
-    how: 'What makes brass bright is how far the filter opens, so this one hardly opens at all. The steep −24 slope takes the buzz off, and ENV-1 rises slowly to a modest level and stays. Voiced low and close, with the third in the middle, the chords sound like four horns breathing together.',
+    blurb: 'French horns at a distance: three hold, and one has something to say.',
+    how: 'What makes brass bright is how far the filter opens, so this one hardly opens at all. The steep −24 slope takes the buzz off, and ENV-1 rises slowly to a modest level and stays. Three horns hold the chord low down while the fourth moves by step above them, breathing where they breathe.',
     bpm: 62,
-    riff: beatRiff('C3+E3+G3+D4*4 A2+E3+G3+C4*4 F2+C3+E3+A3*4 G2+D3+F3+C4*4'),
+    riff: beatRiff(
+      'C3+G3+C4*4 A2+E3+G3*4 F2+C3+E3*4 G2+D3+F3*4',
+      'E4*3 D4*1 C4*3 B3*1 A3*2 C4*2 D4*4'
+    ),
     steps: [
       {
         title: 'A warm source',
@@ -723,7 +726,7 @@ export const ADVANCED: SoundSpec[] = [
           'env2.sustain': 10,
           'env2.release': 5,
         },
-        listen: 'each chord growing out of the last.',
+        listen: 'each note growing out of the last.',
       },
     ],
     context: { 'vcf.cutoff': 'The distance. Lower is further away.', 'env1.attack': 'The breath.' },

@@ -1441,10 +1441,6 @@
       "pattern": "researched:a-ha/take-on-me-riff-low"
     },
     {
-      "sound": "jupiter-8/jp8-air-tonight-pad",
-      "pattern": "researched:phil-collins/in-the-air-tonight-chords"
-    },
-    {
       "sound": "jupiter-8/jp8-aphex-ambient",
       "pattern": "researched:aphex-twin/rhubarb-chords"
     },
@@ -1461,16 +1457,8 @@
       "pattern": "researched:chvrches/the-mother-we-share-pluck"
     },
     {
-      "sound": "jupiter-8/jp8-cold-new-wave-pad",
-      "pattern": "researched:tears-for-fears/rule-the-world-chords"
-    },
-    {
       "sound": "jupiter-8/jp8-depeche-pluck",
       "pattern": "researched:depeche-mode/metal-bell-lead-low"
-    },
-    {
-      "sound": "jupiter-8/jp8-drive-pad",
-      "pattern": "researched:cliff-martinez/drive-pad-high"
     },
     {
       "sound": "jupiter-8/jp8-eno-shimmer",
@@ -1526,7 +1514,7 @@
     },
     {
       "sound": "jupiter-8/jp8-m83-swell",
-      "pattern": "researched:m83/midnight-city-chords"
+      "pattern": "researched:m83/midnight-city-hook-and-chords"
     },
     {
       "sound": "jupiter-8/jp8-midori-takada",
@@ -1553,20 +1541,12 @@
       "pattern": "researched:duran-duran/save-a-prayer-intro"
     },
     {
-      "sound": "jupiter-8/jp8-pwm-strings-lush",
-      "pattern": "researched:80s-ballads/ballad-pad"
-    },
-    {
       "sound": "jupiter-8/jp8-royksopp",
       "pattern": "researched:royksopp/eple-melody-low"
     },
     {
       "sound": "jupiter-8/jp8-rush-lead",
       "pattern": "researched:rush/tom-sawyer-synth-break"
-    },
-    {
-      "sound": "jupiter-8/jp8-schnauss",
-      "pattern": "researched:ulrich-schnauss/strangely-isolated-place-pad"
     },
     {
       "sound": "jupiter-8/jp8-schulze-arp",
@@ -1585,10 +1565,6 @@
       "pattern": "researched:acid-house/acid-line"
     },
     {
-      "sound": "jupiter-8/jp8-stars-of-the-lid",
-      "pattern": "researched:stars-of-the-lid/slow-bloom-chords"
-    },
-    {
       "sound": "jupiter-8/jp8-supertramp-ep",
       "pattern": "researched:supertramp/dreamer-wurlitzer-low"
     },
@@ -1597,12 +1573,8 @@
       "pattern": "researched:tame-impala/elephant-synth"
     },
     {
-      "sound": "jupiter-8/jp8-tangerine-pad",
-      "pattern": "researched:tangerine-dream/love-on-a-real-train-pad"
-    },
-    {
       "sound": "jupiter-8/jp8-vangelis-brass",
-      "pattern": "researched:vangelis/blade-runner-end-titles-chords-low"
+      "pattern": "researched:vangelis/blade-runner-end-titles-theme-and-chords"
     },
     {
       "sound": "jupiter-8/jp8-vice-pad",
@@ -6459,6 +6431,46 @@
     {
       "sound": "jupiter-8/jp8-tremolando",
       "pattern": "researched:jupiter-8-songs/jp8-tremolando"
+    },
+    {
+      "sound": "jupiter-8/jp8-pwm-strings-lush",
+      "pattern": "researched:jupiter-8-songs/jp8-pwm-strings-lush"
+    },
+    {
+      "sound": "jupiter-8/jp8-lowfreq-wobble",
+      "pattern": "researched:jupiter-8-songs/jp8-lowfreq-wobble"
+    },
+    {
+      "sound": "jupiter-8/jp8-cold-new-wave-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-cold-new-wave-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-air-tonight-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-air-tonight-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-drive-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-drive-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-lullaby-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-lullaby-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-stars-of-the-lid",
+      "pattern": "researched:jupiter-8-songs/jp8-stars-of-the-lid"
+    },
+    {
+      "sound": "jupiter-8/jp8-schnauss",
+      "pattern": "researched:jupiter-8-songs/jp8-schnauss"
+    },
+    {
+      "sound": "jupiter-8/jp8-tangerine-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-tangerine-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-gospel-organ",
+      "pattern": "researched:jupiter-8-songs/jp8-gospel-organ"
     }
   ],
   "notDefault": [
