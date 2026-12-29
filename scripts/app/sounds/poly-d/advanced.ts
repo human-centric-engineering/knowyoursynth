@@ -810,7 +810,7 @@ export const ADVANCED: SoundSpec[] = [
       {
         id: 'mix.osc4On',
         try: 'Switch it off',
-        hear: 'Three singers, so the pattern of colours comes round sooner.',
+        hear: 'Every fourth note goes missing: the singer has left, but the turn still comes round.',
       },
       {
         id: 'filter.cutoff',

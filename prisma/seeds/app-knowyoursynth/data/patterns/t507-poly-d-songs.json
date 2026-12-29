@@ -1478,10 +1478,10 @@
               {
                 "on": true,
                 "notes": [
-                  { "velocity": 0.8, "note": 47, "gate": 9.6 },
-                  { "velocity": 0.8, "note": 50, "gate": 9.6 },
-                  { "velocity": 0.8, "note": 54, "gate": 9.6 },
-                  { "velocity": 0.8, "note": 57, "gate": 9.6 }
+                  { "velocity": 0.8, "note": 52, "gate": 9.6 },
+                  { "velocity": 0.8, "note": 56, "gate": 9.6 },
+                  { "velocity": 0.8, "note": 59, "gate": 9.6 },
+                  { "velocity": 0.8, "note": 62, "gate": 9.6 }
                 ],
                 "mod": { "filter.cutoff": 0.33 }
               },
@@ -5189,7 +5189,7 @@
       "name": "Psybient glow pad: deeper green",
       "role": "ambient",
       "tempo": { "min": 61, "max": 83 },
-      "inspiredBy": { "kind": "genre", "label": "Psybient" },
+      "inspiredBy": { "kind": "genre", "label": "Psychedelic ambient" },
       "fidelity": "in_the_style_of",
       "sources": [],
       "pattern": {
@@ -5455,7 +5455,7 @@
       "name": "Desert passion pad: night",
       "role": "ambient",
       "tempo": { "min": 48, "max": 64 },
-      "inspiredBy": { "kind": "genre", "label": "World fusion" },
+      "inspiredBy": { "kind": "genre", "label": "Ambient" },
       "fidelity": "in_the_style_of",
       "sources": [],
       "pattern": {
@@ -6099,7 +6099,7 @@
       "name": "Planetary unfolding pad: the far side",
       "role": "ambient",
       "tempo": { "min": 43, "max": 57 },
-      "inspiredBy": { "kind": "genre", "label": "Space music" },
+      "inspiredBy": { "kind": "genre", "label": "Ambient" },
       "fidelity": "in_the_style_of",
       "sources": [],
       "pattern": {
@@ -7162,7 +7162,7 @@
       "name": "Lonely cello: the lower strings",
       "role": "lead_line",
       "tempo": { "min": 56, "max": 76 },
-      "inspiredBy": { "kind": "genre", "label": "Avant-garde" },
+      "inspiredBy": { "kind": "genre", "label": "Minimalism" },
       "fidelity": "in_the_style_of",
       "sources": [],
       "pattern": {
@@ -9204,7 +9204,7 @@
       "name": "Cosmic echo arpeggio: the reply",
       "role": "arp",
       "tempo": { "min": 61, "max": 83 },
-      "inspiredBy": { "kind": "genre", "label": "Space music" },
+      "inspiredBy": { "kind": "genre", "label": "Ambient" },
       "fidelity": "in_the_style_of",
       "sources": [],
       "pattern": {
@@ -9538,7 +9538,7 @@
       "name": "Oud-like pluck: up the neck",
       "role": "lead_line",
       "tempo": { "min": 68, "max": 92 },
-      "inspiredBy": { "kind": "genre", "label": "Arabic" },
+      "inspiredBy": { "kind": "genre", "label": "Arabic classical" },
       "fidelity": "in_the_style_of",
       "sources": [],
       "pattern": {
@@ -9611,7 +9611,7 @@
       "name": "Guzheng bend: the lower strings",
       "role": "lead_line",
       "tempo": { "min": 71, "max": 97 },
-      "inspiredBy": { "kind": "genre", "label": "Chinese traditional" },
+      "inspiredBy": { "kind": "genre", "label": "Chinese classical" },
       "fidelity": "in_the_style_of",
       "sources": [],
       "pattern": {
@@ -10183,7 +10183,7 @@
       "name": "Mandolin tremolo: the balcony",
       "role": "lead_line",
       "tempo": { "min": 82, "max": 110 },
-      "inspiredBy": { "kind": "genre", "label": "Italian folk" },
+      "inspiredBy": { "kind": "genre", "label": "Film score" },
       "fidelity": "in_the_style_of",
       "sources": [],
       "pattern": {
@@ -12991,15 +12991,15 @@
             "steps": [
               { "on": true, "notes": [{ "note": 79, "gate": 1.2 }] },
               { "on": true, "notes": [{ "note": 76, "gate": 1.2, "nudge": 0.32000000000000006 }] },
-              { "on": true, "notes": [{ "note": 76, "gate": 1.2, "nudge": 0.6800000000000002 }] },
+              { "on": true, "notes": [{ "note": 72, "gate": 1.2, "nudge": 0.6800000000000002 }] },
               { "on": true, "notes": [] },
               { "on": true, "notes": [{ "note": 81, "gate": 2.4 }] },
               { "on": true, "notes": [] },
-              { "on": true, "notes": [{ "note": 81, "gate": 1.2, "nudge": 0.6799999999999997 }] },
+              { "on": true, "notes": [{ "note": 79, "gate": 1.2, "nudge": 0.6799999999999997 }] },
               { "on": true, "notes": [] },
               { "on": true, "notes": [{ "note": 76, "gate": 1.2 }] },
               { "on": true, "notes": [{ "note": 79, "gate": 1.2, "nudge": 0.3200000000000003 }] },
-              { "on": true, "notes": [{ "note": 79, "gate": 1.2, "nudge": 0.6799999999999997 }] },
+              { "on": true, "notes": [{ "note": 76, "gate": 1.2, "nudge": 0.6799999999999997 }] },
               { "on": true, "notes": [] },
               { "on": true, "notes": [{ "note": 74, "gate": 3.6 }] },
               { "on": true, "notes": [] },
@@ -13026,7 +13026,7 @@
       "name": "Breathy ney: the higher breath",
       "role": "lead_line",
       "tempo": { "min": 48, "max": 64 },
-      "inspiredBy": { "kind": "genre", "label": "Sufi" },
+      "inspiredBy": { "kind": "genre", "label": "Turkish classical" },
       "fidelity": "in_the_style_of",
       "sources": [],
       "pattern": {

@@ -187,6 +187,11 @@ describe('chords by the beat', () => {
     ]);
   });
 
+  it('refuses a chord that falls between the riff’s notes, where it would not be heard', () => {
+    const stabs = riff('C4+E4*2 C4+E4*2');
+    expect(() => partB(stabs, { rhythm: 'F4+A4*1 G4+B4*1 F4+A4*2' })).toThrow('at beat 1');
+  });
+
   it('refuses a part B that is longer or shorter than the riff', () => {
     for (const part of [{ chords: ['F4*3'] }, { rhythm: 'F4*5' }])
       expect(() => partB(riff('C4*4'), part)).toThrow('beats in a part of 4');

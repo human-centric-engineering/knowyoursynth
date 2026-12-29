@@ -218,6 +218,12 @@ function rhythmSteps(a: Pattern, text: string): Step[] {
   const per = stepsPerBeat(a);
   mustFill(text, a.parts[0].steps.length / per);
   const chords = beatLine(text);
+  // A chord between two of the riff's notes would be dropped without a word
+  const onsets = a.parts[0].steps.flatMap((step, i) => (step.notes.length ? [i / per] : []));
+  const unheard = chords.find(
+    (c) => c.notes.length && !onsets.some((at) => at >= c.at && at < c.at + c.beats)
+  );
+  if (unheard) throw new Error(`the riff has no note for the chord at beat ${unheard.at}`);
   return a.parts[0].steps.map((step, i) => {
     if (!step.notes.length) return step;
     const chord = chords.find((c) => i / per >= c.at && i / per < c.at + c.beats);

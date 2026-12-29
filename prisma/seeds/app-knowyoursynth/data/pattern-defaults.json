@@ -6101,6 +6101,190 @@
       "pattern": "researched:td-3-songs/td-late-accent"
     },
     {
+      "sound": "d-mini/seq-pulse",
+      "pattern": "researched:giorgio-moroder/i-feel-love-bass"
+    },
+    {
+      "sound": "d-mini/popping-pluck",
+      "pattern": "researched:hot-butter/popcorn-theme"
+    },
+    {
+      "sound": "d-mini/kids-indie-lead",
+      "pattern": "researched:mgmt/kids-keyboard-riff"
+    },
+    {
+      "sound": "d-mini/planet-rock-bass",
+      "pattern": "researched:afrika-bambaataa/planet-rock-bass"
+    },
+    {
+      "sound": "d-mini/nightcall-bass",
+      "pattern": "researched:kavinsky/nightcall-bass"
+    },
+    {
+      "sound": "d-mini/riders-piano-bass",
+      "pattern": "researched:the-doors/riders-on-the-storm-bass"
+    },
+    {
+      "sound": "d-mini/muted-house-bass",
+      "pattern": "researched:daft-punk/around-the-world-bass"
+    },
+    {
+      "sound": "d-mini/industrial-pump-bass",
+      "pattern": "researched:nine-inch-nails/closer-bass"
+    },
+    {
+      "sound": "d-mini/bouncy-two-osc-bass",
+      "pattern": "researched:howard-jones/what-is-love-bass"
+    },
+    {
+      "sound": "d-mini/heavy-slow-bass",
+      "pattern": "researched:the-human-league/being-boiled-bass"
+    },
+    {
+      "sound": "d-mini/radiophonic-gallop-bass",
+      "pattern": "researched:bbc-radiophonic-workshop/doctor-who-gallop"
+    },
+    {
+      "sound": "d-mini/octave-seq-bass",
+      "pattern": "researched:new-order/blue-monday-bass-low"
+    },
+    {
+      "sound": "d-mini/octave-sequence-bass",
+      "pattern": "researched:daft-punk/giorgio-by-moroder-sequence"
+    },
+    {
+      "sound": "d-mini/receding-arpeggio",
+      "pattern": "researched:klaus-schulze/crystal-lake-arpeggio"
+    },
+    {
+      "sound": "d-mini/rainbow-organ-arp",
+      "pattern": "researched:terry-riley/rainbow-run"
+    },
+    {
+      "sound": "d-mini/chopped-drive-bass",
+      "pattern": "researched:depeche-mode/behind-the-wheel-pulse"
+    },
+    {
+      "sound": "d-mini/berlin-lfo-pulse",
+      "pattern": "researched:tangerine-dream/phaedra-pulse-keys"
+    },
+    {
+      "sound": "d-mini/tycho-awake-pluck",
+      "pattern": "researched:tycho/awake-melody"
+    },
+    {
+      "sound": "d-mini/satchidananda-harp",
+      "pattern": "researched:alice-coltrane/satchidananda-cascade"
+    },
+    {
+      "sound": "d-mini/tsugaru-shamisen",
+      "pattern": "researched:yoshida-brothers/rising-riff"
+    },
+    {
+      "sound": "d-mini/bluegrass-banjo",
+      "pattern": "researched:earl-scruggs/foggy-mountain-breakdown-roll"
+    },
+    {
+      "sound": "d-mini/baroque-hoedown-pluck",
+      "pattern": "researched:perrey-and-kingsley/baroque-hoedown"
+    },
+    {
+      "sound": "d-mini/expanding-universe-pluck",
+      "pattern": "researched:laurie-spiegel/expanding-universe-pattern"
+    },
+    {
+      "sound": "d-mini/mbira-nhemamusasa",
+      "pattern": "researched:shona-mbira-tradition/nhemamusasa-pattern"
+    },
+    {
+      "sound": "d-mini/dark-tail-pluck",
+      "pattern": "researched:vangelis/la-petite-fille-de-la-mer-pluck"
+    },
+    {
+      "sound": "d-mini/looking-glass-marimba",
+      "pattern": "researched:midori-takada/looking-glass-pattern"
+    },
+    {
+      "sound": "d-mini/sugar-plum-celesta",
+      "pattern": "researched:tchaikovsky/sugar-plum-fairy-theme"
+    },
+    {
+      "sound": "d-mini/whatd-i-say-wurlitzer",
+      "pattern": "researched:ray-charles/whatd-i-say-riff"
+    },
+    {
+      "sound": "d-mini/paris-musette",
+      "pattern": "researched:yann-tiersen/la-valse-damelie-melody"
+    },
+    {
+      "sound": "d-mini/jimmy-smith-organ",
+      "pattern": "researched:jimmy-smith/organ-blues-lick"
+    },
+    {
+      "sound": "d-mini/oldfield-tubular-bells",
+      "pattern": "researched:mike-oldfield/tubular-bells-ostinato"
+    },
+    {
+      "sound": "d-mini/baroque-line-voice",
+      "pattern": "researched:wendy-carlos/invention-in-f-subject"
+    },
+    {
+      "sound": "d-mini/glass-harmonica",
+      "pattern": "researched:mozart/glass-harmonica-adagio"
+    },
+    {
+      "sound": "d-mini/plain-pulse-lead",
+      "pattern": "researched:kraftwerk/the-model-counter-line"
+    },
+    {
+      "sound": "d-mini/enola-gay-lead",
+      "pattern": "researched:omd/enola-gay-theme"
+    },
+    {
+      "sound": "d-mini/computer-love-melody",
+      "pattern": "researched:kraftwerk/computer-love-melody"
+    },
+    {
+      "sound": "d-mini/telstar-clavioline",
+      "pattern": "researched:the-tornados/telstar-melody"
+    },
+    {
+      "sound": "d-mini/stately-swell-lead",
+      "pattern": "researched:kraftwerk/trans-europe-express-descent"
+    },
+    {
+      "sound": "d-mini/fast-prog-lead",
+      "pattern": "researched:rick-wakeman/close-to-the-edge-chords-top"
+    },
+    {
+      "sound": "d-mini/backwards-guitar-swell",
+      "pattern": "researched:the-beatles/im-only-sleeping-backwards-guitar"
+    },
+    {
+      "sound": "d-mini/clay-ocarina",
+      "pattern": "researched:koji-kondo/song-of-storms-melody"
+    },
+    {
+      "sound": "d-mini/tomita-french-horn",
+      "pattern": "researched:isao-tomita/jupiter-tune"
+    },
+    {
+      "sound": "d-mini/flight-strings",
+      "pattern": "researched:johann-johannsson/flight-from-the-city-strings"
+    },
+    {
+      "sound": "d-mini/ascent-swell-pad",
+      "pattern": "researched:brian-eno/an-ending-ascent-melody-low"
+    },
+    {
+      "sound": "d-mini/aguirre-choir",
+      "pattern": "researched:popol-vuh/aguirre-choir"
+    },
+    {
+      "sound": "d-mini/triangle-swell-pad",
+      "pattern": "researched:steve-roach/structures-from-silence-line"
+    },
+    {
       "sound": "jupiter-8/jp8-poly-brass",
       "pattern": "researched:jupiter-8-songs/jp8-poly-brass"
     },
@@ -6823,190 +7007,6 @@
     {
       "sound": "minimoog-model-d/kaytranada-bounce-bass",
       "pattern": "researched:minimoog-model-d-songs/kaytranada-bounce-bass"
-    },
-    {
-      "sound": "d-mini/seq-pulse",
-      "pattern": "researched:giorgio-moroder/i-feel-love-bass"
-    },
-    {
-      "sound": "d-mini/popping-pluck",
-      "pattern": "researched:hot-butter/popcorn-theme"
-    },
-    {
-      "sound": "d-mini/kids-indie-lead",
-      "pattern": "researched:mgmt/kids-keyboard-riff"
-    },
-    {
-      "sound": "d-mini/planet-rock-bass",
-      "pattern": "researched:afrika-bambaataa/planet-rock-bass"
-    },
-    {
-      "sound": "d-mini/nightcall-bass",
-      "pattern": "researched:kavinsky/nightcall-bass"
-    },
-    {
-      "sound": "d-mini/riders-piano-bass",
-      "pattern": "researched:the-doors/riders-on-the-storm-bass"
-    },
-    {
-      "sound": "d-mini/muted-house-bass",
-      "pattern": "researched:daft-punk/around-the-world-bass"
-    },
-    {
-      "sound": "d-mini/industrial-pump-bass",
-      "pattern": "researched:nine-inch-nails/closer-bass"
-    },
-    {
-      "sound": "d-mini/bouncy-two-osc-bass",
-      "pattern": "researched:howard-jones/what-is-love-bass"
-    },
-    {
-      "sound": "d-mini/heavy-slow-bass",
-      "pattern": "researched:the-human-league/being-boiled-bass"
-    },
-    {
-      "sound": "d-mini/radiophonic-gallop-bass",
-      "pattern": "researched:bbc-radiophonic-workshop/doctor-who-gallop"
-    },
-    {
-      "sound": "d-mini/octave-seq-bass",
-      "pattern": "researched:new-order/blue-monday-bass-low"
-    },
-    {
-      "sound": "d-mini/octave-sequence-bass",
-      "pattern": "researched:daft-punk/giorgio-by-moroder-sequence"
-    },
-    {
-      "sound": "d-mini/receding-arpeggio",
-      "pattern": "researched:klaus-schulze/crystal-lake-arpeggio"
-    },
-    {
-      "sound": "d-mini/rainbow-organ-arp",
-      "pattern": "researched:terry-riley/rainbow-run"
-    },
-    {
-      "sound": "d-mini/chopped-drive-bass",
-      "pattern": "researched:depeche-mode/behind-the-wheel-pulse"
-    },
-    {
-      "sound": "d-mini/berlin-lfo-pulse",
-      "pattern": "researched:tangerine-dream/phaedra-pulse-keys"
-    },
-    {
-      "sound": "d-mini/tycho-awake-pluck",
-      "pattern": "researched:tycho/awake-melody"
-    },
-    {
-      "sound": "d-mini/satchidananda-harp",
-      "pattern": "researched:alice-coltrane/satchidananda-cascade"
-    },
-    {
-      "sound": "d-mini/tsugaru-shamisen",
-      "pattern": "researched:yoshida-brothers/rising-riff"
-    },
-    {
-      "sound": "d-mini/bluegrass-banjo",
-      "pattern": "researched:earl-scruggs/foggy-mountain-breakdown-roll"
-    },
-    {
-      "sound": "d-mini/baroque-hoedown-pluck",
-      "pattern": "researched:perrey-and-kingsley/baroque-hoedown"
-    },
-    {
-      "sound": "d-mini/expanding-universe-pluck",
-      "pattern": "researched:laurie-spiegel/expanding-universe-pattern"
-    },
-    {
-      "sound": "d-mini/mbira-nhemamusasa",
-      "pattern": "researched:shona-mbira-tradition/nhemamusasa-pattern"
-    },
-    {
-      "sound": "d-mini/dark-tail-pluck",
-      "pattern": "researched:vangelis/la-petite-fille-de-la-mer-pluck"
-    },
-    {
-      "sound": "d-mini/looking-glass-marimba",
-      "pattern": "researched:midori-takada/looking-glass-pattern"
-    },
-    {
-      "sound": "d-mini/sugar-plum-celesta",
-      "pattern": "researched:tchaikovsky/sugar-plum-fairy-theme"
-    },
-    {
-      "sound": "d-mini/whatd-i-say-wurlitzer",
-      "pattern": "researched:ray-charles/whatd-i-say-riff"
-    },
-    {
-      "sound": "d-mini/paris-musette",
-      "pattern": "researched:yann-tiersen/la-valse-damelie-melody"
-    },
-    {
-      "sound": "d-mini/jimmy-smith-organ",
-      "pattern": "researched:jimmy-smith/organ-blues-lick"
-    },
-    {
-      "sound": "d-mini/oldfield-tubular-bells",
-      "pattern": "researched:mike-oldfield/tubular-bells-ostinato"
-    },
-    {
-      "sound": "d-mini/baroque-line-voice",
-      "pattern": "researched:wendy-carlos/invention-in-f-subject"
-    },
-    {
-      "sound": "d-mini/glass-harmonica",
-      "pattern": "researched:mozart/glass-harmonica-adagio"
-    },
-    {
-      "sound": "d-mini/plain-pulse-lead",
-      "pattern": "researched:kraftwerk/the-model-counter-line"
-    },
-    {
-      "sound": "d-mini/enola-gay-lead",
-      "pattern": "researched:omd/enola-gay-theme"
-    },
-    {
-      "sound": "d-mini/computer-love-melody",
-      "pattern": "researched:kraftwerk/computer-love-melody"
-    },
-    {
-      "sound": "d-mini/telstar-clavioline",
-      "pattern": "researched:the-tornados/telstar-melody"
-    },
-    {
-      "sound": "d-mini/stately-swell-lead",
-      "pattern": "researched:kraftwerk/trans-europe-express-descent"
-    },
-    {
-      "sound": "d-mini/fast-prog-lead",
-      "pattern": "researched:rick-wakeman/close-to-the-edge-chords-top"
-    },
-    {
-      "sound": "d-mini/backwards-guitar-swell",
-      "pattern": "researched:the-beatles/im-only-sleeping-backwards-guitar"
-    },
-    {
-      "sound": "d-mini/clay-ocarina",
-      "pattern": "researched:koji-kondo/song-of-storms-melody"
-    },
-    {
-      "sound": "d-mini/tomita-french-horn",
-      "pattern": "researched:isao-tomita/jupiter-tune"
-    },
-    {
-      "sound": "d-mini/flight-strings",
-      "pattern": "researched:johann-johannsson/flight-from-the-city-strings"
-    },
-    {
-      "sound": "d-mini/ascent-swell-pad",
-      "pattern": "researched:brian-eno/an-ending-ascent-melody-low"
-    },
-    {
-      "sound": "d-mini/aguirre-choir",
-      "pattern": "researched:popol-vuh/aguirre-choir"
-    },
-    {
-      "sound": "d-mini/triangle-swell-pad",
-      "pattern": "researched:steve-roach/structures-from-silence-line"
     },
     {
       "sound": "d-mini/dmini-anchor-and-kite",

@@ -7026,13 +7026,14 @@
         {
           "title": "Three notes",
           "module": "mode",
-          "why": "POLY plays the chord on three oscillators.\n- MODE POLY: one note per oscillator.\n- Osc 1 waveform Sawtooth\n- Osc 2 waveform Sawtooth\n- Osc 3 waveform Sawtooth: sawtooths.\n- Osc 4 off: Osc 4 is not needed for three notes.\n- Listen for: a three-note chord.",
+          "why": "POLY plays the chord on three oscillators.\n- MODE POLY: one note per oscillator.\n- Osc 1 waveform Sawtooth\n- Osc 2 waveform Sawtooth\n- Osc 3 waveform Sawtooth: sawtooths.\n- Osc 4 off: Osc 4 is not needed for three notes.\n- OSC 4 CONTROL off: off, so it takes no key and no note goes missing.\n- Listen for: a three-note chord.",
           "set": {
             "voice.mode": "poly",
             "osc1.wave": "saw",
             "osc2.wave": "saw",
             "osc3.wave": "saw",
-            "mix.osc4On": false
+            "mix.osc4On": false,
+            "osc4.kbd": false
           }
         },
         {
@@ -8663,12 +8664,13 @@
         {
           "title": "Three horns",
           "module": "mode",
-          "why": "POLY gives each note its own oscillator.\n- MODE POLY: one note per oscillator.\n- Osc 2 frequency 0.08 · +0.1 st\n- Osc 3 frequency −0.08 · -0.1 st: each a hair off, like separate players.\n- Osc 4 off: three horns, three oscillators.\n- Listen for: a three-note chord.",
+          "why": "POLY gives each note its own oscillator.\n- MODE POLY: one note per oscillator.\n- Osc 2 frequency 0.08 · +0.1 st\n- Osc 3 frequency −0.08 · -0.1 st: each a hair off, like separate players.\n- Osc 4 off: three horns, three oscillators.\n- OSC 4 CONTROL off: off, so it takes no key and no note goes missing.\n- Listen for: a three-note chord.",
           "set": {
             "voice.mode": "poly",
             "osc2.freq": 0.08,
             "osc3.freq": -0.08,
-            "mix.osc4On": false
+            "mix.osc4On": false,
+            "osc4.kbd": false
           }
         },
         {
@@ -12754,13 +12756,14 @@
         {
           "title": "Reeds",
           "module": "osc",
-          "why": "Narrow pulses and squares, one per note, with a little air.\n- MODE POLY: one note per oscillator.\n- Osc 1 waveform Narrow pulse\n- Osc 2 waveform Square\n- Osc 3 waveform Narrow pulse: reedy.\n- Osc 4 off: three notes, three oscillators.\n- Noise on\n- NOISE VOLUME 1: a little air from the bellows.\n- Listen for: a reedy chord.",
+          "why": "Narrow pulses and squares, one per note, with a little air.\n- MODE POLY: one note per oscillator.\n- Osc 1 waveform Narrow pulse\n- Osc 2 waveform Square\n- Osc 3 waveform Narrow pulse: reedy.\n- Osc 4 off: three notes, three oscillators.\n- OSC 4 CONTROL off: off, so it takes no key and no note goes missing.\n- Noise on\n- NOISE VOLUME 1: a little air from the bellows.\n- Listen for: a reedy chord.",
           "set": {
             "voice.mode": "poly",
             "osc1.wave": "narrow",
             "osc2.wave": "sq",
             "osc3.wave": "narrow",
             "mix.osc4On": false,
+            "osc4.kbd": false,
             "mix.noiseOn": true,
             "mix.noise": 1
           }
@@ -13639,9 +13642,9 @@
         {
           "title": "Wind and a fixed string",
           "module": "osc",
-          "why": "Oscillator 4 holds a fixed tone; noise is the wind. Oscillator 4 ignores the keys.\n- MODE POLY: the held key takes Oscillator 1.\n- Osc 1 waveform Triangle: a triangle.\n- Osc 2 off\n- Osc 3 off\n- OSC 4 CONTROL off: off.\n- Osc 4 range 16'\n- Osc 4 waveform Sawtooth: a sawtooth an octave down.\n- Osc 4 frequency 0 · 0 st: the fixed string.\n- Noise on\n- NOISE VOLUME 5: the wind.\n- Noise colour PINK: pink.\n- Listen for: wind over a fixed, low tone.",
+          "why": "Oscillator 4 holds a fixed tone; noise is the wind. Oscillator 4 ignores the keys.\n- MODE MONO: the key you play sounds on Oscillator 1.\n- Osc 1 waveform Triangle: a triangle.\n- Osc 2 off\n- Osc 3 off\n- OSC 4 CONTROL off: off.\n- Osc 4 range 16'\n- Osc 4 waveform Sawtooth: a sawtooth an octave down.\n- Osc 4 frequency 0 · 0 st: the fixed string.\n- Noise on\n- NOISE VOLUME 5: the wind.\n- Noise colour PINK: pink.\n- Listen for: wind over a fixed, low tone.",
           "set": {
-            "voice.mode": "poly",
+            "voice.mode": "mono",
             "osc1.wave": "tri",
             "mix.osc2On": false,
             "mix.osc3On": false,
@@ -14777,7 +14780,7 @@
         {
           "id": "mix.osc4On",
           "try": "Switch it off",
-          "hear": "Three singers, so the pattern of colours comes round sooner."
+          "hear": "Every fourth note goes missing: the singer has left, but the turn still comes round."
         },
         {
           "id": "filter.cutoff",
