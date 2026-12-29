@@ -59,7 +59,7 @@ describe('the patches carried from the Model D', () => {
 describe('the lessons that count on the LFO', () => {
   it('put Two for One’s notes an octave apart, both inside an eighth note', () => {
     const { lfo, routes } = engineOf('dmini-two-for-one');
-    const depth = routes?.find((r) => r.src === 'lfo' && r.dst === 'pitchAll')!.amt;
+    const depth = routes?.find((r) => r.src === 'lfo' && r.dst === 'pitchAll')?.amt ?? 0;
     expect(2 * depth).toBeCloseTo(12, 1);
     const eighth = 60 / written.get('dmini-two-for-one')!.phrase.bpm / 2;
     expect(1 / lfo.rate / eighth).toBeCloseTo(1, 1);
@@ -82,7 +82,7 @@ describe('the lessons that count on the LFO', () => {
 
   it('ring Somebody at the Door a major third apart', () => {
     const { routes } = engineOf('dmini-somebody-at-the-door');
-    const depth = routes?.find((r) => r.src === 'lfo' && r.dst === 'pitchAll')!.amt;
+    const depth = routes?.find((r) => r.src === 'lfo' && r.dst === 'pitchAll')?.amt ?? 0;
     expect(2 * depth).toBeCloseTo(4, 1);
   });
 
