@@ -632,7 +632,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/bubbling-res-bass"],
+      "sounds": ["model-d/bubbling-res-bass", "minimoog-model-d/bubbling-res-bass"],
       "research": {
         "work": "Parliament, “Aqua Boogie (A Psychoalphadiscobetabioaquadoloop)”, Motor Booty Affair, 1978",
         "part": "The opening figure, B♭, C, F, E♭, C, A♭ twice, then the held F.",
@@ -4435,7 +4435,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/warbling-glide-lead"],
+      "sounds": ["model-d/warbling-glide-lead", "minimoog-model-d/warbling-glide-lead"],
       "research": {
         "work": "Parliament, “Mothership Connection (Star Child)”, Mothership Connection, 1975",
         "part": "Two bars of high, held notes gliding between G, C and A: the patch’s vibrato does the warbling.",
@@ -11882,7 +11882,8 @@
         "super-gemini/sg-whistle",
         "mantis/mantis-gfunk-whistle",
         "grandmother/gm-g-funk-whine",
-        "polivoks/pv-gfunk-whine"
+        "polivoks/pv-gfunk-whine",
+        "minimoog-model-d/gfunk-whistle"
       ],
       "research": {
         "work": "Dr. Dre featuring Snoop Doggy Dogg, “Nuthin’ but a ‘G’ Thang”, The Chronic, 1992",
@@ -13974,7 +13975,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/kaytranada-bounce-bass"],
+      "sounds": ["model-d/kaytranada-bounce-bass", "minimoog-model-d/kaytranada-bounce-bass"],
       "research": {
         "work": "Kaytranada featuring Syd, “You’re the One”, 99.9%, 2016",
         "part": "Four bars of the bass: A to the held D, E, F♯ to G, F♯ to A, then C, F, E, C to F.",

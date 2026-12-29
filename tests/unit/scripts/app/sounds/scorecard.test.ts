@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { importPhrase } from '@/lib/app/sequencer/import';
+import { laneControls } from '@/lib/app/sequencer/lanes';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import modelD from '@/lib/app/synths/defs/model-d';
 import {
@@ -17,8 +18,10 @@ import {
   type Brief,
   type Played,
 } from '@/scripts/app/sounds/brief-kit';
+import { BRIEF as D_MINI } from '@/scripts/app/sounds/d-mini/brief';
 import { BRIEF as JUPITER_8 } from '@/scripts/app/sounds/jupiter-8/brief';
 import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
+import { BRIEF as MINIMOOG } from '@/scripts/app/sounds/minimoog-model-d/brief';
 import { BRIEF as MODEL_D } from '@/scripts/app/sounds/model-d/brief';
 import { SOUNDS } from '@/scripts/app/sounds/model-d/sounds';
 import { score } from '@/scripts/app/sounds/scorecard';
@@ -30,6 +33,8 @@ const BRIEFS: Record<string, Brief> = {
   'tb-303': TB_303,
   'td-3': TD_3,
   'jupiter-8': JUPITER_8,
+  'minimoog-model-d': MINIMOOG,
+  'd-mini': D_MINI,
 };
 const [written] = writeSounds(modelD, SOUNDS.slice(0, 1));
 type Notes = Played['sound']['phrase']['steps'];
@@ -189,6 +194,22 @@ describe('the briefs', () => {
     expect(uses(TD_3, 'Its own distortion', { ...driven, 'dist.on': true })).toBe(true);
   });
 
+  it('do not take the Minimoog’s modulation for heard until the wheel is moved', () => {
+    const name = 'Vibrato and sweeps on the mod wheel';
+    const used = MINIMOOG.abilities.find((a) => a.name === name)!.used;
+    const values = { 'mod.toOsc': true };
+    expect(used(played({ values }))).toBe(false);
+    expect(used(played({ values, pattern: { ...riff, lanes: ['@wheel'] } }))).toBe(true);
+    expect(used(played({ pattern: { ...riff, lanes: ['@wheel'] } }))).toBe(false);
+  });
+
+  it('do not count the D MINI’s random LFO when it goes nowhere', () => {
+    const rand = { 'lfo.shape': 'rand', 'mod.depth': 5 };
+    expect(uses(D_MINI, 'Random steps', rand)).toBe(false);
+    expect(uses(D_MINI, 'Random steps', { ...rand, 'mod.toFilter': true })).toBe(true);
+    expect(uses(D_MINI, 'Random steps', { 'lfo.shape': 'rand', 'mod.toFilter': true })).toBe(false);
+  });
+
   it('are all tested here', () => {
     const dir = join(process.cwd(), 'scripts/app/sounds');
     const found = readdirSync(dir).filter((d) => existsSync(join(dir, d, 'brief.ts')));
@@ -197,9 +218,15 @@ describe('the briefs', () => {
 
   it.each(Object.entries(BRIEFS))('%s names only controls and kinds it has', (id, brief) => {
     const def = getSynthDef(id);
-    const known = new Set([...(def?.controls.map((c) => c.id) ?? []), '@wheel']);
+    const known = new Set([
+      ...(def ? laneControls(def) : []).map((c) => c.id),
+      ...(def?.controls ?? []).map((c) => c.id),
+      ...(def?.jacks ?? []).map((j) => j.id),
+    ]);
     const source = readFileSync(join(process.cwd(), `scripts/app/sounds/${id}/brief.ts`), 'utf8');
-    const named = [...source.matchAll(/'(@wheel|[a-z][a-z0-9]*\.[A-Za-z0-9]+)'/g)].map((m) => m[1]);
+    const named = [...source.matchAll(/'(@wheel|@bend|[a-z][a-z0-9]*\.[A-Za-z0-9]+)'/g)].map(
+      (m) => m[1]
+    );
     expect(named.length).toBeGreaterThan(3);
     expect(named.filter((n) => !known.has(n))).toEqual([]);
 

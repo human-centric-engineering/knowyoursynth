@@ -48,6 +48,10 @@
       "reason": "An effect: whistles and static drifting like a radio between stations, as Czukay used real shortwave radio. There is no part to write."
     },
     {
+      "sound": "minimoog-model-d/shortwave-drift",
+      "reason": "An effect: whistles and static drifting like a radio between stations, as Czukay used real shortwave radio. There is no part to write."
+    },
+    {
       "sound": "model-d/forbidden-planet-circuit",
       "reason": "An effect: the Barrons’ Forbidden Planet score is made from circuits left to burble, recorded to tape; the patch loops its own bleeps. There is no part to write."
     },
@@ -4729,7 +4733,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/tomita-french-horn"],
+      "sounds": ["model-d/tomita-french-horn", "minimoog-model-d/tomita-french-horn"],
       "research": {
         "work": "Isao Tomita, “Jupiter, the Bringer of Jollity” (Gustav Holst, The Planets), The Planets, 1976",
         "part": "The tune of the Andante maestoso, eight bars of 3/4, the one later sung as “I Vow to Thee, My Country”.",
@@ -6836,7 +6840,8 @@
       "sounds": [
         "model-d/plantasia-lead",
         "take-5/t5-plantasia-lead",
-        "malevolent/mal-plantasia-lead"
+        "malevolent/mal-plantasia-lead",
+        "minimoog-model-d/plantasia-lead"
       ],
       "research": {
         "work": "Mort Garson, “Plantasia”, Mother Earth’s Plantasia, 1976",
@@ -7503,7 +7508,12 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/rockmore-theremin", "0-coast/zc-rockmore", "model-15/m15-ether-theremin"],
+      "sounds": [
+        "model-d/rockmore-theremin",
+        "0-coast/zc-rockmore",
+        "model-15/m15-ether-theremin",
+        "minimoog-model-d/rockmore-theremin"
+      ],
       "research": {
         "work": "Clara Rockmore, “The Swan” (Camille Saint-Saëns, The Carnival of the Animals), The Art of the Theremin, 1977",
         "part": "The melody’s first four bars of 6/4: down from G through B and D, the long A, and the climb up the scale to B.",

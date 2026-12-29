@@ -28,7 +28,7 @@ import type {
   SynthDef,
 } from '@/lib/app/synths/contract';
 import { presetState, WHEEL } from '@/lib/app/synths/lib/patch';
-import { isPerformanceId, performanceControl } from '@/lib/app/synths/lib/performance';
+import { BEND, isPerformanceId, performanceControl } from '@/lib/app/synths/lib/performance';
 import {
   PATTERN_VERSION,
   PatternSchema,
@@ -400,15 +400,18 @@ export function laneReadout(
   return shown && shown !== n ? `${name} ${n} (${shown})` : `${name} ${n}`;
 }
 
-/** A lane's id as a batch's research names it: the control's id, or "the mod wheel" for the wheel's lane. */
-export const laneInWords = (id: string): string => (id === WHEEL ? 'the mod wheel' : id);
+/** A lane's id as a batch's research names it: the control's id, or the wheel by name for a wheel's lane. */
+export const laneInWords = (id: string): string =>
+  id === WHEEL ? 'the mod wheel' : id === BEND ? 'the pitch wheel' : id;
 
 /**
- * Whether tweak `t` is about lane `id`: it names the lane's control, or, for the mod wheel's lane, which no tweak can
- * name (a tweak points at a panel control), it says to move the mod wheel.
+ * Whether tweak `t` is about lane `id`: it names the lane's control, or, for a wheel's lane, which no tweak can name (a
+ * tweak points at a panel control), it says to move that wheel.
  */
 export const tweakNamesLane = (t: PresetTweak, id: string): boolean =>
-  t.id === id || (id === WHEEL && /mod wheel/i.test(t.try));
+  t.id === id ||
+  (id === WHEEL && /mod wheel/i.test(t.try)) ||
+  (id === BEND && /pitch wheel/i.test(t.try));
 
 /**
  * What a sound whose pattern plays the mod wheel must say about it (t-312): its `how` and one of its steps name the

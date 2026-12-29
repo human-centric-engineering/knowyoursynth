@@ -9,6 +9,7 @@ import { wave } from '@/scripts/app/sounds/lane-kit';
 import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
 import {
   beatLine,
+  heldThrough,
   beatRiff,
   buildRiffSong,
   riffLine,
@@ -189,5 +190,15 @@ describe('chords by the beat', () => {
   it('refuses a part B that is longer or shorter than the riff', () => {
     for (const part of [{ chords: ['F4*3'] }, { rhythm: 'F4*5' }])
       expect(() => partB(riff('C4*4'), part)).toThrow('beats in a part of 4');
+  });
+});
+
+describe('heldThrough', () => {
+  it('holds each note for as long as it is written, less the gap before the next', () => {
+    expect(heldThrough('D#4*2 C4*0.25 A3+C4*1')).toBe('D#4*2~1.9 C4*0.25~0.15 A3+C4*1~0.9');
+  });
+
+  it('leaves a rest, and a note whose length is given', () => {
+    expect(heldThrough('-*0.5 G4*2~0.3 -*1')).toBe('-*0.5 G4*2~0.3 -*1');
   });
 });

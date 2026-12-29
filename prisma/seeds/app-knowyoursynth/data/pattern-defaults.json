@@ -6471,6 +6471,358 @@
     {
       "sound": "jupiter-8/jp8-gospel-organ",
       "pattern": "researched:jupiter-8-songs/jp8-gospel-organ"
+    },
+    {
+      "sound": "minimoog-model-d/mm-late-bloom",
+      "pattern": "researched:minimoog-model-d-songs/mm-late-bloom"
+    },
+    {
+      "sound": "minimoog-model-d/mm-talking-bass",
+      "pattern": "researched:minimoog-model-d-songs/mm-talking-bass"
+    },
+    {
+      "sound": "minimoog-model-d/mm-glass-to-iron",
+      "pattern": "researched:minimoog-model-d-songs/mm-glass-to-iron"
+    },
+    {
+      "sound": "minimoog-model-d/mm-falling-drums",
+      "pattern": "researched:minimoog-model-d-songs/mm-falling-drums"
+    },
+    {
+      "sound": "minimoog-model-d/mm-string-bender",
+      "pattern": "researched:minimoog-model-d-songs/mm-string-bender"
+    },
+    {
+      "sound": "minimoog-model-d/mm-slip-and-land",
+      "pattern": "researched:minimoog-model-d-songs/mm-slip-and-land"
+    },
+    {
+      "sound": "minimoog-model-d/mm-light-touch",
+      "pattern": "researched:minimoog-model-d-songs/mm-light-touch"
+    },
+    {
+      "sound": "minimoog-model-d/mm-own-medicine",
+      "pattern": "researched:minimoog-model-d-songs/mm-own-medicine"
+    },
+    {
+      "sound": "minimoog-model-d/mm-one-finger-anthem",
+      "pattern": "researched:minimoog-model-d-songs/mm-one-finger-anthem"
+    },
+    {
+      "sound": "minimoog-model-d/open-buzz-bass",
+      "pattern": "researched:minimoog-model-d-songs/open-buzz-bass"
+    },
+    {
+      "sound": "minimoog-model-d/mm-dive-bomb",
+      "pattern": "researched:minimoog-model-d-songs/mm-dive-bomb"
+    },
+    {
+      "sound": "minimoog-model-d/mm-brass-fall",
+      "pattern": "researched:minimoog-model-d-songs/mm-brass-fall"
+    },
+    {
+      "sound": "minimoog-model-d/mm-meend",
+      "pattern": "researched:minimoog-model-d-songs/mm-meend"
+    },
+    {
+      "sound": "minimoog-model-d/mm-tape-stop",
+      "pattern": "researched:minimoog-model-d-songs/mm-tape-stop"
+    },
+    {
+      "sound": "minimoog-model-d/mm-upright-walk",
+      "pattern": "researched:minimoog-model-d-songs/mm-upright-walk"
+    },
+    {
+      "sound": "minimoog-model-d/mm-slide-rule",
+      "pattern": "researched:minimoog-model-d-songs/mm-slide-rule"
+    },
+    {
+      "sound": "minimoog-model-d/mm-worm-turns",
+      "pattern": "researched:minimoog-model-d-songs/mm-worm-turns"
+    },
+    {
+      "sound": "minimoog-model-d/mm-dub-siren",
+      "pattern": "researched:minimoog-model-d-songs/mm-dub-siren"
+    },
+    {
+      "sound": "minimoog-model-d/mm-stairs-and-slides",
+      "pattern": "researched:minimoog-model-d-songs/mm-stairs-and-slides"
+    },
+    {
+      "sound": "minimoog-model-d/mm-felt-hammer",
+      "pattern": "researched:minimoog-model-d-songs/mm-felt-hammer"
+    },
+    {
+      "sound": "minimoog-model-d/mm-ghost-notes",
+      "pattern": "researched:minimoog-model-d-songs/mm-ghost-notes"
+    },
+    {
+      "sound": "minimoog-model-d/mm-soft-mallet",
+      "pattern": "researched:minimoog-model-d-songs/mm-soft-mallet"
+    },
+    {
+      "sound": "minimoog-model-d/mm-quiet-horn",
+      "pattern": "researched:minimoog-model-d-songs/mm-quiet-horn"
+    },
+    {
+      "sound": "minimoog-model-d/mm-threes-in-fours",
+      "pattern": "researched:minimoog-model-d-songs/mm-threes-in-fours"
+    },
+    {
+      "sound": "minimoog-model-d/mm-robot-choir",
+      "pattern": "researched:minimoog-model-d-songs/mm-robot-choir"
+    },
+    {
+      "sound": "minimoog-model-d/mm-trill-seeker",
+      "pattern": "researched:minimoog-model-d-songs/mm-trill-seeker"
+    },
+    {
+      "sound": "minimoog-model-d/mm-storm-lantern",
+      "pattern": "researched:minimoog-model-d-songs/mm-storm-lantern"
+    },
+    {
+      "sound": "minimoog-model-d/mm-switchboard",
+      "pattern": "researched:minimoog-model-d-songs/mm-switchboard"
+    },
+    {
+      "sound": "minimoog-model-d/mm-laser-bass",
+      "pattern": "researched:minimoog-model-d-songs/mm-laser-bass"
+    },
+    {
+      "sound": "minimoog-model-d/mm-gong-room",
+      "pattern": "researched:minimoog-model-d-songs/mm-gong-room"
+    },
+    {
+      "sound": "minimoog-model-d/mm-amp-on-ten",
+      "pattern": "researched:minimoog-model-d-songs/mm-amp-on-ten"
+    },
+    {
+      "sound": "minimoog-model-d/mm-chapel-reeds",
+      "pattern": "researched:minimoog-model-d-songs/mm-chapel-reeds"
+    },
+    {
+      "sound": "minimoog-model-d/mm-breaking-point",
+      "pattern": "researched:minimoog-model-d-songs/mm-breaking-point"
+    },
+    {
+      "sound": "minimoog-model-d/mm-organum",
+      "pattern": "researched:minimoog-model-d-songs/mm-organum"
+    },
+    {
+      "sound": "minimoog-model-d/mm-rave-stab",
+      "pattern": "researched:minimoog-model-d-songs/mm-rave-stab"
+    },
+    {
+      "sound": "minimoog-model-d/mm-three-way-split",
+      "pattern": "researched:minimoog-model-d-songs/mm-three-way-split"
+    },
+    {
+      "sound": "minimoog-model-d/mm-slow-dawn",
+      "pattern": "researched:minimoog-model-d-songs/mm-slow-dawn"
+    },
+    {
+      "sound": "minimoog-model-d/mm-glitter-filter",
+      "pattern": "researched:minimoog-model-d-songs/mm-glitter-filter"
+    },
+    {
+      "sound": "minimoog-model-d/mm-vowel-bass",
+      "pattern": "researched:minimoog-model-d-songs/mm-vowel-bass"
+    },
+    {
+      "sound": "minimoog-model-d/mm-elbow-grease",
+      "pattern": "researched:minimoog-model-d-songs/mm-elbow-grease"
+    },
+    {
+      "sound": "minimoog-model-d/mm-wet-finger",
+      "pattern": "researched:minimoog-model-d-songs/mm-wet-finger"
+    },
+    {
+      "sound": "minimoog-model-d/mm-rain-on-tin",
+      "pattern": "researched:minimoog-model-d-songs/mm-rain-on-tin"
+    },
+    {
+      "sound": "minimoog-model-d/mm-mandolin-moon",
+      "pattern": "researched:minimoog-model-d-songs/mm-mandolin-moon"
+    },
+    {
+      "sound": "minimoog-model-d/lucky-lead",
+      "pattern": "researched:minimoog-model-d-songs/lucky-lead"
+    },
+    {
+      "sound": "minimoog-model-d/gfunk-whistle",
+      "pattern": "researched:minimoog-model-d-songs/gfunk-whistle"
+    },
+    {
+      "sound": "minimoog-model-d/wavering-saw-lead",
+      "pattern": "researched:minimoog-model-d-songs/wavering-saw-lead"
+    },
+    {
+      "sound": "minimoog-model-d/singing-filter-lead",
+      "pattern": "researched:minimoog-model-d-songs/singing-filter-lead"
+    },
+    {
+      "sound": "minimoog-model-d/growl-filter-lead",
+      "pattern": "researched:minimoog-model-d-songs/growl-filter-lead"
+    },
+    {
+      "sound": "minimoog-model-d/breathy-flute-lead",
+      "pattern": "researched:minimoog-model-d-songs/breathy-flute-lead"
+    },
+    {
+      "sound": "minimoog-model-d/mellow-drift-lead",
+      "pattern": "researched:minimoog-model-d-songs/mellow-drift-lead"
+    },
+    {
+      "sound": "minimoog-model-d/ribbon-slide-lead",
+      "pattern": "researched:minimoog-model-d-songs/ribbon-slide-lead"
+    },
+    {
+      "sound": "minimoog-model-d/osc3-vowel-voice",
+      "pattern": "researched:minimoog-model-d-songs/osc3-vowel-voice"
+    },
+    {
+      "sound": "minimoog-model-d/warbling-glide-lead",
+      "pattern": "researched:minimoog-model-d-songs/warbling-glide-lead"
+    },
+    {
+      "sound": "minimoog-model-d/steel-swell-lead",
+      "pattern": "researched:minimoog-model-d-songs/steel-swell-lead"
+    },
+    {
+      "sound": "minimoog-model-d/dream-weaver-lead",
+      "pattern": "researched:minimoog-model-d-songs/dream-weaver-lead"
+    },
+    {
+      "sound": "minimoog-model-d/singing-saw",
+      "pattern": "researched:minimoog-model-d-songs/singing-saw"
+    },
+    {
+      "sound": "minimoog-model-d/plantasia-lead",
+      "pattern": "researched:minimoog-model-d-songs/plantasia-lead"
+    },
+    {
+      "sound": "minimoog-model-d/ecstasy-soprano",
+      "pattern": "researched:minimoog-model-d-songs/ecstasy-soprano"
+    },
+    {
+      "sound": "minimoog-model-d/rockmore-theremin",
+      "pattern": "researched:minimoog-model-d-songs/rockmore-theremin"
+    },
+    {
+      "sound": "minimoog-model-d/telstar-clavioline",
+      "pattern": "researched:minimoog-model-d-songs/telstar-clavioline"
+    },
+    {
+      "sound": "minimoog-model-d/oxygene-lead",
+      "pattern": "researched:minimoog-model-d-songs/oxygene-lead"
+    },
+    {
+      "sound": "minimoog-model-d/tenor-sax-lead",
+      "pattern": "researched:minimoog-model-d-songs/tenor-sax-lead"
+    },
+    {
+      "sound": "minimoog-model-d/open-trumpet-lead",
+      "pattern": "researched:minimoog-model-d-songs/open-trumpet-lead"
+    },
+    {
+      "sound": "minimoog-model-d/hollow-clarinet-lead",
+      "pattern": "researched:minimoog-model-d-songs/hollow-clarinet-lead"
+    },
+    {
+      "sound": "minimoog-model-d/reedy-bassoon-solo",
+      "pattern": "researched:minimoog-model-d-songs/reedy-bassoon-solo"
+    },
+    {
+      "sound": "minimoog-model-d/treble-recorder-line",
+      "pattern": "researched:minimoog-model-d-songs/treble-recorder-line"
+    },
+    {
+      "sound": "minimoog-model-d/mission-oboe",
+      "pattern": "researched:minimoog-model-d-songs/mission-oboe"
+    },
+    {
+      "sound": "minimoog-model-d/lonely-pan-flute",
+      "pattern": "researched:minimoog-model-d-songs/lonely-pan-flute"
+    },
+    {
+      "sound": "minimoog-model-d/duduk-lament",
+      "pattern": "researched:minimoog-model-d-songs/duduk-lament"
+    },
+    {
+      "sound": "minimoog-model-d/bansuri-morning",
+      "pattern": "researched:minimoog-model-d-songs/bansuri-morning"
+    },
+    {
+      "sound": "minimoog-model-d/solo-string-line",
+      "pattern": "researched:minimoog-model-d-songs/solo-string-line"
+    },
+    {
+      "sound": "minimoog-model-d/feedback-cello",
+      "pattern": "researched:minimoog-model-d-songs/feedback-cello"
+    },
+    {
+      "sound": "minimoog-model-d/flight-strings",
+      "pattern": "researched:minimoog-model-d-songs/flight-strings"
+    },
+    {
+      "sound": "minimoog-model-d/fusion-electric-violin",
+      "pattern": "researched:minimoog-model-d-songs/fusion-electric-violin"
+    },
+    {
+      "sound": "minimoog-model-d/erhu-moon",
+      "pattern": "researched:minimoog-model-d-songs/erhu-moon"
+    },
+    {
+      "sound": "minimoog-model-d/shine-lead",
+      "pattern": "researched:minimoog-model-d-songs/shine-lead"
+    },
+    {
+      "sound": "minimoog-model-d/tomita-french-horn",
+      "pattern": "researched:minimoog-model-d-songs/tomita-french-horn"
+    },
+    {
+      "sound": "minimoog-model-d/feels-so-good-flugelhorn",
+      "pattern": "researched:minimoog-model-d-songs/feels-so-good-flugelhorn"
+    },
+    {
+      "sound": "minimoog-model-d/clang-bell",
+      "pattern": "researched:minimoog-model-d-songs/clang-bell"
+    },
+    {
+      "sound": "minimoog-model-d/wind-surf",
+      "pattern": "researched:minimoog-model-d-songs/wind-surf"
+    },
+    {
+      "sound": "minimoog-model-d/khomus-jaw-harp",
+      "pattern": "researched:minimoog-model-d-songs/khomus-jaw-harp"
+    },
+    {
+      "sound": "minimoog-model-d/humpback-whale-song",
+      "pattern": "researched:minimoog-model-d-songs/humpback-whale-song"
+    },
+    {
+      "sound": "minimoog-model-d/shortwave-drift",
+      "pattern": "researched:minimoog-model-d-songs/shortwave-drift"
+    },
+    {
+      "sound": "minimoog-model-d/overtone-chant-drone",
+      "pattern": "researched:minimoog-model-d-songs/overtone-chant-drone"
+    },
+    {
+      "sound": "minimoog-model-d/yidaki-drone",
+      "pattern": "researched:minimoog-model-d-songs/yidaki-drone"
+    },
+    {
+      "sound": "minimoog-model-d/bubbling-res-bass",
+      "pattern": "researched:minimoog-model-d-songs/bubbling-res-bass"
+    },
+    {
+      "sound": "minimoog-model-d/slow-growl-bass",
+      "pattern": "researched:minimoog-model-d-songs/slow-growl-bass"
+    },
+    {
+      "sound": "minimoog-model-d/kaytranada-bounce-bass",
+      "pattern": "researched:minimoog-model-d-songs/kaytranada-bounce-bass"
     }
   ],
   "notDefault": [

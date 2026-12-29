@@ -17,7 +17,8 @@
  * becomes "the Minimoog".
  *
  * Pure: `sounds.ts` hands the Model D's specs in, and `write.ts` writes what comes out. The Model D's lane and wheel
- * sounds are not ported: their patterns are written by the Model D's own writers. Every Model D sound that does not port
+ * sounds are not ported: their patterns are written by the Model D's own writers. A sound left out for its modulation
+ * alone may come over by `wheel-ports.ts`, with it on the mod wheel. Every Model D sound that does not port
  * still reaches the Minimoog's library as a sibling sound; one that does is served once, as the Minimoog's own
  * (`synth-families.md`).
  */
@@ -70,6 +71,13 @@ const glideOnMinimoog = (v: number): number =>
   Math.round(10 * Math.cbrt((Math.pow(v / 10, 2) * 2) / 10) * 10) / 10;
 const mapValue = (id: string, v: ControlValue): ControlValue =>
   id === 'ctl.glide' && typeof v === 'number' ? glideOnMinimoog(v) : v;
+
+/** GLIDE positions quoted in words about the knob, moved with its setting so the slide times beside them stay true. */
+const glideWords = (text: string): string =>
+  text.replace(
+    /\b(to|about|[Tt]ry|then|with|[Cc]ompare|At|Past) (\d+(?:\.\d+)?)\b(?!\.\d| ?ms)/g,
+    (_, before: string, at: string) => `${before} ${glideOnMinimoog(Number(at))}`
+  );
 
 /** Why a sound cannot port, or `null` when it can. */
 export function portProblem(s: SoundSpec): string | null {
@@ -124,7 +132,7 @@ function mapStep(st: StepSpec): StepSpec {
           .filter(([id]) => !(id in DROPPED))
           .map(([id, n]) => [
             mapId(id),
-            id === 'env.loudDecay' ? `${words(n)} ${DECAY_NOTE}` : words(n),
+            id === 'env.loudDecay' ? `${words(n)} ${DECAY_NOTE}` : wordsFor(id, n),
           ])
       )
     : undefined;
@@ -138,10 +146,12 @@ function mapStep(st: StepSpec): StepSpec {
   };
 }
 
+const wordsFor = (id: string, text: string): string =>
+  id === 'ctl.glide' ? glideWords(words(text)) : words(text);
 const mapTweak = (t: PresetTweak): PresetTweak => ({
   id: mapId(t.id),
-  try: words(t.try),
-  hear: words(t.hear),
+  try: wordsFor(t.id, t.try),
+  hear: wordsFor(t.id, t.hear),
 });
 
 /** The Model D's specs that port, mapped onto the Minimoog. */
@@ -158,7 +168,7 @@ export function portModelD(specs: readonly SoundSpec[]): SoundSpec[] {
       context: Object.fromEntries(
         Object.entries(s.context)
           .filter(([id]) => !(id in DROPPED))
-          .map(([id, c]) => [mapId(id), words(c)])
+          .map(([id, c]) => [mapId(id), wordsFor(id, c)])
       ),
       tweaks: s.tweaks.map(mapTweak),
     }));

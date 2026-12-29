@@ -13,6 +13,8 @@ makes a library its own is the synth's **brief**, decided before a patch is writ
 - **Every patch has effects, or a written reason to be dry**, in time and at the same loudness
   ([`patch-effects.md`](./patch-effects.md)).
 - **Lanes are playable by hand**, two at most ([`lane-sounds.md`](./lane-sounds.md)).
+- **Part B holds its notes as long as they are written** (`heldThrough` in `riff-songs.ts`) where the riff mixes short
+  notes and long: left to itself, part B takes the riff's usual length, and its long notes are cut to silence.
 - **The synth's own effects come first.** Where it has a chorus or a spring, use that, and add from the outboard rack only
   what it lacks.
 

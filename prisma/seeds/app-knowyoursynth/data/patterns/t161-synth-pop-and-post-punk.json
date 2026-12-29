@@ -2148,7 +2148,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/wavering-saw-lead", "poly-d/pd-buzz-lead"],
+      "sounds": [
+        "model-d/wavering-saw-lead",
+        "poly-d/pd-buzz-lead",
+        "minimoog-model-d/wavering-saw-lead"
+      ],
       "research": {
         "work": "Tubeway Army, “Are ‘Friends’ Electric?”, Replicas, 1979",
         "part": "The two-bar riff in eighths from the instrumental: G, D, F, D, D, A, C, A, then F, C, E, C, C, G, C, B.",
@@ -3202,7 +3206,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/slow-growl-bass"],
+      "sounds": ["model-d/slow-growl-bass", "minimoog-model-d/slow-growl-bass"],
       "research": {
         "work": "Gary Numan, “Films”, The Pleasure Principle, 1979",
         "part": "Four bars of the bass: the D figure with its octave, then E, each with a run at the end of its second bar.",

@@ -18,6 +18,7 @@ import { z } from 'zod';
 import { PresetSchema, validatePreset } from '@/lib/app/synths/validate';
 import { SYNTH_DEFS } from '@/lib/app/synths/defs';
 import { presetState, WHEEL } from '@/lib/app/synths/lib/patch';
+import { BEND } from '@/lib/app/synths/lib/performance';
 import { handProblems } from '@/lib/app/sequencer/hands';
 import { compileLoop, seededRng, SLIDE_OVERLAP } from '@/lib/app/sequencer/compile';
 import { MAX_STEPS, PatternSchema, stepsPerBeat, type Pattern } from '@/lib/app/sequencer/pattern';
@@ -129,7 +130,7 @@ describe('the research batches', () => {
    */
   const rosters: [string, string[], number][] = [
     ['t-127', ['Kraftwerk', 'Depeche Mode'], 68],
-    ['t-128', ['Daft Punk', 'Jean-Michel Jarre', 'Tangerine Dream'], 115],
+    ['t-128', ['Daft Punk', 'Jean-Michel Jarre', 'Tangerine Dream'], 116],
     ['t-129', ['Brian Eno', 'Daniel Lanois', 'Vangelis', 'Boards of Canada'], 112],
     [
       't-160',
@@ -166,7 +167,7 @@ describe('the research batches', () => {
         'Public Enemy',
         'Whitney Houston',
       ],
-      170,
+      174,
     ],
     [
       't-161',
@@ -201,7 +202,7 @@ describe('the research batches', () => {
         'The Cure',
         'Tubeway Army',
       ],
-      119,
+      121,
     ],
     [
       't-162',
@@ -237,7 +238,7 @@ describe('the research batches', () => {
         'Wham!',
         'Yello',
       ],
-      146,
+      147,
     ],
     [
       't-163',
@@ -324,7 +325,7 @@ describe('the research batches', () => {
         'Thom Yorke',
         'U2',
       ],
-      154,
+      161,
     ],
     [
       't-165',
@@ -408,7 +409,7 @@ describe('the research batches', () => {
         'Ulrich Schnauss',
         'Wiley',
       ],
-      175,
+      176,
     ],
     [
       't-167',
@@ -447,7 +448,7 @@ describe('the research batches', () => {
         'Popol Vuh',
         'Roger Payne',
       ],
-      209,
+      213,
     ],
     [
       't-168',
@@ -516,13 +517,13 @@ describe('the research batches', () => {
    * sounds are credited to a genre that sounds on other synths share, so an artist roster cannot hold them: each is
    * checked below, pattern by sound, instead.
    */
-  const composed = ['t-301', 't-304', 't-312', 't-486', 't-487'];
+  const composed = ['t-301', 't-304', 't-312', 't-486', 't-487', 't-489'];
   /**
    * The composed batches whose songs need no lanes (`f-livelier-patterns` t-304): new songs for sounds already in the
    * library, which chain two parts and move a control only where the song is better for it. The TB-303's (t-486) are the
    * same.
    */
-  const lanesOptional = ['t-304', 't-486', 't-487'];
+  const lanesOptional = ['t-304', 't-486', 't-487', 't-489'];
 
   it('has a roster for every researched batch, so none goes unchecked below', () => {
     expect(
@@ -548,11 +549,15 @@ describe('the research batches', () => {
         if (!lanesOptional.includes(b.task))
           expect(pattern.lanes?.length, p.key).toBeGreaterThan(0);
         expect(new Set(pattern.chain).size, p.key).toBe(2);
-        // Every lane moves its control somewhere in the song, and names one of the sound's tweaks: the mod wheel's lane,
-        // which no tweak can name (a tweak points at a panel control), one that says to move the mod wheel (t-312).
+        // Every lane moves its control somewhere in the song, and names one of the sound's tweaks: a wheel's lane, which
+        // no tweak can name (a tweak points at a panel control), one that says to move that wheel (t-312).
         const tweaks = sounds
           .get(p.sounds[0])!
-          .tweaks.flatMap((t) => (/mod wheel/i.test(t.try) ? [t.id, WHEEL] : [t.id]));
+          .tweaks.flatMap((t) => [
+            t.id,
+            ...(/mod wheel/i.test(t.try) ? [WHEEL] : []),
+            ...(/pitch wheel/i.test(t.try) ? [BEND] : []),
+          ]);
         for (const id of pattern.lanes ?? []) {
           const values = pattern.parts.flatMap((part) => part.steps.map((st) => st.mod?.[id]));
           expect(
