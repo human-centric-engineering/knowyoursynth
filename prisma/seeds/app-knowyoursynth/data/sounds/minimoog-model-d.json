@@ -914,7 +914,7 @@
         {
           "title": "A touch of glide",
           "module": "glide",
-          "why": "Glide makes the pitch slide between notes. Here it is kept too short to hear as a slide.\n- GLIDE (ctl) 1.9 · 69 ms / oct: rounds the corner between notes, the way a bass player’s finger does. Past 3 on the knob it becomes an obvious slide.\n- Listen for: the line feeling slightly smoother. Set GLIDE to 0 and back while playing to hear the difference.",
+          "why": "Glide makes the pitch slide between notes. Here it is kept too short to hear as a slide.\n- GLIDE (ctl) 1.9 · 69 ms / oct: rounds the corner between notes, the way a bass player’s finger does. Past 2.6 on the knob it becomes an obvious slide.\n- Listen for: the line feeling slightly smoother. Set GLIDE to 0 and back while playing to hear the difference.",
           "set": {
             "ctl.glide": 1.9
           }
@@ -926,7 +926,7 @@
         "filter.contour": "Kept shallow so the note brightens gently at the start. Raise it and the bass starts to pluck.",
         "fenv.decay": "How long the gentle brightening lasts, about half a second.",
         "filter.kbd2": "Two thirds tracking, so a melody that climbs an octave does not lose its definition.",
-        "ctl.glide": "About 65 ms, enough to join notes. Past 3 it becomes an obvious slide.",
+        "ctl.glide": "About 65 ms, enough to join notes. Past 2.6 it becomes an obvious slide.",
         "aenv.attack": "About 10 ms. It removes the click a triangle bass would otherwise have at the start of each note."
       },
       "tweaks": [
@@ -937,7 +937,7 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Raise to 3.5",
+          "try": "Raise to 2.9",
           "hear": "Each note slides in over about a quarter of a second, which suits slow lines and smears fast ones."
         },
         {
@@ -1593,7 +1593,7 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Turn up to 2.5",
+          "try": "Turn up to 2.3",
           "hear": "Each note slides in from the last one and the steps blur together."
         }
       ],
@@ -2440,7 +2440,7 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Lower to 1.5",
+          "try": "Lower to 1.7",
           "hear": "Quicker grace-note slides."
         }
       ],
@@ -2526,7 +2526,7 @@
       "tweaks": [
         {
           "id": "ctl.glide",
-          "try": "Raise to 3",
+          "try": "Raise to 2.6",
           "hear": "Slower, more dramatic slides."
         },
         {
@@ -3596,7 +3596,7 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Raise to 3.5",
+          "try": "Raise to 2.9",
           "hear": "Lazier, more exaggerated bends."
         }
       ],
@@ -4385,7 +4385,7 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Lower to 1",
+          "try": "Lower to 1.3",
           "hear": "Cleaner, more precise slides."
         }
       ],
@@ -5795,7 +5795,7 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Try 2, then 7",
+          "try": "Try 2, then 4.6",
           "hear": "Low values just smear note starts; high values turn every interval into a long siren-like slide."
         },
         {
@@ -6050,7 +6050,7 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Raise to 6",
+          "try": "Raise to 4.2",
           "hear": "Slides take most of a second, so short notes never quite reach their pitch."
         }
       ],
@@ -6188,8 +6188,8 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Try 0, then 4.5",
-          "hear": "At 0 the notes step cleanly. At 4.5 each slide takes 400 ms and the line smears."
+          "try": "Try 0, then 3.4",
+          "hear": "At 0 the notes step cleanly. At 3.4 each slide takes 400 ms and the line smears."
         }
       ],
       "fx": {
@@ -6595,8 +6595,8 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Try 2, then 6",
-          "hear": "At 2 the notes are only joined. At 6 each slide takes most of a second."
+          "try": "Try 2, then 4.2",
+          "hear": "At 2 the notes are only joined. At 4.2 each slide takes most of a second."
         }
       ],
       "fx": {
@@ -6731,8 +6731,8 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Compare 2 with 7",
-          "hear": "At 2 the slides only blur the joins. At 7 the pitch is still travelling when the next note arrives."
+          "try": "Compare 2 with 4.6",
+          "hear": "At 2 the slides only blur the joins. At 4.6 the pitch is still travelling when the next note arrives."
         },
         {
           "id": "osc1.wave",
@@ -6992,7 +6992,7 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Raise to 6",
+          "try": "Raise to 4.2",
           "hear": "Each slide takes about 700 ms, so short notes never quite arrive and the line turns into one long swoop."
         },
         {
@@ -7139,7 +7139,7 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Raise to 7",
+          "try": "Raise to 4.6",
           "hear": "Each slide takes about a second, so the line bends almost all the time."
         },
         {
@@ -7243,7 +7243,7 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Raise to 6",
+          "try": "Raise to 4.2",
           "hear": "Extremely slow, sighing slides."
         }
       ],
@@ -7329,7 +7329,7 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Raise to 7",
+          "try": "Raise to 4.6",
           "hear": "Glacial slides; the player is bending the blade slowly."
         }
       ],
@@ -7607,7 +7607,7 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Lower to 3",
+          "try": "Lower to 2.6",
           "hear": "Cleaner, more precise slides."
         }
       ],
@@ -7920,7 +7920,7 @@
         "mix.noise": "The air in the body of the note. At 3 it is just inside the tone; past about 5 the player sounds out of breath.",
         "aenv.attack": "About 24 ms. This is what separates a blown note from an organ note. At 0 the patch clicks on.",
         "aenv.decay": "With the DECAY switch on this is also the release, about 200 ms, so the line stops when you stop.",
-        "ctl.glide": "About 45 ms, so notes slur together. Past about 3 the slur turns into a slide and the line stops sounding played.",
+        "ctl.glide": "About 45 ms, so notes slur together. Past about 2.6 the slur turns into a slide and the line stops sounding played.",
         "lfo.rate": "Vibrato speed, about 6.5 Hz. Slower sounds lazy; faster sounds nervous."
       },
       "tweaks": [
@@ -9336,7 +9336,7 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Raise to 2.5",
+          "try": "Raise to 2.3",
           "hear": "More slides, like a gypsy-jazz fiddler."
         }
       ],
@@ -9433,7 +9433,7 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Raise to 5",
+          "try": "Raise to 3.7",
           "hear": "Even more mournful slides."
         },
         {
@@ -10168,7 +10168,7 @@
         },
         {
           "id": "ctl.glide",
-          "try": "Raise to 8.5",
+          "try": "Raise to 5.2",
           "hear": "Glacially slow slides; the whale is far away."
         },
         {

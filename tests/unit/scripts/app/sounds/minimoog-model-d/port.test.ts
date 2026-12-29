@@ -183,6 +183,28 @@ describe('portModelD', () => {
     );
   });
 
+  it('moves the GLIDE positions its words quote as well, and leaves the times', () => {
+    const [out] = portModelD([
+      sound({
+        context: { 'ctl.glide': 'About 65 ms. Past 3 it is a slide.' },
+        tweaks: [
+          {
+            id: 'ctl.glide',
+            try: 'Try 0, then 4.5',
+            hear: 'At 4.5 each slide takes about 400 ms.',
+          },
+          { id: 'filter.emphasis', try: 'Raise to 6', hear: 'More squelch.' },
+        ],
+      }),
+    ]);
+    expect(out.context['ctl.glide']).toBe('About 65 ms. Past 2.6 it is a slide.');
+    expect(out.tweaks[0]).toMatchObject({
+      try: 'Try 0, then 3.4',
+      hear: 'At 3.4 each slide takes about 400 ms.',
+    });
+    expect(out.tweaks[1].try).toBe('Raise to 6');
+  });
+
   it('turns GLIDE to give the Model D’s glide time on the Minimoog’s curve', () => {
     const [out] = portModelD([
       sound({ steps: [step({ set: { 'ctl.glide': 6 } }), step({ set: { 'ctl.glide': 0 } })] }),

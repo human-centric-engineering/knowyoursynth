@@ -72,6 +72,13 @@ const glideOnMinimoog = (v: number): number =>
 const mapValue = (id: string, v: ControlValue): ControlValue =>
   id === 'ctl.glide' && typeof v === 'number' ? glideOnMinimoog(v) : v;
 
+/** GLIDE positions quoted in words about the knob, moved with its setting so the slide times beside them stay true. */
+const glideWords = (text: string): string =>
+  text.replace(
+    /\b(to|about|[Tt]ry|then|with|[Cc]ompare|At|Past) (\d+(?:\.\d+)?)\b(?!\.\d| ?ms)/g,
+    (_, before: string, at: string) => `${before} ${glideOnMinimoog(Number(at))}`
+  );
+
 /** Why a sound cannot port, or `null` when it can. */
 export function portProblem(s: SoundSpec): string | null {
   const at: ControlValues = {};
@@ -125,7 +132,7 @@ function mapStep(st: StepSpec): StepSpec {
           .filter(([id]) => !(id in DROPPED))
           .map(([id, n]) => [
             mapId(id),
-            id === 'env.loudDecay' ? `${words(n)} ${DECAY_NOTE}` : words(n),
+            id === 'env.loudDecay' ? `${words(n)} ${DECAY_NOTE}` : wordsFor(id, n),
           ])
       )
     : undefined;
@@ -139,10 +146,12 @@ function mapStep(st: StepSpec): StepSpec {
   };
 }
 
+const wordsFor = (id: string, text: string): string =>
+  id === 'ctl.glide' ? glideWords(words(text)) : words(text);
 const mapTweak = (t: PresetTweak): PresetTweak => ({
   id: mapId(t.id),
-  try: words(t.try),
-  hear: words(t.hear),
+  try: wordsFor(t.id, t.try),
+  hear: wordsFor(t.id, t.hear),
 });
 
 /** The Model D's specs that port, mapped onto the Minimoog. */
@@ -159,7 +168,7 @@ export function portModelD(specs: readonly SoundSpec[]): SoundSpec[] {
       context: Object.fromEntries(
         Object.entries(s.context)
           .filter(([id]) => !(id in DROPPED))
-          .map(([id, c]) => [mapId(id), words(c)])
+          .map(([id, c]) => [mapId(id), wordsFor(id, c)])
       ),
       tweaks: s.tweaks.map(mapTweak),
     }));
