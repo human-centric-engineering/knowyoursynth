@@ -153,6 +153,8 @@ const PORTS: Record<string, OnTheWheel> = {
     },
   },
   'singing-filter-lead': {
+    blurb:
+      'A vocal, gliding lead with a resonant peak on every note. The wheel’s vibrato moves the filter as well as the pitch.',
     how: 'The voice-like quality comes from three things. Emphasis at 5 with full keyboard tracking puts a resonant peak at the same place above every note, like a fixed vowel. A filter attack of about 90 ms makes each note open like a mouth. And both modulation switches are on, so the mod wheel shakes pitch and tone together, as a singer’s vibrato does. This is a two-handed sound: one on the keys and one on the wheel.',
     step: [
       'One wheel for pitch and tone',
@@ -443,6 +445,8 @@ const PORTS: Record<string, OnTheWheel> = {
     },
   },
   'singing-saw': {
+    blurb:
+      'An eerie, pure tone that slides slowly from note to note, and wavers as you raise the wheel.',
     how: 'A musical saw is bowed while the player bends the blade, giving a ghostly, pure tone with slow slides. A triangle with the filter closing off its few harmonics is nearly a sine. A long glide and a slow fade-in do the bending and bowing, and the mod wheel is the player’s knee, which shakes the blade.',
     step: [
       'Shake the blade with the wheel',
@@ -484,6 +488,8 @@ const PORTS: Record<string, OnTheWheel> = {
     },
   },
   'plantasia-lead': {
+    blurb:
+      'A sweet, rounded lead made to soothe houseplants, with a bubbling vibrato on the wheel.',
     how: 'Mother Earth’s Plantasia is warm, friendly Moog music. A square and a triangle give a soft, clarinet-like tone, the filter takes the edge off, and a little glide makes it sing. The bubbling vibrato is on the mod wheel, to be given out like water: a little, and often.',
     step: [
       'Bubbles on the wheel',
@@ -1268,6 +1274,8 @@ const PORTS: Record<string, OnTheWheel> = {
     },
   },
   'khomus-jaw-harp': {
+    blurb:
+      'A twanging drone. The wheel is the mouth changing shape, and it makes the overtones sing.',
     how: 'A jaw harp plays one low note; the player changes the overtones with the mouth. A narrow pulse gives the twang and a very resonant filter picks out the singing overtones. Oscillator 3, slowed down and freed from the keys, moves that filter like a mouth, and the mod wheel says how wide it opens.',
     step: [
       'The mouth, on the wheel',
@@ -1317,6 +1325,8 @@ const PORTS: Record<string, OnTheWheel> = {
     },
   },
   'shortwave-drift': {
+    blurb:
+      'Whistles, squeals and static, like an old radio at night. The wheel is the tuning dial.',
     how: 'MODULATION MIX blends two sources: Oscillator 3, slowed to a drift with OSC. 3 CONTROL off, sweeps the pitch in long arcs, and noise adds random jitter. Both go to pitch and filter. A resonant filter makes it squeal, and a little noise in the mixer is the static. The mod wheel is the tuning dial: down, you are on a station, and up, you are lost between them.',
     step: [
       'Drift and jitter, on the wheel',
@@ -1342,6 +1352,8 @@ const PORTS: Record<string, OnTheWheel> = {
   },
   'overtone-chant-drone': {
     artist: 'Overtone singing',
+    blurb:
+      'A low held note with a clear whistling tone above it. The wheel sends the whistle up and down through the harmonics.',
     how: 'Overtone singers hold one low note and shape their mouth to pick out single harmonics above it, one after another. A resonant filter does the same: with EMPHASIS high, the harmonic nearest the cutoff rings out on its own. A slow LFO moves the cutoff, and the mod wheel says how many harmonics it climbs through. Two sawtooths give it the full series to choose from.',
     step: [
       'A slow climb, on the wheel',
@@ -1370,6 +1382,8 @@ const PORTS: Record<string, OnTheWheel> = {
     },
   },
   'yidaki-drone': {
+    blurb:
+      'A low, buzzing drone with breath underneath. Raise the wheel and its vowel keeps changing.',
     how: 'The yidaki is one low note whose colour the player shapes with the mouth and tongue while breathing in a circle. A low sawtooth gives the lip buzz, a resonant filter gives the vowel, and a little noise is the breath. The LFO pulses the filter, and the mod wheel is how hard the tongue works.',
     step: [
       'The tongue, on the wheel',

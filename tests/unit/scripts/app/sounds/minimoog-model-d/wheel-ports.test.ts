@@ -54,6 +54,14 @@ describe('the wheel ports', () => {
     expect(at('mellow-drift-lead')).toContain('Raise to 5, with the mod wheel up');
   });
 
+  it('put any movement their first line promises on the wheel', () => {
+    for (const s of ported)
+      if (
+        /vibrato|waver|wobbl|warbl|bubbl|growl|snarl|clang|changing|climbs|drift|sway/.test(s.blurb)
+      )
+        expect(s.blurb, s.id).toMatch(/wheel|left hand/);
+  });
+
   it('each have a song that moves the wheel, from rest or near it', () => {
     expect(WHEEL_PORT_SONGS.map((s) => s.sound).sort()).toEqual(ported.map((s) => s.id).sort());
     for (const s of WHEEL_PORT_SONGS) expect(Object.keys(s.lanes ?? {}), s.sound).toEqual([WHEEL]);

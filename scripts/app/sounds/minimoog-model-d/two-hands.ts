@@ -70,8 +70,13 @@ export const TWO_HANDS: SoundSpec[] = [
       {
         title: 'Nasal, and never fading',
         module: 'filter',
-        why: 'A raised EMPHASIS gives the fall a vowel to drag down with it. The loudness holds for as long as the key does.',
-        set: { ...filter(0.6, 4.5, 2), 'filter.kbd1': true, ...contours([0, 4, 6], [0, 3, 10]) },
+        why: 'A raised EMPHASIS gives the fall a vowel to drag down with it. The loudness holds for as long as the key does, and with the DECAY switch off it stops dead when you let go, so nobody hears the wheel spring back.',
+        set: {
+          ...filter(0.6, 4.5, 2),
+          'filter.kbd1': true,
+          ...contours([0, 4, 6], [0, 3, 10]),
+          'env.decay': false,
+        },
         listen: 'hold a note and pull the pitch wheel right back.',
       },
     ],

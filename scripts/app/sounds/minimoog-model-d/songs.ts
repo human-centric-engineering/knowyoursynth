@@ -92,7 +92,7 @@ const OWN: RiffSong[] = [
     name: 'Slip and land: up to F',
     role: 'bass_line',
     genre: 'Funk',
-    chords: ['F2*0.75~0.4 F2*0.5~0.25 F3*0.75 D#3*0.5~0.3 C3*0.5~0.3 G2*0.5~0.3 B1*0.5~0.4'],
+    chords: ['F2*0.75~0.4 F2*0.5~0.25 F3*0.75~0.65 D#3*0.5~0.3 C3*0.5~0.3 G2*0.5~0.3 B1*0.5~0.4'],
     lanes: {
       'ctl.glideOn': [
         holds({ 0: false, 5: true, 8: false }),
@@ -529,7 +529,7 @@ const OWN: RiffSong[] = [
     name: 'Rave stab: hands up',
     role: 'chord_stabs',
     genre: 'Rave',
-    chords: ['D4*0.75~0.4 D4*0.75~0.4 F4*0.5~0.3 D4*0.5~0.3 C4*0.75~0.4 B3*0.75~0.5'],
+    chords: ['D4*0.75~0.4 D4*0.75~0.4 F4*0.5~0.3 D4*0.5~0.3 C4*0.75~0.4 A#3*0.75~0.5'],
     chain: LONG,
     notes: 'The same shape a fourth higher. Every chord is minor, which is the rule on this patch.',
   },

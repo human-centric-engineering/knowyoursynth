@@ -917,7 +917,7 @@
               { "on": true, "notes": [], "mod": { "ctl.glideOn": false } },
               {
                 "on": true,
-                "notes": [{ "velocity": 0.8, "note": 53, "gate": 1.2 }],
+                "notes": [{ "velocity": 0.8, "note": 53, "gate": 2.6 }],
                 "mod": { "ctl.glideOn": true }
               },
               { "on": true, "notes": [], "mod": { "ctl.glideOn": true } },
@@ -4982,7 +4982,7 @@
               { "on": true, "notes": [{ "velocity": 0.8, "note": 60, "gate": 1.6 }] },
               { "on": true, "notes": [] },
               { "on": true, "notes": [] },
-              { "on": true, "notes": [{ "velocity": 0.8, "note": 59, "gate": 2 }] },
+              { "on": true, "notes": [{ "velocity": 0.8, "note": 58, "gate": 2 }] },
               { "on": true, "notes": [] },
               { "on": true, "notes": [] }
             ]

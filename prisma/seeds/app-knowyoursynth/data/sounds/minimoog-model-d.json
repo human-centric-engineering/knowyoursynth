@@ -6077,7 +6077,7 @@
       "artist": "Manfred Mann",
       "tags": ["lead", "prog", "british", "70s", "mod-wheel"],
       "level": 2,
-      "blurb": "A vocal, gliding lead: a resonant peak follows every note, and the vibrato moves the filter as well as the pitch.",
+      "blurb": "A vocal, gliding lead with a resonant peak on every note. The wheel’s vibrato moves the filter as well as the pitch.",
       "how": "The voice-like quality comes from three things. Emphasis at 5 with full keyboard tracking puts a resonant peak at the same place above every note, like a fixed vowel. A filter attack of about 90 ms makes each note open like a mouth. And both modulation switches are on, so the mod wheel shakes pitch and tone together, as a singer’s vibrato does. This is a two-handed sound: one on the keys and one on the wheel.",
       "phrase": {
         "bpm": 80,
@@ -7270,7 +7270,7 @@
       "artist": "Indie folk",
       "tags": ["lead", "indie folk", "90s", "mod-wheel"],
       "level": 1,
-      "blurb": "An eerie, wavering pure tone that slides slowly from note to note.",
+      "blurb": "An eerie, pure tone that slides slowly from note to note, and wavers as you raise the wheel.",
       "how": "A musical saw is bowed while the player bends the blade, giving a ghostly, pure tone with slow slides. A triangle with the filter closing off its few harmonics is nearly a sine. A long glide and a slow fade-in do the bending and bowing, and the mod wheel is the player’s knee, which shakes the blade.",
       "phrase": {
         "bpm": 60,
@@ -7352,7 +7352,7 @@
       "artist": "Mort Garson",
       "tags": ["lead", "space age", "easy listening", "70s", "mod-wheel"],
       "level": 1,
-      "blurb": "A sweet, rounded lead with a gentle bubbling vibrato, made to soothe houseplants.",
+      "blurb": "A sweet, rounded lead made to soothe houseplants, with a bubbling vibrato on the wheel.",
       "how": "Mother Earth’s Plantasia is warm, friendly Moog music. A square and a triangle give a soft, clarinet-like tone, the filter takes the edge off, and a little glide makes it sing. The bubbling vibrato is on the mod wheel, to be given out like water: a little, and often.",
       "phrase": {
         "bpm": 96,
@@ -10003,7 +10003,7 @@
       "artist": "Sakha khomus tradition",
       "tags": ["fx", "world", "folk", "mod-wheel"],
       "level": 3,
-      "blurb": "A twanging, boinging drone whose overtones sing as the mouth changes shape.",
+      "blurb": "A twanging drone. The wheel is the mouth changing shape, and it makes the overtones sing.",
       "how": "A jaw harp plays one low note; the player changes the overtones with the mouth. A narrow pulse gives the twang and a very resonant filter picks out the singing overtones. Oscillator 3, slowed down and freed from the keys, moves that filter like a mouth, and the mod wheel says how wide it opens.",
       "phrase": {
         "bpm": 116,
@@ -10200,7 +10200,7 @@
       "artist": "Holger Czukay",
       "tags": ["fx", "krautrock", "sound design", "70s", "mod-wheel"],
       "level": 3,
-      "blurb": "Whistles, squeals and static drifting in and out, like tuning an old radio at night.",
+      "blurb": "Whistles, squeals and static, like an old radio at night. The wheel is the tuning dial.",
       "how": "MODULATION MIX blends two sources: Oscillator 3, slowed to a drift with OSC. 3 CONTROL off, sweeps the pitch in long arcs, and noise adds random jitter. Both go to pitch and filter. A resonant filter makes it squeal, and a little noise in the mixer is the static. The mod wheel is the tuning dial: down, you are on a station, and up, you are lost between them.",
       "phrase": {
         "bpm": 60,
@@ -10282,7 +10282,7 @@
       "artist": "Overtone singing",
       "tags": ["drone", "ambient", "evolving", "mod-wheel"],
       "level": 2,
-      "blurb": "A low held note with a clear whistling tone above it that climbs and falls slowly through the harmonics.",
+      "blurb": "A low held note with a clear whistling tone above it. The wheel sends the whistle up and down through the harmonics.",
       "how": "Overtone singers hold one low note and shape their mouth to pick out single harmonics above it, one after another. A resonant filter does the same: with EMPHASIS high, the harmonic nearest the cutoff rings out on its own. A slow LFO moves the cutoff, and the mod wheel says how many harmonics it climbs through. Two sawtooths give it the full series to choose from.",
       "phrase": {
         "bpm": 40,
@@ -10390,7 +10390,7 @@
       "artist": "Yolngu yidaki tradition",
       "tags": ["drone", "world", "ambient", "mod-wheel"],
       "level": 2,
-      "blurb": "A low, buzzing drone whose vowel keeps changing, with breath underneath.",
+      "blurb": "A low, buzzing drone with breath underneath. Raise the wheel and its vowel keeps changing.",
       "how": "The yidaki is one low note whose colour the player shapes with the mouth and tongue while breathing in a circle. A low sawtooth gives the lip buzz, a resonant filter gives the vowel, and a little noise is the breath. The LFO pulses the filter, and the mod wheel is how hard the tongue works.",
       "phrase": {
         "bpm": 70,
@@ -11666,7 +11666,7 @@
         {
           "title": "Nasal, and never fading",
           "module": "filter",
-          "why": "A raised EMPHASIS gives the fall a vowel to drag down with it. The loudness holds for as long as the key does.\n- CUTOFF FREQUENCY 0.6 · 957 Hz\n- EMPHASIS 4.5\n- AMOUNT OF CONTOUR 2\n- Keyboard control 1 on\n- ATTACK TIME (filter env) 0 · 3 ms\n- DECAY TIME (filter env) 4 · 600 ms\n- SUSTAIN LEVEL (filter env) 6\n- ATTACK TIME (loudness env) 0 · 3 ms\n- DECAY TIME (loudness env) 3 · 350 ms\n- SUSTAIN LEVEL (loudness env) 10\n- Listen for: hold a note and pull the pitch wheel right back.",
+          "why": "A raised EMPHASIS gives the fall a vowel to drag down with it. The loudness holds for as long as the key does, and with the DECAY switch off it stops dead when you let go, so nobody hears the wheel spring back.\n- CUTOFF FREQUENCY 0.6 · 957 Hz\n- EMPHASIS 4.5\n- AMOUNT OF CONTOUR 2\n- Keyboard control 1 on\n- ATTACK TIME (filter env) 0 · 3 ms\n- DECAY TIME (filter env) 4 · 600 ms\n- SUSTAIN LEVEL (filter env) 6\n- ATTACK TIME (loudness env) 0 · 3 ms\n- DECAY TIME (loudness env) 3 · 350 ms\n- SUSTAIN LEVEL (loudness env) 10\n- DECAY off\n- Listen for: hold a note and pull the pitch wheel right back.",
           "set": {
             "filter.cutoff": 0.6,
             "filter.emphasis": 4.5,
@@ -11677,7 +11677,8 @@
             "fenv.sustain": 6,
             "aenv.attack": 0,
             "aenv.decay": 3,
-            "aenv.sustain": 10
+            "aenv.sustain": 10,
+            "env.decay": false
           }
         }
       ],
