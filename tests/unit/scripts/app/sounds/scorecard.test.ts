@@ -11,6 +11,7 @@ import modelD from '@/lib/app/synths/defs/model-d';
 import {
   accentsOf,
   chordOf,
+  isArpeggiating,
   isPlainChords,
   slidesOf,
   type Brief,
@@ -130,11 +131,23 @@ describe('plain chords', () => {
     expect(isPlainChords(played({}, [...chord(0, 1), ...chord(1.5, 1), ...chord(3, 1)]))).toBe(
       false
     );
+    const stabs = [...chord(0, 1), ...chord(1.5, 1), ...chord(5, 1), ...chord(6, 2)];
+    expect(isPlainChords(played({}, stabs))).toBe(false);
     expect(isPlainChords(played({}, [[0, 36, 8, 0.8]]))).toBe(false);
   });
 
   it('are not chords the arpeggiator breaks up', () => {
     expect(isPlainChords(played({ arpeggiating: true }, slow))).toBe(false);
+  });
+
+  it.each([
+    ['jupiter-8', 'arp.mode', 'up', 'off'],
+    ['buchla-easel', 'kbd.arp', 'up', 'none'],
+  ])('hears the %s’s arpeggiator', (id, control, on, off) => {
+    const def = getSynthDef(id)!;
+    const heard = (v: string) =>
+      isArpeggiating(def.toEngine({ ...def.init, [control]: v }, { wheel: 0, patched: {} }));
+    expect([heard(on), heard(off)]).toEqual([true, false]);
   });
 
   it('are not a song whose second part moves', () => {

@@ -16,6 +16,7 @@ import { getSynthDef } from '@/lib/app/synths/defs';
 import { presetState } from '@/lib/app/synths/lib/patch';
 import { validatePreset } from '@/lib/app/synths/validate';
 import {
+  isArpeggiating,
   isPlainChords,
   isSong,
   LEAST_PATCHES,
@@ -145,7 +146,7 @@ function libraryOf(id: string, patterns: Map<string, Pattern>): Played[] {
     const { values, cables } = presetState(def, checked.value);
     const pattern = patterns.get(`${id}/${checked.value.id}`) ?? null;
     const patched = Object.fromEntries(cables.flatMap((c) => [c.from, c.to]).map((j) => [j, true]));
-    const arpeggiating = def.toEngine(values, { wheel: 0, patched }).arp?.on ?? false;
+    const arpeggiating = isArpeggiating(def.toEngine(values, { wheel: 0, patched }));
     return { sound: checked.value, values, cables: cables.length, pattern, arpeggiating };
   });
 }

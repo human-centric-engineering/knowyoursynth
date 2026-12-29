@@ -4,7 +4,7 @@
  */
 import { compileLoop } from '@/lib/app/sequencer/compile';
 import { DEFAULT_VELOCITY, type Pattern } from '@/lib/app/sequencer/pattern';
-import type { ControlValues, PhraseNote, Preset } from '@/lib/app/synths/contract';
+import type { ControlValues, EngineParams, PhraseNote, Preset } from '@/lib/app/synths/contract';
 
 /** A patch as a brief judges it. */
 export interface Played {
@@ -99,6 +99,10 @@ function loopsOf(p: Played): { notes: PhraseNote[]; beats: number }[] {
 
 const passesOf = (p: Played): PhraseNote[][] => loopsOf(p).map((l) => l.notes);
 
+/** Whether the synth's own arpeggiator is running. The Buchla Easel's is with its other sequencing. */
+export const isArpeggiating = (e: EngineParams): boolean =>
+  (e.arp?.on ?? false) || (e.easel?.arp.on ?? false);
+
 /** How many notes are struck at each moment something is. */
 const struck = (notes: PhraseNote[]): number[] => {
   const at = new Map<number, number>();
@@ -117,8 +121,10 @@ export const chordOf = (p: Played): number => Math.max(0, ...passesOf(p).flatMap
 export const isPlainChords = (p: Played): boolean =>
   !p.arpeggiating &&
   loopsOf(p).every(({ notes, beats }) => {
-    const chords = struck(notes);
-    return chords.length > 0 && chords.every((n) => n >= 3) && beats / chords.length >= 2;
+    const at = [...new Set(notes.map(([t]) => t))].sort((a, b) => a - b);
+    // To the next chord, and from the last one round to the first.
+    const gaps = at.map((t, i) => (at[i + 1] ?? at[0] + beats) - t);
+    return at.length > 0 && struck(notes).every((n) => n >= 3) && gaps.every((g) => g >= 2);
   });
 
 /**

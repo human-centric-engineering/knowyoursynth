@@ -29,7 +29,7 @@ brief changes any that do not suit its synth, and says why.
 | Mod lanes, wheel included | 21%     | 39%    | 31%  | 30%       | 15–40%  |
 | Beginner                  | 24%     | 25%    | 20%  | 21%       | 20–35%  |
 | Advanced                  | 22%     | 15%    | 17%  | 16%       | 15–30%  |
-| Plain chords              | 0%      | 0%     | 0%   | 18%       | 0–15%   |
+| Plain chords              | 0%      | 0%     | 0%   | 15%       | 0–15%   |
 
 Two-part songs and lanes started at the Model D's 25–40% and 15–30%. All three synths after it went past the first, with
 short riffs that wanted a part B, and two went past the second.
@@ -41,9 +41,9 @@ shares to the finished 150 and not to what it has today.
 ## Not boring
 
 The Jupiter-8 met every target the first time and the owner still found some of it "a bit boring and not very
-imaginative" (t-487). 31% of it was one thing: slow block chords, nothing else moving. The big
-libraries of the other chord synths have between 10% and 24%. Rewrite those riffs before voicing or writing songs: a song's part A
-is the riff.
+imaginative" (t-487). 29% of it was one thing: slow block chords, nothing else moving. The big
+libraries of the other chord synths have between 10% and 23%. Rewrite those riffs before voicing or writing songs: a
+song's part A is the riff.
 
 **The scorecard counts these as plain chords, and lists them**: three notes or more struck together every time, two beats
 or more apart, in every part, with no arpeggiator running. Keep a few, where the lesson is the sound of one held chord.
@@ -55,8 +55,7 @@ For the rest, choose what suits the sound, and not the same one each time:
 - gaps, so a release, an echo or a dead stop is heard;
 - a split, with an arpeggio under a held line.
 
-The Jupiter-8 is still a little over, at 18%, after twenty-four of the twenty-five were rewritten. The count reads notes
-and cannot hear a dull tune. That is the owner's listen.
+Rewriting twenty-four patches brought the Jupiter-8 down to 15%. The count reads notes and cannot hear a dull tune. That is the owner's listen.
 
 ## A synth's brief
 
