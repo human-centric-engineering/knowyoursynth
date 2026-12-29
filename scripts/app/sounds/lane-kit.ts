@@ -174,7 +174,7 @@ export function buildPattern(def: SynthDef, s: LanePatternSpec): Pattern {
 
 /**
  * A song for a sound that is already in the library (`f-livelier-patterns` t-304): as a lane sound's pattern, but its
- * lanes are optional (none, one or two), it may bring effects, and its part A may be another pattern's steps as they
+ * lanes are optional (none, one or two), it may bring effects, and a part may be given as steps: another pattern's as they
  * are (a transcription kept note for note, so the sound's riff does not change) with part B written beside it.
  */
 interface StepsPart {
@@ -183,8 +183,8 @@ interface StepsPart {
 }
 
 export interface SongSpec extends Omit<LanePatternSpec, 'parts'> {
-  /** Part A as written, or the steps of an existing pattern's first part, with lanes over them or none; then part B. */
-  parts: [PartSpec | StepsPart, PartSpec];
+  /** Parts A and B, each as written, or as steps with lanes over them or none. */
+  parts: [PartSpec | StepsPart, PartSpec | StepsPart];
   fx?: PatternFx;
 }
 

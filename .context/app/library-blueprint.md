@@ -73,7 +73,8 @@ rest of its set is written.
 2. Voice the effects for what is there. It changes most for least work.
 3. Write songs for the abilities that are short, on patches already in the library where they fit. They go in
    `scripts/app/sounds/<id>/songs.ts`: part A is the patch's own riff, part B is written to answer it, and a lane rides a
-   control the patch's lesson names (`riff-songs.ts`). Add the synth to `TASKS` in `write-songs.ts`, then run
+   control the patch's lesson names (`riff-songs.ts`). On a synth that plays chords, write part B by the beat with
+   `chords` (`A2+E3+C4*4`, a line for each hand) or `rhythm`, the riff's own rhythm on other chords (`jupiter-8/songs.ts`). Add the synth to `TASKS` in `write-songs.ts`, then run
    `npx tsx scripts/app/sounds/write-songs.ts <id>`.
 4. Write new patches only for what is still short.
 5. Put about ten in front of the owner, then finish the set.

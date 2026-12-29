@@ -1441,10 +1441,6 @@
       "pattern": "researched:a-ha/take-on-me-riff-low"
     },
     {
-      "sound": "jupiter-8/jp8-air-tonight-pad",
-      "pattern": "researched:phil-collins/in-the-air-tonight-chords"
-    },
-    {
       "sound": "jupiter-8/jp8-aphex-ambient",
       "pattern": "researched:aphex-twin/rhubarb-chords"
     },
@@ -1461,16 +1457,8 @@
       "pattern": "researched:chvrches/the-mother-we-share-pluck"
     },
     {
-      "sound": "jupiter-8/jp8-cold-new-wave-pad",
-      "pattern": "researched:tears-for-fears/rule-the-world-chords"
-    },
-    {
       "sound": "jupiter-8/jp8-depeche-pluck",
       "pattern": "researched:depeche-mode/metal-bell-lead-low"
-    },
-    {
-      "sound": "jupiter-8/jp8-drive-pad",
-      "pattern": "researched:cliff-martinez/drive-pad-high"
     },
     {
       "sound": "jupiter-8/jp8-eno-shimmer",
@@ -1526,7 +1514,7 @@
     },
     {
       "sound": "jupiter-8/jp8-m83-swell",
-      "pattern": "researched:m83/midnight-city-chords"
+      "pattern": "researched:m83/midnight-city-hook-and-chords"
     },
     {
       "sound": "jupiter-8/jp8-midori-takada",
@@ -1550,11 +1538,7 @@
     },
     {
       "sound": "jupiter-8/jp8-prayer-arp",
-      "pattern": "researched:duran-duran/save-a-prayer-sequence"
-    },
-    {
-      "sound": "jupiter-8/jp8-pwm-strings-lush",
-      "pattern": "researched:80s-ballads/ballad-pad"
+      "pattern": "researched:duran-duran/save-a-prayer-intro"
     },
     {
       "sound": "jupiter-8/jp8-royksopp",
@@ -1563,10 +1547,6 @@
     {
       "sound": "jupiter-8/jp8-rush-lead",
       "pattern": "researched:rush/tom-sawyer-synth-break"
-    },
-    {
-      "sound": "jupiter-8/jp8-schnauss",
-      "pattern": "researched:ulrich-schnauss/strangely-isolated-place-pad"
     },
     {
       "sound": "jupiter-8/jp8-schulze-arp",
@@ -1585,10 +1565,6 @@
       "pattern": "researched:acid-house/acid-line"
     },
     {
-      "sound": "jupiter-8/jp8-stars-of-the-lid",
-      "pattern": "researched:stars-of-the-lid/slow-bloom-chords"
-    },
-    {
       "sound": "jupiter-8/jp8-supertramp-ep",
       "pattern": "researched:supertramp/dreamer-wurlitzer-low"
     },
@@ -1597,12 +1573,8 @@
       "pattern": "researched:tame-impala/elephant-synth"
     },
     {
-      "sound": "jupiter-8/jp8-tangerine-pad",
-      "pattern": "researched:tangerine-dream/love-on-a-real-train-pad"
-    },
-    {
       "sound": "jupiter-8/jp8-vangelis-brass",
-      "pattern": "researched:vangelis/blade-runner-end-titles-chords-low"
+      "pattern": "researched:vangelis/blade-runner-end-titles-theme-and-chords"
     },
     {
       "sound": "jupiter-8/jp8-vice-pad",
@@ -6127,6 +6099,378 @@
     {
       "sound": "td-3/td-late-accent",
       "pattern": "researched:td-3-songs/td-late-accent"
+    },
+    {
+      "sound": "jupiter-8/jp8-poly-brass",
+      "pattern": "researched:jupiter-8-songs/jp8-poly-brass"
+    },
+    {
+      "sound": "jupiter-8/jp8-strings",
+      "pattern": "researched:jupiter-8-songs/jp8-strings"
+    },
+    {
+      "sound": "jupiter-8/jp8-sync-lead",
+      "pattern": "researched:jupiter-8-songs/jp8-sync-lead"
+    },
+    {
+      "sound": "jupiter-8/jp8-unison-bass",
+      "pattern": "researched:jupiter-8-songs/jp8-unison-bass"
+    },
+    {
+      "sound": "jupiter-8/jp8-xmod-bell",
+      "pattern": "researched:jupiter-8-songs/jp8-xmod-bell"
+    },
+    {
+      "sound": "jupiter-8/jp8-glass-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-glass-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-reverse-swell",
+      "pattern": "researched:jupiter-8-songs/jp8-reverse-swell"
+    },
+    {
+      "sound": "jupiter-8/jp8-warble-organ",
+      "pattern": "researched:jupiter-8-songs/jp8-warble-organ"
+    },
+    {
+      "sound": "jupiter-8/jp8-singing-lead",
+      "pattern": "researched:jupiter-8-songs/jp8-singing-lead"
+    },
+    {
+      "sound": "jupiter-8/jp8-tremolo-keys",
+      "pattern": "researched:jupiter-8-songs/jp8-tremolo-keys"
+    },
+    {
+      "sound": "jupiter-8/jp8-pwm-bass",
+      "pattern": "researched:jupiter-8-songs/jp8-pwm-bass"
+    },
+    {
+      "sound": "jupiter-8/jp8-random-arp",
+      "pattern": "researched:jupiter-8-songs/jp8-random-arp"
+    },
+    {
+      "sound": "jupiter-8/jp8-sweep-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-sweep-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-brass-swell",
+      "pattern": "researched:jupiter-8-songs/jp8-brass-swell"
+    },
+    {
+      "sound": "jupiter-8/jp8-tron-arp",
+      "pattern": "researched:jupiter-8-songs/jp8-tron-arp"
+    },
+    {
+      "sound": "jupiter-8/jp8-kitaro-desert-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-kitaro-desert-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-house-stab",
+      "pattern": "researched:jupiter-8-songs/jp8-house-stab"
+    },
+    {
+      "sound": "jupiter-8/jp8-xmod-crystal",
+      "pattern": "researched:jupiter-8-songs/jp8-xmod-crystal"
+    },
+    {
+      "sound": "jupiter-8/jp8-sync-scream",
+      "pattern": "researched:jupiter-8-songs/jp8-sync-scream"
+    },
+    {
+      "sound": "jupiter-8/jp8-glass-arp",
+      "pattern": "researched:jupiter-8-songs/jp8-glass-arp"
+    },
+    {
+      "sound": "jupiter-8/jp8-trance-unison",
+      "pattern": "researched:jupiter-8-songs/jp8-trance-unison"
+    },
+    {
+      "sound": "jupiter-8/jp8-hpf-choir",
+      "pattern": "researched:jupiter-8-songs/jp8-hpf-choir"
+    },
+    {
+      "sound": "jupiter-8/jp8-lofi-keys",
+      "pattern": "researched:jupiter-8-songs/jp8-lofi-keys"
+    },
+    {
+      "sound": "jupiter-8/jp8-brass-fanfare",
+      "pattern": "researched:jupiter-8-songs/jp8-brass-fanfare"
+    },
+    {
+      "sound": "jupiter-8/jp8-solo-portamento",
+      "pattern": "researched:jupiter-8-songs/jp8-solo-portamento"
+    },
+    {
+      "sound": "jupiter-8/jp8-synthpop-arp-updown",
+      "pattern": "researched:jupiter-8-songs/jp8-synthpop-arp-updown"
+    },
+    {
+      "sound": "jupiter-8/jp8-env-polarity-swell",
+      "pattern": "researched:jupiter-8-songs/jp8-env-polarity-swell"
+    },
+    {
+      "sound": "jupiter-8/jp8-tremolo-ep",
+      "pattern": "researched:jupiter-8-songs/jp8-tremolo-ep"
+    },
+    {
+      "sound": "jupiter-8/jp8-mod-sweep-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-mod-sweep-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-africa-mallet",
+      "pattern": "researched:jupiter-8-songs/jp8-africa-mallet"
+    },
+    {
+      "sound": "jupiter-8/jp8-human-nature",
+      "pattern": "researched:jupiter-8-songs/jp8-human-nature"
+    },
+    {
+      "sound": "jupiter-8/jp8-chromatics-arp",
+      "pattern": "researched:jupiter-8-songs/jp8-chromatics-arp"
+    },
+    {
+      "sound": "jupiter-8/jp8-italo-arp",
+      "pattern": "researched:jupiter-8-songs/jp8-italo-arp"
+    },
+    {
+      "sound": "jupiter-8/jp8-eurodance-chords",
+      "pattern": "researched:jupiter-8-songs/jp8-eurodance-chords"
+    },
+    {
+      "sound": "jupiter-8/jp8-perturbator-bass",
+      "pattern": "researched:jupiter-8-songs/jp8-perturbator-bass"
+    },
+    {
+      "sound": "jupiter-8/jp8-heaven17-brass",
+      "pattern": "researched:jupiter-8-songs/jp8-heaven17-brass"
+    },
+    {
+      "sound": "jupiter-8/jp8-simple-minds-keys",
+      "pattern": "researched:jupiter-8-songs/jp8-simple-minds-keys"
+    },
+    {
+      "sound": "jupiter-8/jp8-house-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-house-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-trance-pluck-arp",
+      "pattern": "researched:jupiter-8-songs/jp8-trance-pluck-arp"
+    },
+    {
+      "sound": "jupiter-8/jp8-film-swell-strings",
+      "pattern": "researched:jupiter-8-songs/jp8-film-swell-strings"
+    },
+    {
+      "sound": "jupiter-8/jp8-glass-sh-arp",
+      "pattern": "researched:jupiter-8-songs/jp8-glass-sh-arp"
+    },
+    {
+      "sound": "jupiter-8/jp8-sub-pulse-bass",
+      "pattern": "researched:jupiter-8-songs/jp8-sub-pulse-bass"
+    },
+    {
+      "sound": "jupiter-8/jp8-celestial-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-celestial-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-clav-funk",
+      "pattern": "researched:jupiter-8-songs/jp8-clav-funk"
+    },
+    {
+      "sound": "jupiter-8/jp8-sequencer-bells",
+      "pattern": "researched:jupiter-8-songs/jp8-sequencer-bells"
+    },
+    {
+      "sound": "jupiter-8/jp8-zawinul-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-zawinul-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-rockit-stab",
+      "pattern": "researched:jupiter-8-songs/jp8-rockit-stab"
+    },
+    {
+      "sound": "jupiter-8/jp8-news-fanfare",
+      "pattern": "researched:jupiter-8-songs/jp8-news-fanfare"
+    },
+    {
+      "sound": "jupiter-8/jp8-dreamy-small-town-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-dreamy-small-town-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-upside-down-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-upside-down-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-organ-cathedral",
+      "pattern": "researched:jupiter-8-songs/jp8-organ-cathedral"
+    },
+    {
+      "sound": "jupiter-8/jp8-genesis-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-genesis-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-emerson-brass",
+      "pattern": "researched:jupiter-8-songs/jp8-emerson-brass"
+    },
+    {
+      "sound": "jupiter-8/jp8-floyd-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-floyd-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-japan-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-japan-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-yazoo-arp",
+      "pattern": "researched:jupiter-8-songs/jp8-yazoo-arp"
+    },
+    {
+      "sound": "jupiter-8/jp8-alphaville-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-alphaville-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-max-richter",
+      "pattern": "researched:jupiter-8-songs/jp8-max-richter"
+    },
+    {
+      "sound": "jupiter-8/jp8-rnb-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-rnb-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-trap-bells",
+      "pattern": "researched:jupiter-8-songs/jp8-trap-bells"
+    },
+    {
+      "sound": "jupiter-8/jp8-closing-credits",
+      "pattern": "researched:jupiter-8-songs/jp8-closing-credits"
+    },
+    {
+      "sound": "jupiter-8/jp8-sync-xmod-lead",
+      "pattern": "researched:jupiter-8-songs/jp8-sync-xmod-lead"
+    },
+    {
+      "sound": "jupiter-8/jp8-flute",
+      "pattern": "researched:jupiter-8-songs/jp8-flute"
+    },
+    {
+      "sound": "jupiter-8/jp8-oboe",
+      "pattern": "researched:jupiter-8-songs/jp8-oboe"
+    },
+    {
+      "sound": "jupiter-8/jp8-cello",
+      "pattern": "researched:jupiter-8-songs/jp8-cello"
+    },
+    {
+      "sound": "jupiter-8/jp8-ooh-choir",
+      "pattern": "researched:jupiter-8-songs/jp8-ooh-choir"
+    },
+    {
+      "sound": "jupiter-8/jp8-italo-lead",
+      "pattern": "researched:jupiter-8-songs/jp8-italo-lead"
+    },
+    {
+      "sound": "jupiter-8/jp8-baba-arp",
+      "pattern": "researched:jupiter-8-songs/jp8-baba-arp"
+    },
+    {
+      "sound": "jupiter-8/jp8-hold-arp-drone",
+      "pattern": "researched:jupiter-8-songs/jp8-hold-arp-drone"
+    },
+    {
+      "sound": "jupiter-8/jp8-two-hands",
+      "pattern": "researched:jupiter-8-songs/jp8-two-hands"
+    },
+    {
+      "sound": "jupiter-8/jp8-left-hand-bass",
+      "pattern": "researched:jupiter-8-songs/jp8-left-hand-bass"
+    },
+    {
+      "sound": "jupiter-8/jp8-restless-floor",
+      "pattern": "researched:jupiter-8-songs/jp8-restless-floor"
+    },
+    {
+      "sound": "jupiter-8/jp8-section-of-sixteen",
+      "pattern": "researched:jupiter-8-songs/jp8-section-of-sixteen"
+    },
+    {
+      "sound": "jupiter-8/jp8-double-desks",
+      "pattern": "researched:jupiter-8-songs/jp8-double-desks"
+    },
+    {
+      "sound": "jupiter-8/jp8-stacked-bells",
+      "pattern": "researched:jupiter-8-songs/jp8-stacked-bells"
+    },
+    {
+      "sound": "jupiter-8/jp8-muted-horns",
+      "pattern": "researched:jupiter-8-songs/jp8-muted-horns"
+    },
+    {
+      "sound": "jupiter-8/jp8-sforzando",
+      "pattern": "researched:jupiter-8-songs/jp8-sforzando"
+    },
+    {
+      "sound": "jupiter-8/jp8-brass-fall",
+      "pattern": "researched:jupiter-8-songs/jp8-brass-fall"
+    },
+    {
+      "sound": "jupiter-8/jp8-torn-brass",
+      "pattern": "researched:jupiter-8-songs/jp8-torn-brass"
+    },
+    {
+      "sound": "jupiter-8/jp8-velvet-horns",
+      "pattern": "researched:jupiter-8-songs/jp8-velvet-horns"
+    },
+    {
+      "sound": "jupiter-8/jp8-high-strings",
+      "pattern": "researched:jupiter-8-songs/jp8-high-strings"
+    },
+    {
+      "sound": "jupiter-8/jp8-bowed-fifths",
+      "pattern": "researched:jupiter-8-songs/jp8-bowed-fifths"
+    },
+    {
+      "sound": "jupiter-8/jp8-tremolando",
+      "pattern": "researched:jupiter-8-songs/jp8-tremolando"
+    },
+    {
+      "sound": "jupiter-8/jp8-pwm-strings-lush",
+      "pattern": "researched:jupiter-8-songs/jp8-pwm-strings-lush"
+    },
+    {
+      "sound": "jupiter-8/jp8-lowfreq-wobble",
+      "pattern": "researched:jupiter-8-songs/jp8-lowfreq-wobble"
+    },
+    {
+      "sound": "jupiter-8/jp8-cold-new-wave-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-cold-new-wave-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-air-tonight-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-air-tonight-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-drive-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-drive-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-lullaby-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-lullaby-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-stars-of-the-lid",
+      "pattern": "researched:jupiter-8-songs/jp8-stars-of-the-lid"
+    },
+    {
+      "sound": "jupiter-8/jp8-schnauss",
+      "pattern": "researched:jupiter-8-songs/jp8-schnauss"
+    },
+    {
+      "sound": "jupiter-8/jp8-tangerine-pad",
+      "pattern": "researched:jupiter-8-songs/jp8-tangerine-pad"
+    },
+    {
+      "sound": "jupiter-8/jp8-gospel-organ",
+      "pattern": "researched:jupiter-8-songs/jp8-gospel-organ"
     }
   ],
   "notDefault": [

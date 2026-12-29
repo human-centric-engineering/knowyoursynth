@@ -8,6 +8,8 @@ import { getSynthDef } from '@/lib/app/synths/defs';
 import { wave } from '@/scripts/app/sounds/lane-kit';
 import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
 import {
+  beatLine,
+  beatRiff,
   buildRiffSong,
   riffLine,
   slidesMarked,
@@ -100,5 +102,92 @@ describe('riffLine', () => {
       [2, 36, 0.28, 0.8],
       [2.25, 38, 0.1375, 0.8],
     ]);
+  });
+});
+
+describe('chords by the beat', () => {
+  const jupiter = getSynthDef('jupiter-8')!;
+  const riff = (...lines: string[]) => ({
+    ...soundOf('tb-lost-control'),
+    steps: [{ title: 'Init', module: 'osc' as const, why: '', set: {}, listen: '' }],
+    id: 'test',
+    phrase: { bpm: 100, loop: true, steps: beatRiff(...lines) },
+  });
+  const spec = (part: Partial<RiffSong>): RiffSong => ({
+    sound: 'test',
+    name: 'Test',
+    role: 'chord_changes',
+    genre: 'Test',
+    chain: [0, 1],
+    notes: 'A test.',
+    ...part,
+  });
+  const partB = (sound: ReturnType<typeof riff>, part: Partial<RiffSong>) =>
+    buildRiffSong(jupiter, sound, spec(part)).parts[1].steps.flatMap((s, i) =>
+      s.notes.map((n) => [i / 4, n.note, Math.round((n.gate / 4) * 100) / 100])
+    );
+
+  it('reads chords, rests and a length of its own', () => {
+    expect(beatLine('C4+E4*1.5 -*0.5 | G4*2~0.3')).toEqual([
+      { at: 0, beats: 1.5, notes: [60, 64] },
+      { at: 2, beats: 2, notes: [67], held: 0.3 },
+    ]);
+    expect(() => beatLine('C4')).toThrow('not a chord');
+  });
+
+  it('holds part B through where the riff is legato', () => {
+    expect(partB(riff('C4+E4*4'), { chords: ['F4+A4*2 G4*2'] })).toEqual([
+      [0, 65, 1.9],
+      [0, 69, 1.9],
+      [2, 67, 1.9],
+    ]);
+  });
+
+  it('lets part B ring over itself where the riff does', () => {
+    const bells = riff('C5*1~1.8 D5*1~1.8 E5*1~1.8 F5*1~1');
+    expect(partB(bells, { chords: ['G5*1 A5*1 B5*2'] })).toEqual([
+      [0, 79, 1.8],
+      [1, 81, 1.8],
+      [2, 83, 1.9],
+    ]);
+  });
+
+  it('keeps part B as short as a riff of stabs', () => {
+    const stabs = riff('C4*1~0.25 C4*1~0.25 C4*1~0.25 C4*1~0.25');
+    expect(partB(stabs, { chords: ['F4*2 G4*2'] })).toEqual([
+      [0, 65, 0.25],
+      [2, 67, 0.25],
+    ]);
+  });
+
+  it('lets a riff’s notes ring over the next, in either hand', () => {
+    const partA = (...lines: string[]) =>
+      buildRiffSong(jupiter, riff(...lines), spec({ chords: ['C4*4'] })).parts[0].steps.flatMap(
+        (s) => s.notes.map((n) => [n.note, Math.round((n.gate / 4) * 10) / 10, !!s.slide])
+      );
+    expect(partA('C5*2~2.8 E5*2~2')).toEqual([
+      [72, 2.8, false],
+      [76, 2, false],
+    ]);
+    expect(partA('C3*4~3', '-*1 E4+G4*3~3')).toEqual([
+      [48, 3, false],
+      [64, 3, false],
+      [67, 3, false],
+    ]);
+  });
+
+  it('plays the riff’s rhythm on other chords', () => {
+    const stabs = riff('C4+E4*1.5~0.25 C4+E4*2.5~2.4');
+    expect(partB(stabs, { rhythm: 'F4+A4*1 G4+B4*3' })).toEqual([
+      [0, 65, 0.25],
+      [0, 69, 0.25],
+      [1.5, 67, 2.4],
+      [1.5, 71, 2.4],
+    ]);
+  });
+
+  it('refuses a part B that is longer or shorter than the riff', () => {
+    for (const part of [{ chords: ['F4*3'] }, { rhythm: 'F4*5' }])
+      expect(() => partB(riff('C4*4'), part)).toThrow('beats in a part of 4');
   });
 });

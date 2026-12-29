@@ -30,6 +30,7 @@ const Defaults = z.looseObject({
 const TASKS: Record<string, { task: string; at: string }> = {
   'tb-303': { task: 't-486', at: '2026-12-28' },
   'td-3': { task: 't-486', at: '2026-12-28' },
+  'jupiter-8': { task: 't-487', at: '2026-12-28' },
 };
 const RULING =
   'no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02)';

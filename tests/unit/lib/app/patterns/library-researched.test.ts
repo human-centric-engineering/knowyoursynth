@@ -9,6 +9,7 @@
  * a pattern goes behind the riff and never in front, a second run writes nothing, an empty batch writes nothing, and an
  * admin's pattern (edited, or made a default) is left alone.
  */
+import { importPhrase } from '@/lib/app/sequencer/import';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -515,13 +516,13 @@ describe('the research batches', () => {
    * sounds are credited to a genre that sounds on other synths share, so an artist roster cannot hold them: each is
    * checked below, pattern by sound, instead.
    */
-  const composed = ['t-301', 't-304', 't-312', 't-486'];
+  const composed = ['t-301', 't-304', 't-312', 't-486', 't-487'];
   /**
    * The composed batches whose songs need no lanes (`f-livelier-patterns` t-304): new songs for sounds already in the
    * library, which chain two parts and move a control only where the song is better for it. The TB-303's (t-486) are the
    * same.
    */
-  const lanesOptional = ['t-304', 't-486'];
+  const lanesOptional = ['t-304', 't-486', 't-487'];
 
   it('has a roster for every researched batch, so none goes unchecked below', () => {
     expect(
@@ -647,14 +648,24 @@ describe('the research batches', () => {
     }
   });
 
+  /** How a sound's panel shares out its voices; undefined on a synth with one. */
+  const polyOf = (s: string) => {
+    const def = SYNTH_DEFS.find((d) => d.id === s.split('/')[0])!;
+    const values = Object.assign({}, def.init, ...sounds.get(s)!.steps.map((st) => st.set ?? {}));
+    return def.toEngine(values, { wheel: 0, patched: {} }).poly;
+  };
+
   it('gives a mono line to every sound whose own riff plays no chords', () => {
     for (const p of patterns)
       for (const s of p.sounds) {
         const riff = sounds.get(s)!.phrase;
         const starts = new Map<number, number>();
         for (const [beat] of riff.steps) starts.set(beat, (starts.get(beat) ?? 0) + 1);
-        if (Math.max(...starts.values()) === 1)
-          expect(mostSounding(p.pattern), `${p.key} on ${s}`).toBe(1);
+        if (Math.max(...starts.values()) > 1) continue;
+        // With a voice to spare, notes struck one by one may ring over each other (bells): as many as the riff's own do.
+        const poly = polyOf(s);
+        const most = poly && !poly.mono ? mostSounding(importPhrase(riff)) : 1;
+        expect(mostSounding(p.pattern), `${p.key} on ${s}`).toBeLessThanOrEqual(most);
       }
   });
 
@@ -663,14 +674,7 @@ describe('the research batches', () => {
     // A mono synth is left out: its own patterns may use chords its oscillators can stack.
     for (const p of patterns)
       for (const s of p.sounds) {
-        const [synth] = s.split('/');
-        const def = SYNTH_DEFS.find((d) => d.id === synth)!;
-        const values = Object.assign(
-          {},
-          def.init,
-          ...sounds.get(s)!.steps.map((st) => st.set ?? {})
-        );
-        const poly = def.toEngine(values, { wheel: 0, patched: {} }).poly;
+        const poly = polyOf(s);
         if (poly && !poly.mono)
           expect(mostSounding(p.pattern), `${p.key} on ${s}`).toBeLessThanOrEqual(poly.voices);
       }

@@ -1096,7 +1096,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["jupiter-8/jp8-vangelis-brass", "deckards-dream/dd-dream-brass"],
+      "sounds": ["deckards-dream/dd-dream-brass"],
       "research": {
         "work": "Vangelis, “End Titles”, Blade Runner, 1982 (released 1994)",
         "part": "The held chords under the first eight bars of the theme: C minor for four bars, B♭ for two, D minor over A for two: the same part an octave down.",
@@ -1115,6 +1115,390 @@
           }
         ],
         "notes": "This copy is moved an octave down from researched:vangelis/blade-runner-end-titles-chords, whose notes give the research. _In the style of_: the notes come from fan transcriptions, which the method counts as starting points, not sources. Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
+        "listenedAt": null
+      }
+    },
+    {
+      "key": "researched:vangelis/blade-runner-end-titles-theme-and-chords",
+      "name": "Blade Runner: End Titles theme over the chords",
+      "role": "chord_changes",
+      "tempo": null,
+      "inspiredBy": {
+        "kind": "work",
+        "songId": "vangelis-blade-runner",
+        "part": 0
+      },
+      "fidelity": "in_the_style_of",
+      "sources": [],
+      "pattern": {
+        "version": 1,
+        "bpm": 110,
+        "stepSize": "1/8",
+        "loop": true,
+        "direction": "forward",
+        "swing": 50,
+        "transpose": 0,
+        "root": 0,
+        "scale": "chromatic",
+        "parts": [
+          {
+            "steps": [
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 48,
+                    "gate": 32
+                  },
+                  {
+                    "note": 51,
+                    "gate": 32
+                  },
+                  {
+                    "note": 55,
+                    "gate": 32
+                  },
+                  {
+                    "note": 72,
+                    "gate": 8.0
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 70,
+                    "gate": 4.0
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 68,
+                    "gate": 4.0
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 67,
+                    "gate": 16.0
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 46,
+                    "gate": 16
+                  },
+                  {
+                    "note": 50,
+                    "gate": 16
+                  },
+                  {
+                    "note": 53,
+                    "gate": 16
+                  },
+                  {
+                    "note": 70,
+                    "gate": 8.0
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 69,
+                    "gate": 4.0
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 67,
+                    "gate": 4.0
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 45,
+                    "gate": 16
+                  },
+                  {
+                    "note": 50,
+                    "gate": 16
+                  },
+                  {
+                    "note": 53,
+                    "gate": 16
+                  },
+                  {
+                    "note": 65,
+                    "gate": 16.0
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              }
+            ]
+          }
+        ],
+        "chain": [0]
+      },
+      "sounds": ["jupiter-8/jp8-vangelis-brass"],
+      "research": {
+        "work": "Vangelis, “End Titles”, Blade Runner, 1982 (released 1994)",
+        "part": "The first eight bars of the theme, over the held chords an octave down: C minor, B♭, D minor over A.",
+        "originalKey": "C minor",
+        "originalBpm": 110,
+        "leads": [
+          {
+            "citation": "Vangelis — “Blade Runner”, fan transcription by Leonard on Songsterr (revision 24453, 2009-02-04)",
+            "url": "https://www.songsterr.com/a/wsa/vangelis-blade-runner-tab-s21557",
+            "checkedAt": "2026-11-01"
+          },
+          {
+            "citation": "“VANGELIS.Blade runner.MID”, fan-made MIDI file on BitMIDI, uploader unknown",
+            "url": "https://bitmidi.com/vangelis-blade-runner-mid",
+            "checkedAt": "2026-11-01"
+          }
+        ],
+        "notes": "The notes of researched:vangelis/blade-runner-end-titles-theme and researched:vangelis/blade-runner-end-titles-chords-low, which are the same eight bars of the transcription, together (t-487). _In the style of_: the notes come from fan transcriptions, which the method counts as starting points, not sources. Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
         "listenedAt": null
       }
     },

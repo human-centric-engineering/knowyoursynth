@@ -94,40 +94,52 @@
           "try": "Switch to −24 dB/OCT",
           "hear": "Rounder and darker, more like a French horn."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-prayer-arp",
       "name": "Glassy Arpeggio",
-      "ref": "A held chord broken into soft, glassy notes climbing two octaves, as in Duran Duran’s “Save a Prayer”",
+      "ref": "The soft, glassy sequence and the held line over it that open Duran Duran’s “Save a Prayer”",
       "artist": "Duran Duran",
       "tags": ["seq", "new wave", "80s"],
       "level": 1,
-      "blurb": "A held chord turned into a soft, ringing arpeggio climbing two octaves.",
-      "how": "The arpeggio plays the held chord one note at a time, upwards over two octaves. Each note is a soft pluck: the filter rests low with a little resonance and ENV-1 opens it briefly, while ENV-2 lets each note ring on into the next. VCO-2 an octave up on a pulse wave adds the glassy top.",
+      "blurb": "Soft, ringing plucks that run in even notes, with a line held above them.",
+      "how": "A sequence plays a broken chord in even notes, and a slow line is held over it on the same sound. The Jupiter-8’s eight voices let both ring at once. Each note is a soft pluck: the filter rests low with a little resonance and ENV-1 opens it briefly, while ENV-2 lets each note ring on into the next. VCO-2 an octave up on a pulse wave adds the glassy top.",
       "phrase": {
-        "bpm": 100,
+        "bpm": 113,
         "loop": true,
         "steps": [
-          [0, 57, 3.9],
-          [0, 60, 3.9],
-          [0, 64, 3.9],
-          [4, 53, 3.9],
-          [4, 57, 3.9],
-          [4, 60, 3.9]
+          [0, 62, 0.5],
+          [0, 81, 3.8],
+          [0.5, 65, 0.5],
+          [1, 69, 0.5],
+          [1.5, 72, 0.5],
+          [2, 74, 0.5],
+          [2.5, 72, 0.5],
+          [3, 69, 0.5],
+          [3.5, 65, 0.5],
+          [4, 60, 0.5],
+          [4, 79, 3.8],
+          [4.5, 64, 0.5],
+          [5, 67, 0.5],
+          [5.5, 72, 0.5],
+          [6, 76, 0.5],
+          [6.5, 72, 0.5],
+          [7, 67, 0.5],
+          [7.5, 64, 0.5]
         ]
       },
       "steps": [
-        {
-          "title": "Start the arpeggio",
-          "module": "mode",
-          "why": "The arpeggio turns a held chord into a run of single notes.\n- Arpeggio mode UP: the notes play from the bottom up. Press it again to stop.\n- Arpeggio range 2 octaves: after the first octave the pattern repeats an octave higher.\n- Arpeggio rate 6.5 · 7.01 Hz: a steady sixteenth-note pulse at about 105 BPM.\n- Listen for: a bright saw arpeggio. The next steps soften it into a pluck.",
-          "set": {
-            "arp.mode": "up",
-            "arp.range": 2,
-            "arp.rate": 6.5
-          }
-        },
         {
           "title": "A glassy top octave",
           "module": "osc",
@@ -158,32 +170,47 @@
         {
           "title": "Let the notes ring",
           "module": "amp",
-          "why": "ENV-2 sets how each note fades. A short decay to a low sustain with a longer release lets notes overlap into a shimmer.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 6 · 700 ms: notes keep ringing after the next one starts.\n- ENV-2 sustain 3 · 30 %\n- ENV-2 release 6 · 700 ms: each note falls away to a quiet tail.\n- Listen for: the arpeggio blurring softly into itself. Shorten R to 3 for a dry, clipped run.",
+          "why": "ENV-2 sets how each note fades. The decay falls to half level, so a pluck fades and a held note stays, and a longer release lets the notes overlap into a shimmer.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 6 · 700 ms: notes keep ringing after the next one starts.\n- ENV-2 sustain 5 · 50 %\n- ENV-2 release 6 · 700 ms: each note falls away to a quiet tail.\n- Listen for: the run blurring softly into itself. Shorten R to 3 for a dry, clipped run.",
           "set": {
             "env2.attack": 0,
             "env2.decay": 6,
-            "env2.sustain": 3,
+            "env2.sustain": 5,
             "env2.release": 6
           }
         }
       ],
       "context": {
-        "arp.rate": "In this sound: the speed of the run. 6.5 is about 105 BPM in sixteenths.",
+        "env2.sustain": "In this sound: how much of the held line stays. The quick notes are over before it matters.",
         "env2.release": "In this sound: how much the notes overlap. Longer gives a wash, shorter a dry run.",
         "vcf.res": "In this sound: the ring on each pluck."
       },
       "tweaks": [
         {
-          "id": "arp.range",
-          "try": "Press 1, then 4",
-          "hear": "A tight figure at 1, a sweeping run across four octaves at 4."
+          "id": "env2.release",
+          "try": "Lower to 2, then raise to 8",
+          "hear": "A dry run of separate notes at 2, a wash that blurs the chord at 8."
         },
         {
-          "id": "arp.mode",
-          "try": "Press RANDOM",
-          "hear": "The same notes in a new order every time round."
+          "id": "vcf.res",
+          "try": "Raise to 6",
+          "hear": "Every pluck gets a small whistle, more ice than glass."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.367,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "jp8-strings",
@@ -269,7 +296,17 @@
           "try": "Raise to 6",
           "hear": "The chord thins out into a high, glassy string pad."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "jp8-sync-lead",
@@ -345,7 +382,18 @@
           "try": "Press UNISON",
           "hear": "All eight voices on the one note: much bigger and wider."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-unison-bass",
@@ -504,7 +552,18 @@
           "try": "Raise to 8",
           "hear": "The bell turns into a harsh, clanging gong."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.539,
+          "feedback": 0.34,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "jp8-pop-stab",
@@ -670,7 +729,22 @@
           "try": "Lower to 2",
           "hear": "The body comes back and the pad gets warmer."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.665,
+          "feedback": 0.35,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "jp8-reverse-swell",
@@ -679,18 +753,24 @@
       "artist": "Classic technique",
       "tags": ["pad", "ambient", "80s"],
       "level": 2,
-      "blurb": "Chords that start bright, close as they are held and open again as you let go.",
-      "how": "ENV-1’s POLARITY switch turns the envelope upside down, so instead of opening the filter it closes it. With slow envelope times the chord starts bright, darkens as ENV-1 rises, and brightens again during the release.",
+      "blurb": "Chords that start bright, close as they are held and open again in the gaps, with two high notes answering.",
+      "how": "ENV-1’s POLARITY switch turns the envelope upside down, so instead of opening the filter it closes it. With slow envelope times the chord starts bright, darkens as ENV-1 rises, and brightens again during the release. So the chords here are let go early: the gap after each is where it opens.",
       "phrase": {
         "bpm": 70,
         "loop": true,
         "steps": [
-          [0, 57, 3.6],
-          [0, 60, 3.6],
-          [0, 64, 3.6],
-          [4, 55, 3.6],
-          [4, 59, 3.6],
-          [4, 62, 3.6]
+          [0, 45, 2.5, 0.8],
+          [0, 52, 2.5, 0.8],
+          [0, 60, 2.5, 0.8],
+          [0, 64, 2.5, 0.8],
+          [3, 71, 0.4, 0.8],
+          [3.5, 72, 0.4, 0.8],
+          [4, 43, 2.5, 0.8],
+          [4, 50, 2.5, 0.8],
+          [4, 59, 2.5, 0.8],
+          [4, 62, 2.5, 0.8],
+          [7, 69, 0.4, 0.8],
+          [7.5, 67, 0.4, 0.8]
         ]
       },
       "steps": [
@@ -745,7 +825,17 @@
           "try": "Set to 4",
           "hear": "The chord ducks dark almost at once."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "jp8-wind",
@@ -883,7 +973,18 @@
           "try": "Raise to 9",
           "hear": "Each step rings like a struck tube."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.42,
+          "mix": 0.23
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "jp8-pluck-keys",
@@ -970,7 +1071,18 @@
           "try": "Raise to 8",
           "hear": "A sharper, brighter pluck."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "jp8-warble-organ",
@@ -1116,7 +1228,18 @@
           "try": "Set to 6",
           "hear": "Slow, swooping slides between notes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "jp8-tremolo-keys",
@@ -1189,7 +1312,13 @@
           "try": "Move between 5 and 7",
           "hear": "From a slow sway to a fast shimmer."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-pwm-bass",
@@ -1295,11 +1424,11 @@
         {
           "title": "Random over three octaves",
           "module": "mode",
-          "why": "RANDOM picks a held note at random on each step.\n- Arpeggio mode RANDOM\n- Arpeggio range 3 octaves\n- Arpeggio rate 7 · 8.14 Hz\n- Listen for: a scattered, changing pattern.",
+          "why": "RANDOM picks a held note at random on each step.\n- Arpeggio mode RANDOM\n- Arpeggio range 3 octaves\n- Arpeggio rate 6.65 · 7.33 Hz\n- Listen for: a scattered, changing pattern.",
           "set": {
             "arp.mode": "random",
             "arp.range": 3,
-            "arp.rate": 7
+            "arp.rate": 6.65
           }
         },
         {
@@ -1346,7 +1475,18 @@
           "try": "Raise to 9",
           "hear": "A fast, glittering spray of notes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.378,
+          "feedback": 0.4,
+          "mix": 0.21
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "jp8-sweep-pad",
@@ -1415,7 +1555,17 @@
           "try": "Switch to −12 dB/OCT",
           "hear": "Brighter and buzzier throughout the sweep."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "jp8-clang",
@@ -1488,7 +1638,18 @@
           "try": "Lower to 4",
           "hear": "A short, dry clank."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "jp8-brass-swell",
@@ -1497,18 +1658,28 @@
       "artist": "Classic technique",
       "tags": ["brass", "soundtrack", "80s"],
       "level": 2,
-      "blurb": "A brass section that swells up slowly and opens out on held chords.",
-      "how": "Like a brass stab, but with a slow ENV-1 attack: the filter opens over most of a second as each chord is held, the way a brass section swells. Delayed vibrato from the LFO adds life to long chords.",
+      "blurb": "A brass section that builds each chord from the bottom, one swell on top of another.",
+      "how": "Like a brass stab, but with a slow ENV-1 attack: the filter opens over most of a second as each chord is held, the way a brass section swells. Every voice has an ENV-1 of its own, so players who come in a beat apart swell a beat apart. Delayed vibrato from the LFO adds life to long chords.",
       "phrase": {
         "bpm": 72,
         "loop": true,
         "steps": [
-          [0, 55, 3.6],
-          [0, 59, 3.6],
-          [0, 62, 3.6],
-          [4, 57, 3.6],
-          [4, 60, 3.6],
-          [4, 64, 3.6]
+          [0, 43, 3.9, 0.8],
+          [0, 50, 3.9, 0.8],
+          [1, 59, 2.9, 0.8],
+          [2, 62, 1.9, 0.8],
+          [4, 40, 3.9, 0.8],
+          [4, 47, 3.9, 0.8],
+          [5, 55, 2.9, 0.8],
+          [6, 64, 1.9, 0.8],
+          [8, 48, 3.9, 0.8],
+          [8, 55, 3.9, 0.8],
+          [9, 64, 2.9, 0.8],
+          [10, 67, 1.9, 0.8],
+          [12, 50, 3.9, 0.8],
+          [12, 57, 3.9, 0.8],
+          [13, 66, 2.9, 0.8],
+          [14, 69, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -1565,7 +1736,13 @@
           "try": "Raise to 4",
           "hear": "A more nasal, buzzy brass."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "jp8-axel-lead",
@@ -1665,35 +1842,47 @@
       "artist": "Ultravox",
       "tags": ["strings", "new romantic", "synth-pop", "80s"],
       "level": 2,
-      "blurb": "Slow, sad, swelling synth strings over a slow piano-like pulse.",
-      "how": "New-romantic ballads put slow, swelling string pads under the song. Two saws slightly detuned, a slow attack and release, the high-pass thinning the bottom so the pad sits above the bass.",
+      "blurb": "Slow, sad synth strings, with a tune that sighs downwards over the chords.",
+      "how": "New-romantic ballads put slow, swelling string pads under the song. A saw beside a pulse whose width never stops moving, a slow attack and release, the high-pass thinning the bottom so the pad sits above the bass.",
       "phrase": {
         "bpm": 66,
         "loop": true,
         "steps": [
-          [0, 65, 3.9],
-          [0, 68, 3.9],
-          [0, 72, 3.9],
-          [4, 51, 3.9],
-          [4, 65, 3.9],
-          [4, 68, 3.9],
-          [4, 72, 3.9],
-          [8, 61, 3.9],
-          [8, 65, 3.9],
-          [8, 68, 3.9],
-          [12, 60, 3.9],
-          [12, 64, 3.9],
-          [12, 67, 3.9]
+          [0, 53, 3.9, 0.8],
+          [0, 60, 3.9, 0.8],
+          [0, 68, 3.9, 0.8],
+          [0, 72, 2.9, 0.8],
+          [3, 75, 0.9, 0.8],
+          [4, 51, 3.9, 0.8],
+          [4, 60, 3.9, 0.8],
+          [4, 68, 3.9, 0.8],
+          [4, 72, 1.9, 0.8],
+          [6, 70, 0.9, 0.8],
+          [7, 67, 0.9, 0.8],
+          [8, 49, 3.9, 0.8],
+          [8, 56, 3.9, 0.8],
+          [8, 65, 3.9, 0.8],
+          [8, 68, 2.9, 0.8],
+          [11, 70, 0.9, 0.8],
+          [12, 48, 3.9, 0.8],
+          [12, 55, 3.9, 0.8],
+          [12, 64, 3.9, 0.8],
+          [12, 67, 1.9, 0.8],
+          [14, 72, 1.9, 0.8]
         ]
       },
       "steps": [
         {
-          "title": "Detuned saws",
+          "title": "A saw and a moving pulse",
           "module": "osc",
-          "why": "Two saws at the same octave, VCO-2 nudged a little sharp so they beat slowly against each other.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1.2 · +12 cents: about 12 cents sharp: a slow, string-like shimmer\n- Source mix 5 · both\n- Listen for: a thick, slowly beating saw.",
+          "why": "A saw and a pulse at the same octave, VCO-2 nudged a little sharp so they beat slowly, and the LFO moving the pulse’s width.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform pulse\n- Pulse width source LFO\n- Pulse width 5 · 50 %\n- LFO waveform sine\n- LFO rate 3.8 · 0.63 Hz\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1.2 · +12 cents: about 12 cents sharp: a slow, string-like shimmer\n- Source mix 5 · both\n- Listen for: a thick, slowly beating tone that keeps moving on a held note.",
           "set": {
             "vco1.wave": "saw",
-            "vco2.wave": "saw",
+            "vco2.wave": "pulse",
+            "pwm.mode": "lfo",
+            "pwm.amount": 5,
+            "lfo.wave": "sine",
+            "lfo.rate": 3.8,
             "vco2.range": 12,
             "vco2.fine": 1.2,
             "mix.balance": 5
@@ -1736,7 +1925,17 @@
           "try": "Drop to 2",
           "hear": "The strings speak quicker, more like a stab."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "jp8-blinding-synth",
@@ -1817,7 +2016,17 @@
           "try": "Switch to SOLO",
           "hear": "One voice: thinner and more like a single synth."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-tron-arp",
@@ -1898,7 +2107,22 @@
           "try": "Set to 4 octaves",
           "hear": "The arpeggio climbs higher and the line gets longer."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.336,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-vice-pad",
@@ -1983,7 +2207,17 @@
           "try": "Raise to 1.5",
           "hear": "A seasick, warped-tape wobble."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.45
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "jp8-kitaro-desert-pad",
@@ -2056,7 +2290,22 @@
           "try": "Raise to 7",
           "hear": "Brighter, like sunlight on the sand."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.3,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "jp8-jarre-gallop-seq",
@@ -2089,11 +2338,11 @@
         {
           "title": "Up and down",
           "module": "mode",
-          "why": "The arpeggio U&D over two octaves at sixteenths.\n- Arpeggio mode U&D\n- Arpeggio range 2 octaves\n- Arpeggio rate 7.1 · 8.39 Hz\n- Listen for: chords bouncing up and down.",
+          "why": "The arpeggio U&D over two octaves at sixteenths.\n- Arpeggio mode U&D\n- Arpeggio range 2 octaves\n- Arpeggio rate 7.02 · 8.19 Hz\n- Listen for: chords bouncing up and down.",
           "set": {
             "arp.mode": "updown",
             "arp.range": 2,
-            "arp.rate": 7.1
+            "arp.rate": 7.02
           }
         },
         {
@@ -2132,7 +2381,22 @@
           "try": "Raise to 8",
           "hear": "A wetter, more liquid gallop."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.332,
+          "feedback": 0.42,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.25
+        }
+      }
     },
     {
       "id": "jp8-house-stab",
@@ -2233,7 +2497,18 @@
           "try": "Raise to 8",
           "hear": "A brighter, organ-like stab."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-xmod-crystal",
@@ -2307,7 +2582,18 @@
           "try": "Set to 24",
           "hear": "An octave up: a purer, organ-like ring."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.555,
+          "feedback": 0.34,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "jp8-sync-scream",
@@ -2386,7 +2672,18 @@
           "try": "Raise to 7",
           "hear": "A wilder, longer tear."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.323,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-glass-arp",
@@ -2460,7 +2757,22 @@
           "try": "Switch to RANDOM",
           "hear": "Notes fall at random, like rain on glass."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "jp8-trance-unison",
@@ -2537,7 +2849,18 @@
           "try": "Drop to 0",
           "hear": "Tighter and more focused, less super-saw."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.291,
+          "feedback": 0.42,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.27
+        }
+      }
     },
     {
       "id": "jp8-hpf-choir",
@@ -2619,7 +2942,17 @@
           "try": "Raise to 8",
           "hear": "A more nasal, “ee” vowel."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.5
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "jp8-lofi-keys",
@@ -2628,31 +2961,78 @@
       "artist": "Lo-fi hip hop",
       "tags": ["keys", "lo-fi", "hip hop", "chill-out"],
       "level": 1,
-      "blurb": "Warm, soft, slightly wobbly jazz chords for a lo-fi beat.",
-      "how": "Lo-fi beats loop soft, jazzy seventh chords that wobble like a worn tape. A soft triangle and square, a low filter and a slow pitch wobble.",
+      "blurb": "Warm, wobbly jazz chords that lean across a lo-fi beat, with a few loose notes between them.",
+      "how": "Lo-fi beats loop soft, jazzy seventh chords that wobble like a worn tape. A soft triangle and square, a low filter and a slow pitch wobble. The chords land off the beat as often as on it, which leaves room for the drums.",
       "phrase": {
         "bpm": 78,
         "loop": true,
         "steps": [
-          [0, 50, 3.9],
-          [0, 53, 3.9],
-          [0, 57, 3.9],
-          [0, 60, 3.9],
-          [0, 64, 3.9],
-          [4, 55, 3.9],
-          [4, 59, 3.9],
-          [4, 62, 3.9],
-          [4, 65, 3.9],
-          [4, 69, 3.9],
-          [8, 48, 3.9],
-          [8, 52, 3.9],
-          [8, 55, 3.9],
-          [8, 59, 3.9],
-          [8, 62, 3.9],
-          [12, 57, 3.9],
-          [12, 61, 3.9],
-          [12, 64, 3.9],
-          [12, 67, 3.9]
+          [0, 50, 1.3, 0.8],
+          [0, 53, 1.3, 0.8],
+          [0, 57, 1.3, 0.8],
+          [0, 60, 1.3, 0.8],
+          [0, 64, 1.3, 0.8],
+          [1.5, 50, 0.4, 0.8],
+          [1.5, 53, 0.4, 0.8],
+          [1.5, 57, 0.4, 0.8],
+          [1.5, 60, 0.4, 0.8],
+          [1.5, 64, 0.4, 0.8],
+          [2.5, 50, 1.2, 0.8],
+          [2.5, 53, 1.2, 0.8],
+          [2.5, 57, 1.2, 0.8],
+          [2.5, 60, 1.2, 0.8],
+          [2.5, 64, 1.2, 0.8],
+          [3.25, 67, 0.15, 0.8],
+          [3.5, 69, 0.15, 0.8],
+          [3.75, 72, 0.15, 0.8],
+          [4, 55, 1.3, 0.8],
+          [4, 59, 1.3, 0.8],
+          [4, 62, 1.3, 0.8],
+          [4, 65, 1.3, 0.8],
+          [4, 69, 1.3, 0.8],
+          [5.5, 55, 0.4, 0.8],
+          [5.5, 59, 0.4, 0.8],
+          [5.5, 62, 0.4, 0.8],
+          [5.5, 65, 0.4, 0.8],
+          [5.5, 69, 0.4, 0.8],
+          [6.5, 55, 1.2, 0.8],
+          [6.5, 59, 1.2, 0.8],
+          [6.5, 62, 1.2, 0.8],
+          [6.5, 65, 1.2, 0.8],
+          [6.5, 69, 1.2, 0.8],
+          [7.25, 74, 0.15, 0.8],
+          [7.5, 71, 0.15, 0.8],
+          [7.75, 67, 0.15, 0.8],
+          [8, 48, 1.3, 0.8],
+          [8, 52, 1.3, 0.8],
+          [8, 55, 1.3, 0.8],
+          [8, 59, 1.3, 0.8],
+          [8, 62, 1.3, 0.8],
+          [9.5, 48, 0.4, 0.8],
+          [9.5, 52, 0.4, 0.8],
+          [9.5, 55, 0.4, 0.8],
+          [9.5, 59, 0.4, 0.8],
+          [9.5, 62, 0.4, 0.8],
+          [10.5, 48, 1.2, 0.8],
+          [10.5, 52, 1.2, 0.8],
+          [10.5, 55, 1.2, 0.8],
+          [10.5, 59, 1.2, 0.8],
+          [10.5, 62, 1.2, 0.8],
+          [11.25, 64, 0.15, 0.8],
+          [11.5, 67, 0.15, 0.8],
+          [11.75, 71, 0.15, 0.8],
+          [12, 57, 1.3, 0.8],
+          [12, 61, 1.3, 0.8],
+          [12, 64, 1.3, 0.8],
+          [12, 67, 1.3, 0.8],
+          [13.5, 57, 0.4, 0.8],
+          [13.5, 61, 0.4, 0.8],
+          [13.5, 64, 0.4, 0.8],
+          [13.5, 67, 0.4, 0.8],
+          [14.5, 57, 1.2, 0.8],
+          [14.5, 61, 1.2, 0.8],
+          [14.5, 64, 1.2, 0.8],
+          [14.5, 67, 1.2, 0.8]
         ]
       },
       "steps": [
@@ -2705,7 +3085,17 @@
           "try": "Raise to 1.2",
           "hear": "A badly warped tape."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-eno-shimmer",
@@ -2775,7 +3165,22 @@
           "try": "Drop to 5",
           "hear": "The tones stop overlapping and become a melody."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.895,
+          "feedback": 0.35,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "jp8-pwm-strings-lush",
@@ -2784,24 +3189,38 @@
       "artist": "80s ballads",
       "tags": ["strings", "pop", "ballad", "80s"],
       "level": 2,
-      "blurb": "Lush, moving strings from a pulse wave whose width sweeps.",
+      "blurb": "Lush strings in three parts, each with a line of its own, from a pulse wave whose width sweeps.",
       "how": "Pulse-width modulation makes a single oscillator sound like a section. The LFO sweeps VCO-1’s width while VCO-2 adds a detuned saw.",
       "phrase": {
         "bpm": 72,
         "loop": true,
         "steps": [
-          [0, 48, 3.9],
-          [0, 52, 3.9],
-          [0, 55, 3.9],
-          [4, 57, 3.9],
-          [4, 60, 3.9],
-          [4, 64, 3.9],
-          [8, 53, 3.9],
-          [8, 57, 3.9],
-          [8, 60, 3.9],
-          [12, 55, 3.9],
-          [12, 59, 3.9],
-          [12, 62, 3.9]
+          [0, 48, 3.9, 0.8],
+          [0, 55, 3.9, 0.8],
+          [0, 64, 1.9, 0.8],
+          [0, 67, 2.9, 0.8],
+          [2, 62, 0.9, 0.8],
+          [3, 64, 0.9, 0.8],
+          [3, 72, 0.9, 0.8],
+          [4, 45, 3.9, 0.8],
+          [4, 52, 3.9, 0.8],
+          [4, 60, 1.9, 0.8],
+          [4, 71, 2.9, 0.8],
+          [6, 59, 0.9, 0.8],
+          [7, 60, 0.9, 0.8],
+          [7, 69, 0.9, 0.8],
+          [8, 41, 3.9, 0.8],
+          [8, 48, 3.9, 0.8],
+          [8, 57, 1.9, 0.8],
+          [8, 72, 1.9, 0.8],
+          [10, 55, 0.9, 0.8],
+          [10, 69, 1.9, 0.8],
+          [11, 57, 0.9, 0.8],
+          [12, 43, 3.9, 0.8],
+          [12, 50, 3.9, 0.8],
+          [12, 59, 3.9, 0.8],
+          [12, 67, 1.9, 0.8],
+          [14, 65, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -2856,7 +3275,17 @@
           "try": "Raise to 6",
           "hear": "A faster, more shimmery ensemble."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "jp8-brass-fanfare",
@@ -2952,7 +3381,17 @@
           "try": "Raise to 4",
           "hear": "Slow, swelling horns."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-random-computer",
@@ -3017,7 +3456,18 @@
           "try": "Drop to 4",
           "hear": "A slower, more thoughtful computer."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.42,
+          "mix": 0.23
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "jp8-ocean",
@@ -3164,7 +3614,18 @@
           "try": "Raise to 6",
           "hear": "Slow, swooping glides."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "jp8-synthpop-arp-updown",
@@ -3241,7 +3702,22 @@
           "try": "Set to 1 octave",
           "hear": "A tighter, busier twinkle."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.211,
+          "feedback": 0.28,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "jp8-env-polarity-swell",
@@ -3250,21 +3726,38 @@
       "artist": "Film scoring",
       "tags": ["pad", "ambient", "film", "80s"],
       "level": 3,
-      "blurb": "Chords that start bright and close down as they swell, like a tape played backwards.",
-      "how": "ENV-1 POLARITY inverts the envelope for every destination. With the filter opened by an inverted envelope, each chord starts bright and closes as the envelope rises, which sounds reversed.",
+      "blurb": "Chords that swell up out of nothing and stop dead, like a tape played backwards.",
+      "how": "ENV-1 POLARITY inverts the envelope for every destination. With the filter opened by an inverted envelope, each chord starts bright and closes as the envelope rises, and the level swells up and is cut off short, as a struck chord does when the tape runs backwards.",
       "phrase": {
         "bpm": 60,
         "loop": true,
         "steps": [
-          [0, 52, 7.9],
-          [0, 55, 7.9],
-          [0, 59, 7.9],
-          [0, 62, 7.9],
-          [0, 66, 7.9],
-          [8, 48, 7.9],
-          [8, 52, 7.9],
-          [8, 55, 7.9],
-          [8, 59, 7.9]
+          [0, 52, 2.9, 0.8],
+          [0, 55, 2.9, 0.8],
+          [0, 59, 2.9, 0.8],
+          [0, 62, 2.9, 0.8],
+          [0, 66, 2.9, 0.8],
+          [4, 48, 1.9, 0.8],
+          [4, 55, 1.9, 0.8],
+          [4, 59, 1.9, 0.8],
+          [4, 64, 1.9, 0.8],
+          [6, 50, 1.9, 0.8],
+          [6, 57, 1.9, 0.8],
+          [6, 60, 1.9, 0.8],
+          [6, 66, 1.9, 0.8],
+          [8, 52, 2.9, 0.8],
+          [8, 55, 2.9, 0.8],
+          [8, 59, 2.9, 0.8],
+          [8, 62, 2.9, 0.8],
+          [8, 66, 2.9, 0.8],
+          [11, 47, 0.9, 0.8],
+          [11, 55, 0.9, 0.8],
+          [11, 59, 0.9, 0.8],
+          [11, 62, 0.9, 0.8],
+          [12, 48, 3.4, 0.8],
+          [12, 55, 3.4, 0.8],
+          [12, 59, 3.4, 0.8],
+          [12, 64, 3.4, 0.8]
         ]
       },
       "steps": [
@@ -3297,14 +3790,14 @@
           }
         },
         {
-          "title": "Slow swell",
+          "title": "Up, and cut",
           "module": "amp",
-          "why": "A slow attack and a long release.\n- ENV-2 attack 5 · 160 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 9 · 90 %\n- ENV-2 release 6 · 700 ms\n- Listen for: reversed-sounding swells.",
+          "why": "A slow attack and almost no release: the reverse of a struck note. The room is all that is left after it.\n- ENV-2 attack 6.2 · 400 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 9 · 90 %\n- ENV-2 release 1 · 8 ms\n- Listen for: each chord rushing up to a sudden stop.",
           "set": {
-            "env2.attack": 5,
+            "env2.attack": 6.2,
             "env2.decay": 5,
             "env2.sustain": 9,
-            "env2.release": 6
+            "env2.release": 1
           }
         }
       ],
@@ -3317,25 +3810,41 @@
           "try": "Switch to Normal",
           "hear": "The chords brighten as they swell instead."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "jp8-lowfreq-wobble",
       "name": "Second LFO Wobble",
-      "ref": "One held tone wobbling in pitch, its second oscillator slowed into an LFO, for experimental electronics",
+      "ref": "Low fifths and a lost tune, wobbling in pitch from a second oscillator slowed into an LFO, for experimental electronics",
       "artist": "Experimental electronic",
       "tags": ["fx", "experimental", "electronic"],
       "level": 3,
-      "blurb": "A held tone wobbling in pitch from VCO-2 used as a slow modulator.",
-      "how": "LOW FREQ turns VCO-2 into a second LFO. Through CROSS MOD it wobbles VCO-1’s pitch at a rate set by VCO-2’s RANGE, separate from the main LFO.",
+      "blurb": "A seasick drone and a lost little tune, wobbling from VCO-2 while the main LFO jumps the filter about.",
+      "how": "LOW FREQ turns VCO-2 into a second LFO. Through CROSS MOD it wobbles VCO-1’s pitch at a rate set by VCO-2’s RANGE, which leaves the main LFO free for something else: here, random steps on the filter.",
       "phrase": {
         "bpm": 90,
         "loop": true,
         "steps": [
-          [0, 57, 3.9],
-          [0, 64, 3.9],
-          [4, 55, 3.9],
-          [4, 62, 3.9]
+          [0, 45, 7.9, 0.8],
+          [0, 52, 7.9, 0.8],
+          [2, 72, 1.4, 0.8],
+          [3.5, 71, 0.4, 0.8],
+          [5, 64, 2.9, 0.8],
+          [8, 43, 7.9, 0.8],
+          [8, 50, 7.9, 0.8],
+          [10, 70, 1.4, 0.8],
+          [11.5, 69, 0.4, 0.8],
+          [13, 62, 2.9, 0.8]
         ]
       },
       "steps": [
@@ -3353,13 +3862,16 @@
           }
         },
         {
-          "title": "Filter",
+          "title": "The other LFO",
           "module": "filter",
-          "why": "A middle cutoff and some resonance.\n- Filter cutoff 5 · 663 Hz\n- Resonance 4 · 40 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 4 · 150 ms\n- Listen for: a resonant, wobbling tone.",
+          "why": "A middle cutoff and some resonance, with the main LFO on RANDOM jumping the filter about twice a beat.\n- Filter cutoff 5 · 663 Hz\n- Resonance 4 · 40 %\n- Filter envelope depth 1 · 10 %\n- LFO waveform random\n- LFO rate 6.1 · 2.95 Hz\n- Filter LFO depth 3 · 30 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 4 · 150 ms\n- Listen for: a wobbling tone that changes its vowel in steps.",
           "set": {
             "vcf.cutoff": 5,
             "vcf.res": 4,
             "vcf.env": 1,
+            "lfo.wave": "random",
+            "lfo.rate": 6.1,
+            "vcf.lfo": 3,
             "vcf.kbd": 0,
             "env1.attack": 0,
             "env1.decay": 4,
@@ -3370,7 +3882,7 @@
         {
           "title": "Hold",
           "module": "amp",
-          "why": "Full sustain.\n- ENV-2 attack 0.5 · 2 ms\n- ENV-2 decay 4 · 150 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 4 · 150 ms\n- Listen for: a strange, wobbling chord.",
+          "why": "Full sustain.\n- ENV-2 attack 0.5 · 2 ms\n- ENV-2 decay 4 · 150 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 4 · 150 ms\n- Listen for: two LFOs at once: one smooth on the pitch, one jumping on the tone.",
           "set": {
             "env2.attack": 0.5,
             "env2.decay": 4,
@@ -3388,7 +3900,18 @@
           "try": "Raise to 6",
           "hear": "A wild, warbling siren."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.42,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "jp8-kf-pluck-harp",
@@ -3519,7 +4042,13 @@
           "try": "Switch off",
           "hear": "Every note rings as long, like a synth not a harp."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "jp8-depeche-pluck",
@@ -3599,7 +4128,18 @@
           "try": "Raise to 4",
           "hear": "More clang, nearer an anvil."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.378,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "jp8-tremolo-ep",
@@ -3608,28 +4148,51 @@
       "artist": "Soul",
       "tags": ["keys", "soul", "electric piano", "70s"],
       "level": 2,
-      "blurb": "A warm, bell-tinged electric piano with a gentle tremolo.",
+      "blurb": "A warm, bell-tinged electric piano with a gentle tremolo, bass in one hand and late chords in the other.",
       "how": "An electric-piano tone comes from a soft attack with a bell edge and a long decay. The VCA tremolo switch adds the amp tremolo of a stage piano.",
       "phrase": {
         "bpm": 76,
         "loop": true,
         "steps": [
-          [0, 51, 3.9],
-          [0, 55, 3.9],
-          [0, 58, 3.9],
-          [0, 62, 3.9],
-          [4, 48, 3.9],
-          [4, 51, 3.9],
-          [4, 55, 3.9],
-          [4, 58, 3.9],
-          [8, 53, 3.9],
-          [8, 56, 3.9],
-          [8, 60, 3.9],
-          [8, 63, 3.9],
-          [12, 58, 3.9],
-          [12, 62, 3.9],
-          [12, 65, 3.9],
-          [12, 68, 3.9]
+          [0, 39, 1.4, 0.8],
+          [0.5, 55, 0.4, 0.8],
+          [0.5, 58, 0.4, 0.8],
+          [0.5, 62, 0.4, 0.8],
+          [1.5, 51, 0.4, 0.8],
+          [1.5, 55, 2.2, 0.8],
+          [1.5, 58, 2.2, 0.8],
+          [1.5, 62, 2.2, 0.8],
+          [2, 46, 1.9, 0.8],
+          [4, 36, 1.4, 0.8],
+          [4.5, 55, 0.4, 0.8],
+          [4.5, 58, 0.4, 0.8],
+          [4.5, 63, 0.4, 0.8],
+          [5.5, 48, 0.4, 0.8],
+          [5.5, 55, 2.2, 0.8],
+          [5.5, 58, 2.2, 0.8],
+          [5.5, 63, 2.2, 0.8],
+          [6, 43, 1.9, 0.8],
+          [8, 41, 1.4, 0.8],
+          [8.5, 56, 0.4, 0.8],
+          [8.5, 60, 0.4, 0.8],
+          [8.5, 63, 0.4, 0.8],
+          [9.5, 53, 0.4, 0.8],
+          [9.5, 56, 2.2, 0.8],
+          [9.5, 60, 2.2, 0.8],
+          [9.5, 63, 2.2, 0.8],
+          [10, 48, 1.9, 0.8],
+          [12, 34, 1.4, 0.8],
+          [12.5, 56, 0.4, 0.8],
+          [12.5, 62, 0.4, 0.8],
+          [12.5, 65, 0.4, 0.8],
+          [13.5, 46, 0.4, 0.8],
+          [13.5, 56, 0.9, 0.8],
+          [13.5, 62, 0.9, 0.8],
+          [13.5, 65, 0.9, 0.8],
+          [14, 41, 1.9, 0.8],
+          [14.5, 62, 0.4, 0.8],
+          [15, 65, 0.4, 0.8],
+          [15.5, 67, 0.4, 0.8]
         ]
       },
       "steps": [
@@ -3682,7 +4245,17 @@
           "try": "Set to 0",
           "hear": "The tremolo stops."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-mod-sweep-pad",
@@ -3759,33 +4332,59 @@
           "try": "Raise to 5",
           "hear": "A faster, pulsing breath."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "jp8-cold-new-wave-pad",
       "name": "Cold New-Wave Pad",
-      "ref": "Hollow, dark minor chords that swell slowly, the cold pad of early Tears for Fears",
+      "ref": "Hollow, dark fifths under a stiff little tune, the cold pad of early Tears for Fears",
       "artist": "Tears for Fears",
       "tags": ["pad", "new wave", "synth-pop", "80s"],
       "level": 1,
-      "blurb": "A cold, hollow, minor pad under a sad new-wave song.",
-      "how": "Early Tears for Fears set cold, hollow pads under their songs. A square and a triangle, filtered dark, with slow swells.",
+      "blurb": "Cold, hollow fifths and a stiff, sad little tune from a new-wave song.",
+      "how": "Early Tears for Fears set cold, hollow pads under their songs. A square and a sine, filtered dark, with a slow drift on the filter. Bare fifths in the left hand leave the tune to say that it is minor.",
       "phrase": {
         "bpm": 90,
         "loop": true,
         "steps": [
-          [0, 53, 3.9],
-          [0, 56, 3.9],
-          [0, 60, 3.9],
-          [4, 56, 3.9],
-          [4, 60, 3.9],
-          [4, 63, 3.9],
-          [8, 51, 3.9],
-          [8, 55, 3.9],
-          [8, 58, 3.9],
-          [12, 58, 3.9],
-          [12, 62, 3.9],
-          [12, 65, 3.9]
+          [0, 53, 1.4, 0.8],
+          [0, 60, 1.4, 0.8],
+          [0, 68, 1.4, 0.8],
+          [1.5, 53, 2.4, 0.8],
+          [1.5, 60, 2.4, 0.8],
+          [1.5, 67, 0.4, 0.8],
+          [2, 72, 1.9, 0.8],
+          [4, 44, 1.4, 0.8],
+          [4, 51, 1.4, 0.8],
+          [4, 72, 1.4, 0.8],
+          [5.5, 44, 2.4, 0.8],
+          [5.5, 51, 2.4, 0.8],
+          [5.5, 70, 0.4, 0.8],
+          [6, 75, 1.9, 0.8],
+          [8, 51, 1.4, 0.8],
+          [8, 58, 1.4, 0.8],
+          [8, 67, 1.4, 0.8],
+          [9.5, 51, 2.4, 0.8],
+          [9.5, 58, 2.4, 0.8],
+          [9.5, 65, 0.4, 0.8],
+          [10, 70, 1.9, 0.8],
+          [12, 46, 1.4, 0.8],
+          [12, 53, 1.4, 0.8],
+          [12, 73, 1.4, 0.8],
+          [13.5, 46, 2.4, 0.8],
+          [13.5, 53, 2.4, 0.8],
+          [13.5, 72, 0.4, 0.8],
+          [14, 65, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -3803,11 +4402,14 @@
         {
           "title": "Dark",
           "module": "filter",
-          "why": "A low cutoff with a gentle filter swell.\n- Filter cutoff 4 · 336 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 1.5 · 15 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 3 · 29 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 5 · 320 ms\n- Listen for: a dark, muted top.",
+          "why": "A low cutoff with a gentle filter swell, and a slow LFO that never lets it settle.\n- Filter cutoff 4 · 336 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 1.5 · 15 %\n- LFO waveform sine\n- LFO rate 2.5 · 0.27 Hz\n- Filter LFO depth 1.5 · 15 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 3 · 29 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 5 · 320 ms\n- Listen for: a dark, muted top.",
           "set": {
             "vcf.cutoff": 4,
             "vcf.res": 1,
             "vcf.env": 1.5,
+            "lfo.wave": "sine",
+            "lfo.rate": 2.5,
+            "vcf.lfo": 1.5,
             "vcf.kbd": 0,
             "env1.attack": 3,
             "env1.decay": 5,
@@ -3834,7 +4436,22 @@
           "try": "Raise to 6",
           "hear": "A brighter, more hopeful pad."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.5
+        },
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.3,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "jp8-relax-bass",
@@ -3940,24 +4557,30 @@
       "artist": "Phil Collins",
       "tags": ["pad", "pop", "rock", "80s"],
       "level": 2,
-      "blurb": "A dark, ominous, slowly moving pad that waits for the drums.",
-      "how": "The famous intro is a dark, slow, slightly unsettled pad. Saws with a slow LFO on the filter and low cutoff.",
+      "blurb": "A dark, ominous pad over one held low note, waiting for the drums.",
+      "how": "The famous intro is a dark, slow, slightly unsettled pad. Saws with a slow LFO on the filter and low cutoff. The bass stays on D while the chords move, so nothing feels settled.",
       "phrase": {
-        "bpm": 90,
+        "bpm": 95,
         "loop": true,
         "steps": [
-          [0, 50, 3.9],
-          [0, 53, 3.9],
-          [0, 57, 3.9],
-          [4, 48, 3.9],
-          [4, 52, 3.9],
-          [4, 55, 3.9],
-          [8, 58, 3.9],
-          [8, 62, 3.9],
-          [8, 65, 3.9],
-          [12, 48, 3.9],
-          [12, 52, 3.9],
-          [12, 55, 3.9]
+          [0, 38, 15.9, 0.8],
+          [0, 53, 3.9, 0.8],
+          [0, 57, 3.9, 0.8],
+          [0, 62, 3.9, 0.8],
+          [2, 69, 1.4, 0.8],
+          [3.5, 67, 0.4, 0.8],
+          [4, 52, 3.9, 0.8],
+          [4, 55, 3.9, 0.8],
+          [4, 60, 3.9, 0.8],
+          [8, 50, 3.9, 0.8],
+          [8, 53, 3.9, 0.8],
+          [8, 58, 3.9, 0.8],
+          [10, 65, 0.9, 0.8],
+          [11, 64, 0.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 55, 3.9, 0.8],
+          [12, 60, 3.9, 0.8],
+          [12, 67, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -4006,11 +4629,26 @@
       "context": {},
       "tweaks": [
         {
+          "id": "vcf.cutoff",
+          "try": "Move it slowly between 2.5 and 5.5",
+          "hear": "Something coming closer, then backing away."
+        },
+        {
           "id": "vcf.lfo",
           "try": "Raise to 5",
           "hear": "A more restless, churning pad."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "jp8-africa-mallet",
@@ -4092,7 +4730,13 @@
           "try": "Raise to 3",
           "hear": "More metal, nearer a steelpan."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "jp8-final-brass",
@@ -4173,7 +4817,17 @@
           "try": "Switch to POLY 1",
           "hear": "A thinner, more ordinary brass."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-separate-ways",
@@ -4333,7 +4987,13 @@
           "try": "Drop to 3",
           "hear": "A darker, verse version."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-minneapolis-stab",
@@ -4506,7 +5166,22 @@
           "try": "Raise to 5",
           "hear": "A brighter pluck."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.416,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.451,
+          "feedback": 0.25,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "jp8-jump-stab",
@@ -4614,7 +5289,17 @@
           "try": "Drop to 4",
           "hear": "Warmer and less brash."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "jp8-m83-swell",
@@ -4623,25 +5308,37 @@
       "artist": "M83",
       "tags": ["pad", "synthwave", "shoegaze", "10s"],
       "level": 2,
-      "blurb": "A huge, euphoric, swelling wall of synths.",
-      "how": "M83 builds walls of nostalgic synths. Eight voices of detuned saws in big chords, the filter opening slowly.",
+      "blurb": "A huge, euphoric wall of synths with the hook shouted over the top.",
+      "how": "M83 builds walls of nostalgic synths. Eight voices of detuned saws in big chords, the filter opening on every note. The chords stay low, so the hook has the top to itself.",
       "phrase": {
         "bpm": 105,
         "loop": true,
         "steps": [
-          [0, 50, 3.9],
-          [0, 54, 3.9],
-          [0, 57, 3.9],
-          [4, 37, 3.9],
-          [4, 57, 3.9],
-          [4, 61, 3.9],
-          [4, 64, 3.9],
-          [8, 59, 3.9],
-          [8, 62, 3.9],
-          [8, 66, 3.9],
-          [12, 55, 3.9],
-          [12, 59, 3.9],
-          [12, 62, 3.9]
+          [0, 50, 3.9, 0.8],
+          [0, 57, 3.9, 0.8],
+          [0, 66, 3.9, 0.8],
+          [0, 69, 0.9, 0.8],
+          [1, 74, 0.9, 0.8],
+          [2, 78, 1.9, 0.8],
+          [4, 49, 3.9, 0.8],
+          [4, 57, 3.9, 0.8],
+          [4, 64, 3.9, 0.8],
+          [4, 76, 1.4, 0.8],
+          [5.5, 73, 0.4, 0.8],
+          [6, 69, 1.9, 0.8],
+          [8, 47, 3.9, 0.8],
+          [8, 54, 3.9, 0.8],
+          [8, 62, 3.9, 0.8],
+          [8, 71, 0.9, 0.8],
+          [9, 74, 0.9, 0.8],
+          [10, 78, 1.9, 0.8],
+          [12, 43, 3.9, 0.8],
+          [12, 50, 3.9, 0.8],
+          [12, 59, 3.9, 0.8],
+          [12, 74, 0.9, 0.8],
+          [13, 71, 0.9, 0.8],
+          [14, 67, 0.9, 0.8],
+          [15, 71, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -4691,7 +5388,22 @@
           "try": "Drop to 0.5",
           "hear": "Tighter, less shimmering."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.416,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.398,
+          "feedback": 0.25,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "jp8-chvrches-pluck",
@@ -4770,7 +5482,18 @@
           "try": "Raise to 6",
           "hear": "A longer, more bell-like pluck."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.498,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "jp8-chromatics-arp",
@@ -4846,7 +5569,22 @@
           "try": "Switch to U&D",
           "hear": "A rocking, more hypnotic arpeggio."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.363,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-tame-impala",
@@ -4925,7 +5663,26 @@
           "try": "Raise to 1",
           "hear": "A much woozier wobble."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.22,
+          "tone": 0.669
+        },
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.332,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "jp8-italo-arp",
@@ -5001,7 +5758,22 @@
           "try": "Set to 2 octaves",
           "hear": "A wider, more soaring gallop."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.211,
+          "feedback": 0.28,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "jp8-eurodance-chords",
@@ -5089,7 +5861,18 @@
           "try": "Raise to 6",
           "hear": "A more piano-house stab."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.296,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-deadmau5-pluck",
@@ -5184,7 +5967,18 @@
           "try": "Turn slowly up to 6",
           "hear": "The build opens up."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "jp8-perturbator-bass",
@@ -5376,7 +6170,13 @@
           "try": "Set to 2",
           "hear": "A wobbling, carnival-ride tremolo."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "jp8-heaven17-brass",
@@ -5630,7 +6430,22 @@
           "try": "Drop to 4",
           "hear": "Softer, for the verse."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.5
+        },
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.26,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "jp8-nervous-new-wave-seq",
@@ -5799,7 +6614,17 @@
           "try": "Raise to 6.5",
           "hear": "A brighter, more uplifting pad."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.45
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "jp8-trance-pluck-arp",
@@ -5878,7 +6703,18 @@
           "try": "Turn slowly up to 7",
           "hear": "The breakdown builds."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.291,
+          "feedback": 0.42,
+          "mix": 0.23
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "jp8-film-swell-strings",
@@ -5887,24 +6723,34 @@
       "artist": "Film scoring",
       "tags": ["strings", "film", "orchestral", "80s"],
       "level": 2,
-      "blurb": "Big, slow, swelling string chords for a heroic moment.",
+      "blurb": "A hero’s theme on big, swelling strings, over chords that take the long way home.",
       "how": "Eighties action scores used big synth string swells. Two saws an octave apart, slow attack, a slow LFO vibrato.",
       "phrase": {
         "bpm": 70,
         "loop": true,
         "steps": [
-          [0, 48, 3.9],
-          [0, 52, 3.9],
-          [0, 55, 3.9],
-          [4, 56, 3.9],
-          [4, 60, 3.9],
-          [4, 63, 3.9],
-          [8, 58, 3.9],
-          [8, 62, 3.9],
-          [8, 65, 3.9],
-          [12, 48, 3.9],
-          [12, 52, 3.9],
-          [12, 55, 3.9]
+          [0, 48, 3.9, 0.8],
+          [0, 55, 3.9, 0.8],
+          [0, 64, 3.9, 0.8],
+          [0, 67, 1.4, 0.8],
+          [1.5, 72, 0.4, 0.8],
+          [2, 76, 1.9, 0.8],
+          [4, 44, 3.9, 0.8],
+          [4, 51, 3.9, 0.8],
+          [4, 60, 3.9, 0.8],
+          [4, 75, 1.4, 0.8],
+          [5.5, 72, 0.4, 0.8],
+          [6, 68, 1.9, 0.8],
+          [8, 46, 3.9, 0.8],
+          [8, 53, 3.9, 0.8],
+          [8, 62, 3.9, 0.8],
+          [8, 74, 1.4, 0.8],
+          [9.5, 77, 0.4, 0.8],
+          [10, 70, 1.9, 0.8],
+          [12, 48, 3.9, 0.8],
+          [12, 55, 3.9, 0.8],
+          [12, 64, 3.9, 0.8],
+          [12, 72, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -5943,9 +6789,9 @@
         {
           "title": "Swell",
           "module": "amp",
-          "why": "A slow attack, long release.\n- ENV-2 attack 5 · 160 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 6 · 700 ms\n- Listen for: big, heroic string swells.",
+          "why": "A slow attack, long release.\n- ENV-2 attack 4.2 · 82 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 6 · 700 ms\n- Listen for: big, heroic string swells.",
           "set": {
-            "env2.attack": 5,
+            "env2.attack": 4.2,
             "env2.decay": 5,
             "env2.sustain": 10,
             "env2.release": 6
@@ -5959,7 +6805,17 @@
           "try": "Drop to 1",
           "hear": "Faster, more marcato strings."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "jp8-glass-sh-arp",
@@ -6033,7 +6889,22 @@
           "try": "Set to 1 octave",
           "hear": "A tighter, closer cluster."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "jp8-sub-pulse-bass",
@@ -6202,7 +7073,18 @@
           "try": "Raise to 3",
           "hear": "A bigger, siren-like bend."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.286,
+          "feedback": 0.28,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "jp8-celestial-pad",
@@ -6279,7 +7161,22 @@
           "try": "Drop to 0",
           "hear": "Fuller, warmer, less airy."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.665,
+          "feedback": 0.35,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "jp8-clav-funk",
@@ -6441,7 +7338,18 @@
           "try": "Raise to 5",
           "hear": "Harsher, more like a gamelan."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.378,
+          "feedback": 0.38,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "jp8-prelude-in-c",
@@ -6662,7 +7570,13 @@
           "try": "Raise to 6",
           "hear": "Brighter, nearer the brass section’s climax."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "jp8-fusion-lead",
@@ -6755,7 +7669,18 @@
           "try": "Raise to 3",
           "hear": "A sloppier, bluesier slide."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.243,
+          "feedback": 0.26,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "jp8-zawinul-pad",
@@ -6835,7 +7760,17 @@
           "try": "Raise to 6",
           "hear": "A brighter, more brass-like swell."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.27
+        }
+      }
     },
     {
       "id": "jp8-lyle-mays",
@@ -6918,7 +7853,22 @@
           "try": "Set to 31",
           "hear": "A twelfth up: a more organ-like flute."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "jp8-rockit-stab",
@@ -7097,7 +8047,18 @@
           "try": "Raise to 7",
           "hear": "A wilder, more talking lead."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.26,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "jp8-rpg-town",
@@ -7324,7 +8285,17 @@
           "try": "Drop to 4",
           "hear": "A softer, late-night bulletin."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-dreamy-small-town-pad",
@@ -7333,24 +8304,32 @@
       "artist": "Angelo Badalamenti",
       "tags": ["pad", "tv", "dream pop", "90s"],
       "level": 2,
-      "blurb": "A dreamy, melancholy, slow pad full of yearning.",
+      "blurb": "A dreamy, melancholy pad with a tune that keeps climbing and falling back.",
       "how": "Badalamenti’s TV themes float slow, dreamy, melancholy chords. A soft, warm stack with a slow swell and a gentle vibrato.",
       "phrase": {
         "bpm": 64,
         "loop": true,
         "steps": [
-          [0, 53, 3.9],
-          [0, 57, 3.9],
-          [0, 60, 3.9],
-          [4, 50, 3.9],
-          [4, 53, 3.9],
-          [4, 57, 3.9],
-          [8, 58, 3.9],
-          [8, 62, 3.9],
-          [8, 65, 3.9],
-          [12, 48, 3.9],
-          [12, 52, 3.9],
-          [12, 55, 3.9]
+          [0, 41, 3.9, 0.8],
+          [0, 48, 3.9, 0.8],
+          [0, 57, 0.9, 0.8],
+          [1, 60, 0.9, 0.8],
+          [2, 65, 1.9, 0.8],
+          [4, 50, 3.9, 0.8],
+          [4, 57, 3.9, 0.8],
+          [4, 65, 0.9, 0.8],
+          [5, 64, 0.9, 0.8],
+          [6, 62, 1.9, 0.8],
+          [8, 46, 3.9, 0.8],
+          [8, 53, 3.9, 0.8],
+          [8, 62, 0.9, 0.8],
+          [9, 65, 0.9, 0.8],
+          [10, 70, 1.9, 0.8],
+          [12, 48, 3.9, 0.8],
+          [12, 55, 3.9, 0.8],
+          [12, 67, 0.9, 0.8],
+          [13, 64, 0.9, 0.8],
+          [14, 60, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -7405,7 +8384,17 @@
           "try": "Raise to 0.8",
           "hear": "A woozier, dream-sequence wobble."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "jp8-upside-down-pad",
@@ -7476,7 +8465,17 @@
           "try": "Raise to 7",
           "hear": "A singing, eerier swell."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "jp8-fog-pad",
@@ -7547,7 +8546,17 @@
           "try": "Raise to 4",
           "hear": "A more unsettled, flickering fog."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "jp8-organ-cathedral",
@@ -7556,25 +8565,41 @@
       "artist": "Pipe organ",
       "tags": ["keys", "film", "organ", "10s"],
       "level": 2,
-      "blurb": "A vast, slow, pipe-organ-like chord that fills a cathedral.",
-      "how": "Two squares a fifth and octave apart give an organ’s stacked pipes; no filter movement, a slow attack.",
+      "blurb": "A vast pipe organ playing four voices that move in turn, down into the dark.",
+      "how": "Two squares a fifth and octave apart give an organ’s stacked pipes; no filter movement, a slow attack. With the tone this still, the movement has to be in the notes: one voice steps while the others hold.",
       "phrase": {
         "bpm": 66,
         "loop": true,
         "steps": [
-          [0, 57, 3.9],
-          [0, 60, 3.9],
-          [0, 64, 3.9],
-          [4, 43, 3.9],
-          [4, 57, 3.9],
-          [4, 60, 3.9],
-          [4, 64, 3.9],
-          [8, 53, 3.9],
-          [8, 57, 3.9],
-          [8, 60, 3.9],
-          [12, 52, 3.9],
-          [12, 56, 3.9],
-          [12, 59, 3.9]
+          [0, 45, 3.9, 0.8],
+          [0, 52, 1.9, 0.8],
+          [0, 60, 0.9, 0.8],
+          [0, 64, 2.9, 0.8],
+          [1, 59, 0.9, 0.8],
+          [2, 48, 1.9, 0.8],
+          [2, 57, 1.9, 0.8],
+          [3, 65, 0.9, 0.8],
+          [4, 43, 3.9, 0.8],
+          [4, 50, 1.9, 0.8],
+          [4, 59, 0.9, 0.8],
+          [4, 62, 2.9, 0.8],
+          [5, 57, 0.9, 0.8],
+          [6, 47, 1.9, 0.8],
+          [6, 55, 1.9, 0.8],
+          [7, 64, 0.9, 0.8],
+          [8, 41, 3.9, 0.8],
+          [8, 48, 1.9, 0.8],
+          [8, 57, 0.9, 0.8],
+          [8, 60, 2.9, 0.8],
+          [9, 55, 0.9, 0.8],
+          [10, 45, 1.9, 0.8],
+          [10, 53, 1.9, 0.8],
+          [11, 62, 0.9, 0.8],
+          [12, 40, 3.9, 0.8],
+          [12, 47, 3.9, 0.8],
+          [12, 52, 1.9, 0.8],
+          [12, 59, 3.9, 0.8],
+          [14, 56, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -7607,7 +8632,7 @@
         {
           "title": "Cathedral",
           "module": "amp",
-          "why": "A slow attack and a long release.\n- ENV-2 attack 4 · 70 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 7 · 1.3 s\n- Listen for: a vast organ chord.",
+          "why": "A slow attack and a long release.\n- ENV-2 attack 4 · 70 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 7 · 1.3 s\n- Listen for: four voices walking down a vast nave.",
           "set": {
             "env2.attack": 4,
             "env2.decay": 5,
@@ -7623,31 +8648,42 @@
           "try": "Set to 24",
           "hear": "A plainer octave stop."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "jp8-drive-pad",
       "name": "Night City Pad",
       "ref": "A cool, shimmering pad pulsing slowly with tremolo, the night-drive mood of Cliff Martinez’s film scores",
       "artist": "Cliff Martinez",
-      "tags": ["pad", "film", "ambient", "10s"],
+      "tags": ["pad", "film", "ambient", "split", "10s"],
       "level": 2,
-      "blurb": "A cool, shimmering, slowly pulsing pad for a night drive through a city.",
-      "how": "Cliff Martinez’s film scores shimmer with cool, slowly moving pads. A soft stack with a slow tremolo.",
+      "blurb": "Street lights going past underneath, and a cool, slow tune above them.",
+      "how": "Cliff Martinez’s film scores shimmer with cool, slowly moving pads. A soft stack with a slow tremolo, and SPLIT: the arpeggio takes the chord in the left hand in soft sixteenths and leaves the right hand’s long notes alone.",
       "phrase": {
-        "bpm": 86,
+        "bpm": 66,
         "loop": true,
         "steps": [
-          [0, 57, 7.9],
-          [0, 60, 7.9],
-          [0, 64, 7.9],
-          [0, 67, 7.9],
-          [0, 71, 7.9],
-          [8, 53, 7.9],
-          [8, 57, 7.9],
-          [8, 60, 7.9],
-          [8, 64, 7.9],
-          [8, 67, 7.9]
+          [0, 45, 7.9, 0.8],
+          [0, 48, 7.9, 0.8],
+          [0, 52, 7.9, 0.8],
+          [0, 59, 7.9, 0.8],
+          [0, 64, 3.9, 0.8],
+          [0, 67, 3.9, 0.8],
+          [4, 71, 1.9, 0.8],
+          [6, 67, 1.9, 0.8],
+          [8, 41, 7.9, 0.8],
+          [8, 48, 7.9, 0.8],
+          [8, 52, 7.9, 0.8],
+          [8, 57, 7.9, 0.8],
+          [8, 72, 3.9, 0.8],
+          [12, 69, 3.9, 0.8],
+          [12, 76, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -7681,25 +8717,46 @@
           }
         },
         {
-          "title": "Slow",
-          "module": "amp",
-          "why": "A slow attack and long release.\n- ENV-2 attack 4 · 70 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 9 · 90 %\n- ENV-2 release 6.5 · 970 ms\n- Listen for: a cool night-city pad.",
+          "title": "Drive",
+          "module": "mode",
+          "why": "SPLIT, with the arpeggio going up and down the lower half in sixteenths. The attack is soft but not slow, so both hands can use it.\n- Key mode SPLIT\n- Arpeggio mode U&D\n- Arpeggio range 1 octave\n- Arpeggio rate 4.95 · 4.41 Hz\n- ENV-2 attack 2.5 · 19 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 9 · 90 %\n- ENV-2 release 5 · 320 ms\n- Listen for: a soft pulse below and a calm voice above.",
           "set": {
-            "env2.attack": 4,
+            "kbd.keyMode": "split",
+            "arp.mode": "updown",
+            "arp.range": 1,
+            "arp.rate": 4.95,
+            "env2.attack": 2.5,
             "env2.decay": 5,
             "env2.sustain": 9,
-            "env2.release": 6.5
+            "env2.release": 5
           }
         }
       ],
-      "context": {},
+      "context": {
+        "arp.rate": "Set to run in sixteenths at this song’s speed."
+      },
       "tweaks": [
         {
           "id": "vca.lfo",
           "try": "Set to 3",
           "hear": "A strong, pulsing tremolo."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.665,
+          "feedback": 0.34,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "jp8-gamelan",
@@ -7784,7 +8841,13 @@
           "try": "Raise to 5",
           "hear": "A harsher, gong-like clang."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "jp8-koto",
@@ -7865,7 +8928,13 @@
           "try": "Switch ON",
           "hear": "Each note slides like a pressed string."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "jp8-steelpan",
@@ -7947,7 +9016,13 @@
           "try": "Raise to 3",
           "hear": "A more clangy pan."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-marimba",
@@ -8124,7 +9199,13 @@
           "try": "Set to 0",
           "hear": "The motor off: a still, pure ring."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "jp8-harpsichord",
@@ -8302,7 +9383,13 @@
           "try": "Raise to 4",
           "hear": "More breath, more like a shakuhachi."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "jp8-oboe",
@@ -8384,7 +9471,13 @@
           "try": "Drop to 3",
           "hear": "Rounder, more like a clarinet."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "jp8-cello",
@@ -8465,7 +9558,13 @@
           "try": "Drop to 0",
           "hear": "A plucked, pizzicato cello."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "jp8-ooh-choir",
@@ -8550,7 +9649,17 @@
           "try": "Raise to 5",
           "hear": "Opens towards an “ahh”."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.5
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "jp8-thunder",
@@ -8615,7 +9724,13 @@
           "try": "Raise to 5",
           "hear": "A closer, sharper crack."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "jp8-ufo",
@@ -8682,7 +9797,18 @@
           "try": "Drop to 4",
           "hear": "A slower, landing saucer."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.45,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "jp8-simmons-toms",
@@ -8758,7 +9884,13 @@
           "try": "Raise to 5",
           "hear": "A bigger, laser-like drop."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "jp8-singing-bowl-drone",
@@ -8825,7 +9957,13 @@
           "try": "Raise to 3",
           "hear": "A brighter, gong-like bowl."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 1,
+          "mix": 0.42
+        }
+      }
     },
     {
       "id": "jp8-laser-harp",
@@ -8902,40 +10040,52 @@
           "try": "Drop to 3",
           "hear": "Shorter, more like a plucked string."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.4,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "jp8-lullaby-pad",
       "name": "Cradle Song",
-      "ref": "Soft, round chords swelling gently in a slow three, rocking like a lullaby",
+      "ref": "A soft, round tune over a bass and chord that rock in a slow three, like a lullaby",
       "artist": "Lullaby",
       "tags": ["pad", "lullaby", "ambient"],
       "level": 1,
-      "blurb": "A soft, rocking lullaby of gentle chords in three.",
-      "how": "A lullaby rocks in a slow three. Soft, round chords that swell gently each bar.",
+      "blurb": "A lullaby in three: a low note, a soft chord, and a tune to hum over them.",
+      "how": "A lullaby rocks in a slow three. The low note comes on one and the chord answers on two, which is the rocking.",
       "phrase": {
         "bpm": 72,
         "loop": true,
         "steps": [
-          [0, 53, 2.9],
-          [0, 57, 2.9],
-          [0, 60, 2.9],
-          [3, 40, 2.9],
-          [3, 48, 2.9],
-          [3, 52, 2.9],
-          [3, 55, 2.9],
-          [6, 50, 2.9],
-          [6, 53, 2.9],
-          [6, 57, 2.9],
-          [9, 58, 2.9],
-          [9, 62, 2.9],
-          [9, 65, 2.9],
-          [12, 53, 2.9],
-          [12, 57, 2.9],
-          [12, 60, 2.9],
-          [15, 48, 2.9],
-          [15, 52, 2.9],
-          [15, 55, 2.9]
+          [0, 41, 0.9, 0.8],
+          [0, 72, 1.9, 0.8],
+          [1, 48, 1.9, 0.8],
+          [1, 57, 1.9, 0.8],
+          [2, 69, 0.9, 0.8],
+          [3, 40, 0.9, 0.8],
+          [3, 67, 1.9, 0.8],
+          [4, 48, 1.9, 0.8],
+          [4, 55, 1.9, 0.8],
+          [5, 64, 0.9, 0.8],
+          [6, 38, 0.9, 0.8],
+          [6, 65, 0.9, 0.8],
+          [7, 46, 1.9, 0.8],
+          [7, 53, 1.9, 0.8],
+          [7, 70, 0.9, 0.8],
+          [8, 74, 0.9, 0.8],
+          [9, 36, 0.9, 0.8],
+          [9, 72, 2.9, 0.8],
+          [10, 43, 1.9, 0.8],
+          [10, 52, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -8984,7 +10134,22 @@
           "try": "Raise to 7",
           "hear": "A brighter, music-box lullaby."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.825,
+          "feedback": 0.25,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "jp8-italo-bass-arp",
@@ -9133,7 +10298,13 @@
           "try": "Set to 1 octave",
           "hear": "A tighter, busier ripple."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-rush-lead",
@@ -9215,7 +10386,18 @@
           "try": "Switch to UNISON",
           "hear": "A heavier, stadium-sized lead."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.492,
+          "feedback": 0.28,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-genesis-pad",
@@ -9291,7 +10473,17 @@
           "try": "Raise to 6",
           "hear": "Brighter, more triumphant."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.27
+        }
+      }
     },
     {
       "id": "jp8-wakeman-lead",
@@ -9380,7 +10572,18 @@
           "try": "Switch ON",
           "hear": "The run slides into every note."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.412,
+          "feedback": 0.28,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-emerson-brass",
@@ -9477,7 +10680,13 @@
           "try": "Set to 31",
           "hear": "A twelfth on top: more organ in the brass."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "jp8-floyd-pad",
@@ -9558,7 +10767,17 @@
           "try": "Raise to 6.5",
           "hear": "A brighter, organ-like pad."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.27
+        }
+      }
     },
     {
       "id": "jp8-supertramp-ep",
@@ -9727,29 +10946,34 @@
       "artist": "Japan",
       "tags": ["pad", "art pop", "new wave", "80s"],
       "level": 2,
-      "blurb": "A sparse, cold, mysterious pad with an Eastern colour.",
-      "how": "Japan’s Richard Barbieri made sparse, cold, mysterious textures. A hollow tone with a slow swell and an unsettled LFO.",
+      "blurb": "Single cold notes, placed in a lot of silence, with an Eastern colour.",
+      "how": "Japan’s Richard Barbieri made sparse, cold, mysterious textures. A hollow tone with a slow swell and an unsettled LFO, and a touch of cross mod for a metal edge. Nothing lands where you expect it, and the rests count as much as the notes.",
       "phrase": {
         "bpm": 70,
         "loop": true,
         "steps": [
-          [0, 50, 7.9],
-          [0, 57, 7.9],
-          [0, 64, 7.9],
-          [8, 48, 7.9],
-          [8, 55, 7.9],
-          [8, 62, 7.9]
+          [0, 50, 4.9, 0.8],
+          [0, 57, 4.9, 0.8],
+          [1.5, 65, 1.9, 0.8],
+          [4.5, 70, 0.4, 0.8],
+          [5, 69, 2.9, 0.8],
+          [8, 48, 4.9, 0.8],
+          [8, 55, 4.9, 0.8],
+          [9.5, 64, 1.9, 0.8],
+          [12.5, 65, 0.4, 0.8],
+          [13, 62, 2.9, 0.8]
         ]
       },
       "steps": [
         {
           "title": "Hollow",
           "module": "osc",
-          "why": "A square and a sine an octave and a fifth up.\n- VCO-1 waveform square\n- VCO-2 waveform sine\n- VCO-2 range 31 · +19 st\n- Source mix 4 · more VCO-1\n- Listen for: a hollow, glassy tone.",
+          "why": "A square and a sine an octave and a fifth up, the sine also pushing VCO-1 a little through CROSS MOD.\n- VCO-1 waveform square\n- VCO-2 waveform sine\n- VCO-2 range 31 · +19 st\n- Cross mod 0.8 · 8 %\n- Source mix 4 · more VCO-1\n- Listen for: a hollow, glassy tone with a little metal in it.",
           "set": {
             "vco1.wave": "square",
             "vco2.wave": "sine",
             "vco2.range": 31,
+            "vco1.xmod": 0.8,
             "mix.balance": 4
           }
         },
@@ -9790,7 +11014,22 @@
           "try": "Raise to 3",
           "hear": "A more unsettled, ghostly pad."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.624,
+          "feedback": 0.3,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "jp8-yazoo-arp",
@@ -9866,7 +11105,22 @@
           "try": "Switch to U&D",
           "hear": "A rocking arpeggio."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-soft-cell",
@@ -9935,7 +11189,17 @@
           "try": "Raise to 7",
           "hear": "A more vocal, nasal riff."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "jp8-alphaville-pad",
@@ -9944,24 +11208,43 @@
       "artist": "Alphaville",
       "tags": ["pad", "synth-pop", "80s"],
       "level": 1,
-      "blurb": "A wistful, warm, slowly swelling synth-pop pad.",
-      "how": "Alphaville’s anthems swell on warm, wistful pads. Detuned saws, a slow swell.",
+      "blurb": "A wistful synth-pop anthem: a tune that reaches up while the bass steps down.",
+      "how": "Alphaville’s anthems swell on warm, wistful pads. Detuned saws, a gentle swell, and a bass that walks down by step under chords that push ahead of the beat.",
       "phrase": {
         "bpm": 68,
         "loop": true,
         "steps": [
-          [0, 48, 3.9],
-          [0, 52, 3.9],
-          [0, 55, 3.9],
-          [4, 55, 3.9],
-          [4, 59, 3.9],
-          [4, 62, 3.9],
-          [8, 58, 3.9],
-          [8, 62, 3.9],
-          [8, 65, 3.9],
-          [12, 53, 3.9],
-          [12, 57, 3.9],
-          [12, 60, 3.9]
+          [0, 48, 3.9, 0.8],
+          [0, 52, 1.4, 0.8],
+          [0, 55, 1.4, 0.8],
+          [0, 67, 1.4, 0.8],
+          [1.5, 52, 2.4, 0.8],
+          [1.5, 55, 2.4, 0.8],
+          [1.5, 64, 0.4, 0.8],
+          [2, 72, 1.9, 0.8],
+          [4, 47, 3.9, 0.8],
+          [4, 50, 1.4, 0.8],
+          [4, 55, 1.4, 0.8],
+          [4, 71, 1.4, 0.8],
+          [5.5, 50, 2.4, 0.8],
+          [5.5, 55, 2.4, 0.8],
+          [5.5, 67, 0.4, 0.8],
+          [6, 62, 1.9, 0.8],
+          [8, 46, 3.9, 0.8],
+          [8, 50, 1.4, 0.8],
+          [8, 53, 1.4, 0.8],
+          [8, 65, 1.4, 0.8],
+          [9.5, 50, 2.4, 0.8],
+          [9.5, 53, 2.4, 0.8],
+          [9.5, 70, 0.4, 0.8],
+          [10, 74, 1.9, 0.8],
+          [12, 45, 3.9, 0.8],
+          [12, 48, 1.4, 0.8],
+          [12, 53, 1.4, 0.8],
+          [12, 72, 2.9, 0.8],
+          [13.5, 48, 2.4, 0.8],
+          [13.5, 53, 2.4, 0.8],
+          [15, 69, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -10011,7 +11294,17 @@
           "try": "Set to 24",
           "hear": "Brighter, with the octave on top."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.5
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "jp8-aha-riff",
@@ -10099,7 +11392,17 @@
           "try": "Drop to 4",
           "hear": "A softer, verse version."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "jp8-harold-budd",
@@ -10168,7 +11471,22 @@
           "try": "Raise to 2",
           "hear": "A more bell-like halo."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.224,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.579,
+          "feedback": 0.38,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 1,
+          "mix": 0.44
+        }
+      }
     },
     {
       "id": "jp8-yoshimura",
@@ -10238,7 +11556,18 @@
           "try": "Raise to 6",
           "hear": "Thinner, more like tiny bells."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.624,
+          "feedback": 0.32,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "jp8-midori-takada",
@@ -10331,7 +11660,13 @@
           "try": "Raise to 6.5",
           "hear": "A ringing, vibraphone-like haze."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "jp8-max-richter",
@@ -10341,26 +11676,27 @@
       "tags": ["strings", "neoclassical", "ambient", "00s"],
       "level": 2,
       "blurb": "Slow, aching, sustained string chords that move one note at a time.",
-      "how": "Neo-classical pieces often move slow, aching string chords a note at a time. A soft, bowed stack with a slow swell.",
+      "how": "Neo-classical pieces often move slow, aching string chords a note at a time: here three voices hold while the fourth moves, and the ache is the moment they clash. A soft, bowed stack with a slow swell.",
       "phrase": {
         "bpm": 56,
         "loop": true,
         "steps": [
-          [0, 50, 3.9],
-          [0, 53, 3.9],
-          [0, 57, 3.9],
-          [4, 36, 3.9],
-          [4, 50, 3.9],
-          [4, 53, 3.9],
-          [4, 57, 3.9],
-          [8, 58, 3.9],
-          [8, 62, 3.9],
-          [8, 65, 3.9],
-          [8, 69, 3.9],
-          [12, 57, 3.9],
-          [12, 62, 3.9],
-          [12, 64, 3.9],
-          [12, 67, 3.9]
+          [0, 50, 7.9, 0.8],
+          [0, 57, 3.9, 0.8],
+          [0, 62, 5.9, 0.8],
+          [0, 65, 1.9, 0.8],
+          [2, 64, 5.9, 0.8],
+          [4, 55, 3.9, 0.8],
+          [6, 60, 1.9, 0.8],
+          [8, 46, 3.9, 0.8],
+          [8, 53, 3.9, 0.8],
+          [8, 62, 5.9, 0.8],
+          [8, 65, 1.9, 0.8],
+          [10, 69, 1.9, 0.8],
+          [12, 45, 3.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 67, 3.9, 0.8],
+          [14, 61, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -10410,7 +11746,13 @@
           "try": "Drop to 2",
           "hear": "Quicker bows, less ache."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "jp8-enya-pizz",
@@ -10569,7 +11911,18 @@
           "try": "Raise to 6",
           "hear": "Ringing, harp-like plucks."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.352,
+          "feedback": 0.34,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "jp8-stars-of-the-lid",
@@ -10637,7 +11990,13 @@
           "try": "Raise to 5.5",
           "hear": "A brighter, brassier drone."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 1,
+          "mix": 0.42
+        }
+      }
     },
     {
       "id": "jp8-royksopp",
@@ -10714,7 +12073,18 @@
           "try": "Set to 1",
           "hear": "A gentle, wobbling tremolo."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.394,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "jp8-moderat",
@@ -10797,30 +12167,49 @@
       "name": "Shoegaze Shimmer",
       "ref": "Wide-detuned saws blurred into a bright, shimmering wall: Ulrich Schnauss’s electronic shoegaze",
       "artist": "Ulrich Schnauss",
-      "tags": ["pad", "shoegaze", "electronica", "00s"],
+      "tags": ["pad", "shoegaze", "electronica", "split", "00s"],
       "level": 2,
-      "blurb": "A blurry, shimmering, wall-of-sound pad full of light.",
-      "how": "Ulrich Schnauss’s electronic shoegaze blurs bright pads into a shimmering wall. Wide-detuned saws with PWM shimmer and a slow swell.",
+      "blurb": "A blur of running notes with a bright, simple tune shining through it.",
+      "how": "Ulrich Schnauss’s electronic shoegaze blurs bright pads into a shimmering wall. A wide-detuned saw and a pulse with a moving width, and SPLIT: the left hand’s chords are run through by the arpeggio until they smear into a wall, and the tune stands clear above.",
       "phrase": {
-        "bpm": 96,
+        "bpm": 70,
         "loop": true,
         "steps": [
-          [0, 50, 3.9],
-          [0, 54, 3.9],
-          [0, 57, 3.9],
-          [0, 61, 3.9],
-          [4, 59, 3.9],
-          [4, 62, 3.9],
-          [4, 66, 3.9],
-          [4, 69, 3.9],
-          [8, 55, 3.9],
-          [8, 59, 3.9],
-          [8, 62, 3.9],
-          [8, 66, 3.9],
-          [12, 57, 3.9],
-          [12, 61, 3.9],
-          [12, 64, 3.9],
-          [12, 66, 3.9]
+          [0, 50, 3.9, 0.8],
+          [0, 54, 3.9, 0.8],
+          [0, 57, 3.9, 0.8],
+          [0, 69, 1.4, 0.8],
+          [0, 73, 1.4, 0.8],
+          [1.5, 66, 0.4, 0.8],
+          [1.5, 69, 0.4, 0.8],
+          [2, 62, 1.9, 0.8],
+          [2, 66, 1.9, 0.8],
+          [4, 47, 3.9, 0.8],
+          [4, 50, 3.9, 0.8],
+          [4, 54, 3.9, 0.8],
+          [4, 66, 1.4, 0.8],
+          [4, 69, 1.4, 0.8],
+          [5.5, 64, 0.4, 0.8],
+          [5.5, 66, 0.4, 0.8],
+          [6, 62, 1.9, 0.8],
+          [6, 66, 1.9, 0.8],
+          [8, 43, 3.9, 0.8],
+          [8, 47, 3.9, 0.8],
+          [8, 50, 3.9, 0.8],
+          [8, 54, 3.9, 0.8],
+          [8, 67, 1.4, 0.8],
+          [8, 71, 1.4, 0.8],
+          [9.5, 71, 0.4, 0.8],
+          [9.5, 74, 0.4, 0.8],
+          [10, 74, 1.9, 0.8],
+          [10, 78, 1.9, 0.8],
+          [12, 45, 3.9, 0.8],
+          [12, 49, 3.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 73, 2.9, 0.8],
+          [12, 76, 2.9, 0.8],
+          [15, 69, 0.9, 0.8],
+          [15, 73, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -10856,24 +12245,45 @@
         },
         {
           "title": "Wall",
-          "module": "amp",
-          "why": "A slow attack, long release.\n- ENV-2 attack 3 · 29 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 7 · 1.3 s\n- Listen for: a shimmering wall of sound.",
+          "module": "mode",
+          "why": "SPLIT, with the arpeggio running two octaves in sixteenths below, and a release long enough to smear it.\n- Key mode SPLIT\n- Arpeggio mode U&D\n- Arpeggio range 2 octaves\n- Arpeggio rate 5.14 · 4.66 Hz\n- ENV-2 attack 2 · 12 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 6 · 700 ms\n- Listen for: a shimmering wall, and a tune in front of it.",
           "set": {
-            "env2.attack": 3,
+            "kbd.keyMode": "split",
+            "arp.mode": "updown",
+            "arp.range": 2,
+            "arp.rate": 5.14,
+            "env2.attack": 2,
             "env2.decay": 5,
             "env2.sustain": 10,
-            "env2.release": 7
+            "env2.release": 6
           }
         }
       ],
-      "context": {},
+      "context": {
+        "arp.rate": "Set to run in sixteenths at this song’s speed."
+      },
       "tweaks": [
         {
           "id": "vco2.fine",
           "try": "Raise to 4",
           "hear": "Even blurrier, almost out of tune."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.55
+        },
+        "delay": {
+          "time": 0.624,
+          "feedback": 0.42,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "jp8-koji-kondo",
@@ -11045,7 +12455,17 @@
           "try": "Set to 1",
           "hear": "A slight electric-piano tremolo."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-rnb-pad",
@@ -11131,7 +12551,17 @@
           "try": "Raise to 6",
           "hear": "Brighter, more gospel."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.45
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "jp8-trap-bells",
@@ -11206,7 +12636,18 @@
           "try": "Raise to 3.5",
           "hear": "A harsher, music-box-from-hell bell."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.286,
+          "feedback": 0.34,
+          "mix": 0.19
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "jp8-ravi-drone",
@@ -11283,7 +12724,13 @@
           "try": "Raise to 7",
           "hear": "More buzz, nearer a sitar."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "jp8-andean",
@@ -11360,28 +12807,39 @@
           "try": "Raise to 4",
           "hear": "More breath, more like a shakuhachi."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "jp8-tangerine-pad",
       "name": "Berlin Pad Swell",
       "ref": "A slow filter swell opening over a dark minor chord for several seconds, as Tangerine Dream did it",
       "artist": "Tangerine Dream",
-      "tags": ["pad", "berlin school", "ambient", "80s"],
+      "tags": ["pad", "berlin school", "ambient", "split", "80s"],
       "level": 2,
-      "blurb": "A dark, slowly opening filter swell over a held minor chord.",
-      "how": "Tangerine Dream swelled dark pads with slow filter sweeps. A slow ENV-1 opens the filter over several seconds.",
+      "blurb": "A dark run of notes that never opens, under a chord that opens for as long as you hold it.",
+      "how": "Tangerine Dream swelled dark pads with slow filter sweeps. ENV-1 is so slow that it only opens the filter on a note that is held. SPLIT makes use of that: the arpeggio’s short notes stay dark below, and the chord above them opens, all from one panel.",
       "phrase": {
-        "bpm": 60,
+        "bpm": 110,
         "loop": true,
         "steps": [
-          [0, 57, 7.9],
-          [0, 60, 7.9],
-          [0, 64, 7.9],
-          [8, 53, 7.9],
-          [8, 57, 7.9],
-          [8, 60, 7.9],
-          [8, 64, 7.9]
+          [0, 45, 7.9, 0.8],
+          [0, 52, 7.9, 0.8],
+          [0, 57, 7.9, 0.8],
+          [0, 60, 7.9, 0.8],
+          [0, 64, 7.9, 0.8],
+          [0, 71, 7.9, 0.8],
+          [8, 41, 7.9, 0.8],
+          [8, 48, 7.9, 0.8],
+          [8, 57, 7.9, 0.8],
+          [8, 60, 7.9, 0.8],
+          [8, 64, 7.9, 0.8],
+          [8, 67, 7.9, 0.8]
         ]
       },
       "steps": [
@@ -11400,38 +12858,60 @@
         {
           "title": "Slow open",
           "module": "filter",
-          "why": "A low cutoff, resonance and a slow ENV-1.\n- Filter cutoff 2.5 · 121 Hz\n- Resonance 4 · 40 %\n- Filter envelope depth 6 · 60 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 7 · 700 ms\n- ENV-1 decay 7 · 1.3 s\n- ENV-1 sustain 7 · 70 %\n- ENV-1 release 7 · 1.3 s\n- Listen for: a dark tone opening slowly.",
+          "why": "A low cutoff, resonance and an ENV-1 that is slow to open and quick to close, so every new note starts dark.\n- Filter cutoff 3.2 · 195 Hz\n- Resonance 4 · 40 %\n- Filter envelope depth 6 · 60 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 7 · 700 ms\n- ENV-1 decay 7 · 1.3 s\n- ENV-1 sustain 7 · 70 %\n- ENV-1 release 2.5 · 45 ms\n- Listen for: a dark tone opening slowly.",
           "set": {
-            "vcf.cutoff": 2.5,
+            "vcf.cutoff": 3.2,
             "vcf.res": 4,
             "vcf.env": 6,
             "vcf.kbd": 0,
             "env1.attack": 7,
             "env1.decay": 7,
             "env1.sustain": 7,
-            "env1.release": 7
+            "env1.release": 2.5
           }
         },
         {
-          "title": "Hold",
-          "module": "amp",
-          "why": "A slow attack, long release.\n- ENV-2 attack 4 · 70 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 7 · 1.3 s\n- Listen for: a dark, swelling Berlin pad.",
+          "title": "Run below, hold above",
+          "module": "mode",
+          "why": "SPLIT, with the arpeggio in sixteenths on the lower half. The level speaks at once; only the filter is slow.\n- Key mode SPLIT\n- Arpeggio mode UP\n- Arpeggio range 1 octave\n- Arpeggio rate 6.65 · 7.33 Hz\n- ENV-2 attack 1 · 3 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 4.5 · 220 ms\n- Listen for: a dark engine running under a slow sunrise.",
           "set": {
-            "env2.attack": 4,
+            "kbd.keyMode": "split",
+            "arp.mode": "up",
+            "arp.range": 1,
+            "arp.rate": 6.65,
+            "env2.attack": 1,
             "env2.decay": 5,
             "env2.sustain": 10,
-            "env2.release": 7
+            "env2.release": 4.5
           }
         }
       ],
-      "context": {},
+      "context": {
+        "arp.rate": "Set to run in sixteenths at this song’s speed.",
+        "env1.attack": "What separates the two hands: too slow for the run, just right for the chord."
+      },
       "tweaks": [
         {
           "id": "vcf.res",
           "try": "Raise to 7",
           "hear": "A whistling, singing sweep."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.224,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.378,
+          "feedback": 0.4,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "jp8-vangelis-brass",
@@ -11440,21 +12920,26 @@
       "artist": "Vangelis",
       "tags": ["brass", "film", "electronic", "80s"],
       "level": 2,
-      "blurb": "A huge, slow, expressive synth-brass swell.",
-      "how": "Vangelis played huge, slow brass swells. A slow filter swell and vibrato that blooms.",
+      "blurb": "A huge, slow brass tune over dark chords, its vibrato blooming on the long notes.",
+      "how": "Vangelis played huge, slow brass swells. A slow filter swell on every note, and vibrato that waits, so it blooms on the notes the tune holds and leaves the passing ones plain.",
       "phrase": {
         "bpm": 64,
         "loop": true,
         "steps": [
-          [0, 50, 7.9],
-          [0, 53, 7.9],
-          [0, 57, 7.9],
-          [8, 58, 3.9],
-          [8, 62, 3.9],
-          [8, 65, 3.9],
-          [12, 48, 3.9],
-          [12, 52, 3.9],
-          [12, 55, 3.9]
+          [0, 50, 7.9, 0.8],
+          [0, 53, 7.9, 0.8],
+          [0, 57, 7.9, 0.8],
+          [1, 69, 2.4, 0.8],
+          [3.5, 67, 0.4, 0.8],
+          [4, 65, 0.9, 0.8],
+          [5, 64, 2.9, 0.8],
+          [8, 46, 3.9, 0.8],
+          [8, 53, 3.9, 0.8],
+          [8, 74, 2.9, 0.8],
+          [11, 70, 0.9, 0.8],
+          [12, 48, 3.9, 0.8],
+          [12, 55, 3.9, 0.8],
+          [12, 67, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -11509,7 +12994,18 @@
           "try": "Drop to 1",
           "hear": "A quicker, punchier brass."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.378,
+          "feedback": 0.32,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "jp8-schulze-arp",
@@ -11536,11 +13032,11 @@
         {
           "title": "Long",
           "module": "mode",
-          "why": "U&D over three octaves at sixteenths.\n- Arpeggio mode U&D\n- Arpeggio range 3 octaves\n- Arpeggio rate 7.05 · 8.26 Hz\n- Listen for: a long rising and falling arpeggio.",
+          "why": "U&D over three octaves at sixteenths.\n- Arpeggio mode U&D\n- Arpeggio range 3 octaves\n- Arpeggio rate 6.33 · 6.66 Hz\n- Listen for: a long rising and falling arpeggio.",
           "set": {
             "arp.mode": "updown",
             "arp.range": 3,
-            "arp.rate": 7.05
+            "arp.rate": 6.33
           }
         },
         {
@@ -11579,7 +13075,22 @@
           "try": "Turn slowly up to 6",
           "hear": "The arpeggio blooms open."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.895,
+          "feedback": 0.42,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.25
+        }
+      }
     },
     {
       "id": "jp8-boc-pad",
@@ -11665,7 +13176,22 @@
           "try": "Set to 0",
           "hear": "In tune, and less nostalgic."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.518,
+          "feedback": 0.3,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "jp8-aphex-ambient",
@@ -11739,7 +13265,22 @@
           "try": "Set to 3",
           "hear": "A strong, throbbing pulse."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.224,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.778,
+          "feedback": 0.4,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "jp8-close-encounters",
@@ -11805,7 +13346,13 @@
           "try": "Switch to square",
           "hear": "A brighter, more electronic signal."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "jp8-solo-acid-squelch",
@@ -11977,7 +13524,22 @@
           "try": "Switch ON",
           "hear": "Slides between notes, more Moroder."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.416,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.211,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "jp8-gospel-organ",
@@ -11986,37 +13548,52 @@
       "artist": "Gospel",
       "tags": ["keys", "gospel", "organ"],
       "level": 2,
-      "blurb": "Warm, joyful organ chords with a rocking tremolo, in a slow three.",
-      "how": "Gospel organ swells joyful chords with a spinning tremolo. Squares in octaves, TREMOLO and full sustain.",
+      "blurb": "Joyful organ in a slow three, with feet walking up the pedals and chords that rock on top.",
+      "how": "Gospel organ swells joyful chords with a spinning tremolo. Squares in octaves, TREMOLO and full sustain. The left hand is the pedals: it climbs by step to pull each chord into the next.",
       "phrase": {
         "bpm": 72,
         "loop": true,
         "steps": [
-          [0, 48, 2.9],
-          [0, 52, 2.9],
-          [0, 55, 2.9],
-          [3, 40, 2.9],
-          [3, 48, 2.9],
-          [3, 52, 2.9],
-          [3, 55, 2.9],
-          [3, 58, 2.9],
-          [6, 53, 2.9],
-          [6, 57, 2.9],
-          [6, 60, 2.9],
-          [9, 53, 2.9],
-          [9, 56, 2.9],
-          [9, 60, 2.9],
-          [12, 43, 2.9],
-          [12, 48, 2.9],
-          [12, 52, 2.9],
-          [12, 55, 2.9],
-          [15, 55, 2.9],
-          [15, 59, 2.9],
-          [15, 62, 2.9],
-          [15, 65, 2.9],
-          [18, 48, 5.9],
-          [18, 52, 5.9],
-          [18, 55, 5.9]
+          [0, 36, 1.9, 0.8],
+          [0, 52, 1.4, 0.8],
+          [0, 55, 1.4, 0.8],
+          [0, 60, 1.4, 0.8],
+          [1.5, 52, 0.3, 0.8],
+          [1.5, 55, 0.3, 0.8],
+          [1.5, 60, 0.3, 0.8],
+          [2, 38, 0.9, 0.8],
+          [2, 53, 0.9, 0.8],
+          [2, 57, 0.9, 0.8],
+          [2, 60, 0.9, 0.8],
+          [3, 40, 1.9, 0.8],
+          [3, 55, 1.9, 0.8],
+          [3, 58, 1.9, 0.8],
+          [3, 60, 1.9, 0.8],
+          [3, 64, 1.9, 0.8],
+          [5, 43, 0.9, 0.8],
+          [5, 58, 0.9, 0.8],
+          [5, 60, 0.9, 0.8],
+          [5, 64, 0.9, 0.8],
+          [5, 67, 0.9, 0.8],
+          [6, 41, 1.9, 0.8],
+          [6, 57, 1.4, 0.8],
+          [6, 60, 1.4, 0.8],
+          [6, 65, 1.4, 0.8],
+          [7.5, 57, 0.3, 0.8],
+          [7.5, 60, 0.3, 0.8],
+          [7.5, 65, 0.3, 0.8],
+          [8, 42, 0.9, 0.8],
+          [8, 56, 0.9, 0.8],
+          [8, 60, 0.9, 0.8],
+          [8, 65, 0.9, 0.8],
+          [9, 43, 2.9, 0.8],
+          [9, 55, 1.4, 0.8],
+          [9, 60, 1.4, 0.8],
+          [9, 64, 1.4, 0.8],
+          [10.5, 53, 1.4, 0.8],
+          [10.5, 55, 1.4, 0.8],
+          [10.5, 59, 1.4, 0.8],
+          [10.5, 62, 1.4, 0.8]
         ]
       },
       "steps": [
@@ -12068,7 +13645,17 @@
           "try": "Set to 3",
           "hear": "A faster, stronger spin."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.586,
+          "depth": 0.5
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "jp8-sitar-sync",
@@ -12149,7 +13736,13 @@
           "try": "Set to 31",
           "hear": "A harsher, more metallic buzz."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "jp8-bass-pluck-unison",
@@ -12304,7 +13897,18 @@
           "try": "Switch to RANDOM",
           "hear": "The mobile turns at random."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.605,
+          "feedback": 0.4,
+          "mix": 0.21
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "jp8-sh-bass-blips",
@@ -12446,7 +14050,17 @@
           "try": "Raise to 7",
           "hear": "A brighter, more triumphant ending."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.27
+        }
+      }
     },
     {
       "id": "jp8-sync-xmod-lead",
@@ -12525,7 +14139,1446 @@
           "try": "Drop to 0",
           "hear": "Plain sync: a cleaner tear."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.16,
+          "tone": 0.694
+        },
+        "delay": {
+          "time": 0.349,
+          "feedback": 0.3,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
+    },
+    {
+      "id": "jp8-two-hands",
+      "name": "Two Hands",
+      "ref": "An arpeggio in the left hand under a tune in the right, with the keyboard split",
+      "artist": "Synth-pop",
+      "tags": ["seq", "synth-pop", "split", "80s"],
+      "level": 3,
+      "blurb": "Hold a chord low down and it runs by itself, while your right hand plays the tune.",
+      "how": "SPLIT cuts the keyboard at middle C and gives four voices to each side. The arpeggio plays the lower side only, so a chord held there becomes a moving part and the upper keys stay free. Both sides share one sound, so it has to suit both jobs: quick enough for the run, with enough sustain for the tune.",
+      "phrase": {
+        "bpm": 108,
+        "loop": true,
+        "steps": [
+          [0, 45, 3.9, 0.8],
+          [0, 48, 3.9, 0.8],
+          [0, 52, 3.9, 0.8],
+          [0, 64, 1.4, 0.8],
+          [1.5, 67, 0.4, 0.8],
+          [2, 69, 1.9, 0.8],
+          [4, 41, 3.9, 0.8],
+          [4, 45, 3.9, 0.8],
+          [4, 48, 3.9, 0.8],
+          [4, 72, 0.9, 0.8],
+          [5, 71, 0.9, 0.8],
+          [6, 69, 1.9, 0.8],
+          [8, 48, 3.9, 0.8],
+          [8, 52, 3.9, 0.8],
+          [8, 55, 3.9, 0.8],
+          [8, 67, 1.4, 0.8],
+          [9.5, 64, 0.4, 0.8],
+          [10, 62, 0.9, 0.8],
+          [11, 64, 0.9, 0.8],
+          [12, 43, 3.9, 0.8],
+          [12, 47, 3.9, 0.8],
+          [12, 50, 3.9, 0.8],
+          [12, 62, 2.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "One sound for two jobs",
+          "module": "osc",
+          "why": "A sawtooth with a pulse beside it, slightly apart: thin enough to run, full enough to sing.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform pulse\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Pulse width 3 · 30 %\n- Source mix 4.5 · more VCO-1\n- Listen for: a plain, reedy polysynth.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco2.wave": "pulse",
+            "vco2.range": 12,
+            "vco2.fine": 0.6,
+            "pwm.amount": 3,
+            "mix.balance": 4.5
+          }
+        },
+        {
+          "title": "Quick to speak, slow to leave",
+          "module": "env",
+          "why": "The filter snaps open and settles at a middle level, so short notes are plucks and long ones hold.\n- Filter cutoff 5 · 663 Hz\n- Resonance 2 · 20 %\n- Filter envelope depth 4 · 40 %\n- Filter key follow 5 · 60 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4.5 · 220 ms\n- ENV-1 sustain 4 · 40 %\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 7 · 70 %\n- ENV-2 release 3.5 · 100 ms\n- Listen for: short notes click and long ones stay.",
+          "set": {
+            "vcf.cutoff": 5,
+            "vcf.res": 2,
+            "vcf.env": 4,
+            "vcf.kbd": 5,
+            "env1.attack": 0,
+            "env1.decay": 4.5,
+            "env1.sustain": 4,
+            "env2.attack": 0,
+            "env2.decay": 5,
+            "env2.sustain": 7,
+            "env2.release": 3.5
+          }
+        },
+        {
+          "title": "Split the keyboard",
+          "module": "mode",
+          "why": "KEY MODE to SPLIT, and the arpeggio on. It takes whatever is held below middle C.\n- Key mode SPLIT\n- Arpeggio mode UP\n- Arpeggio range 1 octave\n- Arpeggio rate 6.6 · 7.22 Hz\n- Listen for: the low chord starts running. Play over it.",
+          "set": {
+            "kbd.keyMode": "split",
+            "arp.mode": "up",
+            "arp.range": 1,
+            "arp.rate": 6.6
+          }
+        }
+      ],
+      "context": {
+        "out.balance": "The level of one hand against the other.",
+        "arp.rate": "Set to run in sixteenths at this song’s speed.",
+        "kbd.keyMode": "On WHOLE, the arpeggio would take the tune as well."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Open it slowly from 4 to 7 while both hands play",
+          "hear": "Both parts brighten together, because they share one panel."
+        },
+        {
+          "id": "arp.mode",
+          "try": "Change to UP&DOWN",
+          "hear": "The left hand turns round at the top."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.386,
+          "feedback": 0.28,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.2
+        }
+      }
+    },
+    {
+      "id": "jp8-left-hand-bass",
+      "name": "Left-Hand Bass",
+      "ref": "A bass line below the split and chords above it, balanced against each other",
+      "artist": "Soul",
+      "tags": ["keys", "soul", "split", "80s"],
+      "level": 3,
+      "blurb": "One player, two parts: bass in the left hand and chords in the right.",
+      "how": "With the arpeggio off, SPLIT just divides the voices: four for the left hand and four for the right. That matters more than it sounds. A busy right hand can never steal the bass note. BALANCE then sets the bass against the chords, a mix you make with one knob while you play.",
+      "phrase": {
+        "bpm": 92,
+        "loop": true,
+        "steps": [
+          [0, 36, 1.4, 0.8],
+          [0.5, 63, 0.4, 0.8],
+          [0.5, 67, 0.4, 0.8],
+          [0.5, 70, 0.4, 0.8],
+          [0.5, 74, 0.4, 0.8],
+          [1.5, 36, 0.4, 0.8],
+          [1.5, 63, 2, 0.8],
+          [1.5, 67, 2, 0.8],
+          [1.5, 70, 2, 0.8],
+          [1.5, 74, 2, 0.8],
+          [2, 43, 0.9, 0.8],
+          [3, 46, 0.9, 0.8],
+          [4, 41, 1.4, 0.8],
+          [4.5, 63, 0.4, 0.8],
+          [4.5, 68, 0.4, 0.8],
+          [4.5, 72, 0.4, 0.8],
+          [5.5, 41, 0.4, 0.8],
+          [5.5, 63, 2, 0.8],
+          [5.5, 68, 2, 0.8],
+          [5.5, 72, 2, 0.8],
+          [6, 48, 0.9, 0.8],
+          [7, 51, 0.9, 0.8],
+          [8, 34, 1.4, 0.8],
+          [8.5, 62, 0.4, 0.8],
+          [8.5, 65, 0.4, 0.8],
+          [8.5, 68, 0.4, 0.8],
+          [8.5, 72, 0.4, 0.8],
+          [9.5, 34, 0.4, 0.8],
+          [9.5, 62, 2, 0.8],
+          [9.5, 65, 2, 0.8],
+          [9.5, 68, 2, 0.8],
+          [9.5, 72, 2, 0.8],
+          [10, 41, 0.9, 0.8],
+          [11, 44, 0.9, 0.8],
+          [12, 31, 1.4, 0.8],
+          [12.5, 62, 0.4, 0.8],
+          [12.5, 65, 0.4, 0.8],
+          [12.5, 67, 0.4, 0.8],
+          [12.5, 71, 0.4, 0.8],
+          [13.5, 31, 0.4, 0.8],
+          [13.5, 62, 2, 0.8],
+          [13.5, 65, 2, 0.8],
+          [13.5, 67, 2, 0.8],
+          [13.5, 71, 2, 0.8],
+          [14, 38, 0.9, 0.8],
+          [15, 47, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A round electric tone",
+          "module": "osc",
+          "why": "A triangle for the body and a quiet sawtooth an octave up for the edge.\n- VCO-1 waveform triangle\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.3 · +3 cents\n- Source mix 3 · more VCO-1\n- Listen for: soft low down, clear higher up.",
+          "set": {
+            "vco1.wave": "tri",
+            "vco2.wave": "saw",
+            "vco2.range": 24,
+            "vco2.fine": 0.3,
+            "mix.balance": 3
+          }
+        },
+        {
+          "title": "Struck, then held",
+          "module": "filter",
+          "why": "A little filter envelope gives each note a front. The filter follows the keyboard, so the chords stay clear while the bass stays dark.\n- Filter cutoff 4 · 336 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 3.5 · 35 %\n- Filter key follow 7 · 84 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4.5 · 220 ms\n- ENV-1 sustain 2 · 20 %\n- Listen for: a bass that thumps and chords that chime, from one setting.",
+          "set": {
+            "vcf.cutoff": 4,
+            "vcf.res": 1,
+            "vcf.env": 3.5,
+            "vcf.kbd": 7,
+            "env1.attack": 0,
+            "env1.decay": 4.5,
+            "env1.sustain": 2
+          }
+        },
+        {
+          "title": "Two players",
+          "module": "mode",
+          "why": "SPLIT, with BALANCE a little towards the lower half.\n- Key mode SPLIT\n- BALANCE −1 · lower 20 %\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 6 · 700 ms\n- ENV-2 sustain 5 · 50 %\n- ENV-2 release 3 · 67 ms\n- Listen for: the bass holding its place under the chords.",
+          "set": {
+            "kbd.keyMode": "split",
+            "out.balance": -1,
+            "env2.attack": 0,
+            "env2.decay": 6,
+            "env2.sustain": 5,
+            "env2.release": 3
+          }
+        }
+      ],
+      "context": {
+        "out.balance": "Left favours the bass, right the chords.",
+        "vcf.kbd": "What lets one filter setting serve both hands."
+      },
+      "tweaks": [
+        {
+          "id": "out.balance",
+          "try": "Move it from -4 to 4",
+          "hear": "The bass player steps back and the chords come forward."
+        },
+        {
+          "id": "vcf.kbd",
+          "try": "Lower to 0",
+          "hear": "The chords go as dark as the bass."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.15
+        }
+      }
+    },
+    {
+      "id": "jp8-restless-floor",
+      "name": "Restless Floor",
+      "ref": "A random arpeggio in the lower half beneath slow held notes",
+      "artist": "Berlin school",
+      "tags": ["seq", "berlin school", "split", "ambient"],
+      "level": 3,
+      "blurb": "The left hand holds a chord that never repeats itself. The right hand hardly moves.",
+      "how": "RND picks the held notes in any order over two octaves, so the lower part is always the same chord and never the same line. Above the split, the same sound is held for long notes. A slow LFO on the filter passes over both, which is what joins them.",
+      "phrase": {
+        "bpm": 118,
+        "loop": true,
+        "steps": [
+          [0, 38, 7.9, 0.8],
+          [0, 45, 7.9, 0.8],
+          [0, 48, 7.9, 0.8],
+          [0, 53, 7.9, 0.8],
+          [0, 69, 5.9, 0.8],
+          [6, 72, 1.9, 0.8],
+          [8, 34, 7.9, 0.8],
+          [8, 41, 7.9, 0.8],
+          [8, 45, 7.9, 0.8],
+          [8, 50, 7.9, 0.8],
+          [8, 74, 3.9, 0.8],
+          [12, 69, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A dark pair",
+          "module": "osc",
+          "why": "Two sawtooths an octave apart, the lower one louder.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune −0.5 · -5 cents\n- Source mix 3.5 · more VCO-1\n- Listen for: a hollow, wide tone.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco2.wave": "saw",
+            "vco2.range": 24,
+            "vco2.fine": -0.5,
+            "mix.balance": 3.5
+          }
+        },
+        {
+          "title": "Something slow over everything",
+          "module": "mod",
+          "why": "The LFO moves the filter gently. It is the same LFO for both halves, so they brighten together.\n- LFO rate 2 · 0.19 Hz\n- LFO waveform sine\n- Filter LFO depth 2.5 · 25 %\n- Filter cutoff 4 · 336 Hz\n- Resonance 4 · 40 %\n- Filter envelope depth 3.5 · 35 %\n- Filter key follow 5 · 60 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 3 · 30 %\n- Listen for: the tone rising and falling like breath.",
+          "set": {
+            "lfo.rate": 2,
+            "lfo.wave": "sine",
+            "vcf.lfo": 2.5,
+            "vcf.cutoff": 4,
+            "vcf.res": 4,
+            "vcf.env": 3.5,
+            "vcf.kbd": 5,
+            "env1.attack": 0,
+            "env1.decay": 4,
+            "env1.sustain": 3
+          }
+        },
+        {
+          "title": "Let the left hand loose",
+          "module": "mode",
+          "why": "SPLIT, and the arpeggio on RND over two octaves.\n- Key mode SPLIT\n- Arpeggio mode RANDOM\n- Arpeggio range 2 octaves\n- Arpeggio rate 6.9 · 7.90 Hz\n- ENV-2 attack 0.5 · 2 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 7 · 70 %\n- ENV-2 release 4 · 150 ms\n- Listen for: a floor of notes that will not settle, and a calm voice above it.",
+          "set": {
+            "kbd.keyMode": "split",
+            "arp.mode": "random",
+            "arp.range": 2,
+            "arp.rate": 6.9,
+            "env2.attack": 0.5,
+            "env2.decay": 5,
+            "env2.sustain": 7,
+            "env2.release": 4
+          }
+        }
+      ],
+      "context": {
+        "arp.range": "How far the left hand wanders. At 2 it crosses into the tune’s register.",
+        "vcf.lfo": "Joins the two halves.",
+        "vcf.res": "Picks single notes out of the run."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.res",
+          "try": "Move it slowly between 2 and 7",
+          "hear": "Single notes flash out of the run."
+        },
+        {
+          "id": "arp.mode",
+          "try": "Change to UP",
+          "hear": "The floor stops being restless and starts to march."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.349,
+          "feedback": 0.38,
+          "mix": 0.19
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.28
+        }
+      }
+    },
+    {
+      "id": "jp8-section-of-sixteen",
+      "name": "Section of Sixteen",
+      "ref": "Brass with both halves on every key: four oscillators to a note",
+      "artist": "Film score",
+      "tags": ["brass", "film score", "dual", "big"],
+      "level": 3,
+      "blurb": "The biggest brass this synth makes, four notes at a time.",
+      "how": "DUAL plays both halves on each key, so a note has four oscillators and a chord of four notes uses all sixteen. You pay for it in notes: a fifth one steals from the first. So the chords are open, with roots and fifths low down and the third on top, where one note does the most work.",
+      "phrase": {
+        "bpm": 84,
+        "loop": true,
+        "steps": [
+          [0, 48, 2.9, 0.8],
+          [0, 55, 2.9, 0.8],
+          [0, 60, 2.9, 0.8],
+          [0, 64, 2.9, 0.8],
+          [3, 50, 0.9, 0.8],
+          [3, 57, 0.9, 0.8],
+          [3, 62, 0.9, 0.8],
+          [3, 66, 0.9, 0.8],
+          [4, 43, 3.9, 0.8],
+          [4, 50, 3.9, 0.8],
+          [4, 59, 3.9, 0.8],
+          [4, 62, 3.9, 0.8],
+          [8, 45, 2.9, 0.8],
+          [8, 52, 2.9, 0.8],
+          [8, 60, 2.9, 0.8],
+          [8, 64, 2.9, 0.8],
+          [11, 43, 0.9, 0.8],
+          [11, 50, 0.9, 0.8],
+          [11, 59, 0.9, 0.8],
+          [11, 62, 0.9, 0.8],
+          [12, 41, 3.9, 0.8],
+          [12, 48, 3.9, 0.8],
+          [12, 57, 3.9, 0.8],
+          [12, 60, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Sawtooths, apart",
+          "module": "osc",
+          "why": "Two sawtooths a few cents apart, before anything is doubled.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 5 · both\n- Listen for: a wide, buzzing chord.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco2.wave": "saw",
+            "vco2.range": 12,
+            "vco2.fine": 1,
+            "mix.balance": 5
+          }
+        },
+        {
+          "title": "The swell of a section",
+          "module": "env",
+          "why": "The filter opens over a moment and settles, as a line of players does.\n- Filter slope -12dB/OCT\n- Filter cutoff 3.8 · 293 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 5.5 · 55 %\n- Filter key follow 5 · 60 %\n- ENV-1 attack 5.5 · 230 ms\n- ENV-1 decay 5.5 · 480 ms\n- ENV-1 sustain 6 · 60 %\n- ENV-1 release 4 · 150 ms\n- ENV-2 attack 3.5 · 45 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 4 · 150 ms\n- Listen for: a chord that arrives, then stands.",
+          "set": {
+            "vcf.slope": "12",
+            "vcf.cutoff": 3.8,
+            "vcf.res": 1,
+            "vcf.env": 5.5,
+            "vcf.kbd": 5,
+            "env1.attack": 5.5,
+            "env1.decay": 5.5,
+            "env1.sustain": 6,
+            "env1.release": 4,
+            "env2.attack": 3.5,
+            "env2.sustain": 10,
+            "env2.release": 4
+          }
+        },
+        {
+          "title": "Double it",
+          "module": "mode",
+          "why": "KEY MODE to DUAL. Every key now sounds twice.\n- Key mode DUAL\n- Listen for: the same chord with twice the players. Go back to WHOLE to hear how many left.",
+          "set": {
+            "kbd.keyMode": "dual"
+          }
+        }
+      ],
+      "context": {
+        "kbd.keyMode": "DUAL allows four notes. Keep chords to that.",
+        "vco2.fine": "The spread inside each half. A little goes a long way once it is doubled."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.env",
+          "try": "Raise from 4 to 7 over the eight bars",
+          "hear": "The section leans in."
+        },
+        {
+          "id": "vco2.fine",
+          "try": "Raise to 2.5",
+          "hear": "Sixteen players, some of them late to rehearsal."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.3
+        }
+      }
+    },
+    {
+      "id": "jp8-double-desks",
+      "name": "Double Desks",
+      "ref": "Strings on both halves, with the pulse width of all sixteen oscillators moving",
+      "artist": "Orchestral",
+      "tags": ["strings", "orchestral", "dual", "warm"],
+      "level": 3,
+      "blurb": "A deep string section made from moving pulse waves, doubled on every key.",
+      "how": "Two things make a section sound like many players: oscillators that drift against each other, and a tone that never stays still. Moving the pulse width does the second. DUAL gives each note more oscillators to do the first. The attack is slow enough to hide the start of each bow.",
+      "phrase": {
+        "bpm": 66,
+        "loop": true,
+        "steps": [
+          [0, 45, 3.9, 0.8],
+          [0, 52, 3.9, 0.8],
+          [0, 57, 3.9, 0.8],
+          [0, 60, 3.9, 0.8],
+          [4, 41, 3.9, 0.8],
+          [4, 48, 3.9, 0.8],
+          [4, 57, 3.9, 0.8],
+          [4, 60, 3.9, 0.8],
+          [8, 50, 3.9, 0.8],
+          [8, 57, 3.9, 0.8],
+          [8, 62, 3.9, 0.8],
+          [8, 65, 3.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 59, 3.9, 0.8],
+          [12, 62, 3.9, 0.8],
+          [12, 68, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Pulses that move",
+          "module": "osc",
+          "why": "Both oscillators on pulse waves, with the LFO moving their width. This is ensemble movement without a chorus.\n- VCO-1 waveform pulse\n- VCO-2 waveform pulse\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.7 · +7 cents\n- Pulse width source LFO\n- Pulse width 5 · 50 %\n- LFO rate 4 · 0.72 Hz\n- Source mix 5 · both\n- Listen for: a chord that shimmers from inside.",
+          "set": {
+            "vco1.wave": "pulse",
+            "vco2.wave": "pulse",
+            "vco2.range": 12,
+            "vco2.fine": 0.7,
+            "pwm.mode": "lfo",
+            "pwm.amount": 5,
+            "lfo.rate": 4,
+            "mix.balance": 5
+          }
+        },
+        {
+          "title": "Bow it",
+          "module": "amp",
+          "why": "A slow attack and a long release, so one chord is still leaving as the next arrives.\n- Filter cutoff 5.5 · 933 Hz\n- Resonance 0.5 · 5 %\n- Filter key follow 5 · 60 %\n- ENV-2 attack 6.2 · 400 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 9 · 90 %\n- ENV-2 release 5.5 · 480 ms\n- Listen for: chords that lean into one another.",
+          "set": {
+            "vcf.cutoff": 5.5,
+            "vcf.res": 0.5,
+            "vcf.kbd": 5,
+            "env2.attack": 6.2,
+            "env2.decay": 5,
+            "env2.sustain": 9,
+            "env2.release": 5.5
+          }
+        },
+        {
+          "title": "Two to a desk",
+          "module": "mode",
+          "why": "DUAL puts both halves on every key. The price is the overlap: four notes now take every voice, so each chord ends where the next begins.\n- Key mode DUAL\n- Listen for: the section filling out, and the chords no longer leaning into each other.",
+          "set": {
+            "kbd.keyMode": "dual"
+          }
+        }
+      ],
+      "context": {
+        "pwm.amount": "How much the tone moves. Past about 8 the pulse gets so thin that it drops out.",
+        "lfo.rate": "The speed of the shimmer. Fast sounds nervous."
+      },
+      "tweaks": [
+        {
+          "id": "pwm.amount",
+          "try": "Move it slowly between 2 and 7",
+          "hear": "The section goes from still to shimmering."
+        },
+        {
+          "id": "kbd.keyMode",
+          "try": "Go back to WHOLE",
+          "hear": "The same strings from fewer players."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.3
+        }
+      }
+    },
+    {
+      "id": "jp8-stacked-bells",
+      "name": "Stacked Bells",
+      "ref": "Cross-modulated bells on both halves, struck in open chords",
+      "artist": "Ambient",
+      "tags": ["keys", "bells", "dual", "ambient"],
+      "level": 3,
+      "blurb": "Bell chords with a metallic edge, doubled so they shimmer as they die.",
+      "how": "CROSS MOD lets VCO-2 push VCO-1’s pitch around at audio speed, and that makes tones that belong to no scale: the sound of metal. In chords those tones pile up fast, so the amount is small and the voicings are wide. DUAL thickens the tail, where a bell gives itself away.",
+      "phrase": {
+        "bpm": 72,
+        "loop": true,
+        "steps": [
+          [0, 52, 3.9, 0.8],
+          [0, 59, 3.9, 0.8],
+          [0, 67, 3.9, 0.8],
+          [0, 74, 3.9, 0.8],
+          [4, 48, 3.9, 0.8],
+          [4, 55, 3.9, 0.8],
+          [4, 64, 3.9, 0.8],
+          [4, 71, 3.9, 0.8],
+          [8, 57, 3.9, 0.8],
+          [8, 64, 3.9, 0.8],
+          [8, 72, 3.9, 0.8],
+          [8, 79, 3.9, 0.8],
+          [12, 50, 3.9, 0.8],
+          [12, 57, 3.9, 0.8],
+          [12, 66, 3.9, 0.8],
+          [12, 73, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Metal, in small amounts",
+          "module": "osc",
+          "why": "A triangle pushed by a sine an octave and a fifth above it, by just enough to ring.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 31 · +19 st\n- Cross mod 2.2 · 22 %\n- Source mix 1.5 · more VCO-1\n- Listen for: a chime with a hard edge.",
+          "set": {
+            "vco1.wave": "tri",
+            "vco2.wave": "sine",
+            "vco2.range": 31,
+            "vco1.xmod": 2.2,
+            "mix.balance": 1.5
+          }
+        },
+        {
+          "title": "Strike and let go",
+          "module": "amp",
+          "why": "No sustain, and a long decay and release: all a bell can do is stop.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 8 · 2.6 s\n- ENV-2 sustain 0 · 0 %\n- ENV-2 release 8 · 2.6 s\n- Filter cutoff 8 · 5.1 kHz\n- Filter key follow 4 · 48 %\n- Listen for: the chord ringing away.",
+          "set": {
+            "env2.attack": 0,
+            "env2.decay": 8,
+            "env2.sustain": 0,
+            "env2.release": 8,
+            "vcf.cutoff": 8,
+            "vcf.kbd": 4
+          }
+        },
+        {
+          "title": "Two sets of bells",
+          "module": "mode",
+          "why": "DUAL strikes both halves together.\n- Key mode DUAL\n- Listen for: a thicker, slower shimmer in the tail.",
+          "set": {
+            "kbd.keyMode": "dual"
+          }
+        }
+      ],
+      "context": {
+        "vco1.xmod": "The metal. Tiny moves change the bell.",
+        "vco2.range": "Which bell it is: every semitone gives another set of overtones."
+      },
+      "tweaks": [
+        {
+          "id": "vco1.xmod",
+          "try": "Move it slowly between 1 and 4",
+          "hear": "Glass, then bronze, then scrap."
+        },
+        {
+          "id": "vco2.range",
+          "try": "Try 28 and 34",
+          "hear": "Two more bells."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.605,
+          "feedback": 0.3,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.36
+        }
+      }
+    },
+    {
+      "id": "jp8-muted-horns",
+      "name": "Muted Horns",
+      "ref": "Brass with its bottom cut away, as if there were a hand in the bell",
+      "artist": "Jazz",
+      "tags": ["brass", "jazz", "muted", "soft"],
+      "level": 3,
+      "blurb": "Small, nasal, close horns, playing chords a big band would keep for late in the evening.",
+      "how": "A mute takes the bottom out of a horn and leaves a narrow band in the middle. The Jupiter-8 has a filter for each side of that: HPF takes the low end away, and the low-pass with some RESONANCE makes the nasal peak. The rest is gentle playing, with a soft attack and nothing held for long.",
+      "phrase": {
+        "bpm": 88,
+        "loop": true,
+        "steps": [
+          [0, 53, 1.4, 0.8],
+          [0, 57, 1.4, 0.8],
+          [0, 60, 1.4, 0.8],
+          [0, 64, 1.4, 0.8],
+          [1.5, 52, 0.4, 0.8],
+          [1.5, 56, 0.4, 0.8],
+          [1.5, 59, 0.4, 0.8],
+          [1.5, 63, 0.4, 0.8],
+          [2, 53, 1.9, 0.8],
+          [2, 57, 1.9, 0.8],
+          [2, 60, 1.9, 0.8],
+          [2, 64, 1.9, 0.8],
+          [4, 50, 1.4, 0.8],
+          [4, 53, 1.4, 0.8],
+          [4, 57, 1.4, 0.8],
+          [4, 60, 1.4, 0.8],
+          [5.5, 55, 2.4, 0.8],
+          [5.5, 59, 2.4, 0.8],
+          [5.5, 62, 2.4, 0.8],
+          [5.5, 65, 2.4, 0.8],
+          [8, 52, 1.4, 0.8],
+          [8, 55, 1.4, 0.8],
+          [8, 59, 1.4, 0.8],
+          [8, 62, 1.4, 0.8],
+          [9.5, 51, 0.4, 0.8],
+          [9.5, 55, 0.4, 0.8],
+          [9.5, 57, 0.4, 0.8],
+          [9.5, 61, 0.4, 0.8],
+          [10, 52, 1.9, 0.8],
+          [10, 55, 1.9, 0.8],
+          [10, 59, 1.9, 0.8],
+          [10, 62, 1.9, 0.8],
+          [12, 57, 3.9, 0.8],
+          [12, 61, 3.9, 0.8],
+          [12, 64, 3.9, 0.8],
+          [12, 67, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A thin start",
+          "module": "osc",
+          "why": "A sawtooth and a narrow pulse. A muted horn is mostly edge.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform pulse\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.4 · +4 cents\n- Pulse width 6 · 60 %\n- Source mix 4 · more VCO-1\n- Listen for: a reedy buzz.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco2.wave": "pulse",
+            "vco2.range": 12,
+            "vco2.fine": 0.4,
+            "pwm.amount": 6,
+            "mix.balance": 4
+          }
+        },
+        {
+          "title": "Put the mute in",
+          "module": "filter",
+          "why": "HPF takes away the bottom, and the low-pass closes to a narrow, slightly ringing band.\n- High-pass cutoff 5 · 274 Hz\n- Filter cutoff 4.5 · 472 Hz\n- Resonance 4 · 40 %\n- Filter key follow 6 · 72 %\n- Listen for: the horns moving to the next room.",
+          "set": {
+            "hpf.cutoff": 5,
+            "vcf.cutoff": 4.5,
+            "vcf.res": 4,
+            "vcf.kbd": 6
+          }
+        },
+        {
+          "title": "Play it gently",
+          "module": "env",
+          "why": "A small, slowish filter envelope gives the soft “wah” of a plunger.\n- Filter envelope depth 3 · 30 %\n- ENV-1 attack 4.5 · 100 ms\n- ENV-1 decay 4.5 · 220 ms\n- ENV-1 sustain 4 · 40 %\n- ENV-2 attack 3 · 29 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 8 · 80 %\n- ENV-2 release 2.5 · 45 ms\n- Listen for: a sigh at the front of each chord.",
+          "set": {
+            "vcf.env": 3,
+            "env1.attack": 4.5,
+            "env1.decay": 4.5,
+            "env1.sustain": 4,
+            "env2.attack": 3,
+            "env2.decay": 5,
+            "env2.sustain": 8,
+            "env2.release": 2.5
+          }
+        }
+      ],
+      "context": {
+        "hpf.cutoff": "The mute. At 0 it comes out.",
+        "vcf.res": "How nasal the horn is."
+      },
+      "tweaks": [
+        {
+          "id": "hpf.cutoff",
+          "try": "Move it slowly between 2 and 7",
+          "hear": "The mute goes in and comes out."
+        },
+        {
+          "id": "vcf.res",
+          "try": "Raise to 6",
+          "hear": "A plunger mute, close to the microphone."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
+    },
+    {
+      "id": "jp8-sforzando",
+      "name": "Sforzando",
+      "ref": "A chord struck hard, dropped to nothing, then swelled",
+      "artist": "Film score",
+      "tags": ["brass", "film score", "dramatic", "big"],
+      "level": 3,
+      "blurb": "The film trailer chord: a hit, a hush, and a long crescendo you play yourself.",
+      "how": "A sforzando hits hard and drops away at once. ENV-1 makes the hit by opening the filter and closing it nearly to nothing, while ENV-2 keeps the note sounding underneath. The crescendo is not in the envelopes. That part is a hand on CUT OFF FREQ over the held chord, and it is why these chords last two bars.",
+      "phrase": {
+        "bpm": 76,
+        "loop": true,
+        "steps": [
+          [0, 48, 7.9, 0.8],
+          [0, 55, 7.9, 0.8],
+          [0, 60, 7.9, 0.8],
+          [0, 63, 7.9, 0.8],
+          [0, 67, 7.9, 0.8],
+          [8, 44, 7.9, 0.8],
+          [8, 51, 7.9, 0.8],
+          [8, 56, 7.9, 0.8],
+          [8, 60, 7.9, 0.8],
+          [8, 63, 7.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A wide section",
+          "module": "osc",
+          "why": "Two sawtooths, a little apart.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1.2 · +12 cents\n- Source mix 5 · both\n- Listen for: five notes of brass.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco2.wave": "saw",
+            "vco2.range": 12,
+            "vco2.fine": 1.2,
+            "mix.balance": 5
+          }
+        },
+        {
+          "title": "Hit and hush",
+          "module": "env",
+          "why": "ENV MOD high with a quick decay to a low sustain: bright for an instant, then almost shut.\n- Filter cutoff 3 · 170 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 6.5 · 65 %\n- Filter key follow 4 · 48 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 3.5 · 100 ms\n- ENV-1 sustain 0.5 · 5 %\n- ENV-1 release 3 · 67 ms\n- Listen for: a blow, and a dark chord left behind.",
+          "set": {
+            "vcf.cutoff": 3,
+            "vcf.res": 1,
+            "vcf.env": 6.5,
+            "vcf.kbd": 4,
+            "env1.attack": 0,
+            "env1.decay": 3.5,
+            "env1.sustain": 0.5,
+            "env1.release": 3
+          }
+        },
+        {
+          "title": "Keep it sounding",
+          "module": "amp",
+          "why": "ENV-2 holds the level, so there is something there to swell.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 9 · 90 %\n- ENV-2 release 5 · 320 ms\n- Listen for: the held chord waiting. Now open the filter by hand.",
+          "set": {
+            "env2.attack": 0,
+            "env2.decay": 5,
+            "env2.sustain": 9,
+            "env2.release": 5
+          }
+        }
+      ],
+      "context": {
+        "vcf.cutoff": "The crescendo. Start low and take your time.",
+        "env1.decay": "The length of the blow."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Open from 3 to 7 while a chord is held",
+          "hear": "The orchestra getting to its feet."
+        },
+        {
+          "id": "env1.decay",
+          "try": "Raise to 6",
+          "hear": "The hit turns into a shout."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.3
+        }
+      }
+    },
+    {
+      "id": "jp8-brass-fall",
+      "name": "Falling Brass",
+      "ref": "A section that falls into each chord from a shade above",
+      "artist": "Funk",
+      "tags": ["brass", "funk", "stabs", "80s"],
+      "level": 3,
+      "blurb": "Tight funk stabs that drop into tune as they speak.",
+      "how": "Horn players bend into a note or fall off it, and it is most of what makes a riff sound played. Here ENV-1 moves the pitch as well as the filter, by a very small amount: every chord starts a shade sharp and drops into tune in the time it takes to speak. All the voices do it together, as a drilled section does.",
+      "phrase": {
+        "bpm": 106,
+        "loop": true,
+        "steps": [
+          [0, 62, 0.2, 0.8],
+          [0, 65, 0.2, 0.8],
+          [0, 69, 0.2, 0.8],
+          [0, 72, 0.2, 0.8],
+          [0.75, 62, 0.2, 0.8],
+          [0.75, 65, 0.2, 0.8],
+          [0.75, 69, 0.2, 0.8],
+          [0.75, 72, 0.2, 0.8],
+          [2, 55, 0.8, 0.8],
+          [2, 59, 0.8, 0.8],
+          [2, 62, 0.8, 0.8],
+          [2, 65, 0.8, 0.8],
+          [4, 62, 0.2, 0.8],
+          [4, 65, 0.2, 0.8],
+          [4, 69, 0.2, 0.8],
+          [4, 72, 0.2, 0.8],
+          [4.75, 65, 0.2, 0.8],
+          [4.75, 69, 0.2, 0.8],
+          [4.75, 72, 0.2, 0.8],
+          [4.75, 75, 0.2, 0.8],
+          [6, 64, 1.4, 0.8],
+          [6, 68, 1.4, 0.8],
+          [6, 71, 1.4, 0.8],
+          [6, 74, 1.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Bright and close",
+          "module": "osc",
+          "why": "Two sawtooths nearly in tune: a small section, close together.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.5 · +5 cents\n- Source mix 5 · both\n- Listen for: a tidy buzz.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco2.wave": "saw",
+            "vco2.range": 12,
+            "vco2.fine": 0.5,
+            "mix.balance": 5
+          }
+        },
+        {
+          "title": "A hard front",
+          "module": "env",
+          "why": "The filter opens at once, then falls back to where CUT OFF FREQ leaves it.\n- Filter slope -12dB/OCT\n- Filter cutoff 5.4 · 871 Hz\n- Resonance 1.5 · 15 %\n- Filter envelope depth 5.5 · 55 %\n- Filter key follow 5 · 60 %\n- ENV-1 attack 0.3 · 1 ms\n- ENV-1 decay 3.5 · 100 ms\n- ENV-1 sustain 0 · 0 %\n- ENV-1 release 2 · 30 ms\n- ENV-2 attack 0 · 1 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 1.8 · 23 ms\n- Listen for: stabs with teeth.",
+          "set": {
+            "vcf.slope": "12",
+            "vcf.cutoff": 5.4,
+            "vcf.res": 1.5,
+            "vcf.env": 5.5,
+            "vcf.kbd": 5,
+            "env1.attack": 0.3,
+            "env1.decay": 3.5,
+            "env1.sustain": 0,
+            "env1.release": 2,
+            "env2.attack": 0,
+            "env2.sustain": 10,
+            "env2.release": 1.8
+          }
+        },
+        {
+          "title": "Bend into it",
+          "module": "mod",
+          "why": "A touch of ENV-1 on both oscillators, so the pitch falls into each chord with the filter.\n- VCO modulator ENV-1 depth 0.6 · +0.2 st\n- VCO modulator destination BOTH\n- Listen for: the section falling into every chord.",
+          "set": {
+            "vcomod.env": 0.6,
+            "vcomod.target": "both"
+          }
+        }
+      ],
+      "context": {
+        "vcomod.env": "The fall. Past about 1.5 it is a joke.",
+        "env1.decay": "How long the fall takes, along with the bite."
+      },
+      "tweaks": [
+        {
+          "id": "vcomod.env",
+          "try": "Raise to 2",
+          "hear": "A section that has been at the bar."
+        },
+        {
+          "id": "vcf.env",
+          "try": "Lower to 3",
+          "hear": "The stabs lose their teeth."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.14
+        }
+      }
+    },
+    {
+      "id": "jp8-torn-brass",
+      "name": "Torn Brass",
+      "ref": "Hard sync played in chords, swept by the filter envelope’s twin",
+      "artist": "Synth rock",
+      "tags": ["brass", "rock", "sync", "aggressive"],
+      "level": 3,
+      "blurb": "Brass with a rip in it, in chords, for the last chorus.",
+      "how": "Sync is usually a lead sound: one oscillator forced to restart with the other, so moving its pitch tears the tone and leaves the note alone. On eight voices you can do that in chords. ENV-1 bends only VCO-2, so each chord rips open as it arrives and then settles into plain brass.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 45, 2.9, 0.8],
+          [0, 52, 2.9, 0.8],
+          [0, 57, 2.9, 0.8],
+          [0, 61, 2.9, 0.8],
+          [3, 43, 0.9, 0.8],
+          [3, 50, 0.9, 0.8],
+          [3, 55, 0.9, 0.8],
+          [3, 59, 0.9, 0.8],
+          [4, 50, 3.9, 0.8],
+          [4, 57, 3.9, 0.8],
+          [4, 62, 3.9, 0.8],
+          [4, 66, 3.9, 0.8],
+          [8, 41, 2.9, 0.8],
+          [8, 48, 2.9, 0.8],
+          [8, 53, 2.9, 0.8],
+          [8, 57, 2.9, 0.8],
+          [11, 43, 0.9, 0.8],
+          [11, 50, 0.9, 0.8],
+          [11, 55, 0.9, 0.8],
+          [11, 59, 0.9, 0.8],
+          [12, 45, 3.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 57, 3.9, 0.8],
+          [12, 61, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Lock them together",
+          "module": "osc",
+          "why": "SYNC makes the oscillators restart as one. VCO-2 is tuned well above, so there is a lot to tear.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 26 · +14 st\n- VCO-2 sync on\n- Source mix 6 · more VCO-2\n- Listen for: a hard, nasal chord.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco2.wave": "saw",
+            "vco2.range": 26,
+            "vco2.sync": true,
+            "mix.balance": 6
+          }
+        },
+        {
+          "title": "Rip it",
+          "module": "mod",
+          "why": "ENV-1 moves VCO-2’s pitch alone. Because of the sync you hear the tone tear and not the note.\n- VCO modulator ENV-1 depth 4 · +9.6 st\n- VCO modulator destination VCO-2\n- ENV-1 attack 0.5 · 2 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 3 · 30 %\n- ENV-1 release 3 · 67 ms\n- Listen for: a snarl at the front of every chord.",
+          "set": {
+            "vcomod.env": 4,
+            "vcomod.target": "vco2",
+            "env1.attack": 0.5,
+            "env1.decay": 5,
+            "env1.sustain": 3,
+            "env1.release": 3
+          }
+        },
+        {
+          "title": "Make it brass again",
+          "module": "filter",
+          "why": "A half-closed filter and its own share of ENV-1 round it off.\n- Filter cutoff 5.5 · 933 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 3 · 30 %\n- Filter key follow 4 · 48 %\n- ENV-2 attack 0 · 1 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 3 · 67 ms\n- Listen for: brass, with the rip still in it.",
+          "set": {
+            "vcf.cutoff": 5.5,
+            "vcf.res": 1,
+            "vcf.env": 3,
+            "vcf.kbd": 4,
+            "env2.attack": 0,
+            "env2.sustain": 10,
+            "env2.release": 3
+          }
+        }
+      ],
+      "context": {
+        "vcomod.env": "The size of the rip.",
+        "vcomod.target": "Keep it on VCO-2, or the whole chord bends."
+      },
+      "tweaks": [
+        {
+          "id": "vcomod.env",
+          "try": "Move it between 1 and 7",
+          "hear": "From a rasp to a scream."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Lower to 3.5",
+          "hear": "The rip behind a closed door."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.2
+        }
+      }
+    },
+    {
+      "id": "jp8-velvet-horns",
+      "name": "Velvet Horns",
+      "ref": "Soft low brass that never quite opens",
+      "artist": "Ambient",
+      "tags": ["brass", "ambient", "warm", "slow"],
+      "level": 3,
+      "blurb": "French horns at a distance: three hold, and one has something to say.",
+      "how": "What makes brass bright is how far the filter opens, so this one hardly opens at all. The steep −24 slope takes the buzz off, and ENV-1 rises slowly to a modest level and stays. Three horns hold the chord low down while the fourth moves by step above them, breathing where they breathe.",
+      "phrase": {
+        "bpm": 62,
+        "loop": true,
+        "steps": [
+          [0, 48, 3.9, 0.8],
+          [0, 55, 3.9, 0.8],
+          [0, 60, 3.9, 0.8],
+          [0, 64, 2.9, 0.8],
+          [3, 62, 0.9, 0.8],
+          [4, 45, 3.9, 0.8],
+          [4, 52, 3.9, 0.8],
+          [4, 55, 3.9, 0.8],
+          [4, 60, 2.9, 0.8],
+          [7, 59, 0.9, 0.8],
+          [8, 41, 3.9, 0.8],
+          [8, 48, 3.9, 0.8],
+          [8, 52, 3.9, 0.8],
+          [8, 57, 1.9, 0.8],
+          [10, 60, 1.9, 0.8],
+          [12, 43, 3.9, 0.8],
+          [12, 50, 3.9, 0.8],
+          [12, 53, 3.9, 0.8],
+          [12, 62, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A warm source",
+          "module": "osc",
+          "why": "Two sawtooths very slightly apart. All of the character comes from hiding them.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.4 · +4 cents\n- Source mix 5 · both\n- Listen for: far too bright, for now.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco2.wave": "saw",
+            "vco2.range": 12,
+            "vco2.fine": 0.4,
+            "mix.balance": 5
+          }
+        },
+        {
+          "title": "Hide most of it",
+          "module": "filter",
+          "why": "A low cutoff on the −24 slope.\n- Filter slope -24dB/OCT\n- Filter cutoff 2.8 · 148 Hz\n- Resonance 0.5 · 5 %\n- Filter key follow 4 · 48 %\n- Listen for: a hum, almost a choir.",
+          "set": {
+            "vcf.slope": "24",
+            "vcf.cutoff": 2.8,
+            "vcf.res": 0.5,
+            "vcf.kbd": 4
+          }
+        },
+        {
+          "title": "Let it breathe",
+          "module": "env",
+          "why": "ENV-1 opens the filter a little and slowly, and the level rises with it.\n- Filter envelope depth 3 · 30 %\n- ENV-1 attack 6.8 · 610 ms\n- ENV-1 decay 6 · 700 ms\n- ENV-1 sustain 6 · 60 %\n- ENV-1 release 5 · 320 ms\n- ENV-2 attack 6 · 350 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 5 · 320 ms\n- Listen for: each note growing out of the last.",
+          "set": {
+            "vcf.env": 3,
+            "env1.attack": 6.8,
+            "env1.decay": 6,
+            "env1.sustain": 6,
+            "env1.release": 5,
+            "env2.attack": 6,
+            "env2.sustain": 10,
+            "env2.release": 5
+          }
+        }
+      ],
+      "context": {
+        "vcf.cutoff": "The distance. Lower is further away.",
+        "env1.attack": "The breath."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Open slowly from 2.5 to 5 and back",
+          "hear": "The horns turn towards you, then away."
+        },
+        {
+          "id": "env1.attack",
+          "try": "Lower to 3",
+          "hear": "The players stop breathing together and just start."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.34
+        }
+      }
+    },
+    {
+      "id": "jp8-high-strings",
+      "name": "Thin Air Strings",
+      "ref": "A string line with everything below it removed",
+      "artist": "Disco",
+      "tags": ["strings", "disco", "bright", "high"],
+      "level": 3,
+      "blurb": "The glassy string line that floats over a disco mix.",
+      "how": "High strings work in a full mix because there is nothing underneath them. HPF takes the body away, so the line can be loud without covering the singer. The pulse width moves to keep it alive, and the release is long enough to join the notes without smearing the tune.",
+      "phrase": {
+        "bpm": 118,
+        "loop": true,
+        "steps": [
+          [0, 69, 2.9, 0.8],
+          [0, 76, 2.9, 0.8],
+          [3, 67, 0.9, 0.8],
+          [3, 74, 0.9, 0.8],
+          [4, 65, 2.9, 0.8],
+          [4, 72, 2.9, 0.8],
+          [7, 64, 0.9, 0.8],
+          [7, 71, 0.9, 0.8],
+          [8, 74, 1.9, 0.8],
+          [8, 81, 1.9, 0.8],
+          [10, 72, 1.9, 0.8],
+          [10, 79, 1.9, 0.8],
+          [12, 71, 3.9, 0.8],
+          [12, 76, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two thin waves",
+          "module": "osc",
+          "why": "Pulse waves with a moving width, the second an octave up.\n- VCO-1 waveform pulse\n- VCO-2 waveform pulse\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Pulse width source LFO\n- Pulse width 4.5 · 45 %\n- LFO rate 4.8 · 1.24 Hz\n- Source mix 5 · both\n- Listen for: a bright, busy line.",
+          "set": {
+            "vco1.wave": "pulse",
+            "vco2.wave": "pulse",
+            "vco2.range": 24,
+            "vco2.fine": 0.6,
+            "pwm.mode": "lfo",
+            "pwm.amount": 4.5,
+            "lfo.rate": 4.8,
+            "mix.balance": 5
+          }
+        },
+        {
+          "title": "Take the floor away",
+          "module": "filter",
+          "why": "HPF well up and the low-pass nearly open: only the top is left.\n- High-pass cutoff 6.5 · 532 Hz\n- Filter cutoff 7.5 · 3.6 kHz\n- Filter slope -12dB/OCT\n- Filter key follow 3 · 36 %\n- Listen for: the strings lifting off.",
+          "set": {
+            "hpf.cutoff": 6.5,
+            "vcf.cutoff": 7.5,
+            "vcf.slope": "12",
+            "vcf.kbd": 3
+          }
+        },
+        {
+          "title": "Bow it lightly",
+          "module": "amp",
+          "why": "A short, soft attack and a moderate release.\n- ENV-2 attack 4.5 · 100 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 9 · 90 %\n- ENV-2 release 4.5 · 220 ms\n- Listen for: a line that joins up.",
+          "set": {
+            "env2.attack": 4.5,
+            "env2.decay": 5,
+            "env2.sustain": 9,
+            "env2.release": 4.5
+          }
+        }
+      ],
+      "context": {
+        "hpf.cutoff": "How much air is under the strings.",
+        "pwm.amount": "The shimmer on the bow."
+      },
+      "tweaks": [
+        {
+          "id": "hpf.cutoff",
+          "try": "Move it slowly from 3 to 8",
+          "hear": "The strings float up and off."
+        },
+        {
+          "id": "env2.attack",
+          "try": "Raise to 7",
+          "hear": "They come in late, like a film."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.45
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
+    },
+    {
+      "id": "jp8-bowed-fifths",
+      "name": "Bowed Fifths",
+      "ref": "Open strings with the low ones slower to speak than the high",
+      "artist": "Minimalism",
+      "tags": ["strings", "minimalism", "slow", "open"],
+      "level": 3,
+      "blurb": "Bare fifths, bowed slowly, where each string has its own weight.",
+      "how": "A big string is slower to get moving than a small one. The KF switch on ENV-2 does that: the envelope follows the keyboard, so low notes swell and fade more slowly than high ones. One chord then arrives from the top down. With only roots and fifths, there is nothing to distract from it.",
+      "phrase": {
+        "bpm": 54,
+        "loop": true,
+        "steps": [
+          [0, 38, 7.9, 0.8],
+          [0, 45, 7.9, 0.8],
+          [0, 50, 7.9, 0.8],
+          [0, 57, 7.9, 0.8],
+          [0, 64, 7.9, 0.8],
+          [8, 36, 7.9, 0.8],
+          [8, 43, 7.9, 0.8],
+          [8, 48, 7.9, 0.8],
+          [8, 55, 7.9, 0.8],
+          [8, 62, 7.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Rosin",
+          "module": "osc",
+          "why": "A sawtooth, with a second a hair apart.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.3 · +3 cents\n- Source mix 4 · more VCO-1\n- Listen for: raw fifths.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco2.wave": "saw",
+            "vco2.range": 12,
+            "vco2.fine": 0.3,
+            "mix.balance": 4
+          }
+        },
+        {
+          "title": "A wooden body",
+          "module": "filter",
+          "why": "A half-closed filter and a little HPF: dark, without the boom.\n- High-pass cutoff 1.5 · 58 Hz\n- Filter cutoff 4.2 · 385 Hz\n- Resonance 1.5 · 15 %\n- Filter key follow 4 · 48 %\n- Listen for: a darker, smaller sound.",
+          "set": {
+            "hpf.cutoff": 1.5,
+            "vcf.cutoff": 4.2,
+            "vcf.res": 1.5,
+            "vcf.kbd": 4
+          }
+        },
+        {
+          "title": "Weight in the strings",
+          "module": "env",
+          "why": "ENV-2 slow, with KF on, so the bottom string takes longer than the top.\n- ENV-2 attack 7 · 700 ms\n- ENV-2 decay 6 · 700 ms\n- ENV-2 sustain 8 · 80 %\n- ENV-2 release 7 · 1.3 s\n- ENV-2 key follow on\n- Listen for: the top speaking first and the bottom arriving under it.",
+          "set": {
+            "env2.attack": 7,
+            "env2.decay": 6,
+            "env2.sustain": 8,
+            "env2.release": 7,
+            "env2.kf": true
+          }
+        }
+      ],
+      "context": {
+        "env2.kf": "On, low notes are slow. Off, the chord arrives in one piece.",
+        "vcf.cutoff": "The pressure of the bow."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Move it slowly between 3 and 6",
+          "hear": "The player leans on the bow and lets up."
+        },
+        {
+          "id": "env2.kf",
+          "try": "Switch it off",
+          "hear": "Five strings become one machine."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.34
+        }
+      }
+    },
+    {
+      "id": "jp8-tremolando",
+      "name": "Tremolando",
+      "ref": "A whole section shaking on one chord",
+      "artist": "Film score",
+      "tags": ["strings", "film score", "tense", "tremolo"],
+      "level": 3,
+      "blurb": "Strings trembling with nerves, waiting for something to come round the corner.",
+      "how": "Tremolando is a bow going back and forth as fast as it will go. The LFO does it on the loudness, near the top of its speed, and a little of the same LFO on the filter roughens the edges. The chords hardly move, only by half steps, because the shaking is what tells the story.",
+      "phrase": {
+        "bpm": 70,
+        "loop": true,
+        "steps": [
+          [0, 45, 3.9, 0.8],
+          [0, 52, 3.9, 0.8],
+          [0, 60, 3.9, 0.8],
+          [0, 64, 3.9, 0.8],
+          [4, 46, 3.9, 0.8],
+          [4, 53, 3.9, 0.8],
+          [4, 60, 3.9, 0.8],
+          [4, 64, 3.9, 0.8],
+          [8, 45, 3.9, 0.8],
+          [8, 52, 3.9, 0.8],
+          [8, 60, 3.9, 0.8],
+          [8, 63, 3.9, 0.8],
+          [12, 44, 3.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 59, 3.9, 0.8],
+          [12, 62, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A thin section",
+          "module": "osc",
+          "why": "Two sawtooths slightly apart, with a little HPF so the shake is clear.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.9 · +9 cents\n- Source mix 5 · both\n- High-pass cutoff 2.5 · 91 Hz\n- Listen for: a plain string chord.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco2.wave": "saw",
+            "vco2.range": 12,
+            "vco2.fine": 0.9,
+            "mix.balance": 5,
+            "hpf.cutoff": 2.5
+          }
+        },
+        {
+          "title": "Shake it",
+          "module": "mod",
+          "why": "The LFO on VCA at 2, running fast.\n- LFO rate 7.2 · 6.15 Hz\n- LFO waveform sine\n- Tremolo depth 2\n- Listen for: the bows starting to tremble.",
+          "set": {
+            "lfo.rate": 7.2,
+            "lfo.wave": "sine",
+            "vca.lfo": 2
+          }
+        },
+        {
+          "title": "Rough edges",
+          "module": "filter",
+          "why": "A little of the same LFO on the filter, so the tone shakes with the level.\n- Filter cutoff 5 · 663 Hz\n- Resonance 1.5 · 15 %\n- Filter LFO depth 1.5 · 15 %\n- Filter key follow 4 · 48 %\n- ENV-2 attack 5 · 160 ms\n- ENV-2 sustain 9 · 90 %\n- ENV-2 release 4.5 · 220 ms\n- Listen for: nerves.",
+          "set": {
+            "vcf.cutoff": 5,
+            "vcf.res": 1.5,
+            "vcf.lfo": 1.5,
+            "vcf.kbd": 4,
+            "env2.attack": 5,
+            "env2.sustain": 9,
+            "env2.release": 4.5
+          }
+        }
+      ],
+      "context": {
+        "lfo.rate": "The speed of the bows.",
+        "vcf.cutoff": "How near the trouble is."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Open slowly from 3.5 to 7",
+          "hear": "It is coming."
+        },
+        {
+          "id": "lfo.rate",
+          "try": "Lower to 5",
+          "hear": "Nerves turn into a wobble."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.26
+        }
+      }
     }
   ]
 }
