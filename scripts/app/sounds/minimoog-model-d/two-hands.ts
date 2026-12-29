@@ -516,12 +516,12 @@ export const TWO_HANDS: SoundSpec[] = [
   {
     id: 'mm-ghost-notes',
     name: 'Ghost Notes',
-    ref: 'A fingered funk bass whose quiet notes almost disappear, by a cable from VELOCITY to LOUDNESS',
+    ref: 'A fingered funk bass whose quiet notes almost disappear, by a cable from VELOCITY to FILTER',
     artist: 'Funk',
     tags: ['bass', 'funk', 'touch', 'patched'],
     level: 3,
     blurb: 'Half the notes in this line are barely there. Take them out and it stops dancing.',
-    how: 'A funk bassist plays as many notes you hardly hear as notes you do. They keep the hand moving. This patch sends VELOCITY to the LOUDNESS socket, so a light touch is quiet, and lets the filter stay the same for all of them. Loud and soft notes have one tone, as they do on a string, and only the weight changes.',
+    how: 'A funk bassist plays as many notes you hardly hear as notes you do. They keep the hand moving. This patch sends VELOCITY to the filter, which starts closed. A firm note opens it and speaks. A light one leaves it shut, and little more than the thud of a stopped string gets out.',
     bpm: 104,
     riff: touched(
       'D2*0.5~0.35 D2*0.25~0.12 D2*0.25~0.12 F2*0.5~0.3 D2*0.25~0.12 C2*0.25~0.15 D2*0.25~0.12 D2*0.25~0.12 G2*0.5~0.35 A2*0.25~0.15 G2*0.25~0.12 F2*0.5~0.3',
@@ -531,31 +531,34 @@ export const TWO_HANDS: SoundSpec[] = [
       {
         title: 'A round string',
         module: 'osc',
-        why: 'A triangle-saw for the string and a triangle an octave down for its weight.',
-        set: { ...osc(1, '8', 'shark', 8), ...osc(2, '16', 'tri', 6) },
+        why: 'A triangle-saw for the string and a triangle beside it for its weight.',
+        set: { ...osc(1, '8', 'shark', 8), ...osc(2, '8', 'tri', 6) },
         listen: 'a soft, thick tone.',
       },
       {
         title: 'Finger on string',
         module: 'filter',
-        why: 'A small, quick contour is the fingertip leaving the string.',
-        set: { ...filter(-1.4, 2, 3), ...contours([0, 2.2, 1.5], [0, 2.6, 5]) },
-        listen: 'a rounded thump with a little pop.',
+        why: 'CUTOFF all the way down, and a small, quick contour for the fingertip leaving the string.',
+        set: { ...filter(-5, 2, 1), ...contours([0, 2.2, 1.5], [0, 2.6, 5]) },
+        listen: 'a dull, muffled thump. The next step wakes it.',
       },
       {
         title: 'Weight from the keys',
         module: 'patch',
-        why: 'On the top panel, patch VELOCITY into LOUDNESS. Light notes now drop back behind heavy ones.',
-        cables: [['j.velOut', 'j.loudCv']],
+        why: 'On the top panel, patch VELOCITY into FILTER. Heavy notes now open it, and light ones stay behind them.',
+        cables: [['j.velOut', 'j.cutCv']],
         listen: 'the small notes falling away until you feel them more than you hear them.',
       },
     ],
-    context: { 'filter.contour': 'The same for every note. Only the loudness follows your touch.' },
+    context: {
+      'filter.cutoff':
+        'Where the lightest notes sit. Raise it and the ghosts turn into ordinary notes.',
+    },
     tweaks: [
       {
         id: 'filter.contour',
         try: 'Raise AMOUNT OF CONTOUR to 5',
-        hear: 'More pop, and the ghosts start to click.',
+        hear: 'The filter opens for every note, and the ghosts come out of hiding.',
       },
       { id: 'aenv.sustain', try: 'Drop SUSTAIN LEVEL to 0', hear: 'A palm on the strings.' },
     ],
@@ -1947,9 +1950,9 @@ export const TWO_HANDS: SoundSpec[] = [
     },
     tweaks: [
       {
-        id: 'mix.osc2',
-        try: 'Strike a note with the pitch wheel held slightly back, then let it go',
-        hear: 'The player leans into the note.',
+        id: 'ctl.glide',
+        try: 'Turn GLIDE to 0, strike a note with the pitch wheel held slightly back, then let it go',
+        hear: 'Every lean into a note is now your hand’s, and none of it the knob’s.',
       },
       {
         id: 'aenv.decay',

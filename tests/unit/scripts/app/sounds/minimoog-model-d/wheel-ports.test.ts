@@ -46,6 +46,14 @@ describe('the wheel ports', () => {
     for (const t of lfo) expect(t.try).toMatch(/mod wheel up$/);
   });
 
+  it('promise no modulation with the wheel down, in the lines the Model D wrote', () => {
+    const at = (id: string) => JSON.stringify(ported.find((s) => s.id === id));
+    expect(at('clang-bell')).not.toContain('steps turn it into metal');
+    expect(at('growl-filter-lead')).not.toContain('front edge and the growl');
+    expect(at('bubbling-res-bass')).toContain('Raise to 8, with the mod wheel up');
+    expect(at('mellow-drift-lead')).toContain('Raise to 5, with the mod wheel up');
+  });
+
   it('each have a song that moves the wheel, from rest or near it', () => {
     expect(WHEEL_PORT_SONGS.map((s) => s.sound).sort()).toEqual(ported.map((s) => s.id).sort());
     for (const s of WHEEL_PORT_SONGS) expect(Object.keys(s.lanes ?? {}), s.sound).toEqual([WHEEL]);

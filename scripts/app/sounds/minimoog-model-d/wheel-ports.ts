@@ -23,6 +23,8 @@ interface OnTheWheel {
   wheel: [tryIt: string, hear: string];
   /** Notes on controls that would no longer be true; null takes one out. */
   context?: Record<string, string | null>;
+  /** Other words of the Model D's that promise the modulation with the wheel down, and what to say instead. */
+  say?: [from: string, to: string][];
   riff: PhraseNote[];
   song: {
     name: string;
@@ -197,6 +199,12 @@ const PORTS: Record<string, OnTheWheel> = {
       'Clean, then a rasp, then a torn, clanging snarl.',
     ],
     context: { 'mod.mix': 'Fully left, so the mod wheel brings in only Oscillator 3.' },
+    say: [
+      [
+        'a fast run where every note has the hard front edge and the growl, with clean gaps between.',
+        'a fast run where every note has the hard front edge, with clean gaps between. Push the mod wheel up and the growl joins it.',
+      ],
+    ],
     riff: beatRiff(
       'D4*0.5 D4*0.25 F4*0.25 G4*0.5 A4*1.25 G4*0.25 F4*0.5 D4*0.5 C4*0.5 F4*0.25 E4*0.25 D4*0.5 A3*0.75 C4*0.25 D4*1.5'
     ),
@@ -263,6 +271,7 @@ const PORTS: Record<string, OnTheWheel> = {
       'mod.toFilter':
         'On, so the mod wheel moves the tone. OSCILLATOR MODULATION is off, so the pitch stays steady.',
     },
+    say: [['Raise to 5', 'Raise to 5, with the mod wheel up']],
     riff: beatRiff('A4*2 C5*1 B4*1 G4*2 E4*1 G4*1'),
     song: {
       name: 'Mellow drift: afternoon light',
@@ -1211,6 +1220,16 @@ const PORTS: Record<string, OnTheWheel> = {
       'The clang dies first and leaves the note, as a real bell does.',
     ],
     context: { 'mod.mix': 'Fully left, so the mod wheel brings in only Oscillator 3.' },
+    say: [
+      [
+        'Remember it; the next two steps turn it into metal.',
+        'Remember it; the next two steps put the metal under the mod wheel.',
+      ],
+      [
+        'a clang at the start that mellows as it rings out over more than a second.',
+        'with the mod wheel up, a clang at the start that mellows as it rings out over more than a second. With it down, the same note rings plain.',
+      ],
+    ],
     riff: beatRiff('C5*1 G5*1 E5*1 C6*1 A5*1 E5*1 G5*2'),
     song: {
       name: 'Clang bell: station thirteen',
@@ -1258,6 +1277,12 @@ const PORTS: Record<string, OnTheWheel> = {
     wheel: [
       'Move the mod wheel while the rhythm keeps going',
       'The mouth opens and shuts and the drone never moves.',
+    ],
+    say: [
+      [
+        '"boing-oing-oing".',
+        '"boing-oing-oing", with the mod wheel up. With it down, one plain "boing".',
+      ],
     ],
     riff: beatRiff('A2*0.5 A2*0.25 A2*0.25 A2*0.5 A2*0.25 A2*0.25 A2*0.25 A2*0.25 A2*0.5 A2*1'),
     song: {
@@ -1327,6 +1352,12 @@ const PORTS: Record<string, OnTheWheel> = {
       'Hold the mod wheel barely up, then at half',
       'First two harmonics trading places, then a whole scale of them.',
     ],
+    say: [
+      [
+        'so the sweep carries on for as long as you hold',
+        'so with the mod wheel up the sweep carries on for as long as you hold',
+      ],
+    ],
     riff: beatRiff('A2*8 G2*4 A2*4'),
     song: {
       name: 'Overtone chant: high pasture',
@@ -1372,6 +1403,13 @@ const PORTS: Record<string, OnTheWheel> = {
       'One bubble in a dry line is funnier than twenty.',
     ],
     context: { 'mod.mix': 'Fully left, so the mod wheel brings in only Oscillator 3.' },
+    say: [
+      [
+        'a funk line with the notes joined by a small slur and each held note bubbling until you let go.',
+        'a funk line with the notes joined by a small slur. Raise the mod wheel on a held note and it bubbles until you let go.',
+      ],
+      ['Raise to 8', 'Raise to 8, with the mod wheel up'],
+    ],
     riff: beatRiff('E2*1 E2*0.5~0.3 G2*0.5 A2*1.5 B2*0.5~0.3 E2*0.5~0.3 D2*0.5 B1*1 E2*2'),
     song: {
       name: 'Bubbling bass: deep end',
@@ -1463,12 +1501,29 @@ function modulated(s: SoundSpec, id: string): boolean {
   return panel['mod.srcA'] === 'osc3' && Number(panel['mod.mix'] ?? 10) < 10;
 }
 
+/** A port's own rewordings, on a sentence of the Model D's. One that no sentence takes any more is an error. */
+function reworded(id: string, say: [from: string, to: string][]) {
+  const unused = new Set(say.map(([from]) => from));
+  return {
+    text: (t: string): string =>
+      say.reduce((out, [from, to]) => {
+        if (!out.includes(from)) return out;
+        unused.delete(from);
+        return out.replace(from, () => to);
+      }, here(t)),
+    done: () => {
+      if (unused.size) throw new Error(`${id}: nothing says “${[...unused].join('”, “')}”`);
+    },
+  };
+}
+
 function onTheWheel(s: SoundSpec, w: OnTheWheel): SoundSpec {
   const at = s.steps.findIndex((st) => Number(st.set?.['mod.depth'] ?? 0) > 0);
   if (at < 0) throw new Error(`${s.id}: no step sets MOD DEPTH`);
   const [title, why, listen] = w.step;
+  const say = reworded(s.id, w.say ?? []);
   const words = { ...s.context, ...w.context, 'mod.depth': null };
-  return {
+  const ported: SoundSpec = {
     ...s,
     bpm: w.bpm ?? s.bpm,
     artist: w.artist ?? s.artist,
@@ -1482,9 +1537,13 @@ function onTheWheel(s: SoundSpec, w: OnTheWheel): SoundSpec {
         ? { title, module: st.module, why, listen, set: { ...st.set, 'mod.depth': 0 } }
         : {
             ...st,
-            why: here(st.why),
-            ...(st.listen !== undefined && { listen: here(st.listen) }),
-            ...(st.notes && { notes: allHere(st.notes) }),
+            why: say.text(st.why),
+            ...(st.listen !== undefined && { listen: say.text(st.listen) }),
+            ...(st.notes && {
+              notes: Object.fromEntries(
+                Object.entries(st.notes).map(([id, n]) => [id, say.text(n)])
+              ),
+            }),
           }
     ),
     context: allHere(
@@ -1499,6 +1558,7 @@ function onTheWheel(s: SoundSpec, w: OnTheWheel): SoundSpec {
       ...s.tweaks
         .filter((t) => t.id !== 'mod.depth')
         .slice(0, 3)
+        .map((t) => ({ ...t, try: say.text(t.try) }))
         .map((t) =>
           /^(lfo|mod|osc3)\./.test(t.id) && modulated(s, t.id)
             ? { ...t, try: `${t.try}, with the mod wheel up` }
@@ -1506,6 +1566,8 @@ function onTheWheel(s: SoundSpec, w: OnTheWheel): SoundSpec {
         ),
     ],
   };
+  say.done();
+  return ported;
 }
 
 /** The Model D's always-modulated patches in `PORTS`, on the Minimoog with the modulation on its wheel. */
