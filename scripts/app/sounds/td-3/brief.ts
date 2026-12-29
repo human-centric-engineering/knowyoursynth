@@ -47,7 +47,6 @@ export const BRIEF: Brief = {
     'Pads, strings and chords: one oscillator, one note, and an envelope with no attack or sustain.',
     'Vibrato: it has no LFO and no wheel.',
   ],
-  // Its songs are a hand on the filter, more than any other synth's. Its riffs are one- and two-bar loops, so where a
-  // Model D patch has a longer pattern, one of these has a part B.
-  targets: { lanes: [0.25, 0.4], twoPart: [0.25, 0.6] },
+  // Its songs are a hand on the filter, more than any other synth's.
+  targets: { lanes: [0.25, 0.4] },
 };

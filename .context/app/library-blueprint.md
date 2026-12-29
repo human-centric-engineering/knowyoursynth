@@ -18,21 +18,45 @@ makes a library its own is the synth's **brief**, decided before a patch is writ
 
 ## Starting targets
 
-The Model D's own shares, as ranges (`TARGETS` in `scripts/app/sounds/brief-kit.ts`). A brief changes any that do not suit
-its synth, and says why.
+The shares of the first four libraries brought up to it, as ranges (`TARGETS` in `scripts/app/sounds/brief-kit.ts`). A
+brief changes any that do not suit its synth, and says why.
 
-| Share of the library      | Model D, 2026-12-28 | Target  |
-| ------------------------- | ------------------- | ------- |
-| With effects              | 82%                 | 70–85%  |
-| Playing a library pattern | 75%                 | 75–100% |
-| Two-part song             | 33%                 | 25–40%  |
-| Mod lanes, wheel included | 21%                 | 15–30%  |
-| Beginner                  | 24%                 | 20–35%  |
-| Advanced                  | 22%                 | 15–30%  |
+| Share of the library      | Model D | TB-303 | TD-3 | Jupiter-8 | Target  |
+| ------------------------- | ------- | ------ | ---- | --------- | ------- |
+| With effects              | 82%     | 80%    | 76%  | 84%       | 70–85%  |
+| Playing a library pattern | 75%     | 76%    | 76%  | 80%       | 75–100% |
+| Two-part song             | 33%     | 56%    | 59%  | 57%       | 25–60%  |
+| Mod lanes, wheel included | 21%     | 39%    | 31%  | 30%       | 15–40%  |
+| Beginner                  | 24%     | 25%    | 20%  | 21%       | 20–35%  |
+| Advanced                  | 22%     | 15%    | 17%  | 16%       | 15–30%  |
+| Plain chords              | 0%      | 0%     | 0%   | 18%       | 0–15%   |
+
+Two-part songs and lanes started at the Model D's 25–40% and 15–30%. All three synths after it went past the first, with
+short riffs that wanted a part B, and two went past the second.
 
 **Every synth is brought up to these, with at least 150 patches** (`LIBRARY_SIZE`; owner's ruling, 2026-12-28). A library
 that already has more keeps them. Decide a small library's new patches from its brief, abilities first, and hold its
 shares to the finished 150 and not to what it has today.
+
+## Not boring
+
+The Jupiter-8 met every target the first time and the owner still found some of it "a bit boring and not very
+imaginative" (t-487). 31% of it was one thing: slow block chords, nothing else moving. The big
+libraries of the other chord synths have between 10% and 24%. Rewrite those riffs before voicing or writing songs: a song's part A
+is the riff.
+
+**The scorecard counts these as plain chords, and lists them**: three notes or more struck together every time, two beats
+or more apart, in every part, with no arpeggiator running. Keep a few, where the lesson is the sound of one held chord.
+For the rest, choose what suits the sound, and not the same one each time:
+
+- a tune over the chords, or a bass that moves under them;
+- voices that enter one at a time, or lines that move against each other;
+- chords off the beat, or in a rhythm;
+- gaps, so a release, an echo or a dead stop is heard;
+- a split, with an arpeggio under a held line.
+
+The Jupiter-8 is still a little over, at 18%, after twenty-four of the twenty-five were rewritten. The count reads notes
+and cannot hear a dull tune. That is the owner's listen.
 
 ## A synth's brief
 
@@ -70,18 +94,36 @@ rest of its set is written.
 ## Bringing a library up to it
 
 1. Write the brief, run the scorecard, and agree both with the owner.
-2. Voice the effects for what is there. It changes most for least work.
-3. Write songs for the abilities that are short, on patches already in the library where they fit. They go in
+2. Rewrite the plain riffs, and check each lesson against `toEngine()`: on the Jupiter-8 seven patches did not do what
+   their lesson said, among them "slow" attacks set low on a knob whose curve is not even.
+3. Voice the effects for what is there. It changes most for least work.
+4. Put about ten in front of the owner **now**, plain ones included. On the Jupiter-8 the listen came last, and
+   twenty-five patches were done twice.
+5. Write songs for the abilities that are short, on patches already in the library where they fit. They go in
    `scripts/app/sounds/<id>/songs.ts`: part A is the patch's own riff, part B is written to answer it, and a lane rides a
    control the patch's lesson names (`riff-songs.ts`). On a synth that plays chords, write part B by the beat with
-   `chords` (`A2+E3+C4*4`, a line for each hand) or `rhythm`, the riff's own rhythm on other chords (`jupiter-8/songs.ts`). Add the synth to `TASKS` in `write-songs.ts`, then run
+   `chords` (`A2+E3+C4*4`, a line for each hand) or `rhythm`, the riff's own rhythm on other chords
+   (`jupiter-8/songs.ts`). Add the synth to `TASKS` in `write-songs.ts`, then run
    `npx tsx scripts/app/sounds/write-songs.ts <id>`.
-4. Write new patches only for what is still short.
-5. Put about ten in front of the owner, then finish the set.
+6. Write new patches only for what is still short, and up to 150.
+
+## What goes wrong
+
+- **An arpeggiator keeps its own time.** Set its rate to the tempo of the pattern the patch opens with, and give it chords:
+  over a sequence of single notes it breaks up what is already broken up. Add the synth to
+  `tests/unit/scripts/app/sounds/arpeggio-tempo.test.ts`.
+- **A patch named after a record has to play that record's part**, with the drums it would have. Listen to all of it
+  together: each piece can be right and the whole not hang together.
+- **A riff ends on the beat its last note reaches.** A last chord cut short makes an odd-length loop.
+- **A chord patch's notes may ring over each other.** Do not cut them short as if they were slides.
 
 ## Every synth, in this order
 
-All 76 other libraries are brought up to the blueprint, each with its own brief. On 2026-12-28 the Model D's was the only
-one with effects, two-part songs or lanes. The TB-303 (t-486) and the Jupiter-8 (t-487) go first because they are the two
-least like the Model D (the TD-3 goes with the TB-303, and leans on the distortion that one lacks): what they teach corrects this page (t-488) before it is used on the rest, which follow in groups of
-like synths. The groups and their tasks are on the Hub, under §73.
+All 76 other libraries are brought up to the blueprint, each with its own brief. The TB-303 and TD-3 (t-486) and the
+Jupiter-8 (t-487) are done, and this page is corrected from them (t-488). The rest follow in groups of like synths, on the
+Hub under §73.
+
+**One synth is one PR**, sized L, so the owner can listen to each as it lands. Two share a PR, sized XL, only where
+one's patches carry over to the other, as the TB-303's did to the TD-3. A group is split into those tasks when it is
+reached. Measure a synth by how many patches it lacks: at 150 already, the work is effects, eighty to ninety-five songs
+and about fourteen new patches. Thirty-seven libraries have fewer than thirty, and there the patches are most of the work.

@@ -16,6 +16,7 @@ import { getSynthDef } from '@/lib/app/synths/defs';
 import { presetState } from '@/lib/app/synths/lib/patch';
 import { validatePreset } from '@/lib/app/synths/validate';
 import {
+  isPlainChords,
   isSong,
   LEAST_PATCHES,
   LIBRARY_SIZE,
@@ -102,6 +103,7 @@ export function score(
         of,
         t.advanced
       ),
+      line('Plain chords', count(isPlainChords), of, t.plainChords),
     ],
     mix: Object.entries(brief?.mix ?? {}).map(([tag, share]) =>
       line(
@@ -142,7 +144,9 @@ function libraryOf(id: string, patterns: Map<string, Pattern>): Played[] {
     if (!checked.ok) throw new Error(JSON.stringify(checked.problems));
     const { values, cables } = presetState(def, checked.value);
     const pattern = patterns.get(`${id}/${checked.value.id}`) ?? null;
-    return { sound: checked.value, values, cables: cables.length, pattern };
+    const patched = Object.fromEntries(cables.flatMap((c) => [c.from, c.to]).map((j) => [j, true]));
+    const arpeggiating = def.toEngine(values, { wheel: 0, patched }).arp?.on ?? false;
+    return { sound: checked.value, values, cables: cables.length, pattern, arpeggiating };
   });
 }
 
@@ -163,11 +167,13 @@ async function main([only]: string[]): Promise<void> {
     const brief = await briefOf(only);
     const library = libraryOf(only, patterns);
     const s = score(library, brief);
+    const plain = library.filter(isPlainChords).map((p) => p.sound.id);
     const toWrite = Math.max(0, LIBRARY_SIZE - library.length);
     console.log(
       `${only}: ${library.length} patches${toWrite ? `, ${toWrite} short of ${LIBRARY_SIZE}` : ''}${brief ? '' : ', no brief yet'}\n`
     );
     s.shares.forEach((l) => console.log(show(l)));
+    if (plain.length) console.log(`\nOnly slow block chords: ${plain.join(', ')}`);
     if (!brief) return;
     console.log('\nKinds of sound');
     s.mix.forEach((l) => console.log(show(l)));
@@ -189,7 +195,7 @@ async function main([only]: string[]): Promise<void> {
       return pct(l ? l.count / l.of : 0).padStart(4);
     };
     console.log(
-      `${id.padEnd(22)}${String(library.length).padStart(4)}  effects ${at('Effects')}  pattern ${at('Library pattern')}  two-part ${at('Two-part song')}  lanes ${at('Mod lanes')}  ${brief ? `${abilities.filter((a) => a.short).length} of ${abilities.length} abilities short` : 'no brief'}`
+      `${id.padEnd(22)}${String(library.length).padStart(4)}  effects ${at('Effects')}  pattern ${at('Library pattern')}  two-part ${at('Two-part song')}  lanes ${at('Mod lanes')}  plain ${at('Plain chords')}  ${brief ? `${abilities.filter((a) => a.short).length} of ${abilities.length} abilities short` : 'no brief'}`
     );
   }
 }

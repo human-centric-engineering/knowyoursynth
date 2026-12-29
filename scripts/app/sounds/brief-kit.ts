@@ -15,6 +15,8 @@ export interface Played {
   cables: number;
   /** The library pattern it plays by default, if it has one. */
   pattern: Pattern | null;
+  /** Whether the synth's own arpeggiator is running, which breaks up the chords it is given. */
+  arpeggiating: boolean;
 }
 
 export interface Ability {
@@ -36,6 +38,8 @@ export interface Targets {
   lanes: Share;
   beginner: Share;
   advanced: Share;
+  /** Patches that only play slow block chords (`isPlainChords`). */
+  plainChords: Share;
 }
 
 export interface Brief {
@@ -52,14 +56,18 @@ export interface Brief {
   targets?: Partial<Targets>;
 }
 
-/** Where every library starts: the Model D's own shares, rounded. A brief changes the ones that do not suit its synth. */
+/**
+ * Where every library starts: the shares of the first four brought up to the blueprint, rounded. A brief changes the ones
+ * that do not suit its synth.
+ */
 export const TARGETS: Targets = {
   effects: [0.7, 0.85],
   pattern: [0.75, 1],
-  twoPart: [0.25, 0.4],
-  lanes: [0.15, 0.3],
+  twoPart: [0.25, 0.6],
+  lanes: [0.15, 0.4],
   beginner: [0.2, 0.35],
   advanced: [0.15, 0.3],
+  plainChords: [0, 0.15],
 };
 
 /** The fewest patches a synth's library holds (owner's ruling, 2026-12-28). */
@@ -75,26 +83,43 @@ export const isSong = (p: Pattern | null): boolean =>
 export const num = (p: Played, id: string): number => Number(p.values[id] ?? 0);
 
 /**
- * The notes a patch plays, a pass at a time: each part of its library pattern once, as the sequencer compiles it with
- * every chance taken, or its riff where it has no pattern.
+ * What a patch plays, a pass at a time: each part of its library pattern once, as the sequencer compiles it with every
+ * chance taken, or its riff where it has no pattern.
  */
-function passesOf(p: Played): PhraseNote[][] {
+function loopsOf(p: Played): { notes: PhraseNote[]; beats: number }[] {
   const { pattern } = p;
-  if (!pattern) return [p.sound.phrase.steps];
-  return [...new Set(pattern.chain)].map(
-    (part) => compileLoop(pattern, { loop: pattern.chain.indexOf(part), rng: () => 0 }).notes
+  if (!pattern) {
+    const notes = p.sound.phrase.steps;
+    return [{ notes, beats: Math.ceil(Math.max(0, ...notes.map(([t, , len]) => t + len))) }];
+  }
+  return [...new Set(pattern.chain)].map((part) =>
+    compileLoop(pattern, { loop: pattern.chain.indexOf(part), rng: () => 0 })
   );
 }
 
-/** The biggest chord it plays. */
-export const chordOf = (p: Played): number => {
-  const sizes = passesOf(p).flatMap((notes) => {
-    const at = new Map<number, number>();
-    for (const [t] of notes) at.set(t, (at.get(t) ?? 0) + 1);
-    return [...at.values()];
-  });
-  return Math.max(0, ...sizes);
+const passesOf = (p: Played): PhraseNote[][] => loopsOf(p).map((l) => l.notes);
+
+/** How many notes are struck at each moment something is. */
+const struck = (notes: PhraseNote[]): number[] => {
+  const at = new Map<number, number>();
+  for (const [t] of notes) at.set(t, (at.get(t) ?? 0) + 1);
+  return [...at.values()];
 };
+
+/** The biggest chord it plays. */
+export const chordOf = (p: Played): number => Math.max(0, ...passesOf(p).flatMap(struck));
+
+/**
+ * Whether all it plays is slow block chords: three notes or more struck together every time, two beats or more apart, in
+ * every part. Twenty-five of the Jupiter-8's did, and the owner heard them as boring (t-487). A tune, a moving bass, a
+ * voice that enters late, a rhythm or a running arpeggiator is enough to clear it.
+ */
+export const isPlainChords = (p: Played): boolean =>
+  !p.arpeggiating &&
+  loopsOf(p).every(({ notes, beats }) => {
+    const chords = struck(notes);
+    return chords.length > 0 && chords.every((n) => n >= 3) && beats / chords.length >= 2;
+  });
 
 /**
  * How many of its notes run into a later one: a slide on a synth that glides when keys overlap. The notes of one
