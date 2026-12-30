@@ -11834,8 +11834,8 @@
       ],
       "fx": {
         "drive": {
-          "amount": 0.12,
-          "tone": 0.507
+          "amount": 0.15,
+          "tone": 0.669
         },
         "reverb": {
           "size": 0.545,
@@ -14919,7 +14919,7 @@
       "id": "j4-fifths-two-by-two",
       "name": "Fifths, Two by Two",
       "ref": "A driving riff of open fifths with two voices on every note",
-      "artist": "New wave",
+      "artist": "Post-punk",
       "tags": ["keys", "duet", "new wave", "80s"],
       "level": 2,
       "blurb": "A hard, open riff in fifths, twice as thick as two notes should be.",

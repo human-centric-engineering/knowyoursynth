@@ -524,7 +524,7 @@ export const ADVANCED: SoundSpec[] = [
     id: 'j4-fifths-two-by-two',
     name: 'Fifths, Two by Two',
     ref: 'A driving riff of open fifths with two voices on every note',
-    artist: 'New wave',
+    artist: 'Post-punk',
     tags: ['keys', 'duet', 'new wave', '80s'],
     level: 2,
     blurb: 'A hard, open riff in fifths, twice as thick as two notes should be.',

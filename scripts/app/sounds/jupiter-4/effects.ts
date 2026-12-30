@@ -119,7 +119,7 @@ export const EFFECTS: Record<string, PatternFx> = {
   'j4-tv-siren-stab': voiced(90, { echo: [0.75, 0.34, 0.19], room: [2.2, 0.23] }),
   'j4-space-whoosh': voiced(60, { echo: [0.75, 0.42, 0.21], room: [4.4, 0.33] }),
   'j4-psychedelic-sweep-arp': voiced(132, { echo: [0.75, 0.42, 0.23], room: [2.8, 0.25] }),
-  'j4-haunted-library-organ': voiced(96, { drive: [0.12, 3200], room: [3, 0.28] }),
+  'j4-haunted-library-organ': voiced(96, { drive: [0.15, 5200], room: [3, 0.28] }),
   'j4-public-info-pad': voiced(70, { echo: [0.75, 0.3, 0.14], room: [3.6, 0.3] }),
   'j4-pumping-chords': voiced(75, { room: [2.2, 0.22] }),
   'j4-chill-chop-pluck': voiced(90, { echo: [0.75, 0.36, 0.2], room: [2.6, 0.26] }),
