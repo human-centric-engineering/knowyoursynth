@@ -198,6 +198,92 @@ describe('chords by the beat', () => {
     ]);
   });
 
+  describe('on a solo patch split at C4', () => {
+    const jupiter6 = getSynthDef('jupiter-6')!;
+    const build = (set: Record<string, string | boolean>, ...lines: string[]) => {
+      const hands = riff(...lines);
+      const sound = { ...hands, steps: [{ ...hands.steps[0], set }] };
+      return buildRiffSong(jupiter6, sound, spec({ chords: ['C4*4'] }));
+    };
+    const heard = (pattern: ReturnType<typeof build>) =>
+      pattern.parts[0].steps.flatMap((s) =>
+        s.notes.map((n) => [n.note, Math.round((n.gate / 4) * 10) / 10, !!s.slide])
+      );
+    const solo = (...lines: string[]) =>
+      build({ 'voice.solo': true, 'kbd.keyMode': 'split2' }, ...lines);
+
+    it('slides a note held into the next in the same half', () => {
+      expect(heard(solo('C3*1~1.3 D3*3~2.9'))).toEqual([
+        [48, 1, true],
+        [50, 2.9, false],
+      ]);
+      expect(heard(solo('E4*1~1.3 F4*3~2.9'))).toEqual([
+        [64, 1, true],
+        [65, 2.9, false],
+      ]);
+    });
+
+    it('keeps both notes whole where one is held across the split, either way', () => {
+      expect(heard(solo('C3*4~3.9', '-*1 E4*3~2.9'))).toEqual([
+        [48, 3.9, false],
+        [64, 2.9, false],
+      ]);
+      expect(heard(solo('E4*4~3.9', '-*1 C3*3~2.9'))).toEqual([
+        [64, 3.9, false],
+        [48, 2.9, false],
+      ]);
+    });
+
+    it('counts the split key itself in the upper half', () => {
+      expect(heard(solo('B3*1~1.3 C4*3~2.9'))).toEqual([
+        [59, 1.3, false],
+        [60, 2.9, false],
+      ]);
+      expect(heard(solo('C4*1~1.3 D4*3~2.9'))).toEqual([
+        [60, 1, true],
+        [62, 2.9, false],
+      ]);
+    });
+
+    it('holds a note under the other half’s slides', () => {
+      expect(heard(solo('C3*4~3.9', '-*1 E4*1~1.3 F4*1~1.3 G4*1~0.9'))).toEqual([
+        [48, 3.9, false],
+        [64, 1, true],
+        [65, 1, true],
+        [67, 0.9, false],
+      ]);
+    });
+
+    it('slides past the other half’s notes to the next in its own', () => {
+      const pattern = solo('C3*2~2.3 D3*2~1.9', '-*0.25 E4*0.5~0.4 G4*3.25~0.5');
+      expect(heard(pattern)).toEqual([
+        [48, 2, true],
+        [64, 0.4, false],
+        [67, 0.5, false],
+        [50, 1.9, false],
+      ]);
+      const { notes } = compileLoop(pattern, { loop: 0, rng: seededRng(1) });
+      const [low, , , next] = notes;
+      expect(next[1]).toBe(50);
+      expect(low[0] + low[2]).toBeGreaterThan(next[0]);
+    });
+
+    it('leaves a step both hands start on as written, as its mark would hold them both', () => {
+      expect(heard(solo('C3*1~1.3 D3*3~2.9', 'E4*4~0.1'))).toEqual([
+        [48, 1.3, false],
+        [64, 0.1, false],
+        [50, 2.9, false],
+      ]);
+    });
+
+    it('marks no slide where the split patch is not solo', () => {
+      expect(heard(build({ 'kbd.keyMode': 'split2' }, 'C3*1~1.3 D3*3~2.9'))).toEqual([
+        [48, 1.3, false],
+        [50, 2.9, false],
+      ]);
+    });
+  });
+
   it('plays the riff’s rhythm on other chords', () => {
     const stabs = riff('C4+E4*1.5~0.25 C4+E4*2.5~2.4');
     expect(partB(stabs, { rhythm: 'F4+A4*1 G4+B4*3' })).toEqual([

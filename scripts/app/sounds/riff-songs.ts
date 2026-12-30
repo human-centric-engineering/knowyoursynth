@@ -12,7 +12,7 @@ import {
   type Pattern,
   type Step,
 } from '@/lib/app/sequencer/pattern';
-import type { PhraseNote, Preset, SynthDef } from '@/lib/app/synths/contract';
+import type { EngineParams, PhraseNote, Preset, SynthDef } from '@/lib/app/synths/contract';
 import { presetState } from '@/lib/app/synths/lib/patch';
 import {
   buildSong,
@@ -69,12 +69,24 @@ const usualVelocity = (a: Pattern): number | undefined =>
   );
 
 /**
+ * The step that starts the next note after step `i`'s, or -1. On a keyboard split at `split`, the next in the same half:
+ * below the split, or from it up, as the engine deals its keys (`sideOf`, `dsp-core.ts`).
+ */
+function nextNote(steps: Step[], i: number, split?: number): number {
+  const sideOf = (note: number) => split !== undefined && note < split;
+  const [first] = steps[i].notes;
+  return steps.findIndex(
+    (s, k) => k > i && s.notes.some((n) => !first || sideOf(n.note) === sideOf(first.note))
+  );
+}
+
+/**
  * Slid notes held until just past the note they slide to. The sequencer does that for a slide to the very next step, but
  * a longer one plays its own gate, and one that ended where the next note starts would strike it again and not glide.
  */
-export function slidesHeld(steps: Step[]): Step[] {
+export function slidesHeld(steps: Step[], split?: number): Step[] {
   return steps.map((step, i) => {
-    const next = steps.findIndex((s, k) => k > i && s.notes.length > 0);
+    const next = nextNote(steps, i, split);
     if (!step.slide || next - i < 2) return step;
     return { ...step, notes: step.notes.map((n) => ({ ...n, gate: next - i + SLIDE_OVERLAP })) };
   });
@@ -83,10 +95,12 @@ export function slidesHeld(steps: Step[]): Step[] {
 /**
  * A riff's steps with each note that runs into the next marked as a slide. A riff can only say a slide by its length;
  * a pattern has a mark for it, and without the mark the overlap counts as two notes at once.
+ * With a `split`, each half slides by itself. A step's mark holds all its notes, so one both hands start on is left as
+ * written: the overlap still glides.
  */
-export function slidesMarked(steps: Step[]): Step[] {
+export function slidesMarked(steps: Step[], split?: number): Step[] {
   return steps.map((step, i) => {
-    const next = steps.findIndex((s, k) => k > i && s.notes.length > 0);
+    const next = nextNote(steps, i, split);
     const [only, second] = step.notes;
     if (!only || second || next < 0 || only.nudge || only.gate <= next - i) return step;
     return { ...step, notes: [{ ...only, gate: next - i }], slide: true };
@@ -94,14 +108,11 @@ export function slidesMarked(steps: Step[]): Step[] {
 }
 
 /**
- * A patch with a voice to spare, an oscillator to a key (`oscAssign` 'poly'), or a voice for each half of a split: there
- * a note held into the next still rings, or is the other hand, and is no slide.
+ * A patch with a voice to spare, or an oscillator to a key (`oscAssign` 'poly'): there a note held into the next still
+ * rings, and is no slide. Both halves of a split go by the one `poly.mono`.
  */
-function playsChords(def: SynthDef, sound: Preset): boolean {
-  const { values } = presetState(def, sound, sound.steps.length - 1);
-  const { poly, oscAssign, layer } = def.toEngine(values, { wheel: 0, patched: {} });
-  return (!!poly && !poly.mono) || oscAssign?.mode === 'poly' || layer?.split != null;
-}
+const playsChords = ({ poly, oscAssign }: EngineParams): boolean =>
+  (!!poly && !poly.mono) || oscAssign?.mode === 'poly';
 
 /** Part B with every plain note given `gate`, or as much of it as fits before the next: one written `C2:3`, or that slides on, keeps its own. */
 function gated(text: string, gate: number): string {
@@ -246,7 +257,11 @@ function partB(a: Pattern, s: RiffSong): { notes: string } | { steps: Step[] } {
 export function buildRiffSong(def: SynthDef, sound: Preset, s: RiffSong): Pattern {
   const a = importPhrase(sound.phrase);
   const riff = a.parts[0].steps;
-  const steps = playsChords(def, sound) ? riff : slidesMarked(riff);
+  const { values } = presetState(def, sound, sound.steps.length - 1);
+  const engine = def.toEngine(values, { wheel: 0, patched: {} });
+  const chords = playsChords(engine);
+  const split = chords ? undefined : engine.layer?.split;
+  const steps = chords ? riff : slidesMarked(riff, split);
   const lanes = Object.entries(s.lanes ?? {});
   for (const [id] of lanes)
     if (!sound.tweaks.some((t) => tweakNamesLane(t, id)))
@@ -277,8 +292,8 @@ export function buildRiffSong(def: SynthDef, sound: Preset, s: RiffSong): Patter
   const song: Pattern = {
     ...pattern,
     parts: [
-      { ...first, steps: slidesHeld(first.steps) },
-      { ...second, steps: slidesHeld(second.steps).map(soft) },
+      { ...first, steps: slidesHeld(first.steps, split) },
+      { ...second, steps: slidesHeld(second.steps, split).map(soft) },
     ],
   };
   if (song.lanes?.length) checkHands(def, sound, song);
