@@ -12117,13 +12117,13 @@
         {
           "title": "Build",
           "module": "filter",
-          "why": "A slowly opening filter and a soft ring.\n- CUTOFF FREQUENCY −2 · 159 Hz: dark at rest.\n- EMPHASIS 2.5: a little.\n- AMOUNT OF CONTOUR 4.5: a big opening.\n- ATTACK (filter env) 7 · 2.2 s\n- DECAY (filter env) 7.5 · 3.3 s\n- SUSTAIN (filter env) 8\n- ATTACK (loudness env) 0 · 1 ms: quick and full.\n- DECAY (loudness env) 3 · 350 ms: the fade carries on after you let go.\n- SUSTAIN (loudness env) 10\n- Decay on: a slow rise that holds.\n- Listen for: the line glowing brighter as the chord holds.",
+          "why": "A slowly opening filter and a soft ring.\n- CUTOFF FREQUENCY −2 · 159 Hz: dark at rest.\n- EMPHASIS 2.5: a little.\n- AMOUNT OF CONTOUR 5.5: a big opening.\n- ATTACK (filter env) 6.5 · 1.5 s\n- DECAY (filter env) 10 · 10 s: so long that the gaps between the notes hardly set the filter back.\n- SUSTAIN (filter env) 8\n- ATTACK (loudness env) 0 · 1 ms: quick and full.\n- DECAY (loudness env) 3 · 350 ms: the fade carries on after you let go.\n- SUSTAIN (loudness env) 10\n- Decay on: a slow rise that holds.\n- Listen for: the line glowing brighter as the chord holds.",
           "set": {
             "filter.cutoff": -2,
             "filter.emphasis": 2.5,
-            "filter.contour": 4.5,
-            "fenv.attack": 7,
-            "fenv.decay": 7.5,
+            "filter.contour": 5.5,
+            "fenv.attack": 6.5,
+            "fenv.decay": 10,
             "fenv.sustain": 8,
             "aenv.attack": 0,
             "aenv.decay": 3,
