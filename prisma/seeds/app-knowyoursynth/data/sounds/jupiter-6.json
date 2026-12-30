@@ -302,7 +302,7 @@
       "id": "jp6-sync-lead",
       "name": "Sync Lead",
       "ref": "A tearing mono lead whose tone sweeps down at each note’s start, straight out of new wave",
-      "artist": "New wave",
+      "artist": "New wave lead",
       "tags": ["lead", "new wave", "80s"],
       "level": 2,
       "blurb": "A tearing mono lead whose tone sweeps down at the start of every note.",
@@ -1023,7 +1023,7 @@
       "id": "jp6-noise-snare",
       "name": "Noise Snare",
       "ref": "A pitched thump with a burst of noise on top: the snare of an early drum machine",
-      "artist": "Electro",
+      "artist": "Electro drums",
       "tags": ["perc", "electro", "80s"],
       "level": 2,
       "blurb": "A short snare hit: a pitched thump with a burst of noise on top.",
@@ -1375,7 +1375,7 @@
       "tags": ["pad", "soundtrack", "80s"],
       "level": 2,
       "blurb": "Warm chords whose notes slide into each other as the chords change.",
-      "how": "Portamento works on every voice at once, so when one chord moves to the next each voice slides from its old note to its new one. Soft saws, a closed filter and slow envelopes make it a pad.",
+      "how": "Portamento works on every voice at once: each one slides to its new note from the last it played, so a whole chord is on the move at every change. Soft saws, a closed filter and slow envelopes make it a pad.",
       "phrase": {
         "bpm": 70,
         "loop": true,
@@ -11192,7 +11192,7 @@
         {
           "id": "vco1.square",
           "try": "Switch off",
-          "hear": "Only the sawtooth is left, and the bottom goes with the square."
+          "hear": "Only the sawtooth is left: buzzier, and with less weight."
         }
       ]
     },
@@ -13805,8 +13805,8 @@
       ],
       "fx": {
         "drive": {
-          "amount": 0.35,
-          "tone": 0.598
+          "amount": 0.16,
+          "tone": 0.528
         }
       }
     },
@@ -16675,7 +16675,7 @@
       "id": "jp6-hand-sync",
       "name": "Sync by Hand",
       "ref": "A held lead note whose harmonics are swept by a hand on VCO-2’s RANGE",
-      "artist": "New wave",
+      "artist": "New wave lead",
       "tags": ["lead", "sync", "new wave"],
       "level": 2,
       "blurb": "A tearing lead you shape by turning one tuning knob.",
@@ -16992,7 +16992,7 @@
         {
           "title": "Add the sawtooth",
           "module": "osc",
-          "why": "All three lit. The panel keeps the level even as you add waves, so what you hear changing is the tone.\n- VCO-1 sawtooth lit\n- Listen for: the reeds coming in: brighter and rougher.",
+          "why": "All three lit, and still only one oscillator.\n- VCO-1 sawtooth lit\n- Listen for: the reeds coming in: brighter and rougher.",
           "set": {
             "vco1.saw": true
           }
@@ -17107,11 +17107,11 @@
         {
           "title": "Switch to high-pass",
           "module": "filter",
-          "why": "HPF lit and LPF off, with FREQ at 2: around 45 Hz, below every note here, so almost nothing is lost yet.\n- VCF high-pass lit\n- VCF low-pass off\n- VCF cutoff frequency 2 · 46 Hz\n- VCF resonance 2 · 20 %\n- Listen for: the groove as it was. Now raise FREQ and hear the floor go.",
+          "why": "HPF lit and LPF off, with FREQ at 1: around 20 Hz, below every note here, so nothing is lost yet.\n- VCF high-pass lit\n- VCF low-pass off\n- VCF cutoff frequency 1 · 21 Hz\n- VCF resonance 2 · 20 %\n- Listen for: the groove as it was. Now raise FREQ and hear the floor go.",
           "set": {
             "vcf.hpf": true,
             "vcf.lpf": false,
-            "vcf.freq": 2,
+            "vcf.freq": 1,
             "vcf.res": 2
           }
         }
@@ -17123,7 +17123,7 @@
       "tweaks": [
         {
           "id": "vcf.freq",
-          "try": "Raise slowly to 6, then drop it back to 2 on a downbeat",
+          "try": "Raise slowly to 6, then drop it back to 1 on a downbeat",
           "hear": "The bass drains away and then lands all at once."
         },
         {
@@ -17243,7 +17243,7 @@
       "tags": ["strings", "low vco", "classical", "cinematic"],
       "level": 3,
       "blurb": "Warm strings in which every note trembles in its own time.",
-      "how": "An ordinary LFO moves every note up and down together, which sounds like one machine. Every voice of the Jupiter-6 has its own VCO-2. Turn that down into LOW and it becomes a private LFO for that voice alone. A little cross mod, and each note of the chord has a vibrato that drifts against the others, as real players’ do.",
+      "how": "An ordinary LFO moves every note up and down together, which sounds like one machine. Every voice of the Jupiter-6 has its own VCO-2. Turn that down into LOW and it becomes a private LFO for that voice alone. A little cross mod, and each note of the chord has a vibrato out of step with the others, as real players’ are.",
       "phrase": {
         "bpm": 72,
         "loop": true,
@@ -17279,7 +17279,7 @@
         {
           "title": "Turn VCO-2 into a hand",
           "module": "mod",
-          "why": "RANGE down in LOW, at about five cycles a second, a triangle, and just enough CROSS MOD for a vibrato.\n- VCO-2 range 4 · LOW 5.37 Hz\n- VCO-2 triangle lit\n- Cross mod (manual) 0.8 · 8 %\n- Listen for: play one note, then four: with four, no two tremble together.",
+          "why": "RANGE down in LOW, at about five cycles a second, a triangle, and just enough CROSS MOD for a vibrato.\n- VCO-2 range 4 · LOW 5.37 Hz\n- VCO-2 triangle lit\n- Cross mod (manual) 0.8 · 8 %\n- Listen for: play one note, then four: each trembles at its own moment.",
           "set": {
             "vco2.range": 4,
             "vco2.tri": true,
@@ -17372,11 +17372,11 @@
         {
           "title": "Vibrato that grows",
           "module": "mod",
-          "why": "VCO-2 in LOW at about five cycles a second, and ENV-1 bringing it in over a second and a half.\n- VCO-2 range 4 · LOW 5.37 Hz\n- VCO-2 triangle lit\n- Cross mod (ENV-1) 1.2 · 12 %\n- ENV-1 attack 7.1 · 1.5 s\n- ENV-1 sustain 10 · 100 %\n- ENV-1 release 5 · 320 ms\n- Listen for: short notes stay plain. Long ones start to sing.",
+          "why": "VCO-2 in LOW at about five cycles a second, and ENV-1 bringing it in over a second and a half.\n- VCO-2 range 4 · LOW 5.37 Hz\n- VCO-2 triangle lit\n- Cross mod (ENV-1) 0.9 · 9 %\n- ENV-1 attack 7.1 · 1.5 s\n- ENV-1 sustain 10 · 100 %\n- ENV-1 release 5 · 320 ms\n- Listen for: short notes stay plain. Long ones start to sing.",
           "set": {
             "vco2.range": 4,
             "vco2.tri": true,
-            "vco1.xmodEnv": 1.2,
+            "vco1.xmodEnv": 0.9,
             "env1.attack": 7.1,
             "env1.sustain": 10,
             "env1.release": 5
@@ -17390,7 +17390,7 @@
       "tweaks": [
         {
           "id": "vco1.xmodEnv",
-          "try": "Raise to 2.2",
+          "try": "Raise to 1.8",
           "hear": "The held notes grow into a wide, operatic wobble."
         },
         {

@@ -669,21 +669,21 @@
                   { "note": 72, "gate": 4.8, "velocity": 0.8 },
                   { "note": 76, "gate": 4.8, "velocity": 0.8 }
                 ],
-                "mod": { "out.balance": -3 }
+                "mod": { "out.balance": -2.5 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": -2.75 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -2.48 } },
               {
                 "on": true,
                 "notes": [{ "note": 52, "gate": 1.6, "velocity": 0.8 }],
-                "mod": { "out.balance": -2.5 }
+                "mod": { "out.balance": -2.4 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": -2.25 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -2.29 } },
               {
                 "on": true,
                 "notes": [{ "note": 57, "gate": 1.6, "velocity": 0.8 }],
-                "mod": { "out.balance": -2 }
+                "mod": { "out.balance": -2.13 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": -1.75 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -1.94 } },
               {
                 "on": true,
                 "notes": [
@@ -691,33 +691,33 @@
                   { "note": 71, "gate": 6, "velocity": 0.8 },
                   { "note": 74, "gate": 6, "velocity": 0.8 }
                 ],
-                "mod": { "out.balance": -1.5 }
+                "mod": { "out.balance": -1.73 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": -1.25 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -1.49 } },
               {
                 "on": true,
                 "notes": [{ "note": 45, "gate": 1.6, "velocity": 0.8 }],
-                "mod": { "out.balance": -1 }
+                "mod": { "out.balance": -1.25 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": -0.75 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -1.01 } },
               {
                 "on": true,
                 "notes": [{ "note": 52, "gate": 1.6, "velocity": 0.8 }],
-                "mod": { "out.balance": -0.5 }
+                "mod": { "out.balance": -0.77 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": -0.25 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -0.56 } },
               {
                 "on": true,
                 "notes": [{ "note": 55, "gate": 1.6, "velocity": 0.8 }],
-                "mod": { "out.balance": 0 }
+                "mod": { "out.balance": -0.37 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": 0.25 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -0.21 } },
               {
                 "on": true,
                 "notes": [{ "note": 52, "gate": 1.6, "velocity": 0.8 }],
-                "mod": { "out.balance": 0.5 }
+                "mod": { "out.balance": -0.1 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": 0.75 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -0.02 } },
               {
                 "on": true,
                 "notes": [
@@ -725,21 +725,21 @@
                   { "note": 69, "gate": 4.8, "velocity": 0.8 },
                   { "note": 72, "gate": 4.8, "velocity": 0.8 }
                 ],
-                "mod": { "out.balance": 1 }
+                "mod": { "out.balance": 0 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": 0.73 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -0.02 } },
               {
                 "on": true,
                 "notes": [{ "note": 48, "gate": 1.6, "velocity": 0.8 }],
-                "mod": { "out.balance": 0.47 }
+                "mod": { "out.balance": -0.1 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": 0.2 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -0.21 } },
               {
                 "on": true,
                 "notes": [{ "note": 53, "gate": 1.6, "velocity": 0.8 }],
-                "mod": { "out.balance": -0.07 }
+                "mod": { "out.balance": -0.37 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": -0.33 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -0.56 } },
               {
                 "on": true,
                 "notes": [
@@ -747,33 +747,33 @@
                   { "note": 67, "gate": 6, "velocity": 0.8 },
                   { "note": 72, "gate": 6, "velocity": 0.8 }
                 ],
-                "mod": { "out.balance": -0.6 }
+                "mod": { "out.balance": -0.77 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": -0.87 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -1.01 } },
               {
                 "on": true,
                 "notes": [{ "note": 41, "gate": 1.6, "velocity": 0.8 }],
-                "mod": { "out.balance": -1.13 }
+                "mod": { "out.balance": -1.25 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": -1.4 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -1.49 } },
               {
                 "on": true,
                 "notes": [{ "note": 48, "gate": 1.6, "velocity": 0.8 }],
-                "mod": { "out.balance": -1.67 }
+                "mod": { "out.balance": -1.73 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": -1.93 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -1.94 } },
               {
                 "on": true,
                 "notes": [{ "note": 57, "gate": 1.6, "velocity": 0.8 }],
-                "mod": { "out.balance": -2.2 }
+                "mod": { "out.balance": -2.13 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": -2.47 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -2.29 } },
               {
                 "on": true,
                 "notes": [{ "note": 48, "gate": 1.6, "velocity": 0.8 }],
-                "mod": { "out.balance": -2.73 }
+                "mod": { "out.balance": -2.4 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": -3 } }
+              { "on": true, "notes": [], "mod": { "out.balance": -2.48 } }
             ]
           },
           {
@@ -785,21 +785,21 @@
                   { "velocity": 0.8, "note": 74, "gate": 4.8 },
                   { "velocity": 0.8, "note": 77, "gate": 4.8 }
                 ],
-                "mod": { "out.balance": -3 }
+                "mod": { "out.balance": -2.5 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": -2.56 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -2.45 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 45, "gate": 1.6 }],
-                "mod": { "out.balance": -2.12 }
+                "mod": { "out.balance": -2.31 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": -1.68 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -2.08 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 50, "gate": 1.6 }],
-                "mod": { "out.balance": -1.24 }
+                "mod": { "out.balance": -1.77 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": -0.79 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -1.39 } },
               {
                 "on": true,
                 "notes": [
@@ -807,15 +807,15 @@
                   { "velocity": 0.8, "note": 72, "gate": 3.2 },
                   { "velocity": 0.8, "note": 76, "gate": 3.2 }
                 ],
-                "mod": { "out.balance": -0.35 }
+                "mod": { "out.balance": -0.96 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": 0.09 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -0.49 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 53, "gate": 1.6 }],
-                "mod": { "out.balance": 0.53 }
+                "mod": { "out.balance": 0 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": 0.97 } },
+              { "on": true, "notes": [], "mod": { "out.balance": 0.49 } },
               {
                 "on": true,
                 "notes": [
@@ -823,21 +823,21 @@
                   { "velocity": 0.8, "note": 69, "gate": 4.8 },
                   { "velocity": 0.8, "note": 74, "gate": 4.8 }
                 ],
-                "mod": { "out.balance": 1.41 }
+                "mod": { "out.balance": 0.96 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": 1.85 } },
+              { "on": true, "notes": [], "mod": { "out.balance": 1.39 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 45, "gate": 1.6 }],
-                "mod": { "out.balance": 2.29 }
+                "mod": { "out.balance": 1.77 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": 2.74 } },
+              { "on": true, "notes": [], "mod": { "out.balance": 2.08 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 41, "gate": 1.6 }],
-                "mod": { "out.balance": 3.18 }
+                "mod": { "out.balance": 2.31 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": 3.62 } },
+              { "on": true, "notes": [], "mod": { "out.balance": 2.45 } },
               {
                 "on": true,
                 "notes": [
@@ -845,21 +845,21 @@
                   { "velocity": 0.8, "note": 71, "gate": 4.8 },
                   { "velocity": 0.8, "note": 76, "gate": 4.8 }
                 ],
-                "mod": { "out.balance": 4.06 }
+                "mod": { "out.balance": 2.5 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": 4.5 } },
+              { "on": true, "notes": [], "mod": { "out.balance": 2.45 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 47, "gate": 1.6 }],
-                "mod": { "out.balance": 4.5 }
+                "mod": { "out.balance": 2.31 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": 4.5 } },
+              { "on": true, "notes": [], "mod": { "out.balance": 2.08 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 52, "gate": 1.6 }],
-                "mod": { "out.balance": 4.5 }
+                "mod": { "out.balance": 1.77 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": 4.5 } },
+              { "on": true, "notes": [], "mod": { "out.balance": 1.39 } },
               {
                 "on": true,
                 "notes": [
@@ -867,33 +867,33 @@
                   { "velocity": 0.8, "note": 68, "gate": 6 },
                   { "velocity": 0.8, "note": 74, "gate": 6 }
                 ],
-                "mod": { "out.balance": 4.5 }
+                "mod": { "out.balance": 0.96 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": 4.5 } },
+              { "on": true, "notes": [], "mod": { "out.balance": 0.49 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 56, "gate": 1.6 }],
-                "mod": { "out.balance": 4.5 }
+                "mod": { "out.balance": 0 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": 4.5 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -0.49 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 52, "gate": 1.6 }],
-                "mod": { "out.balance": 3.25 }
+                "mod": { "out.balance": -0.96 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": 2 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -1.39 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 47, "gate": 1.6 }],
-                "mod": { "out.balance": 0.75 }
+                "mod": { "out.balance": -1.77 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": -0.5 } },
+              { "on": true, "notes": [], "mod": { "out.balance": -2.08 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 44, "gate": 1.6 }],
-                "mod": { "out.balance": -1.75 }
+                "mod": { "out.balance": -2.31 }
               },
-              { "on": true, "notes": [], "mod": { "out.balance": -3 } }
+              { "on": true, "notes": [], "mod": { "out.balance": -2.45 } }
             ]
           }
         ],
@@ -907,7 +907,7 @@
         "originalKey": null,
         "originalBpm": null,
         "leads": [],
-        "notes": "A minor and F, then D minor and E. BALANCE starts on the low hand and walks over to the high one, all the way in part B. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
+        "notes": "A minor and F, then D minor and E. BALANCE starts on the low hand and comes back to the middle, and in part B it leans over to the high one. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
         "listenedAt": null
       }
     },
@@ -9821,9 +9821,9 @@
               {
                 "on": true,
                 "notes": [{ "note": 33, "gate": 2.4, "velocity": 0.8 }],
-                "mod": { "vcf.freq": 2 }
+                "mod": { "vcf.freq": 1 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 1 } },
               {
                 "on": true,
                 "notes": [
@@ -9831,11 +9831,11 @@
                   { "note": 55, "gate": 1.2, "velocity": 0.8 },
                   { "note": 60, "gate": 1.2, "velocity": 0.8 }
                 ],
-                "mod": { "vcf.freq": 2 }
+                "mod": { "vcf.freq": 1 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 1 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 1 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 1 } },
               {
                 "on": true,
                 "notes": [
@@ -9844,17 +9844,17 @@
                   { "note": 55, "gate": 2, "velocity": 0.8 },
                   { "note": 60, "gate": 2, "velocity": 0.8 }
                 ],
-                "mod": { "vcf.freq": 2 }
+                "mod": { "vcf.freq": 1 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 1 } },
               {
                 "on": true,
                 "notes": [{ "note": 45, "gate": 1.6, "velocity": 0.8 }],
-                "mod": { "vcf.freq": 2 }
+                "mod": { "vcf.freq": 1 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 1 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 1 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 1 } },
               {
                 "on": true,
                 "notes": [
@@ -9863,17 +9863,17 @@
                   { "note": 55, "gate": 1.6, "velocity": 0.8 },
                   { "note": 59, "gate": 1.6, "velocity": 0.8 }
                 ],
-                "mod": { "vcf.freq": 2 }
+                "mod": { "vcf.freq": 1 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 1 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 1 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 1 } },
               {
                 "on": true,
                 "notes": [{ "note": 29, "gate": 2.4, "velocity": 0.8 }],
-                "mod": { "vcf.freq": 2 }
+                "mod": { "vcf.freq": 1 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 1 } },
               {
                 "on": true,
                 "notes": [
@@ -9881,11 +9881,11 @@
                   { "note": 52, "gate": 1.2, "velocity": 0.8 },
                   { "note": 57, "gate": 1.2, "velocity": 0.8 }
                 ],
-                "mod": { "vcf.freq": 2.11 }
+                "mod": { "vcf.freq": 1.14 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2.23 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2.34 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2.46 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 1.29 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 1.43 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 1.57 } },
               {
                 "on": true,
                 "notes": [
@@ -9894,17 +9894,17 @@
                   { "note": 52, "gate": 2, "velocity": 0.8 },
                   { "note": 57, "gate": 2, "velocity": 0.8 }
                 ],
-                "mod": { "vcf.freq": 2.57 }
+                "mod": { "vcf.freq": 1.71 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2.69 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 1.86 } },
               {
                 "on": true,
                 "notes": [{ "note": 36, "gate": 1.6, "velocity": 0.8 }],
-                "mod": { "vcf.freq": 2.8 }
+                "mod": { "vcf.freq": 2 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2.91 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 3.03 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 3.14 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 2.14 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 2.29 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 2.43 } },
               {
                 "on": true,
                 "notes": [
@@ -9913,11 +9913,11 @@
                   { "note": 55, "gate": 1.6, "velocity": 0.8 },
                   { "note": 59, "gate": 1.6, "velocity": 0.8 }
                 ],
-                "mod": { "vcf.freq": 3.26 }
+                "mod": { "vcf.freq": 2.57 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 3.37 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 3.49 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 3.6 } }
+              { "on": true, "notes": [], "mod": { "vcf.freq": 2.71 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 2.86 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 3 } }
             ]
           },
           {
@@ -9925,9 +9925,9 @@
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 38, "gate": 2.4 }],
-                "mod": { "vcf.freq": 3.6 }
+                "mod": { "vcf.freq": 3 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 3.7 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 3.12 } },
               {
                 "on": true,
                 "notes": [
@@ -9935,11 +9935,11 @@
                   { "velocity": 0.8, "note": 57, "gate": 1.2 },
                   { "velocity": 0.8, "note": 60, "gate": 1.2 }
                 ],
-                "mod": { "vcf.freq": 3.79 }
+                "mod": { "vcf.freq": 3.24 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 3.89 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 3.98 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 4.08 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 3.36 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 3.48 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 3.6 } },
               {
                 "on": true,
                 "notes": [
@@ -9948,17 +9948,17 @@
                   { "velocity": 0.8, "note": 57, "gate": 2 },
                   { "velocity": 0.8, "note": 60, "gate": 2 }
                 ],
-                "mod": { "vcf.freq": 4.18 }
+                "mod": { "vcf.freq": 3.72 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 4.27 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 3.84 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 50, "gate": 1.6 }],
-                "mod": { "vcf.freq": 4.37 }
+                "mod": { "vcf.freq": 3.96 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 4.46 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 4.56 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 4.66 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 4.08 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 4.2 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 4.32 } },
               {
                 "on": true,
                 "notes": [
@@ -9967,17 +9967,17 @@
                   { "velocity": 0.8, "note": 55, "gate": 1.6 },
                   { "velocity": 0.8, "note": 60, "gate": 1.6 }
                 ],
-                "mod": { "vcf.freq": 4.75 }
+                "mod": { "vcf.freq": 4.44 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 4.85 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 4.94 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 5.04 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 4.56 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 4.68 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 4.8 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 40, "gate": 2.4 }],
-                "mod": { "vcf.freq": 5.14 }
+                "mod": { "vcf.freq": 4.92 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 5.23 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 5.04 } },
               {
                 "on": true,
                 "notes": [
@@ -9985,11 +9985,11 @@
                   { "velocity": 0.8, "note": 59, "gate": 1.2 },
                   { "velocity": 0.8, "note": 62, "gate": 1.2 }
                 ],
-                "mod": { "vcf.freq": 5.33 }
+                "mod": { "vcf.freq": 5.16 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 5.42 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 5.28 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 5.4 } },
               { "on": true, "notes": [], "mod": { "vcf.freq": 5.52 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 5.62 } },
               {
                 "on": true,
                 "notes": [
@@ -9998,13 +9998,13 @@
                   { "velocity": 0.8, "note": 59, "gate": 2 },
                   { "velocity": 0.8, "note": 62, "gate": 2 }
                 ],
-                "mod": { "vcf.freq": 5.71 }
+                "mod": { "vcf.freq": 5.64 }
               },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 5.81 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 5.76 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 44, "gate": 1.6 }],
-                "mod": { "vcf.freq": 5.9 }
+                "mod": { "vcf.freq": 5.88 }
               },
               { "on": true, "notes": [], "mod": { "vcf.freq": 6 } },
               { "on": true, "notes": [], "mod": { "vcf.freq": 6 } },
@@ -10020,8 +10020,8 @@
                 "mod": { "vcf.freq": 6 }
               },
               { "on": true, "notes": [], "mod": { "vcf.freq": 6 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 4 } },
-              { "on": true, "notes": [], "mod": { "vcf.freq": 2 } }
+              { "on": true, "notes": [], "mod": { "vcf.freq": 3.5 } },
+              { "on": true, "notes": [], "mod": { "vcf.freq": 1 } }
             ]
           }
         ],
@@ -18950,21 +18950,21 @@
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.5 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.51 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.52 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.52 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.53 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.54 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.55 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.56 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.57 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.58 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.6 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.62 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.59 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.61 } },
               {
                 "on": true,
                 "notes": [{ "note": 64, "gate": 3.6, "velocity": 0.8 }],
-                "mod": { "vco1.xmod": 0.64 }
+                "mod": { "vco1.xmod": 0.62 }
               },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.64 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.66 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.68 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.7 } },
               {
                 "on": true,
                 "notes": [
@@ -18972,23 +18972,23 @@
                   { "note": 53, "gate": 15.6, "velocity": 0.8 },
                   { "note": 62, "gate": 15.6, "velocity": 0.8 }
                 ],
-                "mod": { "vco1.xmod": 0.73 }
+                "mod": { "vco1.xmod": 0.7 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.75 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.77 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.72 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.74 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.76 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.78 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.79 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.81 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.83 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.84 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.85 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.87 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.88 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.88 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.89 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.9 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.91 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.92 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.93 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.94 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.95 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.95 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.9 } },
               {
                 "on": true,
                 "notes": [
@@ -18996,27 +18996,27 @@
                   { "note": 55, "gate": 15.6, "velocity": 0.8 },
                   { "note": 64, "gate": 7.6, "velocity": 0.8 }
                 ],
-                "mod": { "vco1.xmod": 0.95 }
+                "mod": { "vco1.xmod": 0.9 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.95 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.95 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.94 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.93 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.92 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.91 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.9 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.9 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.89 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.88 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.88 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.87 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.85 } },
               {
                 "on": true,
                 "notes": [{ "note": 67, "gate": 7.6, "velocity": 0.8 }],
-                "mod": { "vco1.xmod": 0.88 }
+                "mod": { "vco1.xmod": 0.84 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.87 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.85 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.83 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.81 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.79 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.77 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.75 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.78 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.76 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.74 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.72 } },
               {
                 "on": true,
                 "notes": [
@@ -19024,19 +19024,19 @@
                   { "note": 52, "gate": 15.6, "velocity": 0.8 },
                   { "note": 61, "gate": 15.6, "velocity": 0.8 }
                 ],
-                "mod": { "vco1.xmod": 0.73 }
+                "mod": { "vco1.xmod": 0.7 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.7 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.68 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.66 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.64 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.62 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.6 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.58 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.61 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.59 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.57 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.56 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.55 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.54 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.53 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.52 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.52 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.51 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.5 } },
@@ -19057,22 +19057,22 @@
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.5 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.51 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.52 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.53 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.54 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.56 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.58 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.61 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.65 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.68 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.72 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.76 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.6 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.63 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.66 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.69 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 69, "gate": 3.6 }],
-                "mod": { "vco1.xmod": 0.81 }
+                "mod": { "vco1.xmod": 0.72 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.85 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.9 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.95 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.75 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.78 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.82 } },
               {
                 "on": true,
                 "notes": [
@@ -19080,27 +19080,27 @@
                   { "velocity": 0.8, "note": 55, "gate": 15.6 },
                   { "velocity": 0.8, "note": 67, "gate": 7.6 }
                 ],
-                "mod": { "vco1.xmod": 1 }
+                "mod": { "vco1.xmod": 0.85 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.05 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.1 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.15 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.19 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.24 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.28 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.32 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.88 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.92 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.95 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.98 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.01 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.04 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.07 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 64, "gate": 7.6 }],
-                "mod": { "vco1.xmod": 1.35 }
+                "mod": { "vco1.xmod": 1.1 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.39 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.42 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.44 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.46 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.48 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.49 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.5 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.12 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.14 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.16 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.17 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.18 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.19 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.2 } },
               {
                 "on": true,
                 "notes": [
@@ -19108,27 +19108,27 @@
                   { "velocity": 0.8, "note": 48, "gate": 15.6 },
                   { "velocity": 0.8, "note": 69, "gate": 11.6 }
                 ],
-                "mod": { "vco1.xmod": 1.5 }
+                "mod": { "vco1.xmod": 1.2 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.5 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.49 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.48 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.46 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.44 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.42 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.39 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.35 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.32 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.28 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.24 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.2 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.19 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.18 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.17 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.16 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.14 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.12 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.1 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.07 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.04 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.01 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 67, "gate": 3.6 }],
-                "mod": { "vco1.xmod": 1.19 }
+                "mod": { "vco1.xmod": 0.98 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.15 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.1 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 1.05 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.95 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.92 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.88 } },
               {
                 "on": true,
                 "notes": [
@@ -19136,24 +19136,24 @@
                   { "velocity": 0.8, "note": 52, "gate": 15.6 },
                   { "velocity": 0.8, "note": 67, "gate": 7.6 }
                 ],
-                "mod": { "vco1.xmod": 1 }
+                "mod": { "vco1.xmod": 0.85 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.95 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.9 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.85 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.81 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.76 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.82 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.78 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.75 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.72 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.68 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.69 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.66 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.63 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 61, "gate": 7.6 }],
-                "mod": { "vco1.xmod": 0.65 }
+                "mod": { "vco1.xmod": 0.6 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.61 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.58 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.56 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.54 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmod": 0.53 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.52 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.51 } },
               { "on": true, "notes": [], "mod": { "vco1.xmod": 0.5 } }
@@ -19170,7 +19170,7 @@
         "originalKey": null,
         "originalBpm": null,
         "leads": [],
-        "notes": "D minor, then G minor, C, F and A. CROSS MOD lets every player’s vibrato grow, each at its own moment. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
+        "notes": "D minor, then G minor, C, F and A. CROSS MOD lets every player’s vibrato grow, each out of step with the rest. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
         "listenedAt": null
       }
     },
@@ -23783,62 +23783,62 @@
               {
                 "on": true,
                 "notes": [{ "note": 69, "gate": 11.6, "velocity": 0.8 }],
-                "mod": { "vco1.xmodEnv": 0.9 }
+                "mod": { "vco1.xmodEnv": 0.7 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.9 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.92 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.94 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.7 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.71 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.73 } },
               {
                 "on": true,
                 "notes": [{ "note": 60, "gate": 11.6, "velocity": 0.8 }],
-                "mod": { "vco1.xmodEnv": 0.97 }
+                "mod": { "vco1.xmodEnv": 0.74 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.01 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.05 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.1 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.15 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.2 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.25 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.29 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.77 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.79 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.82 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.85 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.88 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.91 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.93 } },
               {
                 "on": true,
                 "notes": [{ "note": 67, "gate": 3.6, "velocity": 0.8 }],
-                "mod": { "vco1.xmodEnv": 1.33 }
+                "mod": { "vco1.xmodEnv": 0.96 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.36 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.38 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.4 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.97 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.99 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1 } },
               {
                 "on": true,
                 "notes": [
                   { "note": 57, "gate": 7.6, "velocity": 0.8 },
                   { "note": 65, "gate": 7.6, "velocity": 0.8 }
                 ],
-                "mod": { "vco1.xmodEnv": 1.4 }
+                "mod": { "vco1.xmodEnv": 1 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.4 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.38 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.36 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.33 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.29 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.25 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.2 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.99 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.97 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.96 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.93 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.91 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.88 } },
               {
                 "on": true,
                 "notes": [{ "note": 64, "gate": 7.6, "velocity": 0.8 }],
-                "mod": { "vco1.xmodEnv": 1.15 }
+                "mod": { "vco1.xmodEnv": 0.85 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.1 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.82 } },
               {
                 "on": true,
                 "notes": [{ "note": 60, "gate": 5.6, "velocity": 0.8 }],
-                "mod": { "vco1.xmodEnv": 1.05 }
+                "mod": { "vco1.xmodEnv": 0.79 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.01 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.97 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.94 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.92 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.9 } }
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.77 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.74 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.73 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.71 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.7 } }
             ]
           },
           {
@@ -23846,61 +23846,61 @@
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 74, "gate": 11.6 }],
-                "mod": { "vco1.xmodEnv": 0.9 }
+                "mod": { "vco1.xmodEnv": 0.7 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.91 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.94 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.99 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.71 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.72 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.75 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 65, "gate": 11.6 }],
-                "mod": { "vco1.xmodEnv": 1.06 }
+                "mod": { "vco1.xmodEnv": 0.79 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.14 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.24 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.34 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.45 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.56 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.66 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.76 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.83 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.89 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.94 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.06 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.11 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.17 } },
               {
                 "on": true,
                 "notes": [{ "velocity": 0.8, "note": 72, "gate": 3.6 }],
-                "mod": { "vco1.xmodEnv": 1.84 }
+                "mod": { "vco1.xmodEnv": 1.21 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.91 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.96 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.99 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.25 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.28 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.29 } },
               {
                 "on": true,
                 "notes": [
                   { "velocity": 0.8, "note": 71, "gate": 7.6 },
                   { "velocity": 0.8, "note": 62, "gate": 7.6 }
                 ],
-                "mod": { "vco1.xmodEnv": 2 }
+                "mod": { "vco1.xmodEnv": 1.3 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.99 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.96 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.91 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.84 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.76 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.66 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.56 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.29 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.28 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.25 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.21 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.17 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.11 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.06 } },
               {
                 "on": true,
                 "notes": [
                   { "velocity": 0.8, "note": 68, "gate": 7.6 },
                   { "velocity": 0.8, "note": 64, "gate": 7.6 }
                 ],
-                "mod": { "vco1.xmodEnv": 1.45 }
+                "mod": { "vco1.xmodEnv": 1 }
               },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.34 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.24 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.14 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 1.06 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.99 } },
               { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.94 } },
-              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.91 } }
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.89 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.83 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.79 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.75 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.72 } },
+              { "on": true, "notes": [], "mod": { "vco1.xmodEnv": 0.71 } }
             ]
           }
         ],

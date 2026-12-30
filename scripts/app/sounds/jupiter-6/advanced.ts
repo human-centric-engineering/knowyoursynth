@@ -416,7 +416,7 @@ export const ADVANCED: SoundSpec[] = [
     id: 'jp6-hand-sync',
     name: 'Sync by Hand',
     ref: 'A held lead note whose harmonics are swept by a hand on VCO-2’s RANGE',
-    artist: 'New wave',
+    artist: 'New wave lead',
     tags: ['lead', 'sync', 'new wave'],
     level: 2,
     blurb: 'A tearing lead you shape by turning one tuning knob.',
@@ -637,7 +637,7 @@ export const ADVANCED: SoundSpec[] = [
       {
         title: 'Add the sawtooth',
         module: 'osc',
-        why: 'All three lit. The panel keeps the level even as you add waves, so what you hear changing is the tone.',
+        why: 'All three lit, and still only one oscillator.',
         set: { 'vco1.saw': true },
         listen: 'the reeds coming in: brighter and rougher.',
       },
@@ -714,8 +714,8 @@ export const ADVANCED: SoundSpec[] = [
       {
         title: 'Switch to high-pass',
         module: 'filter',
-        why: 'HPF lit and LPF off, with FREQ at 2: around 45 Hz, below every note here, so almost nothing is lost yet.',
-        set: { 'vcf.hpf': true, 'vcf.lpf': false, 'vcf.freq': 2, 'vcf.res': 2 },
+        why: 'HPF lit and LPF off, with FREQ at 1: around 20 Hz, below every note here, so nothing is lost yet.',
+        set: { 'vcf.hpf': true, 'vcf.lpf': false, 'vcf.freq': 1, 'vcf.res': 2 },
         listen: 'the groove as it was. Now raise FREQ and hear the floor go.',
       },
     ],
@@ -726,7 +726,7 @@ export const ADVANCED: SoundSpec[] = [
     tweaks: [
       {
         id: 'vcf.freq',
-        try: 'Raise slowly to 6, then drop it back to 2 on a downbeat',
+        try: 'Raise slowly to 6, then drop it back to 1 on a downbeat',
         hear: 'The bass drains away and then lands all at once.',
       },
       {
@@ -818,7 +818,7 @@ export const ADVANCED: SoundSpec[] = [
     tags: ['strings', 'low vco', 'classical', 'cinematic'],
     level: 3,
     blurb: 'Warm strings in which every note trembles in its own time.',
-    how: 'An ordinary LFO moves every note up and down together, which sounds like one machine. Every voice of the Jupiter-6 has its own VCO-2. Turn that down into LOW and it becomes a private LFO for that voice alone. A little cross mod, and each note of the chord has a vibrato that drifts against the others, as real players’ do.',
+    how: 'An ordinary LFO moves every note up and down together, which sounds like one machine. Every voice of the Jupiter-6 has its own VCO-2. Turn that down into LOW and it becomes a private LFO for that voice alone. A little cross mod, and each note of the chord has a vibrato out of step with the others, as real players’ are.',
     bpm: 72,
     riff: beatRiff('D3+A3*4 A#2+F3*4 C3+G3*4 A2+E3*4', 'F4*3 E4*1 D4*4 E4*2 G4*2 C#4*4'),
     steps: [
@@ -834,7 +834,7 @@ export const ADVANCED: SoundSpec[] = [
         module: 'mod',
         why: 'RANGE down in LOW, at about five cycles a second, a triangle, and just enough CROSS MOD for a vibrato.',
         set: { 'vco2.range': 4, 'vco2.tri': true, 'vco1.xmod': 0.8 },
-        listen: 'play one note, then four: with four, no two tremble together.',
+        listen: 'play one note, then four: each trembles at its own moment.',
       },
       {
         title: 'Bow it',
@@ -912,7 +912,7 @@ export const ADVANCED: SoundSpec[] = [
         set: {
           'vco2.range': 4,
           'vco2.tri': true,
-          'vco1.xmodEnv': 1.2,
+          'vco1.xmodEnv': 0.9,
           'env1.attack': 7.1,
           'env1.sustain': 10,
           'env1.release': 5,
@@ -927,7 +927,7 @@ export const ADVANCED: SoundSpec[] = [
     tweaks: [
       {
         id: 'vco1.xmodEnv',
-        try: 'Raise to 2.2',
+        try: 'Raise to 1.8',
         hear: 'The held notes grow into a wide, operatic wobble.',
       },
       {

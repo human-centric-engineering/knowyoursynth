@@ -186,7 +186,7 @@ export const EFFECTS: Record<string, PatternFx> = {
     echo: [0.75, 0.3, 0.15],
     room: [1.8, 0.17],
   }),
-  'jp6-big-beat-squelch': voiced(120, { drive: [0.35, 4200] }),
+  'jp6-big-beat-squelch': voiced(120, { drive: [0.16, 3400] }),
   'jp6-ethereal-chant': voiced(85, { chorus: [0.25, 0.35], room: [5, 0.42] }),
   'jp6-reactor-groan': voiced(50, { room: [4.8, 0.4] }),
   'jp6-phasing-felt': voiced(72, { room: [3, 0.3] }),

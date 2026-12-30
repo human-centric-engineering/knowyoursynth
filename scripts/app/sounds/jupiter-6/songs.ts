@@ -96,24 +96,11 @@ export const SONGS: RiffSong[] = [
       'D2*0.5 A2*0.5 D3*0.5 A2*0.5 F3*0.5 D3*0.5 A2*0.5 F2*0.5 E2*0.5 B2*0.5 E3*0.5 B2*0.5 G#3*0.5 E3*0.5 B2*0.5 G#2*0.5',
       'D5+F5*1.5~1.2 C5+E5*1~0.8 A4+D5*1.5~1.2 B4+E5*1.5~1.2 G#4+D5*2.5~1.5',
     ],
-    lanes: {
-      'out.balance': [
-        along([
-          [0, -3],
-          [0.5, 1],
-          [1, -3],
-        ]),
-        along([
-          [0, -3],
-          [0.55, 4.5],
-          [0.8, 4.5],
-          [1, -3],
-        ]),
-      ],
-    },
+    // No further than half level, a little a step: it moves loudness, and a bigger step is heard as a jump.
+    lanes: swell('out.balance', -2.5, 0, 2.5),
     chain: AAAB,
     notes:
-      'A minor and F, then D minor and E. BALANCE starts on the low hand and walks over to the high one, all the way in part B.',
+      'A minor and F, then D minor and E. BALANCE starts on the low hand and comes back to the middle, and in part B it leans over to the high one.',
   },
   // ── UNISON on chords ──
   {
@@ -628,15 +615,15 @@ export const SONGS: RiffSong[] = [
     lanes: {
       'vcf.freq': [
         along([
-          [0, 2],
-          [0.55, 2],
-          [1, 3.6],
+          [0, 1],
+          [0.55, 1],
+          [1, 3],
         ]),
         along([
-          [0, 3.6],
+          [0, 3],
           [0.8, 6],
           [0.92, 6],
-          [1, 2],
+          [1, 1],
         ]),
       ],
     },
@@ -950,10 +937,10 @@ export const SONGS: RiffSong[] = [
     role: 'chord_changes',
     genre: 'Classical',
     chords: ['G2+D3*4 C3+G3*4 F2+C3*4 A2+E3*4', 'A#4*3 A4*1 G4*2 E4*2 A4*3 G4*1 G4*2 C#4*2'],
-    lanes: swell('vco1.xmod', 0.5, 0.95, 1.5),
+    lanes: swell('vco1.xmod', 0.5, 0.9, 1.2),
     chain: AB,
     notes:
-      'D minor, then G minor, C, F and A. CROSS MOD lets every player’s vibrato grow, each at its own moment.',
+      'D minor, then G minor, C, F and A. CROSS MOD lets every player’s vibrato grow, each out of step with the rest.',
   },
   {
     sound: 'jp6-glissando-strings',
@@ -1172,7 +1159,7 @@ export const SONGS: RiffSong[] = [
     role: 'lead_line',
     genre: 'Classical',
     chords: ['D5*3 C5*1 B4*2 G#4*2', '-*1 F4*3 D4*2 E4*2'],
-    lanes: swell('vco1.xmodEnv', 0.9, 1.4, 2),
+    lanes: swell('vco1.xmodEnv', 0.7, 1, 1.3),
     chain: AAAB,
     notes:
       'Two reeds in A minor, then D minor and E. CROSS MOD ENV-1 lets the long notes sing more each time.',
