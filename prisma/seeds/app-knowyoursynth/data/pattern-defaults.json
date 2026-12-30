@@ -8167,6 +8167,398 @@
     {
       "sound": "jupiter-4/j4-highlife-guitar",
       "pattern": "researched:jupiter-4-songs/j4-highlife-guitar"
+    },
+    {
+      "sound": "jupiter-6/jp6-split-ballad",
+      "pattern": "researched:jupiter-6-songs/jp6-split-ballad"
+    },
+    {
+      "sound": "jupiter-6/jp6-split-duet",
+      "pattern": "researched:jupiter-6-songs/jp6-split-duet"
+    },
+    {
+      "sound": "jupiter-6/jp6-split-duel",
+      "pattern": "researched:jupiter-6-songs/jp6-split-duel"
+    },
+    {
+      "sound": "jupiter-6/jp6-split-balance",
+      "pattern": "researched:jupiter-6-songs/jp6-split-balance"
+    },
+    {
+      "sound": "jupiter-6/jp6-unison-triads",
+      "pattern": "researched:jupiter-6-songs/jp6-unison-triads"
+    },
+    {
+      "sound": "jupiter-6/jp6-unison-offbeat",
+      "pattern": "researched:jupiter-6-songs/jp6-unison-offbeat"
+    },
+    {
+      "sound": "jupiter-6/jp6-arena-chords",
+      "pattern": "researched:jupiter-6-songs/jp6-arena-chords"
+    },
+    {
+      "sound": "jupiter-6/jp6-hand-sync",
+      "pattern": "researched:jupiter-6-songs/jp6-hand-sync"
+    },
+    {
+      "sound": "jupiter-6/jp6-tearing-pad",
+      "pattern": "researched:jupiter-6-songs/jp6-tearing-pad"
+    },
+    {
+      "sound": "jupiter-6/jp6-tuned-metal",
+      "pattern": "researched:jupiter-6-songs/jp6-tuned-metal"
+    },
+    {
+      "sound": "jupiter-6/jp6-sync-lead",
+      "pattern": "researched:jupiter-6-songs/jp6-sync-lead"
+    },
+    {
+      "sound": "jupiter-6/jp6-minneapolis-stabs",
+      "pattern": "researched:jupiter-6-songs/jp6-minneapolis-stabs"
+    },
+    {
+      "sound": "jupiter-6/jp6-sync-bass",
+      "pattern": "researched:jupiter-6-songs/jp6-sync-bass"
+    },
+    {
+      "sound": "jupiter-6/jp6-xmod-bell",
+      "pattern": "researched:jupiter-6-songs/jp6-xmod-bell"
+    },
+    {
+      "sound": "jupiter-6/jp6-env-xmod-bell",
+      "pattern": "researched:jupiter-6-songs/jp6-env-xmod-bell"
+    },
+    {
+      "sound": "jupiter-6/jp6-new-age-bells",
+      "pattern": "researched:jupiter-6-songs/jp6-new-age-bells"
+    },
+    {
+      "sound": "jupiter-6/jp6-vibrato-lead",
+      "pattern": "researched:jupiter-6-songs/jp6-vibrato-lead"
+    },
+    {
+      "sound": "jupiter-6/jp6-unison-lead",
+      "pattern": "researched:jupiter-6-songs/jp6-unison-lead"
+    },
+    {
+      "sound": "jupiter-6/jp6-midnight-lead",
+      "pattern": "researched:jupiter-6-songs/jp6-midnight-lead"
+    },
+    {
+      "sound": "jupiter-6/jp6-g-funk-whine",
+      "pattern": "researched:jupiter-6-songs/jp6-g-funk-whine"
+    },
+    {
+      "sound": "jupiter-6/jp6-talking-funk-lead",
+      "pattern": "researched:jupiter-6-songs/jp6-talking-funk-lead"
+    },
+    {
+      "sound": "jupiter-6/jp6-onyeabor-wobble",
+      "pattern": "researched:jupiter-6-songs/jp6-onyeabor-wobble"
+    },
+    {
+      "sound": "jupiter-6/jp6-cold-wave-lead",
+      "pattern": "researched:jupiter-6-songs/jp6-cold-wave-lead"
+    },
+    {
+      "sound": "jupiter-6/jp6-flute",
+      "pattern": "researched:jupiter-6-songs/jp6-flute"
+    },
+    {
+      "sound": "jupiter-6/jp6-pan-flute",
+      "pattern": "researched:jupiter-6-songs/jp6-pan-flute"
+    },
+    {
+      "sound": "jupiter-6/jp6-unison-bass",
+      "pattern": "researched:jupiter-6-songs/jp6-unison-bass"
+    },
+    {
+      "sound": "jupiter-6/jp6-model500-bass",
+      "pattern": "researched:jupiter-6-songs/jp6-model500-bass"
+    },
+    {
+      "sound": "jupiter-6/jp6-pwm-env-bass",
+      "pattern": "researched:jupiter-6-songs/jp6-pwm-env-bass"
+    },
+    {
+      "sound": "jupiter-6/jp6-voodoo-bass",
+      "pattern": "researched:jupiter-6-songs/jp6-voodoo-bass"
+    },
+    {
+      "sound": "jupiter-6/jp6-italo-bass",
+      "pattern": "researched:jupiter-6-songs/jp6-italo-bass"
+    },
+    {
+      "sound": "jupiter-6/jp6-house-organ",
+      "pattern": "researched:jupiter-6-songs/jp6-house-organ"
+    },
+    {
+      "sound": "jupiter-6/jp6-hi-nrg-octaves",
+      "pattern": "researched:jupiter-6-songs/jp6-hi-nrg-octaves"
+    },
+    {
+      "sound": "jupiter-6/jp6-low-fm-growl",
+      "pattern": "researched:jupiter-6-songs/jp6-low-fm-growl"
+    },
+    {
+      "sound": "jupiter-6/jp6-word-up-bass",
+      "pattern": "researched:jupiter-6-songs/jp6-word-up-bass"
+    },
+    {
+      "sound": "jupiter-6/jp6-arp",
+      "pattern": "researched:jupiter-6-songs/jp6-arp"
+    },
+    {
+      "sound": "jupiter-6/jp6-arp-down-twinkle",
+      "pattern": "researched:jupiter-6-songs/jp6-arp-down-twinkle"
+    },
+    {
+      "sound": "jupiter-6/jp6-arp-hold-pad",
+      "pattern": "researched:jupiter-6-songs/jp6-arp-hold-pad"
+    },
+    {
+      "sound": "jupiter-6/jp6-cosmic-harp",
+      "pattern": "researched:jupiter-6-songs/jp6-cosmic-harp"
+    },
+    {
+      "sound": "jupiter-6/jp6-pale-arp",
+      "pattern": "researched:jupiter-6-songs/jp6-pale-arp"
+    },
+    {
+      "sound": "jupiter-6/jp6-take-a-bow-arp",
+      "pattern": "researched:jupiter-6-songs/jp6-take-a-bow-arp"
+    },
+    {
+      "sound": "jupiter-6/jp6-erasure-seq",
+      "pattern": "researched:jupiter-6-songs/jp6-erasure-seq"
+    },
+    {
+      "sound": "jupiter-6/jp6-your-love-seq",
+      "pattern": "researched:jupiter-6-songs/jp6-your-love-seq"
+    },
+    {
+      "sound": "jupiter-6/jp6-streets-of-rage",
+      "pattern": "researched:jupiter-6-songs/jp6-streets-of-rage"
+    },
+    {
+      "sound": "jupiter-6/jp6-rave-ripple",
+      "pattern": "researched:jupiter-6-songs/jp6-rave-ripple"
+    },
+    {
+      "sound": "jupiter-6/jp6-phasing-felt",
+      "pattern": "researched:jupiter-6-songs/jp6-phasing-felt"
+    },
+    {
+      "sound": "jupiter-6/jp6-wave-by-wave",
+      "pattern": "researched:jupiter-6-songs/jp6-wave-by-wave"
+    },
+    {
+      "sound": "jupiter-6/jp6-low-cut",
+      "pattern": "researched:jupiter-6-songs/jp6-low-cut"
+    },
+    {
+      "sound": "jupiter-6/jp6-brass",
+      "pattern": "researched:jupiter-6-songs/jp6-brass"
+    },
+    {
+      "sound": "jupiter-6/jp6-ep",
+      "pattern": "researched:jupiter-6-songs/jp6-ep"
+    },
+    {
+      "sound": "jupiter-6/jp6-clav",
+      "pattern": "researched:jupiter-6-songs/jp6-clav"
+    },
+    {
+      "sound": "jupiter-6/jp6-organ",
+      "pattern": "researched:jupiter-6-songs/jp6-organ"
+    },
+    {
+      "sound": "jupiter-6/jp6-orbital-chime",
+      "pattern": "researched:jupiter-6-songs/jp6-orbital-chime"
+    },
+    {
+      "sound": "jupiter-6/jp6-bpf-wah",
+      "pattern": "researched:jupiter-6-songs/jp6-bpf-wah"
+    },
+    {
+      "sound": "jupiter-6/jp6-reggae-bubble",
+      "pattern": "researched:jupiter-6-songs/jp6-reggae-bubble"
+    },
+    {
+      "sound": "jupiter-6/jp6-hpf-dub-chord",
+      "pattern": "researched:jupiter-6-songs/jp6-hpf-dub-chord"
+    },
+    {
+      "sound": "jupiter-6/jp6-lofi-chords",
+      "pattern": "researched:jupiter-6-songs/jp6-lofi-chords"
+    },
+    {
+      "sound": "jupiter-6/jp6-ultra-brass",
+      "pattern": "researched:jupiter-6-songs/jp6-ultra-brass"
+    },
+    {
+      "sound": "jupiter-6/jp6-west-end-stabs",
+      "pattern": "researched:jupiter-6-songs/jp6-west-end-stabs"
+    },
+    {
+      "sound": "jupiter-6/jp6-plastic-love-keys",
+      "pattern": "researched:jupiter-6-songs/jp6-plastic-love-keys"
+    },
+    {
+      "sound": "jupiter-6/jp6-e2-e4-pulse",
+      "pattern": "researched:jupiter-6-songs/jp6-e2-e4-pulse"
+    },
+    {
+      "sound": "jupiter-6/jp6-smooth-tremolo-keys",
+      "pattern": "researched:jupiter-6-songs/jp6-smooth-tremolo-keys"
+    },
+    {
+      "sound": "jupiter-6/jp6-insistent-chords",
+      "pattern": "researched:jupiter-6-songs/jp6-insistent-chords"
+    },
+    {
+      "sound": "jupiter-6/jp6-bandoneon",
+      "pattern": "researched:jupiter-6-songs/jp6-bandoneon"
+    },
+    {
+      "sound": "jupiter-6/jp6-industrial-strings",
+      "pattern": "researched:jupiter-6-songs/jp6-industrial-strings"
+    },
+    {
+      "sound": "jupiter-6/jp6-idm-mallets",
+      "pattern": "researched:jupiter-6-songs/jp6-idm-mallets"
+    },
+    {
+      "sound": "jupiter-6/jp6-minimal-stab",
+      "pattern": "researched:jupiter-6-songs/jp6-minimal-stab"
+    },
+    {
+      "sound": "jupiter-6/jp6-filter-disco",
+      "pattern": "researched:jupiter-6-songs/jp6-filter-disco"
+    },
+    {
+      "sound": "jupiter-6/jp6-lounge-skank",
+      "pattern": "researched:jupiter-6-songs/jp6-lounge-skank"
+    },
+    {
+      "sound": "jupiter-6/jp6-gentle-krautrock-keys",
+      "pattern": "researched:jupiter-6-songs/jp6-gentle-krautrock-keys"
+    },
+    {
+      "sound": "jupiter-6/jp6-evolving-pulse",
+      "pattern": "researched:jupiter-6-songs/jp6-evolving-pulse"
+    },
+    {
+      "sound": "jupiter-6/jp6-offshore-pluck",
+      "pattern": "researched:jupiter-6-songs/jp6-offshore-pluck"
+    },
+    {
+      "sound": "jupiter-6/jp6-9pm-lead",
+      "pattern": "researched:jupiter-6-songs/jp6-9pm-lead"
+    },
+    {
+      "sound": "jupiter-6/jp6-space-fanfare",
+      "pattern": "researched:jupiter-6-songs/jp6-space-fanfare"
+    },
+    {
+      "sound": "jupiter-6/jp6-mariachi-trumpets",
+      "pattern": "researched:jupiter-6-songs/jp6-mariachi-trumpets"
+    },
+    {
+      "sound": "jupiter-6/jp6-strings",
+      "pattern": "researched:jupiter-6-songs/jp6-strings"
+    },
+    {
+      "sound": "jupiter-6/jp6-six-vibratos",
+      "pattern": "researched:jupiter-6-songs/jp6-six-vibratos"
+    },
+    {
+      "sound": "jupiter-6/jp6-glissando-strings",
+      "pattern": "researched:jupiter-6-songs/jp6-glissando-strings"
+    },
+    {
+      "sound": "jupiter-6/jp6-porcelain-strings",
+      "pattern": "researched:jupiter-6-songs/jp6-porcelain-strings"
+    },
+    {
+      "sound": "jupiter-6/jp6-sailing-strings",
+      "pattern": "researched:jupiter-6-songs/jp6-sailing-strings"
+    },
+    {
+      "sound": "jupiter-6/jp6-running-up-strings",
+      "pattern": "researched:jupiter-6-songs/jp6-running-up-strings"
+    },
+    {
+      "sound": "jupiter-6/jp6-hpf-glass",
+      "pattern": "researched:jupiter-6-songs/jp6-hpf-glass"
+    },
+    {
+      "sound": "jupiter-6/jp6-bpf-vowel",
+      "pattern": "researched:jupiter-6-songs/jp6-bpf-vowel"
+    },
+    {
+      "sound": "jupiter-6/jp6-reverse-swell",
+      "pattern": "researched:jupiter-6-songs/jp6-reverse-swell"
+    },
+    {
+      "sound": "jupiter-6/jp6-poly-glide",
+      "pattern": "researched:jupiter-6-songs/jp6-poly-glide"
+    },
+    {
+      "sound": "jupiter-6/jp6-808-state-pad",
+      "pattern": "researched:jupiter-6-songs/jp6-808-state-pad"
+    },
+    {
+      "sound": "jupiter-6/jp6-bpf-choir",
+      "pattern": "researched:jupiter-6-songs/jp6-bpf-choir"
+    },
+    {
+      "sound": "jupiter-6/jp6-film-dread-pad",
+      "pattern": "researched:jupiter-6-songs/jp6-film-dread-pad"
+    },
+    {
+      "sound": "jupiter-6/jp6-hpf-air-pad",
+      "pattern": "researched:jupiter-6-songs/jp6-hpf-air-pad"
+    },
+    {
+      "sound": "jupiter-6/jp6-dream-trance-gate",
+      "pattern": "researched:jupiter-6-songs/jp6-dream-trance-gate"
+    },
+    {
+      "sound": "jupiter-6/jp6-harrys-game-pad",
+      "pattern": "researched:jupiter-6-songs/jp6-harrys-game-pad"
+    },
+    {
+      "sound": "jupiter-6/jp6-post-rock-swell",
+      "pattern": "researched:jupiter-6-songs/jp6-post-rock-swell"
+    },
+    {
+      "sound": "jupiter-6/jp6-chillwave-haze",
+      "pattern": "researched:jupiter-6-songs/jp6-chillwave-haze"
+    },
+    {
+      "sound": "jupiter-6/jp6-ooh-choir",
+      "pattern": "researched:jupiter-6-songs/jp6-ooh-choir"
+    },
+    {
+      "sound": "jupiter-6/jp6-inner-city-pad",
+      "pattern": "researched:jupiter-6-songs/jp6-inner-city-pad"
+    },
+    {
+      "sound": "jupiter-6/jp6-chill-out-slide",
+      "pattern": "researched:jupiter-6-songs/jp6-chill-out-slide"
+    },
+    {
+      "sound": "jupiter-6/jp6-an-ending",
+      "pattern": "researched:jupiter-6-songs/jp6-an-ending"
+    },
+    {
+      "sound": "jupiter-6/jp6-playable-wind",
+      "pattern": "researched:jupiter-6-songs/jp6-playable-wind"
+    },
+    {
+      "sound": "jupiter-6/jp6-late-vibrato",
+      "pattern": "researched:jupiter-6-songs/jp6-late-vibrato"
     }
   ],
   "notDefault": [

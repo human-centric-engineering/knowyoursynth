@@ -110,7 +110,7 @@ const EXPORTED: {
   { id: 'east-beast', sounds: 9, timeline: 4, relatives: 3, unusual: 13, limits: 4 },
   { id: 'west-pest', sounds: 9, timeline: 4, relatives: 3, unusual: 15, limits: 4 },
   { id: 'jupiter-4', sounds: 163, timeline: 5, relatives: 3, unusual: 12, limits: 8 },
-  { id: 'jupiter-6', sounds: 150, timeline: 5, relatives: 3, unusual: 25, limits: 10 },
+  { id: 'jupiter-6', sounds: 164, timeline: 5, relatives: 3, unusual: 25, limits: 10 },
   { id: 'jupiter-8', sounds: 164, timeline: 5, relatives: 3, unusual: 15, limits: 6 },
   // The 900 systems' notes are mostly the shared moog900/unusual.js ones, expanded by the export: their own files
   // hold one note (System 35) or three (System 55), and the System 15's none.

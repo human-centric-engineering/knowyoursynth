@@ -93,11 +93,14 @@ export function slidesMarked(steps: Step[]): Step[] {
   });
 }
 
-/** A patch with a voice to spare, or an oscillator to a key (`oscAssign` 'poly'): there a note held into the next still rings, or is the other hand, and is no slide. */
+/**
+ * A patch with a voice to spare, an oscillator to a key (`oscAssign` 'poly'), or a voice for each half of a split: there
+ * a note held into the next still rings, or is the other hand, and is no slide.
+ */
 function playsChords(def: SynthDef, sound: Preset): boolean {
   const { values } = presetState(def, sound, sound.steps.length - 1);
-  const { poly, oscAssign } = def.toEngine(values, { wheel: 0, patched: {} });
-  return (!!poly && !poly.mono) || oscAssign?.mode === 'poly';
+  const { poly, oscAssign, layer } = def.toEngine(values, { wheel: 0, patched: {} });
+  return (!!poly && !poly.mono) || oscAssign?.mode === 'poly' || layer?.split != null;
 }
 
 /** Part B with every plain note given `gate`, or as much of it as fits before the next: one written `C2:3`, or that slides on, keeps its own. */

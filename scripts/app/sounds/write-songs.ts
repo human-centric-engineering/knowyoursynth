@@ -30,6 +30,7 @@ const Defaults = z.looseObject({
 const TASKS: Record<string, { task: string; at: string }> = {
   'tb-303': { task: 't-486', at: '2026-12-28' },
   'td-3': { task: 't-486', at: '2026-12-28' },
+  'jupiter-6': { task: 't-511', at: '2026-12-30' },
   'jupiter-8': { task: 't-487', at: '2026-12-28' },
   'minimoog-model-d': { task: 't-489', at: '2026-12-29' },
   'd-mini': { task: 't-510', at: '2026-12-29' },

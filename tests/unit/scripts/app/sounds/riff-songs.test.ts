@@ -177,6 +177,27 @@ describe('chords by the beat', () => {
     ]);
   });
 
+  it('leaves one hand’s held note alone on a mono patch whose keyboard is split', () => {
+    const jupiter6 = getSynthDef('jupiter-6')!;
+    const partA = (set: Record<string, string | boolean>) => {
+      const hands = riff('C3*4~3.9', '-*1 E4*3~2.9');
+      const sound = { ...hands, steps: [{ ...hands.steps[0], set }] };
+      return buildRiffSong(jupiter6, sound, spec({ chords: ['C4*4'] })).parts[0].steps.flatMap(
+        (s) => s.notes.map((n) => [n.note, Math.round((n.gate / 4) * 10) / 10, !!s.slide])
+      );
+    };
+    // one voice: the high note takes it over, so the low one slides into it
+    expect(partA({ 'voice.solo': true })).toEqual([
+      [48, 1, true],
+      [64, 2.9, false],
+    ]);
+    // a voice for each hand: both sound
+    expect(partA({ 'voice.solo': true, 'kbd.keyMode': 'split2' })).toEqual([
+      [48, 3.9, false],
+      [64, 2.9, false],
+    ]);
+  });
+
   it('plays the riff’s rhythm on other chords', () => {
     const stabs = riff('C4+E4*1.5~0.25 C4+E4*2.5~2.4');
     expect(partB(stabs, { rhythm: 'F4+A4*1 G4+B4*3' })).toEqual([

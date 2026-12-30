@@ -527,13 +527,14 @@ describe('the research batches', () => {
     't-490',
     't-507',
     't-510',
+    't-511',
   ];
   /**
    * The composed batches whose songs need no lanes (`f-livelier-patterns` t-304): new songs for sounds already in the
    * library, which chain two parts and move a control only where the song is better for it. The TB-303's (t-486) are the
    * same.
    */
-  const lanesOptional = ['t-304', 't-486', 't-487', 't-489', 't-490', 't-507', 't-510'];
+  const lanesOptional = ['t-304', 't-486', 't-487', 't-489', 't-490', 't-507', 't-510', 't-511'];
 
   it('has a roster for every researched batch, so none goes unchecked below', () => {
     expect(
