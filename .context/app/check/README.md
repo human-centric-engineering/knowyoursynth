@@ -120,5 +120,5 @@ longer in the library". The prototype is frozen and the app's check is the one t
 The prototype let every arpeggio note run on to the next step, whatever its gate said. The app
 lets each go at its gate, so the entries of the library sounds with the arpeggiator on were
 re-recorded from the app's engine. `node check.mjs --compare` in `prototype/` reports them as
-different, as it should. 44 were recorded again in t-506, when their rates and tempos were made to
+different, as it should. 78 were recorded again in t-506, when their rates and tempos were made to
 match.

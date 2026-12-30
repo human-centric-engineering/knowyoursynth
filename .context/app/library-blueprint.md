@@ -110,10 +110,11 @@ rest of its set is written.
 
 ## What goes wrong
 
-- **An arpeggiator keeps its own time.** Set its rate to the tempo of the pattern the patch opens with, and give it chords:
-  over a sequence of single notes it breaks up what is already broken up. Where its rate can't be set, set the pattern's
-  tempo. `tests/unit/scripts/app/sounds/arpeggio-tempo.test.ts` checks every synth with an arpeggiator, and lists the few
-  patches meant to run free or to be given one key, each with its reason.
+- **An arpeggiator keeps its own time.** Set its rate to the tempo of the pattern the patch opens with, to a hundredth of
+  the knob: over held chords it never starts again, so a small error adds up. Where the rate can't be set that close, set
+  the pattern's tempo. Move any echo timed to the old one. Give it chords: over a sequence of single notes it breaks up
+  what is already broken up. `tests/unit/scripts/app/sounds/arpeggio-tempo.test.ts` checks every synth with an
+  arpeggiator, and lists the few patches meant to run free or to be given one key, each with its reason.
 - **A patch named after a record has to play that record's part**, with the drums it would have. Listen to all of it
   together: each piece can be right and the whole not hang together.
 - **A riff ends on the beat its last note reaches.** A last chord cut short makes an odd-length loop. Thirteen of the Poly
