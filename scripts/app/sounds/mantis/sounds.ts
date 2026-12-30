@@ -691,11 +691,11 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The arpeggiator',
         module: 'mode',
-        why: 'ARP on, ARP MODE Up, OCTAVE 2. BPM 6.9 (138), SYNC 7.5 (sixteenths).',
+        why: 'ARP on, ARP MODE Up, OCTAVE 2. BPM 6.91 (138), SYNC 7.5 (sixteenths).',
         set: {
           'arp.on': true,
           'arp.octaves': '2',
-          'arp.bpm': 6.9,
+          'arp.bpm': 6.91,
           'arp.sync': 7.5,
         },
         listen: 'the chord running up two octaves.',
@@ -10417,7 +10417,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.mode': 'up',
           'arp.octaves': '2',
           'arp.sync': 5,
-          'arp.bpm': 5.98,
+          'arp.bpm': 5.94,
           'env1.decay': 5,
           'env1.sustain': 3,
           'env1.release': 3,
@@ -10425,7 +10425,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'arp.sync': 'eighths.',
-          'arp.bpm': 'about 117 BPM.',
+          'arp.bpm': 'the riff’s tempo.',
         },
         listen: 'an insistent, rolling pulse.',
       },

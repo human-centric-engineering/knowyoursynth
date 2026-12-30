@@ -1696,7 +1696,7 @@
       "blurb": "A fast, squelchy arpeggio that bubbles under a song.",
       "how": "The arpeggiator runs up the held chord in sixteenth notes. Each note is short, and the VCF envelope opens a resonant filter and snaps it shut again, which is the bubbling. Because the notes of the chord are at different pitches and KYBD tracks them, each one bubbles at a slightly different brightness. A short delay adds a few repeats that land three steps later, on later notes.",
       "phrase": {
-        "bpm": 128,
+        "bpm": 129,
         "loop": true,
         "steps": [
           [0, 64, 3.9],
@@ -1711,10 +1711,10 @@
         {
           "title": "A fast, short arpeggio",
           "module": "mode",
-          "why": "The arpeggiator runs up a held chord in fast sixteenths. Short gate times make each note a blip, the raw material of the bubbling.\n- Display page ARP EDIT\n- ON/OFF lit: starts the arpeggiator.\n- RATE (arp) 4.24 · 128 BPM: the tempo; four notes to the beat.\n- GATE TIME 3 · 30 %: each note lasts under a third of its step, so notes are short blips.\n- MODE (arp) UP\n- OCTAVES 1: the notes of the chord climb in order and start again, staying in one octave.\n- Listen for: hold a chord and hear a quick, even run of short notes. It is still a plain, bright saw at this stage.",
+          "why": "The arpeggiator runs up a held chord in fast sixteenths. Short gate times make each note a blip, the raw material of the bubbling.\n- Display page ARP EDIT\n- ON/OFF lit: starts the arpeggiator.\n- RATE (arp) 4.27 · 129 BPM: the tempo; four notes to the beat.\n- GATE TIME 3 · 30 %: each note lasts under a third of its step, so notes are short blips.\n- MODE (arp) UP\n- OCTAVES 1: the notes of the chord climb in order and start again, staying in one octave.\n- Listen for: hold a chord and hear a quick, even run of short notes. It is still a plain, bright saw at this stage.",
           "set": {
             "arp.on": true,
-            "arp.rate": 4.24,
+            "arp.rate": 4.27,
             "arp.gate": 3,
             "ui.page": "arp",
             "arp.mode": "up",
@@ -1763,13 +1763,13 @@
         {
           "title": "A few repeats",
           "module": "fx",
-          "why": "A short delay in slot 1 adds quiet echoes of the notes, which makes the pattern busier without making it louder.\n- Display page FX: opens the effects engine at slot 1. These change the view, not the sound.\n- FX edit page SLOT 1\n- FX parameter page 1-7\n- FX slot 1 type Delay: loads the stereo delay.\n- FX 1 Stereo Delay: Time 351 · 351 ms: the gap before each echo, exactly three sixteenth steps at 128 BPM, so each repeat lands on a later note.\n- FX 1 Stereo Delay: Mix 22 · 22 %: low, so the echoes sit behind the dry notes. At 0 the arpeggio is dry and tight.\n- Listen for: faint extra blips in the gaps. Set Mix to 0 and back to hear them.",
+          "why": "A short delay in slot 1 adds quiet echoes of the notes, which makes the pattern busier without making it louder.\n- Display page FX: opens the effects engine at slot 1. These change the view, not the sound.\n- FX edit page SLOT 1\n- FX parameter page 1-7\n- FX slot 1 type Delay: loads the stereo delay.\n- FX 1 Stereo Delay: Time 349 · 349 ms: the gap before each echo, exactly three sixteenth steps at 129 BPM, so each repeat lands on a later note.\n- FX 1 Stereo Delay: Mix 22 · 22 %: low, so the echoes sit behind the dry notes. At 0 the arpeggio is dry and tight.\n- Listen for: faint extra blips in the gaps. Set Mix to 0 and back to hear them.",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "1",
             "ui.fxPart": "a",
             "fx1.type": "delay",
-            "fx1.delay.tim": 351,
+            "fx1.delay.tim": 349,
             "fx1.delay.mix": 22
           }
         }
@@ -4660,10 +4660,10 @@
         {
           "title": "An up-down arpeggio",
           "module": "mode",
-          "why": "The arpeggiator plays held notes one after another, so one held chord becomes a running sequence. This is the engine of the whole sound.\n- Display page ARP EDIT\n- ON/OFF lit: the arpeggiator starts as soon as you hold a chord.\n- RATE (arp) 3.9 · 119 BPM: the master tempo. The arpeggiator plays four notes to the beat, so these are sixteenth notes.\n- GATE TIME 5 · 50 %: each note lasts half its step. Shorter gives staccato blips; longer makes the notes join up.\n- MODE (arp) UP-DOWN\n- OCTAVES 2: set in ARP EDIT. The notes climb through two octaves and come back, which gives the rolling shape. RANDOM would lose the pattern.\n- Listen for: hold a minor chord. A steady sixteenth-note pattern rolls up and down. It is plain and bright for now.",
+          "why": "The arpeggiator plays held notes one after another, so one held chord becomes a running sequence. This is the engine of the whole sound.\n- Display page ARP EDIT\n- ON/OFF lit: the arpeggiator starts as soon as you hold a chord.\n- RATE (arp) 3.92 · 120 BPM: the master tempo. The arpeggiator plays four notes to the beat, so these are sixteenth notes.\n- GATE TIME 5 · 50 %: each note lasts half its step. Shorter gives staccato blips; longer makes the notes join up.\n- MODE (arp) UP-DOWN\n- OCTAVES 2: set in ARP EDIT. The notes climb through two octaves and come back, which gives the rolling shape. RANDOM would lose the pattern.\n- Listen for: hold a minor chord. A steady sixteenth-note pattern rolls up and down. It is plain and bright for now.",
           "set": {
             "arp.on": true,
-            "arp.rate": 3.9,
+            "arp.rate": 3.92,
             "arp.gate": 5,
             "ui.page": "arp",
             "arp.mode": "updown",
@@ -5973,10 +5973,10 @@
         {
           "title": "A random arpeggio",
           "module": "mode",
-          "why": "The arpeggiator on RANDOM picks each note from the held chord in no set order, at an even pulse, so the line keeps moving but never repeats.\n- Display page ARP EDIT\n- ON/OFF lit: starts the arpeggiator.\n- RATE (arp) 3.5 · 109 BPM: the master tempo; four notes to the beat gives sixteenths.\n- GATE TIME 5 · 50 %: each note lasts half its step.\n- MODE (arp) RANDOM\n- OCTAVES 1: set in ARP EDIT. Notes come only from the chord as played, in random order.\n- Listen for: an even, restless stream of notes from the chord.",
+          "why": "The arpeggiator on RANDOM picks each note from the held chord in no set order, at an even pulse, so the line keeps moving but never repeats.\n- Display page ARP EDIT\n- ON/OFF lit: starts the arpeggiator.\n- RATE (arp) 3.53 · 110 BPM: the master tempo; four notes to the beat gives sixteenths.\n- GATE TIME 5 · 50 %: each note lasts half its step.\n- MODE (arp) RANDOM\n- OCTAVES 1: set in ARP EDIT. Notes come only from the chord as played, in random order.\n- Listen for: an even, restless stream of notes from the chord.",
           "set": {
             "arp.on": true,
-            "arp.rate": 3.5,
+            "arp.rate": 3.53,
             "arp.gate": 5,
             "ui.page": "arp",
             "arp.mode": "random",
@@ -14646,13 +14646,13 @@
         {
           "title": "Random blips",
           "module": "mode",
-          "why": "The arpeggiator in RANDOM order, very short.\n- Display page ARP EDIT\n- ON/OFF lit: starts it.\n- MODE (arp) RANDOM: the next note by chance.\n- GATE TIME 1.5 · 15 %: very short notes.\n- RATE (arp) 3.9 · 119 BPM: the riff’s tempo.\n- Listen for: tiny, random blips.",
+          "why": "The arpeggiator in RANDOM order, very short.\n- Display page ARP EDIT\n- ON/OFF lit: starts it.\n- MODE (arp) RANDOM: the next note by chance.\n- GATE TIME 1.5 · 15 %: very short notes.\n- RATE (arp) 3.92 · 120 BPM: the riff’s tempo.\n- Listen for: tiny, random blips.",
           "set": {
             "ui.page": "arp",
             "arp.on": true,
             "arp.mode": "random",
             "arp.gate": 1.5,
-            "arp.rate": 3.9
+            "arp.rate": 3.92
           }
         },
         {

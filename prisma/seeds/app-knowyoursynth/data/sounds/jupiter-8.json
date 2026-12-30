@@ -14229,12 +14229,12 @@
         {
           "title": "Split the keyboard",
           "module": "mode",
-          "why": "KEY MODE to SPLIT, and the arpeggio on. It takes whatever is held below middle C.\n- Key mode SPLIT\n- Arpeggio mode UP\n- Arpeggio range 1 octave\n- Arpeggio rate 6.6 · 7.22 Hz\n- Listen for: the low chord starts running. Play over it.",
+          "why": "KEY MODE to SPLIT, and the arpeggio on. It takes whatever is held below middle C.\n- Key mode SPLIT\n- Arpeggio mode UP\n- Arpeggio range 1 octave\n- Arpeggio rate 6.59 · 7.20 Hz\n- Listen for: the low chord starts running. Play over it.",
           "set": {
             "kbd.keyMode": "split",
             "arp.mode": "up",
             "arp.range": 1,
-            "arp.rate": 6.6
+            "arp.rate": 6.59
           }
         }
       ],
@@ -14460,12 +14460,12 @@
         {
           "title": "Let the left hand loose",
           "module": "mode",
-          "why": "SPLIT, and the arpeggio on RND over two octaves.\n- Key mode SPLIT\n- Arpeggio mode RANDOM\n- Arpeggio range 2 octaves\n- Arpeggio rate 6.9 · 7.90 Hz\n- ENV-2 attack 0.5 · 2 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 7 · 70 %\n- ENV-2 release 4 · 150 ms\n- Listen for: a floor of notes that will not settle, and a calm voice above it.",
+          "why": "SPLIT, and the arpeggio on RND over two octaves.\n- Key mode SPLIT\n- Arpeggio mode RANDOM\n- Arpeggio range 2 octaves\n- Arpeggio rate 6.89 · 7.88 Hz\n- ENV-2 attack 0.5 · 2 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 7 · 70 %\n- ENV-2 release 4 · 150 ms\n- Listen for: a floor of notes that will not settle, and a calm voice above it.",
           "set": {
             "kbd.keyMode": "split",
             "arp.mode": "random",
             "arp.range": 2,
-            "arp.rate": 6.9,
+            "arp.rate": 6.89,
             "env2.attack": 0.5,
             "env2.decay": 5,
             "env2.sustain": 7,

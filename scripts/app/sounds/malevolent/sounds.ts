@@ -4858,7 +4858,7 @@ export const SOUNDS: SoundSpec[] = [
         why: '',
         set: {
           'keys.arp': true,
-          'keys.arpRate': 5.42,
+          'keys.arpRate': 5.4,
           'vcf.cutoff': 5,
           'vcf.res': 6,
           'vcf.fm2': 1.5,
@@ -4868,7 +4868,7 @@ export const SOUNDS: SoundSpec[] = [
           'env2.release': 3,
         },
         notes: {
-          'keys.arpRate': 'about 104 BPM.',
+          'keys.arpRate': 'the riff’s tempo.',
         },
         listen: 'a nagging, ominous loop.',
       },
@@ -8208,12 +8208,12 @@ export const SOUNDS: SoundSpec[] = [
           'vco1.shape': 2,
           'vco1.level': 7,
           'keys.arp': true,
-          'keys.arpRate': 9,
+          'keys.arpRate': 9.03,
           'env2.sustain': 10,
           'vcf.cutoff': 10,
         },
         notes: {
-          'keys.arpRate': 'about 240 BPM sixteenths.',
+          'keys.arpRate': 'eight notes to the beat.',
         },
         listen:
           'a fast, beeping chatter. Envelope 2’s SUSTAIN stays at 10. Leave the filter’s CUTOFF fully open at 10.',
@@ -10032,10 +10032,10 @@ export const SOUNDS: SoundSpec[] = [
         why: '',
         set: {
           'keys.arp': true,
-          'keys.arpRate': 3.82,
+          'keys.arpRate': 3.8,
         },
         notes: {
-          'keys.arpRate': 'sixteenths at about 72 BPM.',
+          'keys.arpRate': 'sixteenths at the riff’s tempo.',
         },
         listen: 'each chord rippling upward, note by note.',
       },

@@ -2381,7 +2381,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 2,
     blurb: 'A fast, squelchy arpeggio that bubbles under a song.',
     how: 'The arpeggiator runs up the held chord in sixteenth notes. Each note is short, and the VCF envelope opens a resonant filter and snaps it shut again, which is the bubbling. Because the notes of the chord are at different pitches and KYBD tracks them, each one bubbles at a slightly different brightness. A short delay adds a few repeats that land three steps later, on later notes.',
-    bpm: 128,
+    bpm: 129,
     riff: [
       [0, 64, 3.9],
       [0, 67, 3.9],
@@ -2397,7 +2397,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The arpeggiator runs up a held chord in fast sixteenths. Short gate times make each note a blip, the raw material of the bubbling.',
         set: {
           'arp.on': true,
-          'arp.rate': 4.24,
+          'arp.rate': 4.27,
           'arp.gate': 3,
           'ui.page': 'arp',
           'arp.mode': 'up',
@@ -2486,14 +2486,14 @@ export const SOUNDS: SoundSpec[] = [
           'ui.fxSlot': '1',
           'ui.fxPart': 'a',
           'fx1.type': 'delay',
-          'fx1.delay.tim': 351,
+          'fx1.delay.tim': 349,
           'fx1.delay.mix': 22,
         },
         notes: {
           'ui.page': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the stereo delay.',
           'fx1.delay.tim':
-            'the gap before each echo, exactly three sixteenth steps at 128 BPM, so each repeat lands on a later note.',
+            'the gap before each echo, exactly three sixteenth steps at 129 BPM, so each repeat lands on a later note.',
           'fx1.delay.mix':
             'low, so the echoes sit behind the dry notes. At 0 the arpeggio is dry and tight.',
         },
@@ -6363,7 +6363,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The arpeggiator plays held notes one after another, so one held chord becomes a running sequence. This is the engine of the whole sound.',
         set: {
           'arp.on': true,
-          'arp.rate': 3.9,
+          'arp.rate': 3.92,
           'arp.gate': 5,
           'ui.page': 'arp',
           'arp.mode': 'updown',
@@ -8091,7 +8091,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The arpeggiator on RANDOM picks each note from the held chord in no set order, at an even pulse, so the line keeps moving but never repeats.',
         set: {
           'arp.on': true,
-          'arp.rate': 3.5,
+          'arp.rate': 3.53,
           'arp.gate': 5,
           'ui.page': 'arp',
           'arp.mode': 'random',
@@ -19564,7 +19564,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.on': true,
           'arp.mode': 'random',
           'arp.gate': 1.5,
-          'arp.rate': 3.9,
+          'arp.rate': 3.92,
         },
         notes: {
           'arp.on': 'starts it.',

@@ -9689,11 +9689,11 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The arpeggiator picks the held chord upwards, at sixteenths.',
         set: {
           'kbd.arp': 'up',
-          'kbd.arpRate': 7.5,
+          'kbd.arpRate': 7.52,
         },
         notes: {
           'kbd.arp':
-            'ascending, ARPEGGIATION RATE 7.5 · 8.0 notes a second: about eight notes a second.',
+            'ascending, ARPEGGIATION RATE 7.52 · 8.0 notes a second: about eight notes a second.',
         },
         listen: 'each chord turned into a rolling, picked pattern.',
       },
@@ -11942,7 +11942,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The arpeggiator in random mode plays the held keys; a short envelope pings Gate 1 on each. Cord.',
         set: {
           'kbd.arp': 'random',
-          'kbd.arpRate': 8,
+          'kbd.arpRate': 8.01,
           'env.trig': 'kbd',
           'env.mode': 'trans',
           'env.attack': 10,
@@ -11955,7 +11955,7 @@ export const SOUNDS: SoundSpec[] = [
           'cosc.timbre': 0,
         },
         notes: {
-          'kbd.arp': 'random, ARPEGGIATION RATE 8 · 9.6 notes a second.',
+          'kbd.arp': 'random, ARPEGGIATION RATE 8.01 · 9.6 notes a second.',
           'env.trig':
             'keyboard, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 9 · 7 ms, decay 6.5 · 120 ms.',
           'lpg1.mode': 'combination, Gate 1 LEVEL processing 10 · 100%, Gate 1 LEVEL 0 · 0%.',

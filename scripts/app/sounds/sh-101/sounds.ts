@@ -759,7 +759,8 @@ export const SOUNDS: SoundSpec[] = [
         title: 'Start the arpeggio',
         module: 'mode',
         why: 'Press U & D and hold a chord. The rate gives eight notes a second.',
-        set: { 'arp.mode': 'up_down', 'lfo.rate': lfo(8) },
+        // 8 Hz to a hundredth, where lfo() rounds to a tenth: the arpeggio's clock would drift off the beat.
+        set: { 'arp.mode': 'up_down', 'lfo.rate': 7.68 },
         listen: 'the chord running up and back down.',
       },
       {

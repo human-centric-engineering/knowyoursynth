@@ -382,10 +382,10 @@
         {
           "title": "Start the arpeggiator",
           "module": "mode",
-          "why": "PLAY sets it running on whatever you hold.\n- Play lit\n- ARP/SEQ rate 6.5 · 111 BPM\n- ARP octaves / SEQ bank 2\n- Listen for: the chord taken apart, one note at a time, over two octaves.",
+          "why": "PLAY sets it running on whatever you hold.\n- Play lit\n- ARP/SEQ rate 6.46 · 110 BPM\n- ARP octaves / SEQ bank 2\n- Listen for: the chord taken apart, one note at a time, over two octaves.",
           "set": {
             "arp.play": true,
-            "arp.rate": 6.5,
+            "arp.rate": 6.46,
             "arp.oct": "2"
           }
         },

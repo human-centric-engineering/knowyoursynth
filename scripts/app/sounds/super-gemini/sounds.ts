@@ -6464,11 +6464,11 @@ export const SOUNDS: SoundSpec[] = [
         why: '',
         set: {
           'up.send': 4,
-          'dly.time': 8.6,
+          'dly.time': 8.51,
           'dly.feedback': 4,
         },
         notes: {
-          'dly.time': 'about a dotted eighth',
+          'dly.time': 'a dotted eighth',
         },
         listen: 'a galloping, rolling sequence.',
       },
@@ -10330,7 +10330,7 @@ export const SOUNDS: SoundSpec[] = [
           'up.e2d': 6,
           'up.e2s': 2,
           'up.send': 4,
-          'dly.time': 9,
+          'dly.time': 9.13,
           'dly.feedback': 5,
           'up.vcfKey': 'half',
         },
@@ -14390,7 +14390,7 @@ export const SOUNDS: SoundSpec[] = [
           'lfo2.rate': 7.6,
           'lfo2.vcf': 6,
           'up.send': 3,
-          'dly.time': 8.6,
+          'dly.time': 8.49,
         },
         notes: {
           'lfo2.rate': 'about once a step',

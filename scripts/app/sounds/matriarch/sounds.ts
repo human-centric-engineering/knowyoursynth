@@ -313,7 +313,7 @@ export const SOUNDS: SoundSpec[] = [
         title: 'Start the arpeggiator',
         module: 'mode',
         why: 'PLAY sets it running on whatever you hold.',
-        set: { 'arp.play': true, 'arp.rate': 6.5, 'arp.oct': '2' },
+        set: { 'arp.play': true, 'arp.rate': 6.46, 'arp.oct': '2' },
         listen: 'the chord taken apart, one note at a time, over two octaves.',
       },
       {

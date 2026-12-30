@@ -117,7 +117,12 @@ function arpeggios(def: SynthDef): Arpeggio[] {
   });
 }
 
-const inTime = ({ perBeat }: Arpeggio) => IN_TIME.some((n) => Math.abs(perBeat / n - 1) < 0.012);
+/**
+ * How far out a rate may be. Over held chords the arpeggiator never starts again, so what it is out by adds up: at 0.2 %
+ * it is a quarter of a sixteenth off after eight bars, at 0.8 % a whole one. A knob set to a hundredth gets this close.
+ */
+const DRIFT = 0.002;
+const inTime = ({ perBeat }: Arpeggio) => IN_TIME.some((n) => Math.abs(perBeat / n - 1) < DRIFT);
 
 /**
  * Whether it has chords to play: most of its notes have a different key down with them for two of the arpeggiator's own.

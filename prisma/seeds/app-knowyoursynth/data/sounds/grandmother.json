@@ -6221,13 +6221,13 @@
         {
           "title": "Euphoric arp",
           "module": "mode",
-          "why": "- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction FWD/BKWD\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 7.3 · 137 BPM\n- Reverb mix 4 · 40 % wet\n- Listen for: a soaring, shimmering pattern.",
+          "why": "- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction FWD/BKWD\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 7.26 · 136 BPM\n- Reverb mix 4 · 40 % wet\n- Listen for: a soaring, shimmering pattern.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "fb",
             "arp.oct": "2",
-            "arp.rate": 7.3,
+            "arp.rate": 7.26,
             "rev.mix": 4
           }
         }
@@ -8246,13 +8246,13 @@
         {
           "title": "Endless",
           "module": "mode",
-          "why": "- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 6.8 · 120 BPM\n- Reverb mix 3.5 · 35 % wet\n- Listen for: a soft, rolling, endless figure.",
+          "why": "- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 6.79 · 120 BPM\n- Reverb mix 3.5 · 35 % wet\n- Listen for: a soft, rolling, endless figure.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "ordr",
             "arp.oct": "2",
-            "arp.rate": 6.8,
+            "arp.rate": 6.79,
             "rev.mix": 3.5
           }
         }
