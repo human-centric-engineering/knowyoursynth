@@ -108,7 +108,7 @@
       "tags": ["strings", "synth-pop", "70s"],
       "level": 1,
       "blurb": "Soft string chords that swell in, shimmer and fade slowly.",
-      "how": "The VCO plays a pulse whose width the LFO sweeps to and fro (pulse-width modulation), which sounds like many players slightly out of step. The ensemble chorus adds width, the filter takes off the edge, and a slow VCA envelope lets chords swell and fade.",
+      "how": "The VCO plays a pulse whose width the LFO sweeps to and fro (pulse-width modulation), which makes one oscillator sound like two, beating gently against each other. The ensemble chorus adds width, the filter takes off the edge, and a slow VCA envelope lets chords swell and fade.",
       "phrase": {
         "bpm": 70,
         "loop": true,
@@ -615,7 +615,7 @@
       "tags": ["pad", "synth-pop", "70s"],
       "level": 2,
       "blurb": "A soft, vowel-like choir tone with vibrato that arrives late.",
-      "how": "A square wave through a resonant filter set in the middle of the range gives a hollow “ooh”. The resonance picks out one band like a vowel. Delayed vibrato and the ensemble make it sound like many singers.",
+      "how": "A square wave through a resonant filter set in the middle of the range gives a hollow “ooh”. The resonance picks out one band like a vowel. Delayed vibrato makes it sing, and the ensemble turns one voice into many.",
       "phrase": {
         "bpm": 72,
         "loop": true,
@@ -14461,11 +14461,11 @@
         {
           "title": "Tremolo by hand",
           "module": "mod",
-          "why": "The LFO at about five and a half beats a second, and the lever’s VCA switch at LFO.\n- LFO rate 6 · 5.52 Hz\n- Lever to VCA LFO\n- Lever LFO depth 8 · 80 %\n- Listen for: hold a chord and raise the mod wheel: it starts to throb.",
+          "why": "The LFO at about five and a half beats a second, and the lever’s VCA switch at LFO.\n- LFO rate 6 · 5.52 Hz\n- Lever to VCA LFO\n- Lever LFO depth 5 · 50 %\n- Listen for: hold a chord and raise the mod wheel: it starts to throb.",
           "set": {
             "lfo.rate": 6,
             "bend.vca": "lfo",
-            "bend.lfoMod": 8
+            "bend.lfoMod": 5
           }
         }
       ],

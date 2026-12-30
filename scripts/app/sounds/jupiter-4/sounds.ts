@@ -130,7 +130,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['strings', 'synth-pop', '70s'],
     level: 1,
     blurb: 'Soft string chords that swell in, shimmer and fade slowly.',
-    how: 'The VCO plays a pulse whose width the LFO sweeps to and fro (pulse-width modulation), which sounds like many players slightly out of step. The ensemble chorus adds width, the filter takes off the edge, and a slow VCA envelope lets chords swell and fade.',
+    how: 'The VCO plays a pulse whose width the LFO sweeps to and fro (pulse-width modulation), which makes one oscillator sound like two, beating gently against each other. The ensemble chorus adds width, the filter takes off the edge, and a slow VCA envelope lets chords swell and fade.',
     bpm: 70,
     riff: beatRiff('A2+E3*4 F2+C3*4', 'C4*2 B3*2 A3*2 C4*2', 'E4*4 F4*3 E4*1'),
     steps: [
@@ -667,7 +667,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['pad', 'synth-pop', '70s'],
     level: 2,
     blurb: 'A soft, vowel-like choir tone with vibrato that arrives late.',
-    how: 'A square wave through a resonant filter set in the middle of the range gives a hollow “ooh”. The resonance picks out one band like a vowel. Delayed vibrato and the ensemble make it sound like many singers.',
+    how: 'A square wave through a resonant filter set in the middle of the range gives a hollow “ooh”. The resonance picks out one band like a vowel. Delayed vibrato makes it sing, and the ensemble turns one voice into many.',
     bpm: 72,
     riff: [
       [0, 57, 1.9],

@@ -250,7 +250,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['strings', 'pop', '80s'],
     level: 1,
     blurb: 'Soft string chords that swell in, shimmer while they hold and fade slowly.',
-    how: 'Both oscillators play pulse waves whose width the LFO sweeps back and forth, which sounds like many players slightly out of step. The high-pass filter thins out the bottom so the chords sit above a bass part, and slow envelopes make each chord swell and fade.',
+    how: 'Both oscillators play pulse waves whose width the LFO sweeps back and forth, which makes each one sound like two, beating gently against each other. All the voices share the one LFO, so the whole chord shimmers together. The high-pass filter thins out the bottom so the chords sit above a bass part, and slow envelopes make each chord swell and fade.',
     bpm: 70,
     riff: [
       [0, 57, 3.8],
@@ -1313,18 +1313,18 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'env2.attack': 0.5,
           'env2.decay': 8,
-          'env2.sustain': 3,
+          'env2.sustain': 5,
           'env2.release': 5,
           'env2.kf': true,
         },
-        listen: 'chords fading to a quiet tail.',
+        listen: 'chords fading to about half their level.',
       },
       {
         title: 'Tremolo',
         module: 'amp',
-        why: 'The LFO dips the volume up and down.',
+        why: 'The LFO moves the volume up and down, and every note of the chord dips together.',
         set: {
-          'vca.lfo': 2,
+          'vca.lfo': 1,
           'lfo.rate': 6,
         },
         listen: 'a gentle, regular pulsing. Step 3 is deeper; 0 is off.',
@@ -1530,7 +1530,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'A dark, resonant starting point for the sweep.',
         set: {
           'vco2.fine': 1.5,
-          'vcf.cutoff': 4.5,
+          'vcf.cutoff': 4.8,
           'vcf.res': 5,
           'mix.balance': 5,
         },
@@ -1542,7 +1542,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The LFO sweeps the cutoff once every few seconds.',
         set: {
           'lfo.rate': 2,
-          'vcf.lfo': 5,
+          'vcf.lfo': 4,
         },
         notes: {
           'lfo.rate': 'about one sweep every five seconds.',
@@ -2107,7 +2107,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Gentle movement',
         module: 'lfo',
-        why: 'A slow sine LFO on both VCOs, faded in by the LFO DELAY, gives a gentle wobble like a chorus.',
+        why: 'A slow sine LFO on both VCOs, faded in by the LFO DELAY, sways the whole chord gently. The two detuned saws do the thickening.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 3.5,
@@ -3794,7 +3794,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Decay',
         module: 'filter',
-        why: 'A mellow filter with key follow, a long decay and a little sustain.',
+        why: 'A mellow filter with key follow, a long decay and some sustain.',
         set: {
           'vcf.cutoff': 5,
           'vcf.res': 0,
@@ -3806,7 +3806,7 @@ export const SOUNDS: SoundSpec[] = [
           'env1.release': 5,
           'env2.attack': 0,
           'env2.decay': 7,
-          'env2.sustain': 2,
+          'env2.sustain': 4,
           'env2.release': 5.5,
         },
         listen: 'a decaying electric piano.',
@@ -3814,9 +3814,9 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tremolo',
         module: 'amp',
-        why: 'TREMOLO at 2 and the LFO at a medium rate.',
+        why: 'TREMOLO at 1 and the LFO at a medium rate.',
         set: {
-          'vca.lfo': 2,
+          'vca.lfo': 1,
           'lfo.wave': 'sine',
           'lfo.rate': 5,
         },

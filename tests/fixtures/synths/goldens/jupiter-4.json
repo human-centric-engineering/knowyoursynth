@@ -367,7 +367,13 @@
       },
       "glide": { "legato": false, "time": 0 },
       "hpf": { "cutoff": 10, "envAmt": 0, "envSrc": "env1", "kbd": 0, "poles": 1, "res": 0 },
-      "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 2.8284271247461903 },
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 2.8284271247461903
+      },
       "noise": { "color": "white", "level": 0 },
       "normals": {},
       "od": { "on": false },
@@ -393,22 +399,56 @@
     "kbd.tuning=-2.5": { "tune": -0.25 },
     "kbd.tuning=2.5": { "tune": 0.25 },
     "kbd.tuning=5": { "tune": 0.5 },
-    "lfo.rate=0": { "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 0.1 } },
+    "lfo.rate=0": {
+      "lfo": { "common": true, "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 0.1 }
+    },
     "lfo.rate=2.5": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 0.5318295896944989 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 0.5318295896944989
+      }
     },
     "lfo.rate=7.5": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 15.042412372345575 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 15.042412372345575
+      }
     },
-    "lfo.rate=10": { "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 80 } },
+    "lfo.rate=10": {
+      "lfo": { "common": true, "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 80 }
+    },
     "lfo.waveform=\"square\"": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "sq": 1 }, "rate": 2.8284271247461903 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "sq": 1 },
+        "rate": 2.8284271247461903
+      }
     },
     "lfo.waveform=\"saw\"": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "saw": 1 }, "rate": 2.8284271247461903 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "saw": 1 },
+        "rate": 2.8284271247461903
+      }
     },
     "lfo.waveform=\"rsaw\"": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "rsaw": 1 }, "rate": 2.8284271247461903 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "rsaw": 1 },
+        "rate": 2.8284271247461903
+      }
     },
     "vco.waveform=\"off\"": {
       "osc": [{ "kbd": true, "level": 0, "mix": {}, "pw": 0.5, "semi": 0, "syncTo": -1 }]
@@ -751,28 +791,76 @@
     "trig.vcfMod=7.5": { "routes": [{ "amt": 2.25, "dst": "cutoff", "src": "sh" }] },
     "trig.vcfMod=10": { "routes": [{ "amt": 3, "dst": "cutoff", "src": "sh" }] },
     "lfo.bend=-5": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 1.4142135623730951 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 1.4142135623730951
+      }
     },
     "lfo.bend=-2.5": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 2.0000000000000004 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 2.0000000000000004
+      }
     },
     "lfo.bend=2.5": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 4.000000000000001 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 4.000000000000001
+      }
     },
     "lfo.bend=5": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 5.656854249492381 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 5.656854249492381
+      }
     },
     "lfo.delay=2.5": {
-      "lfo": { "delay": 0.625, "keySync": false, "mix": { "sine": 1 }, "rate": 2.8284271247461903 }
+      "lfo": {
+        "common": true,
+        "delay": 0.625,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 2.8284271247461903
+      }
     },
     "lfo.delay=5": {
-      "lfo": { "delay": 2.5, "keySync": false, "mix": { "sine": 1 }, "rate": 2.8284271247461903 }
+      "lfo": {
+        "common": true,
+        "delay": 2.5,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 2.8284271247461903
+      }
     },
     "lfo.delay=7.5": {
-      "lfo": { "delay": 5.625, "keySync": false, "mix": { "sine": 1 }, "rate": 2.8284271247461903 }
+      "lfo": {
+        "common": true,
+        "delay": 5.625,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 2.8284271247461903
+      }
     },
     "lfo.delay=10": {
-      "lfo": { "delay": 10, "keySync": false, "mix": { "sine": 1 }, "rate": 2.8284271247461903 }
+      "lfo": {
+        "common": true,
+        "delay": 10,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 2.8284271247461903
+      }
     },
     "kbd.arpMode=\"up\"": {
       "arp": {
@@ -864,25 +952,55 @@
     "patched:* kbd.tuning=2.5": { "tune": 0.25 },
     "patched:* kbd.tuning=5": { "tune": 0.5 },
     "patched:* lfo.rate=0": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 0.1 }
+      "lfo": { "common": true, "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 0.1 }
     },
     "patched:* lfo.rate=2.5": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 0.5318295896944989 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 0.5318295896944989
+      }
     },
     "patched:* lfo.rate=7.5": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 15.042412372345575 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 15.042412372345575
+      }
     },
     "patched:* lfo.rate=10": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 80 }
+      "lfo": { "common": true, "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 80 }
     },
     "patched:* lfo.waveform=\"square\"": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "sq": 1 }, "rate": 2.8284271247461903 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "sq": 1 },
+        "rate": 2.8284271247461903
+      }
     },
     "patched:* lfo.waveform=\"saw\"": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "saw": 1 }, "rate": 2.8284271247461903 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "saw": 1 },
+        "rate": 2.8284271247461903
+      }
     },
     "patched:* lfo.waveform=\"rsaw\"": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "rsaw": 1 }, "rate": 2.8284271247461903 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "rsaw": 1 },
+        "rate": 2.8284271247461903
+      }
     },
     "patched:* vco.waveform=\"off\"": {
       "osc": [{ "kbd": true, "level": 0, "mix": {}, "pw": 0.5, "semi": 0, "syncTo": -1 }]
@@ -1257,28 +1375,76 @@
     "patched:* trig.vcfMod=7.5": { "routes": [{ "amt": 2.25, "dst": "cutoff", "src": "sh" }] },
     "patched:* trig.vcfMod=10": { "routes": [{ "amt": 3, "dst": "cutoff", "src": "sh" }] },
     "patched:* lfo.bend=-5": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 1.4142135623730951 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 1.4142135623730951
+      }
     },
     "patched:* lfo.bend=-2.5": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 2.0000000000000004 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 2.0000000000000004
+      }
     },
     "patched:* lfo.bend=2.5": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 4.000000000000001 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 4.000000000000001
+      }
     },
     "patched:* lfo.bend=5": {
-      "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 5.656854249492381 }
+      "lfo": {
+        "common": true,
+        "delay": 0,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 5.656854249492381
+      }
     },
     "patched:* lfo.delay=2.5": {
-      "lfo": { "delay": 0.625, "keySync": false, "mix": { "sine": 1 }, "rate": 2.8284271247461903 }
+      "lfo": {
+        "common": true,
+        "delay": 0.625,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 2.8284271247461903
+      }
     },
     "patched:* lfo.delay=5": {
-      "lfo": { "delay": 2.5, "keySync": false, "mix": { "sine": 1 }, "rate": 2.8284271247461903 }
+      "lfo": {
+        "common": true,
+        "delay": 2.5,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 2.8284271247461903
+      }
     },
     "patched:* lfo.delay=7.5": {
-      "lfo": { "delay": 5.625, "keySync": false, "mix": { "sine": 1 }, "rate": 2.8284271247461903 }
+      "lfo": {
+        "common": true,
+        "delay": 5.625,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 2.8284271247461903
+      }
     },
     "patched:* lfo.delay=10": {
-      "lfo": { "delay": 10, "keySync": false, "mix": { "sine": 1 }, "rate": 2.8284271247461903 }
+      "lfo": {
+        "common": true,
+        "delay": 10,
+        "keySync": false,
+        "mix": { "sine": 1 },
+        "rate": 2.8284271247461903
+      }
     },
     "patched:* kbd.arpMode=\"up\"": {
       "arp": {

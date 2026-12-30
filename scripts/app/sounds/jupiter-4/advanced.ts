@@ -229,7 +229,7 @@ export const ADVANCED: SoundSpec[] = [
         title: 'Tremolo by hand',
         module: 'mod',
         why: 'The LFO at about five and a half beats a second, and the lever’s VCA switch at LFO.',
-        set: { 'lfo.rate': 6, 'bend.vca': 'lfo', 'bend.lfoMod': 8 },
+        set: { 'lfo.rate': 6, 'bend.vca': 'lfo', 'bend.lfoMod': 5 },
         listen: 'hold a chord and raise the mod wheel: it starts to throb.',
       },
     ],
