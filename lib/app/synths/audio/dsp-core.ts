@@ -3352,13 +3352,12 @@ function createVoice(
         slewOut += (slewX - slewOut) * slewC;
         S[SI.slew] = slewOut;
         S[SI.att2] = ev(DI.att2In) * att[1];
+        // The knob scales the input before the CV does: grouped the other way round, the product rounds differently, and
+        // the Neutron's recorded sounds no longer match sample for sample (t-514).
         S[SI.att1] =
-          ev(DI.att1In) *
-          (!att1CvOn
-            ? att[0]
-            : att1Add
-              ? Math.max(0, Math.min(1, att[0] + ev(DI.att1CV)))
-              : att[0] * Math.max(0, Math.min(1.5, ev(DI.att1CV))));
+          att1CvOn && att1Add
+            ? ev(DI.att1In) * Math.max(0, Math.min(1, att[0] + ev(DI.att1CV)))
+            : ev(DI.att1In) * att[0] * (att1CvOn ? Math.max(0, Math.min(1.5, ev(DI.att1CV))) : 1);
         S[SI.sum1] = ev(DI.sum1A) + ev(DI.sum1B);
         S[SI.sum2] = ev(DI.sum2A) + ev(DI.sum2B);
         S[SI.invert] = -ev(DI.invertIn);

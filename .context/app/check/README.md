@@ -122,3 +122,16 @@ lets each go at its gate, so the entries of the library sounds with the arpeggia
 re-recorded from the app's engine. `node check.mjs --compare` in `prototype/` reports them as
 different, as it should. 78 were recorded again in t-506, when their rates and tempos were made to
 match.
+
+## Sounds re-recorded after an engine change (t-514)
+
+Two December 2026 engine changes moved sounds on purpose without re-recording them. Only the entries
+that had moved were rewritten, from the app's engine:
+
+- **t-388**: a poly voice made on its first note now gets its unison detune. Before, it played
+  undetuned until a setting changed, in the prototype too, so `node check.mjs --compare` in
+  `prototype/` reports the DeepMind 12D's 14 sounds as different, as it should. Also three on the
+  minilogue xd and two on the Nymphes.
+- **t-392**: a layer turned right down is not run, so it no longer draws from the random sequence
+  the others share. Fifteen of the MOTOR Synth's sounds take different draws; nothing else in them
+  changed.

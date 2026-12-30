@@ -1799,3 +1799,33 @@ describe('an envelope switched between curved and straight while it runs (t-390)
     expect(new Set(m.map((x) => x.level)).size).toBe(1);
   });
 });
+
+describe('attenuator 1 with a CV (att1CV)', () => {
+  /**
+   * The knob scales the input before the CV does, and the order shows in the product's last bit (t-514). A steady 0.7
+   * goes in, the knob is at 0.37 and the CV at 0.6; `minus` is taken off what comes out, and what is left is turned up
+   * far enough to detune oscillator 1 by the last bit alone.
+   */
+  const left = (minus: number): Float32Array =>
+    render(
+      monoParams({
+        att: [0.37, 1],
+        cables: [
+          cable('one', 'att1In', 0.7),
+          cable('one', 'att1CV', 0.6),
+          cable('att1', 'sum1A'),
+          cable('one', 'sum1B', -minus),
+          cable('sum1', 'pitch1', 1e16),
+        ],
+      })
+    ).out;
+
+  it('multiplies input by knob, then by CV, to the last bit', () => {
+    const plain = render(monoParams({ att: [0.37, 1] })).out;
+    const [input, knob, cv] = [0.7, 0.37, 0.6];
+
+    expect(sameSamples(left(input * knob * cv), plain)).toBe(true);
+    // the other grouping is a different number, and the voice hears it
+    expect(sameSamples(left(input * (knob * cv)), plain)).toBe(false);
+  });
+});
