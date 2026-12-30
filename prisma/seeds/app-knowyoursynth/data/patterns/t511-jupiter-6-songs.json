@@ -189,8 +189,7 @@
               { "on": true, "notes": [], "mod": { "glide.time": 2 } },
               {
                 "on": true,
-                "notes": [{ "note": 41, "gate": 2.05, "velocity": 0.8 }],
-                "slide": true,
+                "notes": [{ "note": 41, "gate": 5.6, "velocity": 0.8 }],
                 "mod": { "glide.time": 2.1 }
               },
               { "on": true, "notes": [], "mod": { "glide.time": 2.2 } },
@@ -202,8 +201,7 @@
               { "on": true, "notes": [], "mod": { "glide.time": 2.38 } },
               {
                 "on": true,
-                "notes": [{ "note": 65, "gate": 2.05, "velocity": 0.8 }],
-                "slide": true,
+                "notes": [{ "note": 65, "gate": 3.6, "velocity": 0.8 }],
                 "mod": { "glide.time": 2.45 }
               },
               { "on": true, "notes": [], "mod": { "glide.time": 2.52 } },
