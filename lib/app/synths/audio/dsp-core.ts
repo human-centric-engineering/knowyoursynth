@@ -760,6 +760,18 @@ function switched(a: VoiceParams, b: VoiceParams): boolean {
   }
   return false;
 }
+/** `switched`, worked out once for the voices of a poly synth, which are all sent the same two in turn. */
+let askedA: VoiceParams | null = null,
+  askedB: VoiceParams | null = null,
+  answer = false;
+function switchedOnce(a: VoiceParams, b: VoiceParams): boolean {
+  if (a !== askedA || b !== askedB) {
+    askedA = a;
+    askedB = b;
+    answer = switched(a, b);
+  }
+  return answer;
+}
 /** The most channels a `channels` synth has. */
 const MAX_CHANNELS = 4;
 const TWO_PI = Math.PI * 2;
@@ -1620,7 +1632,7 @@ function createVoice(
   function setParams(p: VoiceParams) {
     const first = !P;
     // a voice at rest needs no landing here: its next note lands what is left (`landOnNote`)
-    const land = !P || switched(P, p);
+    const land = !P || switchedOnce(P, p);
     P = p;
     if (channel) dualPart = !!p.open;
     let turned = compile(land);
