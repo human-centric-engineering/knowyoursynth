@@ -20,6 +20,7 @@ import {
 } from '@/scripts/app/sounds/brief-kit';
 import { BRIEF as D_MINI } from '@/scripts/app/sounds/d-mini/brief';
 import { BRIEF as JUPITER_4 } from '@/scripts/app/sounds/jupiter-4/brief';
+import { BRIEF as JUPITER_6 } from '@/scripts/app/sounds/jupiter-6/brief';
 import { BRIEF as JUPITER_8 } from '@/scripts/app/sounds/jupiter-8/brief';
 import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
 import { BRIEF as MINIMOOG } from '@/scripts/app/sounds/minimoog-model-d/brief';
@@ -34,6 +35,7 @@ const BRIEFS: Record<string, Brief> = {
   'model-d': MODEL_D,
   'tb-303': TB_303,
   'td-3': TD_3,
+  'jupiter-6': JUPITER_6,
   'jupiter-8': JUPITER_8,
   'minimoog-model-d': MINIMOOG,
   'd-mini': D_MINI,
@@ -339,6 +341,84 @@ describe('the briefs', () => {
       expect(used('The lever', values)).toBe(false);
       expect(used('The lever', { ...values, 'bend.vca': 'off' }, 1, wheel)).toBe(false);
       expect(used('The lever', { ...values, 'bend.vca': 'lfo' }, 1, wheel)).toBe(false);
+    });
+  });
+
+  describe('the Jupiter-6’s', () => {
+    const def = getSynthDef('jupiter-6')!;
+    /** Whether it counts for a panel set from the synth's own starting one, and for notes struck together. */
+    const used = (name: string, set: Played['values'], notes: number[] = [60]) =>
+      JUPITER_6.abilities
+        .find((a) => a.name === name)!
+        .used(
+          played(
+            { values: { ...def.init, ...set } },
+            notes.map((midi) => [0, midi, 1, 0.8])
+          )
+        );
+
+    it('count waves as stacked only on one oscillator, and only where it is heard', () => {
+      const name = 'Waves stacked on one oscillator';
+      expect(used(name, { 'vco1.saw': true })).toBe(false);
+      expect(used(name, { 'vco1.saw': true, 'vco2.saw': true })).toBe(false);
+      const both = { 'vco1.saw': true, 'vco1.tri': true };
+      expect(used(name, both)).toBe(true);
+      expect(used(name, { ...both, 'mix.balance': 10 })).toBe(false);
+      const second = { 'vco2.saw': true, 'vco2.pulse': true };
+      expect(used(name, { ...second, 'mix.balance': 5 })).toBe(true);
+      expect(used(name, { ...second, 'mix.balance': 0 })).toBe(false);
+    });
+
+    it('do not take PULSE over SQUARE for two waves', () => {
+      const name = 'Waves stacked on one oscillator';
+      const pair = { 'vco1.saw': false, 'vco1.pulse': true, 'vco1.square': true };
+      expect(used(name, pair)).toBe(false);
+      expect(used(name, { ...pair, 'vco1.saw': true })).toBe(true);
+    });
+
+    it('count the high-pass, with the low-pass or alone', () => {
+      const name = 'High-pass and band-pass';
+      expect(used(name, { 'vcf.lpf': true, 'vcf.hpf': false })).toBe(false);
+      expect(used(name, { 'vcf.lpf': true, 'vcf.hpf': true })).toBe(true);
+      expect(used(name, { 'vcf.lpf': false, 'vcf.hpf': true })).toBe(true);
+    });
+
+    it('count sync only where the oscillator it tears is heard', () => {
+      const name = 'Sync, either way round';
+      expect(used(name, { 'mix.balance': 5 })).toBe(false);
+      expect(used(name, { 'vco.sync12': true, 'mix.balance': 10 })).toBe(true);
+      expect(used(name, { 'vco.sync12': true, 'mix.balance': 0 })).toBe(false);
+      expect(used(name, { 'vco.sync21': true, 'mix.balance': 0 })).toBe(true);
+      expect(used(name, { 'vco.sync21': true, 'mix.balance': 10 })).toBe(false);
+    });
+
+    it('tell cross mod at a note’s speed from cross mod at LOW', () => {
+      const metal = 'Cross mod for bells and metal';
+      const low = 'VCO-2 as an LFO in every voice';
+      const both = (set: Played['values']) => [used(metal, set), used(low, set)];
+      expect(both({ 'vco1.xmod': 4, 'vco2.range': 12 })).toEqual([true, false]);
+      expect(both({ 'vco1.xmod': 4, 'vco2.range': 11 })).toEqual([false, true]);
+      expect(both({ 'vco1.xmodEnv': 4, 'vco2.range': 48 })).toEqual([true, false]);
+      expect(both({ 'vco2.range': 48 })).toEqual([false, false]);
+      expect(both({ 'vco1.xmod': 4, 'vco2.range': 48, 'mix.balance': 10 })).toEqual([false, false]);
+    });
+
+    it('count a split only where both hands play', () => {
+      const name = 'A split keyboard';
+      const split = { 'kbd.keyMode': 'split1' };
+      expect(used(name, split, [59, 60])).toBe(true);
+      expect(used(name, split, [48, 59])).toBe(false);
+      expect(used(name, split, [60, 72])).toBe(false);
+      expect(used(name, { 'kbd.keyMode': 'whole' }, [48, 72])).toBe(false);
+    });
+
+    it('do not take a UNISON lead for UNISON chords', () => {
+      const name = 'UNISON on chords';
+      const unison = { 'voice.assign': 'unison' };
+      expect(used(name, unison, [60, 64])).toBe(true);
+      expect(used(name, unison, [60])).toBe(false);
+      expect(used(name, { ...unison, 'voice.solo': true }, [60, 64])).toBe(false);
+      expect(used(name, { 'voice.assign': 'poly1' }, [60, 64])).toBe(false);
     });
   });
 
