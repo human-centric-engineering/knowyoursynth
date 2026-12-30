@@ -43,7 +43,7 @@ export const BRIEF: Brief = {
     },
     {
       name: 'An LFO in every voice',
-      why: 'LFO 2 has a copy in each voice, out of step with the others, so one chord moves in five places. LFO 1 is shared.',
+      why: 'LFO 2 has a copy in each voice, out of step with the others, so one chord moves in five places. On the hardware LFO 1 is shared.',
       used: (p) => p.values['voice.unison'] !== true && chordOf(p) >= 2 && jumps(p),
     },
     {

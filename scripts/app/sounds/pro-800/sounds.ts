@@ -5615,10 +5615,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A soft, watery pad that slowly ebbs and flows.',
     how: 'Two pulse waves, slightly detuned, with the LFO slowly sweeping both their widths and the filter, give a soft pad that seems to move like water. A slow attack and a long release let the chords drift into each other.',
     bpm: 70,
-    riff: beatRiff(
-      'D3+A3*4 C3+G3*4 A#2+F3*4 A2+E3*4',
-      'D4*1.5 E4*1.5 F4*1 E4*1.5 D4*1.5 C4*1 D4*1.5 F4*1.5 A4*1 G4*2 C#4*2'
-    ),
+    riff: beatRiff('D3+A3*4 C3+G3*4 A#2+F3*4 A2+E3*4', 'D4*2 F4*2 E4*2 C4*2 D4*2 A4*2 G4*2 C#4*2'),
     steps: [
       {
         title: 'Two soft pulses',
@@ -11901,10 +11898,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'Slow, aching string chords that swell and shimmer as they hold.',
     how: 'Two pulse waves with their width slowly swept by the LFO shimmer like a large string section. Very slow attacks on both envelopes let each chord swell and brighten, and a long release overlaps them.',
     bpm: 52,
-    riff: beatRiff(
-      'A#2+F3*8 G#2+D#3*4 F2+C3*4',
-      'C#4*2 D#4*1 F4*1 D#4*2 C#4*1 D#4*1 C4*1 C#4*1 D#4*2 C4*1 A3*3'
-    ),
+    riff: beatRiff('A#2+F3*8 G#2+D#3*4 F2+C3*4', 'C#4*2 F4*2 D#4*2 C#4*2 D#4*2 C4*2 A3*4'),
     steps: [
       {
         title: 'A shimmering section',
@@ -13815,12 +13809,12 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'p8-organum-fifths',
     name: 'Cathedral Fifths Drone',
-    ref: 'A pure, open drone of a fifth and an octave ringing like a stone cathedral, as in medieval organum',
+    ref: 'Pure, open voices moving together over one long held note in a stone cathedral, as in medieval organum',
     artist: 'Medieval organum',
     tags: ['drone', 'medieval', 'traditional'],
     level: 1,
-    blurb: 'A pure, open drone of a fifth and an octave, ringing like a stone cathedral.',
-    how: 'Organum set a melody over a long held note, often a bare fifth. The riff holds a bare fifth and its octave. Two triangles slowly swell in and ring out, pure and open, with a little beating from OSC B.',
+    blurb: 'Pure, open voices moving over one long note, ringing like a stone cathedral.',
+    how: 'Organum set a melody over a long held note, often doubled a bare fourth or fifth away. The riff does both: one low note held throughout, and two voices moving in fourths above it. Two triangles slowly swell in and ring out, pure and open, with a little beating from OSC B.',
     bpm: 50,
     riff: beatRiff('A2+D3*3 B2+E3*1 C3+F3*2 B2+E3*2 A2+D3*2 G2+C3*1 A2+D3*1 A2+D3*4', 'D2*16'),
     steps: [

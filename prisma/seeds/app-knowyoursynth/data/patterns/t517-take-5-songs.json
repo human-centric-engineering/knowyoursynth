@@ -1199,7 +1199,7 @@
                   { "note": 48, "gate": 15.6, "velocity": 0.8 },
                   { "note": 55, "gate": 15.6, "velocity": 0.8 },
                   { "note": 59, "gate": 15.6, "velocity": 0.8 },
-                  { "note": 64, "gate": 11.6, "velocity": 0.8 }
+                  { "note": 64, "gate": 7.6, "velocity": 0.8 }
                 ],
                 "mod": { "osc1.shape": 4 }
               },
@@ -1210,15 +1210,15 @@
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.08 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.1 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.11 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 4.13 } },
+              {
+                "on": true,
+                "notes": [{ "note": 62, "gate": 7.6, "velocity": 0.8 }],
+                "mod": { "osc1.shape": 4.13 }
+              },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.14 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.16 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.17 } },
-              {
-                "on": true,
-                "notes": [{ "note": 62, "gate": 3.6, "velocity": 0.8 }],
-                "mod": { "osc1.shape": 4.19 }
-              },
+              { "on": true, "notes": [], "mod": { "osc1.shape": 4.19 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.21 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.22 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.24 } },
@@ -1228,7 +1228,7 @@
                   { "note": 45, "gate": 15.6, "velocity": 0.8 },
                   { "note": 52, "gate": 15.6, "velocity": 0.8 },
                   { "note": 55, "gate": 15.6, "velocity": 0.8 },
-                  { "note": 60, "gate": 11.6, "velocity": 0.8 }
+                  { "note": 60, "gate": 7.6, "velocity": 0.8 }
                 ],
                 "mod": { "osc1.shape": 4.25 }
               },
@@ -1239,15 +1239,15 @@
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.33 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.35 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.37 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 4.38 } },
+              {
+                "on": true,
+                "notes": [{ "note": 64, "gate": 7.6, "velocity": 0.8 }],
+                "mod": { "osc1.shape": 4.38 }
+              },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.4 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.41 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.43 } },
-              {
-                "on": true,
-                "notes": [{ "note": 64, "gate": 3.6, "velocity": 0.8 }],
-                "mod": { "osc1.shape": 4.44 }
-              },
+              { "on": true, "notes": [], "mod": { "osc1.shape": 4.44 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.46 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.48 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.49 } },
@@ -1257,7 +1257,7 @@
                   { "note": 41, "gate": 15.6, "velocity": 0.8 },
                   { "note": 48, "gate": 15.6, "velocity": 0.8 },
                   { "note": 57, "gate": 15.6, "velocity": 0.8 },
-                  { "note": 65, "gate": 11.6, "velocity": 0.8 }
+                  { "note": 65, "gate": 7.6, "velocity": 0.8 }
                 ],
                 "mod": { "osc1.shape": 4.51 }
               },
@@ -1268,15 +1268,15 @@
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.59 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.6 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.62 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 4.63 } },
+              {
+                "on": true,
+                "notes": [{ "note": 64, "gate": 7.6, "velocity": 0.8 }],
+                "mod": { "osc1.shape": 4.63 }
+              },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.65 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.67 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.68 } },
-              {
-                "on": true,
-                "notes": [{ "note": 64, "gate": 3.6, "velocity": 0.8 }],
-                "mod": { "osc1.shape": 4.7 }
-              },
+              { "on": true, "notes": [], "mod": { "osc1.shape": 4.7 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.71 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.73 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 4.75 } },
@@ -1315,7 +1315,7 @@
                   { "velocity": 0.8, "note": 50, "gate": 15.6 },
                   { "velocity": 0.8, "note": 57, "gate": 15.6 },
                   { "velocity": 0.8, "note": 60, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 65, "gate": 11.6 }
+                  { "velocity": 0.8, "note": 65, "gate": 7.6 }
                 ],
                 "mod": { "osc1.shape": 5 }
               },
@@ -1326,15 +1326,15 @@
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.14 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.17 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.2 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 5.22 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 64, "gate": 7.6 }],
+                "mod": { "osc1.shape": 5.22 }
+              },
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.25 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.28 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.31 } },
-              {
-                "on": true,
-                "notes": [{ "velocity": 0.8, "note": 64, "gate": 3.6 }],
-                "mod": { "osc1.shape": 5.34 }
-              },
+              { "on": true, "notes": [], "mod": { "osc1.shape": 5.34 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.36 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.39 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.42 } },
@@ -1344,7 +1344,7 @@
                   { "velocity": 0.8, "note": 52, "gate": 15.6 },
                   { "velocity": 0.8, "note": 59, "gate": 15.6 },
                   { "velocity": 0.8, "note": 62, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 67, "gate": 11.6 }
+                  { "velocity": 0.8, "note": 67, "gate": 7.6 }
                 ],
                 "mod": { "osc1.shape": 5.45 }
               },
@@ -1355,15 +1355,15 @@
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.59 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.62 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.64 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 5.67 } },
+              {
+                "on": true,
+                "notes": [{ "velocity": 0.8, "note": 71, "gate": 7.6 }],
+                "mod": { "osc1.shape": 5.67 }
+              },
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.7 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.73 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.76 } },
-              {
-                "on": true,
-                "notes": [{ "velocity": 0.8, "note": 71, "gate": 3.6 }],
-                "mod": { "osc1.shape": 5.78 }
-              },
+              { "on": true, "notes": [], "mod": { "osc1.shape": 5.78 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.81 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.84 } },
               { "on": true, "notes": [], "mod": { "osc1.shape": 5.87 } },
@@ -1759,200 +1759,6 @@
         "originalBpm": null,
         "leads": [],
         "notes": "C and A minor, then F, G and home by way of B. SHAPE thins the string in the middle. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
-        "listenedAt": null
-      }
-    },
-    {
-      "key": "researched:take-5-songs/t5-cars-vox",
-      "name": "Machine choir: the windows up",
-      "role": "chord_changes",
-      "tempo": { "min": 102, "max": 138 },
-      "inspiredBy": { "kind": "genre", "label": "New wave" },
-      "fidelity": "in_the_style_of",
-      "sources": [],
-      "pattern": {
-        "version": 1,
-        "bpm": 120,
-        "stepSize": "1/16",
-        "loop": true,
-        "direction": "forward",
-        "swing": 50,
-        "transpose": 0,
-        "root": 0,
-        "scale": "chromatic",
-        "parts": [
-          {
-            "steps": [
-              {
-                "on": true,
-                "notes": [
-                  { "note": 50, "gate": 7.6, "velocity": 0.8 },
-                  { "note": 57, "gate": 7.6, "velocity": 0.8 },
-                  { "note": 62, "gate": 3.6, "velocity": 0.8 }
-                ],
-                "mod": { "osc1.shape": 7.6 }
-              },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.61 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.63 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.67 } },
-              {
-                "on": true,
-                "notes": [{ "note": 65, "gate": 3.6, "velocity": 0.8 }],
-                "mod": { "osc1.shape": 7.72 }
-              },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.78 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.85 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.92 } },
-              {
-                "on": true,
-                "notes": [
-                  { "note": 48, "gate": 7.6, "velocity": 0.8 },
-                  { "note": 55, "gate": 7.6, "velocity": 0.8 },
-                  { "note": 64, "gate": 7.6, "velocity": 0.8 }
-                ],
-                "mod": { "osc1.shape": 8 }
-              },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.08 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.15 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.22 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.28 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.33 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.37 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.39 } },
-              {
-                "on": true,
-                "notes": [
-                  { "note": 46, "gate": 7.6, "velocity": 0.8 },
-                  { "note": 53, "gate": 7.6, "velocity": 0.8 },
-                  { "note": 62, "gate": 3.6, "velocity": 0.8 }
-                ],
-                "mod": { "osc1.shape": 8.4 }
-              },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.39 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.37 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.33 } },
-              {
-                "on": true,
-                "notes": [{ "note": 65, "gate": 3.6, "velocity": 0.8 }],
-                "mod": { "osc1.shape": 8.28 }
-              },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.22 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.15 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.08 } },
-              {
-                "on": true,
-                "notes": [
-                  { "note": 48, "gate": 7.6, "velocity": 0.8 },
-                  { "note": 55, "gate": 7.6, "velocity": 0.8 },
-                  { "note": 67, "gate": 3.6, "velocity": 0.8 }
-                ],
-                "mod": { "osc1.shape": 8 }
-              },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.92 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.85 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.78 } },
-              {
-                "on": true,
-                "notes": [{ "note": 64, "gate": 3.6, "velocity": 0.8 }],
-                "mod": { "osc1.shape": 7.72 }
-              },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.67 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.63 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.61 } }
-            ]
-          },
-          {
-            "steps": [
-              {
-                "on": true,
-                "notes": [
-                  { "velocity": 0.8, "note": 43, "gate": 7.6 },
-                  { "velocity": 0.8, "note": 50, "gate": 7.6 },
-                  { "velocity": 0.8, "note": 58, "gate": 3.6 }
-                ],
-                "mod": { "osc1.shape": 7.6 }
-              },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.62 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.66 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.73 } },
-              {
-                "on": true,
-                "notes": [{ "velocity": 0.8, "note": 62, "gate": 3.6 }],
-                "mod": { "osc1.shape": 7.83 }
-              },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.96 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.09 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.24 } },
-              {
-                "on": true,
-                "notes": [
-                  { "velocity": 0.8, "note": 41, "gate": 7.6 },
-                  { "velocity": 0.8, "note": 48, "gate": 7.6 },
-                  { "velocity": 0.8, "note": 60, "gate": 7.6 }
-                ],
-                "mod": { "osc1.shape": 8.4 }
-              },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.56 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.71 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.84 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.97 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 9.07 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 9.14 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 9.18 } },
-              {
-                "on": true,
-                "notes": [
-                  { "velocity": 0.8, "note": 51, "gate": 7.6 },
-                  { "velocity": 0.8, "note": 58, "gate": 7.6 },
-                  { "velocity": 0.8, "note": 67, "gate": 3.6 }
-                ],
-                "mod": { "osc1.shape": 9.2 }
-              },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 9.18 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 9.14 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 9.07 } },
-              {
-                "on": true,
-                "notes": [{ "velocity": 0.8, "note": 65, "gate": 3.6 }],
-                "mod": { "osc1.shape": 8.97 }
-              },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.84 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.71 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.56 } },
-              {
-                "on": true,
-                "notes": [
-                  { "velocity": 0.8, "note": 45, "gate": 7.6 },
-                  { "velocity": 0.8, "note": 52, "gate": 7.6 },
-                  { "velocity": 0.8, "note": 64, "gate": 3.6 }
-                ],
-                "mod": { "osc1.shape": 8.4 }
-              },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.24 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 8.09 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.96 } },
-              {
-                "on": true,
-                "notes": [{ "velocity": 0.8, "note": 61, "gate": 3.6 }],
-                "mod": { "osc1.shape": 7.83 }
-              },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.73 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.66 } },
-              { "on": true, "notes": [], "mod": { "osc1.shape": 7.62 } }
-            ]
-          }
-        ],
-        "chain": [0, 0, 0, 1],
-        "lanes": ["osc1.shape"]
-      },
-      "sounds": ["take-5/t5-cars-vox"],
-      "research": {
-        "work": "An original pattern, written for the sound",
-        "part": "The whole song: parts AAAB, with osc1.shape on mod lanes",
-        "originalKey": null,
-        "originalBpm": null,
-        "leads": [],
-        "notes": "D minor, C and B flat, then G minor, F, E flat and A. SHAPE narrows the voices until they are nearly gone. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
         "listenedAt": null
       }
     },
@@ -6050,239 +5856,6 @@
         "originalBpm": null,
         "leads": [],
         "notes": "A minor, F and G, then D minor, F and E. RESONANCE bubbles up. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
-        "listenedAt": null
-      }
-    },
-    {
-      "key": "researched:take-5-songs/t5-vienna-pad",
-      "name": "Cold strings: the empty square",
-      "role": "chord_changes",
-      "tempo": { "min": 61, "max": 83 },
-      "inspiredBy": { "kind": "genre", "label": "New wave" },
-      "fidelity": "in_the_style_of",
-      "sources": [],
-      "pattern": {
-        "version": 1,
-        "bpm": 72,
-        "stepSize": "1/16",
-        "loop": true,
-        "direction": "forward",
-        "swing": 50,
-        "transpose": 0,
-        "root": 0,
-        "scale": "chromatic",
-        "parts": [
-          {
-            "steps": [
-              {
-                "on": true,
-                "notes": [
-                  { "note": 43, "gate": 15.6, "velocity": 0.8 },
-                  { "note": 50, "gate": 15.6, "velocity": 0.8 },
-                  { "note": 55, "gate": 15.6, "velocity": 0.8 },
-                  { "note": 59, "gate": 5.6, "velocity": 0.8 }
-                ]
-              },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [{ "note": 62, "gate": 9.6, "velocity": 0.8 }] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              {
-                "on": true,
-                "notes": [
-                  { "note": 41, "gate": 15.6, "velocity": 0.8 },
-                  { "note": 48, "gate": 15.6, "velocity": 0.8 },
-                  { "note": 53, "gate": 15.6, "velocity": 0.8 },
-                  { "note": 57, "gate": 5.6, "velocity": 0.8 }
-                ]
-              },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [{ "note": 60, "gate": 9.6, "velocity": 0.8 }] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              {
-                "on": true,
-                "notes": [
-                  { "note": 39, "gate": 15.6, "velocity": 0.8 },
-                  { "note": 46, "gate": 15.6, "velocity": 0.8 },
-                  { "note": 51, "gate": 15.6, "velocity": 0.8 },
-                  { "note": 55, "gate": 5.6, "velocity": 0.8 }
-                ]
-              },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [{ "note": 58, "gate": 9.6, "velocity": 0.8 }] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              {
-                "on": true,
-                "notes": [
-                  { "note": 38, "gate": 15.6, "velocity": 0.8 },
-                  { "note": 45, "gate": 15.6, "velocity": 0.8 },
-                  { "note": 50, "gate": 15.6, "velocity": 0.8 },
-                  { "note": 54, "gate": 7.6, "velocity": 0.8 }
-                ]
-              },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [{ "note": 57, "gate": 7.6, "velocity": 0.8 }] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] }
-            ]
-          },
-          {
-            "steps": [
-              {
-                "on": true,
-                "notes": [
-                  { "velocity": 0.8, "note": 48, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 55, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 60, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 63, "gate": 5.6 }
-                ]
-              },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [{ "velocity": 0.8, "note": 67, "gate": 9.6 }] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              {
-                "on": true,
-                "notes": [
-                  { "velocity": 0.8, "note": 46, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 53, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 58, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 62, "gate": 5.6 }
-                ]
-              },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [{ "velocity": 0.8, "note": 65, "gate": 9.6 }] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              {
-                "on": true,
-                "notes": [
-                  { "velocity": 0.8, "note": 45, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 52, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 57, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 61, "gate": 5.6 }
-                ]
-              },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [{ "velocity": 0.8, "note": 64, "gate": 9.6 }] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              {
-                "on": true,
-                "notes": [
-                  { "velocity": 0.8, "note": 50, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 54, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 57, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 60, "gate": 7.6 }
-                ]
-              },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [{ "velocity": 0.8, "note": 66, "gate": 7.6 }] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] },
-              { "on": true, "notes": [] }
-            ]
-          }
-        ],
-        "chain": [0, 1]
-      },
-      "sounds": ["take-5/t5-vienna-pad"],
-      "research": {
-        "work": "An original pattern, written for the sound",
-        "part": "The whole song: parts AB",
-        "originalKey": null,
-        "originalBpm": null,
-        "leads": [],
-        "notes": "G down to D, then C minor, B flat, A and D again. No lane. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
         "listenedAt": null
       }
     },

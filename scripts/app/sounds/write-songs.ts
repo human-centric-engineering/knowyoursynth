@@ -24,7 +24,7 @@ const Library = z.object({ sounds: z.array(z.unknown()) });
 const Row = z.looseObject({ sound: z.string() });
 const Defaults = z.looseObject({
   defaults: z.array(Row.extend({ pattern: z.string() })),
-  notDefault: z.array(Row),
+  notDefault: z.array(Row.extend({ reason: z.string() })),
 });
 /** The task each synth's songs were written for, which names their batch. */
 const TASKS: Record<string, { task: string; at: string }> = {
@@ -77,6 +77,9 @@ async function main([id]: string[]): Promise<void> {
   for (const d of file.defaults)
     if (mine.has(d.sound) && !d.pattern.startsWith(ours))
       problems.push(`${d.sound} already plays ${d.pattern}`);
+  for (const d of file.notDefault)
+    if (mine.has(d.sound) && d.reason.startsWith('An admin made'))
+      problems.push(`${d.sound}: an admin chose its default, so it gets no song`);
   if (problems.length) throw new Error(problems.join('\n'));
 
   const batch = join(DATA, 'patterns', `${made.task.replace('-', '')}-${id}-songs.json`);

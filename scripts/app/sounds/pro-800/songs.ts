@@ -934,10 +934,7 @@ export const SONGS: RiffSong[] = [
     name: 'Underwater pad: the drop-off',
     role: 'chord_changes',
     genre: 'Game music',
-    chords: [
-      'G2+D3*4 A2+E3*4 A#2+F3*4 C3+G3*4',
-      'A#3*1.5 D4*1.5 F4*1 E4*1.5 C4*1.5 A3*1 D4*1.5 F4*1.5 A4*1 G4*2 E4*2',
-    ],
+    chords: ['G2+D3*4 A2+E3*4 A#2+F3*4 C3+G3*4', 'A#3*2 F4*2 E4*2 C4*2 D4*2 A4*2 G4*2 E4*2'],
     lanes: build('vcf.res', 2, 3.2, 4.6),
     chain: AB,
     notes: 'D minor down to A, then G minor and back up by step. RESONANCE sends bubbles past.',
@@ -1035,10 +1032,7 @@ export const SONGS: RiffSong[] = [
     name: 'Aching strings: the highest note',
     role: 'chord_changes',
     genre: 'Classical',
-    chords: [
-      'F#2+C#3*8 D#2+A#2*4 F2+C3*4',
-      'A#3*2 C#4*1 F4*1 F#4*2 F4*1 D#4*1 F#4*1 F4*1 D#4*2 C4*1 A3*3',
-    ],
+    chords: ['F#2+C#3*8 D#2+A#2*4 F2+C3*4', 'A#3*2 C#4*2 F#4*2 F4*2 F#4*2 D#4*2 C4*2 A3*2'],
     chain: AB,
     notes: 'B flat minor, A flat and F, then G flat and E flat minor to the same F. No lane.',
   },

@@ -26,7 +26,7 @@ export const SOUNDS: SoundSpec[] = [
     bpm: 72,
     riff: beatRiff(
       'C3+G3+B3*4 A2+E3+G3*4 F2+C3+A3*4 G2+D3+B3*4',
-      'E4*3 D4*1 C4*3 E4*1 F4*3 E4*1 D4*4'
+      'E4*2 D4*2 C4*2 E4*2 F4*2 E4*2 D4*4'
     ),
     steps: [
       {

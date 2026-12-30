@@ -122,7 +122,7 @@ export const SONGS: RiffSong[] = [
     genre: 'Film score',
     chords: [
       'D3+A3+C4*4 E3+B3+D4*4 F2+C3+A3*4 G2+D3+C4*4',
-      'F4*3 E4*1 G4*3 B4*1 C5*2 A4*2 D4*2 F4*2',
+      'F4*2 E4*2 G4*2 B4*2 C5*2 A4*2 D4*2 F4*2',
     ],
     lanes: build('osc1.shape', 4, 5, 6.4),
     chain: AB,
@@ -148,17 +148,6 @@ export const SONGS: RiffSong[] = [
     lanes: swell('osc1.shape', 5.4, 6.4, 8),
     chain: AAAB,
     notes: 'C and A minor, then F, G and home by way of B. SHAPE thins the string in the middle.',
-  },
-  {
-    sound: 't5-cars-vox',
-    name: 'Machine choir: the windows up',
-    role: 'chord_changes',
-    genre: 'New wave',
-    chords: ['G2+D3*2 F2+C3*2 D#3+A#3*2 A2+E3*2', 'A#3*1 D4*1 C4*2 G4*1 F4*1 E4*1 C#4*1'],
-    lanes: swell('osc1.shape', 7.6, 8.4, 9.2),
-    chain: AAAB,
-    notes:
-      'D minor, C and B flat, then G minor, F, E flat and A. SHAPE narrows the voices until they are nearly gone.',
   },
   {
     sound: 't5-faltermeyer-lead',
@@ -467,18 +456,6 @@ export const SONGS: RiffSong[] = [
     notes: 'A minor, F and G, then D minor, F and E. RESONANCE bubbles up.',
   },
   // ── Pads, strings and brass ──
-  {
-    sound: 't5-vienna-pad',
-    name: 'Cold strings: the empty square',
-    role: 'chord_changes',
-    genre: 'New wave',
-    chords: [
-      'C3+G3+C4*4 A#2+F3+A#3*4 A2+E3+A3*4 D3+F#3+A3*4',
-      'D#4*1.5 G4*2.5 D4*1.5 F4*2.5 C#4*1.5 E4*2.5 C4*2 F#4*2',
-    ],
-    chain: AB,
-    notes: 'G down to D, then C minor, B flat, A and D again. No lane.',
-  },
   {
     sound: 't5-strobe-pad',
     name: 'Slow pad: before it drops',

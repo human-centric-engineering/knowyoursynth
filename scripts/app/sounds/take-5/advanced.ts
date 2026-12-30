@@ -247,7 +247,7 @@ export const ADVANCED: SoundSpec[] = [
     tags: ['pad', 'random', 'electronica'],
     level: 3,
     blurb: 'A held chord whose notes blink at random, all five independently.',
-    how: 'Sample and hold picks a new random level each cycle. LFO 2 runs separately in every voice of the Take 5, so five notes throw five dice, and never at the same moment. LFO 1 is one wave for all of them, and would blink the whole chord together.',
+    how: 'Sample and hold picks a new random level each cycle. LFO 2 runs separately in every voice of the Take 5, so five notes throw five dice, and never at the same moment. On the hardware LFO 1 is one wave for all of them, and would blink the whole chord together. Here it runs in each voice too.',
     bpm: 96,
     riff: beatRiff('D3+A3+C4+E4+F4*8 A#2+F3+A3+C4+D4*4 A2+E3+G3+C4+D4*4'),
     steps: [
@@ -526,7 +526,7 @@ export const ADVANCED: SoundSpec[] = [
     tags: ['pad', 'vocal', 'ambient'],
     level: 3,
     blurb: 'A held chord that seems to murmur, each note in its own words, on one breath.',
-    how: 'A vowel is a peak in the sound that moves. LFO 2 moves the cutoff, which is where the peak sits, and it runs separately in every voice, so five notes never say the same thing. LFO 1 is one wave for all of them. It moves the resonance, which is how strong the peak is, as one breath moves a choir.',
+    how: 'A vowel is a peak in the sound that moves. LFO 2 moves the cutoff, which is where the peak sits, and it runs separately in every voice, so five notes never say the same thing. LFO 1 moves the resonance, which is how strong the peak is. On the hardware that is one wave for all of them, as one breath moves a choir; here each voice has its own.',
     bpm: 72,
     riff: beatRiff('C3+G3*4 A2+E3*4 F2+C3*4 G2+D3*4', 'E4*2 D4*2 C4*2 B3*2 A3*2 C4*2 B3*2 D4*2'),
     steps: [
@@ -877,10 +877,10 @@ export const ADVANCED: SoundSpec[] = [
       {
         title: 'Set the glass',
         module: 'filter',
-        why: 'A cutoff above the tune, and ENV ROUTING set so that Envelope 1 is free.',
+        why: 'CUTOFF rests very low. ENV ROUTING gives the filter to Envelope 2, which lifts it above the tune on every note and leaves Envelope 1 free.',
         set: {
           'env.routing': 'aux-filteramp',
-          'vcf.cutoff': 2.6,
+          'vcf.cutoff': 0.8,
           'vcf.resonance': 3,
           'env2.attack': 3.4,
           'env2.decay': 5.5,

@@ -259,7 +259,7 @@ export const ADVANCED: SoundSpec[] = [
       {
         title: 'A little unsteady',
         module: 'lfo',
-        why: 'A trace of vibrato. The same LFO moves every voice, so it has to stay small.',
+        why: 'A trace of vibrato. It has to stay small: eight voices that wobble far would blur.',
         set: { 'lfo.rate': 6.6, 'lfo.amount': 0.4, 'lfo.freq': true },
         listen: 'the held chord shimmering slightly.',
       },
