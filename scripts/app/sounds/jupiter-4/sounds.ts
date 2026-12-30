@@ -662,7 +662,7 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'j4-voice',
     name: 'Synth Voice',
-    ref: 'The Jupiter-4’s VOICE preset rebuilt: a soft, vowel-like choir with vibrato that arrives late',
+    ref: 'A soft, vowel-like choir with vibrato that arrives late, like the Jupiter-4’s own VOICE preset',
     artist: 'Synth-pop',
     tags: ['pad', 'synth-pop', '70s'],
     level: 2,
@@ -840,7 +840,7 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'j4-piano',
     name: 'Synth Piano',
-    ref: 'A bright struck tone that dies away like a piano note, rebuilt from the Jupiter-4’s PIANO preset',
+    ref: 'A bright struck tone that dies away like a piano note, like the Jupiter-4’s own PIANO preset',
     artist: '1970s pop',
     tags: ['keys', 'pop', '70s'],
     level: 1,

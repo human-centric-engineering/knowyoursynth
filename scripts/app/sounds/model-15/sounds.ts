@@ -13454,7 +13454,7 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'm15-ghost-rider-rhythm',
     name: 'Ghost Rider Rhythm',
-    ref: 'Suicide’s “Ghost Rider” rhythm box rebuilt: a self-playing pulse where every hit is a different random drum',
+    ref: 'A steady, self-playing pulse like the rhythm box in Suicide’s “Ghost Rider”, but with a different random drum on every hit',
     artist: 'Suicide',
     tags: ['perc', 'rhythm-box', 'self-playing', 'random'],
     level: 3,

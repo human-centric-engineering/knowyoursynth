@@ -5899,7 +5899,7 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'syntrx-follower-wah',
     name: 'Envelope Follower Wah',
-    ref: 'An auto-wah that opens with each note’s loudness: the funk envelope filter rebuilt',
+    ref: 'An auto-wah that opens with each note’s loudness, like a funk envelope filter',
     artist: '70s funk',
     tags: ['lead', 'envelope-follower', 'filter'],
     level: 3,

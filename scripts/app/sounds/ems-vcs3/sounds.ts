@@ -13955,7 +13955,7 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'vcs3-dripsody-drops',
     name: 'Dripsody Drops',
-    ref: 'Clean pitched drops, each a quick plink bending down into a cave, Hugh Le Caine’s “Dripsody” rebuilt in voltage',
+    ref: 'Clean, pitched water drops, each a quick plink that bends down into a cave, like the drops in Hugh Le Caine’s “Dripsody”',
     artist: 'Hugh Le Caine',
     tags: ['perc', 'tape music', '50s', 'water'],
     level: 3,
