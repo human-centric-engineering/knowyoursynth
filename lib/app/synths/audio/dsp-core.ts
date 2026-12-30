@@ -718,6 +718,11 @@ const TWO_PI = Math.PI * 2;
 const SUSTAIN_NEAR = 0.01;
 const LN2_12 = Math.LN2 / 12;
 /**
+ * How long a voice smooths a moved level, tuning or routing amount, in samples: twelve of its 4 ms time constants, by
+ * when what is left is 6 millionths of the move, and it lands.
+ */
+const settingMoveLen = (sr: number): number => Math.ceil(0.048 * sr);
+/**
  * The super saw's six side saws, as frequency offsets at full DETUNE: a fit to the JP-8000's measured spread (Szabo,
  * "How to Emulate the Super Saw", 2010), uneven so they never beat in step.
  */
@@ -762,7 +767,7 @@ function cycleRandom(cycle: number, k: number): number {
  * One voice. `part` = it is one of the voices of a polyphonic synth (EngineParams `poly`): the wrapper below owns the
  * phrase player, the note events and the output stage, and this voice hands back its signal before volume and clipping.
  * `shared` = that wrapper keeps the phase of the `common` LFOs; without it `common` is ignored.
- * `channel` = it is a channel of a `channels` synth: it records a tap for the next one, and smooths `vca.gain`.
+ * `channel` = it is a channel of a `channels` synth: it records a tap for the next one.
  */
 function createVoice(
   sr: number,
@@ -805,15 +810,34 @@ function createVoice(
       }
     : null;
   let up: ChannelTap | null = null;
-  // a channel's `vca.gain`, smoothed: its VOLUME is a knob on a sounding voice, not a fixed trim
-  let vgNow = 1;
+  /**
+   * `vca.gain`, `tune` and the routing amounts, as the voice plays them now, and where a knob has moved them to. A move
+   * on a sounding note takes the 4 ms smoothing the cutoff has (`sm`), so a lane's step or a hand on the knob neither
+   * clicks nor jumps; a new note starts at the set values (`landMoves`). Only the setting is smoothed, never the signal
+   * it scales. `moveLeft` counts the samples until every move is over, 0 with nothing moving.
+   */
+  let gainNow = 1,
+    gainTo = 1,
+    tuneNow = 0,
+    tuneTo = 0,
+    moveLeft = 0;
 
   // compiled routing: per-dest flat lists
   let destSrc: number[][] = DESTS.map(() => []);
   let destAmt: number[][] = DESTS.map(() => []);
   let destBy: number[][] = DESTS.map(() => []);
+  /** Where each of `destAmt` is heading: the amount as set. */
+  let destTo: number[][] = DESTS.map(() => []);
+  /** Of a dest's sources, how many are cables (they come first), and how many are routes on their way out (last). */
+  const destCables = new Uint8Array(ND);
+  const destGone = new Uint8Array(ND);
+  /** The amounts moving: the dest and place of each in `destAmt`, and the dests whose normal's is. */
+  const moveD: number[] = [];
+  const moveI: number[] = [];
+  const moveNorm: number[] = [];
   const normSig = new Int32Array(ND).fill(-1);
   const normAmt = new Float64Array(ND).fill(1);
+  const normTo = new Float64Array(ND).fill(1);
   /** Which signals a normal, cable or route reads (`compile`). */
   const sigRead = new Uint8Array(NS);
   /** How many cables and routes reach each dest: most have none, and `ev` then reads only the normal (t-392). */
@@ -1304,6 +1328,7 @@ function createVoice(
   const phraseHeld = new Set<number>();
 
   const sm = 1 - Math.exp(-1 / (0.004 * sr)); // 4 ms parameter smoothing
+  const moveLen = settingMoveLen(sr);
   const curveP = (c: number): number => Math.pow(2, (Math.min(Math.max(c, 0), 1) - 0.5) * 4);
   const expCoef = (t: number): number => 1 - Math.exp(-1 / (Math.max(t, 0.0005) * sr));
   /** An `expCoef` coefficient for a time divided by `m`: 1 − (1 − c)^m. */
@@ -1314,12 +1339,46 @@ function createVoice(
     return m < 1 / 64 ? 1 / 64 : m > 64 ? 64 : m;
   };
 
-  function compile() {
+  /**
+   * The routing as the settings have it. `land` puts every amount at its value at once; without it, one that was there
+   * before moves from where it was. A route that was not there comes in from nothing, and one that has gone stays on
+   * until it is out: a synth's definition leaves a route out at zero, so a knob passing its zero does both. A cable put
+   * in or pulled out is a switch, and lands at once.
+   */
+  function compile(land: boolean) {
+    const wasSrc = destSrc,
+      wasAmt = destAmt,
+      wasBy = destBy;
     destSrc = DESTS.map(() => []);
     destAmt = DESTS.map(() => []);
     destBy = DESTS.map(() => []);
+    destTo = DESTS.map(() => []);
+    /** Source `src` (scaled by `by`) reaches `d` at `to`, starting at the amount an old source from `i` to `end` had. */
+    const add = (
+      d: number,
+      src: number,
+      by: number,
+      to: number,
+      i: number,
+      end: number,
+      from: number
+    ): void => {
+      let at = from;
+      if (!land)
+        for (; i < end; i++)
+          if (wasSrc[d][i] === src && wasBy[d][i] === by) {
+            at = wasAmt[d][i];
+            wasSrc[d][i] = -1; // taken: a second source like it finds the next
+            break;
+          }
+      destSrc[d].push(src);
+      destBy[d].push(by);
+      destTo[d].push(to);
+      destAmt[d].push(land ? to : at);
+    };
+    const wasNorm = normSig.slice();
     normSig.fill(-1);
-    normAmt.fill(1);
+    normTo.fill(1);
     cabled.fill(0);
     const normals: Record<string, NormalSource> = { ...BUILTIN_NORMALS, ...(P!.normals || {}) };
     for (const [d, val] of Object.entries(normals)) {
@@ -1327,7 +1386,7 @@ function createVoice(
       const sig = Array.isArray(val) ? val[0] : val;
       if (!(sig in SI)) continue;
       normSig[DI[d]] = SI[sig];
-      normAmt[DI[d]] = Array.isArray(val) ? val[1] : 1;
+      normTo[DI[d]] = Array.isArray(val) ? val[1] : 1;
     }
     const need = xNeed.map(() => new Set<number>());
     for (const c of P!.cables || []) {
@@ -1338,24 +1397,54 @@ function createVoice(
       // `x`: the cable comes from another voice of a dual or channels synth, so it reads that voice's copy (see link())
       const bank = channel ? c.sp || 0 : 0;
       if (c.x) need[bank].add(SI[c.src]);
-      destSrc[d].push(c.x ? NS * (1 + bank) + SI[c.src] : SI[c.src]);
-      destAmt[d].push(c.amt);
-      destBy[d].push(-1);
+      add(d, c.x ? NS * (1 + bank) + SI[c.src] : SI[c.src], -1, c.amt, 0, destCables[d], c.amt);
     }
     need.forEach((q, b) => {
       xNeed[b] = Array.from(q);
     });
     for (const r of P!.routes || []) {
       if (!(r.src in SI) || !(r.dst in DI)) continue;
-      destSrc[DI[r.dst]].push(SI[r.src]);
-      destAmt[DI[r.dst]].push(r.amt);
+      const d = DI[r.dst];
       // `by`: the route's depth is scaled by a second signal (Jupiter-6 CROSS MOD ENV-1: Envelope 1 opens the cross mod)
-      destBy[DI[r.dst]].push(r.by && r.by in SI ? SI[r.by] : -1);
+      const by = r.by && r.by in SI ? SI[r.by] : -1;
+      add(d, SI[r.src], by, r.amt, destCables[d], wasSrc[d].length, 0);
     }
+    moveD.length = moveI.length = moveNorm.length = 0;
+    for (let d = 0; d < ND; d++) {
+      const kept = destSrc[d].length;
+      if (!land)
+        for (let i = destCables[d]; i < wasSrc[d].length; i++)
+          if (wasSrc[d][i] >= 0 && wasAmt[d][i] !== 0) {
+            destSrc[d].push(wasSrc[d][i]);
+            destBy[d].push(wasBy[d][i]);
+            destAmt[d].push(wasAmt[d][i]);
+            destTo[d].push(0);
+          }
+      destGone[d] = destSrc[d].length - kept;
+      for (let i = 0; i < destAmt[d].length; i++)
+        if (destAmt[d][i] !== destTo[d][i]) {
+          moveD.push(d);
+          moveI.push(i);
+        }
+      // a normal that now carries another signal is a switch thrown, not a knob moved
+      if (land || normSig[d] < 0 || normSig[d] !== wasNorm[d]) normAmt[d] = normTo[d];
+      else if (normAmt[d] !== normTo[d]) moveNorm.push(d);
+    }
+    destCables.fill(0);
+    for (const c of P!.cables || []) if (c.src in SI && c.dst in DI) destCables[DI[c.dst]]++;
+    readRouting();
+  }
+
+  /** What the routing in force feeds and reads: worked out when it changes, and again once a route is out. */
+  function readRouting() {
     // a source at zero depth does not count: it would only take the filter's modes away
     for (let d = 0; d < ND; d++) destN[d] = Math.min(255, destSrc[d].length);
-    const fed = (d: number): boolean =>
-      (normSig[d] >= 0 && normAmt[d] !== 0) || destAmt[d].some((a) => a !== 0);
+    const fed = (d: number): boolean => {
+      if (normSig[d] >= 0 && (normAmt[d] !== 0 || normTo[d] !== 0)) return true;
+      for (let i = 0; i < destAmt[d].length; i++)
+        if (destAmt[d][i] !== 0 || destTo[d][i] !== 0) return true;
+      return false;
+    };
     mmOn = fed(DI.vcfBpIn) || fed(DI.vcfHpIn);
     if (!mmOn) fPrevBp = fPrevHp = 0;
     // the multimode inputs take the plain SVF, so the dual filter's second section rests until they go (see `sep`)
@@ -1403,14 +1492,67 @@ function createVoice(
     }
   }
 
+  /** One sample of every setting on the move (see `moveLeft`). */
+  function moveSettings() {
+    gainNow += (gainTo - gainNow) * sm;
+    tuneNow += (tuneTo - tuneNow) * sm;
+    for (let j = 0; j < moveD.length; j++) {
+      const amt = destAmt[moveD[j]],
+        i = moveI[j];
+      amt[i] += (destTo[moveD[j]][i] - amt[i]) * sm;
+    }
+    for (let j = 0; j < moveNorm.length; j++) {
+      const d = moveNorm[j];
+      normAmt[d] += (normTo[d] - normAmt[d]) * sm;
+    }
+    if (--moveLeft <= 0) landMoves(true);
+  }
+
+  /** Puts every setting on the move at its value, and drops the routes on their way out. Allocates nothing. */
+  function landMoves(gain: boolean) {
+    tuneNow = tuneTo;
+    if (gain) gainNow = gainTo;
+    if (gainNow === gainTo) moveLeft = 0;
+    if (!moveD.length && !moveNorm.length) return;
+    for (let j = 0; j < moveD.length; j++) destAmt[moveD[j]][moveI[j]] = destTo[moveD[j]][moveI[j]];
+    for (let j = 0; j < moveNorm.length; j++) normAmt[moveNorm[j]] = normTo[moveNorm[j]];
+    moveD.length = moveI.length = moveNorm.length = 0;
+    for (let d = 0; d < ND; d++) {
+      if (!destGone[d]) continue;
+      const kept = destSrc[d].length - destGone[d];
+      destSrc[d].length = destAmt[d].length = destBy[d].length = destTo[d].length = kept;
+      destGone[d] = 0;
+    }
+    readRouting();
+  }
+
+  /**
+   * A note is starting: the settings on the move land now, so it starts on them. Not under the notes still sounding in
+   * this voice: a second key of a duophonic or paraphonic one, or a note of its own fading on another oscillator. The
+   * level alone goes on moving while the last note is still heard, where a jump would click under the new one's attack.
+   */
+  function landOnNote(alone: boolean) {
+    if (!alone && (P!.duo || P!.paraphonic || P!.oscAssign)) return;
+    if (perNote()) for (let k = 0; k < 4; k++) if (slotEnv[k].stage !== 0) return;
+    landMoves(vcaGain < 1e-3);
+  }
+
   function setParams(p: VoiceParams) {
     const first = !P;
+    // nothing sounds: nothing to smooth. Only a voice of a poly, dual or channels synth is at rest when `idle` says so:
+    // a mono one may sound by a path of its own (a drone, an output amp)
+    const land = first || (part && idle());
     P = p;
-    if (channel) {
-      dualPart = !!p.open;
-      if (first) vgNow = p.vca.gain == null ? 1 : p.vca.gain;
+    if (channel) dualPart = !!p.open;
+    compile(land);
+    gainTo = p.vca.gain == null ? 1 : p.vca.gain;
+    tuneTo = p.tune || 0;
+    if (land) {
+      gainNow = gainTo;
+      tuneNow = tuneTo;
     }
-    compile();
+    moveLeft =
+      gainNow !== gainTo || tuneNow !== tuneTo || moveD.length || moveNorm.length ? moveLen : 0;
     if (p.moog) moog.set(p.moog, new Set((p.cables || []).map((c) => c.src)), !!p.follow);
     if (p.solar) solar.set(p.solar);
     if (p.subharm) subharm.set(p.subharm, !!p.follow);
@@ -1634,6 +1776,7 @@ function createVoice(
           env[k].kfNote = n;
           envTimes(env[k]);
         }
+    if (moveLeft && (!wasHeld || (P.trig.retrig && !under))) landOnNote(!wasHeld);
     held.push(n);
     if (!under) {
       vel = v == null ? 0.8 : v;
@@ -2936,7 +3079,6 @@ function createVoice(
     const dAmt = p.drift ? p.drift.depth || 0 : 0;
     const dPer = dAmt > 0 ? Math.max(1, Math.round((p.drift!.rate || 1) * sr)) : 0;
     const dC = dAmt > 0 ? expCoef(p.drift!.rate || 1) : 0;
-    const vg = p.vca.gain == null ? 1 : p.vca.gain;
     // `note2Osc`: the oscillator(s) that follow the second note when `paraphonic` (default 1; the CAT's VCO 1, osc 0, takes the high
     // note; the Sub 37's sub oscillator goes with Oscillator 1), as a bit per oscillator
     const n2 = p.note2Osc == null ? 1 : p.note2Osc;
@@ -3012,6 +3154,7 @@ function createVoice(
       }
 
       // ── smoothing & pitch ──
+      if (moveLeft) moveSettings();
       if (gliss) {
         glideN += (noteT - glideN) * glideC;
         note = Math.round(glideN);
@@ -3429,7 +3572,7 @@ function createVoice(
           if (o.mo) o.morph += (o.morphT - o.morph) * sm;
           o.semi += (o.semiT - o.semi) * sm;
           const kn = assign ? slotN[k] : (hiMask >> k) & 1 && p.paraphonic ? note2 : note;
-          const base = o.kbd ? kn + pmAll + (p.tune || 0) + vOff + drift : o.fixed;
+          const base = o.kbd ? kn + pmAll + tuneNow + vOff + drift : o.fixed;
           let nn = base + o.semi + ev(PITCH_DI[k]);
           if (mt) nn += mt.pitch(k);
           // a motor turns towards the pitch, with its inertia and ACCEL / BRAKE; linear FM then works on its reading
@@ -3670,7 +3813,7 @@ function createVoice(
         }
         // the Subharmonicon's six sources take the oscillators' place (its definition gives no `osc`)
         if (p.subharm)
-          mixSum += subharm.step(note + pmAll + (p.tune || 0) + vOff + drift, gate > 0, hitKey);
+          mixSum += subharm.step(note + pmAll + tuneNow + vOff + drift, gate > 0, hitKey);
         S[SI.oscMix] = mixSum;
 
         // ── noise & mixer ──
@@ -4041,11 +4184,8 @@ function createVoice(
         if (vcaLaw) ga = vcaGainAt(vcaLaw, ga);
         vcaGain += (ga - vcaGain) * vcaC;
         let y = ev(DI.vcaIn) * vcaGain;
-        if (tap) {
-          tap.amp[i] = y;
-          vgNow += (vg - vgNow) * sm;
-          y *= vgNow;
-        } else y *= vg;
+        if (tap) tap.amp[i] = y;
+        y *= gainNow;
         S[SI.vca] = y;
 
         // ── delay ──
@@ -4563,11 +4703,12 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
    * scaled by `vca.gain`; at 0 it adds nothing, and running it costs a whole voice per note (the MOTOR Synth's Voice 2
    * and DCO, down in most of its sounds). Only where nothing can be heard round the VCA: no delay or reverb after it to
    * ring on, no cables or normals, no route into a dest after it, no output amps (which take the filter itself) and
-   * no sound path of its own that bypasses it. Turned down, its voices are let go at once (a panic), so none is left
-   * holding a note it never finishes; turned up, they play from the next note. Index 0 is the top-level settings,
-   * which always run.
+   * no sound path of its own that bypasses it. Turned down, its voices run on until their level has reached 0
+   * (`layerFade`, in samples), so a held note does not click off; turned up, they play from the next note. Index 0 is
+   * the top-level settings, which always run.
    */
   const silentLayer = [false, false, false];
+  const layerFade = [0, 0, 0];
   const wasSilent = [false, false, false];
   const silent = (q: VoiceParams | null): boolean =>
     !!q &&
@@ -4684,10 +4825,25 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       [2, layer2P],
     ] as const) {
       const now = silent(q);
-      silentLayer[j] = now;
+      if (now === wasSilent[j]) {
+        // turned down and on its way out, or as it was
+        continue;
+      }
+      let fresh = true;
+      if (now) {
+        if (voices.some((v, i) => stackIndex(i) === j && !v.idle())) {
+          fresh = false;
+          layerFade[j] = settingMoveLen(sr);
+        } else silentLayer[j] = true;
+      } else {
+        // up again before it was out: it never stopped running, so its notes come back
+        fresh = silentLayer[j];
+        silentLayer[j] = false;
+        layerFade[j] = 0;
+      }
       // turned down or up: its voices are made afresh, so none is left part-way through a note (its envelopes, VCA,
       // and the keys it was sent while not run) to sound when it is turned up: it plays from the next note
-      if (now !== wasSilent[j])
+      if (fresh)
         for (let i = 0; i < voices.length; i++)
           if (stackIndex(i) === j) {
             voices[i] = makeVoice(i);
@@ -5668,6 +5824,11 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
         for (let s = 0; s < k; s++) out[i + s] += buf[s];
         if (wide) for (let s = 0; s < k; s++) fxR[i + s] += bufB[s];
       }
+      for (let j = 1; j < 3; j++)
+        if (layerFade[j] > 0 && (layerFade[j] -= k) <= 0) {
+          layerFade[j] = 0;
+          silentLayer[j] = true;
+        }
       for (let j = 0; j < 3; j++) if (lfoRates[j]) lfoShared[j] += (lfoRates[j] * k) / sr;
       if (phrase) phrasePos += k;
       if (arpRun) {
