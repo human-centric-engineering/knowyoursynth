@@ -11,12 +11,12 @@ const auxTo = (p: Played, ...to: string[]): boolean =>
   to.includes(String(p.values['env1.dest']));
 /** The effects that change what a sound is, where a delay, a chorus or a reverb only changes where it is. */
 const COLOURS = ['tape1', 'tape2', 'flanger', 'phaser', 'hpf', 'dist', 'rotary'];
-/** The LFO shapes that jump, which is where voices out of step are plain to hear. */
+/** The LFO shapes that jump, which is where voices out of step are plain to hear, on LFO 2: LFO 1 is one wave for all. */
 const JUMPS = ['saw', 'rsaw', 'sq', 'sh'];
-const jumps = (p: Played, n: 1 | 2): boolean =>
-  num(p, `lfo${n}.amt`) !== 0 &&
-  p.values[`lfo${n}.dest`] !== 'none' &&
-  JUMPS.includes(String(p.values[`lfo${n}.shape`]));
+const jumps = (p: Played): boolean =>
+  num(p, 'lfo2.amt') !== 0 &&
+  p.values['lfo2.dest'] !== 'none' &&
+  JUMPS.includes(String(p.values['lfo2.shape']));
 
 export const BRIEF: Brief = {
   abilities: [
@@ -43,9 +43,8 @@ export const BRIEF: Brief = {
     },
     {
       name: 'An LFO in every voice',
-      why: 'Each note has its own copy, out of step with the others, so one chord moves in five places.',
-      used: (p) =>
-        p.values['voice.unison'] !== true && chordOf(p) >= 2 && (jumps(p, 1) || jumps(p, 2)),
+      why: 'LFO 2 has a copy in each voice, out of step with the others, so one chord moves in five places. LFO 1 is shared.',
+      used: (p) => p.values['voice.unison'] !== true && chordOf(p) >= 2 && jumps(p),
     },
     {
       name: 'Its effect as part of the sound',
@@ -89,6 +88,8 @@ export const BRIEF: Brief = {
     'mix.noise',
     'lfo1.freq',
     'lfo1.amt',
+    'lfo2.freq',
+    'lfo2.amt',
     'drive.amount',
     'glide.time',
     'fx.time',

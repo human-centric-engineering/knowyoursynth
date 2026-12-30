@@ -48,10 +48,10 @@ export const SONGS: RiffSong[] = [
     genre: 'Gospel',
     rhythm:
       'A#3+D4+F4+G#4*0.75 A#3+D4+F4+G#4*0.75 C4+D#4+G4+A#4*0.5 D4+F4+G#4+A#4*1 C4+E4+G4+A#4*0.5 C4+E4+G4+A#4*0.5',
-    lanes: swell('fx.time', 3, 4.6, 7.4),
+    lanes: swell('fx.time', 3, 6, 7.4),
     chain: LONG,
     notes:
-      'F seventh, then B flat and C. TIME winds the speaker up as the choir gets going, and lets it slow.',
+      'F seventh, then B flat and C. TIME takes the speaker from slow to fast in the middle of each part, and back.',
   },
   {
     sound: 't5-chiff-pipes',
@@ -98,10 +98,10 @@ export const SONGS: RiffSong[] = [
     role: 'ambient',
     genre: 'Ambient',
     chords: ['C4+G4*4 B3+F#4*4', '-*1 E5*3 -*1 D#5*3', '-*2.5 B4*1.5 -*2.5 A4*1.5'],
-    lanes: swell('lfo1.freq', 6.3, 6.9, 7.5),
+    lanes: swell('lfo2.freq', 6.3, 6.9, 7.5),
     chain: AAAB,
     notes:
-      'E minor and D, then C and a B seventh. LFO 1 FREQUENCY quickens the trills as the air warms.',
+      'E minor and D, then C and a B seventh. LFO 2 FREQUENCY quickens the trills as the air warms.',
   },
   {
     sound: 't5-uneven-tides',
@@ -109,10 +109,10 @@ export const SONGS: RiffSong[] = [
     role: 'chord_changes',
     genre: 'Minimalism',
     chords: ['F2+C3+G3+A3*8 G2+D3+A3+B3*8', '-*4 C4*4 -*4 E4*4'],
-    lanes: build('lfo1.freq', 4.5, 5.1, 5.9),
+    lanes: build('lfo2.freq', 4.5, 5.1, 5.9),
     chain: AB,
     notes:
-      'C and A minor, then F and G, a fifth note joining halfway each time. LFO 1 FREQUENCY brings the waves in faster.',
+      'C and A minor, then F and G, a fifth note joining halfway each time. LFO 2 FREQUENCY brings the waves in faster.',
   },
   // ── SHAPE ridden by hand ──
   {
@@ -322,10 +322,10 @@ export const SONGS: RiffSong[] = [
     role: 'chord_changes',
     genre: 'Rock',
     rhythm: 'G#3+C4+D#4*2 A#3+D4+F4*2 D#3+G3+A#3*2 G3+B3+D4*2',
-    lanes: swell('fx.time', 2.5, 4.5, 7.5),
+    lanes: swell('fx.time', 2.5, 6.4, 7.5),
     chain: AAAB,
     notes:
-      'C, B flat, F and G, then A flat, B flat, E flat and G. TIME spins the speaker up and lets it slow.',
+      'C, B flat, F and G, then A flat, B flat, E flat and G. TIME switches the speaker from slow to fast in the middle, and back.',
   },
   {
     sound: 't5-reggae-bubble',
@@ -333,10 +333,10 @@ export const SONGS: RiffSong[] = [
     role: 'chord_stabs',
     genre: 'Reggae',
     rhythm: '-*0.5 D3+F3+A3*2 E3+G#3+B3*1.5',
-    lanes: swell('fx.time', 2.4, 3.6, 5.6),
+    lanes: swell('fx.time', 2.4, 5.8, 7),
     chain: LONG,
     notes:
-      'A minor, then D minor and E in the same bubble. TIME turns the speaker faster into the change.',
+      'A minor, then D minor and E in the same bubble. TIME switches the speaker to fast in the middle of the bar, and back.',
   },
   {
     sound: 't5-ponty-violin',
@@ -344,9 +344,8 @@ export const SONGS: RiffSong[] = [
     role: 'lead_line',
     genre: 'Jazz fusion',
     chords: [heldThrough('C6*1 B5*0.5 A5*0.5 G5*1 F#5*0.5 G5*0.5 A5*1.5 F#5*0.5 E5*2')],
-    lanes: swell('glide.time', 1, 1.8, 3),
     chain: AAAB,
-    notes: 'E minor, then down from C and round to the same E. GLIDE slides the finger further.',
+    notes: 'E minor, then down from C and round to the same E. No lane.',
   },
   {
     sound: 't5-radio-lead',
@@ -524,9 +523,10 @@ export const SONGS: RiffSong[] = [
     role: 'lead_line',
     genre: 'Jazz',
     chords: [heldThrough('G#5*1 G5*0.5 F5*0.5 D#5*1 F5*1 D5*1 B4*1 C5*2')],
-    lanes: swell('glide.time', 1.2, 2, 3),
+    lanes: swell('mix.noise', 0.8, 1.6, 2.6),
     chain: AAAB,
-    notes: 'C minor, then A flat falling through G and home. GLIDE bends the notes as lips would.',
+    notes:
+      'C minor, then A flat falling through G and home. NOISE lets more breath through the reeds.',
   },
   // ── Plucks and keys ──
   {
@@ -575,10 +575,10 @@ export const SONGS: RiffSong[] = [
     role: 'chord_changes',
     genre: 'Ambient',
     chords: ['A#2+F3*8 G2+D3*4 A2+E3*4', '-*2 D4*3 F4*3 -*1 A#4*3 -*1 C#5*3'],
-    lanes: build('lfo1.amt', 2.8, 3.8, 4.8),
+    lanes: build('lfo2.amt', 2.8, 3.8, 4.8),
     chain: AB,
     notes:
-      'D minor, F and E minor, then B flat, G minor and an A that wants to go home. LFO 1 AMOUNT tears wider all the way.',
+      'D minor, F and E minor, then B flat, G minor and an A that wants to go home. LFO 2 AMOUNT tears wider all the way.',
   },
   {
     sound: 't5-five-mouths',

@@ -16236,7 +16236,7 @@
       "tags": ["pad", "random", "electronica"],
       "level": 3,
       "blurb": "A held chord whose notes blink at random, all five independently.",
-      "how": "Sample and hold picks a new random level each cycle. Every voice of the Take 5 has its own LFOs, so five notes throw five dice, and never at the same moment. A synth with one LFO for all its voices would blink the whole chord together.",
+      "how": "Sample and hold picks a new random level each cycle. LFO 2 runs separately in every voice of the Take 5, so five notes throw five dice, and never at the same moment. LFO 1 is one wave for all of them, and would blink the whole chord together.",
       "phrase": {
         "bpm": 96,
         "loop": true,
@@ -16282,12 +16282,12 @@
         {
           "title": "Throw the dice",
           "module": "lfo",
-          "why": "LFO 1 set to sample and hold, sent to the cutoff.\n- LFO 1 SHAPE Sample and hold\n- LFO 1 DEST Cutoff\n- LFO 1 FREQUENCY 6.2 · 3.62 Hz\n- LFO 1 AMOUNT +2.8\n- Listen for: one key: a random blink. Then five keys: five blinks, none together.",
+          "why": "The LFO button lit for LFO 2, set to sample and hold, sent to the cutoff.\n- LFO 2 SHAPE Sample and hold\n- LFO 2 DEST Cutoff\n- LFO 2 FREQUENCY 6.2 · 3.62 Hz\n- LFO 2 AMOUNT +2.8\n- Listen for: one key: a random blink. Then five keys: five blinks, none together.",
           "set": {
-            "lfo1.shape": "sh",
-            "lfo1.dest": "cutoff",
-            "lfo1.freq": 6.2,
-            "lfo1.amt": 2.8
+            "lfo2.shape": "sh",
+            "lfo2.dest": "cutoff",
+            "lfo2.freq": 6.2,
+            "lfo2.amt": 2.8
           }
         },
         {
@@ -16309,12 +16309,12 @@
         }
       ],
       "context": {
-        "lfo1.shape": "In this sound: sample and hold, a new random level each time.",
-        "lfo1.freq": "In this sound: how often each note throws."
+        "lfo2.shape": "In this sound: sample and hold, a new random level each time.",
+        "lfo2.freq": "In this sound: how often each note throws."
       },
       "tweaks": [
         {
-          "id": "lfo1.freq",
+          "id": "lfo2.freq",
           "try": "Set to 4.5, then 8",
           "hear": "Slowly, you can follow single notes. Fast, the chord bubbles."
         },
@@ -16333,7 +16333,7 @@
       "tags": ["pad", "trill", "ambient"],
       "level": 3,
       "blurb": "Soft, high chords where every note trills, and no two together.",
-      "how": "A square LFO on pitch makes a trill: up, down, up, down. With an LFO in each voice, a three-note chord is three trills, out of step from the start. The ear stops hearing chords and hears a field.",
+      "how": "A square LFO on pitch makes a trill: up, down, up, down. LFO 2 has a copy in each voice, so a three-note chord is three trills, out of step from the start. The ear stops hearing chords and hears a field.",
       "phrase": {
         "bpm": 70,
         "loop": true,
@@ -16363,12 +16363,12 @@
         {
           "title": "Trill",
           "module": "lfo",
-          "why": "LFO 1 as a square wave on both oscillators’ pitch.\n- LFO 1 SHAPE Square\n- LFO 1 DEST Osc All Freq\n- LFO 1 FREQUENCY 6.9 · 5.87 Hz\n- LFO 1 AMOUNT +1.8\n- Listen for: one key trills. Three keys trill against each other.",
+          "why": "LFO 2, the one that is not shared, as a square wave on both oscillators’ pitch.\n- LFO 2 SHAPE Square\n- LFO 2 DEST Osc All Freq\n- LFO 2 FREQUENCY 6.9 · 5.87 Hz\n- LFO 2 AMOUNT +1.8\n- Listen for: one key trills. Three keys trill against each other.",
           "set": {
-            "lfo1.shape": "sq",
-            "lfo1.dest": "osc-all",
-            "lfo1.freq": 6.9,
-            "lfo1.amt": 1.8
+            "lfo2.shape": "sq",
+            "lfo2.dest": "osc-all",
+            "lfo2.freq": 6.9,
+            "lfo2.amt": 1.8
           }
         },
         {
@@ -16398,17 +16398,17 @@
         }
       ],
       "context": {
-        "lfo1.shape": "In this sound: a square wave, so the pitch jumps and does not slide.",
-        "lfo1.amt": "In this sound: how wide each trill is."
+        "lfo2.shape": "In this sound: a square wave, so the pitch jumps and does not slide.",
+        "lfo2.amt": "In this sound: how wide each trill is."
       },
       "tweaks": [
         {
-          "id": "lfo1.amt",
+          "id": "lfo2.amt",
           "try": "Set to 1, then 3",
           "hear": "From a shimmer to a flock of startled birds."
         },
         {
-          "id": "lfo1.freq",
+          "id": "lfo2.freq",
           "try": "Lower to 4.5",
           "hear": "Slow enough to hear each note choose between two."
         }
@@ -16422,7 +16422,7 @@
       "tags": ["seq", "pulse", "minimalism"],
       "level": 3,
       "blurb": "Hold a chord and its notes pulse in a pattern nobody wrote.",
-      "how": "A sawtooth LFO on the cutoff makes a note open and close at a steady rate. Each voice has its own, started at a different moment, so a chord plucks itself in a rhythm that depends on nothing you did. It is an arpeggio with no arpeggiator, and it is different each time.",
+      "how": "A sawtooth LFO on the cutoff makes a note open and close at a steady rate. LFO 2 has a copy in each voice, started at a different moment, so a chord plucks itself in a rhythm that depends on nothing you did. It is an arpeggio with no arpeggiator, and it is different each time.",
       "phrase": {
         "bpm": 100,
         "loop": true,
@@ -16464,12 +16464,12 @@
         {
           "title": "Plucked by an LFO",
           "module": "lfo",
-          "why": "A sawtooth wave jumps at one end and slides back from it. On the cutoff that is a pluck, again and again.\n- LFO 1 SHAPE Reverse sawtooth\n- LFO 1 DEST Cutoff\n- LFO 1 FREQUENCY 5 · 1.58 Hz\n- LFO 1 AMOUNT +3.4\n- Listen for: hold one key for a pulse, then five for a pattern.",
+          "why": "A sawtooth wave jumps at one end and slides back from it. On the cutoff that is a pluck, again and again.\n- LFO 2 SHAPE Reverse sawtooth\n- LFO 2 DEST Cutoff\n- LFO 2 FREQUENCY 5 · 1.58 Hz\n- LFO 2 AMOUNT +3.4\n- Listen for: hold one key for a pulse, then five for a pattern.",
           "set": {
-            "lfo1.shape": "rsaw",
-            "lfo1.dest": "cutoff",
-            "lfo1.freq": 5,
-            "lfo1.amt": 3.4
+            "lfo2.shape": "rsaw",
+            "lfo2.dest": "cutoff",
+            "lfo2.freq": 5,
+            "lfo2.amt": 3.4
           }
         },
         {
@@ -16491,17 +16491,17 @@
         }
       ],
       "context": {
-        "lfo1.shape": "In this sound: a sawtooth, sharp on one side, which makes the pluck.",
-        "lfo1.freq": "In this sound: how fast every note pulses."
+        "lfo2.shape": "In this sound: a sawtooth, sharp on one side, which makes the pluck.",
+        "lfo2.freq": "In this sound: how fast every note pulses."
       },
       "tweaks": [
         {
-          "id": "lfo1.freq",
+          "id": "lfo2.freq",
           "try": "Set to 3.5, then 6.5",
           "hear": "From waves on a beach to a room of typewriters."
         },
         {
-          "id": "lfo1.shape",
+          "id": "lfo2.shape",
           "try": "Choose Sample and hold",
           "hear": "The plucks go, and each note jumps about at random."
         }
@@ -16515,7 +16515,7 @@
       "tags": ["pad", "sync", "ambient"],
       "level": 3,
       "blurb": "A pad made from sync: each note tears slowly, and no two together.",
-      "how": "Sync is usually swept fast, by an envelope, for a lead. Here a slow LFO does it. It moves Oscillator 1 alone while Oscillator 2 holds the note, so the pitch stands still and the tone travels. Every voice has its own LFO, so a chord is torn in several places at once.",
+      "how": "Sync is usually swept fast, by an envelope, for a lead. Here a slow LFO does it. It moves Oscillator 1 alone while Oscillator 2 holds the note, so the pitch stands still and the tone travels. LFO 2 runs separately in every voice, so a chord is torn in several places at once.",
       "phrase": {
         "bpm": 66,
         "loop": true,
@@ -16547,11 +16547,11 @@
         {
           "title": "Sweep one of them",
           "module": "lfo",
-          "why": "LFO 1 goes to Oscillator 1’s pitch only, slowly and a long way.\n- LFO 1 DEST Osc 1 Freq\n- LFO 1 FREQUENCY 2.4 · 0.26 Hz\n- LFO 1 AMOUNT +3.8\n- Listen for: the tone tearing while the pitch stays put. Hold three keys and each tears by itself.",
+          "why": "LFO 2 goes to Oscillator 1’s pitch only, slowly and a long way.\n- LFO 2 DEST Osc 1 Freq\n- LFO 2 FREQUENCY 2.4 · 0.26 Hz\n- LFO 2 AMOUNT +3.8\n- Listen for: the tone tearing while the pitch stays put. Hold three keys and each tears by itself.",
           "set": {
-            "lfo1.dest": "osc1",
-            "lfo1.freq": 2.4,
-            "lfo1.amt": 3.8
+            "lfo2.dest": "osc1",
+            "lfo2.freq": 2.4,
+            "lfo2.amt": 3.8
           }
         },
         {
@@ -16582,17 +16582,17 @@
         }
       ],
       "context": {
-        "lfo1.dest": "In this sound: Oscillator 1 alone, the synced one.",
-        "lfo1.amt": "In this sound: how far each note tears."
+        "lfo2.dest": "In this sound: Oscillator 1 alone, the synced one.",
+        "lfo2.amt": "In this sound: how far each note tears."
       },
       "tweaks": [
         {
-          "id": "lfo1.amt",
+          "id": "lfo2.amt",
           "try": "Lower to 2, then raise to 5",
           "hear": "From a gentle phasing to a howl."
         },
         {
-          "id": "lfo1.freq",
+          "id": "lfo2.freq",
           "try": "Raise to 5",
           "hear": "The tide turns into a flock of sync leads."
         }
@@ -16601,12 +16601,12 @@
     {
       "id": "t5-five-mouths",
       "name": "Five Mouths",
-      "ref": "A chord sung by five mouths, each opening and closing at two speeds of its own",
+      "ref": "A chord sung by five mouths, each opening and closing in its own time",
       "artist": "Vocal ambient",
       "tags": ["pad", "vocal", "ambient"],
       "level": 3,
-      "blurb": "A held chord that seems to murmur, each note in its own words.",
-      "how": "A vowel is a peak in the sound that moves. LFO 1 moves the cutoff, which is where the peak sits, and LFO 2 moves the resonance, which is how strong it is. They run at different speeds, and each voice has its own pair, so five notes never say the same thing.",
+      "blurb": "A held chord that seems to murmur, each note in its own words, on one breath.",
+      "how": "A vowel is a peak in the sound that moves. LFO 2 moves the cutoff, which is where the peak sits, and it runs separately in every voice, so five notes never say the same thing. LFO 1 is one wave for all of them. It moves the resonance, which is how strong the peak is, as one breath moves a choir.",
       "phrase": {
         "bpm": 72,
         "loop": true,
@@ -16655,22 +16655,22 @@
         {
           "title": "Move the vowel",
           "module": "lfo",
-          "why": "LFO 1 to the cutoff, about once every two seconds.\n- LFO 1 DEST Cutoff\n- LFO 1 FREQUENCY 3.4 · 0.52 Hz\n- LFO 1 AMOUNT +1.3\n- Listen for: “oh” to “ah” and back, at another time in each note.",
+          "why": "LFO 2 to the cutoff, about once every two seconds.\n- LFO 2 DEST Cutoff\n- LFO 2 FREQUENCY 3.4 · 0.52 Hz\n- LFO 2 AMOUNT +1.3\n- Listen for: “oh” to “ah” and back, at another time in each note.",
           "set": {
-            "lfo1.dest": "cutoff",
-            "lfo1.freq": 3.4,
-            "lfo1.amt": 1.3
+            "lfo2.dest": "cutoff",
+            "lfo2.freq": 3.4,
+            "lfo2.amt": 1.3
           }
         },
         {
-          "title": "Move the lips",
+          "title": "One breath",
           "module": "lfo",
-          "why": "LFO 2, a sawtooth, to the resonance: the peak snaps to one end and slides back.\n- LFO 2 SHAPE Sawtooth\n- LFO 2 DEST Resonance\n- LFO 2 FREQUENCY 5 · 1.58 Hz\n- LFO 2 AMOUNT +2\n- Listen for: a murmur, almost words.",
+          "why": "LFO 1, a sawtooth, to the resonance: the peak snaps to one end and slides back.\n- LFO 1 SHAPE Sawtooth\n- LFO 1 DEST Resonance\n- LFO 1 FREQUENCY 5 · 1.58 Hz\n- LFO 1 AMOUNT +2\n- Listen for: a murmur, almost words.",
           "set": {
-            "lfo2.shape": "saw",
-            "lfo2.dest": "res",
-            "lfo2.freq": 5,
-            "lfo2.amt": 2
+            "lfo1.shape": "saw",
+            "lfo1.dest": "res",
+            "lfo1.freq": 5,
+            "lfo1.amt": 2
           }
         },
         {
@@ -16687,7 +16687,7 @@
         }
       ],
       "context": {
-        "lfo2.dest": "In this sound: Resonance, so the vowel gets stronger and weaker.",
+        "lfo1.dest": "In this sound: Resonance, so the vowel gets stronger and weaker.",
         "vcf.cutoff": "In this sound: the middle of the vowel."
       },
       "tweaks": [
@@ -16697,7 +16697,7 @@
           "hear": "From men’s voices to children’s."
         },
         {
-          "id": "lfo2.freq",
+          "id": "lfo1.freq",
           "try": "Raise to 6.5",
           "hear": "The murmur becomes a chatter."
         }
@@ -17175,12 +17175,10 @@
           }
         },
         {
-          "title": "Slide and sway",
-          "module": "glide",
-          "why": "A short glide, a slow vibrato, and echoes on tape.\n- GLIDE (on) lit\n- GLIDE (time) 1.4 · 78 ms\n- LFO 1 DEST Osc All Freq\n- LFO 1 FREQUENCY 6.7 · 5.12 Hz\n- LFO 1 AMOUNT +0.6\n- EFFECT ON lit\n- Effect TYPE Tape delay 1\n- Effect TIME 6 · 60 %\n- Effect DEPTH/MIX 3.5 · 35 %\n- Effect FBACK/MISC 4 · 40 %\n- REVERB ON lit\n- Reverb MIX 4 · 40 %\n- Reverb DECAY 6.5 · 65 %\n- Listen for: a tune drawn on a window.",
+          "title": "Sway",
+          "module": "lfo",
+          "why": "A slow vibrato, and echoes on tape.\n- LFO 1 DEST Osc All Freq\n- LFO 1 FREQUENCY 6.7 · 5.12 Hz\n- LFO 1 AMOUNT +0.6\n- EFFECT ON lit\n- Effect TYPE Tape delay 1\n- Effect TIME 6 · 60 %\n- Effect DEPTH/MIX 3.5 · 35 %\n- Effect FBACK/MISC 4 · 40 %\n- REVERB ON lit\n- Reverb MIX 4 · 40 %\n- Reverb DECAY 6.5 · 65 %\n- Listen for: a tune drawn on a window.",
           "set": {
-            "glide.on": true,
-            "glide.time": 1.4,
             "lfo1.dest": "osc-all",
             "lfo1.freq": 6.7,
             "lfo1.amt": 0.6,

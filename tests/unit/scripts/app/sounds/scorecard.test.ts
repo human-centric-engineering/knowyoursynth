@@ -447,14 +447,16 @@ describe('the briefs', () => {
       expect(used(name, { 'osc.fm': true, 'mix.osc2': 0 })).toBe(false);
     });
 
-    it('want a chord and an LFO that jumps, going somewhere', () => {
+    it('want a chord and LFO 2 jumping, going somewhere: LFO 1 is one wave for every voice', () => {
       const name = 'An LFO in every voice';
-      const sh = { 'lfo1.shape': 'sh', 'lfo1.dest': 'cutoff', 'lfo1.amt': 3 };
+      const sh = { 'lfo2.shape': 'sh', 'lfo2.dest': 'cutoff', 'lfo2.amt': 3 };
       expect(used(name, sh, [60, 64])).toBe(true);
       expect(used(name, sh)).toBe(false);
-      expect(used(name, { ...sh, 'lfo1.shape': 'tri' }, [60, 64])).toBe(false);
-      expect(used(name, { ...sh, 'lfo1.dest': 'none' }, [60, 64])).toBe(false);
+      expect(used(name, { ...sh, 'lfo2.shape': 'tri' }, [60, 64])).toBe(false);
+      expect(used(name, { ...sh, 'lfo2.dest': 'none' }, [60, 64])).toBe(false);
       expect(used(name, { ...sh, 'voice.unison': true }, [60, 64])).toBe(false);
+      const shared = { 'lfo1.shape': 'sh', 'lfo1.dest': 'cutoff', 'lfo1.amt': 3 };
+      expect(used(name, shared, [60, 64])).toBe(false);
     });
 
     it('count an effect that colours the sound, not one that only places it', () => {

@@ -8561,6 +8561,234 @@
       "pattern": "researched:jupiter-6-songs/jp6-late-vibrato"
     },
     {
+      "sound": "take-5/t5-click-organ",
+      "pattern": "researched:take-5-songs/t5-click-organ"
+    },
+    {
+      "sound": "take-5/t5-chiff-pipes",
+      "pattern": "researched:take-5-songs/t5-chiff-pipes"
+    },
+    {
+      "sound": "take-5/t5-talking-organ",
+      "pattern": "researched:take-5-songs/t5-talking-organ"
+    },
+    {
+      "sound": "take-5/t5-five-dice",
+      "pattern": "researched:take-5-songs/t5-five-dice"
+    },
+    {
+      "sound": "take-5/t5-crickets",
+      "pattern": "researched:take-5-songs/t5-crickets"
+    },
+    {
+      "sound": "take-5/t5-uneven-tides",
+      "pattern": "researched:take-5-songs/t5-uneven-tides"
+    },
+    {
+      "sound": "take-5/t5-warm-pad",
+      "pattern": "researched:take-5-songs/t5-warm-pad"
+    },
+    {
+      "sound": "take-5/t5-sub-bass",
+      "pattern": "researched:take-5-songs/t5-sub-bass"
+    },
+    {
+      "sound": "take-5/t5-velocity-pluck",
+      "pattern": "researched:take-5-songs/t5-velocity-pluck"
+    },
+    {
+      "sound": "take-5/t5-cars-vox",
+      "pattern": "researched:take-5-songs/t5-cars-vox"
+    },
+    {
+      "sound": "take-5/t5-faltermeyer-lead",
+      "pattern": "researched:take-5-songs/t5-faltermeyer-lead"
+    },
+    {
+      "sound": "take-5/t5-zawinul-lead",
+      "pattern": "researched:take-5-songs/t5-zawinul-lead"
+    },
+    {
+      "sound": "take-5/t5-baroque-oboe",
+      "pattern": "researched:take-5-songs/t5-baroque-oboe"
+    },
+    {
+      "sound": "take-5/t5-chiptune-lead",
+      "pattern": "researched:take-5-songs/t5-chiptune-lead"
+    },
+    {
+      "sound": "take-5/t5-scarlatti-harpsichord",
+      "pattern": "researched:take-5-songs/t5-scarlatti-harpsichord"
+    },
+    {
+      "sound": "take-5/t5-highland-pipes",
+      "pattern": "researched:take-5-songs/t5-highland-pipes"
+    },
+    {
+      "sound": "take-5/t5-fm-bells",
+      "pattern": "researched:take-5-songs/t5-fm-bells"
+    },
+    {
+      "sound": "take-5/t5-fm-slap-bass",
+      "pattern": "researched:take-5-songs/t5-fm-slap-bass"
+    },
+    {
+      "sound": "take-5/t5-steelpan",
+      "pattern": "researched:take-5-songs/t5-steelpan"
+    },
+    {
+      "sound": "take-5/t5-elfman-glock",
+      "pattern": "researched:take-5-songs/t5-elfman-glock"
+    },
+    {
+      "sound": "take-5/t5-music-box",
+      "pattern": "researched:take-5-songs/t5-music-box"
+    },
+    {
+      "sound": "take-5/t5-gamelan-gong",
+      "pattern": "researched:take-5-songs/t5-gamelan-gong"
+    },
+    {
+      "sound": "take-5/t5-sync-lead",
+      "pattern": "researched:take-5-songs/t5-sync-lead"
+    },
+    {
+      "sound": "take-5/t5-sync-stab",
+      "pattern": "researched:take-5-songs/t5-sync-stab"
+    },
+    {
+      "sound": "take-5/t5-computer-world-fm",
+      "pattern": "researched:take-5-songs/t5-computer-world-fm"
+    },
+    {
+      "sound": "take-5/t5-rotary-organ",
+      "pattern": "researched:take-5-songs/t5-rotary-organ"
+    },
+    {
+      "sound": "take-5/t5-reggae-bubble",
+      "pattern": "researched:take-5-songs/t5-reggae-bubble"
+    },
+    {
+      "sound": "take-5/t5-ponty-violin",
+      "pattern": "researched:take-5-songs/t5-ponty-violin"
+    },
+    {
+      "sound": "take-5/t5-radio-lead",
+      "pattern": "researched:take-5-songs/t5-radio-lead"
+    },
+    {
+      "sound": "take-5/t5-hip-hop-keys",
+      "pattern": "researched:take-5-songs/t5-hip-hop-keys"
+    },
+    {
+      "sound": "take-5/t5-bbd-arp",
+      "pattern": "researched:take-5-songs/t5-bbd-arp"
+    },
+    {
+      "sound": "take-5/t5-harp-gliss",
+      "pattern": "researched:take-5-songs/t5-harp-gliss"
+    },
+    {
+      "sound": "take-5/t5-einstein-organ",
+      "pattern": "researched:take-5-songs/t5-einstein-organ"
+    },
+    {
+      "sound": "take-5/t5-unison-lead",
+      "pattern": "researched:take-5-songs/t5-unison-lead"
+    },
+    {
+      "sound": "take-5/t5-morricone-whistle",
+      "pattern": "researched:take-5-songs/t5-morricone-whistle"
+    },
+    {
+      "sound": "take-5/t5-handel-trill",
+      "pattern": "researched:take-5-songs/t5-handel-trill"
+    },
+    {
+      "sound": "take-5/t5-wobble-bass",
+      "pattern": "researched:take-5-songs/t5-wobble-bass"
+    },
+    {
+      "sound": "take-5/t5-italo-bass",
+      "pattern": "researched:take-5-songs/t5-italo-bass"
+    },
+    {
+      "sound": "take-5/t5-vienna-pad",
+      "pattern": "researched:take-5-songs/t5-vienna-pad"
+    },
+    {
+      "sound": "take-5/t5-strobe-pad",
+      "pattern": "researched:take-5-songs/t5-strobe-pad"
+    },
+    {
+      "sound": "take-5/t5-alpert-trumpet",
+      "pattern": "researched:take-5-songs/t5-alpert-trumpet"
+    },
+    {
+      "sound": "take-5/t5-swing-clarinet",
+      "pattern": "researched:take-5-songs/t5-swing-clarinet"
+    },
+    {
+      "sound": "take-5/t5-pan-pipes",
+      "pattern": "researched:take-5-songs/t5-pan-pipes"
+    },
+    {
+      "sound": "take-5/t5-toots-harmonica",
+      "pattern": "researched:take-5-songs/t5-toots-harmonica"
+    },
+    {
+      "sound": "take-5/t5-musette-accordion",
+      "pattern": "researched:take-5-songs/t5-musette-accordion"
+    },
+    {
+      "sound": "take-5/t5-koto",
+      "pattern": "researched:take-5-songs/t5-koto"
+    },
+    {
+      "sound": "take-5/t5-bossa-guitar",
+      "pattern": "researched:take-5-songs/t5-bossa-guitar"
+    },
+    {
+      "sound": "take-5/t5-conga",
+      "pattern": "researched:take-5-songs/t5-conga"
+    },
+    {
+      "sound": "take-5/t5-tearing-tide",
+      "pattern": "researched:take-5-songs/t5-tearing-tide"
+    },
+    {
+      "sound": "take-5/t5-five-mouths",
+      "pattern": "researched:take-5-songs/t5-five-mouths"
+    },
+    {
+      "sound": "take-5/t5-melting-glass",
+      "pattern": "researched:take-5-songs/t5-melting-glass"
+    },
+    {
+      "sound": "take-5/t5-two-bells",
+      "pattern": "researched:take-5-songs/t5-two-bells"
+    },
+    {
+      "sound": "take-5/t5-scrapyard-dice",
+      "pattern": "researched:take-5-songs/t5-scrapyard-dice"
+    },
+    {
+      "sound": "take-5/t5-late-lips",
+      "pattern": "researched:take-5-songs/t5-late-lips"
+    },
+    {
+      "sound": "take-5/t5-breath-on-glass",
+      "pattern": "researched:take-5-songs/t5-breath-on-glass"
+    },
+    {
+      "sound": "take-5/t5-falling-blades",
+      "pattern": "researched:take-5-songs/t5-falling-blades"
+    },
+    {
+      "sound": "take-5/t5-idling-engine",
+      "pattern": "researched:take-5-songs/t5-idling-engine"
+    },
+    {
       "sound": "pro-800/p8-sliding-choir",
       "pattern": "researched:pro-800-songs/p8-sliding-choir"
     },
@@ -9051,234 +9279,6 @@
     {
       "sound": "pro-800/p8-klezmer-clarinet",
       "pattern": "researched:pro-800-songs/p8-klezmer-clarinet"
-    },
-    {
-      "sound": "take-5/t5-click-organ",
-      "pattern": "researched:take-5-songs/t5-click-organ"
-    },
-    {
-      "sound": "take-5/t5-chiff-pipes",
-      "pattern": "researched:take-5-songs/t5-chiff-pipes"
-    },
-    {
-      "sound": "take-5/t5-talking-organ",
-      "pattern": "researched:take-5-songs/t5-talking-organ"
-    },
-    {
-      "sound": "take-5/t5-five-dice",
-      "pattern": "researched:take-5-songs/t5-five-dice"
-    },
-    {
-      "sound": "take-5/t5-crickets",
-      "pattern": "researched:take-5-songs/t5-crickets"
-    },
-    {
-      "sound": "take-5/t5-uneven-tides",
-      "pattern": "researched:take-5-songs/t5-uneven-tides"
-    },
-    {
-      "sound": "take-5/t5-warm-pad",
-      "pattern": "researched:take-5-songs/t5-warm-pad"
-    },
-    {
-      "sound": "take-5/t5-sub-bass",
-      "pattern": "researched:take-5-songs/t5-sub-bass"
-    },
-    {
-      "sound": "take-5/t5-velocity-pluck",
-      "pattern": "researched:take-5-songs/t5-velocity-pluck"
-    },
-    {
-      "sound": "take-5/t5-cars-vox",
-      "pattern": "researched:take-5-songs/t5-cars-vox"
-    },
-    {
-      "sound": "take-5/t5-faltermeyer-lead",
-      "pattern": "researched:take-5-songs/t5-faltermeyer-lead"
-    },
-    {
-      "sound": "take-5/t5-zawinul-lead",
-      "pattern": "researched:take-5-songs/t5-zawinul-lead"
-    },
-    {
-      "sound": "take-5/t5-baroque-oboe",
-      "pattern": "researched:take-5-songs/t5-baroque-oboe"
-    },
-    {
-      "sound": "take-5/t5-chiptune-lead",
-      "pattern": "researched:take-5-songs/t5-chiptune-lead"
-    },
-    {
-      "sound": "take-5/t5-scarlatti-harpsichord",
-      "pattern": "researched:take-5-songs/t5-scarlatti-harpsichord"
-    },
-    {
-      "sound": "take-5/t5-highland-pipes",
-      "pattern": "researched:take-5-songs/t5-highland-pipes"
-    },
-    {
-      "sound": "take-5/t5-fm-bells",
-      "pattern": "researched:take-5-songs/t5-fm-bells"
-    },
-    {
-      "sound": "take-5/t5-fm-slap-bass",
-      "pattern": "researched:take-5-songs/t5-fm-slap-bass"
-    },
-    {
-      "sound": "take-5/t5-steelpan",
-      "pattern": "researched:take-5-songs/t5-steelpan"
-    },
-    {
-      "sound": "take-5/t5-elfman-glock",
-      "pattern": "researched:take-5-songs/t5-elfman-glock"
-    },
-    {
-      "sound": "take-5/t5-music-box",
-      "pattern": "researched:take-5-songs/t5-music-box"
-    },
-    {
-      "sound": "take-5/t5-gamelan-gong",
-      "pattern": "researched:take-5-songs/t5-gamelan-gong"
-    },
-    {
-      "sound": "take-5/t5-sync-lead",
-      "pattern": "researched:take-5-songs/t5-sync-lead"
-    },
-    {
-      "sound": "take-5/t5-sync-stab",
-      "pattern": "researched:take-5-songs/t5-sync-stab"
-    },
-    {
-      "sound": "take-5/t5-computer-world-fm",
-      "pattern": "researched:take-5-songs/t5-computer-world-fm"
-    },
-    {
-      "sound": "take-5/t5-rotary-organ",
-      "pattern": "researched:take-5-songs/t5-rotary-organ"
-    },
-    {
-      "sound": "take-5/t5-reggae-bubble",
-      "pattern": "researched:take-5-songs/t5-reggae-bubble"
-    },
-    {
-      "sound": "take-5/t5-ponty-violin",
-      "pattern": "researched:take-5-songs/t5-ponty-violin"
-    },
-    {
-      "sound": "take-5/t5-radio-lead",
-      "pattern": "researched:take-5-songs/t5-radio-lead"
-    },
-    {
-      "sound": "take-5/t5-hip-hop-keys",
-      "pattern": "researched:take-5-songs/t5-hip-hop-keys"
-    },
-    {
-      "sound": "take-5/t5-bbd-arp",
-      "pattern": "researched:take-5-songs/t5-bbd-arp"
-    },
-    {
-      "sound": "take-5/t5-harp-gliss",
-      "pattern": "researched:take-5-songs/t5-harp-gliss"
-    },
-    {
-      "sound": "take-5/t5-einstein-organ",
-      "pattern": "researched:take-5-songs/t5-einstein-organ"
-    },
-    {
-      "sound": "take-5/t5-unison-lead",
-      "pattern": "researched:take-5-songs/t5-unison-lead"
-    },
-    {
-      "sound": "take-5/t5-morricone-whistle",
-      "pattern": "researched:take-5-songs/t5-morricone-whistle"
-    },
-    {
-      "sound": "take-5/t5-handel-trill",
-      "pattern": "researched:take-5-songs/t5-handel-trill"
-    },
-    {
-      "sound": "take-5/t5-wobble-bass",
-      "pattern": "researched:take-5-songs/t5-wobble-bass"
-    },
-    {
-      "sound": "take-5/t5-italo-bass",
-      "pattern": "researched:take-5-songs/t5-italo-bass"
-    },
-    {
-      "sound": "take-5/t5-vienna-pad",
-      "pattern": "researched:take-5-songs/t5-vienna-pad"
-    },
-    {
-      "sound": "take-5/t5-strobe-pad",
-      "pattern": "researched:take-5-songs/t5-strobe-pad"
-    },
-    {
-      "sound": "take-5/t5-alpert-trumpet",
-      "pattern": "researched:take-5-songs/t5-alpert-trumpet"
-    },
-    {
-      "sound": "take-5/t5-swing-clarinet",
-      "pattern": "researched:take-5-songs/t5-swing-clarinet"
-    },
-    {
-      "sound": "take-5/t5-pan-pipes",
-      "pattern": "researched:take-5-songs/t5-pan-pipes"
-    },
-    {
-      "sound": "take-5/t5-toots-harmonica",
-      "pattern": "researched:take-5-songs/t5-toots-harmonica"
-    },
-    {
-      "sound": "take-5/t5-musette-accordion",
-      "pattern": "researched:take-5-songs/t5-musette-accordion"
-    },
-    {
-      "sound": "take-5/t5-koto",
-      "pattern": "researched:take-5-songs/t5-koto"
-    },
-    {
-      "sound": "take-5/t5-bossa-guitar",
-      "pattern": "researched:take-5-songs/t5-bossa-guitar"
-    },
-    {
-      "sound": "take-5/t5-conga",
-      "pattern": "researched:take-5-songs/t5-conga"
-    },
-    {
-      "sound": "take-5/t5-tearing-tide",
-      "pattern": "researched:take-5-songs/t5-tearing-tide"
-    },
-    {
-      "sound": "take-5/t5-five-mouths",
-      "pattern": "researched:take-5-songs/t5-five-mouths"
-    },
-    {
-      "sound": "take-5/t5-melting-glass",
-      "pattern": "researched:take-5-songs/t5-melting-glass"
-    },
-    {
-      "sound": "take-5/t5-two-bells",
-      "pattern": "researched:take-5-songs/t5-two-bells"
-    },
-    {
-      "sound": "take-5/t5-scrapyard-dice",
-      "pattern": "researched:take-5-songs/t5-scrapyard-dice"
-    },
-    {
-      "sound": "take-5/t5-late-lips",
-      "pattern": "researched:take-5-songs/t5-late-lips"
-    },
-    {
-      "sound": "take-5/t5-breath-on-glass",
-      "pattern": "researched:take-5-songs/t5-breath-on-glass"
-    },
-    {
-      "sound": "take-5/t5-falling-blades",
-      "pattern": "researched:take-5-songs/t5-falling-blades"
-    },
-    {
-      "sound": "take-5/t5-idling-engine",
-      "pattern": "researched:take-5-songs/t5-idling-engine"
     }
   ],
   "notDefault": [

@@ -312,9 +312,10 @@ export const SONGS: RiffSong[] = [
     role: 'lead_line',
     genre: 'Brazilian jazz-funk',
     chords: [heldThrough('F5*0.5 D#5*0.5 D5*1 C5*0.5 A#4*0.5 C5*1 D#5*0.5 D5*0.5 A4*1 G4*2')],
-    lanes: swell('glide.time', 1.6, 2.2, 3.2),
+    lanes: swell('vcf.res', 1.6, 2.8, 4.2),
     chain: AAAB,
-    notes: 'G minor, then from F downwards with an A on the way home. GLIDE gets looser.',
+    notes:
+      'G minor, then from F downwards with an A on the way home. RESONANCE sharpens the bloom.',
   },
   {
     sound: 'p8-streets-lead',

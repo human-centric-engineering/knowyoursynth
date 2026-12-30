@@ -247,7 +247,7 @@ export const ADVANCED: SoundSpec[] = [
     tags: ['pad', 'random', 'electronica'],
     level: 3,
     blurb: 'A held chord whose notes blink at random, all five independently.',
-    how: 'Sample and hold picks a new random level each cycle. Every voice of the Take 5 has its own LFOs, so five notes throw five dice, and never at the same moment. A synth with one LFO for all its voices would blink the whole chord together.',
+    how: 'Sample and hold picks a new random level each cycle. LFO 2 runs separately in every voice of the Take 5, so five notes throw five dice, and never at the same moment. LFO 1 is one wave for all of them, and would blink the whole chord together.',
     bpm: 96,
     riff: beatRiff('D3+A3+C4+E4+F4*8 A#2+F3+A3+C4+D4*4 A2+E3+G3+C4+D4*4'),
     steps: [
@@ -268,8 +268,8 @@ export const ADVANCED: SoundSpec[] = [
       {
         title: 'Throw the dice',
         module: 'lfo',
-        why: 'LFO 1 set to sample and hold, sent to the cutoff.',
-        set: { 'lfo1.shape': 'sh', 'lfo1.dest': 'cutoff', 'lfo1.freq': 6.2, 'lfo1.amt': 2.8 },
+        why: 'The LFO button lit for LFO 2, set to sample and hold, sent to the cutoff.',
+        set: { 'lfo2.shape': 'sh', 'lfo2.dest': 'cutoff', 'lfo2.freq': 6.2, 'lfo2.amt': 2.8 },
         listen: 'one key: a random blink. Then five keys: five blinks, none together.',
       },
       {
@@ -292,12 +292,12 @@ export const ADVANCED: SoundSpec[] = [
       },
     ],
     context: {
-      'lfo1.shape': 'In this sound: sample and hold, a new random level each time.',
-      'lfo1.freq': 'In this sound: how often each note throws.',
+      'lfo2.shape': 'In this sound: sample and hold, a new random level each time.',
+      'lfo2.freq': 'In this sound: how often each note throws.',
     },
     tweaks: [
       {
-        id: 'lfo1.freq',
+        id: 'lfo2.freq',
         try: 'Set to 4.5, then 8',
         hear: 'Slowly, you can follow single notes. Fast, the chord bubbles.',
       },
@@ -316,7 +316,7 @@ export const ADVANCED: SoundSpec[] = [
     tags: ['pad', 'trill', 'ambient'],
     level: 3,
     blurb: 'Soft, high chords where every note trills, and no two together.',
-    how: 'A square LFO on pitch makes a trill: up, down, up, down. With an LFO in each voice, a three-note chord is three trills, out of step from the start. The ear stops hearing chords and hears a field.',
+    how: 'A square LFO on pitch makes a trill: up, down, up, down. LFO 2 has a copy in each voice, so a three-note chord is three trills, out of step from the start. The ear stops hearing chords and hears a field.',
     bpm: 70,
     riff: beatRiff('E4+B4*4 D4+A4*4', '-*1 G5*3 -*1 F#5*3', '-*2.5 D5*1.5 -*2.5 B4*1.5'),
     steps: [
@@ -330,8 +330,8 @@ export const ADVANCED: SoundSpec[] = [
       {
         title: 'Trill',
         module: 'lfo',
-        why: 'LFO 1 as a square wave on both oscillators’ pitch.',
-        set: { 'lfo1.shape': 'sq', 'lfo1.dest': 'osc-all', 'lfo1.freq': 6.9, 'lfo1.amt': 1.8 },
+        why: 'LFO 2, the one that is not shared, as a square wave on both oscillators’ pitch.',
+        set: { 'lfo2.shape': 'sq', 'lfo2.dest': 'osc-all', 'lfo2.freq': 6.9, 'lfo2.amt': 1.8 },
         listen: 'one key trills. Three keys trill against each other.',
       },
       {
@@ -360,17 +360,17 @@ export const ADVANCED: SoundSpec[] = [
       },
     ],
     context: {
-      'lfo1.shape': 'In this sound: a square wave, so the pitch jumps and does not slide.',
-      'lfo1.amt': 'In this sound: how wide each trill is.',
+      'lfo2.shape': 'In this sound: a square wave, so the pitch jumps and does not slide.',
+      'lfo2.amt': 'In this sound: how wide each trill is.',
     },
     tweaks: [
       {
-        id: 'lfo1.amt',
+        id: 'lfo2.amt',
         try: 'Set to 1, then 3',
         hear: 'From a shimmer to a flock of startled birds.',
       },
       {
-        id: 'lfo1.freq',
+        id: 'lfo2.freq',
         try: 'Lower to 4.5',
         hear: 'Slow enough to hear each note choose between two.',
       },
@@ -384,7 +384,7 @@ export const ADVANCED: SoundSpec[] = [
     tags: ['seq', 'pulse', 'minimalism'],
     level: 3,
     blurb: 'Hold a chord and its notes pulse in a pattern nobody wrote.',
-    how: 'A sawtooth LFO on the cutoff makes a note open and close at a steady rate. Each voice has its own, started at a different moment, so a chord plucks itself in a rhythm that depends on nothing you did. It is an arpeggio with no arpeggiator, and it is different each time.',
+    how: 'A sawtooth LFO on the cutoff makes a note open and close at a steady rate. LFO 2 has a copy in each voice, started at a different moment, so a chord plucks itself in a rhythm that depends on nothing you did. It is an arpeggio with no arpeggiator, and it is different each time.',
     bpm: 100,
     riff: beatRiff('C3+G3+D4+E4*8 A2+E3+B3+C4*8', '-*4 G4*4 -*4 A4*4'),
     steps: [
@@ -412,7 +412,7 @@ export const ADVANCED: SoundSpec[] = [
         title: 'Plucked by an LFO',
         module: 'lfo',
         why: 'A sawtooth wave jumps at one end and slides back from it. On the cutoff that is a pluck, again and again.',
-        set: { 'lfo1.shape': 'rsaw', 'lfo1.dest': 'cutoff', 'lfo1.freq': 5, 'lfo1.amt': 3.4 },
+        set: { 'lfo2.shape': 'rsaw', 'lfo2.dest': 'cutoff', 'lfo2.freq': 5, 'lfo2.amt': 3.4 },
         listen: 'hold one key for a pulse, then five for a pattern.',
       },
       {
@@ -435,17 +435,17 @@ export const ADVANCED: SoundSpec[] = [
       },
     ],
     context: {
-      'lfo1.shape': 'In this sound: a sawtooth, sharp on one side, which makes the pluck.',
-      'lfo1.freq': 'In this sound: how fast every note pulses.',
+      'lfo2.shape': 'In this sound: a sawtooth, sharp on one side, which makes the pluck.',
+      'lfo2.freq': 'In this sound: how fast every note pulses.',
     },
     tweaks: [
       {
-        id: 'lfo1.freq',
+        id: 'lfo2.freq',
         try: 'Set to 3.5, then 6.5',
         hear: 'From waves on a beach to a room of typewriters.',
       },
       {
-        id: 'lfo1.shape',
+        id: 'lfo2.shape',
         try: 'Choose Sample and hold',
         hear: 'The plucks go, and each note jumps about at random.',
       },
@@ -460,7 +460,7 @@ export const ADVANCED: SoundSpec[] = [
     tags: ['pad', 'sync', 'ambient'],
     level: 3,
     blurb: 'A pad made from sync: each note tears slowly, and no two together.',
-    how: 'Sync is usually swept fast, by an envelope, for a lead. Here a slow LFO does it. It moves Oscillator 1 alone while Oscillator 2 holds the note, so the pitch stands still and the tone travels. Every voice has its own LFO, so a chord is torn in several places at once.',
+    how: 'Sync is usually swept fast, by an envelope, for a lead. Here a slow LFO does it. It moves Oscillator 1 alone while Oscillator 2 holds the note, so the pitch stands still and the tone travels. LFO 2 runs separately in every voice, so a chord is torn in several places at once.',
     bpm: 66,
     riff: beatRiff('D3+A3*8 F3+C4*4 E3+B3*4', '-*2 F4*3 G4*3 -*1 A4*3 -*1 G4*3'),
     steps: [
@@ -474,8 +474,8 @@ export const ADVANCED: SoundSpec[] = [
       {
         title: 'Sweep one of them',
         module: 'lfo',
-        why: 'LFO 1 goes to Oscillator 1’s pitch only, slowly and a long way.',
-        set: { 'lfo1.dest': 'osc1', 'lfo1.freq': 2.4, 'lfo1.amt': 3.8 },
+        why: 'LFO 2 goes to Oscillator 1’s pitch only, slowly and a long way.',
+        set: { 'lfo2.dest': 'osc1', 'lfo2.freq': 2.4, 'lfo2.amt': 3.8 },
         listen:
           'the tone tearing while the pitch stays put. Hold three keys and each tears by itself.',
       },
@@ -506,27 +506,27 @@ export const ADVANCED: SoundSpec[] = [
       },
     ],
     context: {
-      'lfo1.dest': 'In this sound: Oscillator 1 alone, the synced one.',
-      'lfo1.amt': 'In this sound: how far each note tears.',
+      'lfo2.dest': 'In this sound: Oscillator 1 alone, the synced one.',
+      'lfo2.amt': 'In this sound: how far each note tears.',
     },
     tweaks: [
       {
-        id: 'lfo1.amt',
+        id: 'lfo2.amt',
         try: 'Lower to 2, then raise to 5',
         hear: 'From a gentle phasing to a howl.',
       },
-      { id: 'lfo1.freq', try: 'Raise to 5', hear: 'The tide turns into a flock of sync leads.' },
+      { id: 'lfo2.freq', try: 'Raise to 5', hear: 'The tide turns into a flock of sync leads.' },
     ],
   },
   {
     id: 't5-five-mouths',
     name: 'Five Mouths',
-    ref: 'A chord sung by five mouths, each opening and closing at two speeds of its own',
+    ref: 'A chord sung by five mouths, each opening and closing in its own time',
     artist: 'Vocal ambient',
     tags: ['pad', 'vocal', 'ambient'],
     level: 3,
-    blurb: 'A held chord that seems to murmur, each note in its own words.',
-    how: 'A vowel is a peak in the sound that moves. LFO 1 moves the cutoff, which is where the peak sits, and LFO 2 moves the resonance, which is how strong it is. They run at different speeds, and each voice has its own pair, so five notes never say the same thing.',
+    blurb: 'A held chord that seems to murmur, each note in its own words, on one breath.',
+    how: 'A vowel is a peak in the sound that moves. LFO 2 moves the cutoff, which is where the peak sits, and it runs separately in every voice, so five notes never say the same thing. LFO 1 is one wave for all of them. It moves the resonance, which is how strong the peak is, as one breath moves a choir.',
     bpm: 72,
     riff: beatRiff('C3+G3*4 A2+E3*4 F2+C3*4 G2+D3*4', 'E4*2 D4*2 C4*2 B3*2 A3*2 C4*2 B3*2 D4*2'),
     steps: [
@@ -554,15 +554,15 @@ export const ADVANCED: SoundSpec[] = [
       {
         title: 'Move the vowel',
         module: 'lfo',
-        why: 'LFO 1 to the cutoff, about once every two seconds.',
-        set: { 'lfo1.dest': 'cutoff', 'lfo1.freq': 3.4, 'lfo1.amt': 1.3 },
+        why: 'LFO 2 to the cutoff, about once every two seconds.',
+        set: { 'lfo2.dest': 'cutoff', 'lfo2.freq': 3.4, 'lfo2.amt': 1.3 },
         listen: '“oh” to “ah” and back, at another time in each note.',
       },
       {
-        title: 'Move the lips',
+        title: 'One breath',
         module: 'lfo',
-        why: 'LFO 2, a sawtooth, to the resonance: the peak snaps to one end and slides back.',
-        set: { 'lfo2.shape': 'saw', 'lfo2.dest': 'res', 'lfo2.freq': 5, 'lfo2.amt': 2 },
+        why: 'LFO 1, a sawtooth, to the resonance: the peak snaps to one end and slides back.',
+        set: { 'lfo1.shape': 'saw', 'lfo1.dest': 'res', 'lfo1.freq': 5, 'lfo1.amt': 2 },
         listen: 'a murmur, almost words.',
       },
       {
@@ -580,12 +580,12 @@ export const ADVANCED: SoundSpec[] = [
       },
     ],
     context: {
-      'lfo2.dest': 'In this sound: Resonance, so the vowel gets stronger and weaker.',
+      'lfo1.dest': 'In this sound: Resonance, so the vowel gets stronger and weaker.',
       'vcf.cutoff': 'In this sound: the middle of the vowel.',
     },
     tweaks: [
       { id: 'vcf.cutoff', try: 'Set to 4, then 6', hear: 'From men’s voices to children’s.' },
-      { id: 'lfo2.freq', try: 'Raise to 6.5', hear: 'The murmur becomes a chatter.' },
+      { id: 'lfo1.freq', try: 'Raise to 6.5', hear: 'The murmur becomes a chatter.' },
     ],
   },
   // ── FM whose ratio moves ──
@@ -903,12 +903,10 @@ export const ADVANCED: SoundSpec[] = [
         listen: 'a finger on a wet glass, at the front of every note.',
       },
       {
-        title: 'Slide and sway',
-        module: 'glide',
-        why: 'A short glide, a slow vibrato, and echoes on tape.',
+        title: 'Sway',
+        module: 'lfo',
+        why: 'A slow vibrato, and echoes on tape.',
         set: {
-          'glide.on': true,
-          'glide.time': 1.4,
           'lfo1.dest': 'osc-all',
           'lfo1.freq': 6.7,
           'lfo1.amt': 0.6,
