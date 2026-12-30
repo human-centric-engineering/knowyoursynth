@@ -27,7 +27,9 @@ import { BRIEF as MINIMOOG } from '@/scripts/app/sounds/minimoog-model-d/brief';
 import { BRIEF as MODEL_D } from '@/scripts/app/sounds/model-d/brief';
 import { SOUNDS } from '@/scripts/app/sounds/model-d/sounds';
 import { BRIEF as POLY_D } from '@/scripts/app/sounds/poly-d/brief';
+import { BRIEF as PRO_800 } from '@/scripts/app/sounds/pro-800/brief';
 import { score } from '@/scripts/app/sounds/scorecard';
+import { BRIEF as TAKE_5 } from '@/scripts/app/sounds/take-5/brief';
 import { BRIEF as TB_303 } from '@/scripts/app/sounds/tb-303/brief';
 import { BRIEF as TD_3 } from '@/scripts/app/sounds/td-3/brief';
 
@@ -41,6 +43,8 @@ const BRIEFS: Record<string, Brief> = {
   'd-mini': D_MINI,
   'poly-d': POLY_D,
   'jupiter-4': JUPITER_4,
+  'pro-800': PRO_800,
+  'take-5': TAKE_5,
 };
 const [written] = writeSounds(modelD, SOUNDS.slice(0, 1));
 type Notes = Played['sound']['phrase']['steps'];
@@ -341,6 +345,133 @@ describe('the briefs', () => {
       expect(used('The lever', values)).toBe(false);
       expect(used('The lever', { ...values, 'bend.vca': 'off' }, 1, wheel)).toBe(false);
       expect(used('The lever', { ...values, 'bend.vca': 'lfo' }, 1, wheel)).toBe(false);
+    });
+  });
+
+  /** Asks a brief about a panel set from its synth's own starting one, with notes struck together and lanes riding. */
+  const asks =
+    (id: string, brief: Brief) =>
+    (name: string, set: Played['values'], notes: number[] = [60], lanes: string[] = []) =>
+      brief.abilities
+        .find((a) => a.name === name)!
+        .used(
+          played(
+            {
+              values: { ...getSynthDef(id)!.init, ...set },
+              pattern: lanes.length ? { ...riff, lanes } : null,
+            },
+            notes.map((midi) => [0, midi, 1, 0.8])
+          )
+        );
+
+  describe('the Pro-800’s', () => {
+    const used = asks('pro-800', PRO_800);
+
+    it('tell Poly-Mod on the pitch from Poly-Mod on the filter, and want a wave to shake with', () => {
+      const b = { 'pmod.oscb': 4, 'osc2.saw': false, 'osc2.pulse': false, 'osc2.tri': true };
+      const both = (set: Played['values']) => [
+        used('Poly-Mod bells', set),
+        used('Poly-Mod on the filter', set),
+      ];
+      expect(both({ ...b, 'pmod.freqA': true, 'pmod.filter': false })).toEqual([true, false]);
+      expect(both({ ...b, 'pmod.freqA': false, 'pmod.filter': true })).toEqual([false, true]);
+      expect(both({ ...b, 'osc2.tri': false, 'pmod.freqA': true, 'pmod.filter': true })).toEqual([
+        false,
+        false,
+      ]);
+    });
+
+    it('count sync only where the envelope sweeps it', () => {
+      const name = 'Sync swept by the envelope';
+      const sync = { 'osc1.sync': true, 'pmod.freqA': true, 'osc1.level': 8 };
+      expect(used(name, { ...sync, 'pmod.env': 3 })).toBe(true);
+      expect(used(name, { ...sync, 'pmod.env': 0 })).toBe(false);
+      expect(used(name, { ...sync, 'pmod.env': 3, 'osc1.level': 0 })).toBe(false);
+    });
+
+    it('do not count waves stacked across two oscillators', () => {
+      const name = 'Waves stacked on one oscillator';
+      const one = { 'osc1.level': 8, 'osc1.saw': true, 'osc1.tri': false, 'osc1.pulse': false };
+      const two = { 'osc2.level': 8, 'osc2.saw': true, 'osc2.tri': false, 'osc2.pulse': false };
+      expect(used(name, { ...one, ...two })).toBe(false);
+      expect(used(name, { ...one, ...two, 'osc1.pulse': true })).toBe(true);
+    });
+
+    it('do not take UNISON for a chord', () => {
+      const five = [48, 55, 60, 64, 67];
+      const glide = { 'glide.time': 3 };
+      expect(used('Chords for two hands', {}, five)).toBe(true);
+      expect(used('Chords for two hands', {}, five.slice(1))).toBe(false);
+      expect(used('Chords for two hands', { 'voice.unison': true }, five)).toBe(false);
+      expect(used('Glide on chords', glide, [60, 64, 67])).toBe(true);
+      expect(used('Glide on chords', glide)).toBe(false);
+      expect(used('Glide on chords', { ...glide, 'voice.unison': true }, [60, 64, 67])).toBe(false);
+      expect(used('Eight voices on one note', { 'voice.unison': true })).toBe(true);
+    });
+
+    it('count a moving pulse width only where a pulse is heard', () => {
+      const name = 'Two pulse widths moving';
+      const quiet = { 'osc1.pulse': false, 'osc2.pulse': false };
+      const moving = { 'lfo.pw': true, 'lfo.amount': 3, 'osc1.level': 8 };
+      expect(used(name, { ...moving, ...quiet })).toBe(false);
+      expect(used(name, { ...moving, ...quiet, 'osc1.pulse': true })).toBe(true);
+      expect(used(name, { ...moving, 'osc1.pulse': true, 'lfo.amount': 0 })).toBe(false);
+    });
+  });
+
+  describe('the Take 5’s', () => {
+    const used = asks('take-5', TAKE_5);
+
+    it('want SHAPE ridden, not only set', () => {
+      expect(used('SHAPE ridden by hand', { 'osc1.shape': 8 })).toBe(false);
+      expect(used('SHAPE ridden by hand', {}, [60], ['osc1.shape'])).toBe(true);
+      expect(used('SHAPE ridden by hand', {}, [60], ['vcf.cutoff'])).toBe(false);
+    });
+
+    it('tell Envelope 1 on one thing from Envelope 1 on the filter', () => {
+      const name = 'Envelope 1 on one thing';
+      const aux = { 'env.routing': 'aux-filteramp', 'env1.amount': 3, 'env1.dest': 'osc2' };
+      expect(used(name, aux)).toBe(true);
+      expect(used(name, { ...aux, 'env.routing': 'filter-amp' })).toBe(false);
+      expect(used(name, { ...aux, 'env1.amount': 0 })).toBe(false);
+      expect(used(name, { ...aux, 'env1.dest': 'osc-all' })).toBe(false);
+      const gate = { ...aux, 'env.routing': 'aux-filtergate' };
+      expect(used('Organ gate with a click', aux)).toBe(false);
+      expect(used('Organ gate with a click', gate)).toBe(true);
+      expect(used('Organ gate with a click', { ...gate, 'env1.dest': 'none' })).toBe(false);
+    });
+
+    it('count FM only at a depth', () => {
+      const name = 'FM between the oscillators';
+      expect(used(name, { 'osc.fm': true, 'mix.osc2': 4 })).toBe(true);
+      expect(used(name, { 'osc.fm': true, 'mix.osc2': 0 })).toBe(false);
+    });
+
+    it('want a chord and an LFO that jumps, going somewhere', () => {
+      const name = 'An LFO in every voice';
+      const sh = { 'lfo1.shape': 'sh', 'lfo1.dest': 'cutoff', 'lfo1.amt': 3 };
+      expect(used(name, sh, [60, 64])).toBe(true);
+      expect(used(name, sh)).toBe(false);
+      expect(used(name, { ...sh, 'lfo1.shape': 'tri' }, [60, 64])).toBe(false);
+      expect(used(name, { ...sh, 'lfo1.dest': 'none' }, [60, 64])).toBe(false);
+      expect(used(name, { ...sh, 'voice.unison': true }, [60, 64])).toBe(false);
+    });
+
+    it('count an effect that colours the sound, not one that only places it', () => {
+      const name = 'Its effect as part of the sound';
+      expect(used(name, { 'fx.on': true, 'fx.type': 'rotary' })).toBe(true);
+      expect(used(name, { 'fx.on': true, 'fx.type': 'delay' })).toBe(false);
+      expect(used(name, { 'fx.on': false, 'fx.type': 'rotary' })).toBe(false);
+    });
+
+    it('count an arpeggio that goes past one octave upwards, and a drift you can hear', () => {
+      const name = 'Arpeggios over octaves';
+      const up = { 'arp.on': true, 'arp.mode': 'up', 'arp.octave': '1' };
+      expect(used(name, up)).toBe(false);
+      expect(used(name, { ...up, 'arp.octave': '2' })).toBe(true);
+      expect(used(name, { ...up, 'arp.octave': '2', 'arp.on': false })).toBe(false);
+      expect(used('Voices drifting apart', { 'voice.vintage': 3 })).toBe(true);
+      expect(used('Voices drifting apart', { 'voice.vintage': 2 })).toBe(false);
     });
   });
 
