@@ -61,12 +61,12 @@ export const ADVANCED: SoundSpec[] = [
   {
     id: 'j4-lever-brass',
     name: 'Brass on the Lever',
-    ref: 'A brass section whose loudness and brightness both swell with one push of a lever',
+    ref: 'A brass section that swells from dark to blazing with one push of a lever',
     artist: 'Film score',
     tags: ['brass', 'lever', 'cinematic'],
     level: 3,
-    blurb: 'Quiet, dark brass that swells to full voice when you push the mod wheel.',
-    how: 'The Jupiter-4’s lever has a switch for each thing it can move. With VCF and VCA both at BEND, one push opens the filter and raises the volume together, which is what a brass player’s breath does. The mod wheel stands in for the lever here. VCA LEVEL starts low, to leave room for the swell.',
+    blurb: 'Dark brass that swells to full voice when you push the mod wheel.',
+    how: 'The Jupiter-4’s lever has a switch for each thing it can move. With VCF at BEND, a push opens the filter, and brass is mostly that: the harder a player blows, the more of the upper harmonics come out, and the louder the note seems. The mod wheel stands in for the lever here. VCA can go to BEND too, for a swell in volume as well.',
     bpm: 84,
     riff: beatRiff('D3+A3+D4+F4*3 C3+G3+E4*1 A#2+F3+D4*3 C3+G3+E4*1'),
     steps: [
@@ -88,53 +88,52 @@ export const ADVANCED: SoundSpec[] = [
         listen: 'a dark, soft-edged chord.',
       },
       {
-        title: 'Leave room to swell',
+        title: 'Soften the ends',
         module: 'amp',
-        why: 'LEVEL comes down first. The lever will add volume, and from the usual 7 it would push the voices into distortion.',
+        why: 'A little attack and a longer release, a slightly lower LEVEL to leave room for the swell, and the ensemble for a section.',
         set: {
           'env_a.attack': 3,
           'env_a.release': 4.8,
-          'vca.level': 4,
+          'vca.level': 5.5,
           'ens.on': true,
         },
-        listen: 'the same chord, further away.',
+        listen: 'the same chord, from more players.',
       },
       {
         title: 'Give it to the lever',
         module: 'mod',
-        why: 'VCF and VCA to BEND, and BEND SENS at 6. Nothing changes until the mod wheel moves.',
-        set: { 'bend.vcf': 'bend', 'bend.vca': 'bend', 'bend.sens': 6 },
-        listen: 'hold a chord and push the mod wheel up slowly: louder and brighter together.',
+        why: 'VCF to BEND, and BEND SENS near the top. Nothing changes until the mod wheel moves.',
+        set: { 'bend.vcf': 'bend', 'bend.sens': 9 },
+        listen: 'hold a chord and push the mod wheel up slowly: it goes from dark to blazing.',
       },
     ],
     context: {
-      'bend.sens': 'In this sound: how much louder and brighter a full push makes it.',
-      'vca.level': 'In this sound: low, so the swell has somewhere to go.',
+      'bend.sens': 'In this sound: how far a full push opens the filter.',
     },
     tweaks: [
       {
-        id: 'bend.vcf',
-        try: 'Set to OFF, then push the mod wheel',
-        hear: 'Only the volume moves: a fader, not a breath.',
+        id: 'bend.vca',
+        try: 'Stop the song, set to BEND, then hold a chord and push the mod wheel slowly',
+        hear: 'The volume swells along with the brightness.',
       },
       {
         id: 'bend.sens',
-        try: 'Raise to 9 and push the mod wheel all the way',
-        hear: 'A much bigger swell, with the voices starting to distort at the top.',
+        try: 'Drop to 4 and push the mod wheel all the way',
+        hear: 'A smaller swell: the section leans in and no more.',
       },
     ],
   },
   {
     id: 'j4-bent-lead',
     name: 'Bent Lead',
-    ref: 'A lead that leans up into its long notes, bent by hand',
+    ref: 'A lead that leans up into its long notes',
     artist: 'Synth rock',
     tags: ['lead', 'lever', 'solo'],
     level: 2,
-    blurb: 'A fat lead whose long notes are bent up a whole tone by hand.',
-    how: 'UNISON 1 puts all four voices on one note. The lever’s VCO switch is at BEND, and BEND SENS is set so a full push raises the pitch by two semitones. The mod wheel stands in for the lever: push it on a long note, hold it there, and let it back.',
+    blurb: 'A fat lead that slides up a whole tone, and a lever set to do the same by hand.',
+    how: 'UNISON 1 puts all four voices on one note. The lever’s VCO switch is at BEND, and BEND SENS is set so a full push raises the pitch by two semitones. The mod wheel stands in for the lever: push it on a long note, hold it there, and let it back. The song gets the same lean another way, by turning PORTAMENTO up for the notes that slide.',
     bpm: 96,
-    riff: beatRiff('E4*1.5 G4*0.5 A4*2 G4*0.5 E4*0.5 D4*0.75 C4*0.25 E4*2'),
+    riff: beatRiff('E4*1.5 G4*0.5 A4*0.5 B4*1 A4*0.5 G4*0.5 E4*0.5 D4*0.75 C4*0.25 E4*2'),
     steps: [
       {
         title: 'Four voices on one note',
@@ -164,9 +163,17 @@ export const ADVANCED: SoundSpec[] = [
         set: { 'bend.vco': 'bend', 'bend.sens': 1.67 },
         listen: 'play a note and push the mod wheel to the top: it arrives two semitones higher.',
       },
+      {
+        title: 'The same lean between two keys',
+        module: 'glide',
+        why: 'PORTAMENTO switched on, with its knob still at zero. The song turns the knob up just before a slide and down after it.',
+        set: { 'kbd.portaOn': true },
+        listen: 'no change yet. Turn PORTAMENTO to 4 and play two notes a whole tone apart.',
+      },
     ],
     context: {
       'bend.sens': 'In this sound: how far a full push bends. 1.67 is a whole tone.',
+      'kbd.portamento': 'In this sound: at zero, until the song or your hand wants a slide.',
     },
     tweaks: [
       {
@@ -174,7 +181,11 @@ export const ADVANCED: SoundSpec[] = [
         try: 'Raise to 10 and push the mod wheel',
         hear: 'A full octave: a dive in reverse.',
       },
-      { id: 'vcf.res', try: 'Raise to 6', hear: 'The lead gets a voice, and the bends say “wow”.' },
+      {
+        id: 'kbd.portamento',
+        try: 'Turn up to 4 as you play',
+        hear: 'Every note leans into the next.',
+      },
     ],
   },
   {
@@ -686,17 +697,17 @@ export const ADVANCED: SoundSpec[] = [
   {
     id: 'j4-crossing-glides',
     name: 'Crossing Glides',
-    ref: 'Four-part chords whose voices slide past each other on the way to the next',
+    ref: 'Three-part chords whose voices change places on the way to the next',
     artist: 'Ambient',
     tags: ['pad', 'portamento', 'ambient'],
     level: 3,
-    blurb: 'Chords that smear into each other, every voice taking its own path.',
-    how: 'In POLY each voice slides from the last note that voice played, which may not be the nearest one. With a long portamento, some voices rise as others fall, and the chord is a blur until they all arrive.',
+    blurb: 'Chords that smear into each other: two voices climb while one falls past them.',
+    how: 'Four voices, three keys: one voice always sits out, and the next chord starts with it, at the bottom. It last played a top note, so with PORTAMENTO on it falls an octave or more, while the other two climb to the next place up. The chord is a blur until all three arrive.',
     bpm: 72,
-    riff: beatRiff('C3+G3+C4+E4*3 B2+F3+D4+G4*1 A2+E3+C4+A4*3 G2+D3+B3+G4*1'),
+    riff: beatRiff('C3+G3+E4*3 B2+F3+D4*1 A2+E3+C4*3 G2+D3+B3*1'),
     steps: [
       {
-        title: 'A soft four-part chord',
+        title: 'A soft three-part chord',
         module: 'filter',
         why: 'Sawtooths with the top rolled off and a gentle start.',
         set: {
@@ -713,7 +724,8 @@ export const ADVANCED: SoundSpec[] = [
         module: 'glide',
         why: 'PORTAMENTO at the middle, where an octave takes about a third of a second.',
         set: { 'kbd.portamento': 5, 'kbd.portaOn': true },
-        listen: 'change chord and hear the voices cross.',
+        listen:
+          'play one three-note chord after another: a voice drops from the top as the others rise.',
       },
       {
         title: 'Blur the paths',
@@ -732,7 +744,7 @@ export const ADVANCED: SoundSpec[] = [
         try: 'Raise to 7',
         hear: 'The voices hardly arrive before they leave.',
       },
-      { id: 'kbd.portaOn', try: 'Switch off', hear: 'Four ordinary chords.' },
+      { id: 'kbd.portaOn', try: 'Switch off', hear: 'Ordinary chords, each in its place at once.' },
     ],
   },
 ];

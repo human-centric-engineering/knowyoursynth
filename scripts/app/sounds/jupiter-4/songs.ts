@@ -3,7 +3,7 @@
  * are controls its lesson says to turn, or the mod wheel standing in for the lever. After an edit:
  * `npx tsx scripts/app/sounds/write-songs.ts jupiter-4`.
  */
-import { moves, wave, type Lane } from '@/scripts/app/sounds/lane-kit';
+import { holds, moves, wave, type Lane } from '@/scripts/app/sounds/lane-kit';
 import { heldThrough, type RiffSong } from '@/scripts/app/sounds/riff-songs';
 
 /** For a riff of two bars: three times round, then the answer. */
@@ -273,28 +273,16 @@ export const SONGS: RiffSong[] = [
     role: 'bass_line',
     genre: 'Industrial',
     chords: ['C2*1.5~1.4 C2*0.5~0.4 B1*0.75~0.65 A1*0.25~0.2 D1*1~0.9'],
+    // moved as each note starts: the wheel's push on the filter is not smoothed, and a step in a held note ticks
     lanes: {
       '@wheel': [
-        along([
-          [0, 0],
-          [0.12, 0],
-          [0.34, 0.7],
-          [0.5, 0],
-          [1, 0],
-        ]),
-        along([
-          [0, 0],
-          [0.1, 0.2],
-          [0.36, 1],
-          [0.55, 0.5],
-          [0.75, 1],
-          [1, 0.4],
-        ]),
+        holds({ 0: 0, 6: 0.4, 8: 0.7, 11: 0.5, 12: 0.3 }),
+        holds({ 0: 0.3, 6: 0.6, 8: 0.8, 11: 0.95, 12: 0.5 }),
       ],
     },
     chain: LONG,
     notes:
-      'E for three bars, then down from C to a low D. The mod wheel roughens the long first note, and part B stays rough to the end.',
+      'E for three bars, then down from C to a low D. The mod wheel goes up a little with each note, so the bar gets hoarser as it climbs. Part B starts rough and snarls at the turn.',
   },
   // ── Sequences and arpeggios ──
   {
@@ -1047,11 +1035,11 @@ export const SONGS: RiffSong[] = [
     name: 'Crossing glides: meeting point',
     role: 'ambient',
     genre: 'Ambient',
-    chords: ['F2+C3+A3+F4*3 G2+D3+B3+G4*1 C3+G3+E4+C5*4'],
+    chords: ['F2+C3+A3*3 G2+D3+B3*1 E3+B3+G4*4'],
     lanes: swell('kbd.portamento', 4.4, 5.6, 6.4),
     chain: AAAB,
     notes:
-      'C, B, A minor and G, all in motion, then F and G into one C that is allowed to settle. PORTAMENTO keeps them moving longer.',
+      'C, B diminished, A minor and G, the voices changing places each time, then F and G into one E minor that is allowed to settle. PORTAMENTO keeps them moving longer.',
   },
   // ── Leads ──
   {
@@ -1277,37 +1265,34 @@ export const SONGS: RiffSong[] = [
   },
   {
     sound: 'j4-bent-lead',
-    name: 'Bent lead: two bends',
+    name: 'Bent lead: two slides',
     role: 'lead_line',
     genre: 'Synth rock',
     chords: [
-      'C5*1.5~1.4 B4*0.5~0.4 G4*2~1.9 A4*0.5~0.4 B4*0.5~0.4 A4*0.75~0.65 G4*0.25~0.2 E4*2~1.9',
+      'C5*1.5~1.4 B4*0.5~0.4 G4*0.5 A4*1 G4*0.5 A4*0.5~0.4 B4*0.5~0.4 A4*0.75~0.65 G4*0.25~0.2 E4*0.5 F#4*1 E4*0.5',
     ],
+    // a lane holds for a sixteenth, so the wheel would bend in semitone steps: PORTAMENTO does slide
     lanes: {
-      '@wheel': [
-        along([
-          [0, 0],
-          [0.28, 0],
-          [0.36, 1],
-          [0.43, 1],
-          [0.5, 0],
-          [1, 0],
-        ]),
-        along([
-          [0, 0],
-          [0.28, 0],
-          [0.36, 1],
-          [0.43, 1],
-          [0.5, 0],
-          [0.8, 0],
-          [0.88, 1],
-          [1, 0],
-        ]),
+      'kbd.portamento': [
+        moves({ 0: 0, 8: 0, 10: 4.5, 13: 4.5, 14: 4, 16: 0 }),
+        moves({
+          0: 0,
+          8: 0,
+          10: 4.5,
+          13: 4.5,
+          14: 4,
+          16: 0,
+          24: 0,
+          26: 4.5,
+          29: 4.5,
+          30: 4,
+          31: 2,
+        }),
       ],
     },
     chain: AAAB,
     notes:
-      'The mod wheel leans the long note up a whole tone and lets it back. In part B it bends the last note as well.',
+      'PORTAMENTO comes up for the long note, which leans up a whole tone and back, and is off for the rest. In part B the last note leans as well. The lever is left to your hand.',
   },
   {
     sound: 'j4-twin-lead',
@@ -1378,7 +1363,7 @@ export const SONGS: RiffSong[] = [
     },
     chain: AAAB,
     notes:
-      'D minor and B flat, then G minor and D minor. The mod wheel swells each long chord in loudness and brightness together, to the top in part B.',
+      'D minor and B flat, then G minor and D minor. The mod wheel swells each long chord from dark to bright, to the top in part B.',
   },
   {
     sound: 'j4-duet-horns',
