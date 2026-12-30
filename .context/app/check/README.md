@@ -114,3 +114,10 @@ recorded entry is ever rewritten, so the diff is additions only. A ported synth'
 are the app's own rendering: the prototype never had those sounds. That also means
 `node check.mjs <synth> --compare` in `prototype/` reports them as "in the baseline but no
 longer in the library". The prototype is frozen and the app's check is the one that counts.
+
+## Sounds that play an arpeggio (t-448)
+
+The prototype let every arpeggio note run on to the next step, whatever its gate said. The app
+lets each go at its gate, so the entries of the library sounds with the arpeggiator on were
+re-recorded from the app's engine. `node check.mjs --compare` in `prototype/` reports them as
+different, as it should.
