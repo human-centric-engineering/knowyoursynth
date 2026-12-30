@@ -113,8 +113,8 @@ export const ADVANCED: SoundSpec[] = [
     tweaks: [
       {
         id: 'bend.vca',
-        try: 'Stop the song, set to BEND, then hold a chord and push the mod wheel slowly',
-        hear: 'The volume swells along with the brightness.',
+        try: 'Stop the song, set to BEND and turn LEVEL down to 3, then hold a chord and push the mod wheel slowly',
+        hear: 'The volume swells along with the brightness. With LEVEL left where it was, the top of the push overloads.',
       },
       {
         id: 'bend.sens',
