@@ -134,7 +134,8 @@ describe('the arpeggiator below the split (arp.below)', () => {
     // a triangle on C5 (523 Hz) has only odd harmonics, so the octave above (1046.5 Hz) is heard only when the
     // arpeggiator climbs to it
     const tri = (below: boolean): Float32Array => {
-      const base = split(true, { arp: arp(below, 2) });
+      // full-length notes: the pitches are read over the whole render, which ticks of a tenth of a step barely fill
+      const base = split(true, { arp: { ...arp(below, 2), gate: 1 } });
       return render(
         { ...base, osc: [{ level: 0.8, mix: { tri: 1 }, semi: 0 }] },
         { len: ms(1200), events: held(72) }
