@@ -10850,11 +10850,11 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'vcf.lpf': true,
           'vcf.hpf': false,
-          'vcf.freq': 3.5,
+          'vcf.freq': 4.2,
           'vcf.res': 4,
           'vcf.env': 1,
           'vcf.kybd': 0,
-          'vcf.lfo': 5,
+          'vcf.lfo': 3.5,
           'lfo.wave': 'tri',
           'lfo.rate': 2.38,
           'env1.attack': 0,

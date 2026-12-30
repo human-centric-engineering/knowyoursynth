@@ -7497,11 +7497,11 @@
       "fx": {
         "chorus": {
           "rate": 0.268,
-          "depth": 0.4
+          "depth": 0.25
         },
         "reverb": {
-          "size": 0.955,
-          "mix": 0.4
+          "size": 0.864,
+          "mix": 0.3
         }
       }
     },
@@ -11907,15 +11907,15 @@
         {
           "title": "Sweep",
           "module": "filter",
-          "why": "The low-pass low with resonance; a slow LFO-1 sweeping it.\n- VCF low-pass lit\n- VCF high-pass off\n- VCF cutoff frequency 3.5 · 143 Hz\n- VCF resonance 4 · 40 %\n- VCF envelope depth 1 · 10 %\n- VCF keyboard follow 0 · 0 %\n- VCF LFO depth 5 · 50 %\n- LFO-1 waveform Triangle\n- LFO-1 rate 2.38 · 0.26 Hz\n- ENV-1 attack 0 · 2 ms\n- ENV-1 decay 3 · 67 ms\n- ENV-1 sustain 6 · 60 %\n- ENV-1 release 2 · 30 ms\n- Listen for: chords sweeping in and out of the filter.",
+          "why": "The low-pass low with resonance; a slow LFO-1 sweeping it.\n- VCF low-pass lit\n- VCF high-pass off\n- VCF cutoff frequency 4.2 · 243 Hz\n- VCF resonance 4 · 40 %\n- VCF envelope depth 1 · 10 %\n- VCF keyboard follow 0 · 0 %\n- VCF LFO depth 3.5 · 35 %\n- LFO-1 waveform Triangle\n- LFO-1 rate 2.38 · 0.26 Hz\n- ENV-1 attack 0 · 2 ms\n- ENV-1 decay 3 · 67 ms\n- ENV-1 sustain 6 · 60 %\n- ENV-1 release 2 · 30 ms\n- Listen for: chords sweeping in and out of the filter.",
           "set": {
             "vcf.lpf": true,
             "vcf.hpf": false,
-            "vcf.freq": 3.5,
+            "vcf.freq": 4.2,
             "vcf.res": 4,
             "vcf.env": 1,
             "vcf.kybd": 0,
-            "vcf.lfo": 5,
+            "vcf.lfo": 3.5,
             "lfo.wave": "tri",
             "lfo.rate": 2.38,
             "env1.attack": 0,
@@ -17243,7 +17243,7 @@
       "tags": ["strings", "low vco", "classical", "cinematic"],
       "level": 3,
       "blurb": "Warm strings in which every note trembles in its own time.",
-      "how": "An ordinary LFO moves every note up and down together, which sounds like one machine. Every voice of the Jupiter-6 has its own VCO-2. Turn that down into LOW and it becomes a private LFO for that voice alone. A little cross mod, and each note of the chord has a vibrato out of step with the others, as real players’ are.",
+      "how": "All six voices share LFO-1, so its vibrato moves every note up and down together, like one machine. Every voice of the Jupiter-6 has its own VCO-2. Turn that down into LOW and it becomes a private LFO for that voice alone. A little cross mod, and each note of the chord has a vibrato out of step with the others, as real players’ are.",
       "phrase": {
         "bpm": 72,
         "loop": true,
@@ -17330,7 +17330,7 @@
       "tags": ["wind", "low vco", "cross mod", "duet", "classical"],
       "level": 3,
       "blurb": "Two reeds in duet, each note starting straight and warming into vibrato.",
-      "how": "VCO-2 at LOW is a vibrato, and CROSS MOD ENV-1 is how much of it reaches VCO-1. Give ENV-1 a slow attack and every note starts dead straight, then begins to sing. Both VCO-2 and ENV-1 belong to the voice, so the note that has been held longer sings more, whatever the other hand does. LFO-1 and its DELAY cannot do that for two notes at once.",
+      "how": "VCO-2 at LOW is a vibrato, and CROSS MOD ENV-1 is how much of it reaches VCO-1. Give ENV-1 a slow attack and every note starts dead straight, then begins to sing. Both VCO-2 and ENV-1 belong to the voice, so the note that has been held longer sings more, whatever the other hand does. LFO-1 with its DELAY can bring a vibrato in late as well, but every voice shares that one LFO, so both reeds would wobble in step. Here each has a wobble of its own.",
       "phrase": {
         "bpm": 84,
         "loop": true,

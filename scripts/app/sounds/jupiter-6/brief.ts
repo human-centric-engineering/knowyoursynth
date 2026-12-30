@@ -46,7 +46,7 @@ export const BRIEF: Brief = {
     },
     {
       name: 'VCO-2 as an LFO in every voice',
-      why: 'At LOW it leaves the keyboard and wobbles its own voice through cross mod: six vibratos that never line up.',
+      why: 'At LOW it leaves the keyboard and wobbles its own voice through cross mod: six vibratos out of step, where LFO-1 moves every voice together.',
       used: (p) => crossMod(p) && vco2Low(p) && hearsVco1(p),
     },
     {

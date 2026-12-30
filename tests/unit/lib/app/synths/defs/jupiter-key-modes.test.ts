@@ -188,6 +188,17 @@ describe('Jupiter-6 KEY MODE', () => {
   });
 });
 
+describe('the Jupiter-6’s LFOs (t-511)', () => {
+  it('are one each for every voice, on both halves of a split', () => {
+    const p = jp6({ 'kbd.keyMode': 'split1' });
+    for (const half of [p, p.layer])
+      expect(half).toMatchObject({
+        lfo: { common: true, keySync: false },
+        lfo2: { common: true, keySync: false },
+      });
+  });
+});
+
 describe('the split point the player moves (t-372)', () => {
   const MOVED: EngineContext = { ...CTX, split: 53 };
 

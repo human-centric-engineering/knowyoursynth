@@ -88,7 +88,7 @@ export const EFFECTS: Record<string, PatternFx> = {
   }),
   'jp6-curved-air': voiced(90, { echo: [0.75, 0.45, 0.24], room: [2.6, 0.22] }),
   'jp6-balafon': voiced(120, { room: [1.4, 0.2] }),
-  'jp6-harrys-game-pad': voiced(66, { chorus: [0.3, 0.4], room: [4.8, 0.4] }),
+  'jp6-harrys-game-pad': voiced(66, { chorus: [0.3, 0.25], room: [4.4, 0.3] }),
   'jp6-build-up-riser': voiced(128, { echo: [0.5, 0.4, 0.18], room: [3.4, 0.3] }),
   'jp6-smooth-tremolo-keys': voiced(88, { chorus: [0.6, 0.35], room: [2, 0.22] }),
   'jp6-baroque-harpsichord': voiced(110, { room: [2, 0.24] }),

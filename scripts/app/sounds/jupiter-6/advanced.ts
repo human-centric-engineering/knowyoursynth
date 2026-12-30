@@ -818,7 +818,7 @@ export const ADVANCED: SoundSpec[] = [
     tags: ['strings', 'low vco', 'classical', 'cinematic'],
     level: 3,
     blurb: 'Warm strings in which every note trembles in its own time.',
-    how: 'An ordinary LFO moves every note up and down together, which sounds like one machine. Every voice of the Jupiter-6 has its own VCO-2. Turn that down into LOW and it becomes a private LFO for that voice alone. A little cross mod, and each note of the chord has a vibrato out of step with the others, as real players’ are.',
+    how: 'All six voices share LFO-1, so its vibrato moves every note up and down together, like one machine. Every voice of the Jupiter-6 has its own VCO-2. Turn that down into LOW and it becomes a private LFO for that voice alone. A little cross mod, and each note of the chord has a vibrato out of step with the others, as real players’ are.',
     bpm: 72,
     riff: beatRiff('D3+A3*4 A#2+F3*4 C3+G3*4 A2+E3*4', 'F4*3 E4*1 D4*4 E4*2 G4*2 C#4*4'),
     steps: [
@@ -875,7 +875,7 @@ export const ADVANCED: SoundSpec[] = [
     tags: ['wind', 'low vco', 'cross mod', 'duet', 'classical'],
     level: 3,
     blurb: 'Two reeds in duet, each note starting straight and warming into vibrato.',
-    how: 'VCO-2 at LOW is a vibrato, and CROSS MOD ENV-1 is how much of it reaches VCO-1. Give ENV-1 a slow attack and every note starts dead straight, then begins to sing. Both VCO-2 and ENV-1 belong to the voice, so the note that has been held longer sings more, whatever the other hand does. LFO-1 and its DELAY cannot do that for two notes at once.',
+    how: 'VCO-2 at LOW is a vibrato, and CROSS MOD ENV-1 is how much of it reaches VCO-1. Give ENV-1 a slow attack and every note starts dead straight, then begins to sing. Both VCO-2 and ENV-1 belong to the voice, so the note that has been held longer sings more, whatever the other hand does. LFO-1 with its DELAY can bring a vibrato in late as well, but every voice shares that one LFO, so both reeds would wobble in step. Here each has a wobble of its own.',
     bpm: 84,
     riff: beatRiff('A4*3 G4*1 F4*2 E4*2', '-*1 C4*3 A3*2 -*0.5 C4*1.5'),
     steps: [

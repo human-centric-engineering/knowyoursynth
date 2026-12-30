@@ -1653,16 +1653,19 @@ function wholeVoice(v: ControlValues, ctx?: Partial<EngineContext>): EngineParam
     env1: envOf(v, 'env1'),
     env2: envOf(v, 'env2'),
     vca: { envSrc: 'env2', bias: 0, gain: 1.15 * Math.pow(num(v, 'vca.level') / 10, 1.3) },
+    // one of each LFO on the hardware, so every voice moves together; the engine still fades each note in on its own
     lfo: {
       rate: lfoHz(num(v, 'lfo.rate')),
       mix: LFO_MIX[wave],
       keySync: false,
+      common: true,
       delay: lfoDelay(num(v, 'lfo.delay')),
     },
     lfo2: {
       rate: lfo2Hz(num(v, 'lfo2.rate')),
       mix: { sine: 1 },
       keySync: false,
+      common: true,
       delay: riseTime(num(v, 'lfo2.rise')),
     },
     glide: {
