@@ -34,6 +34,7 @@ const TASKS: Record<string, { task: string; at: string }> = {
   'minimoog-model-d': { task: 't-489', at: '2026-12-29' },
   'd-mini': { task: 't-510', at: '2026-12-29' },
   'poly-d': { task: 't-507', at: '2026-12-29' },
+  'jupiter-4': { task: 't-490', at: '2026-12-30' },
 };
 const RULING =
   'no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02)';
