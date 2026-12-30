@@ -4502,7 +4502,8 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   let arpNotes: number[] = [],
     arpPos = 0,
     arpWait = 0,
-    arpOff = 0,
+    // samples until the current note is let go: 0 is due now, Infinity never (it runs on to the next step)
+    arpOff = Infinity,
     arpCur = -1,
     arpRun = false;
   // the side of a split the arpeggio's current note plays on, for its note-off
@@ -5375,9 +5376,8 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       arpSide = arpBelow() ? true : sideOf(src[at]);
       voiceOn(n, arpSide);
       arpCur = n;
-      arpOff = Math.max(1, Math.round(len * g));
-      if (g >= 1) arpOff = len + 1;
-    } else arpOff = 0;
+      arpOff = g < 1 ? Math.max(1, Math.round(len * g)) : Infinity;
+    }
   }
   function arpStop() {
     if (arpCur >= 0) voiceOff(arpCur, arpSide);
@@ -5608,7 +5608,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       }
     }
     if (arpRun && arpOn()) {
-      if (arpOff > 0 && arpOff <= 0.5 && arpCur >= 0) {
+      if (arpCur >= 0 && arpOff <= 0.5) {
         voiceOff(arpCur, arpSide);
         arpCur = -1;
       }
@@ -5622,7 +5622,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       );
     if (arpRun) {
       k = Math.min(k, arpWait);
-      if (arpCur >= 0 && arpOff > 0) k = Math.min(k, arpOff);
+      if (arpCur >= 0) k = Math.min(k, arpOff);
     }
     return Math.max(1, k);
   }

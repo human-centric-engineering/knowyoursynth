@@ -20,7 +20,7 @@ import {
   type MeterEvent,
   type SynthEvent,
 } from '@/lib/app/synths/audio/dsp-core';
-import type { EngineCable, EngineParams, Phrase } from '@/lib/app/synths/contract';
+import type { ArpParams, EngineCable, EngineParams, Phrase } from '@/lib/app/synths/contract';
 import {
   allFinite,
   monoParams,
@@ -1527,6 +1527,94 @@ describe('polyphonic synth', () => {
         }
       );
       expect(allFinite(off.out)).toBe(true);
+    });
+
+    describe('the gate', () => {
+      /** One bare saw with an envelope that opens and shuts at once, so what sounds is the gate itself. */
+      const plucked = (arp: Partial<ArpParams>, over: Partial<EngineParams> = {}): EngineParams =>
+        poly({
+          osc: [{ level: 0.8, mix: { saw: 1 }, semi: 0 }],
+          env2: { a: 0.001, d: 0.1, s: 1, r: 0.002 },
+          arp: { on: true, bpm: 150, gate: 0.5, mode: 'up', octaves: 1, hold: false, ...arp },
+          ...over,
+        });
+      const step = 4800; // a sixteenth at 150 bpm
+      const down: Timed[] = [
+        [0, { type: 'noteOn', n: 60 }],
+        [0, { type: 'noteOn', n: 67 }],
+      ];
+      /** The loudness of the `k`th quarter of step `s`, clear of the edges the envelope smooths. */
+      const quarter = (b: Float32Array, s: number, k: number): number =>
+        rms(b, s * step + (k * step) / 4 + 480, s * step + ((k + 1) * step) / 4 - 120);
+
+      it('leaves a gap after each note at half a step', () => {
+        const { out } = renderStable(plucked({ gate: 0.5 }), { events: down, len: 4 * step });
+        for (const s of [0, 1, 2, 3]) {
+          expect(quarter(out, s, 1), `step ${s}, in the note`).toBeGreaterThan(0.05);
+          expect(quarter(out, s, 2), `step ${s}, after it`).toBeLessThan(0.002);
+          expect(quarter(out, s, 3), `step ${s}, to the next`).toBeLessThan(0.002);
+        }
+      });
+
+      it('leaves none at a full step', () => {
+        const { out } = renderStable(plucked({ gate: 1 }), { events: down, len: 4 * step });
+        for (const s of [0, 1, 2, 3])
+          for (const k of [0, 1, 2, 3])
+            expect(quarter(out, s, k), `step ${s}, quarter ${k}`).toBeGreaterThan(0.05);
+      });
+
+      it.each([0.5, 1])('at %s, leaves no note hanging when the keys are let go', (gate) => {
+        const { out } = render(plucked({ gate }), {
+          events: [
+            ...down,
+            [step + 600, { type: 'noteOff', n: 60 }],
+            [step + 600, { type: 'noteOff', n: 67 }],
+          ],
+          len: 4 * step,
+        });
+        expect(quarter(out, 1, 1)).toBeGreaterThan(0.05); // the note under way plays its length
+        expect(rms(out, 2 * step + 480, 4 * step)).toBeLessThan(0.002);
+      });
+
+      it.each([
+        ['the arpeggiator switched off', { on: false }],
+        ['the latch let go', { hold: false }],
+      ])('stops a latched arpeggio with %s, in a note or in a gap', (_what, change) => {
+        for (const at of [2 * step + 600, 2 * step + 3600]) {
+          const { out } = render(plucked({ hold: true }), {
+            events: [
+              ...down,
+              [600, { type: 'noteOff', n: 60 }],
+              [600, { type: 'noteOff', n: 67 }],
+              [at, { type: 'params', p: plucked({ hold: true, ...change }) }],
+            ],
+            len: 6 * step,
+          });
+          expect(quarter(out, 1, 1), 'latched').toBeGreaterThan(0.05);
+          expect(rms(out, 3 * step + 480, 6 * step), `changed at ${at}`).toBeLessThan(0.002);
+        }
+      });
+
+      it('moves the end of the note under way when the LFO that clocks it changes speed', () => {
+        // LFO 1 starts a cycle every step at 10 Hz. About a quarter of the way into one it slows to 5 Hz, so what is
+        // left of the cycle, and of the note, takes twice as long
+        const clocked = (rate: number, gate: number) =>
+          plucked(
+            { gate, lfoClock: true },
+            { lfo: { rate, mix: { tri: 1 }, keySync: false, common: true } }
+          );
+        const slowed = (gate: number) =>
+          render(clocked(10, gate), {
+            events: [...down, [1152, { type: 'params', p: clocked(5, gate) }]],
+            len: 2 * step,
+          }).out;
+        const half = slowed(0.5);
+        // the note ends about 3650 samples in, where it would have ended at 2400
+        expect(rms(half, 2600, 3500)).toBeGreaterThan(0.05);
+        expect(rms(half, 4000, 8000)).toBeLessThan(0.002);
+        expect(rms(half, 8900, 9500)).toBeGreaterThan(0.05); // the next step, at about 8450
+        expect(rms(slowed(1), 4000, 8000)).toBeGreaterThan(0.05); // a full step still joins up
+      });
     });
   });
 });
