@@ -29,10 +29,10 @@
         {
           "title": "Switch the arpeggio on",
           "module": "mode",
-          "why": "The arpeggio turns a held chord into single notes. On the Jupiter-4 its speed comes from the trigger generator in the MODIFIER section.\n- Arpeggio up: the held notes play from the bottom up, again and again.\n- Trigger rate 7.5 · 9.40 Hz · 141 BPM: fast enough to sound like a sequencer rather than a strummed chord. Lower is a lazier run.\n- Listen for: hold a chord and hear the notes run upwards. On the plain starting sound they are bright saws that run into each other.",
+          "why": "The arpeggio turns a held chord into single notes. On the Jupiter-4 its speed comes from the trigger generator in the MODIFIER section.\n- Arpeggio up: the held notes play from the bottom up, again and again.\n- Trigger rate 7.48 · 9.33 Hz · 140 BPM: fast enough to sound like a sequencer rather than a strummed chord. Lower is a lazier run.\n- Listen for: hold a chord and hear the notes run upwards. On the plain starting sound they are bright saws that run into each other.",
           "set": {
             "kbd.arpMode": "up",
-            "trig.rate": 7.5
+            "trig.rate": 7.48
           }
         },
         {
@@ -1201,11 +1201,11 @@
         {
           "title": "Random order, held",
           "module": "mode",
-          "why": "RANDOM picks the next held note at random each step, and HOLD keeps the pattern running after you let go.\n- Arpeggio random\n- HOLD lit\n- Trigger rate 7 · 7.73 Hz · 116 BPM\n- Listen for: an endless, wandering line from one chord.",
+          "why": "RANDOM picks the next held note at random each step, and HOLD keeps the pattern running after you let go.\n- Arpeggio random\n- HOLD lit\n- Trigger rate 6.62 · 6.66 Hz · 100 BPM\n- Listen for: an endless, wandering line from one chord.",
           "set": {
             "kbd.arpMode": "random",
             "kbd.hold": true,
-            "trig.rate": 7
+            "trig.rate": 6.62
           }
         },
         {

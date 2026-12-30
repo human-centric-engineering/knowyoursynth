@@ -766,10 +766,10 @@
         {
           "title": "Arpeggiator on",
           "module": "mode",
-          "why": "Set the pattern to ascending and the rate to about eight notes a second.\n- ARPEGGIATION PATTERN ascending\n- ARPEGGIATION RATE 6 · 4.6 notes a second\n- Listen for: the held chord broken into a rising ripple.",
+          "why": "Set the pattern to ascending and the rate to four notes a second.\n- ARPEGGIATION PATTERN ascending\n- ARPEGGIATION RATE 5.64 · 4.0 notes a second\n- Listen for: the held chord broken into a rising ripple.",
           "set": {
             "kbd.arp": "up",
-            "kbd.arpRate": 6
+            "kbd.arpRate": 5.64
           }
         },
         {
@@ -1467,10 +1467,10 @@
         {
           "title": "Random arpeggio",
           "module": "mode",
-          "why": "Set the pattern to random and the rate to about seven notes a second.\n- ARPEGGIATION PATTERN random\n- ARPEGGIATION RATE 7 · 6.6 notes a second\n- Listen for: the held chord scattered into a restless, never-repeating line.",
+          "why": "Set the pattern to random and the rate to six notes a second.\n- ARPEGGIATION PATTERN random\n- ARPEGGIATION RATE 6.74 · 6.0 notes a second\n- Listen for: the held chord scattered into a restless, never-repeating line.",
           "set": {
             "kbd.arp": "random",
-            "kbd.arpRate": 7
+            "kbd.arpRate": 6.74
           }
         },
         {
@@ -7081,10 +7081,10 @@
         {
           "title": "The glissando",
           "module": "mode",
-          "why": "A fast ascending arpeggio through the six held keys.\n- ARPEGGIATION PATTERN ascending: ascending, ARPEGGIATION RATE 8.1 · 10.0 notes a second.\n- ARPEGGIATION RATE 8.12 · 10.0 notes a second\n- Listen for: a sweep up the strings, again and again.",
+          "why": "A fast ascending arpeggio through the six held keys.\n- ARPEGGIATION PATTERN ascending: ascending, ARPEGGIATION RATE 7.9 · 9.3 notes a second.\n- ARPEGGIATION RATE 7.93 · 9.3 notes a second\n- Listen for: a sweep up the strings, again and again.",
           "set": {
             "kbd.arp": "up",
-            "kbd.arpRate": 8.12
+            "kbd.arpRate": 7.93
           }
         },
         {
@@ -8688,10 +8688,10 @@
         {
           "title": "A roll from the arpeggiator",
           "module": "mode",
-          "why": "The arpeggiator picks the held chord upwards, at sixteenths.\n- ARPEGGIATION PATTERN ascending: ascending, ARPEGGIATION RATE 7.5 · 8.0 notes a second: about eight notes a second.\n- ARPEGGIATION RATE 7.5 · 8.0 notes a second\n- Listen for: each chord turned into a rolling, picked pattern.",
+          "why": "The arpeggiator picks the held chord upwards, at sixteenths.\n- ARPEGGIATION PATTERN ascending: ascending, ARPEGGIATION RATE 7.52 · 8.0 notes a second: about eight notes a second.\n- ARPEGGIATION RATE 7.52 · 8.0 notes a second\n- Listen for: each chord turned into a rolling, picked pattern.",
           "set": {
             "kbd.arp": "up",
-            "kbd.arpRate": 7.5
+            "kbd.arpRate": 7.52
           }
         },
         {
@@ -10665,10 +10665,10 @@
         {
           "title": "Random notes from a chord",
           "module": "mode",
-          "why": "The arpeggiator in random mode plays the held keys; a short envelope pings Gate 1 on each. Cord.\n- ARPEGGIATION PATTERN random: random, ARPEGGIATION RATE 8 · 9.6 notes a second.\n- ARPEGGIATION RATE 8 · 9.6 notes a second\n- Envelope TRIGGER SOURCE keyboard: keyboard, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 9 · 7 ms, decay 6.5 · 120 ms.\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6.5 · 120 ms\n- Gate 1 mode select combination: combination, Gate 1 LEVEL processing 10 · 100%, Gate 1 LEVEL 0 · 0%.\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Complex oscillator waveshape 0 · 100% sine\n- TIMBRE 0 · 0%\n- Patch envelope 3 to LEVEL 1 input\n- Listen for: quick sine pings jumping about inside the chord.",
+          "why": "The arpeggiator in random mode plays the held keys; a short envelope pings Gate 1 on each. Cord.\n- ARPEGGIATION PATTERN random: random, ARPEGGIATION RATE 8.01 · 9.6 notes a second.\n- ARPEGGIATION RATE 8.01 · 9.6 notes a second\n- Envelope TRIGGER SOURCE keyboard: keyboard, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 9 · 7 ms, decay 6.5 · 120 ms.\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6.5 · 120 ms\n- Gate 1 mode select combination: combination, Gate 1 LEVEL processing 10 · 100%, Gate 1 LEVEL 0 · 0%.\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Complex oscillator waveshape 0 · 100% sine\n- TIMBRE 0 · 0%\n- Patch envelope 3 to LEVEL 1 input\n- Listen for: quick sine pings jumping about inside the chord.",
           "set": {
             "kbd.arp": "random",
-            "kbd.arpRate": 8,
+            "kbd.arpRate": 8.01,
             "env.trig": "kbd",
             "env.mode": "trans",
             "env.attack": 10,

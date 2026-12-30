@@ -300,7 +300,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 1,
     blurb: 'A held chord turned into a steady, plucked sixteenth-note pattern.',
     how: 'The arpeggiator turns a held chord into a stream of single notes at the tempo of the RATE fader. Each note is short, and the VCF envelope gives it a pluck. LFO 2, set to a slow triangle, sweeps the filter over several bars so the pattern keeps changing colour.',
-    bpm: 100,
+    bpm: 115,
     riff: [
       [0, 57, 3.9],
       [0, 60, 3.9],
@@ -316,7 +316,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The arpeggiator plays held notes one after another, so a single held chord becomes a moving pattern. Here it runs sixteenth notes up and down over two octaves.',
         set: {
           'arp.on': true,
-          'arp.rate': 3.1,
+          'arp.rate': 3.73,
           'arp.gate': 4,
           'ui.page': 'arp',
           'arp.mode': 'updown',
@@ -2229,7 +2229,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 1,
     blurb: 'One held chord scattered into a fast, unpredictable run of notes.',
     how: 'The arpeggiator plays the notes of a held chord one at a time. In RANDOM order it picks a new note of the chord on every step, over two octaves, so a single chord becomes a scattered line that never repeats exactly. A sawtooth with an octave below it and a quick flick of the filter give each note a bright start, and a chorus widens it, as the Jupiter-4’s own chorus did.',
-    bpm: 142,
+    bpm: 140,
     riff: [
       [0, 60, 3.9],
       [0, 64, 3.9],
@@ -2247,7 +2247,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The arpeggiator plays held notes one at a time. In RANDOM order it picks a new note of the chord on every step, so a single chord becomes a scattered line that never repeats exactly.',
         set: {
           'arp.on': true,
-          'arp.rate': 4.8,
+          'arp.rate': 4.71,
           'arp.gate': 5,
           'ui.page': 'arp',
           'arp.mode': 'random',
@@ -2381,7 +2381,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 2,
     blurb: 'A fast, squelchy arpeggio that bubbles under a song.',
     how: 'The arpeggiator runs up the held chord in sixteenth notes. Each note is short, and the VCF envelope opens a resonant filter and snaps it shut again, which is the bubbling. Because the notes of the chord are at different pitches and KYBD tracks them, each one bubbles at a slightly different brightness. A short delay adds a few repeats that land three steps later, on later notes.',
-    bpm: 128,
+    bpm: 129,
     riff: [
       [0, 64, 3.9],
       [0, 67, 3.9],
@@ -2397,7 +2397,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The arpeggiator runs up a held chord in fast sixteenths. Short gate times make each note a blip, the raw material of the bubbling.',
         set: {
           'arp.on': true,
-          'arp.rate': 4.24,
+          'arp.rate': 4.27,
           'arp.gate': 3,
           'ui.page': 'arp',
           'arp.mode': 'up',
@@ -2486,14 +2486,14 @@ export const SOUNDS: SoundSpec[] = [
           'ui.fxSlot': '1',
           'ui.fxPart': 'a',
           'fx1.type': 'delay',
-          'fx1.delay.tim': 351,
+          'fx1.delay.tim': 349,
           'fx1.delay.mix': 22,
         },
         notes: {
           'ui.page': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the stereo delay.',
           'fx1.delay.tim':
-            'the gap before each echo, exactly three sixteenth steps at 128 BPM, so each repeat lands on a later note.',
+            'the gap before each echo, exactly three sixteenth steps at 129 BPM, so each repeat lands on a later note.',
           'fx1.delay.mix':
             'low, so the echoes sit behind the dry notes. At 0 the arpeggio is dry and tight.',
         },
@@ -3597,7 +3597,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 1,
     blurb: 'A driving bass that bounces between a note and its octave in steady sixteenths.',
     how: 'Hold one low note and the arpeggiator plays it and the octave above in turn, over two octaves, in sixteenth notes. A short GATE TIME makes every note a separate pulse, and a quick VCF envelope gives each one a click. The result is the pulsing disco bass line, played with one finger.',
-    bpm: 120,
+    bpm: 128,
     riff: [
       [0, 36, 3.9],
       [4, 41, 1.9],
@@ -3610,7 +3610,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'Hold one low note and the arpeggiator plays it and the octave above in turn, in steady sixteenths. It is the pulsing disco bass, played with one finger.',
         set: {
           'arp.on': true,
-          'arp.rate': 3.92,
+          'arp.rate': 4.24,
           'arp.gate': 4,
           'ui.page': 'arp',
           'arp.mode': 'up',
@@ -3618,7 +3618,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'arp.on': 'starts the arpeggiator.',
-          'arp.rate': 'four notes to the beat, so sixteenth notes at 120.',
+          'arp.rate': 'four notes to the beat, so sixteenth notes at 128.',
           'arp.gate': 'each note lasts under half its step, so each is a separate pulse.',
           'arp.mode': 'climbs through the held notes in order.',
           'arp.octaves':
@@ -6363,7 +6363,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The arpeggiator plays held notes one after another, so one held chord becomes a running sequence. This is the engine of the whole sound.',
         set: {
           'arp.on': true,
-          'arp.rate': 3.9,
+          'arp.rate': 3.92,
           'arp.gate': 5,
           'ui.page': 'arp',
           'arp.mode': 'updown',
@@ -7947,7 +7947,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 1,
     blurb: 'A held chord turned into a rolling, echoing arpeggio that climbs over two octaves.',
     how: 'The arpeggiator plays the held chord upwards over two octaves, one note at a time. Each note is a bright square pluck that rings on a little, so the notes overlap into a shimmer. A delay set to a dotted eighth repeats each note three steps later, over the pattern, and a hall puts the whole pattern in a big space.',
-    bpm: 100,
+    bpm: 104,
     riff: [
       [0, 57, 7.8],
       [0, 60, 7.8],
@@ -7963,7 +7963,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The arpeggiator plays the held chord upwards, one note at a time, turning it into a rolling pattern.',
         set: {
           'arp.on': true,
-          'arp.rate': 3.1,
+          'arp.rate': 3.29,
           'arp.gate': 5,
           'ui.page': 'arp',
           'arp.mode': 'up',
@@ -8019,12 +8019,12 @@ export const SOUNDS: SoundSpec[] = [
           'ui.fxSlot': '1',
           'ui.fxPart': 'a',
           'fx1.type': 'delay',
-          'fx1.delay.tim': 450,
+          'fx1.delay.tim': 433,
           'fx1.delay.mix': 30,
         },
         notes: {
           'fx1.delay.tim':
-            'a dotted eighth at 100 BPM, three sixteenths, so each echo lands three steps later, on a later note of the pattern. Change it and the echoes fight the pattern.',
+            'a dotted eighth at 104 BPM, three sixteenths, so each echo lands three steps later, on a later note of the pattern. Change it and the echoes fight the pattern.',
           'fx1.delay.mix': 'echoes behind the pattern.',
         },
         listen: 'the pattern sounding busier, like Enya’s Storms in Africa.',
@@ -8091,7 +8091,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The arpeggiator on RANDOM picks each note from the held chord in no set order, at an even pulse, so the line keeps moving but never repeats.',
         set: {
           'arp.on': true,
-          'arp.rate': 3.5,
+          'arp.rate': 3.53,
           'arp.gate': 5,
           'ui.page': 'arp',
           'arp.mode': 'random',
@@ -10213,7 +10213,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb:
       'A fast, bright organ pattern that runs up and down, with echoes piling up into a shimmering cloud.',
     how: '1960s minimalists layered fast organ patterns with a tape delay, so each figure came back over itself. Here the arpeggiator runs quickly up and down a held chord over three octaves, in a simple organ tone of two squares an octave apart. A delay with high feedback keeps every note coming back, so the patterns blur into a shimmering whole.',
-    bpm: 80,
+    bpm: 90,
     riff: [
       [0, 62, 7.8],
       [0, 64, 7.8],
@@ -10227,7 +10227,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The arpeggiator plays held notes one after another. Here it runs fast, up and down across three octaves, so a simple chord turns into a running pattern.',
         set: {
           'arp.on': true,
-          'arp.rate': 5.5,
+          'arp.rate': 6.27,
           'arp.gate': 6,
           'ui.page': 'arp',
           'arp.mode': 'updown',
@@ -10236,7 +10236,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'arp.on': 'turns the arpeggiator on. Hold a chord and it plays the notes one at a time.',
           'arp.rate':
-            'the tempo, with four notes to each beat. Fast, so the figure is a blur of notes.',
+            'twice the tempo, so eight notes to each beat. Fast, so the figure is a blur of notes.',
           'arp.gate':
             'each note lasts a bit over half its step, so notes are separate but not clipped.',
           'arp.mode': 'the pattern climbs, then comes back down.',
@@ -18932,7 +18932,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.on': true,
           'arp.mode': 'updown',
           'arp.octaves': 2,
-          'arp.rate': 4,
+          'arp.rate': 4.08,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -19029,7 +19029,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.on': true,
           'arp.mode': 'played',
           'arp.octaves': 2,
-          'arp.rate': 3.9,
+          'arp.rate': 4,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -19121,7 +19121,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.on': true,
           'arp.mode': 'random',
           'arp.octaves': 2,
-          'arp.rate': 4,
+          'arp.rate': 4.16,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -19216,7 +19216,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.on': true,
           'arp.mode': 'up',
           'arp.octaves': 3,
-          'arp.rate': 3.9,
+          'arp.rate': 4,
         },
         notes: {
           'arp.on': 'starts it.',
@@ -19564,7 +19564,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.on': true,
           'arp.mode': 'random',
           'arp.gate': 1.5,
-          'arp.rate': 3.9,
+          'arp.rate': 3.92,
         },
         notes: {
           'arp.on': 'starts it.',

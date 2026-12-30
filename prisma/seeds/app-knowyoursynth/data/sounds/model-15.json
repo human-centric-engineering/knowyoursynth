@@ -235,11 +235,11 @@
         {
           "title": "Start the arpeggiator",
           "module": "mode",
-          "why": "The arpeggiator plays the keys you hold one after another, at RATE, as sixteenth notes. DIRECTION ◀◀/▶▶: up through the held notes, then back down.\n- ARP/SEQ mode ARP\n- Play / tie lit: the blue PLAY button starts it.\n- ARP/SEQ rate 5 · 98 BPM: the speed of the line.\n- ARP/SEQ direction BACK AND FORTH\n- ARP octaves / SEQ slot 2: the line climbs through two octaves before it turns round.\n- Listen for: the held chord broken into a running line. Try DIRECTION RNDM for a shuffled one.",
+          "why": "The arpeggiator plays the keys you hold one after another, at RATE, as sixteenth notes. DIRECTION ◀◀/▶▶: up through the held notes, then back down.\n- ARP/SEQ mode ARP\n- Play / tie lit: the blue PLAY button starts it.\n- ARP/SEQ rate 5.11 · 100 BPM: the speed of the line.\n- ARP/SEQ direction BACK AND FORTH\n- ARP octaves / SEQ slot 2: the line climbs through two octaves before it turns round.\n- Listen for: the held chord broken into a running line. Try DIRECTION RNDM for a shuffled one.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
-            "arp.rate": 5,
+            "arp.rate": 5.11,
             "arp.dir": "bf",
             "arp.oct": "2"
           }
@@ -2804,13 +2804,13 @@
         {
           "title": "Order and hold",
           "module": "mode",
-          "why": "The keys go down E, B, G, D: ORDR plays them in that order, which is a melody, not a chord shape. HOLD keeps it going after they are let go.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR: the order the keys were pressed.\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 6.3 · 124 BPM\n- Hold / rest lit: the pattern keeps playing when the keys come up.\n- Listen for: a looping four-note melody that carries on with no keys held.",
+          "why": "The keys go down E, B, G, D: ORDR plays them in that order, which is a melody, not a chord shape. HOLD keeps it going after they are let go.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR: the order the keys were pressed.\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 6.22 · 122 BPM\n- Hold / rest lit: the pattern keeps playing when the keys come up.\n- Listen for: a looping four-note melody that carries on with no keys held.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "ordr",
             "arp.oct": "1",
-            "arp.rate": 6.3,
+            "arp.rate": 6.22,
             "arp.hold": true
           }
         },
@@ -2988,13 +2988,13 @@
         {
           "title": "Three octaves up and down",
           "module": "mode",
-          "why": "A low chord, arpeggiated back and forth across three octaves.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction BACK AND FORTH\n- ARP octaves / SEQ slot 3\n- ARP/SEQ rate 6.2 · 121 BPM\n- Listen for: a long, rolling climb and fall.",
+          "why": "A low chord, arpeggiated back and forth across three octaves.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction BACK AND FORTH\n- ARP octaves / SEQ slot 3\n- ARP/SEQ rate 6.22 · 122 BPM\n- Listen for: a long, rolling climb and fall.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "bf",
             "arp.oct": "3",
-            "arp.rate": 6.2
+            "arp.rate": 6.22
           }
         },
         {
@@ -3100,13 +3100,13 @@
         {
           "title": "Arp and space",
           "module": "mode",
-          "why": "Each chord in two octaves, ORDR, into a long spring tail.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 5.4 · 105 BPM\n- Reverb mix 5 · 50 % wet\n- Listen for: the dreamy, rolling arpeggio of an 80s night drive.",
+          "why": "Each chord in two octaves, ORDR, into a long spring tail.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 5.39 · 105 BPM\n- Reverb mix 5 · 50 % wet\n- Listen for: the dreamy, rolling arpeggio of an 80s night drive.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "ordr",
             "arp.oct": "2",
-            "arp.rate": 5.4,
+            "arp.rate": 5.39,
             "rev.mix": 5
           }
         }
@@ -3392,13 +3392,13 @@
         {
           "title": "The arpeggio",
           "module": "mode",
-          "why": "Up through two octaves at sixteenths.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 6.6 · 131 BPM\n- Listen for: the chords as a zapping, galloping Italo line.",
+          "why": "Up through two octaves at sixteenths.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 6.58 · 130 BPM\n- Listen for: the chords as a zapping, galloping Italo line.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "ordr",
             "arp.oct": "2",
-            "arp.rate": 6.6
+            "arp.rate": 6.58
           }
         }
       ],
@@ -3477,13 +3477,13 @@
         {
           "title": "Too fast to count",
           "module": "mode",
-          "why": "The arpeggiator, very fast, in one octave.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 9.5 · 219 BPM: near the top, a blur of notes.\n- Listen for: the chord as a rapid, warbling blur.",
+          "why": "The arpeggiator, very fast, in one octave.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 9.25 · 210 BPM: near the top, a blur of notes.\n- Listen for: the chord as a rapid, warbling blur.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "ordr",
             "arp.oct": "1",
-            "arp.rate": 9.5
+            "arp.rate": 9.25
           }
         },
         {
@@ -3674,13 +3674,13 @@
         {
           "title": "Groove",
           "module": "mode",
-          "why": "In played order, one octave, with a little reverb.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 6.1 · 119 BPM\n- Reverb mix 4 · 40 % wet\n- Listen for: a warm, rolling deep-house figure.",
+          "why": "In played order, one octave, with a little reverb.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 6.13 · 120 BPM\n- Reverb mix 4 · 40 % wet\n- Listen for: a warm, rolling deep-house figure.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "ordr",
             "arp.oct": "1",
-            "arp.rate": 6.1,
+            "arp.rate": 6.13,
             "rev.mix": 4
           }
         }
@@ -3755,13 +3755,13 @@
         {
           "title": "The arpeggio",
           "module": "mode",
-          "why": "Up and down, two octaves.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction BACK AND FORTH\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 6.3 · 124 BPM\n- Listen for: a plain, bouncing arpeggio.",
+          "why": "Up and down, two octaves.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction BACK AND FORTH\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 6.31 · 124 BPM\n- Listen for: a plain, bouncing arpeggio.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "bf",
             "arp.oct": "2",
-            "arp.rate": 6.3
+            "arp.rate": 6.31
           }
         },
         {
@@ -3957,13 +3957,13 @@
         {
           "title": "The arpeggio",
           "module": "mode",
-          "why": "Slow, back and forth, with reverb.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction BACK AND FORTH\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 4.5 · 90 BPM\n- Reverb mix 5 · 50 % wet\n- Listen for: a woozy, nostalgic arpeggio.",
+          "why": "Slow, back and forth, with reverb.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction BACK AND FORTH\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 4.53 · 90 BPM\n- Reverb mix 5 · 50 % wet\n- Listen for: a woozy, nostalgic arpeggio.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "bf",
             "arp.oct": "2",
-            "arp.rate": 4.5,
+            "arp.rate": 4.53,
             "rev.mix": 5
           }
         }
@@ -8253,13 +8253,13 @@
         {
           "title": "Latched, in played order",
           "module": "mode",
-          "why": "ORDR with HOLD: the chord keeps cycling after the keys come up.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 5.3 · 103 BPM: sixteenths at the riff’s tempo.\n- Hold / rest lit: the pattern plays on.\n- Listen for: a looping four-note figure.",
+          "why": "ORDR with HOLD: the chord keeps cycling after the keys come up.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 5.33 · 104 BPM: sixteenths at the riff’s tempo.\n- Hold / rest lit: the pattern plays on.\n- Listen for: a looping four-note figure.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "ordr",
             "arp.oct": "1",
-            "arp.rate": 5.3,
+            "arp.rate": 5.33,
             "arp.hold": true
           }
         },
@@ -8348,13 +8348,13 @@
         {
           "title": "Up and down, latched",
           "module": "mode",
-          "why": "BACK AND FORTH through two octaves, with HOLD.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction BACK AND FORTH\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 4.6 · 91 BPM\n- Hold / rest lit\n- Listen for: a rolling, rising and falling arpeggio.",
+          "why": "BACK AND FORTH through two octaves, with HOLD.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction BACK AND FORTH\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 4.65 · 92 BPM\n- Hold / rest lit\n- Listen for: a rolling, rising and falling arpeggio.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "bf",
             "arp.oct": "2",
-            "arp.rate": 4.6,
+            "arp.rate": 4.65,
             "arp.hold": true
           }
         },
@@ -8539,13 +8539,13 @@
         {
           "title": "The figure",
           "module": "mode",
-          "why": "ORDR with HOLD, quick and even.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 6.7 · 133 BPM\n- Hold / rest lit\n- Listen for: three notes going round and round.",
+          "why": "ORDR with HOLD, quick and even.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 6.66 · 132 BPM\n- Hold / rest lit\n- Listen for: three notes going round and round.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "ordr",
             "arp.oct": "1",
-            "arp.rate": 6.7,
+            "arp.rate": 6.66,
             "arp.hold": true
           }
         },
@@ -8638,13 +8638,13 @@
         {
           "title": "Three octaves",
           "module": "mode",
-          "why": "BACK AND FORTH through three octaves, and some room.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction BACK AND FORTH\n- ARP octaves / SEQ slot 3\n- ARP/SEQ rate 5.1 · 100 BPM\n- Reverb mix 5 · 50 % wet\n- Listen for: a long, rolling organ loop.",
+          "why": "BACK AND FORTH through three octaves, and some room.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction BACK AND FORTH\n- ARP octaves / SEQ slot 3\n- ARP/SEQ rate 5.11 · 100 BPM\n- Reverb mix 5 · 50 % wet\n- Listen for: a long, rolling organ loop.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "bf",
             "arp.oct": "3",
-            "arp.rate": 5.1,
+            "arp.rate": 5.11,
             "rev.mix": 5
           }
         }
@@ -8991,13 +8991,13 @@
         {
           "title": "The sweep",
           "module": "mode",
-          "why": "BACK AND FORTH through three octaves, quickly, and a soft space.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction BACK AND FORTH\n- ARP octaves / SEQ slot 3\n- ARP/SEQ rate 7.4 · 151 BPM: thirty-second notes at the phrase’s 75 BPM.\n- Reverb mix 6 · 60 % wet\n- Listen for: rippling sweeps up and down the chord, like a harp.",
+          "why": "BACK AND FORTH through three octaves, quickly, and a soft space.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction BACK AND FORTH\n- ARP octaves / SEQ slot 3\n- ARP/SEQ rate 7.38 · 150 BPM: thirty-second notes at the phrase’s 75 BPM.\n- Reverb mix 6 · 60 % wet\n- Listen for: rippling sweeps up and down the chord, like a harp.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "bf",
             "arp.oct": "3",
-            "arp.rate": 7.4,
+            "arp.rate": 7.38,
             "rev.mix": 6
           }
         }
@@ -9087,13 +9087,13 @@
         {
           "title": "The pattern",
           "module": "mode",
-          "why": "ORDR through two octaves with HOLD, and a little room.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 5.9 · 115 BPM\n- Hold / rest lit\n- Reverb mix 4 · 40 % wet\n- Listen for: a chiming, minimalist arpeggio.",
+          "why": "ORDR through two octaves with HOLD, and a little room.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 5.94 · 116 BPM\n- Hold / rest lit\n- Reverb mix 4 · 40 % wet\n- Listen for: a chiming, minimalist arpeggio.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "ordr",
             "arp.oct": "2",
-            "arp.rate": 5.9,
+            "arp.rate": 5.94,
             "arp.hold": true,
             "rev.mix": 4
           }
@@ -9172,13 +9172,13 @@
         {
           "title": "The left hand",
           "module": "mode",
-          "why": "ORDR with HOLD, slowly, and a warm room.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 3 · 68 BPM: sixteenths at 68 BPM.\n- Hold / rest lit\n- Reverb mix 6 · 60 % wet\n- Listen for: a slow, tender broken chord.",
+          "why": "ORDR with HOLD, slowly, and a warm room.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 2.96 · 68 BPM: sixteenths at 68 BPM.\n- Hold / rest lit\n- Reverb mix 6 · 60 % wet\n- Listen for: a slow, tender broken chord.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "ordr",
             "arp.oct": "1",
-            "arp.rate": 3,
+            "arp.rate": 2.96,
             "arp.hold": true,
             "rev.mix": 6
           }
@@ -11450,13 +11450,13 @@
         {
           "title": "Rolls",
           "module": "mode",
-          "why": "The arpeggiator plays the held chord in the order the keys went down.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 6.1 · 119 BPM: sixteenths at 120 BPM.\n- Listen for: a quick, rolling banjo picking pattern.",
+          "why": "The arpeggiator plays the held chord in the order the keys went down.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 6.13 · 120 BPM: sixteenths at 120 BPM.\n- Listen for: a quick, rolling banjo picking pattern.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "ordr",
             "arp.oct": "1",
-            "arp.rate": 6.1
+            "arp.rate": 6.13
           }
         }
       ],
@@ -12461,13 +12461,13 @@
         {
           "title": "The machine",
           "module": "mode",
-          "why": "Hold kick, hat, snare, hat, in that order; the arpeggiator plays eighth notes.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 1.8 · 55 BPM: sixteenths at 55 BPM: eighth notes at 110.\n- Reverb mix 1.5 · 15 % wet\n- Listen for: kick, hat, snare, hat: an electro beat.",
+          "why": "Hold kick, hat, snare, hat, in that order; the arpeggiator plays eighth notes.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 1.78 · 55 BPM: sixteenths at 55 BPM: eighth notes at 110.\n- Reverb mix 1.5 · 15 % wet\n- Listen for: kick, hat, snare, hat: an electro beat.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "ordr",
             "arp.oct": "1",
-            "arp.rate": 1.8,
+            "arp.rate": 1.78,
             "rev.mix": 1.5
           }
         }

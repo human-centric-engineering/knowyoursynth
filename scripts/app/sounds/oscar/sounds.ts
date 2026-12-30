@@ -559,7 +559,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 2,
     blurb: 'Hold a chord and it runs up and down by itself.',
     how: 'FUNCTION at ARP plays the held keys one after another at TEMPO, up and down unless ←STEP or STEP→ chooses down or up. A plucked volume and filter envelope make each step a note of its own.',
-    bpm: 117,
+    bpm: 112,
     riff: [
       [0, 48, 8],
       [0, 55, 8],
@@ -593,8 +593,8 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Turn on the arpeggiator',
         module: 'mode',
-        why: 'FUNCTION at ARP plays the held chord a note at a time. TEMPO sets the speed, here about eight notes a second.',
-        set: { 'alloc.function': 'arp', 'clock.tempo': 7.1 },
+        why: 'FUNCTION at ARP plays the held chord a note at a time. TEMPO sets the speed, here about seven and a half notes a second.',
+        set: { 'alloc.function': 'arp', 'clock.tempo': 7 },
         listen: 'the held chord running up and down in quick, plucked notes.',
       },
     ],

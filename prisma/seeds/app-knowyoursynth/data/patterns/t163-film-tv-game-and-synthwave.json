@@ -8581,7 +8581,6 @@
       "sounds": [
         "take-5/t5-stranger-arp",
         "super-gemini/sg-upside-down-arp",
-        "ub-xa-d/dark-arp",
         "minilogue-xd/mxd-upside-down-arp"
       ],
       "research": {
@@ -8597,6 +8596,134 @@
           }
         ],
         "notes": "From the transcription’s “Track 1” arpeggio, bar 2, an octave up: its four notes held together for a bar. Each of these sounds runs its arpeggiator from a held chord, so a played line would come out as repeated notes; holding the chord lets the patch play the arpeggio. _In the style of_: the notes come from a fan transcription, which the method counts as a starting point, not a source. Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
+        "listenedAt": null
+      }
+    },
+    {
+      "key": "researched:kyle-dixon-michael-stein/stranger-things-arpeggio-chord-at-120",
+      "name": "Stranger Things: the arpeggio’s chord, at 120",
+      "role": "held",
+      "tempo": null,
+      "inspiredBy": {
+        "kind": "work",
+        "songId": "kyle-dixon-michael-stein-stranger-things-theme",
+        "part": 0
+      },
+      "fidelity": "in_the_style_of",
+      "sources": [],
+      "pattern": {
+        "version": 1,
+        "bpm": 120,
+        "stepSize": "1/16",
+        "loop": true,
+        "direction": "forward",
+        "swing": 50,
+        "transpose": 0,
+        "root": 0,
+        "scale": "chromatic",
+        "parts": [
+          {
+            "steps": [
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 59,
+                    "gate": 16.0
+                  },
+                  {
+                    "note": 55,
+                    "gate": 16.0
+                  },
+                  {
+                    "note": 52,
+                    "gate": 16.0
+                  },
+                  {
+                    "note": 48,
+                    "gate": 16.0
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              }
+            ]
+          }
+        ],
+        "chain": [0]
+      },
+      "sounds": ["ub-xa-d/dark-arp"],
+      "research": {
+        "work": "Kyle Dixon and Michael Stein, “Stranger Things” (main title), Stranger Things, 2016",
+        "part": "The arpeggio’s four notes, C, E, G and B, held as one chord, at 120 for an arpeggiator fixed at that tempo.",
+        "originalKey": null,
+        "originalBpm": 84,
+        "leads": [
+          {
+            "citation": "Kyle Dixon, Michael Stein — “Stranger Things Theme”, fan transcription by Florian Kohl on Songsterr (revision 5610097, 2026-03-08)",
+            "url": "https://www.songsterr.com/a/wsa/kyle-dixon-michael-stein-stranger-things-theme-tab-s435691",
+            "checkedAt": "2026-11-02"
+          }
+        ],
+        "notes": "The same chord as researched:kyle-dixon-michael-stein/stranger-things-arpeggio-chord, from the transcription’s “Track 1” arpeggio, bar 2, an octave up. The sound’s own arpeggiator always runs at 120, so at the theme’s 84 it would drift against the bar. _In the style of_: the notes come from a fan transcription, which the method counts as a starting point, not a source. Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
         "listenedAt": null
       }
     },

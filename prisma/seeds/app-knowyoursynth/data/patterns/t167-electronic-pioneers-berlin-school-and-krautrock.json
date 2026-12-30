@@ -12973,18 +12973,148 @@
         ],
         "chain": [0]
       },
-      "sounds": [
-        "take-5/t5-silver-apples-osc",
-        "minilogue-xd/mxd-ring-robot",
-        "ems-vcs3/vcs3-oscillations-throb"
-      ],
+      "sounds": ["minilogue-xd/mxd-ring-robot", "ems-vcs3/vcs3-oscillations-throb"],
       "research": {
         "work": "Silver Apples, “Oscillations”, Silver Apples, 1968",
         "part": "A short tune on A, up to D and down to E.",
         "originalKey": null,
         "originalBpm": null,
         "leads": [],
-        "notes": "Nothing for “Oscillations” was found on Songsterr or BitMIDI. The Take 5’s “Oscillator Chime” runs its arpeggiator, which turns each held note into a pulse, so a single line pulses as it plays. _In the style of_, a best guess: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02). Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
+        "notes": "Nothing for “Oscillations” was found on Songsterr or BitMIDI. _In the style of_, a best guess: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02). Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
+        "listenedAt": null
+      }
+    },
+    {
+      "key": "researched:silver-apples/oscillations-notes-held",
+      "name": "Oscillations: the oscillator tune’s notes, held",
+      "role": "held",
+      "tempo": null,
+      "inspiredBy": {
+        "kind": "genre",
+        "label": "Silver Apples"
+      },
+      "fidelity": "in_the_style_of",
+      "sources": [],
+      "pattern": {
+        "version": 1,
+        "bpm": 140,
+        "stepSize": "1/8",
+        "loop": true,
+        "direction": "forward",
+        "swing": 50,
+        "transpose": 0,
+        "root": 0,
+        "scale": "chromatic",
+        "parts": [
+          {
+            "steps": [
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 69,
+                    "gate": 7.9
+                  },
+                  {
+                    "note": 72,
+                    "gate": 7.9,
+                    "nudge": 0.02
+                  },
+                  {
+                    "note": 74,
+                    "gate": 7.9,
+                    "nudge": 0.04
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 67,
+                    "gate": 7.9
+                  },
+                  {
+                    "note": 64,
+                    "gate": 7.9,
+                    "nudge": 0.02
+                  },
+                  {
+                    "note": 69,
+                    "gate": 7.9,
+                    "nudge": 0.04
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              }
+            ]
+          }
+        ],
+        "chain": [0]
+      },
+      "sounds": ["take-5/t5-silver-apples-osc"],
+      "research": {
+        "work": "Silver Apples, “Oscillations”, Silver Apples, 1968",
+        "part": "The tune’s notes held together, pressed in the order it plays them: A, C and D, then G, E and A.",
+        "originalKey": null,
+        "originalBpm": null,
+        "leads": [],
+        "notes": "The same tune as researched:silver-apples/oscillations-melody, held for an arpeggiator that plays the keys in the order they were pressed; a played line would come out as repeated notes. Nothing for “Oscillations” was found on Songsterr or BitMIDI. _In the style of_, a best guess: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02). Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
         "listenedAt": null
       }
     },

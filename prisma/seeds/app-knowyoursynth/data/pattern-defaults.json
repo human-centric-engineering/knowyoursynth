@@ -498,7 +498,7 @@
     },
     {
       "sound": "deepmind-12d/bubbling-arp",
-      "pattern": "researched:duran-duran/hungry-like-the-wolf-sequence"
+      "pattern": "researched:duran-duran/hungry-like-the-wolf-chords"
     },
     {
       "sound": "deepmind-12d/cathedral-drone",
@@ -626,7 +626,7 @@
     },
     {
       "sound": "deepmind-12d/random-arp",
-      "pattern": "researched:duran-duran/rio-arpeggio"
+      "pattern": "researched:duran-duran/rio-arpeggio-chords"
     },
     {
       "sound": "deepmind-12d/rave-hoover",
@@ -1310,7 +1310,7 @@
     },
     {
       "sound": "jupiter-4/j4-rio-arp",
-      "pattern": "researched:duran-duran/rio-arpeggio"
+      "pattern": "researched:duran-duran/rio-arpeggio-chords"
     },
     {
       "sound": "jupiter-4/j4-roboto-riff",
@@ -3690,7 +3690,7 @@
     },
     {
       "sound": "sub-37/s37-chase-arp",
-      "pattern": "researched:giorgio-moroder/chase-bass"
+      "pattern": "researched:giorgio-moroder/chase-roots"
     },
     {
       "sound": "sub-37/s37-feedback-growl",
@@ -3730,7 +3730,7 @@
     },
     {
       "sound": "super-gemini/sg-berlin-school",
-      "pattern": "researched:tangerine-dream/stratosfear-sequence"
+      "pattern": "researched:tangerine-dream/phaedra-sequence"
     },
     {
       "sound": "super-gemini/sg-blade-brass",
@@ -3742,11 +3742,11 @@
     },
     {
       "sound": "super-gemini/sg-blue-monday-bass",
-      "pattern": "researched:new-order/blue-monday-bass"
+      "pattern": "researched:new-order/blue-monday-roots"
     },
     {
       "sound": "super-gemini/sg-blush-arp",
-      "pattern": "researched:vangelis/blade-runner-end-titles-sequence"
+      "pattern": "researched:vangelis/blade-runner-end-titles-chords-low"
     },
     {
       "sound": "super-gemini/sg-boogie-bass",
@@ -3814,7 +3814,7 @@
     },
     {
       "sound": "super-gemini/sg-equinoxe-seq",
-      "pattern": "researched:jean-michel-jarre/equinoxe-5-octave-bass"
+      "pattern": "researched:jean-michel-jarre/equinoxe-5-chords"
     },
     {
       "sound": "super-gemini/sg-feel-love-seq",
@@ -4246,7 +4246,7 @@
     },
     {
       "sound": "take-5/t5-equinoxe-seq",
-      "pattern": "researched:jean-michel-jarre/equinoxe-5-octave-bass"
+      "pattern": "researched:jean-michel-jarre/equinoxe-5-chords"
     },
     {
       "sound": "take-5/t5-escape-ny-bass",
@@ -4482,7 +4482,7 @@
     },
     {
       "sound": "take-5/t5-rio-arp",
-      "pattern": "researched:duran-duran/rio-arpeggio"
+      "pattern": "researched:duran-duran/rio-arpeggio-chords"
     },
     {
       "sound": "take-5/t5-roygbiv-pad",
@@ -4490,7 +4490,7 @@
     },
     {
       "sound": "take-5/t5-rule-world-arp",
-      "pattern": "researched:tears-for-fears/rule-the-world-shuffle"
+      "pattern": "researched:tears-for-fears/rule-the-world-chords"
     },
     {
       "sound": "take-5/t5-sandstorm-lead",
@@ -4514,7 +4514,7 @@
     },
     {
       "sound": "take-5/t5-silver-apples-osc",
-      "pattern": "researched:silver-apples/oscillations-melody"
+      "pattern": "researched:silver-apples/oscillations-notes-held"
     },
     {
       "sound": "take-5/t5-simmons-tom",
@@ -4850,7 +4850,7 @@
     },
     {
       "sound": "ub-xa-d/arp-sparkle",
-      "pattern": "researched:giorgio-moroder/chase-chords"
+      "pattern": "researched:giorgio-moroder/chase-chords-at-120"
     },
     {
       "sound": "ub-xa-d/broad-swell-pad",
@@ -4866,7 +4866,7 @@
     },
     {
       "sound": "ub-xa-d/dark-arp",
-      "pattern": "researched:kyle-dixon-michael-stein/stranger-things-arpeggio-chord"
+      "pattern": "researched:kyle-dixon-michael-stein/stranger-things-arpeggio-chord-at-120"
     },
     {
       "sound": "ub-xa-d/electric-piano",

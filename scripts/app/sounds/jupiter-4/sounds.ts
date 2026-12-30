@@ -37,7 +37,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The arpeggio turns a held chord into single notes. On the Jupiter-4 its speed comes from the trigger generator in the MODIFIER section.',
         set: {
           'kbd.arpMode': 'up',
-          'trig.rate': 7.5,
+          'trig.rate': 7.48,
         },
         notes: {
           'kbd.arpMode': 'the held notes play from the bottom up, again and again.',
@@ -1358,7 +1358,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'kbd.arpMode': 'random',
           'kbd.hold': true,
-          'trig.rate': 7,
+          'trig.rate': 6.62,
         },
         listen: 'an endless, wandering line from one chord.',
       },

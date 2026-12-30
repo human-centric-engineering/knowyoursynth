@@ -655,7 +655,7 @@
       "blurb": "Hold a chord and it runs up and down by itself.",
       "how": "FUNCTION at ARP plays the held keys one after another at TEMPO, up and down unless ←STEP or STEP→ chooses down or up. A plucked volume and filter envelope make each step a note of its own.",
       "phrase": {
-        "bpm": 117,
+        "bpm": 112,
         "loop": true,
         "steps": [
           [0, 48, 8],
@@ -695,10 +695,10 @@
         {
           "title": "Turn on the arpeggiator",
           "module": "mode",
-          "why": "FUNCTION at ARP plays the held chord a note at a time. TEMPO sets the speed, here about eight notes a second.\n- FUNCTION Arpeggiator\n- TEMPO 7.1 · 470 bpm\n- Listen for: the held chord running up and down in quick, plucked notes.",
+          "why": "FUNCTION at ARP plays the held chord a note at a time. TEMPO sets the speed, here about seven and a half notes a second.\n- FUNCTION Arpeggiator\n- TEMPO 7 · 448 bpm\n- Listen for: the held chord running up and down in quick, plucked notes.",
           "set": {
             "alloc.function": "arp",
-            "clock.tempo": 7.1
+            "clock.tempo": 7
           }
         }
       ],

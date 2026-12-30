@@ -640,11 +640,11 @@
         {
           "title": "The arpeggiator",
           "module": "mode",
-          "why": "ARP on, ARP MODE Up, OCTAVE 2. BPM 6.9 (138), SYNC 7.5 (sixteenths).\n- ARP lit\n- ARP OCTAVES 2\n- TEMPO (BPM) 6.9 · 138 BPM\n- ARP SYNC 7.5 · 1/16\n- Listen for: the chord running up two octaves.",
+          "why": "ARP on, ARP MODE Up, OCTAVE 2. BPM 6.91 (138), SYNC 7.5 (sixteenths).\n- ARP lit\n- ARP OCTAVES 2\n- TEMPO (BPM) 6.91 · 138 BPM\n- ARP SYNC 7.5 · 1/16\n- Listen for: the chord running up two octaves.",
           "set": {
             "arp.on": true,
             "arp.octaves": "2",
-            "arp.bpm": 6.9,
+            "arp.bpm": 6.91,
             "arp.sync": 7.5
           }
         },
@@ -9987,13 +9987,13 @@
         {
           "title": "The pulse",
           "module": "mode",
-          "why": "- ARP lit\n- ARP MODE Up\n- ARP OCTAVES 2\n- ARP SYNC 5 · 1/8: eighths.\n- TEMPO (BPM) 5.98 · 117 BPM: about 117 BPM.\n- ENV 1 DECAY 5 · 170 ms\n- ENV 1 SUSTAIN 3\n- ENV 1 RELEASE 3 · 34 ms\n- OSC 1 SUB LEVEL 4\n- Listen for: an insistent, rolling pulse.",
+          "why": "- ARP lit\n- ARP MODE Up\n- ARP OCTAVES 2\n- ARP SYNC 5 · 1/8: eighths.\n- TEMPO (BPM) 5.94 · 116 BPM: the riff’s tempo.\n- ENV 1 DECAY 5 · 170 ms\n- ENV 1 SUSTAIN 3\n- ENV 1 RELEASE 3 · 34 ms\n- OSC 1 SUB LEVEL 4\n- Listen for: an insistent, rolling pulse.",
           "set": {
             "arp.on": true,
             "arp.mode": "up",
             "arp.octaves": "2",
             "arp.sync": 5,
-            "arp.bpm": 5.98,
+            "arp.bpm": 5.94,
             "env1.decay": 5,
             "env1.sustain": 3,
             "env1.release": 3,

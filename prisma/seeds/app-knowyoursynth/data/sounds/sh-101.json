@@ -1008,10 +1008,10 @@
         {
           "title": "Start the arpeggio",
           "module": "mode",
-          "why": "Press U & D and hold a chord. The rate gives eight notes a second.\n- ARPEGGIO U & D\n- LFO/CLK RATE 7.7 · 8.08 Hz\n- Listen for: the chord running up and back down.",
+          "why": "Press U & D and hold a chord. The rate gives eight notes a second.\n- ARPEGGIO U & D\n- LFO/CLK RATE 7.68 · 7.99 Hz\n- Listen for: the chord running up and back down.",
           "set": {
             "arp.mode": "up_down",
-            "lfo.rate": 7.7
+            "lfo.rate": 7.68
           }
         },
         {

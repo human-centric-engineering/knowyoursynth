@@ -1157,10 +1157,10 @@
         {
           "title": "Arpeggiate",
           "module": "mode",
-          "why": "- ARP lit\n- ARP RATE / SYNC 5 · 95 BPM\n- Listen for: the held chord playing as a rising sequence.",
+          "why": "- ARP lit\n- ARP RATE / SYNC 5.64 · 110 BPM\n- Listen for: the held chord playing as a rising sequence.",
           "set": {
             "keys.arp": true,
-            "keys.arpRate": 5
+            "keys.arpRate": 5.64
           }
         },
         {
@@ -4655,10 +4655,10 @@
         {
           "title": "The curse",
           "module": "mode",
-          "why": "- ARP lit\n- ARP RATE / SYNC 5.42 · 105 BPM: about 104 BPM.\n- CUT OFF 5 · 632 Hz\n- RESONANCE 6\n- VCF FM 2 depth 1.5\n- RATE 1 · 0.11 Hz\n- ENV 2 DECAY 5 · 170 ms\n- ENV 2 SUSTAIN 4\n- ENV 2 RELEASE 3 · 34 ms\n- Listen for: a nagging, ominous loop.",
+          "why": "- ARP lit\n- ARP RATE / SYNC 5.4 · 104 BPM: the riff’s tempo.\n- CUT OFF 5 · 632 Hz\n- RESONANCE 6\n- VCF FM 2 depth 1.5\n- RATE 1 · 0.11 Hz\n- ENV 2 DECAY 5 · 170 ms\n- ENV 2 SUSTAIN 4\n- ENV 2 RELEASE 3 · 34 ms\n- Listen for: a nagging, ominous loop.",
           "set": {
             "keys.arp": true,
-            "keys.arpRate": 5.42,
+            "keys.arpRate": 5.4,
             "vcf.cutoff": 5,
             "vcf.res": 6,
             "vcf.fm2": 1.5,
@@ -7920,14 +7920,14 @@
         {
           "title": "Chatter",
           "module": "mode",
-          "why": "- VCO 1 sawtooth button off\n- VCO 1 pulse button lit\n- VCO 1 SHAPE 2 · 23%\n- VCO 1 LEVEL 7\n- ARP lit\n- ARP RATE / SYNC 9 · 238 BPM: about 240 BPM sixteenths.\n- ENV 2 SUSTAIN 10\n- CUT OFF 10 · 20 kHz\n- Listen for: a fast, beeping chatter. Envelope 2’s SUSTAIN stays at 10. Leave the filter’s CUTOFF fully open at 10.",
+          "why": "- VCO 1 sawtooth button off\n- VCO 1 pulse button lit\n- VCO 1 SHAPE 2 · 23%\n- VCO 1 LEVEL 7\n- ARP lit\n- ARP RATE / SYNC 9.03 · 240 BPM: eight notes to the beat.\n- ENV 2 SUSTAIN 10\n- CUT OFF 10 · 20 kHz\n- Listen for: a fast, beeping chatter. Envelope 2’s SUSTAIN stays at 10. Leave the filter’s CUTOFF fully open at 10.",
           "set": {
             "vco1.saw": false,
             "vco1.pulse": true,
             "vco1.shape": 2,
             "vco1.level": 7,
             "keys.arp": true,
-            "keys.arpRate": 9,
+            "keys.arpRate": 9.03,
             "env2.sustain": 10,
             "vcf.cutoff": 10
           }
@@ -9087,10 +9087,10 @@
         {
           "title": "Rapid hammers",
           "module": "mode",
-          "why": "- ARP lit\n- ARP RATE / SYNC 8.5 · 212 BPM: about 210 BPM sixteenths.\n- ENV 2 ATTACK 0 · 1 ms\n- ENV 2 DECAY 6.5 · 580 ms\n- ENV 2 SUSTAIN 0\n- ENV 2 RELEASE 6 · 390 ms\n- Listen for: a radiant, shimmering cascade.",
+          "why": "- ARP lit\n- ARP RATE / SYNC 8.24 · 200 BPM: eight strokes to the beat.\n- ENV 2 ATTACK 0 · 1 ms\n- ENV 2 DECAY 6.5 · 580 ms\n- ENV 2 SUSTAIN 0\n- ENV 2 RELEASE 6 · 390 ms\n- Listen for: a radiant, shimmering cascade.",
           "set": {
             "keys.arp": true,
-            "keys.arpRate": 8.5,
+            "keys.arpRate": 8.24,
             "env2.attack": 0,
             "env2.decay": 6.5,
             "env2.sustain": 0,
@@ -9730,10 +9730,10 @@
         {
           "title": "Broken chords",
           "module": "mode",
-          "why": "- ARP lit\n- ARP RATE / SYNC 3.82 · 72 BPM: sixteenths at about 72 BPM.\n- Listen for: each chord rippling upward, note by note.",
+          "why": "- ARP lit\n- ARP RATE / SYNC 3.8 · 72 BPM: sixteenths at the riff’s tempo.\n- Listen for: each chord rippling upward, note by note.",
           "set": {
             "keys.arp": true,
-            "keys.arpRate": 3.82
+            "keys.arpRate": 3.8
           }
         }
       ],

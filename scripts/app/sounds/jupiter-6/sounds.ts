@@ -605,7 +605,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'UP starts the arpeggio: hold a chord and its notes play one at a time from the bottom up.',
         set: {
           'arp.up': true,
-          'arp.rate': 5.5,
+          'arp.rate': 5.89,
           'arp.range': 2,
         },
         notes: {
@@ -6552,8 +6552,8 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['seq', 'minimalism', 'organ', 'arpeggio', '60s'],
     level: 2,
     blurb: 'A dazzling, fast organ arpeggio rippling up and down over held chords.',
-    how: 'Terry Riley’s minimalism dazzles with fast, repeating organ patterns. The arpeggiator, UP and DOWN together over two octaves in sixteenths, plays the held chords; an organ tone from added waveforms.',
-    bpm: 120,
+    how: 'Terry Riley’s minimalism dazzles with fast, repeating organ patterns. The arpeggiator, UP and DOWN together over two octaves, six notes to the beat, plays the held chords; an organ tone from added waveforms.',
+    bpm: 90,
     riff: [
       [0, 69, 7.95],
       [0, 72, 7.95],
@@ -6568,12 +6568,12 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Ripple',
         module: 'mode',
-        why: 'UP and DOWN together over two octaves in sixteenths.',
+        why: 'UP and DOWN together over two octaves, six notes to the beat.',
         set: {
           'arp.up': true,
           'arp.down': true,
           'arp.range': 2,
-          'arp.rate': 6.46,
+          'arp.rate': 6.83,
         },
         listen: 'a fast up-and-down ripple.',
       },

@@ -5860,8 +5860,8 @@
     },
     {
       "key": "researched:daft-punk/veridis-quo-bass-arp",
-      "name": "Veridis Quo: bass arpeggio",
-      "role": "arp",
+      "name": "Veridis Quo: the bass arpeggio’s chords",
+      "role": "chord_changes",
       "tempo": null,
       "inspiredBy": {
         "kind": "artist",
@@ -5871,8 +5871,8 @@
       "sources": [],
       "pattern": {
         "version": 1,
-        "bpm": 107,
-        "stepSize": "1/16",
+        "bpm": 120,
+        "stepSize": "1/8",
         "loop": true,
         "direction": "forward",
         "swing": 50,
@@ -5887,576 +5887,213 @@
                 "notes": [
                   {
                     "note": 50,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
+                    "gate": 8
+                  },
                   {
-                    "note": 50,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
+                    "note": 57,
+                    "gate": 8
+                  },
                   {
                     "note": 62,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 50,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 50,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 62,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 50,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 50,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 62,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 50,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 50,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 62,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 50,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 50,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 62,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 55,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 55,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 55,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 67,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 55,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 55,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 67,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 55,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 55,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 67,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 55,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 55,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 67,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 55,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 55,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 67,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 57,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 57,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 57,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 69,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 57,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 57,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 69,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 57,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 57,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 69,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 57,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 57,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 69,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 57,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 57,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 69,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 53,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 53,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 53,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
+                    "gate": 8
+                  },
                   {
                     "note": 65,
-                    "gate": 1.0
+                    "gate": 8
                   }
                 ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
               },
               {
                 "on": true,
                 "notes": [
                   {
-                    "note": 53,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
+                    "note": 55,
+                    "gate": 8
+                  },
                   {
-                    "note": 53,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 65,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 52,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 52,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 64,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 52,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 52,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 64,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 50,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 50,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
+                    "note": 58,
+                    "gate": 8
+                  },
                   {
                     "note": 62,
-                    "gate": 1.0
+                    "gate": 8
+                  },
+                  {
+                    "note": 67,
+                    "gate": 8
                   }
                 ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 57,
+                    "gate": 8
+                  },
+                  {
+                    "note": 60,
+                    "gate": 8
+                  },
+                  {
+                    "note": 64,
+                    "gate": 8
+                  },
+                  {
+                    "note": 69,
+                    "gate": 8
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 53,
+                    "gate": 4
+                  },
+                  {
+                    "note": 57,
+                    "gate": 4
+                  },
+                  {
+                    "note": 60,
+                    "gate": 4
+                  },
+                  {
+                    "note": 65,
+                    "gate": 4
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
               },
               {
                 "on": true,
                 "notes": [
                   {
                     "note": 50,
-                    "gate": 1.0
+                    "gate": 4
+                  },
+                  {
+                    "note": 57,
+                    "gate": 4
+                  },
+                  {
+                    "note": 62,
+                    "gate": 4
+                  },
+                  {
+                    "note": 65,
+                    "gate": 4
                   }
                 ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
               }
             ]
           }
@@ -6466,7 +6103,7 @@
       "sounds": ["ub-xa-d/stately-arp"],
       "research": {
         "work": "Daft Punk, “Veridis Quo”, Discovery, 2001",
-        "part": "Four bars of the bass arpeggio: D, G, A, then F, E and D, each root and its octave.",
+        "part": "Four bars of chords on the bass arpeggio’s roots, held for the sound’s own arpeggiator: D minor, G minor, A minor, then F and D minor.",
         "originalKey": null,
         "originalBpm": 107,
         "leads": [
@@ -6476,7 +6113,7 @@
             "checkedAt": "2026-11-01"
           }
         ],
-        "notes": "From the transcription’s “Bass Arp” track, bars 49–52, moved up an octave to suit the sound. The melody is not taken. _In the style of_: the notes come from fan transcriptions, which the method counts as starting points, not sources. Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
+        "notes": "The roots are from the transcription’s “Bass Arp” track, bars 49–52, moved up an octave to suit the sound; the passing E in the last bar is left out. The track plays each root and its octave, so the chords over them are written to the style. The sound runs its arpeggiator from what is held, so a played arpeggio would come out as repeated notes. Its arpeggiator is fixed at 120, so the pattern plays at that, not at the transcription’s 107. The melody is not taken. _In the style of_: the notes come from a fan transcription, which the method counts as a starting point, not a source. Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
         "listenedAt": null
       }
     },
@@ -10245,13 +9882,7 @@
         ],
         "chain": [0]
       },
-      "sounds": [
-        "b2600/jarre-octave-seq",
-        "ub-xa-d/pizzicato",
-        "take-5/t5-equinoxe-seq",
-        "super-gemini/sg-equinoxe-seq",
-        "polivoks/pv-equinoxe-seq"
-      ],
+      "sounds": ["b2600/jarre-octave-seq", "ub-xa-d/pizzicato", "polivoks/pv-equinoxe-seq"],
       "research": {
         "work": "Jean-Michel Jarre, “Équinoxe (Part 5)”, Équinoxe, 1978",
         "part": "Eight bars of the bass that hops between each root and its octave: G, F, C.",
@@ -10887,6 +10518,335 @@
           }
         ],
         "notes": "This copy is moved an octave down from researched:jean-michel-jarre/equinoxe-5-octave-bass, whose notes give the research. _In the style of_: the notes come from fan transcriptions, which the method counts as starting points, not sources. Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
+        "listenedAt": null
+      }
+    },
+    {
+      "key": "researched:jean-michel-jarre/equinoxe-5-chords",
+      "name": "Équinoxe 5: open fifths, held",
+      "role": "chord_changes",
+      "tempo": null,
+      "inspiredBy": {
+        "kind": "work",
+        "songId": "jean-michel-jarre-equinoxe"
+      },
+      "fidelity": "in_the_style_of",
+      "sources": [],
+      "pattern": {
+        "version": 1,
+        "bpm": 126,
+        "stepSize": "1/8",
+        "loop": true,
+        "direction": "forward",
+        "swing": 50,
+        "transpose": 0,
+        "root": 0,
+        "scale": "chromatic",
+        "parts": [
+          {
+            "steps": [
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 55,
+                    "gate": 12
+                  },
+                  {
+                    "note": 62,
+                    "gate": 12
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 53,
+                    "gate": 32
+                  },
+                  {
+                    "note": 60,
+                    "gate": 32
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 48,
+                    "gate": 20
+                  },
+                  {
+                    "note": 55,
+                    "gate": 20
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              }
+            ]
+          }
+        ],
+        "chain": [0]
+      },
+      "sounds": ["take-5/t5-equinoxe-seq", "super-gemini/sg-equinoxe-seq"],
+      "research": {
+        "work": "Jean-Michel Jarre, “Équinoxe (Part 5)”, Équinoxe, 1978",
+        "part": "The octave bass’s roots, G, F and C, each held with its fifth for as long as the bass stays on it. Eight bars.",
+        "originalKey": null,
+        "originalBpm": null,
+        "leads": [
+          {
+            "citation": "Jean-Michel Jarre — “Equinoxe 5”, fan transcription by Leonard on Songsterr (revision 61812, 2009-12-12)",
+            "url": "https://www.songsterr.com/a/wsa/jean-michel-jarre-equinoxe-5-tab-s46916",
+            "checkedAt": "2026-11-01"
+          }
+        ],
+        "notes": "The roots and their lengths are from the transcription’s bass track, bars 16–23, moved up an octave; the fifths are written to the style. The sounds run an arpeggiator over two octaves from what is held, so the played octave bass (researched:jean-michel-jarre/equinoxe-5-octave-bass) would come out broken up twice. The tempo is that pattern’s, 126. _In the style of_: the notes come from a fan transcription, which the method counts as a starting point, not a source. Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
         "listenedAt": null
       }
     },
@@ -11783,12 +11743,7 @@
         ],
         "chain": [0]
       },
-      "sounds": [
-        "e7/e7-berlin-sequence",
-        "kobol/kobol-sequencer",
-        "super-gemini/sg-berlin-school",
-        "syntrx-ii/syntrx-berlin"
-      ],
+      "sounds": ["e7/e7-berlin-sequence", "kobol/kobol-sequencer", "syntrx-ii/syntrx-berlin"],
       "research": {
         "work": "Tangerine Dream, “Stratosfear”, Stratosfear, 1976",
         "part": "The sequence on E that opens the piece: three bars leaping E–E–E across three octaves, then three with the middle note dropped to the bottom. Six bars.",
@@ -11801,7 +11756,7 @@
             "checkedAt": "2026-11-01"
           }
         ],
-        "notes": "From the transcription’s synth track, bars 13–18. The theme over it is its own pattern (researched:tangerine-dream/stratosfear-theme). None of these four Berlin-school sounds names a work; this is the one Tangerine Dream sequence the free web has in readable notes. _In the style of_: the notes come from fan transcriptions, which the method counts as starting points, not sources. Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
+        "notes": "From the transcription’s synth track, bars 13–18. The theme over it is its own pattern (researched:tangerine-dream/stratosfear-theme). None of these Berlin-school sounds names a work; this is the one Tangerine Dream sequence the free web has in readable notes. _In the style of_: the notes come from fan transcriptions, which the method counts as starting points, not sources. Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
         "listenedAt": null
       }
     },
@@ -12663,8 +12618,8 @@
     },
     {
       "key": "researched:tangerine-dream/love-on-a-real-train-pulse",
-      "name": "Love on a Real Train: octave pulse",
-      "role": "arp",
+      "name": "Love on a Real Train: chords over the pulse, held",
+      "role": "held",
       "tempo": null,
       "inspiredBy": {
         "kind": "artist",
@@ -12689,145 +12644,91 @@
                 "on": true,
                 "notes": [
                   {
-                    "note": 48,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
+                    "note": 57,
+                    "gate": 8
+                  },
                   {
                     "note": 60,
-                    "gate": 1.0
+                    "gate": 8
+                  },
+                  {
+                    "note": 64,
+                    "gate": 8
                   }
                 ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
               },
               {
                 "on": true,
                 "notes": [
                   {
-                    "note": 48,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 60,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 48,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 60,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 48,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 60,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
-                  {
-                    "note": 50,
-                    "gate": 1.0
-                  }
-                ]
-              },
-              {
-                "on": true,
-                "notes": [
+                    "note": 57,
+                    "gate": 8
+                  },
                   {
                     "note": 62,
-                    "gate": 1.0
+                    "gate": 8
+                  },
+                  {
+                    "note": 64,
+                    "gate": 8
                   }
                 ]
               },
               {
                 "on": true,
-                "notes": [
-                  {
-                    "note": 50,
-                    "gate": 1.0
-                  }
-                ]
+                "notes": []
               },
               {
                 "on": true,
-                "notes": [
-                  {
-                    "note": 62,
-                    "gate": 1.0
-                  }
-                ]
+                "notes": []
               },
               {
                 "on": true,
-                "notes": [
-                  {
-                    "note": 50,
-                    "gate": 1.0
-                  }
-                ]
+                "notes": []
               },
               {
                 "on": true,
-                "notes": [
-                  {
-                    "note": 62,
-                    "gate": 1.0
-                  }
-                ]
+                "notes": []
               },
               {
                 "on": true,
-                "notes": [
-                  {
-                    "note": 50,
-                    "gate": 1.0
-                  }
-                ]
+                "notes": []
               },
               {
                 "on": true,
-                "notes": [
-                  {
-                    "note": 62,
-                    "gate": 1.0
-                  }
-                ]
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
               }
             ]
           }
@@ -12837,7 +12738,7 @@
       "sounds": ["deepmind-12d/arp-pulse"],
       "research": {
         "work": "Tangerine Dream, “Love on a Real Train”, Risky Business soundtrack, 1984",
-        "part": "The two bars of octave pulse on C and D under the sequence.",
+        "part": "The pulse’s two bars, on C and then D, with the sequence’s A and E held over them for the sound’s own arpeggiator to play.",
         "originalKey": null,
         "originalBpm": 115,
         "leads": [
@@ -12847,7 +12748,7 @@
             "checkedAt": "2026-11-01"
           }
         ],
-        "notes": "The sequence the piece is built on is its own pattern (researched:tangerine-dream/love-on-a-real-train-sequence). From the transcription’s bass track, bars 9–10, moved up an octave; the transcription stops after them. _In the style of_: the notes come from fan transcriptions, which the method counts as starting points, not sources. Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
+        "notes": "The moving note is the root of the transcription’s bass track, bars 9–10, two octaves up; the transcription stops after them. The A and E are the notes the sequence keeps coming back to (researched:tangerine-dream/love-on-a-real-train-sequence). The sound runs its arpeggiator from what is held, so a played pulse would come out as repeated notes. _In the style of_: the notes come from a fan transcription, which the method counts as a starting point, not a source. Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
         "listenedAt": null
       }
     },
@@ -15540,7 +15441,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["deepmind-12d/berlin-sequence", "take-5/t5-phaedra-seq"],
+      "sounds": [
+        "deepmind-12d/berlin-sequence",
+        "take-5/t5-phaedra-seq",
+        "super-gemini/sg-berlin-school"
+      ],
       "research": {
         "work": "Tangerine Dream, “Phaedra”, Phaedra, 1974",
         "part": "Four bars of held chords for the arpeggiator to run up and down: Am for three bars, G for one.",
