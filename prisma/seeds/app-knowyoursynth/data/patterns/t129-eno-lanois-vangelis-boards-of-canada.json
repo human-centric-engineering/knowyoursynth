@@ -1096,7 +1096,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["deckards-dream/dd-dream-brass"],
+      "sounds": ["deckards-dream/dd-dream-brass", "super-gemini/sg-blush-arp"],
       "research": {
         "work": "Vangelis, “End Titles”, Blade Runner, 1982 (released 1994)",
         "part": "The held chords under the first eight bars of the theme: C minor for four bars, B♭ for two, D minor over A for two: the same part an octave down.",
@@ -2683,7 +2683,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["super-gemini/sg-blush-arp", "donner-b1/b1-vangelis-triplets"],
+      "sounds": ["donner-b1/b1-vangelis-triplets"],
       "research": {
         "work": "Vangelis, “End Titles”, Blade Runner, 1982 (released 1994)",
         "part": "The sixteenth-note sequence under the first eight bars of the theme: C, C, D, E♭ for four bars, then on G for two and D for two.",

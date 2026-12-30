@@ -4039,12 +4039,7 @@
         ],
         "chain": [0]
       },
-      "sounds": [
-        "take-5/t5-rio-arp",
-        "jupiter-4/j4-rio-arp",
-        "deepmind-12d/random-arp",
-        "neutron/bubbling-arp-pluck"
-      ],
+      "sounds": ["neutron/bubbling-arp-pluck"],
       "research": {
         "work": "Duran Duran, “Rio”, Rio, 1982",
         "part": "Four bars of the Jupiter-4’s random arpeggio in sixteenths, scattered over B, E and F♯ across three octaves.",
@@ -4058,6 +4053,233 @@
           }
         ],
         "notes": "From the transcription’s “Random Arpeggiated Synth” Jupiter-4 track, bars 9–12, as written. The record’s arpeggio is random, so any four bars are one draw of it. _In the style of_: the notes come from a fan transcription, which the method counts as a starting point, not a source. Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
+        "listenedAt": null
+      }
+    },
+    {
+      "key": "researched:duran-duran/rio-arpeggio-chords",
+      "name": "Rio: the random arpeggio’s notes, held",
+      "role": "chord_changes",
+      "tempo": null,
+      "inspiredBy": {
+        "kind": "work",
+        "songId": "duran-duran-rio",
+        "part": 0
+      },
+      "fidelity": "in_the_style_of",
+      "sources": [],
+      "pattern": {
+        "version": 1,
+        "bpm": 140,
+        "stepSize": "1/8",
+        "loop": true,
+        "direction": "forward",
+        "swing": 50,
+        "transpose": 0,
+        "root": 0,
+        "scale": "chromatic",
+        "parts": [
+          {
+            "steps": [
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 54,
+                    "gate": 8
+                  },
+                  {
+                    "note": 59,
+                    "gate": 8
+                  },
+                  {
+                    "note": 64,
+                    "gate": 8
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 52,
+                    "gate": 8
+                  },
+                  {
+                    "note": 59,
+                    "gate": 8
+                  },
+                  {
+                    "note": 66,
+                    "gate": 8
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 59,
+                    "gate": 8
+                  },
+                  {
+                    "note": 64,
+                    "gate": 8
+                  },
+                  {
+                    "note": 66,
+                    "gate": 8
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 52,
+                    "gate": 8
+                  },
+                  {
+                    "note": 54,
+                    "gate": 8
+                  },
+                  {
+                    "note": 59,
+                    "gate": 8
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              }
+            ]
+          }
+        ],
+        "chain": [0]
+      },
+      "sounds": ["take-5/t5-rio-arp", "jupiter-4/j4-rio-arp", "deepmind-12d/random-arp"],
+      "research": {
+        "work": "Duran Duran, “Rio”, Rio, 1982",
+        "part": "Four bars of the arpeggio’s three notes, B, E and F♯, held as a chord and spread differently in each bar.",
+        "originalKey": null,
+        "originalBpm": 140,
+        "leads": [
+          {
+            "citation": "Duran Duran — “Rio”, fan transcription by Giuliano Pellizzari on Songsterr (revision 8749271, 2026-08-28)",
+            "url": "https://www.songsterr.com/a/wsa/duran-duran-rio-tab-s30563",
+            "checkedAt": "2026-11-02"
+          }
+        ],
+        "notes": "The notes are those of the transcription’s “Random Arpeggiated Synth” Jupiter-4 track, bars 9–12, which scatters them over three octaves; the way each bar spreads them is written to the style. The sounds run their own arpeggiators from what is held, so the played line (researched:duran-duran/rio-arpeggio) would come out as repeated notes. _In the style of_: the notes come from a fan transcription, which the method counts as a starting point, not a source. Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
         "listenedAt": null
       }
     },
@@ -4805,7 +5027,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["deepmind-12d/bubbling-arp", "neutron/bubbling-arp-pluck"],
+      "sounds": ["neutron/bubbling-arp-pluck"],
       "research": {
         "work": "Duran Duran, “Hungry Like the Wolf”, Rio, 1982",
         "part": "The two-bar sequence in sixteenths, leaping between E, G♯ and B over three octaves.",
@@ -4819,6 +5041,143 @@
           }
         ],
         "notes": "From the transcription’s “Sequenced Synth” Jupiter-8 track, bars 2–3, as written. _In the style of_: the notes come from a fan transcription, which the method counts as a starting point, not a source. Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
+        "listenedAt": null
+      }
+    },
+    {
+      "key": "researched:duran-duran/hungry-like-the-wolf-chords",
+      "name": "Hungry Like the Wolf: the sequence’s chord, held",
+      "role": "held",
+      "tempo": null,
+      "inspiredBy": {
+        "kind": "work",
+        "songId": "duran-duran-hungry-like-the-wolf",
+        "part": 0
+      },
+      "fidelity": "in_the_style_of",
+      "sources": [],
+      "pattern": {
+        "version": 1,
+        "bpm": 129,
+        "stepSize": "1/8",
+        "loop": true,
+        "direction": "forward",
+        "swing": 50,
+        "transpose": 0,
+        "root": 0,
+        "scale": "chromatic",
+        "parts": [
+          {
+            "steps": [
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 64,
+                    "gate": 8
+                  },
+                  {
+                    "note": 68,
+                    "gate": 8
+                  },
+                  {
+                    "note": 71,
+                    "gate": 8
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": [
+                  {
+                    "note": 59,
+                    "gate": 8
+                  },
+                  {
+                    "note": 64,
+                    "gate": 8
+                  },
+                  {
+                    "note": 68,
+                    "gate": 8
+                  }
+                ]
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              },
+              {
+                "on": true,
+                "notes": []
+              }
+            ]
+          }
+        ],
+        "chain": [0]
+      },
+      "sounds": ["deepmind-12d/bubbling-arp"],
+      "research": {
+        "work": "Duran Duran, “Hungry Like the Wolf”, Rio, 1982",
+        "part": "The sequence’s three notes, E, G♯ and B, held as a chord: a bar with E at the bottom, then a bar with B.",
+        "originalKey": null,
+        "originalBpm": 129,
+        "leads": [
+          {
+            "citation": "Duran Duran — “Hungry Like The Wolf”, fan transcription by d on Songsterr (revision 8870727, 2026-09-03)",
+            "url": "https://www.songsterr.com/a/wsa/duran-duran-hungry-like-the-wolf-tab-s6313",
+            "checkedAt": "2026-11-02"
+          }
+        ],
+        "notes": "The notes are those of the transcription’s “Sequenced Synth” Jupiter-8 track, bars 2–3, which leaps between them over three octaves; the two voicings are written to the style. The sound runs its arpeggiator from what is held, so the played sequence (researched:duran-duran/hungry-like-the-wolf-sequence) would come out as repeated notes. _In the style of_: the notes come from a fan transcription, which the method counts as a starting point, not a source. Not checked by ear: the owner’s listen is the by-ear step (ruling, 2026-11-01).",
         "listenedAt": null
       }
     },
@@ -12897,7 +13256,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["super-gemini/sg-rule-the-world", "take-5/t5-rule-world-arp"],
+      "sounds": ["super-gemini/sg-rule-the-world"],
       "research": {
         "work": "Tears for Fears, “Everybody Wants to Rule the World”, Songs from the Big Chair, 1985",
         "part": "Two bars of the intro’s shuffle in triplet eighths: F♯ alternating with A and B.",
@@ -13204,7 +13563,12 @@
         ],
         "chain": [0]
       },
-      "sounds": ["ub-xa-d/lush-pad", "deepmind-12d/poly-pluck", "jupiter-8/jp8-cold-new-wave-pad"],
+      "sounds": [
+        "ub-xa-d/lush-pad",
+        "deepmind-12d/poly-pluck",
+        "jupiter-8/jp8-cold-new-wave-pad",
+        "take-5/t5-rule-world-arp"
+      ],
       "research": {
         "work": "Tears for Fears, “Everybody Wants to Rule the World”, Songs from the Big Chair, 1985",
         "part": "Four bars of held chorus chords, a bar each: E minor over B, F♯ minor over C♯, G over D, F♯ minor over C♯.",

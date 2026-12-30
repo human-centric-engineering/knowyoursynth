@@ -740,12 +740,13 @@
         {
           "title": "Start the arpeggiator",
           "module": "mode",
-          "why": "Held chords play one note at a time.\n- ARP ON lit: the arpeggiator runs.\n- CLK DIV 1/8: a step every eighth note.\n- ARP RANGE 2: over two octaves.\n- ARP MODE U&D: up and back down.\n- Listen for: the chord turning into a running pattern.",
+          "why": "Held chords play one note at a time.\n- ARP ON lit: the arpeggiator runs.\n- CLK DIV 1/8: a step every eighth note.\n- ARP RANGE 2: over two octaves.\n- ARP MODE U&D: up and back down.\n- TEMPO 112 · 112 BPM\n- Listen for: the chord turning into a running pattern.",
           "set": {
             "arp.on": true,
             "arp.div": "1/8",
             "arp.range": "2",
-            "arp.mode": "updown"
+            "arp.mode": "updown",
+            "arp.tempo": 112
           }
         },
         {
@@ -6102,7 +6103,7 @@
       "blurb": "A bubbling, galloping sixteenth-note arpeggio with a resonant filter.",
       "how": "The arpeggiator runs held chords in sixteenths. A resonant filter, closed and popped by a short envelope, gives each step its bubble, and the delay rolls the pattern along.",
       "phrase": {
-        "bpm": 120,
+        "bpm": 126,
         "loop": true,
         "steps": [
           [0, 45, 7.8, 0.8],
@@ -6117,13 +6118,13 @@
         {
           "title": "Run the arpeggiator",
           "module": "mode",
-          "why": "- ARP ON lit\n- CLK DIV 1/16: sixteenth notes\n- ARP RANGE 2: two octaves\n- ARP MODE UP: climbing\n- TEMPO 120 · 120 BPM: the song’s tempo\n- Listen for: a running, climbing pattern.",
+          "why": "- ARP ON lit\n- CLK DIV 1/16: sixteenth notes\n- ARP RANGE 2: two octaves\n- ARP MODE UP: climbing\n- TEMPO 126 · 126 BPM: the song’s tempo\n- Listen for: a running, climbing pattern.",
           "set": {
             "arp.on": true,
             "arp.div": "1/16",
             "arp.range": "2",
             "arp.mode": "up",
-            "arp.tempo": 120
+            "arp.tempo": 126
           }
         },
         {
@@ -6178,7 +6179,7 @@
       "blurb": "A hypnotic, driving sequence whose filter slowly opens and closes.",
       "how": "The arpeggiator plays a low chord in sixteenths. LFO 1, very slow, sweeps the filter across the whole pattern, which is what makes Berlin School sequences feel like they are travelling.",
       "phrase": {
-        "bpm": 124,
+        "bpm": 120,
         "loop": true,
         "steps": [
           [0, 40, 15.8, 0.8],
@@ -6269,12 +6270,13 @@
         {
           "title": "The arpeggio",
           "module": "mode",
-          "why": "- ARP ON lit\n- CLK DIV 1/8: eighth notes\n- ARP RANGE 2\n- ARP MODE UP\n- Listen for: an endless, climbing tick.",
+          "why": "- ARP ON lit\n- CLK DIV 1/8: eighth notes\n- ARP RANGE 2\n- ARP MODE UP\n- TEMPO 84 · 84 BPM\n- Listen for: an endless, climbing tick.",
           "set": {
             "arp.on": true,
             "arp.div": "1/8",
             "arp.range": "2",
-            "arp.mode": "up"
+            "arp.mode": "up",
+            "arp.tempo": 84
           }
         },
         {
@@ -6712,12 +6714,13 @@
         {
           "title": "Octaves from one note",
           "module": "mode",
-          "why": "- ARP ON lit\n- CLK DIV 1/16\n- ARP RANGE 2: each note and its octave\n- ARP MODE UP\n- Listen for: one note chugging between two octaves.",
+          "why": "- ARP ON lit\n- CLK DIV 1/16\n- ARP RANGE 2: each note and its octave\n- ARP MODE UP\n- TEMPO 130 · 130 BPM\n- Listen for: one note chugging between two octaves.",
           "set": {
             "arp.on": true,
             "arp.div": "1/16",
             "arp.range": "2",
-            "arp.mode": "up"
+            "arp.mode": "up",
+            "arp.tempo": 130
           }
         },
         {
@@ -7050,7 +7053,7 @@
       "blurb": "A pumping, octave-bouncing disco bass sequence with echoes.",
       "how": "The arpeggiator in sixteenths over two octaves, and the delay set to a sixteenth as well, so each step is doubled into the famous gallop.",
       "phrase": {
-        "bpm": 124,
+        "bpm": 128,
         "loop": true,
         "steps": [
           [0, 36, 7.8, 0.8],
@@ -7063,12 +7066,13 @@
         {
           "title": "Arpeggiate",
           "module": "mode",
-          "why": "- ARP ON lit\n- CLK DIV 1/16\n- ARP RANGE 2\n- ARP MODE UP\n- Listen for: a bouncing sequence.",
+          "why": "- ARP ON lit\n- CLK DIV 1/16\n- ARP RANGE 2\n- ARP MODE UP\n- TEMPO 128 · 128 BPM\n- Listen for: a bouncing sequence.",
           "set": {
             "arp.on": true,
             "arp.div": "1/16",
             "arp.range": "2",
-            "arp.mode": "up"
+            "arp.mode": "up",
+            "arp.tempo": 128
           }
         },
         {
@@ -7090,10 +7094,10 @@
         {
           "title": "The gallop",
           "module": "fx",
-          "why": "- UPPER DELAY SEND 4 · 40 %\n- DELAY TIME 8 · 250 ms: a sixteenth-ish delay\n- DELAY FEEDBACK 2 · 20 %: one repeat\n- Listen for: the gallop: every step answered.",
+          "why": "- UPPER DELAY SEND 4 · 40 %\n- DELAY TIME 6.9 · 120 ms: a sixteenth, so each echo lands on the next step\n- DELAY FEEDBACK 2 · 20 %: one repeat\n- Listen for: the gallop: every step answered.",
           "set": {
             "up.send": 4,
-            "dly.time": 8,
+            "dly.time": 6.9,
             "dly.feedback": 2
           }
         }
@@ -7104,7 +7108,7 @@
       "tweaks": [
         {
           "id": "dly.time",
-          "try": "Raise to 8.7",
+          "try": "Raise to 8.5",
           "hear": "A dotted, swinging gallop."
         },
         {
@@ -8373,11 +8377,12 @@
         {
           "title": "Relentless",
           "module": "mode",
-          "why": "- ARP ON lit\n- CLK DIV 1/16\n- ARP RANGE 1: one octave: a pounding repeat\n- Listen for: a pounding pulse.",
+          "why": "- ARP ON lit\n- CLK DIV 1/16\n- ARP RANGE 1: one octave: a pounding repeat\n- TEMPO 110 · 110 BPM\n- Listen for: a pounding pulse.",
           "set": {
             "arp.on": true,
             "arp.div": "1/16",
-            "arp.range": "1"
+            "arp.range": "1",
+            "arp.tempo": 110
           }
         },
         {
@@ -9850,7 +9855,7 @@
       "blurb": "A pulsing, driving arpeggio under a dark city.",
       "how": "The arpeggiator in sixteenths through a dark, resonant pluck, with a long delay: driving and ominous.",
       "phrase": {
-        "bpm": 90,
+        "bpm": 110,
         "loop": true,
         "steps": [
           [0, 45, 7.8, 0.8],
@@ -9865,12 +9870,13 @@
         {
           "title": "Drive",
           "module": "mode",
-          "why": "- ARP ON lit\n- CLK DIV 1/16\n- ARP RANGE 1\n- ARP MODE UP\n- Listen for: a driving arpeggio.",
+          "why": "- ARP ON lit\n- CLK DIV 1/16\n- ARP RANGE 1\n- ARP MODE UP\n- TEMPO 110 · 110 BPM\n- Listen for: a driving arpeggio.",
           "set": {
             "arp.on": true,
             "arp.div": "1/16",
             "arp.range": "1",
-            "arp.mode": "up"
+            "arp.mode": "up",
+            "arp.tempo": 110
           }
         },
         {
@@ -13773,12 +13779,13 @@
         {
           "title": "Arpeggiate",
           "module": "mode",
-          "why": "- ARP ON lit\n- CLK DIV 1/16\n- ARP RANGE 2\n- ARP MODE UP\n- Listen for: a repeating pattern.",
+          "why": "- ARP ON lit\n- CLK DIV 1/16\n- ARP RANGE 2\n- ARP MODE UP\n- TEMPO 128 · 128 BPM\n- Listen for: a repeating pattern.",
           "set": {
             "arp.on": true,
             "arp.div": "1/16",
             "arp.range": "2",
-            "arp.mode": "up"
+            "arp.mode": "up",
+            "arp.tempo": 128
           }
         },
         {
@@ -13796,11 +13803,11 @@
         {
           "title": "Random",
           "module": "mod",
-          "why": "LFO 2 trigger ON, WAVEFORM sample and hold, VCF 60 %.\n- LFO 2 trigger ON\n- LFO 2 WAVEFORM sh\n- LFO 2 RATE 7.3 · 6.75 Hz: about once a step\n- LFO 2 VCF 6 · 60 %\n- UPPER DELAY SEND 3 · 30 %\n- DELAY TIME 8.6 · 380 ms\n- Listen for: every step a different colour.",
+          "why": "LFO 2 trigger ON, WAVEFORM sample and hold, VCF 60 %.\n- LFO 2 trigger ON\n- LFO 2 WAVEFORM sh\n- LFO 2 RATE 7.6 · 8.43 Hz: about once a step\n- LFO 2 VCF 6 · 60 %\n- UPPER DELAY SEND 3 · 30 %\n- DELAY TIME 8.6 · 380 ms\n- Listen for: every step a different colour.",
           "set": {
             "lfo2.trig": "on",
             "lfo2.wave": "sh",
-            "lfo2.rate": 7.3,
+            "lfo2.rate": 7.6,
             "lfo2.vcf": 6,
             "up.send": 3,
             "dly.time": 8.6

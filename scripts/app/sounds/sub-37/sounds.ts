@@ -779,7 +779,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb:
       'The arpeggiator turning one held bass note into a driving octave pattern in sixteenths, plucked by the filter.',
     how: 'ARP ON plays the held keys one at a time at RATE, a sixteenth each; RANGE +1 runs them up through a second octave, so a single held note becomes the disco octave bass. The short filter envelope makes each note pluck, and the sub oscillator gives the low ones weight.',
-    bpm: 130,
+    bpm: 125,
     riff: [
       [0, 33, 7.9],
       [8, 31, 7.9],
@@ -792,7 +792,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'arp.on': true,
           'arp.range': '+1',
-          'arp.rate': 5.25,
+          'arp.rate': 5.04,
         },
         notes: {
           'arp.on': 'the held keys play in turn',

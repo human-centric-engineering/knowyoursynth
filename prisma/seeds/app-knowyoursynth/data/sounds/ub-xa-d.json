@@ -449,7 +449,7 @@
       "blurb": "A held chord turned into a steady, plucked arpeggio that slowly brightens and darkens.",
       "how": "The arpeggiator turns a held chord into a stream of single notes. Each note is short, and the filter envelope gives it a pluck. The modulation LFO, very slow, sweeps the filter through DEPTH 1 so the pattern keeps changing colour.",
       "phrase": {
-        "bpm": 100,
+        "bpm": 120,
         "loop": true,
         "steps": [
           [0, 48, 3.9],
@@ -4174,7 +4174,7 @@
       "artist": "Daft Punk",
       "tags": ["seq", "electronic", "00s"],
       "level": 2,
-      "blurb": "Held minor chords turned into an even, organ-like arpeggio whose notes ring on into a soft bed under the pattern.",
+      "blurb": "Held chords turned into an even, organ-like arpeggio whose notes ring on into a soft bed under the pattern.",
       "how": "The arpeggiator plays each held chord one note at a time, upwards. A sawtooth with a second sawtooth an octave above gives the clear, slightly reedy tone of a small organ or harpsichord, and a gentle filter pluck marks each note. The loudness release is long, so every note keeps ringing under the next ones and the chord builds up behind the pattern like a slow pad. A very slow modulation LFO moves the filter so the pattern brightens and darkens over several bars.",
       "phrase": {
         "bpm": 120,
@@ -4202,7 +4202,7 @@
         {
           "title": "Arpeggiator on",
           "module": "mode",
-          "why": "The arpeggiator plays each held chord one note at a time, upwards. You hold minor chords and it turns them into an even, running pattern like Daft Punk’s “Veridis Quo”.\n- Arpeggiator on lit: hold a chord and the notes play upwards over one octave at 120 BPM, then repeat. Switch it off and you hear the chord as a sustained pad.\n- Listen for: hold a minor chord and hear the notes cycle evenly. For now each note is a plain, bright saw at full level, so the pattern sounds harsh. The next steps give it its tone and ring.",
+          "why": "The arpeggiator plays each held chord one note at a time, upwards. You hold the chords and it turns them into an even, running pattern like Daft Punk’s “Veridis Quo”.\n- Arpeggiator on lit: hold a chord and the notes play upwards over one octave at 120 BPM, then repeat. Switch it off and you hear the chord as a sustained pad.\n- Listen for: hold a minor chord and hear the notes cycle evenly. For now each note is a plain, bright saw at full level, so the pattern sounds harsh. The next steps give it its tone and ring.",
           "set": {
             "arp.on": true
           }

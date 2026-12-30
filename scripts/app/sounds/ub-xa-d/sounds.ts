@@ -627,7 +627,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 1,
     blurb: 'A held chord turned into a steady, plucked arpeggio that slowly brightens and darkens.',
     how: 'The arpeggiator turns a held chord into a stream of single notes. Each note is short, and the filter envelope gives it a pluck. The modulation LFO, very slow, sweeps the filter through DEPTH 1 so the pattern keeps changing colour.',
-    bpm: 100,
+    bpm: 120,
     riff: [
       [0, 48, 3.9],
       [0, 52, 3.9],
@@ -5568,7 +5568,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['seq', 'electronic', '00s'],
     level: 2,
     blurb:
-      'Held minor chords turned into an even, organ-like arpeggio whose notes ring on into a soft bed under the pattern.',
+      'Held chords turned into an even, organ-like arpeggio whose notes ring on into a soft bed under the pattern.',
     how: 'The arpeggiator plays each held chord one note at a time, upwards. A sawtooth with a second sawtooth an octave above gives the clear, slightly reedy tone of a small organ or harpsichord, and a gentle filter pluck marks each note. The loudness release is long, so every note keeps ringing under the next ones and the chord builds up behind the pattern like a slow pad. A very slow modulation LFO moves the filter so the pattern brightens and darkens over several bars.',
     bpm: 120,
     riff: [
@@ -5593,7 +5593,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Arpeggiator on',
         module: 'mode',
-        why: 'The arpeggiator plays each held chord one note at a time, upwards. You hold minor chords and it turns them into an even, running pattern like Daft Punk’s “Veridis Quo”.',
+        why: 'The arpeggiator plays each held chord one note at a time, upwards. You hold the chords and it turns them into an even, running pattern like Daft Punk’s “Veridis Quo”.',
         set: {
           'arp.on': true,
         },

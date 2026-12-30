@@ -1358,7 +1358,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'kbd.arpMode': 'random',
           'kbd.hold': true,
-          'trig.rate': 7,
+          'trig.rate': 6.62,
         },
         listen: 'an endless, wandering line from one chord.',
       },

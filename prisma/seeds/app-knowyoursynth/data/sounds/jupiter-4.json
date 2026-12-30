@@ -1201,11 +1201,11 @@
         {
           "title": "Random order, held",
           "module": "mode",
-          "why": "RANDOM picks the next held note at random each step, and HOLD keeps the pattern running after you let go.\n- Arpeggio random\n- HOLD lit\n- Trigger rate 7 · 7.73 Hz · 116 BPM\n- Listen for: an endless, wandering line from one chord.",
+          "why": "RANDOM picks the next held note at random each step, and HOLD keeps the pattern running after you let go.\n- Arpeggio random\n- HOLD lit\n- Trigger rate 6.62 · 6.66 Hz · 100 BPM\n- Listen for: an endless, wandering line from one chord.",
           "set": {
             "kbd.arpMode": "random",
             "kbd.hold": true,
-            "trig.rate": 7
+            "trig.rate": 6.62
           }
         },
         {

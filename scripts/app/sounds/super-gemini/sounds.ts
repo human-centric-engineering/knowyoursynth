@@ -894,6 +894,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.div': '1/8',
           'arp.range': '2',
           'arp.mode': 'updown',
+          'arp.tempo': 112,
         },
         notes: {
           'arp.on': 'the arpeggiator runs.',
@@ -6408,7 +6409,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 2,
     blurb: 'A bubbling, galloping sixteenth-note arpeggio with a resonant filter.',
     how: 'The arpeggiator runs held chords in sixteenths. A resonant filter, closed and popped by a short envelope, gives each step its bubble, and the delay rolls the pattern along.',
-    bpm: 120,
+    bpm: 126,
     riff: [
       [0, 45, 7.8, 0.8],
       [0, 52, 7.8, 0.8],
@@ -6427,7 +6428,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.div': '1/16',
           'arp.range': '2',
           'arp.mode': 'up',
-          'arp.tempo': 120,
+          'arp.tempo': 126,
         },
         notes: {
           'arp.div': 'sixteenth notes',
@@ -6497,7 +6498,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 2,
     blurb: 'A hypnotic, driving sequence whose filter slowly opens and closes.',
     how: 'The arpeggiator plays a low chord in sixteenths. LFO 1, very slow, sweeps the filter across the whole pattern, which is what makes Berlin School sequences feel like they are travelling.',
-    bpm: 124,
+    bpm: 120,
     riff: [
       [0, 40, 15.8, 0.8],
       [0, 47, 15.8, 0.8],
@@ -6595,6 +6596,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.div': '1/8',
           'arp.range': '2',
           'arp.mode': 'up',
+          'arp.tempo': 84,
         },
         notes: {
           'arp.div': 'eighth notes',
@@ -7065,6 +7067,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.div': '1/16',
           'arp.range': '2',
           'arp.mode': 'up',
+          'arp.tempo': 130,
         },
         notes: {
           'arp.range': 'each note and its octave',
@@ -7419,7 +7422,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 2,
     blurb: 'A pumping, octave-bouncing disco bass sequence with echoes.',
     how: 'The arpeggiator in sixteenths over two octaves, and the delay set to a sixteenth as well, so each step is doubled into the famous gallop.',
-    bpm: 124,
+    bpm: 128,
     riff: [
       [0, 36, 7.8, 0.8],
       [0, 43, 7.8, 0.8],
@@ -7436,6 +7439,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.div': '1/16',
           'arp.range': '2',
           'arp.mode': 'up',
+          'arp.tempo': 128,
         },
         listen: 'a bouncing sequence.',
       },
@@ -7462,11 +7466,11 @@ export const SOUNDS: SoundSpec[] = [
         why: '',
         set: {
           'up.send': 4,
-          'dly.time': 8,
+          'dly.time': 6.9,
           'dly.feedback': 2,
         },
         notes: {
-          'dly.time': 'a sixteenth-ish delay',
+          'dly.time': 'a sixteenth, so each echo lands on the next step',
           'dly.feedback': 'one repeat',
         },
         listen: 'the gallop: every step answered.',
@@ -7478,7 +7482,7 @@ export const SOUNDS: SoundSpec[] = [
     tweaks: [
       {
         id: 'dly.time',
-        try: 'Raise to 8.7',
+        try: 'Raise to 8.5',
         hear: 'A dotted, swinging gallop.',
       },
       {
@@ -8791,6 +8795,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.on': true,
           'arp.div': '1/16',
           'arp.range': '1',
+          'arp.tempo': 110,
         },
         notes: {
           'arp.range': 'one octave: a pounding repeat',
@@ -10289,7 +10294,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 2,
     blurb: 'A pulsing, driving arpeggio under a dark city.',
     how: 'The arpeggiator in sixteenths through a dark, resonant pluck, with a long delay: driving and ominous.',
-    bpm: 90,
+    bpm: 110,
     riff: [
       [0, 45, 7.8, 0.8],
       [0, 52, 7.8, 0.8],
@@ -10308,6 +10313,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.div': '1/16',
           'arp.range': '1',
           'arp.mode': 'up',
+          'arp.tempo': 110,
         },
         listen: 'a driving arpeggio.',
       },
@@ -14357,6 +14363,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.div': '1/16',
           'arp.range': '2',
           'arp.mode': 'up',
+          'arp.tempo': 128,
         },
         listen: 'a repeating pattern.',
       },
@@ -14380,7 +14387,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lfo2.trig': 'on',
           'lfo2.wave': 'sh',
-          'lfo2.rate': 7.3,
+          'lfo2.rate': 7.6,
           'lfo2.vcf': 6,
           'up.send': 3,
           'dly.time': 8.6,

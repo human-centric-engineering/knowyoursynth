@@ -627,7 +627,7 @@
       "blurb": "The arpeggiator turning one held bass note into a driving octave pattern in sixteenths, plucked by the filter.",
       "how": "ARP ON plays the held keys one at a time at RATE, a sixteenth each; RANGE +1 runs them up through a second octave, so a single held note becomes the disco octave bass. The short filter envelope makes each note pluck, and the sub oscillator gives the low ones weight.",
       "phrase": {
-        "bpm": 130,
+        "bpm": 125,
         "loop": true,
         "steps": [
           [0, 33, 7.9],
@@ -638,11 +638,11 @@
         {
           "title": "Run the arpeggiator",
           "module": "mode",
-          "why": "Switch the arpeggiator on, two octaves wide, at the song’s tempo.\n- ARP ON lit: the held keys play in turn\n- ARP RANGE +1: up through a second octave\n- ARP RATE 5.25 · 130 BPM: a sixteenth each\n- Listen for: a running octave pattern from one held key.",
+          "why": "Switch the arpeggiator on, two octaves wide, at the song’s tempo.\n- ARP ON lit: the held keys play in turn\n- ARP RANGE +1: up through a second octave\n- ARP RATE 5.04 · 125 BPM: a sixteenth each\n- Listen for: a running octave pattern from one held key.",
           "set": {
             "arp.on": true,
             "arp.range": "+1",
-            "arp.rate": 5.25
+            "arp.rate": 5.04
           }
         },
         {
