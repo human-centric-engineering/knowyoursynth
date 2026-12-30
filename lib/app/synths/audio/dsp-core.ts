@@ -820,6 +820,8 @@ const LN2_12 = Math.LN2 / 12;
  * when what is left is 6 millionths of the move, and it lands.
  */
 const settingMoveLen = (sr: number): number => Math.ceil(0.048 * sr);
+/** The least time from the hit before, in seconds, for one the voice plays itself to be a note (`ownHit`). */
+const HIT_GAP_S = 0.025;
 /** The amount below which a route on its way out is out. */
 const OUT = 1e-5;
 /**
@@ -1683,6 +1685,20 @@ function createVoice(
     landMoves(vcaGain < 1e-3);
   }
 
+  /** Samples until a hit counts as a note again, and the gate of the VCA's envelope last sample (`ownHit`). */
+  let hitWait = 0,
+    vcaGatePrev = false;
+  const hitGap = Math.round(HIT_GAP_S * sr);
+  /**
+   * The voice has struck itself, with no key: its sequencer's step, a repeat or a cable into the gate. It starts on the
+   * settings as they are, as a key's note does, unless the hits come so fast that they are a flutter or a tone: landing on
+   * each of those would put back the steps of a knob turned by hand.
+   */
+  function ownHit() {
+    if (moveLeft && !hitWait) landOnNote(true);
+    hitWait = hitGap;
+  }
+
   function setParams(p: VoiceParams) {
     const first = !P;
     // a voice at rest needs no landing here: its next note lands what is left (`landOnNote`)
@@ -1700,8 +1716,14 @@ function createVoice(
     if (aim(HPF_ENV, (p.hpf && p.hpf.envAmt) || 0)) turned = true;
     if (aim(HPF_KBD, (p.hpf && p.hpf.kbd) || 0)) turned = true;
     if (land) {
+      const gain = now[GAIN];
       now.set(to);
       moveLeft = 0;
+      // a channel's gain is its volume alone, which no switch comes with a level for: it always slides
+      if (channel && !first && gain !== to[GAIN]) {
+        now[GAIN] = gain;
+        moveLeft = moveLen;
+      }
     } else if (turned) moveLeft = moveLen;
     if (p.moog) moog.set(p.moog, new Set((p.cables || []).map((c) => c.src)), !!p.follow);
     if (p.solar) solar.set(p.solar);
@@ -3236,7 +3258,8 @@ function createVoice(
     // `oscAssign.env`: each oscillator's note runs its own copy of the VCA's envelope (`vcaEnvIdx`), struck at its velocity
     // when the VCA reads a velocity envelope
     const pn = perNote();
-    const pnEnv = env[vcaEnvIdx()];
+    const hitEnv = vcaEnvIdx();
+    const pnEnv = env[hitEnv];
     const pnVel = p.vca.envSrc === 'env1v' || p.vca.envSrc === 'env2v';
     const ez = p.easel || null;
     const mg = !!p.moog;
@@ -3564,6 +3587,11 @@ function createVoice(
       const g3 = trigSrc && trigSrc[2] ? gateFor(tr, 2, trigSrc[2], rep, sqV) : g2;
       if (p.env3) S[SI.env3] = runEnv(env[2], g3);
       retrigFlag = false;
+      if (hitWait) hitWait--;
+      const gVca = hitEnv === 0 ? g1 : hitEnv === 2 ? g3 : g2;
+      if (hitKey) hitWait = hitGap;
+      else if (gVca && !vcaGatePrev) ownHit();
+      vcaGatePrev = gVca;
       if (pn) {
         // a note's envelope opens and closes with its own key only (another key struck does not restart it), on the
         // VCA's envelope gate, so a trigger source or repeat still pulses it
@@ -3696,7 +3724,7 @@ function createVoice(
           break core;
         }
         // the DFAM's clock, sequencer and envelopes come first, so the oscillators hear this sample's step
-        if (p.dfam) dfam.step(struck, vel);
+        if (p.dfam && dfam.step(struck, vel)) ownHit();
         // the PROTON's ASRs and CV MIX likewise
         if (p.proton) ptn.control(struck);
         if (mt) mt.control();

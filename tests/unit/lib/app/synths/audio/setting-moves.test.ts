@@ -5,7 +5,12 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { createSynth } from '@/lib/app/synths/audio/dsp-core';
-import type { EngineParams } from '@/lib/app/synths/contract';
+import type { ControlValues, EngineParams, SynthDef } from '@/lib/app/synths/contract';
+import { defaultPatchState } from '@/lib/app/synths/default-patch';
+import dfam from '@/lib/app/synths/defs/dfam';
+import edge from '@/lib/app/synths/defs/edge';
+import perfourmer from '@/lib/app/synths/defs/perfourmer-mk2';
+import subharmonicon from '@/lib/app/synths/defs/subharmonicon';
 import {
   monoParams,
   render,
@@ -607,5 +612,83 @@ describe('a lane', () => {
     const y = lane([[0.5, 60, 0.5]], [[0.5, sine(vca(0.1))]]);
     const set = lane([[0.5, 60, 0.5]], [[0, sine(vca(0.1))]]);
     expect(Array.from(y)).toEqual(Array.from(set));
+  });
+});
+
+/** A synth's default patch with some of its controls set. */
+const panel = (def: SynthDef, over: ControlValues): EngineParams =>
+  def.toEngine({ ...defaultPatchState(def).values, ...over }, { wheel: 0, patched: {} });
+
+describe('a hit the voice plays itself', () => {
+  it.each([
+    ['the DFAM', dfam, 'vco1.eg_amt', { 'seq.run': true }],
+    ['the EDGE', edge, 'vco1.eg_amt', { 'seq.run': true }],
+    [
+      'the Subharmonicon',
+      subharmonicon,
+      'vcf_eg.amount',
+      { 'transport.play': true, 'rhythm1.seq1': true, 'vcf.cutoff': 2 },
+    ],
+  ])('starts on the settings as they are, as a note does: %s', (_what, def, knob, on) => {
+    const at = (x: number): EngineParams => panel(def, { ...on, [knob]: x });
+    // the clock first and the settings after it, as the pattern player sends them
+    const hit = (from: number): Float32Array =>
+      play(at(from), [
+        [AT, { type: 'clock', at: 'start' }],
+        [AT, { type: 'clock', at: 'pulse' }],
+        [AT, { type: 'params', p: at(3) }],
+      ]);
+    const set = hit(3);
+    expect(rms(set, AT, AT + 960)).toBeGreaterThan(0.001);
+    expect(biggestGap(hit(0), set, AT, AT + 960)).toBeLessThan(rms(set, AT, AT + 960) * 0.02);
+  });
+
+  /** A key held under an LFO that strikes the envelope again `hz` times a second, tuned up an octave at `AT`. */
+  const struck = (hz: number): Float32Array => {
+    const p = (tune: number): EngineParams =>
+      sine({
+        tune,
+        lfo: { rate: hz, mix: { sq: 1 }, keySync: true },
+        trig: { retrig: true, drone: false, repeat: true },
+      });
+    return play(p(0), [
+      [0, { type: 'noteOn', n: 72, v: 0.9 }],
+      [AT, { type: 'params', p: p(12) }],
+    ]);
+  };
+
+  it('does so at a slow repeat', () => {
+    // 3.7 a second: the second hit is 173 samples after `AT`, with the slide little more than half way
+    expect(pitchNear(struck(3.7), AT + 180, 72)).toBeCloseTo(12, 1);
+  });
+
+  it('goes on sliding at one so fast that it is a flutter', () => {
+    const y = struck(60);
+    expect(pitchNear(y, AT + 20, 72)).toBeLessThan(11);
+    expect(pitchNear(y, DONE, 72)).toBeCloseTo(12, 1);
+  });
+});
+
+describe("a channel's volume", () => {
+  const at = (over: ControlValues): EngineParams =>
+    panel(perfourmer, { 'ch1.wave': 'triangle', 'ch1.sustain': 10, 'ch1.volume': 10, ...over });
+  const step = (events: Timed[], n: number): number => {
+    const y = play(at({}), [[0, { type: 'noteOn', n, v: 0.8 }], ...events], AT + 4800);
+    expect(rms(y, AT + 3000)).toBeLessThan(rms(y, AT - 1800, AT) * 0.5);
+    return kink(y, AT - 1, AT + 200) / kink(y, AT - 2400, AT - 1);
+  };
+  const quiet = { 'ch1.volume': 3 };
+  const wave = { 'ch1.lfo_wave': 'saw_square' };
+
+  it.each([36, 43, 55])('slides though the same message throws a switch: note %i', (n) => {
+    expect(step([[AT, { type: 'params', p: at({ ...quiet, ...wave }) }]], n)).toBeLessThan(CORNER);
+  });
+
+  it.each([36, 43, 55])('goes on sliding when a switch is thrown on the way: note %i', (n) => {
+    const events: Timed[] = [
+      [AT, { type: 'params', p: at(quiet) }],
+      [AT + 64, { type: 'params', p: at({ ...quiet, ...wave }) }],
+    ];
+    expect(step(events, n)).toBeLessThan(CORNER);
   });
 });
