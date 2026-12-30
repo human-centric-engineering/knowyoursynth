@@ -102,8 +102,8 @@ export interface Dfam {
   panic: () => void;
   /** The sequencer is running, or an envelope is still moving: the voice must keep stepping. */
   busy: () => boolean;
-  /** One sample, before the oscillators: whether a key was just struck, and its velocity (0..1). */
-  step: (keyHit: boolean, keyVel: number) => void;
+  /** One sample, before the oscillators: whether a key was just struck, and its velocity (0..1). True on a hit. */
+  step: (keyHit: boolean, keyVel: number) => boolean;
   /** The step the sequencer is on (0-based), for the step lamps. */
   stage: () => number;
 }
@@ -240,8 +240,8 @@ export function createDfam(
     }
   }
 
-  function step(keyHit: boolean, keyVel: number) {
-    if (!P) return;
+  function step(keyHit: boolean, keyVel: number): boolean {
+    if (!P) return false;
     const p = P;
 
     // ── the app's master clock ──
@@ -408,6 +408,7 @@ export function createDfam(
 
     // ── PITCH and VELOCITY, a key's velocity now shown ──
     outs();
+    return bus;
   }
 
   function press(name: SubharmPress) {

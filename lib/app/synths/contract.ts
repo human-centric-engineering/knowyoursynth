@@ -2482,7 +2482,7 @@ export type ChannelVoice = Omit<
 
 /**
  * Up to four complete monosynths side by side (the Vermona PERfourMER), each with its own settings, in stereo. The
- * top-level params are the first channel; each one's level is its `vca.gain`, which is smoothed here, and `volume` is the
+ * top-level params are the first channel; each one's level is its `vca.gain`, smoothed as every voice's is, and `volume` is the
  * master. All of them run while any one sounds, so a channel at rest still syncs the next. The `out` signal is the mix of
  * all of them in mono, after their pans and the master level, on whichever channel a jack reads it.
  */
