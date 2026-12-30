@@ -63,11 +63,14 @@ export const SONGS: RiffSong[] = [
     name: 'Diving stabs: the turnaround',
     role: 'chord_stabs',
     genre: 'Funk',
-    rhythm: 'A3+C#4+G4*0.75 A3+C#4+G4*0.75 C4+E4+A#4*1 B3+D#4+A4*0.5 B3+D#4+A4*1',
+    chords: [
+      'A3+C#4+G4*0.75~0.35 A3+C#4+G4*0.75~0.35 C4+E4+A#4*1~0.6 B3+D#4+A4*0.5~0.35 B3+D#4+A4*1~0.6',
+      '-*3 F#5*0.5~0.2 D#5*0.5~0.2',
+    ],
     lanes: swell('vcf.env', 2.8, 3.4, 4.4),
     chain: LONG,
     notes:
-      'An E seventh, then A and B sevenths that swoop from further away. ENVELOPE AMOUNT barks harder at the turn.',
+      'An E seventh, then A, C and B sevenths that swoop from further away, with the two high notes turned round. ENVELOPE AMOUNT barks harder at the turn.',
   },
   {
     sound: 'p8-melting-bells',
@@ -828,7 +831,7 @@ export const SONGS: RiffSong[] = [
     role: 'chord_changes',
     genre: 'Dream pop',
     chords: [
-      'F#3+A3+C#4*4 B2+D#3+F#3*4 G#3+B3+D#4*4 A3+C#4+E4*4',
+      'F#3+A3*4 B2+D#3*4 G#3+B3*4 A3+C#4*4',
       'C#4*1 F#4*1 A4*1 F#4*1 F#3*1 B3*1 D#4*1 B3*1 D#4*1 G#4*1 B4*1 G#4*1 E4*1 A4*1 C#5*1 B4*1',
     ],
     chain: AB,

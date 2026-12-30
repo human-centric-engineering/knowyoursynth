@@ -380,18 +380,15 @@
                 "notes": [
                   { "velocity": 0.8, "note": 59, "gate": 2.4 },
                   { "velocity": 0.8, "note": 63, "gate": 2.4 },
-                  { "velocity": 0.8, "note": 69, "gate": 2.4 }
+                  { "velocity": 0.8, "note": 69, "gate": 2.4 },
+                  { "velocity": 0.8, "note": 78, "gate": 0.8 }
                 ],
                 "mod": { "vcf.env": 3.6 }
               },
               { "on": true, "notes": [], "mod": { "vcf.env": 3.29 } },
               {
                 "on": true,
-                "notes": [
-                  { "velocity": 0.8, "note": 59, "gate": 0.8 },
-                  { "velocity": 0.8, "note": 63, "gate": 0.8 },
-                  { "velocity": 0.8, "note": 69, "gate": 0.8 }
-                ],
+                "notes": [{ "velocity": 0.8, "note": 75, "gate": 0.8 }],
                 "mod": { "vcf.env": 3.03 }
               },
               { "on": true, "notes": [], "mod": { "vcf.env": 2.86 } }
@@ -408,7 +405,7 @@
         "originalKey": null,
         "originalBpm": null,
         "leads": [],
-        "notes": "An E seventh, then A and B sevenths that swoop from further away. ENVELOPE AMOUNT barks harder at the turn. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
+        "notes": "An E seventh, then A, C and B sevenths that swoop from further away, with the two high notes turned round. ENVELOPE AMOUNT barks harder at the turn. Part A is the sound's own riff. An original song for the sound: no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02).",
         "listenedAt": null
       }
     },
@@ -9799,7 +9796,6 @@
                 "notes": [
                   { "velocity": 0.8, "note": 54, "gate": 15.6 },
                   { "velocity": 0.8, "note": 57, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 61, "gate": 15.6 },
                   { "velocity": 0.8, "note": 61, "gate": 3.6 }
                 ]
               },
@@ -9823,7 +9819,6 @@
                 "notes": [
                   { "velocity": 0.8, "note": 47, "gate": 15.6 },
                   { "velocity": 0.8, "note": 51, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 54, "gate": 15.6 },
                   { "velocity": 0.8, "note": 54, "gate": 3.6 }
                 ]
               },
@@ -9847,7 +9842,6 @@
                 "notes": [
                   { "velocity": 0.8, "note": 56, "gate": 15.6 },
                   { "velocity": 0.8, "note": 59, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 63, "gate": 15.6 },
                   { "velocity": 0.8, "note": 63, "gate": 3.6 }
                 ]
               },
@@ -9871,7 +9865,6 @@
                 "notes": [
                   { "velocity": 0.8, "note": 57, "gate": 15.6 },
                   { "velocity": 0.8, "note": 61, "gate": 15.6 },
-                  { "velocity": 0.8, "note": 64, "gate": 15.6 },
                   { "velocity": 0.8, "note": 64, "gate": 3.6 }
                 ]
               },

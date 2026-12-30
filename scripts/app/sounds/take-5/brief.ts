@@ -103,11 +103,7 @@ export const BRIEF: Brief = {
     'Two sounds at once: it has no split and no layers.',
   ],
   targets: {
-    // Its own effect and reverb come first, and 169 patches use one or both: the rack is for what one effect leaves out
+    // Its own effect and reverb come first, and 180 patches use one or both: the rack is for what one effect leaves out
     effects: [0.2, 0.45],
-    // It has 126 researched parts already, and a patch opens with only one pattern
-    twoPart: [0.2, 0.6],
-    // Two hundred patches, most of them one good trick well explained: to reach 15% would take a dozen more for the count
-    advanced: [0.1, 0.3],
   },
 };

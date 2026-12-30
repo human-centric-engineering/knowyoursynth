@@ -72,6 +72,11 @@ export const EFFECTS: Record<string, PatternFx> = {
   't5-acid-squelch': voiced(120, { drive: [0.24, 5200], echo: [0.75, 0.36, 0.17] }),
   't5-show-me-love-organ': voiced(120, { room: [1.1, 0.12] }),
   't5-open-eye-pulse': voiced(122, { echo: [0.75, 0.4, 0.22], room: [2, 0.2] }),
+  // ── The rest of the advanced patches ──
+  't5-five-mouths': voiced(72, { echo: [0.75, 0.36, 0.16] }),
+  't5-melting-glass': voiced(88, { echo: [0.75, 0.36, 0.18] }),
+  't5-scrapyard-dice': voiced(128, { echo: [0.75, 0.34, 0.17], room: [1.8, 0.2] }),
+  't5-falling-blades': voiced(112, { room: [2, 0.2] }),
 };
 
 /** Its effect slot and its reverb are both in the lesson already. */
@@ -192,6 +197,7 @@ export const DRY: Record<string, string> = {
   't5-doctor-who-lead': BOTH,
   't5-arcade-alarm': 'An arcade cabinet’s one small speaker, with no reverb.',
   't5-arcade-coin': 'An arcade cabinet’s one small speaker, with no reverb.',
+  't5-chiptune-lead': 'A game console had no effects, and its lesson says so.',
   't5-tanpura': REVERB,
   't5-dark-ambient': REVERB,
   't5-radigue-drone': REVERB,
@@ -227,5 +233,9 @@ export const DRY: Record<string, string> = {
   't5-five-dice': BOTH,
   't5-crickets': BOTH,
   't5-uneven-tides': BOTH,
-  't5-chiptune-lead': 'A game console had no effects, and its lesson says so.',
+  't5-tearing-tide': BOTH,
+  't5-two-bells': BOTH,
+  't5-late-lips': REVERB,
+  't5-breath-on-glass': BOTH,
+  't5-idling-engine': 'All low end, and it chugs already: a tail would fill the strokes.',
 };
