@@ -3,17 +3,21 @@
  * panel alone; SPLIT puts a copy below middle C as the engine's `layer.split`; DUAL (Jupiter-8) plays both on every
  * key. BALANCE fades one half, the Jupiter-8's PORTAMENTO UPPER ONLY glides the upper half alone, each half of a
  * split has its own share of the voices, HOLD holds notes (each half its own on the Jupiter-8), and the Jupiter-8's
- * arpeggio plays the lower half of a split.
+ * arpeggio plays the lower half of a split. And the LFOs that the Jupiters' voices share (t-511, t-512).
  *
+ * @see lib/app/synths/defs/jupiter-4.ts
  * @see lib/app/synths/defs/jupiter-8.ts
  * @see lib/app/synths/defs/jupiter-6.ts
  */
 import { describe, expect, it } from 'vitest';
-import type { ControlValues, EngineContext } from '@/lib/app/synths/contract';
+import type { ControlValues, EngineContext, EngineParams } from '@/lib/app/synths/contract';
+import jupiter4 from '@/lib/app/synths/defs/jupiter-4';
 import jupiter6 from '@/lib/app/synths/defs/jupiter-6';
 import jupiter8 from '@/lib/app/synths/defs/jupiter-8';
+import { render, rms, type Timed } from '@/tests/unit/lib/app/synths/audio/render';
 
 const CTX: EngineContext = { wheel: 0, patched: {} };
+const jp4 = (set: ControlValues = {}) => jupiter4.toEngine({ ...jupiter4.init, ...set }, CTX);
 const jp8 = (set: ControlValues = {}) => jupiter8.toEngine({ ...jupiter8.init, ...set }, CTX);
 const jp6 = (set: ControlValues = {}) => jupiter6.toEngine({ ...jupiter6.init, ...set }, CTX);
 
@@ -196,6 +200,58 @@ describe('the Jupiter-6’s LFOs (t-511)', () => {
         lfo: { common: true, keySync: false },
         lfo2: { common: true, keySync: false },
       });
+  });
+});
+
+describe('the Jupiter-4’s and Jupiter-8’s LFOs (t-512)', () => {
+  const common = { common: true, keySync: false };
+
+  it('are one each for every voice, on both halves of the Jupiter-8’s SPLIT and DUAL', () => {
+    expect(jp4()).toMatchObject({ lfo: common });
+    expect(jp8()).toMatchObject({ lfo: common, lfo2: common });
+    for (const keyMode of ['split', 'dual']) {
+      const p = jp8({ 'kbd.keyMode': keyMode });
+      for (const half of [p, p.layer]) expect(half).toMatchObject({ lfo: common, lfo2: common });
+    }
+  });
+
+  /** How far two held notes, started half an LFO cycle apart, fall between their loudest and quietest 20 ms. */
+  const dip = (p: EngineParams): number => {
+    const cycle = Math.round(48000 / p.lfo.rate);
+    const events: Timed[] = [
+      [0, { type: 'noteOn', n: 60 }],
+      [cycle / 2, { type: 'noteOn', n: 67 }],
+    ];
+    const { out } = render(p, { len: 4 * cycle, events });
+    const windows: number[] = [];
+    for (let at = cycle; at + 960 <= out.length; at += 960) windows.push(rms(out, at, at + 960));
+    return Math.min(...windows) / Math.max(...windows);
+  };
+  /** The same patch with an LFO to each voice, each starting with its note. */
+  const free = (p: EngineParams): EngineParams => ({
+    ...p,
+    lfo: { ...p.lfo, common: undefined, keySync: true },
+  });
+
+  // a square LFO shutting the VCA: voices on one phase fall away together, and on phases of their own fill each other’s gaps
+  it.each([
+    [
+      'Jupiter-4',
+      jupiter4.toEngine(
+        {
+          ...jupiter4.init,
+          'lfo.waveform': 'square',
+          'lfo.rate': 5.5,
+          'bend.vca': 'lfo',
+          'bend.lfoMod': 10,
+        },
+        { ...CTX, wheel: 1 }
+      ),
+    ],
+    ['Jupiter-8', jp8({ 'lfo.wave': 'square', 'lfo.rate': 7, 'vca.lfo': 3 })],
+  ] as const)('move the voices of a %s chord on one phase, however late one starts', (_n, p) => {
+    expect(dip(p)).toBeLessThan(0.25);
+    expect(dip(free(p))).toBeGreaterThan(0.4);
   });
 });
 

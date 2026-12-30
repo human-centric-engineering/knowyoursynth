@@ -494,7 +494,7 @@ function toEngine(v, ctx = {}) {
     },
     env1: env('env_f'), env2: env('env_a'),
     vca: { envSrc: 'env2', bias: 0, gain: Math.pow(lvl / 7, 1.4) * Math.pow(10, vcaDb / 20) },
-    lfo: { rate: lfoHz(v['lfo.rate']) * Math.pow(2, rateOct), mix: LFO_MIX[v['lfo.waveform']], keySync: false, delay: delayTime(v['lfo.delay']) },
+    lfo: { rate: lfoHz(v['lfo.rate']) * Math.pow(2, rateOct), mix: LFO_MIX[v['lfo.waveform']], keySync: false, common: true, delay: delayTime(v['lfo.delay']) },
     glide: { time: v['kbd.portaOn'] ? portaTime(v['kbd.portamento']) : 0, legato: false },
     trig: { retrig: true, drone: false, repeat: false },
     paraphonic: false,

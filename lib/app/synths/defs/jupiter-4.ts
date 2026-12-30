@@ -1198,10 +1198,12 @@ function toEngine(v: ControlValues, ctx?: Partial<EngineContext>): EngineParams 
     env1: env('env_f'),
     env2: env('env_a'),
     vca: { envSrc: 'env2', bias: 0, gain: Math.pow(lvl / 7, 1.4) * Math.pow(10, vcaDb / 20) },
+    // one LFO for all the voices, so they move together; the engine still fades each note in on its own
     lfo: {
       rate: lfoHz(num(v, 'lfo.rate')) * Math.pow(2, rateOct),
       mix: LFO_MIX[String(v['lfo.waveform'])],
       keySync: false,
+      common: true,
       delay: delayTime(num(v, 'lfo.delay')),
     },
     glide: { time: v['kbd.portaOn'] ? portaTime(num(v, 'kbd.portamento')) : 0, legato: false },

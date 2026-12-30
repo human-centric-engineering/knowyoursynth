@@ -220,7 +220,7 @@
       "tags": ["strings", "pop", "80s"],
       "level": 1,
       "blurb": "Soft string chords that swell in, shimmer while they hold and fade slowly.",
-      "how": "Both oscillators play pulse waves whose width the LFO sweeps back and forth, which sounds like many players slightly out of step. The high-pass filter thins out the bottom so the chords sit above a bass part, and slow envelopes make each chord swell and fade.",
+      "how": "Both oscillators play pulse waves whose width the LFO sweeps back and forth, which makes each one sound like two, beating gently against each other. All the voices share the one LFO, so the whole chord shimmers together. The high-pass filter thins out the bottom so the chords sit above a bass part, and slow envelopes make each chord swell and fade.",
       "phrase": {
         "bpm": 70,
         "loop": true,
@@ -1278,11 +1278,11 @@
         {
           "title": "A piano-like fade",
           "module": "amp",
-          "why": "Notes fade slowly while held, faster at the top.\n- ENV-2 attack 0.5 · 2 ms\n- ENV-2 decay 8 · 2.6 s\n- ENV-2 sustain 3 · 30 %\n- ENV-2 release 5 · 320 ms\n- ENV-2 key follow on\n- Listen for: chords fading to a quiet tail.",
+          "why": "Notes fade slowly while held, faster at the top.\n- ENV-2 attack 0.5 · 2 ms\n- ENV-2 decay 8 · 2.6 s\n- ENV-2 sustain 5 · 50 %\n- ENV-2 release 5 · 320 ms\n- ENV-2 key follow on\n- Listen for: chords fading to about half their level.",
           "set": {
             "env2.attack": 0.5,
             "env2.decay": 8,
-            "env2.sustain": 3,
+            "env2.sustain": 5,
             "env2.release": 5,
             "env2.kf": true
           }
@@ -1290,9 +1290,9 @@
         {
           "title": "Tremolo",
           "module": "amp",
-          "why": "The LFO dips the volume up and down.\n- Tremolo depth 2\n- LFO rate 6 · 2.76 Hz\n- Listen for: a gentle, regular pulsing. Step 3 is deeper; 0 is off.",
+          "why": "The LFO moves the volume up and down, and every note of the chord dips together.\n- Tremolo depth 1\n- LFO rate 6 · 2.76 Hz\n- Listen for: a gentle, regular pulsing. Step 3 is deeper; 0 is off.",
           "set": {
-            "vca.lfo": 2,
+            "vca.lfo": 1,
             "lfo.rate": 6
           }
         }
@@ -1511,10 +1511,10 @@
         {
           "title": "Detuned saws, a resonant filter",
           "module": "filter",
-          "why": "A dark, resonant starting point for the sweep.\n- VCO-2 fine tune 1.5 · +15 cents\n- Filter cutoff 4.5 · 472 Hz\n- Resonance 5 · 50 %\n- Source mix 5 · both\n- Listen for: a warm chord with a slight hum at the cutoff.",
+          "why": "A dark, resonant starting point for the sweep.\n- VCO-2 fine tune 1.5 · +15 cents\n- Filter cutoff 4.8 · 579 Hz\n- Resonance 5 · 50 %\n- Source mix 5 · both\n- Listen for: a warm chord with a slight hum at the cutoff.",
           "set": {
             "vco2.fine": 1.5,
-            "vcf.cutoff": 4.5,
+            "vcf.cutoff": 4.8,
             "vcf.res": 5,
             "mix.balance": 5
           }
@@ -1522,10 +1522,10 @@
         {
           "title": "A slow sweep",
           "module": "lfo",
-          "why": "The LFO sweeps the cutoff once every few seconds.\n- LFO rate 2 · 0.19 Hz: about one sweep every five seconds.\n- Filter LFO depth 5 · 50 %\n- Listen for: the chord slowly brightening and darkening.",
+          "why": "The LFO sweeps the cutoff once every few seconds.\n- LFO rate 2 · 0.19 Hz: about one sweep every five seconds.\n- Filter LFO depth 4 · 40 %\n- Listen for: the chord slowly brightening and darkening.",
           "set": {
             "lfo.rate": 2,
-            "vcf.lfo": 5
+            "vcf.lfo": 4
           }
         },
         {
@@ -2171,7 +2171,7 @@
         {
           "title": "Gentle movement",
           "module": "lfo",
-          "why": "A slow sine LFO on both VCOs, faded in by the LFO DELAY, gives a gentle wobble like a chorus.\n- LFO waveform sine\n- LFO rate 3.5 · 0.52 Hz\n- LFO delay time 3 · 660 ms\n- VCO modulator LFO depth 0.4 · +0.1 st: tiny: a shimmer, not a vibrato\n- VCO modulator destination BOTH\n- Listen for: a gentle shimmer that blooms after each chord starts.",
+          "why": "A slow sine LFO on both VCOs, faded in by the LFO DELAY, sways the whole chord gently. The two detuned saws do the thickening.\n- LFO waveform sine\n- LFO rate 3.5 · 0.52 Hz\n- LFO delay time 3 · 660 ms\n- VCO modulator LFO depth 0.4 · +0.1 st: tiny: a shimmer, not a vibrato\n- VCO modulator destination BOTH\n- Listen for: a gentle shimmer that blooms after each chord starts.",
           "set": {
             "lfo.wave": "sine",
             "lfo.rate": 3.5,
@@ -4211,7 +4211,7 @@
         {
           "title": "Decay",
           "module": "filter",
-          "why": "A mellow filter with key follow, a long decay and a little sustain.\n- Filter cutoff 5 · 663 Hz\n- Resonance 0 · 0 %\n- Filter envelope depth 2 · 20 %\n- Filter key follow 5 · 60 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 6 · 700 ms\n- ENV-1 sustain 2 · 20 %\n- ENV-1 release 5 · 320 ms\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 7 · 1.3 s\n- ENV-2 sustain 2 · 20 %\n- ENV-2 release 5.5 · 480 ms\n- Listen for: a decaying electric piano.",
+          "why": "A mellow filter with key follow, a long decay and some sustain.\n- Filter cutoff 5 · 663 Hz\n- Resonance 0 · 0 %\n- Filter envelope depth 2 · 20 %\n- Filter key follow 5 · 60 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 6 · 700 ms\n- ENV-1 sustain 2 · 20 %\n- ENV-1 release 5 · 320 ms\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 7 · 1.3 s\n- ENV-2 sustain 4 · 40 %\n- ENV-2 release 5.5 · 480 ms\n- Listen for: a decaying electric piano.",
           "set": {
             "vcf.cutoff": 5,
             "vcf.res": 0,
@@ -4223,16 +4223,16 @@
             "env1.release": 5,
             "env2.attack": 0,
             "env2.decay": 7,
-            "env2.sustain": 2,
+            "env2.sustain": 4,
             "env2.release": 5.5
           }
         },
         {
           "title": "Tremolo",
           "module": "amp",
-          "why": "TREMOLO at 2 and the LFO at a medium rate.\n- Tremolo depth 2: a four-position switch, 0 to 3\n- LFO waveform sine\n- LFO rate 5 · 1.41 Hz\n- Listen for: a warm, pulsing electric piano.",
+          "why": "TREMOLO at 1 and the LFO at a medium rate.\n- Tremolo depth 1: a four-position switch, 0 to 3\n- LFO waveform sine\n- LFO rate 5 · 1.41 Hz\n- Listen for: a warm, pulsing electric piano.",
           "set": {
-            "vca.lfo": 2,
+            "vca.lfo": 1,
             "lfo.wave": "sine",
             "lfo.rate": 5
           }

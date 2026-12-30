@@ -1761,13 +1761,21 @@ function wholeVoice(v: ControlValues, ctx?: Partial<EngineContext>): EngineParam
     env1: envOf(v, 'env1'),
     env2: envOf(v, 'env2'),
     vca: { envSrc: 'env2', bias: 0, gain: level10(num(v, 'vca.level'), 1.25) },
+    // one of each LFO for all the voices, so they move together; the engine still fades each note in on its own
     lfo: {
       rate: lfoHz(num(v, 'lfo.rate')),
       mix: LFO_MIX[String(v['lfo.wave'])],
       keySync: false,
+      common: true,
       delay: lfoDelay(num(v, 'lfo.delay')),
     },
-    lfo2: { rate: PLFO_HZ, mix: { sine: 1 }, keySync: false, delay: riseTime(num(v, 'plfo.rise')) },
+    lfo2: {
+      rate: PLFO_HZ,
+      mix: { sine: 1 },
+      keySync: false,
+      common: true,
+      delay: riseTime(num(v, 'plfo.rise')),
+    },
     glide: {
       time: v['glide.mode'] === 'off' ? 0 : portaTime(num(v, 'glide.time')),
       legato: false,
