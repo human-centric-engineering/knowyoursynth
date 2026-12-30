@@ -5357,7 +5357,7 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'slowing-zaps',
     name: 'Slowing Laser Zaps',
-    ref: 'Jean-Michel Jarre’s "Oxygène" zaps rebuilt: falling resonant "pews" that slow from a blur to single shots',
+    ref: 'Falling, resonant "pews" that slow from a blur to single shots, like the zaps in Jean-Michel Jarre’s "Oxygène"',
     artist: 'Jean-Michel Jarre',
     tags: ['fx', 'sci-fi', '70s'],
     level: 2,

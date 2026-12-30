@@ -450,7 +450,7 @@ export const ADVANCED: SoundSpec[] = [
   },
   {
     id: 'td-rebuilt',
-    name: 'Rebuilt Harmonics',
+    name: 'Smooth Dark Fuzz',
     ref: 'A filter shut almost to nothing, with the distortion putting the top back',
     artist: 'Dark techno',
     tags: ['bass', 'dark', 'techno', 'distorted'],

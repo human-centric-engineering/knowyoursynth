@@ -15135,7 +15135,7 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'marimba',
     name: 'Wooden Marimba',
-    ref: 'Soft knock, short round ring: the wooden bars of a concert marimba, rebuilt from two squares',
+    ref: 'A soft knock and a short, round ring, like the wooden bars of a concert marimba, made from two square waves',
     artist: 'Concert marimba',
     tags: ['perc', 'classical', 'acoustic'],
     level: 2,
