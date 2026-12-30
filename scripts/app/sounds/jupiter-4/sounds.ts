@@ -205,7 +205,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         id: 'vco.pw',
         try: 'Lower to 2',
-        hear: 'A shallower sweep: fewer players, closer together.',
+        hear: 'A shallower sweep: a plainer, stiller tone.',
       },
     ],
   },
@@ -7281,7 +7281,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         id: 'vco.pw',
         try: 'Drop to 1',
-        hear: 'The width barely moves: fewer players.',
+        hear: 'The width barely moves: a plainer, stiller tone.',
       },
     ],
   },

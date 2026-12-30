@@ -180,7 +180,7 @@
         {
           "id": "vco.pw",
           "try": "Lower to 2",
-          "hear": "A shallower sweep: fewer players, closer together."
+          "hear": "A shallower sweep: a plainer, stiller tone."
         }
       ],
       "fx": {
@@ -7947,7 +7947,7 @@
         {
           "id": "vco.pw",
           "try": "Drop to 1",
-          "hear": "The width barely moves: fewer players."
+          "hear": "The width barely moves: a plainer, stiller tone."
         }
       ],
       "fx": {
@@ -14450,10 +14450,10 @@
         {
           "title": "Let it die away",
           "module": "amp",
-          "why": "A long decay down to a low sustain, as a struck tine fades.\n- Loudness envelope decay 7 · 1.5 s\n- Loudness envelope sustain 3 · 30 %\n- Loudness envelope release 4.2 · 230 ms\n- Ensemble on\n- Listen for: notes that fade while you hold them.",
+          "why": "A long decay down to half level, as a struck tine fades. It stays high enough to leave the tremolo room to dip.\n- Loudness envelope decay 7 · 1.5 s\n- Loudness envelope sustain 5 · 50 %\n- Loudness envelope release 4.2 · 230 ms\n- Ensemble on\n- Listen for: notes that fade while you hold them.",
           "set": {
             "env_a.decay": 7,
-            "env_a.sustain": 3,
+            "env_a.sustain": 5,
             "env_a.release": 4.2,
             "ens.on": true
           }
@@ -14461,11 +14461,11 @@
         {
           "title": "Tremolo by hand",
           "module": "mod",
-          "why": "The LFO at about five and a half beats a second, and the lever’s VCA switch at LFO.\n- LFO rate 6 · 5.52 Hz\n- Lever to VCA LFO\n- Lever LFO depth 5 · 50 %\n- Listen for: hold a chord and raise the mod wheel: it starts to throb.",
+          "why": "The LFO at about five and a half beats a second, and the lever’s VCA switch at LFO.\n- LFO rate 6 · 5.52 Hz\n- Lever to VCA LFO\n- Lever LFO depth 4 · 40 %\n- Listen for: hold a chord and raise the mod wheel: it starts to throb.",
           "set": {
             "lfo.rate": 6,
             "bend.vca": "lfo",
-            "bend.lfoMod": 5
+            "bend.lfoMod": 4
           }
         }
       ],
@@ -14477,7 +14477,7 @@
         {
           "id": "lfo.waveform",
           "try": "Set to SQUARE and push the mod wheel",
-          "hear": "The chord is chopped into pieces."
+          "hear": "The throb hardens into a chop, loud and soft by turns."
         },
         {
           "id": "lfo.rate",

@@ -221,15 +221,15 @@ export const ADVANCED: SoundSpec[] = [
       {
         title: 'Let it die away',
         module: 'amp',
-        why: 'A long decay down to a low sustain, as a struck tine fades.',
-        set: { 'env_a.decay': 7, 'env_a.sustain': 3, 'env_a.release': 4.2, 'ens.on': true },
+        why: 'A long decay down to half level, as a struck tine fades. It stays high enough to leave the tremolo room to dip.',
+        set: { 'env_a.decay': 7, 'env_a.sustain': 5, 'env_a.release': 4.2, 'ens.on': true },
         listen: 'notes that fade while you hold them.',
       },
       {
         title: 'Tremolo by hand',
         module: 'mod',
         why: 'The LFO at about five and a half beats a second, and the lever’s VCA switch at LFO.',
-        set: { 'lfo.rate': 6, 'bend.vca': 'lfo', 'bend.lfoMod': 5 },
+        set: { 'lfo.rate': 6, 'bend.vca': 'lfo', 'bend.lfoMod': 4 },
         listen: 'hold a chord and raise the mod wheel: it starts to throb.',
       },
     ],
@@ -241,7 +241,7 @@ export const ADVANCED: SoundSpec[] = [
       {
         id: 'lfo.waveform',
         try: 'Set to SQUARE and push the mod wheel',
-        hear: 'The chord is chopped into pieces.',
+        hear: 'The throb hardens into a chop, loud and soft by turns.',
       },
       {
         id: 'lfo.rate',
