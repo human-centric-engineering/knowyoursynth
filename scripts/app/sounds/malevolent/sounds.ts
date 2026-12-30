@@ -1258,7 +1258,7 @@ export const SOUNDS: SoundSpec[] = [
         why: '',
         set: {
           'keys.arp': true,
-          'keys.arpRate': 5,
+          'keys.arpRate': 5.64,
         },
         listen: 'the held chord playing as a rising sequence.',
       },
@@ -9381,14 +9381,14 @@ export const SOUNDS: SoundSpec[] = [
         why: '',
         set: {
           'keys.arp': true,
-          'keys.arpRate': 8.5,
+          'keys.arpRate': 8.24,
           'env2.attack': 0,
           'env2.decay': 6.5,
           'env2.sustain': 0,
           'env2.release': 6,
         },
         notes: {
-          'keys.arpRate': 'about 210 BPM sixteenths.',
+          'keys.arpRate': 'eight strokes to the beat.',
         },
         listen: 'a radiant, shimmering cascade.',
       },

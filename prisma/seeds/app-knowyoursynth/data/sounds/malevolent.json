@@ -1157,10 +1157,10 @@
         {
           "title": "Arpeggiate",
           "module": "mode",
-          "why": "- ARP lit\n- ARP RATE / SYNC 5 · 95 BPM\n- Listen for: the held chord playing as a rising sequence.",
+          "why": "- ARP lit\n- ARP RATE / SYNC 5.64 · 110 BPM\n- Listen for: the held chord playing as a rising sequence.",
           "set": {
             "keys.arp": true,
-            "keys.arpRate": 5
+            "keys.arpRate": 5.64
           }
         },
         {
@@ -9087,10 +9087,10 @@
         {
           "title": "Rapid hammers",
           "module": "mode",
-          "why": "- ARP lit\n- ARP RATE / SYNC 8.5 · 212 BPM: about 210 BPM sixteenths.\n- ENV 2 ATTACK 0 · 1 ms\n- ENV 2 DECAY 6.5 · 580 ms\n- ENV 2 SUSTAIN 0\n- ENV 2 RELEASE 6 · 390 ms\n- Listen for: a radiant, shimmering cascade.",
+          "why": "- ARP lit\n- ARP RATE / SYNC 8.24 · 200 BPM: eight strokes to the beat.\n- ENV 2 ATTACK 0 · 1 ms\n- ENV 2 DECAY 6.5 · 580 ms\n- ENV 2 SUSTAIN 0\n- ENV 2 RELEASE 6 · 390 ms\n- Listen for: a radiant, shimmering cascade.",
           "set": {
             "keys.arp": true,
-            "keys.arpRate": 8.5,
+            "keys.arpRate": 8.24,
             "env2.attack": 0,
             "env2.decay": 6.5,
             "env2.sustain": 0,

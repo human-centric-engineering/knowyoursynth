@@ -820,7 +820,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 1,
     blurb: 'A held chord turned into a plucked arpeggio that slowly brightens and darkens.',
     how: 'ARP UP-DN plays the held notes one at a time, up and back down. Each note is short and the filter envelope gives it a pluck. The LFO, very slow, sweeps the filter so the pattern keeps changing colour.',
-    bpm: 100,
+    bpm: 120,
     riff: [
       [0, 48, 3.9],
       [0, 52, 3.9],

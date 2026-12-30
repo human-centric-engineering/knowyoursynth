@@ -300,7 +300,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'arp.mode': 'arp',
           'arp.play': true,
-          'arp.rate': 5,
+          'arp.rate': 5.11,
           'arp.dir': 'bf',
           'arp.oct': '2',
         },
@@ -3186,7 +3186,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.play': true,
           'arp.dir': 'ordr',
           'arp.oct': '1',
-          'arp.rate': 6.3,
+          'arp.rate': 6.22,
           'arp.hold': true,
         },
         notes: {
@@ -3912,7 +3912,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.play': true,
           'arp.dir': 'ordr',
           'arp.oct': '1',
-          'arp.rate': 9.5,
+          'arp.rate': 9.25,
         },
         notes: {
           'arp.rate': 'near the top, a blur of notes.',

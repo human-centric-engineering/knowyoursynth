@@ -235,11 +235,11 @@
         {
           "title": "Start the arpeggiator",
           "module": "mode",
-          "why": "The arpeggiator plays the keys you hold one after another, at RATE, as sixteenth notes. DIRECTION ◀◀/▶▶: up through the held notes, then back down.\n- ARP/SEQ mode ARP\n- Play / tie lit: the blue PLAY button starts it.\n- ARP/SEQ rate 5 · 98 BPM: the speed of the line.\n- ARP/SEQ direction BACK AND FORTH\n- ARP octaves / SEQ slot 2: the line climbs through two octaves before it turns round.\n- Listen for: the held chord broken into a running line. Try DIRECTION RNDM for a shuffled one.",
+          "why": "The arpeggiator plays the keys you hold one after another, at RATE, as sixteenth notes. DIRECTION ◀◀/▶▶: up through the held notes, then back down.\n- ARP/SEQ mode ARP\n- Play / tie lit: the blue PLAY button starts it.\n- ARP/SEQ rate 5.11 · 100 BPM: the speed of the line.\n- ARP/SEQ direction BACK AND FORTH\n- ARP octaves / SEQ slot 2: the line climbs through two octaves before it turns round.\n- Listen for: the held chord broken into a running line. Try DIRECTION RNDM for a shuffled one.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
-            "arp.rate": 5,
+            "arp.rate": 5.11,
             "arp.dir": "bf",
             "arp.oct": "2"
           }
@@ -2804,13 +2804,13 @@
         {
           "title": "Order and hold",
           "module": "mode",
-          "why": "The keys go down E, B, G, D: ORDR plays them in that order, which is a melody, not a chord shape. HOLD keeps it going after they are let go.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR: the order the keys were pressed.\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 6.3 · 124 BPM\n- Hold / rest lit: the pattern keeps playing when the keys come up.\n- Listen for: a looping four-note melody that carries on with no keys held.",
+          "why": "The keys go down E, B, G, D: ORDR plays them in that order, which is a melody, not a chord shape. HOLD keeps it going after they are let go.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR: the order the keys were pressed.\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 6.22 · 122 BPM\n- Hold / rest lit: the pattern keeps playing when the keys come up.\n- Listen for: a looping four-note melody that carries on with no keys held.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "ordr",
             "arp.oct": "1",
-            "arp.rate": 6.3,
+            "arp.rate": 6.22,
             "arp.hold": true
           }
         },
@@ -3477,13 +3477,13 @@
         {
           "title": "Too fast to count",
           "module": "mode",
-          "why": "The arpeggiator, very fast, in one octave.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 9.5 · 219 BPM: near the top, a blur of notes.\n- Listen for: the chord as a rapid, warbling blur.",
+          "why": "The arpeggiator, very fast, in one octave.\n- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 9.25 · 210 BPM: near the top, a blur of notes.\n- Listen for: the chord as a rapid, warbling blur.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
             "arp.dir": "ordr",
             "arp.oct": "1",
-            "arp.rate": 9.5
+            "arp.rate": 9.25
           }
         },
         {

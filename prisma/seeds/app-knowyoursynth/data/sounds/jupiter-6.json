@@ -468,10 +468,10 @@
         {
           "title": "Start the arpeggio",
           "module": "mode",
-          "why": "UP starts the arpeggio: hold a chord and its notes play one at a time from the bottom up.\n- Arpeggio up lit\n- Arpeggio rate 5.5 · 5.87 Hz (88 BPM): a quick, even run.\n- Arpeggio range 2 OCT: press until the 2 lamp lights, so the pattern climbs two octaves before it starts again.\n- Listen for: the pattern is there, but still a plain saw.",
+          "why": "UP starts the arpeggio: hold a chord and its notes play one at a time from the bottom up.\n- Arpeggio up lit\n- Arpeggio rate 5.89 · 6.66 Hz (100 BPM): a quick, even run.\n- Arpeggio range 2 OCT: press until the 2 lamp lights, so the pattern climbs two octaves before it starts again.\n- Listen for: the pattern is there, but still a plain saw.",
           "set": {
             "arp.up": true,
-            "arp.rate": 5.5,
+            "arp.rate": 5.89,
             "arp.range": 2
           }
         },
@@ -6315,9 +6315,9 @@
       "tags": ["seq", "minimalism", "organ", "arpeggio", "60s"],
       "level": 2,
       "blurb": "A dazzling, fast organ arpeggio rippling up and down over held chords.",
-      "how": "Terry Riley’s minimalism dazzles with fast, repeating organ patterns. The arpeggiator, UP and DOWN together over two octaves in sixteenths, plays the held chords; an organ tone from added waveforms.",
+      "how": "Terry Riley’s minimalism dazzles with fast, repeating organ patterns. The arpeggiator, UP and DOWN together over two octaves, six notes to the beat, plays the held chords; an organ tone from added waveforms.",
       "phrase": {
-        "bpm": 120,
+        "bpm": 90,
         "loop": true,
         "steps": [
           [0, 69, 7.95],
@@ -6334,12 +6334,12 @@
         {
           "title": "Ripple",
           "module": "mode",
-          "why": "UP and DOWN together over two octaves in sixteenths.\n- Arpeggio up lit\n- Arpeggio down lit\n- Arpeggio range 2 OCT\n- Arpeggio rate 6.46 · 8.00 Hz (120 BPM)\n- Listen for: a fast up-and-down ripple.",
+          "why": "UP and DOWN together over two octaves, six notes to the beat.\n- Arpeggio up lit\n- Arpeggio down lit\n- Arpeggio range 2 OCT\n- Arpeggio rate 6.83 · 9.01 Hz (135 BPM)\n- Listen for: a fast up-and-down ripple.",
           "set": {
             "arp.up": true,
             "arp.down": true,
             "arp.range": 2,
-            "arp.rate": 6.46
+            "arp.rate": 6.83
           }
         },
         {

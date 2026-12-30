@@ -798,10 +798,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Arpeggiator on',
         module: 'mode',
-        why: 'Set the pattern to ascending and the rate to about eight notes a second.',
+        why: 'Set the pattern to ascending and the rate to four notes a second.',
         set: {
           'kbd.arp': 'up',
-          'kbd.arpRate': 6,
+          'kbd.arpRate': 5.64,
         },
         listen: 'the held chord broken into a rising ripple.',
       },
@@ -1531,10 +1531,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random arpeggio',
         module: 'mode',
-        why: 'Set the pattern to random and the rate to about seven notes a second.',
+        why: 'Set the pattern to random and the rate to six notes a second.',
         set: {
           'kbd.arp': 'random',
-          'kbd.arpRate': 7,
+          'kbd.arpRate': 6.74,
         },
         listen: 'the held chord scattered into a restless, never-repeating line.',
       },
@@ -7885,10 +7885,10 @@ export const SOUNDS: SoundSpec[] = [
         why: 'A fast ascending arpeggio through the six held keys.',
         set: {
           'kbd.arp': 'up',
-          'kbd.arpRate': 8.12,
+          'kbd.arpRate': 7.93,
         },
         notes: {
-          'kbd.arp': 'ascending, ARPEGGIATION RATE 8.1 · 10.0 notes a second.',
+          'kbd.arp': 'ascending, ARPEGGIATION RATE 7.9 · 9.3 notes a second.',
         },
         listen: 'a sweep up the strings, again and again.',
       },
