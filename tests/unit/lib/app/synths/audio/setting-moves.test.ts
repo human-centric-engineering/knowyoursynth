@@ -193,6 +193,91 @@ describe('a layer turned down to nothing', () => {
   });
 });
 
+describe('a layout change that gives a sounding voice to a layer that is not run', () => {
+  it('leaves nothing to sound without a key when the layout goes back', () => {
+    const p = (over: object): EngineParams =>
+      plain({
+        ...vca(1),
+        poly: { voices: 8, stack: 1, mono: false, detune: 0, ...over },
+        layer: plain(vca(0)),
+      });
+    const keys = [48, 52, 55, 59];
+    const off = AT + 1280,
+      back = off + 128 * 800;
+    const y = play(
+      p({}),
+      [
+        ...keys.map((n): Timed => [0, { type: 'noteOn', n, v: 0.9 }]),
+        [AT, { type: 'params', p: p({ stack: 4, mono: true }) }],
+        ...keys.map((n): Timed => [off, { type: 'noteOff', n }]),
+        [back, { type: 'params', p: p({}) }],
+        [back + 9600, { type: 'noteOn', n: 60, v: 0.9 }],
+      ],
+      back + 19200
+    );
+    expect(rms(y, AT - 2400, AT)).toBeGreaterThan(0.001);
+    expect(rms(y, back - 9600, back)).toBeLessThan(1e-6);
+    expect(rms(y, back, back + 9472)).toBeLessThan(1e-6);
+    // and the voices are there for the next note
+    expect(rms(y, back + 12000)).toBeGreaterThan(0.001);
+  });
+});
+
+describe('a depth shared out between a setting of the filter and a route', () => {
+  type Share = (a: number) => Partial<EngineParams>;
+  const low = (over: object) => ({ ...plain().filter, cutoff: 100, ...over });
+  const env1 = { a: 0.001, d: 0.1, s: 1, r: 0.3 };
+  const hpf = { cutoff: 50, res: 0, envSrc: 'env1', envAmt: 0, kbd: 0 } as const;
+  const shares: [string, Share][] = [
+    [
+      'the envelope amount',
+      (a) => ({ filter: low({ envAmt: a }), routes: [{ src: 'env1', dst: 'cutoff', amt: 3 - a }] }),
+    ],
+    [
+      'the key follow',
+      (a) => ({ filter: low({ kbd: a }), routes: [{ src: 'kbd', dst: 'cutoff', amt: 3 - a }] }),
+    ],
+    [
+      "the high-pass filter's envelope amount",
+      (a) => ({
+        hpf: { ...hpf, envAmt: a },
+        routes: [{ src: 'env1', dst: 'cutoffHp', amt: 3 - a }],
+      }),
+    ],
+    [
+      "the high-pass filter's key follow",
+      (a) => ({ hpf: { ...hpf, kbd: a }, routes: [{ src: 'kbd', dst: 'cutoffHp', amt: 3 - a }] }),
+    ],
+  ];
+
+  it.each(shares)('stays whole as it goes from one to the other: %s', (_what, share) => {
+    // two octaves up, so the key follow has something to follow
+    const at = (a: number): EngineParams => plain({ env1, ...share(a) });
+    const still = moved(at(1), at(1), 84);
+    const loud = rms(still, AT);
+    expect(loud).toBeGreaterThan(1e-4);
+    // the depth is heard: half of it is another sound
+    expect(
+      biggestGap(still, moved(at(1), { ...at(1), routes: [] }, 84), DONE, LEN) / loud
+    ).toBeGreaterThan(0.1);
+    // to nothing, from nothing, and part of the way
+    for (const [a, b] of [
+      [3, 0],
+      [0, 3],
+      [2, 1],
+    ])
+      expect(biggestGap(moved(at(a), at(b), 84), still, AT, LEN) / loud).toBeLessThan(0.01);
+  });
+
+  it('and between the tuning of the keyboard and the tuning', () => {
+    const at = (k: number): EngineParams =>
+      sine({ kbdBend: k, routes: [{ src: 'kbd', dst: 'pitchAll', amt: 12 }], tune: -k });
+    const y = moved(at(0), at(12));
+    expect(pitchNear(y, AT + 10)).toBeCloseTo(0, 1);
+    expect(pitchNear(y, DONE)).toBeCloseTo(0, 1);
+  });
+});
+
 describe('a switch thrown under a held note', () => {
   const held = (vcaP: EngineParams['vca']): EngineParams =>
     sine({ env2: { a: 0.001, d: 0.02, s: 0.2, r: 0.3 }, vca: vcaP });
@@ -238,6 +323,24 @@ describe('a switch thrown under a held note', () => {
       expect(rms(y, at, at + Math.round(T)) / before).toBeCloseTo(1, 1);
     }
   });
+});
+
+describe("an LFO's waveform switched under a held note", () => {
+  it.each(['lfo', 'lfo2', 'lfo3'] as const)(
+    'takes the depth set to go with it at once: %s',
+    (k) => {
+      // slow enough to stay at the top of its square
+      const p = (sq: number, amt: number): EngineParams =>
+        sine({
+          [k]: { rate: 0.01, mix: { sq }, keySync: true },
+          routes: [{ src: k, dst: 'pitchAll', amt }],
+        });
+      const y = moved(p(1, 9), p(0.25, 36));
+      expect(pitchNear(y, AT - 400)).toBeCloseTo(9, 1);
+      expect(pitchNear(y, AT + 10)).toBeCloseTo(9, 1);
+      expect(pitchNear(y, DONE)).toBeCloseTo(9, 1);
+    }
+  );
 });
 
 describe('the tuning under a held note', () => {
@@ -407,6 +510,35 @@ describe('a new note', () => {
     expect(pitchNear(y, AT + 60)).toBeCloseTo(12, 0);
     expect(rms(y, AT, AT + 92)).toBeGreaterThan(rms(y, DONE, LEN) * 3);
     expect(kink(y, AT + 2, DONE)).toBeLessThan(kink(y, AT - 2400, AT - 256) * 5);
+  });
+
+  it.each([
+    [
+      'a normalled path',
+      sine({ ...vca(0.1), normals: { vcaIn: ['osc1', 1] } }),
+      sine({ ...vca(1), normals: { vcaIn: ['osc1', 0.1] } }),
+    ],
+    [
+      'a route',
+      sine({ ...vca(0.1), routes: [{ src: 'env2', dst: 'amp', amt: 0 }] }),
+      sine({ ...vca(1), routes: [{ src: 'env2', dst: 'amp', amt: -0.9 }] }),
+    ],
+  ])('moves the level of %s with the gain while the last one fades', (_what, from, to) => {
+    // from quiet to as quiet, the gain making up for the path: were the path to land first, it would drop out
+    const trig = { retrig: true, drone: false, repeat: false };
+    const under = (p: EngineParams): Float32Array =>
+      play({ ...from, trig }, [
+        [0, { type: 'noteOn', n: 60, v: 0.9 }],
+        [AT - 256, { type: 'noteOff', n: 60 }],
+        [AT, { type: 'params', p: { ...p, trig } }],
+        [AT, { type: 'noteOn', n: 60, v: 0.9 }],
+      ]);
+    const y = under(to),
+      still = under(from);
+    expect(rms(still, AT - 96, AT)).toBeGreaterThan(1e-4);
+    for (let i = AT; i < DONE; i += 48)
+      expect(rms(y, i, i + 48) / rms(still, i, i + 48)).toBeGreaterThan(0.9);
+    expect(rms(y, DONE) / rms(still, DONE)).toBeCloseTo(1, 1);
   });
 
   it('does not jump the notes under it on a duophonic keyboard', () => {
