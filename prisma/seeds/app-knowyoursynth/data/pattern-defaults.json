@@ -7687,6 +7687,486 @@
     {
       "sound": "poly-d/pd-first-chords",
       "pattern": "researched:poly-d-songs/pd-first-chords"
+    },
+    {
+      "sound": "jupiter-4/j4-unison-bass",
+      "pattern": "researched:jupiter-4-songs/j4-unison-bass"
+    },
+    {
+      "sound": "jupiter-4/j4-menergy-octaves",
+      "pattern": "researched:jupiter-4-songs/j4-menergy-octaves"
+    },
+    {
+      "sound": "jupiter-4/j4-problemes-damour",
+      "pattern": "researched:jupiter-4-songs/j4-problemes-damour"
+    },
+    {
+      "sound": "jupiter-4/j4-daf-bass",
+      "pattern": "researched:jupiter-4-songs/j4-daf-bass"
+    },
+    {
+      "sound": "jupiter-4/j4-zombi-ostinato",
+      "pattern": "researched:jupiter-4-songs/j4-zombi-ostinato"
+    },
+    {
+      "sound": "jupiter-4/j4-outstanding-bass",
+      "pattern": "researched:jupiter-4-songs/j4-outstanding-bass"
+    },
+    {
+      "sound": "jupiter-4/j4-moskow-diskow",
+      "pattern": "researched:jupiter-4-songs/j4-moskow-diskow"
+    },
+    {
+      "sound": "jupiter-4/j4-dirty-talk-bass",
+      "pattern": "researched:jupiter-4-songs/j4-dirty-talk-bass"
+    },
+    {
+      "sound": "jupiter-4/j4-illusion-bass",
+      "pattern": "researched:jupiter-4-songs/j4-illusion-bass"
+    },
+    {
+      "sound": "jupiter-4/j4-super-freak-riff",
+      "pattern": "researched:jupiter-4-songs/j4-super-freak-riff"
+    },
+    {
+      "sound": "jupiter-4/j4-kashif-bass",
+      "pattern": "researched:jupiter-4-songs/j4-kashif-bass"
+    },
+    {
+      "sound": "jupiter-4/j4-outrun-octave-bass",
+      "pattern": "researched:jupiter-4-songs/j4-outrun-octave-bass"
+    },
+    {
+      "sound": "jupiter-4/j4-cybotron-bass",
+      "pattern": "researched:jupiter-4-songs/j4-cybotron-bass"
+    },
+    {
+      "sound": "jupiter-4/j4-deep-house-bass",
+      "pattern": "researched:jupiter-4-songs/j4-deep-house-bass"
+    },
+    {
+      "sound": "jupiter-4/j4-garage-organ-bass",
+      "pattern": "researched:jupiter-4-songs/j4-garage-organ-bass"
+    },
+    {
+      "sound": "jupiter-4/j4-minotaur-bass",
+      "pattern": "researched:jupiter-4-songs/j4-minotaur-bass"
+    },
+    {
+      "sound": "jupiter-4/j4-rockers-bass",
+      "pattern": "researched:jupiter-4-songs/j4-rockers-bass"
+    },
+    {
+      "sound": "jupiter-4/j4-ninos-bass",
+      "pattern": "researched:jupiter-4-songs/j4-ninos-bass"
+    },
+    {
+      "sound": "jupiter-4/j4-dr-mabuse-seq",
+      "pattern": "researched:jupiter-4-songs/j4-dr-mabuse-seq"
+    },
+    {
+      "sound": "jupiter-4/j4-growl-lever",
+      "pattern": "researched:jupiter-4-songs/j4-growl-lever"
+    },
+    {
+      "sound": "jupiter-4/j4-random-arp",
+      "pattern": "researched:jupiter-4-songs/j4-random-arp"
+    },
+    {
+      "sound": "jupiter-4/j4-heart-of-glass-seq",
+      "pattern": "researched:jupiter-4-songs/j4-heart-of-glass-seq"
+    },
+    {
+      "sound": "jupiter-4/j4-supernature-arp",
+      "pattern": "researched:jupiter-4-songs/j4-supernature-arp"
+    },
+    {
+      "sound": "jupiter-4/j4-sirius-arp",
+      "pattern": "researched:jupiter-4-songs/j4-sirius-arp"
+    },
+    {
+      "sound": "jupiter-4/j4-glitter-arp",
+      "pattern": "researched:jupiter-4-songs/j4-glitter-arp"
+    },
+    {
+      "sound": "jupiter-4/j4-pixel-dream-arp",
+      "pattern": "researched:jupiter-4-songs/j4-pixel-dream-arp"
+    },
+    {
+      "sound": "jupiter-4/j4-heavenly-pulse",
+      "pattern": "researched:jupiter-4-songs/j4-heavenly-pulse"
+    },
+    {
+      "sound": "jupiter-4/j4-living-on-video",
+      "pattern": "researched:jupiter-4-songs/j4-living-on-video"
+    },
+    {
+      "sound": "jupiter-4/j4-northern-wasteland",
+      "pattern": "researched:jupiter-4-songs/j4-northern-wasteland"
+    },
+    {
+      "sound": "jupiter-4/j4-at-les-arp",
+      "pattern": "researched:jupiter-4-songs/j4-at-les-arp"
+    },
+    {
+      "sound": "jupiter-4/j4-aquarium-glass",
+      "pattern": "researched:jupiter-4-songs/j4-aquarium-glass"
+    },
+    {
+      "sound": "jupiter-4/j4-cyber-lullaby-arp",
+      "pattern": "researched:jupiter-4-songs/j4-cyber-lullaby-arp"
+    },
+    {
+      "sound": "jupiter-4/j4-outrun-pulse",
+      "pattern": "researched:jupiter-4-songs/j4-outrun-pulse"
+    },
+    {
+      "sound": "jupiter-4/j4-real-hero-arp",
+      "pattern": "researched:jupiter-4-songs/j4-real-hero-arp"
+    },
+    {
+      "sound": "jupiter-4/j4-lay-all-your-love",
+      "pattern": "researched:jupiter-4-songs/j4-lay-all-your-love"
+    },
+    {
+      "sound": "jupiter-4/j4-psychedelic-sweep-arp",
+      "pattern": "researched:jupiter-4-songs/j4-psychedelic-sweep-arp"
+    },
+    {
+      "sound": "jupiter-4/j4-minimal-pulse-arp",
+      "pattern": "researched:jupiter-4-songs/j4-minimal-pulse-arp"
+    },
+    {
+      "sound": "jupiter-4/j4-fractal-shimmer",
+      "pattern": "researched:jupiter-4-songs/j4-fractal-shimmer"
+    },
+    {
+      "sound": "jupiter-4/j4-clockwork-rain",
+      "pattern": "researched:jupiter-4-songs/j4-clockwork-rain"
+    },
+    {
+      "sound": "jupiter-4/j4-french-kiss-riff",
+      "pattern": "researched:jupiter-4-songs/j4-french-kiss-riff"
+    },
+    {
+      "sound": "jupiter-4/j4-brass",
+      "pattern": "researched:jupiter-4-songs/j4-brass"
+    },
+    {
+      "sound": "jupiter-4/j4-clav",
+      "pattern": "researched:jupiter-4-songs/j4-clav"
+    },
+    {
+      "sound": "jupiter-4/j4-piano",
+      "pattern": "researched:jupiter-4-songs/j4-piano"
+    },
+    {
+      "sound": "jupiter-4/j4-organ",
+      "pattern": "researched:jupiter-4-songs/j4-organ"
+    },
+    {
+      "sound": "jupiter-4/j4-voice",
+      "pattern": "researched:jupiter-4-songs/j4-voice"
+    },
+    {
+      "sound": "jupiter-4/j4-love-come-down-keys",
+      "pattern": "researched:jupiter-4-songs/j4-love-come-down-keys"
+    },
+    {
+      "sound": "jupiter-4/j4-mighty-real-chords",
+      "pattern": "researched:jupiter-4-songs/j4-mighty-real-chords"
+    },
+    {
+      "sound": "jupiter-4/j4-brazilian-boogie-keys",
+      "pattern": "researched:jupiter-4-songs/j4-brazilian-boogie-keys"
+    },
+    {
+      "sound": "jupiter-4/j4-rose-rouge-keys",
+      "pattern": "researched:jupiter-4-songs/j4-rose-rouge-keys"
+    },
+    {
+      "sound": "jupiter-4/j4-sexual-healing-keys",
+      "pattern": "researched:jupiter-4-songs/j4-sexual-healing-keys"
+    },
+    {
+      "sound": "jupiter-4/j4-sweden-chords",
+      "pattern": "researched:jupiter-4-songs/j4-sweden-chords"
+    },
+    {
+      "sound": "jupiter-4/j4-jazzy-electronic-chords",
+      "pattern": "researched:jupiter-4-songs/j4-jazzy-electronic-chords"
+    },
+    {
+      "sound": "jupiter-4/j4-haunted-library-organ",
+      "pattern": "researched:jupiter-4-songs/j4-haunted-library-organ"
+    },
+    {
+      "sound": "jupiter-4/j4-krautpop-organ",
+      "pattern": "researched:jupiter-4-songs/j4-krautpop-organ"
+    },
+    {
+      "sound": "jupiter-4/j4-ethiopian-organ",
+      "pattern": "researched:jupiter-4-songs/j4-ethiopian-organ"
+    },
+    {
+      "sound": "jupiter-4/j4-groove-heart-organ",
+      "pattern": "researched:jupiter-4-songs/j4-groove-heart-organ"
+    },
+    {
+      "sound": "jupiter-4/j4-qawwali-harmonium",
+      "pattern": "researched:jupiter-4-songs/j4-qawwali-harmonium"
+    },
+    {
+      "sound": "jupiter-4/j4-sweet-lullaby",
+      "pattern": "researched:jupiter-4-songs/j4-sweet-lullaby"
+    },
+    {
+      "sound": "jupiter-4/j4-still-air",
+      "pattern": "researched:jupiter-4-songs/j4-still-air"
+    },
+    {
+      "sound": "jupiter-4/j4-ethio-vibes",
+      "pattern": "researched:jupiter-4-songs/j4-ethio-vibes"
+    },
+    {
+      "sound": "jupiter-4/j4-pumping-chords",
+      "pattern": "researched:jupiter-4-songs/j4-pumping-chords"
+    },
+    {
+      "sound": "jupiter-4/j4-bell",
+      "pattern": "researched:jupiter-4-songs/j4-bell"
+    },
+    {
+      "sound": "jupiter-4/j4-lever-tremolo",
+      "pattern": "researched:jupiter-4-songs/j4-lever-tremolo"
+    },
+    {
+      "sound": "jupiter-4/j4-chrome-chords",
+      "pattern": "researched:jupiter-4-songs/j4-chrome-chords"
+    },
+    {
+      "sound": "jupiter-4/j4-fifths-two-by-two",
+      "pattern": "researched:jupiter-4-songs/j4-fifths-two-by-two"
+    },
+    {
+      "sound": "jupiter-4/j4-spring-open",
+      "pattern": "researched:jupiter-4-songs/j4-spring-open"
+    },
+    {
+      "sound": "jupiter-4/j4-strings",
+      "pattern": "researched:jupiter-4-songs/j4-strings"
+    },
+    {
+      "sound": "jupiter-4/j4-pwm-pad",
+      "pattern": "researched:jupiter-4-songs/j4-pwm-pad"
+    },
+    {
+      "sound": "jupiter-4/j4-poly-glide",
+      "pattern": "researched:jupiter-4-songs/j4-poly-glide"
+    },
+    {
+      "sound": "jupiter-4/j4-reverse",
+      "pattern": "researched:jupiter-4-songs/j4-reverse"
+    },
+    {
+      "sound": "jupiter-4/j4-sunshine-pad",
+      "pattern": "researched:jupiter-4-songs/j4-sunshine-pad"
+    },
+    {
+      "sound": "jupiter-4/j4-celestial-pad",
+      "pattern": "researched:jupiter-4-songs/j4-celestial-pad"
+    },
+    {
+      "sound": "jupiter-4/j4-quiet-storm-pad",
+      "pattern": "researched:jupiter-4-songs/j4-quiet-storm-pad"
+    },
+    {
+      "sound": "jupiter-4/j4-expansions-pad",
+      "pattern": "researched:jupiter-4-songs/j4-expansions-pad"
+    },
+    {
+      "sound": "jupiter-4/j4-moments-pad",
+      "pattern": "researched:jupiter-4-songs/j4-moments-pad"
+    },
+    {
+      "sound": "jupiter-4/j4-glissando-dome",
+      "pattern": "researched:jupiter-4-songs/j4-glissando-dome"
+    },
+    {
+      "sound": "jupiter-4/j4-destiny-pad",
+      "pattern": "researched:jupiter-4-songs/j4-destiny-pad"
+    },
+    {
+      "sound": "jupiter-4/j4-vapor-pad",
+      "pattern": "researched:jupiter-4-songs/j4-vapor-pad"
+    },
+    {
+      "sound": "jupiter-4/j4-dreamwave-pad",
+      "pattern": "researched:jupiter-4-songs/j4-dreamwave-pad"
+    },
+    {
+      "sound": "jupiter-4/j4-bossa-strings",
+      "pattern": "researched:jupiter-4-songs/j4-bossa-strings"
+    },
+    {
+      "sound": "jupiter-4/j4-magnificat-choir",
+      "pattern": "researched:jupiter-4-songs/j4-magnificat-choir"
+    },
+    {
+      "sound": "jupiter-4/j4-good-life-strings",
+      "pattern": "researched:jupiter-4-songs/j4-good-life-strings"
+    },
+    {
+      "sound": "jupiter-4/j4-le-freak-strings",
+      "pattern": "researched:jupiter-4-songs/j4-le-freak-strings"
+    },
+    {
+      "sound": "jupiter-4/j4-blue-sky-strings",
+      "pattern": "researched:jupiter-4-songs/j4-blue-sky-strings"
+    },
+    {
+      "sound": "jupiter-4/j4-sorrowful-strings",
+      "pattern": "researched:jupiter-4-songs/j4-sorrowful-strings"
+    },
+    {
+      "sound": "jupiter-4/j4-ensemble-switch",
+      "pattern": "researched:jupiter-4-songs/j4-ensemble-switch"
+    },
+    {
+      "sound": "jupiter-4/j4-sandpaper-strings",
+      "pattern": "researched:jupiter-4-songs/j4-sandpaper-strings"
+    },
+    {
+      "sound": "jupiter-4/j4-crossing-glides",
+      "pattern": "researched:jupiter-4-songs/j4-crossing-glides"
+    },
+    {
+      "sound": "jupiter-4/j4-sax",
+      "pattern": "researched:jupiter-4-songs/j4-sax"
+    },
+    {
+      "sound": "jupiter-4/j4-trill",
+      "pattern": "researched:jupiter-4-songs/j4-trill"
+    },
+    {
+      "sound": "jupiter-4/j4-solo-lead",
+      "pattern": "researched:jupiter-4-songs/j4-solo-lead"
+    },
+    {
+      "sound": "jupiter-4/j4-genius-of-love",
+      "pattern": "researched:jupiter-4-songs/j4-genius-of-love"
+    },
+    {
+      "sound": "jupiter-4/j4-funkytown-riff",
+      "pattern": "researched:jupiter-4-songs/j4-funkytown-riff"
+    },
+    {
+      "sound": "jupiter-4/j4-magic-fly-lead",
+      "pattern": "researched:jupiter-4-songs/j4-magic-fly-lead"
+    },
+    {
+      "sound": "jupiter-4/j4-jazz-carnival-lead",
+      "pattern": "researched:jupiter-4-songs/j4-jazz-carnival-lead"
+    },
+    {
+      "sound": "jupiter-4/j4-truth-whistle",
+      "pattern": "researched:jupiter-4-songs/j4-truth-whistle"
+    },
+    {
+      "sound": "jupiter-4/j4-ghibli-flute",
+      "pattern": "researched:jupiter-4-songs/j4-ghibli-flute"
+    },
+    {
+      "sound": "jupiter-4/j4-chip-square-melody",
+      "pattern": "researched:jupiter-4-songs/j4-chip-square-melody"
+    },
+    {
+      "sound": "jupiter-4/j4-shakuhachi-breath",
+      "pattern": "researched:jupiter-4-songs/j4-shakuhachi-breath"
+    },
+    {
+      "sound": "jupiter-4/j4-kano-zap-lead",
+      "pattern": "researched:jupiter-4-songs/j4-kano-zap-lead"
+    },
+    {
+      "sound": "jupiter-4/j4-flammende-lead",
+      "pattern": "researched:jupiter-4-songs/j4-flammende-lead"
+    },
+    {
+      "sound": "jupiter-4/j4-ghost-town-wail",
+      "pattern": "researched:jupiter-4-songs/j4-ghost-town-wail"
+    },
+    {
+      "sound": "jupiter-4/j4-runaway-lead",
+      "pattern": "researched:jupiter-4-songs/j4-runaway-lead"
+    },
+    {
+      "sound": "jupiter-4/j4-rhythm-dancer-lead",
+      "pattern": "researched:jupiter-4-songs/j4-rhythm-dancer-lead"
+    },
+    {
+      "sound": "jupiter-4/j4-snow-goose-lead",
+      "pattern": "researched:jupiter-4-songs/j4-snow-goose-lead"
+    },
+    {
+      "sound": "jupiter-4/j4-synthwave-sax",
+      "pattern": "researched:jupiter-4-songs/j4-synthwave-sax"
+    },
+    {
+      "sound": "jupiter-4/j4-morning-mood-flute",
+      "pattern": "researched:jupiter-4-songs/j4-morning-mood-flute"
+    },
+    {
+      "sound": "jupiter-4/j4-bottle-flute",
+      "pattern": "researched:jupiter-4-songs/j4-bottle-flute"
+    },
+    {
+      "sound": "jupiter-4/j4-bent-lead",
+      "pattern": "researched:jupiter-4-songs/j4-bent-lead"
+    },
+    {
+      "sound": "jupiter-4/j4-twin-lead",
+      "pattern": "researched:jupiter-4-songs/j4-twin-lead"
+    },
+    {
+      "sound": "jupiter-4/j4-flash-brass",
+      "pattern": "researched:jupiter-4-songs/j4-flash-brass"
+    },
+    {
+      "sound": "jupiter-4/j4-dtrain-brass",
+      "pattern": "researched:jupiter-4-songs/j4-dtrain-brass"
+    },
+    {
+      "sound": "jupiter-4/j4-tv-action-brass",
+      "pattern": "researched:jupiter-4-songs/j4-tv-action-brass"
+    },
+    {
+      "sound": "jupiter-4/j4-lever-brass",
+      "pattern": "researched:jupiter-4-songs/j4-lever-brass"
+    },
+    {
+      "sound": "jupiter-4/j4-duet-horns",
+      "pattern": "researched:jupiter-4-songs/j4-duet-horns"
+    },
+    {
+      "sound": "jupiter-4/j4-electric-sanza",
+      "pattern": "researched:jupiter-4-songs/j4-electric-sanza"
+    },
+    {
+      "sound": "jupiter-4/j4-reggae-pop-pluck",
+      "pattern": "researched:jupiter-4-songs/j4-reggae-pop-pluck"
+    },
+    {
+      "sound": "jupiter-4/j4-chill-chop-pluck",
+      "pattern": "researched:jupiter-4-songs/j4-chill-chop-pluck"
+    },
+    {
+      "sound": "jupiter-4/j4-flamenco-pluck",
+      "pattern": "researched:jupiter-4-songs/j4-flamenco-pluck"
+    },
+    {
+      "sound": "jupiter-4/j4-highlife-guitar",
+      "pattern": "researched:jupiter-4-songs/j4-highlife-guitar"
     }
   ],
   "notDefault": [

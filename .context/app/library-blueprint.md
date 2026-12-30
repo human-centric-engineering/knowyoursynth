@@ -126,8 +126,8 @@ rest of its set is written.
 ## Every synth, in this order
 
 All 76 other libraries are brought up to the blueprint, each with its own brief. The TB-303 and TD-3 (t-486) and the
-Jupiter-8 (t-487) are done, and this page is corrected from them (t-488). The Minimoog Model D (t-489), the D MINI (t-510) and the
-Poly D (t-507) are done since. The rest follow in groups of like synths, on the
+Jupiter-8 (t-487) are done, and this page is corrected from them (t-488). The Minimoog Model D (t-489), the D MINI (t-510), the
+Poly D (t-507) and the Jupiter-4 (t-490) are done since. The rest follow in groups of like synths, on the
 Hub under §73.
 
 **One synth is one PR**, sized L, so the owner can listen to each as it lands. Two share a PR, sized XL, only where

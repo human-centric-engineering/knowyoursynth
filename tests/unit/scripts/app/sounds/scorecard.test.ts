@@ -19,6 +19,7 @@ import {
   type Played,
 } from '@/scripts/app/sounds/brief-kit';
 import { BRIEF as D_MINI } from '@/scripts/app/sounds/d-mini/brief';
+import { BRIEF as JUPITER_4 } from '@/scripts/app/sounds/jupiter-4/brief';
 import { BRIEF as JUPITER_8 } from '@/scripts/app/sounds/jupiter-8/brief';
 import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
 import { BRIEF as MINIMOOG } from '@/scripts/app/sounds/minimoog-model-d/brief';
@@ -37,6 +38,7 @@ const BRIEFS: Record<string, Brief> = {
   'minimoog-model-d': MINIMOOG,
   'd-mini': D_MINI,
   'poly-d': POLY_D,
+  'jupiter-4': JUPITER_4,
 };
 const [written] = writeSounds(modelD, SOUNDS.slice(0, 1));
 type Notes = Played['sound']['phrase']['steps'];
@@ -256,6 +258,88 @@ describe('the briefs', () => {
     expect(used('Its own distortion', { values: { 'fx.distOn': false } })).toBe(false);
     expect(used('The high-pass ladder', { values: { 'filter.mode': 'hp' } })).toBe(true);
     expect(used('The high-pass ladder', { values: { 'filter.mode': 'lp' } })).toBe(false);
+  });
+
+  describe('the Jupiter-4’s', () => {
+    const chord = (size: number): Notes =>
+      [48, 52, 55, 59].slice(0, size).map((midi) => [0, midi, 1, 0.8]);
+    const used = (name: string, values: Played['values'], size = 1, over: Partial<Played> = {}) =>
+      JUPITER_4.abilities
+        .find((a) => a.name === name)!
+        .used(played({ values, ...over }, chord(size)));
+    const wheel = { pattern: { ...riff, lanes: ['@wheel'] } };
+
+    it('chords need its ensemble, a poly mode and no arpeggio', () => {
+      const name = 'Four voices through its ensemble';
+      const values = { 'kbd.assign': 'poly1', 'ens.on': true };
+      expect(used(name, values, 4)).toBe(true);
+      expect(used(name, values, 3)).toBe(false);
+      expect(used(name, { ...values, 'ens.on': false }, 4)).toBe(false);
+      expect(used(name, { ...values, 'kbd.assign': 'uni1' }, 4)).toBe(false);
+      expect(used(name, values, 4, { arpeggiating: true })).toBe(false);
+    });
+
+    it('strings need the LFO on the width of a pulse', () => {
+      const name = 'Strings from one oscillator';
+      const values = {
+        'vco.waveform': 'pulse',
+        'vco.pwMode': 'mod',
+        'vco.pw': 6,
+        'ens.on': true,
+      };
+      expect(used(name, values)).toBe(true);
+      expect(used(name, { ...values, 'vco.pwMode': 'manual' })).toBe(false);
+      expect(used(name, { ...values, 'vco.waveform': 'saw' })).toBe(false);
+      expect(used(name, { ...values, 'ens.on': false })).toBe(false);
+    });
+
+    it('fast LFO has to reach 20 Hz and something to move', () => {
+      const name = 'An LFO at audio rate';
+      expect(used(name, { 'lfo.rate': 9, 'vcf.lfoMod': 4 })).toBe(true);
+      expect(used(name, { 'lfo.rate': 9 })).toBe(false);
+      expect(used(name, { 'lfo.rate': 6, 'vcf.lfoMod': 4 })).toBe(false);
+      const bent = { 'lfo.rate': 6, 'vcf.lfoMod': 4, 'lfo.bend': 5 };
+      expect(used(name, bent)).toBe(false);
+      expect(used(name, { ...bent, 'lfo.bendWide': 'wide' })).toBe(true);
+      const lever = { 'lfo.rate': 9, 'bend.vcf': 'lfo', 'bend.lfoMod': 8 };
+      expect(used(name, lever)).toBe(false);
+      expect(used(name, lever, 1, wheel)).toBe(true);
+    });
+
+    it('random filter counts only on the arpeggio’s own clock', () => {
+      const name = 'Arpeggio and random filter on one clock';
+      const values = { 'trig.vcfMod': 4, 'trig.vcfClock': 'int' };
+      expect(used(name, values, 4, { arpeggiating: true })).toBe(true);
+      expect(used(name, values, 4)).toBe(false);
+      expect(used(name, { ...values, 'trig.vcfClock': 'ext' }, 4, { arpeggiating: true })).toBe(
+        false
+      );
+    });
+
+    it('modes count only with the notes that show them', () => {
+      expect(used('UNISON 2', { 'kbd.assign': 'uni2' }, 2)).toBe(true);
+      expect(used('UNISON 2', { 'kbd.assign': 'uni2' }, 1)).toBe(false);
+      expect(used('UNISON 2', { 'kbd.assign': 'poly1' }, 2)).toBe(false);
+      const slide = { 'kbd.assign': 'poly2', 'kbd.portaOn': true, 'kbd.portamento': 4 };
+      expect(used('Chords that slide', slide, 3)).toBe(true);
+      expect(used('Chords that slide', slide, 2)).toBe(false);
+      expect(used('Chords that slide', { ...slide, 'kbd.portaOn': false }, 3)).toBe(false);
+    });
+
+    it('inverted envelope has to move the filter', () => {
+      const name = 'The filter envelope upside down';
+      expect(used(name, { 'vcf.polarity': 'inverted', 'vcf.envMod': 5 })).toBe(true);
+      expect(used(name, { 'vcf.polarity': 'inverted', 'vcf.envMod': 0 })).toBe(false);
+      expect(used(name, { 'vcf.polarity': 'normal', 'vcf.envMod': 5 })).toBe(false);
+    });
+
+    it('lever has to be pushed, and to be switched to something', () => {
+      const values = { 'bend.vca': 'bend', 'bend.sens': 6 };
+      expect(used('The lever', values, 1, wheel)).toBe(true);
+      expect(used('The lever', values)).toBe(false);
+      expect(used('The lever', { ...values, 'bend.vca': 'off' }, 1, wheel)).toBe(false);
+      expect(used('The lever', { ...values, 'bend.vca': 'lfo' }, 1, wheel)).toBe(false);
+    });
   });
 
   it('are all tested here', () => {

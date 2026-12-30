@@ -8,6 +8,10 @@
  * See `.context/app/sound-specs.md`.
  */
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
+import { ADVANCED } from '@/scripts/app/sounds/jupiter-4/advanced';
+import { beatRiff } from '@/scripts/app/sounds/riff-songs';
+
+export { EFFECTS } from '@/scripts/app/sounds/jupiter-4/effects';
 
 export const SOUNDS: SoundSpec[] = [
   {
@@ -122,21 +126,13 @@ export const SOUNDS: SoundSpec[] = [
     id: 'j4-strings',
     name: 'Ensemble Strings',
     ref: 'Soft string chords that swell, shimmer and fade slowly, as the Jupiter-4’s STRINGS preset played them',
-    artist: 'Classic technique',
+    artist: '1970s synth-pop',
     tags: ['strings', 'synth-pop', '70s'],
     level: 1,
     blurb: 'Soft string chords that swell in, shimmer and fade slowly.',
     how: 'The VCO plays a pulse whose width the LFO sweeps to and fro (pulse-width modulation), which sounds like many players slightly out of step. The ensemble chorus adds width, the filter takes off the edge, and a slow VCA envelope lets chords swell and fade.',
     bpm: 70,
-    riff: [
-      [0, 57, 3.8],
-      [0, 60, 3.8],
-      [0, 64, 3.8],
-      [4, 53, 3.8],
-      [4, 57, 3.8],
-      [4, 60, 3.8],
-      [4, 65, 3.8],
-    ],
+    riff: beatRiff('A2+E3*4 F2+C3*4', 'C4*2 B3*2 A3*2 C4*2', 'E4*4 F4*3 E4*1'),
     steps: [
       {
         title: 'A swept pulse wave',
@@ -206,13 +202,18 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 8',
         hear: 'Chords hang over into each other.',
       },
+      {
+        id: 'vco.pw',
+        try: 'Lower to 2',
+        hear: 'A shallower sweep: fewer players, closer together.',
+      },
     ],
   },
   {
     id: 'j4-unison-bass',
     name: 'Unison Bass',
     ref: 'All four voices stacked on one note for a heavy, punchy early-1980s synth-pop bass',
-    artist: 'Classic technique',
+    artist: 'Synth-pop',
     tags: ['bass', 'synth-pop', '80s'],
     level: 1,
     blurb: 'A heavy, punchy bass with all four voices stacked on each note.',
@@ -304,7 +305,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'j4-brass',
     name: 'Synth Brass',
     ref: 'Brassy chords that bite at the front of each stab, built like the Jupiter-4’s TRUMPET preset',
-    artist: 'Classic technique',
+    artist: '1970s pop',
     tags: ['brass', 'pop', '70s'],
     level: 1,
     blurb: 'Brassy chords that bite at the front of each stab.',
@@ -401,7 +402,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'j4-burble',
     name: 'Computer Burble',
     ref: 'A filter leaping to a new random setting many times a second: a 1970s film computer at work',
-    artist: 'Classic technique',
+    artist: 'Science-fiction soundtracks',
     tags: ['fx', 'soundtrack', '70s'],
     level: 2,
     blurb: 'A held note whose filter jumps to a new random setting many times a second.',
@@ -477,7 +478,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'j4-clav',
     name: 'Clavichord',
     ref: 'A thin, plucky, nasal keyboard for funky chords, modelled on the Jupiter-4’s CLAVICHORD preset',
-    artist: 'Classic technique',
+    artist: 'Funk',
     tags: ['keys', 'funk', '70s'],
     level: 1,
     blurb: 'A thin, plucky keyboard sound with a nasal edge, for funky chords.',
@@ -571,9 +572,9 @@ export const SOUNDS: SoundSpec[] = [
     id: 'j4-pwm-pad',
     name: 'Slow PWM Pad',
     ref: 'A wide pad that breathes slowly and takes a second to arrive, like a late-1970s Roland string machine',
-    artist: 'Classic technique',
+    artist: 'Ambient',
     tags: ['pad', 'ambient', '70s'],
-    level: 1,
+    level: 2,
     blurb: 'A wide, slowly breathing pad that takes a second to swell in.',
     how: 'A pulse wave whose width the LFO sweeps very slowly, so the chord seems to breathe. The sub-oscillator adds a soft floor, the filter keeps it dark, and long envelope times with the ensemble make it wide and soft.',
     bpm: 60,
@@ -662,7 +663,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'j4-voice',
     name: 'Synth Voice',
     ref: 'The Jupiter-4’s VOICE preset rebuilt: a soft, vowel-like choir with vibrato that arrives late',
-    artist: 'Classic technique',
+    artist: 'Synth-pop',
     tags: ['pad', 'synth-pop', '70s'],
     level: 2,
     blurb: 'A soft, vowel-like choir tone with vibrato that arrives late.',
@@ -745,7 +746,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'j4-sax',
     name: 'Reedy Sax',
     ref: 'A breathy, reedy solo line that growls at the start of each note, from the Jupiter-4’s SAX preset',
-    artist: 'Classic technique',
+    artist: 'Jazz',
     tags: ['wind', 'jazz', '70s'],
     level: 2,
     blurb: 'A breathy, reedy solo line with a little growl at the front of each note.',
@@ -840,7 +841,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'j4-piano',
     name: 'Synth Piano',
     ref: 'A bright struck tone that dies away like a piano note, rebuilt from the Jupiter-4’s PIANO preset',
-    artist: 'Classic technique',
+    artist: '1970s pop',
     tags: ['keys', 'pop', '70s'],
     level: 1,
     blurb: 'A bright, struck keyboard tone that dies away like a piano note.',
@@ -916,7 +917,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'j4-wind',
     name: 'Wind',
     ref: 'Noise and a slowly drifting resonant filter make gusting wind, a 1970s synth sound effect',
-    artist: 'Classic technique',
+    artist: 'Sound effects',
     tags: ['fx', 'soundtrack', '70s'],
     level: 1,
     blurb: 'Gusting wind made from noise and a slowly moving resonant filter.',
@@ -942,7 +943,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.cutoff': 5.4,
           'vcf.res': 7.5,
           'vcf.lfoMod': 6,
-          'lfo.rate': 2.2,
+          'lfo.rate': 1.4,
         },
         notes: {
           'lfo.rate': 'the cutoff rises and falls every four seconds or so.',
@@ -987,7 +988,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'j4-trill',
     name: 'Trill Lead',
     ref: 'A singing lead that flips quickly between two notes when the wheel goes up, as late-1970s solos did',
-    artist: 'Classic technique',
+    artist: 'Progressive rock',
     tags: ['lead', 'prog', '70s'],
     level: 2,
     blurb: 'A singing lead whose pitch flips quickly between two notes when the wheel is pushed.',
@@ -1045,7 +1046,7 @@ export const SOUNDS: SoundSpec[] = [
       },
       {
         id: 'lfo.bend',
-        try: 'Push it up while playing',
+        try: 'Hold the mod wheel up and push LFO BEND while playing',
         hear: 'The trill speeds up; it is a live control.',
       },
     ],
@@ -1054,7 +1055,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'j4-poly-glide',
     name: 'Gliding Chords',
     ref: 'Whole chords sliding into each other, the Jupiter-4’s rare polyphonic portamento at work',
-    artist: 'Classic technique',
+    artist: 'Synth-pop',
     tags: ['pad', 'synth-pop', '80s'],
     level: 2,
     blurb: 'Chords whose notes slide into each other as you change them.',
@@ -1126,20 +1127,13 @@ export const SOUNDS: SoundSpec[] = [
     id: 'j4-reverse',
     name: 'Reverse Swell',
     ref: 'Notes that start dark, close further, then open as they fade, for slow 1970s ambient keyboards',
-    artist: 'Classic technique',
+    artist: 'Ambient',
     tags: ['pad', 'ambient', '70s'],
     level: 3,
     blurb: 'Notes that start dark, close further, then open up as they fade.',
     how: 'POLARITY turns the filter envelope upside down, so it closes the filter instead of opening it. The cutoff is set high, the inverted envelope pulls it down slowly as the note goes on, and it rises again during the release.',
     bpm: 64,
-    riff: [
-      [0, 52, 3],
-      [0, 59, 3],
-      [0, 64, 3],
-      [4, 50, 3],
-      [4, 57, 3],
-      [4, 62, 3],
-    ],
+    riff: beatRiff('E3+B3+E4*4~3 D3+A3+D4*4~3.6'),
     steps: [
       {
         title: 'Turn the envelope over',
@@ -1192,7 +1186,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'j4-tom',
     name: 'Synth Tom',
     ref: 'A short, round hit with a ringing filter: the synth tom of late-1970s disco',
-    artist: 'Classic technique',
+    artist: 'Disco',
     tags: ['perc', 'disco', '70s'],
     level: 2,
     blurb: 'A short, round drum hit with a ringing filter.',
@@ -1264,18 +1258,13 @@ export const SOUNDS: SoundSpec[] = [
     id: 'j4-bell',
     name: 'Audio-Rate Bell',
     ref: 'Running the LFO at audio rate turns the tone into a metallic, clanging 1970s synth bell',
-    artist: 'Classic technique',
+    artist: 'Ambient',
     tags: ['keys', 'ambient', '70s'],
     level: 3,
     blurb: 'A metallic, clangy bell made by running the LFO at audio rate.',
     how: 'The Jupiter-4’s LFO reaches 80 Hz, fast enough to modulate the VCO at audio rate. That adds new, out-of-tune partials to the tone, which sound metallic. A long, sustainless VCA envelope makes it ring like a bell.',
     bpm: 80,
-    riff: [
-      [0, 72, 1.4],
-      [1.5, 76, 1.4],
-      [3, 79, 0.9],
-      [4, 74, 2.8],
-    ],
+    riff: beatRiff('C5*1.5~1.4 E5*1.5~1.4 G5*1~0.9 D5*4~3.8'),
     steps: [
       {
         title: 'LFO at audio rate',
@@ -1337,19 +1326,13 @@ export const SOUNDS: SoundSpec[] = [
     id: 'j4-random-arp',
     name: 'Random Sequence',
     ref: 'A held chord played back at random while the filter jumps each step, close to Tangerine Dream’s sequences',
-    artist: 'Classic technique',
+    artist: 'Electronica',
     tags: ['seq', 'electronic', '70s'],
     level: 3,
     blurb: 'A held chord played back at random, with a filter that jumps on every step.',
     how: 'The arpeggio in RANDOM plays the held notes in no order, and the sample-and-hold, clocked by the same trigger generator, moves the filter to a new random setting on every step. HOLD keeps it going with your hands off the keys.',
     bpm: 100,
-    riff: [
-      [0, 45, 7.8],
-      [0, 52, 7.8],
-      [0, 57, 7.8],
-      [0, 60, 7.8],
-      [0, 64, 7.8],
-    ],
+    riff: beatRiff('A2+E3+A3+C4*8'),
     steps: [
       {
         title: 'Random order, held',
@@ -1413,7 +1396,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'j4-solo-lead',
     name: 'Delayed-Vibrato Lead',
     ref: 'A bright, singing solo line whose vibrato comes in on long notes, for a late-1970s synth break',
-    artist: 'Classic technique',
+    artist: 'Synth rock',
     tags: ['lead', 'rock', '70s'],
     level: 1,
     blurb: 'A bright, singing lead line with vibrato that comes in on long notes.',
@@ -1484,7 +1467,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'j4-organ',
     name: 'Combo Organ',
     ref: 'A buzzy, sustained tone with an octave below each note, as 1960s combo organs sounded',
-    artist: 'Classic technique',
+    artist: '1960s rock organ',
     tags: ['keys', 'rock', '60s'],
     level: 1,
     blurb: 'A buzzy, sustained organ with an octave below each note.',
@@ -1627,6 +1610,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 7',
         hear: 'A wetter, more bubbling sequence.',
       },
+      {
+        id: 'env_f.decay',
+        try: 'Raise to 4.5',
+        hear: 'Longer, wetter plucks that start to run together.',
+      },
     ],
   },
   {
@@ -1711,6 +1699,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 3',
         hear: 'Slidier, more rubbery leaps.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 5',
+        hear: 'A quackier, more rubbery hook.',
+      },
     ],
   },
   {
@@ -1785,6 +1778,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 7',
         hear: 'A squelchier, more vocal riff.',
       },
+      {
+        id: 'vcf.envMod',
+        try: 'Raise to 5',
+        hear: 'Each note opens wider: a harder pop.',
+      },
     ],
   },
   {
@@ -1858,6 +1856,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'trig.vcfMod',
         try: 'Raise to 6',
         hear: 'Wilder jumps: a computer gone mad.',
+      },
+      {
+        id: 'kbd.arpMode',
+        try: 'Set to RANDOM',
+        hear: 'The order is thrown as well as the filter.',
       },
     ],
   },
@@ -1936,6 +1939,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 5',
         hear: 'Longer, dreamier glides.',
       },
+      {
+        id: 'lfo.delay',
+        try: 'Drop to 0',
+        hear: 'The vibrato is there from the first instant, and the line stops breathing.',
+      },
     ],
   },
   {
@@ -2005,6 +2013,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.envMod',
         try: 'Raise to 7',
         hear: 'A brighter, zappier bass.',
+      },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 6',
+        hear: 'A sharper, wetter click on every step.',
       },
     ],
   },
@@ -2079,6 +2092,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.res',
         try: 'Raise to 7',
         hear: 'A more vocal, “oh yeah” bass.',
+      },
+      {
+        id: 'kbd.portamento',
+        try: 'Raise to 3',
+        hear: 'The slides take so long that the notes melt together.',
       },
     ],
   },
@@ -2175,6 +2193,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 8',
         hear: 'A harsher, acid-tinged sequence.',
       },
+      {
+        id: 'vcf.envMod',
+        try: 'Raise to 7',
+        hear: 'A brighter, more violent snap.',
+      },
     ],
   },
   {
@@ -2256,6 +2279,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 8',
         hear: 'A harsher, bell-like clang.',
       },
+      {
+        id: 'lfo.rate',
+        try: 'Drop to 7',
+        hear: 'Slow enough to hear as a flutter: the metal comes apart.',
+      },
     ],
   },
   {
@@ -2336,6 +2364,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch off',
         hear: 'A drier, punchier bass.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 7',
+        hear: 'A squelchier bounce.',
+      },
     ],
   },
   {
@@ -2348,20 +2381,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A bright, rising and falling arpeggio building tension before the band crashes in.',
     how: 'The Alan Parsons Project’s “Sirius” builds tension with a bright, rising-and-falling arpeggio. UP/DOWN in sixteenths through held chords, a bright saw and the ensemble.',
     bpm: 124,
-    riff: [
-      [0, 50, 7.95],
-      [0, 53, 7.95],
-      [0, 57, 7.95],
-      [8, 58, 7.95],
-      [8, 62, 7.95],
-      [8, 65, 7.95],
-      [16, 48, 7.95],
-      [16, 52, 7.95],
-      [16, 55, 7.95],
-      [24, 50, 7.95],
-      [24, 53, 7.95],
-      [24, 57, 7.95],
-    ],
+    riff: beatRiff('D3+F3+A3*4 A#3+D4+F4*4 C3+E3+G3*4 D3+F3+A3*4'),
     steps: [
       {
         title: 'Up and down',
@@ -2412,6 +2432,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Set to UP',
         hear: 'A climbing, more insistent pattern.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Drop to 4',
+        hear: 'A muffled arpeggio, as if behind a curtain.',
+      },
     ],
   },
   {
@@ -2424,24 +2449,10 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'Warm, hazy, gently gliding chords for a lazy summer afternoon.',
     how: 'Roy Ayers’s “Everybody Loves the Sunshine” glows with warm, hazy synth chords. A pulse with LFO PWM and the ensemble, and a short portamento so each chord eases into the next.',
     bpm: 88,
-    riff: [
-      [0, 54, 3.9],
-      [0, 58, 3.9],
-      [0, 61, 3.9],
-      [0, 65, 3.9],
-      [4, 53, 3.9],
-      [4, 56, 3.9],
-      [4, 60, 3.9],
-      [4, 63, 3.9],
-      [8, 54, 3.9],
-      [8, 58, 3.9],
-      [8, 61, 3.9],
-      [8, 65, 3.9],
-      [12, 56, 3.9],
-      [12, 59, 3.9],
-      [12, 63, 3.9],
-      [12, 66, 3.9],
-    ],
+    riff: beatRiff(
+      'F#3+A#3+C#4*4 F3+G#3+C4*4 F#3+A#3+C#4*4 G#3+B3+D#4*4',
+      'F4*1.5 G#4*1.5 F4*1 D#4*3 F4*1 F4*1.5 C#5*1.5 A#4*1 F#4*2 G#4*2'
+    ),
     steps: [
       {
         title: 'Warm',
@@ -2466,7 +2477,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 1.5,
           'vcf.envMod': 2,
           'vcf.kybd': '70',
-          'env_f.attack': 2,
+          'env_f.attack': 5,
           'env_f.decay': 5,
           'env_f.sustain': 7,
           'env_f.release': 5,
@@ -2478,7 +2489,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'glide',
         why: 'A gentle attack; a short PORTAMENTO; the ensemble on.',
         set: {
-          'env_a.attack': 2,
+          'env_a.attack': 5,
           'env_a.decay': 5,
           'env_a.sustain': 9,
           'env_a.release': 5,
@@ -2495,6 +2506,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'kbd.portamento',
         try: 'Raise to 3.5',
         hear: 'Lazier, woozier slides.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 6.5',
+        hear: 'The haze burns off: brighter chords.',
       },
     ],
   },
@@ -2551,7 +2567,7 @@ export const SOUNDS: SoundSpec[] = [
           'env_f.release': 3,
           'vco.lfoMod': 2,
           'lfo.rate': 5.99,
-          'lfo.delay': 3.5,
+          'lfo.delay': 1.6,
         },
         listen: 'a bright, singing tone.',
       },
@@ -2577,6 +2593,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.res',
         try: 'Raise to 5',
         hear: 'A squelchier, more Moog-like lead.',
+      },
+      {
+        id: 'vco.sub',
+        try: 'Switch off',
+        hear: 'A lighter, thinner lead.',
       },
     ],
   },
@@ -2659,6 +2680,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.lfoMod',
         try: 'Raise to 3',
         hear: 'A faster-sounding motor.',
+      },
+      {
+        id: 'lfo.rate',
+        try: 'Raise to 6.8',
+        hear: 'The motor turns faster.',
       },
     ],
   },
@@ -2757,6 +2783,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 2',
         hear: 'More slides: a more vocal line.',
       },
+      {
+        id: 'vco.pw',
+        try: 'Drop to 3',
+        hear: 'A wider pulse: rounder and less nasal.',
+      },
     ],
   },
   {
@@ -2842,6 +2873,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Drop to 0',
         hear: 'The LFO at its normal top: a softer, gong-like clank.',
       },
+      {
+        id: 'noise.on',
+        try: 'Switch off',
+        hear: 'The ring without the hammer.',
+      },
     ],
   },
   {
@@ -2897,7 +2933,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A soft attack, a long release; the ensemble on.',
         set: {
-          'env_a.attack': 1,
+          'env_a.attack': 4,
           'env_a.decay': 5,
           'env_a.sustain': 10,
           'env_a.release': 6.5,
@@ -2912,6 +2948,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'env_a.release',
         try: 'Raise to 8',
         hear: 'A longer echo into the dark.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 6',
+        hear: 'The square’s buzz comes back: less a whistle, more a reed.',
       },
     ],
   },
@@ -3008,6 +3049,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 5',
         hear: 'A brighter, more urgent menace.',
       },
+      {
+        id: 'vco.sub',
+        try: 'Switch off',
+        hear: 'The floor drops out: a thinner, nervier line.',
+      },
     ],
   },
   {
@@ -3067,7 +3113,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A soft attack; the ensemble on.',
         set: {
-          'env_a.attack': 1.5,
+          'env_a.attack': 4,
           'env_a.decay': 4,
           'env_a.sustain': 10,
           'env_a.release': 4.5,
@@ -3083,6 +3129,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch off',
         hear: 'A purer, ocarina-like tone.',
       },
+      {
+        id: 'lfo.delay',
+        try: 'Drop to 1.5',
+        hear: 'Vibrato on every note, not only the long ones.',
+      },
     ],
   },
   {
@@ -3095,20 +3146,10 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'Soft, sparse, gently fading chords with long silences between.',
     how: 'C418’s game music leaves soft, sparse chords to fade into silence. A saw through a low filter that follows the keys, both envelopes with no sustain, so each chord darkens and dies like a soft piano.',
     bpm: 72,
-    riff: [
-      [0, 60, 3.5],
-      [0, 64, 3.5],
-      [0, 67, 3.5],
-      [0, 71, 3.5],
-      [6, 57, 3.5],
-      [6, 64, 3.5],
-      [6, 67, 3.5],
-      [6, 72, 3.5],
-      [12, 53, 3.5],
-      [12, 60, 3.5],
-      [12, 64, 3.5],
-      [12, 69, 3.5],
-    ],
+    riff: beatRiff(
+      'C3*6~5.5 A2*6~5.5 F2*4~3.6',
+      '-*1 E4+B4*5~4 -*1 E4+C5*5~4 -*1 C4+A4*1.5~1.4 G4*1.5~1.4'
+    ),
     steps: [
       {
         title: 'Saw',
@@ -3156,6 +3197,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.cutoff',
         try: 'Raise to 5.5',
         hear: 'Brighter, more glassy chords.',
+      },
+      {
+        id: 'env_a.release',
+        try: 'Drop to 3',
+        hear: 'The silence starts at once when the keys are let go.',
       },
     ],
   },
@@ -3238,6 +3284,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Set to RANDOM',
         hear: 'Glitter scattered in no order.',
       },
+      {
+        id: 'vco.pw',
+        try: 'Drop to 0',
+        hear: 'A square: hollower and less icy.',
+      },
     ],
   },
   {
@@ -3289,7 +3340,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A slow attack, a long release; the ensemble on.',
         set: {
-          'env_a.attack': 5,
+          'env_a.attack': 7,
           'env_a.decay': 5,
           'env_a.sustain': 10,
           'env_a.release': 7,
@@ -3304,6 +3355,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'trig.rate',
         try: 'Raise to 6',
         hear: 'Faster lurches: panic setting in.',
+      },
+      {
+        id: 'trig.vcfMod',
+        try: 'Drop to 2',
+        hear: 'The lurches shrink to a slow drift.',
       },
     ],
   },
@@ -3373,6 +3429,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.waveform',
         try: 'Set to PULSE',
         hear: 'A thinner, more NES-like tone.',
+      },
+      {
+        id: 'kbd.hold',
+        try: 'Switch off and let go of the keys',
+        hear: 'The pattern stops with your hand.',
       },
     ],
   },
@@ -3449,6 +3510,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Set to 4’',
         hear: 'An octave up: a brighter, tinier melody.',
       },
+      {
+        id: 'vco.waveform',
+        try: 'Set to PULSE, with PW at 8',
+        hear: 'A thinner game-console voice.',
+      },
     ],
   },
   {
@@ -3492,7 +3558,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 2,
           'vcf.envMod': 3,
           'vcf.kybd': '40',
-          'env_f.attack': 3,
+          'env_f.attack': 5,
           'env_f.decay': 5,
           'env_f.sustain': 6,
           'env_f.release': 4,
@@ -3507,7 +3573,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'glide',
         why: 'UNISON 1, a long PORTAMENTO; the ensemble on.',
         set: {
-          'env_a.attack': 2,
+          'env_a.attack': 4.5,
           'env_a.decay': 4,
           'env_a.sustain': 10,
           'env_a.release': 5,
@@ -3526,6 +3592,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 4.5',
         hear: 'Even more smeared bends.',
       },
+      {
+        id: 'noise.on',
+        try: 'Switch off',
+        hear: 'The breath goes, and it is plainly a synthesizer.',
+      },
     ],
   },
   {
@@ -3538,24 +3609,11 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'An airy, shimmering, heavenly pad that seems lit from within.',
     how: 'Iasos’s new-age music shimmers like light. A pulse with PWM, the high-pass taking away the weight, a resonant low-pass gently swayed by the LFO, and the ensemble.',
     bpm: 60,
-    riff: [
-      [0, 52, 7.9],
-      [0, 56, 7.9],
-      [0, 59, 7.9],
-      [0, 63, 7.9],
-      [8, 49, 7.9],
-      [8, 52, 7.9],
-      [8, 56, 7.9],
-      [8, 59, 7.9],
-      [16, 57, 7.9],
-      [16, 61, 7.9],
-      [16, 64, 7.9],
-      [16, 68, 7.9],
-      [24, 59, 7.9],
-      [24, 63, 7.9],
-      [24, 66, 7.9],
-      [24, 73, 7.9],
-    ],
+    riff: beatRiff(
+      'E3+B3*4 C#3+G#3*4 A2+E3*4 B2+F#3*4',
+      '-*1 G#4*3 -*1 E4*3 -*1 C#4*3 -*1 D#4*3',
+      '-*2 D#5*2 -*2 B4*2 -*2 G#4*2 -*2 C#5*2'
+    ),
     steps: [
       {
         title: 'Shimmer',
@@ -3610,6 +3668,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 5',
         hear: 'Even lighter, like breath.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 5.5',
+        hear: 'The top begins to sing.',
+      },
     ],
   },
   {
@@ -3652,7 +3715,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 3,
           'vcf.envMod': 3,
           'vcf.kybd': '40',
-          'env_f.attack': 2,
+          'env_f.attack': 5.5,
           'env_f.decay': 5,
           'env_f.sustain': 7,
           'env_f.release': 4,
@@ -3667,7 +3730,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'glide',
         why: 'UNISON 1, PORTAMENTO; the ensemble on.',
         set: {
-          'env_a.attack': 1.5,
+          'env_a.attack': 3.5,
           'env_a.decay': 4,
           'env_a.sustain': 10,
           'env_a.release': 5,
@@ -3685,6 +3748,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.lfoMod',
         try: 'Raise to 3.5',
         hear: 'A wilder, more emotional vibrato.',
+      },
+      {
+        id: 'env_f.attack',
+        try: 'Drop to 0',
+        hear: 'The blown swell goes: every note starts bright.',
       },
     ],
   },
@@ -3780,6 +3848,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 8',
         hear: 'A wetter, more bubbly plink.',
       },
+      {
+        id: 'ens.on',
+        try: 'Switch off',
+        hear: 'Smaller and drier, like a toy with one speaker.',
+      },
     ],
   },
   {
@@ -3852,6 +3925,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'lfo.waveform',
         try: 'Set to SINE',
         hear: 'A smoother, siren-like warble.',
+      },
+      {
+        id: 'lfo.rate',
+        try: 'Raise to 7.5',
+        hear: 'The trill turns into a buzz.',
       },
     ],
   },
@@ -3928,6 +4006,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.res',
         try: 'Raise to 5',
         hear: 'A rubberier, funkier bass.',
+      },
+      {
+        id: 'kbd.portamento',
+        try: 'Raise to 2.5',
+        hear: 'Lazier slides that arrive late.',
       },
     ],
   },
@@ -4034,6 +4117,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Drop to 0',
         hear: 'A square: rounder, more organ-like stabs.',
       },
+      {
+        id: 'vcf.envMod',
+        try: 'Raise to 5',
+        hear: 'More bite at the front of each stab.',
+      },
     ],
   },
   {
@@ -4108,6 +4196,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch off',
         hear: 'Just the 4’: a thin, music-box hook.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Drop to 5',
+        hear: 'The chime is covered: a duller, older keyboard.',
+      },
     ],
   },
   {
@@ -4158,7 +4251,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A soft attack, a long decay, a long release; the ensemble on.',
         set: {
-          'env_a.attack': 2,
+          'env_a.attack': 4.5,
           'env_a.decay': 7,
           'env_a.sustain': 4,
           'env_a.release': 7,
@@ -4173,6 +4266,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'env_a.release',
         try: 'Raise to 9',
         hear: 'Each tone hangs on even longer.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 6.5',
+        hear: 'The tone gains an edge, and the air is less still.',
       },
     ],
   },
@@ -4249,6 +4347,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.sub',
         try: 'Switch off',
         hear: 'A lighter, more glittering pulse.',
+      },
+      {
+        id: 'vcf.envMod',
+        try: 'Raise to 6',
+        hear: 'A brighter, more urgent pluck.',
       },
     ],
   },
@@ -4345,6 +4448,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Set to RSAW',
         hear: 'The swell turned round: each sweep falls instead of rising.',
       },
+      {
+        id: 'vcf.lfoMod',
+        try: 'Raise to 4',
+        hear: 'A deeper swoosh under every chord.',
+      },
     ],
   },
   {
@@ -4357,23 +4465,9 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'Huge, bright, heroic brass chords for a comic-book hero.',
     how: 'Queen’s “Flash” theme hits huge, heroic synth chords. A saw and the sub with a brassy filter swell, held long.',
     bpm: 118,
-    riff: [
-      [0, 58, 1.925],
-      [0, 62, 1.925],
-      [0, 65, 1.925],
-      [4, 56, 1.925],
-      [4, 60, 1.925],
-      [4, 63, 1.925],
-      [8, 58, 1.925],
-      [8, 62, 1.925],
-      [8, 65, 1.925],
-      [12, 56, 1.925],
-      [12, 60, 1.925],
-      [12, 63, 1.925],
-      [14, 54, 1.925],
-      [14, 58, 1.925],
-      [14, 61, 1.925],
-    ],
+    riff: beatRiff(
+      'A#3+D4+F4*1.5 A#3+D4+F4*0.5 A#3+D4+F4*2 G#3+C4+D#4*4 A#3+D4+F4*1.5 A#3+D4+F4*0.5 C4+F4+A4*2 G#3+C4+D#4*2 F#3+A#3+C#4*2'
+    ),
     steps: [
       {
         title: 'Saw and sub',
@@ -4395,7 +4489,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 1,
           'vcf.envMod': 6,
           'vcf.kybd': '40',
-          'env_f.attack': 1,
+          'env_f.attack': 5,
           'env_f.decay': 5,
           'env_f.sustain': 5,
           'env_f.release': 4,
@@ -4407,7 +4501,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A soft attack, full sustain, the VCA up.',
         set: {
-          'env_a.attack': 0.5,
+          'env_a.attack': 2,
           'env_a.decay': 5,
           'env_a.sustain': 10,
           'env_a.release': 4,
@@ -4422,6 +4516,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'ens.on',
         try: 'Switch on',
         hear: 'A wider, more cinematic brass section.',
+      },
+      {
+        id: 'env_f.attack',
+        try: 'Drop to 0',
+        hear: 'The swell goes, and each chord bites at once.',
       },
     ],
   },
@@ -4521,6 +4620,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Drop to 0',
         hear: 'Fuller, rounder stabs.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 4',
+        hear: 'A glassier, more pinched stab.',
+      },
     ],
   },
   {
@@ -4596,6 +4700,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.sub',
         try: 'Switch on',
         hear: 'An octave of rumble underneath.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 4.5',
+        hear: 'The bass steps out of the shadow.',
       },
     ],
   },
@@ -4695,6 +4804,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Set to 8’',
         hear: 'An octave down: warmer, rounder chords.',
       },
+      {
+        id: 'vcf.envMod',
+        try: 'Raise to 4',
+        hear: 'Harder sparkle on each offbeat.',
+      },
     ],
   },
   {
@@ -4703,28 +4817,14 @@ export const SOUNDS: SoundSpec[] = [
     ref: 'A warm, slow, sultry synth pad for a late-night slow jam, as in Mtume’s “Juicy Fruit”',
     artist: 'Mtume',
     tags: ['pad', 'r&b', 'quiet storm', '80s'],
-    level: 1,
+    level: 2,
     blurb: 'A warm, slow, sultry pad for a late-night slow jam.',
     how: 'Mtume’s “Juicy Fruit” glows with warm, sultry synth pads. A saw through a soft filter that the LFO gently sways, slow envelopes and the ensemble.',
     bpm: 96,
-    riff: [
-      [0, 51, 3.9],
-      [0, 55, 3.9],
-      [0, 58, 3.9],
-      [0, 62, 3.9],
-      [4, 50, 3.9],
-      [4, 53, 3.9],
-      [4, 57, 3.9],
-      [4, 60, 3.9],
-      [8, 48, 3.9],
-      [8, 51, 3.9],
-      [8, 55, 3.9],
-      [8, 58, 3.9],
-      [12, 58, 3.9],
-      [12, 62, 3.9],
-      [12, 65, 3.9],
-      [12, 69, 3.9],
-    ],
+    riff: beatRiff(
+      'D#3*4 D3*4 C3*4 A#2*4',
+      '-*1.5 G3+A#3+D4*2.5 -*1.5 F3+A3+C4*2.5 -*1.5 D#3+G3+A#3*2.5 -*1.5 D3+F3+A3*2.5'
+    ),
     steps: [
       {
         title: 'Saw',
@@ -4745,7 +4845,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 2,
           'vcf.envMod': 2,
           'vcf.kybd': '70',
-          'env_f.attack': 3,
+          'env_f.attack': 6.5,
           'env_f.decay': 5,
           'env_f.sustain': 7,
           'env_f.release': 5,
@@ -4760,7 +4860,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A slow attack, a long release; the ensemble on.',
         set: {
-          'env_a.attack': 3,
+          'env_a.attack': 6.3,
           'env_a.decay': 5,
           'env_a.sustain': 9,
           'env_a.release': 5.5,
@@ -4775,6 +4875,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.res',
         try: 'Raise to 5',
         hear: 'A glassier, more vocal pad.',
+      },
+      {
+        id: 'vcf.lfoMod',
+        try: 'Raise to 2.5',
+        hear: 'The sway becomes a slow wah.',
       },
     ],
   },
@@ -4869,8 +4974,13 @@ export const SOUNDS: SoundSpec[] = [
     tweaks: [
       {
         id: 'env_f.attack',
-        try: 'Raise to 3',
-        hear: 'A slower, swelling horn section.',
+        try: 'Raise to 4.5',
+        hear: 'The blat is gone: softer, rounder stabs.',
+      },
+      {
+        id: 'vcf.envMod',
+        try: 'Drop to 4',
+        hear: 'The blat is held back: a darker section.',
       },
     ],
   },
@@ -4947,6 +5057,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.res',
         try: 'Raise to 7',
         hear: 'A squelchier, cockier riff.',
+      },
+      {
+        id: 'vco.waveform',
+        try: 'Set to SAW',
+        hear: 'A brassier, less hollow strut.',
       },
     ],
   },
@@ -5043,6 +5158,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 4',
         hear: 'A rougher, rattling ride.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 7',
+        hear: 'Each jolt rings like a rail.',
+      },
     ],
   },
   {
@@ -5120,6 +5240,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'kbd.transpose',
         try: 'Set to NORMAL',
         hear: 'Back up an octave: a bright lead arpeggio.',
+      },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 6.5',
+        hear: 'A wetter, more pointed pluck.',
       },
     ],
   },
@@ -5208,6 +5333,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 7',
         hear: 'A squelchier, acid-leaning bounce.',
       },
+      {
+        id: 'vcf.envMod',
+        try: 'Raise to 6',
+        hear: 'A brighter, snappier bounce.',
+      },
     ],
   },
   {
@@ -5286,6 +5416,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 7',
         hear: 'A wilder, laser-like zap.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Drop to 3',
+        hear: 'The zap becomes a plain, punchy lead.',
+      },
     ],
   },
   {
@@ -5357,6 +5492,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'lfo.rate',
         try: 'Raise to 9',
         hear: 'Into audio rate: a rougher, grinding drill.',
+      },
+      {
+        id: 'noise.on',
+        try: 'Switch off',
+        hear: 'The buzz alone, without the dust.',
       },
     ],
   },
@@ -5455,6 +5595,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 4',
         hear: 'A wilder, more random bass.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 7',
+        hear: 'The random steps ring out as pitches.',
+      },
     ],
   },
   {
@@ -5541,6 +5686,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 9',
         hear: 'Each hit whistles: a strange, tuned kit.',
       },
+      {
+        id: 'trig.vcfMod',
+        try: 'Drop to 1',
+        hear: 'The hits settle on nearly one pitch.',
+      },
     ],
   },
   {
@@ -5596,7 +5746,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A slow attack, a long release; the ensemble on.',
         set: {
-          'env_a.attack': 6,
+          'env_a.attack': 7.5,
           'env_a.decay': 5,
           'env_a.sustain': 10,
           'env_a.release': 8,
@@ -5611,6 +5761,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.res',
         try: 'Raise to 6',
         hear: 'A singing overtone above the drone.',
+      },
+      {
+        id: 'vcf.lfoMod',
+        try: 'Raise to 2.5',
+        hear: 'The drone opens and closes like slow breath.',
       },
     ],
   },
@@ -5770,6 +5925,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 4',
         hear: 'A brighter, more jangling strum.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Drop to 4',
+        hear: 'The clouds close over: the same drive, darker.',
+      },
     ],
   },
   {
@@ -5847,6 +6007,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch off',
         hear: 'A drier, closer lead.',
       },
+      {
+        id: 'lfo.delay',
+        try: 'Drop to 0',
+        hear: 'The vibrato no longer waits, and the line sounds hurried.',
+      },
     ],
   },
   {
@@ -5919,6 +6084,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.lfoMod',
         try: 'Drop to 0',
         hear: 'Plain squares: a cleaner, computer-like scatter.',
+      },
+      {
+        id: 'trig.vcfMod',
+        try: 'Drop to 0',
+        hear: 'Every blip the same brightness: only the notes are random.',
       },
     ],
   },
@@ -5996,6 +6166,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.lfoMod',
         try: 'Raise to 3',
         hear: 'A sillier, seasick wobble.',
+      },
+      {
+        id: 'vco.waveform',
+        try: 'Set to SAW',
+        hear: 'A brighter, brassier toy.',
       },
     ],
   },
@@ -6078,6 +6253,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 4',
         hear: 'A buzzier, more metallic tine.',
       },
+      {
+        id: 'lfo.rate',
+        try: 'Drop to 6',
+        hear: 'The buzz slows to a wobble, and the tine is gone.',
+      },
     ],
   },
   {
@@ -6158,6 +6338,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.range',
         try: 'Set to 4’',
         hear: 'An octave up: a thinner, accordion-like reed.',
+      },
+      {
+        id: 'vco.lfoMod',
+        try: 'Raise to 2.5',
+        hear: 'A wider, more tearful waver.',
       },
     ],
   },
@@ -6262,6 +6447,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 4',
         hear: 'A glassier, more synthetic chord.',
       },
+      {
+        id: 'vco.pw',
+        try: 'Raise to 8',
+        hear: 'The narrowest pulse: thin and reedy.',
+      },
     ],
   },
   {
@@ -6274,16 +6464,11 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A floating, glowing, cosmic pad that seems to expand outward.',
     how: 'Lonnie Liston Smith’s cosmic jazz floats on glowing keyboard pads. A saw through a resonant filter the LFO gently sways, slow envelopes, vibrato that waits, and the ensemble.',
     bpm: 100,
-    riff: [
-      [0, 58, 7.9],
-      [0, 61, 7.9],
-      [0, 65, 7.9],
-      [0, 68, 7.9],
-      [8, 51, 7.9],
-      [8, 54, 7.9],
-      [8, 58, 7.9],
-      [8, 61, 7.9],
-    ],
+    riff: beatRiff(
+      'A#2+F3*8 D#3+A#3*8',
+      'C#4*3 D#4*1 F4*4 F#4*3 F4*1 C#4*4',
+      '-*2 G#4*6 -*4 A#4*4'
+    ),
     steps: [
       {
         title: 'Glow',
@@ -6309,7 +6494,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.envMod': 1.5,
           'vcf.kybd': '70',
           'vcf.lfoMod': 0.8,
-          'env_f.attack': 4,
+          'env_f.attack': 6.5,
           'env_f.decay': 5,
           'env_f.sustain': 8,
           'env_f.release': 6,
@@ -6321,7 +6506,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A slow attack, a long release; the ensemble on.',
         set: {
-          'env_a.attack': 4,
+          'env_a.attack': 6.5,
           'env_a.decay': 5,
           'env_a.sustain': 10,
           'env_a.release': 6.5,
@@ -6337,6 +6522,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 6',
         hear: 'A more vocal, otherworldly pad.',
       },
+      {
+        id: 'vcf.lfoMod',
+        try: 'Raise to 2',
+        hear: 'The top flutters as well as the pitch.',
+      },
     ],
   },
   {
@@ -6349,16 +6539,11 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A lush, glassy, slowly swelling pad, dreamy and sensual.',
     how: 'Art of Noise’s “Moments in Love” swells with lush, dreamy pads. A square at 4’ with the sub beneath, slow envelopes and the ensemble.',
     bpm: 92,
-    riff: [
-      [0, 52, 7.9],
-      [0, 56, 7.9],
-      [0, 59, 7.9],
-      [0, 63, 7.9],
-      [8, 57, 7.9],
-      [8, 61, 7.9],
-      [8, 64, 7.9],
-      [8, 68, 7.9],
-    ],
+    riff: beatRiff(
+      'E3+B3*8 A3+E4*8',
+      '-*1 G#3*7 -*1 C#4*7',
+      '-*2 D#4*2 F#4*2 G#4*2 -*2 G#4*2 B4*2 A4*2'
+    ),
     steps: [
       {
         title: 'Glass',
@@ -6380,7 +6565,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 1,
           'vcf.envMod': 2,
           'vcf.kybd': '70',
-          'env_f.attack': 4,
+          'env_f.attack': 6.5,
           'env_f.decay': 5,
           'env_f.sustain': 8,
           'env_f.release': 6,
@@ -6392,7 +6577,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A slow attack, a long release; the ensemble on.',
         set: {
-          'env_a.attack': 5,
+          'env_a.attack': 7,
           'env_a.decay': 5,
           'env_a.sustain': 10,
           'env_a.release': 6.5,
@@ -6407,6 +6592,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.sub',
         try: 'Switch off',
         hear: 'Just the glass: lighter and higher.',
+      },
+      {
+        id: 'env_a.attack',
+        try: 'Drop to 3',
+        hear: 'The chords arrive at once: a glassy organ.',
       },
     ],
   },
@@ -6503,6 +6693,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 8',
         hear: 'A more vocal, screaming sequence.',
       },
+      {
+        id: 'vco.sub',
+        try: 'Switch off',
+        hear: 'A leaner sequence with less threat.',
+      },
     ],
   },
   {
@@ -6559,7 +6754,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 1,
           'vcf.envMod': 6,
           'vcf.kybd': '40',
-          'env_f.attack': 1,
+          'env_f.attack': 4.2,
           'env_f.decay': 4,
           'env_f.sustain': 5,
           'env_f.release': 3,
@@ -6585,6 +6780,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'ens.on',
         try: 'Switch on',
         hear: 'A wider, bigger studio brass section.',
+      },
+      {
+        id: 'vcf.envMod',
+        try: 'Drop to 4',
+        hear: 'A darker, more distant fanfare.',
       },
     ],
   },
@@ -6658,6 +6858,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 4',
         hear: 'A deeper, more dramatic sweep.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 7',
+        hear: 'The slow sweep picks out single harmonics.',
+      },
     ],
   },
   {
@@ -6670,20 +6875,10 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'Shimmering, open chords gliding into one another like a glissando guitar.',
     how: 'Steve Hillage’s ambient music glides and shimmers. A pulse with PWM, every voice gliding into the next chord on the portamento, and the ensemble.',
     bpm: 64,
-    riff: [
-      [0, 50, 7.9],
-      [0, 52, 7.9],
-      [0, 57, 7.9],
-      [8, 57, 7.9],
-      [8, 59, 7.9],
-      [8, 64, 7.9],
-      [16, 55, 7.9],
-      [16, 57, 7.9],
-      [16, 62, 7.9],
-      [24, 50, 7.9],
-      [24, 52, 7.9],
-      [24, 57, 7.9],
-    ],
+    riff: beatRiff(
+      'D3+E3+A3*4 A3+B3+E4*4 G3+A3+D4*4 D3+E3+A3*4',
+      '-*2 F#4*2 -*2 F#4*2 -*2 B4*2 -*2 C#5*2'
+    ),
     steps: [
       {
         title: 'Shimmer',
@@ -6708,7 +6903,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 3,
           'vcf.envMod': 1,
           'vcf.kybd': '70',
-          'env_f.attack': 3,
+          'env_f.attack': 6.3,
           'env_f.decay': 5,
           'env_f.sustain': 8,
           'env_f.release': 6,
@@ -6720,7 +6915,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'glide',
         why: 'A slow attack; PORTAMENTO on every voice; the ensemble on.',
         set: {
-          'env_a.attack': 4,
+          'env_a.attack': 6.3,
           'env_a.decay': 5,
           'env_a.sustain': 10,
           'env_a.release': 7,
@@ -6738,6 +6933,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 5',
         hear: 'Slower, more liquid glides.',
       },
+      {
+        id: 'lfo.rate',
+        try: 'Raise to 5',
+        hear: 'The shimmer beats faster.',
+      },
     ],
   },
   {
@@ -6750,16 +6950,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A vast, open, cathedral choir singing in bare fifths.',
     how: 'Constance Demby’s “Novus Magnificat” soars like a cathedral choir. UNISON 2 puts two voices on each note of a fifth, so the four voices sing as a doubled pair; a resonant vowel, vibrato that waits, and the ensemble.',
     bpm: 56,
-    riff: [
-      [0, 50, 7.9],
-      [0, 57, 7.9],
-      [8, 48, 7.9],
-      [8, 55, 7.9],
-      [16, 46, 7.9],
-      [16, 53, 7.9],
-      [24, 45, 7.9],
-      [24, 52, 7.9],
-    ],
+    riff: beatRiff('D3*4 C3*4 A#2*4 A2*4', 'A3*3 A#3*1 G3*3 A3*1 F3*3 G3*1 E3*4'),
     steps: [
       {
         title: 'Voice',
@@ -6815,6 +7006,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'kbd.assign',
         try: 'Set to POLY 1',
         hear: 'Single voices: a smaller, closer choir.',
+      },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 6.5',
+        hear: 'The vowel narrows from “ah” towards a hum.',
       },
     ],
   },
@@ -6891,6 +7087,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 6',
         hear: 'A brighter, music-box lullaby.',
       },
+      {
+        id: 'env_a.decay',
+        try: 'Drop to 3.5',
+        hear: 'A plucked toy piano in place of a voice.',
+      },
     ],
   },
   {
@@ -6947,7 +7148,7 @@ export const SOUNDS: SoundSpec[] = [
           'env_f.release': 3,
           'vco.lfoMod': 1.5,
           'lfo.rate': 5.85,
-          'lfo.delay': 4,
+          'lfo.delay': 2.2,
         },
         listen: 'a tender tone with a late vibrato.',
       },
@@ -6972,6 +7173,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Set to 4’',
         hear: 'An octave up: a thinner, toy-like melody.',
       },
+      {
+        id: 'ens.on',
+        try: 'Switch off',
+        hear: 'A smaller, plainer voice.',
+      },
     ],
   },
   {
@@ -6980,7 +7186,7 @@ export const SOUNDS: SoundSpec[] = [
     ref: 'Joyful, syncopated string-synth stabs lifting Inner City’s “Good Life”',
     artist: 'Inner City',
     tags: ['strings', 'detroit house', 'house', '80s'],
-    level: 1,
+    level: 2,
     blurb: 'Uplifting, syncopated string-synth stabs for a joyful house anthem.',
     how: 'Inner City’s “Good Life” lifts on joyful string-synth stabs. A pulse with LFO PWM for the strings, a quick attack and the ensemble.',
     bpm: 120,
@@ -7072,6 +7278,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Drop to 4.5',
         hear: 'Darker, more soulful strings.',
       },
+      {
+        id: 'vco.pw',
+        try: 'Drop to 1',
+        hear: 'The width barely moves: fewer players.',
+      },
     ],
   },
   {
@@ -7149,6 +7360,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 7.5',
         hear: 'A more vocal, sensual riff.',
       },
+      {
+        id: 'vcf.envMod',
+        try: 'Raise to 6',
+        hear: 'Each note opens wider.',
+      },
     ],
   },
   {
@@ -7223,6 +7439,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.res',
         try: 'Raise to 7',
         hear: 'A zappier, more sci-fi bass.',
+      },
+      {
+        id: 'vcf.envMod',
+        try: 'Raise to 6',
+        hear: 'A harder robot.',
       },
     ],
   },
@@ -7301,6 +7522,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 3.5',
         hear: 'Deeper, tidal breathing.',
       },
+      {
+        id: 'kbd.arpMode',
+        try: 'Set to UP',
+        hear: 'The flow turns into a climb.',
+      },
     ],
   },
   {
@@ -7374,6 +7600,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.cutoff',
         try: 'Raise to 4.5',
         hear: 'A punchier, more present bass.',
+      },
+      {
+        id: 'vco.sub',
+        try: 'Switch off',
+        hear: 'A lighter bass that leaves room for the kick.',
       },
     ],
   },
@@ -7470,6 +7701,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 6',
         hear: 'Longer, more Rhodes-like chords.',
       },
+      {
+        id: 'hpf.cutoff',
+        try: 'Drop to 0',
+        hear: 'The body returns, and the loop gets heavier.',
+      },
     ],
   },
   {
@@ -7478,28 +7714,15 @@ export const SOUNDS: SoundSpec[] = [
     ref: 'Warm, gentle chords turning slowly for a lazy Sunday, in early-2000s chill-out',
     artist: 'Early-2000s chill-out',
     tags: ['pad', 'chill-out', 'downtempo', '2000s'],
-    level: 1,
+    level: 2,
     blurb: 'Warm, gentle, slowly turning chords for a lazy Sunday.',
     how: 'Early-2000s chill-out drifts on warm, gentle chords. A saw through a soft filter, slow envelopes, a little vibrato that waits, and the ensemble.',
     bpm: 86,
-    riff: [
-      [0, 53, 3.9],
-      [0, 57, 3.9],
-      [0, 60, 3.9],
-      [0, 64, 3.9],
-      [4, 52, 3.9],
-      [4, 55, 3.9],
-      [4, 59, 3.9],
-      [4, 62, 3.9],
-      [8, 50, 3.9],
-      [8, 53, 3.9],
-      [8, 57, 3.9],
-      [8, 60, 3.9],
-      [12, 48, 3.9],
-      [12, 52, 3.9],
-      [12, 55, 3.9],
-      [12, 59, 3.9],
-    ],
+    riff: beatRiff(
+      'F3*4 E3*4 D3*4 C3*4',
+      'A3+C4*4 G3+B3*4 F3+A3*4 E3+G3*4',
+      'E4*1.5 G4*1.5 A4*1 D4*3 E4*1 C4*1.5 E4*1.5 D4*1 B3*2 D4*2'
+    ),
     steps: [
       {
         title: 'Warm',
@@ -7524,7 +7747,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 1.5,
           'vcf.envMod': 1.5,
           'vcf.kybd': '70',
-          'env_f.attack': 2,
+          'env_f.attack': 5,
           'env_f.decay': 5,
           'env_f.sustain': 8,
           'env_f.release': 5,
@@ -7536,7 +7759,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A gentle attack, a long release; the ensemble on.',
         set: {
-          'env_a.attack': 2,
+          'env_a.attack': 5,
           'env_a.decay': 5,
           'env_a.sustain': 9,
           'env_a.release': 5.5,
@@ -7551,6 +7774,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.cutoff',
         try: 'Raise to 6',
         hear: 'Brighter, more summery chords.',
+      },
+      {
+        id: 'lfo.delay',
+        try: 'Drop to 0',
+        hear: 'The shimmer is there from the start.',
       },
     ],
   },
@@ -7629,6 +7857,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 2.5',
         hear: 'A drunker, more seasick wobble.',
       },
+      {
+        id: 'kbd.portamento',
+        try: 'Raise to 3',
+        hear: 'Longer slides, further behind the beat.',
+      },
     ],
   },
   {
@@ -7637,36 +7870,15 @@ export const SOUNDS: SoundSpec[] = [
     ref: 'Warm, stately strings walking through the best-known chord sequence in Baroque music',
     artist: 'Baroque strings',
     tags: ['strings', 'baroque', 'classical'],
-    level: 1,
+    level: 2,
     blurb: 'Warm, stately strings walking through the most famous chord sequence of all.',
     how: 'Pachelbel’s Canon walks the same eight chords over and over. A pulse with LFO PWM, a soft filter, a gentle swell and the ensemble.',
     bpm: 72,
-    riff: [
-      [0, 50, 3.9],
-      [0, 54, 3.9],
-      [0, 57, 3.9],
-      [4, 57, 3.9],
-      [4, 61, 3.9],
-      [4, 64, 3.9],
-      [8, 59, 3.9],
-      [8, 62, 3.9],
-      [8, 66, 3.9],
-      [12, 54, 3.9],
-      [12, 57, 3.9],
-      [12, 61, 3.9],
-      [16, 55, 3.9],
-      [16, 59, 3.9],
-      [16, 62, 3.9],
-      [20, 50, 3.9],
-      [20, 54, 3.9],
-      [20, 57, 3.9],
-      [24, 55, 3.9],
-      [24, 59, 3.9],
-      [24, 62, 3.9],
-      [28, 57, 3.9],
-      [28, 61, 3.9],
-      [28, 64, 3.9],
-    ],
+    riff: beatRiff(
+      'D3*2 A2*2 B2*2 F#2*2 G2*2 D3*2 G2*2 A2*2',
+      'A3+D4*2 A3+C#4*2 F#3+B3*2 F#3+A3*2 D3+G3*2 F#3+A3*2 D3+G3*2 E3+A3*2',
+      'F#5*2 E5*2 D5*2 C#5*2 B4*2 A4*2 B4*2 C#5*2'
+    ),
     steps: [
       {
         title: 'Strings',
@@ -7691,7 +7903,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 0.5,
           'vcf.envMod': 1,
           'vcf.kybd': '70',
-          'env_f.attack': 1.5,
+          'env_f.attack': 5,
           'env_f.decay': 5,
           'env_f.sustain': 8,
           'env_f.release': 4,
@@ -7703,7 +7915,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A gentle attack, a long release; the ensemble on.',
         set: {
-          'env_a.attack': 2,
+          'env_a.attack': 5,
           'env_a.decay': 5,
           'env_a.sustain': 9,
           'env_a.release': 4.5,
@@ -7716,8 +7928,13 @@ export const SOUNDS: SoundSpec[] = [
     tweaks: [
       {
         id: 'env_a.attack',
-        try: 'Raise to 4',
+        try: 'Raise to 6.3',
         hear: 'Slower, more bowed swells.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 7',
+        hear: 'A brighter, smaller string band.',
       },
     ],
   },
@@ -7798,6 +8015,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Drop to 0',
         hear: 'A fuller, more piano-like ripple.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 5',
+        hear: 'The ripples ring.',
+      },
     ],
   },
   {
@@ -7852,7 +8074,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 1.5,
           'vcf.envMod': 2,
           'vcf.kybd': '70',
-          'env_f.attack': 1.5,
+          'env_f.attack': 4.8,
           'env_f.decay': 4,
           'env_f.sustain': 8,
           'env_f.release': 3,
@@ -7867,7 +8089,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'mode',
         why: 'A soft attack, full sustain; UNISON 1.',
         set: {
-          'env_a.attack': 1,
+          'env_a.attack': 3.5,
           'env_a.decay': 4,
           'env_a.sustain': 10,
           'env_a.release': 3,
@@ -7882,6 +8104,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.pw',
         try: 'Drop to 3',
         hear: 'A rounder, clarinet-like reed.',
+      },
+      {
+        id: 'hpf.cutoff',
+        try: 'Drop to 0',
+        hear: 'A fuller, darker instrument.',
       },
     ],
   },
@@ -7940,7 +8167,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'mode',
         why: 'A soft attack, full sustain; UNISON 1.',
         set: {
-          'env_a.attack': 0.5,
+          'env_a.attack': 3,
           'env_a.decay': 4,
           'env_a.sustain': 10,
           'env_a.release': 2.5,
@@ -7955,6 +8182,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'ens.on',
         try: 'Switch on',
         hear: 'A wider, echoier melodica.',
+      },
+      {
+        id: 'noise.on',
+        try: 'Switch off',
+        hear: 'The breath goes: a cleaner reed.',
       },
     ],
   },
@@ -8024,6 +8256,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'lfo.waveform',
         try: 'Set to SAW',
         hear: 'Rising sweeps instead: a siren.',
+      },
+      {
+        id: 'lfo.rate',
+        try: 'Raise to 6',
+        hear: 'The falls come faster, a volley instead of single shots.',
       },
     ],
   },
@@ -8099,6 +8336,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.sub',
         try: 'Switch on',
         hear: 'An octave of weight underneath.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Drop to 3',
+        hear: 'A rounder, deeper riddim.',
       },
     ],
   },
@@ -8176,6 +8418,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 4.5',
         hear: 'A slower, more ghostly slide.',
       },
+      {
+        id: 'vco.lfoMod',
+        try: 'Raise to 4',
+        hear: 'A wider, wilder waver.',
+      },
     ],
   },
   {
@@ -8188,14 +8435,10 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A reedy, droning, pumping harmonium holding a devotional chord.',
     how: 'Qawwali is carried by the harmonium, a reedy pump organ. A narrow pulse and the sub, the high-pass for the reed, and a slow LFO on the filter for the pumping bellows.',
     bpm: 80,
-    riff: [
-      [0, 48, 7.9],
-      [0, 55, 7.9],
-      [0, 60, 7.9],
-      [8, 48, 7.9],
-      [8, 55, 7.9],
-      [8, 58, 7.9],
-    ],
+    riff: beatRiff(
+      'C3+G3*16',
+      'C4*1 D4*0.5 D#4*0.5 F4*2 D#4*1 D4*1 C4*2 A#3*2 C4*1 D4*1 D#4*1 D4*1 C4*2'
+    ),
     steps: [
       {
         title: 'Reed',
@@ -8234,7 +8477,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A soft attack, full sustain.',
         set: {
-          'env_a.attack': 1,
+          'env_a.attack': 3.5,
           'env_a.decay': 4,
           'env_a.sustain': 10,
           'env_a.release': 2.5,
@@ -8249,6 +8492,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 2',
         hear: 'Harder pumping on the bellows.',
       },
+      {
+        id: 'vco.sub',
+        try: 'Switch off',
+        hear: 'A smaller harmonium with one set of reeds.',
+      },
     ],
   },
   {
@@ -8257,7 +8505,7 @@ export const SOUNDS: SoundSpec[] = [
     ref: 'A gentle, wistful eighth-note arpeggio for a rain-soaked future city in a 1990s anime',
     artist: 'Cyberpunk anime scores',
     tags: ['seq', 'anime', 'film', 'arpeggio', '2000s'],
-    level: 1,
+    level: 2,
     blurb: 'A gentle, wistful eighth-note arpeggio for a rain-soaked future city.',
     how: 'Yoko Kanno’s anime scores mix wistful melody with electronics. The arpeggiator steps UP in eighths through soft chords; a pulse with a ringing tail and the ensemble.',
     bpm: 80,
@@ -8330,6 +8578,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Set to UP/DOWN',
         hear: 'A rocking, lullaby-like pattern.',
       },
+      {
+        id: 'env_a.release',
+        try: 'Drop to 3',
+        hear: 'The rain stops ringing: dry, separate notes.',
+      },
     ],
   },
   {
@@ -8342,16 +8595,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A thin, cool, drifting pad like breath on a cold window.',
     how: 'Mark Isham’s early ambient records drift on cool, thin pads. A pulse with slow PWM, the high-pass taking away the warmth, slow envelopes and the ensemble.',
     bpm: 66,
-    riff: [
-      [0, 55, 7.9],
-      [0, 58, 7.9],
-      [0, 62, 7.9],
-      [0, 65, 7.9],
-      [8, 51, 7.9],
-      [8, 55, 7.9],
-      [8, 58, 7.9],
-      [8, 62, 7.9],
-    ],
+    riff: beatRiff('G3+D4*8 D#3+A#3*8', '-*1 A#3*7 -*1 G3*7', '-*3 F4*5 -*3 D4*3 F4*2'),
     steps: [
       {
         title: 'Thin',
@@ -8377,7 +8621,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 1.5,
           'vcf.envMod': 1,
           'vcf.kybd': '70',
-          'env_f.attack': 4,
+          'env_f.attack': 6.8,
           'env_f.decay': 5,
           'env_f.sustain': 8,
           'env_f.release': 6,
@@ -8389,7 +8633,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A slow attack, a long release; the ensemble on.',
         set: {
-          'env_a.attack': 5,
+          'env_a.attack': 6.8,
           'env_a.decay': 5,
           'env_a.sustain': 10,
           'env_a.release': 7,
@@ -8405,6 +8649,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'hpf.cutoff',
         try: 'Drop to 1',
         hear: 'A warmer, fuller pad.',
+      },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 4',
+        hear: 'Frost on the glass: a thin ring at the top.',
       },
     ],
   },
@@ -8480,6 +8729,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 5.5',
         hear: 'A brighter, more aggressive pulse.',
       },
+      {
+        id: 'kbd.arpMode',
+        try: 'Set to UP/DOWN',
+        hear: 'The pulse turns back on itself.',
+      },
     ],
   },
   {
@@ -8492,16 +8746,10 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A lush, nostalgic pad whose filter closes as you hold and opens as you let go.',
     how: 'Timecop1983’s dreamwave glows with lush, nostalgic pads. POLARITY turns the filter envelope upside down: the cutoff starts open, the inverted envelope closes it as the chord holds, and it opens again in the release.',
     bpm: 90,
-    riff: [
-      [0, 57, 7.9],
-      [0, 61, 7.9],
-      [0, 64, 7.9],
-      [0, 68, 7.9],
-      [8, 54, 7.9],
-      [8, 57, 7.9],
-      [8, 61, 7.9],
-      [8, 64, 7.9],
-    ],
+    riff: beatRiff(
+      'A3+C#4+E4*8 F#3+A3+C#4*8',
+      '-*2 G#4*2 B4*1 A4*1 G#4*2 -*2 E4*2 G#4*1 F#4*1 E4*2'
+    ),
     steps: [
       {
         title: 'Lush',
@@ -8527,7 +8775,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 3,
           'vcf.envMod': 5,
           'vcf.kybd': '70',
-          'env_f.attack': 4,
+          'env_f.attack': 7.3,
           'env_f.decay': 6,
           'env_f.sustain': 6,
           'env_f.release': 6,
@@ -8539,7 +8787,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A gentle attack, a long release; the ensemble on.',
         set: {
-          'env_a.attack': 2.5,
+          'env_a.attack': 5,
           'env_a.decay': 5,
           'env_a.sustain': 10,
           'env_a.release': 6.5,
@@ -8557,6 +8805,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Set to NORMAL',
         hear: 'An ordinary swell, opening as it holds.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 5',
+        hear: 'The closing filter sings as it falls.',
+      },
     ],
   },
   {
@@ -8565,7 +8818,7 @@ export const SOUNDS: SoundSpec[] = [
     ref: 'Gunship-sized synth brass: huge, swelling, cinematic chords for a neon anthem',
     artist: 'Gunship',
     tags: ['brass', 'synthwave', '2010s'],
-    level: 1,
+    level: 2,
     blurb: 'Huge, swelling, cinematic brass chords for a neon-soaked anthem.',
     how: 'Gunship’s synthwave swells with huge, cinematic synth brass. A saw and the sub through a filter that swells open on each chord, and the ensemble.',
     bpm: 110,
@@ -8610,7 +8863,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 1.5,
           'vcf.envMod': 6,
           'vcf.kybd': '40',
-          'env_f.attack': 1.5,
+          'env_f.attack': 4.8,
           'env_f.decay': 4,
           'env_f.sustain': 5,
           'env_f.release': 3,
@@ -8622,7 +8875,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'Plenty of sustain; the ensemble on.',
         set: {
-          'env_a.attack': 0.5,
+          'env_a.attack': 2,
           'env_a.decay': 4,
           'env_a.sustain': 8,
           'env_a.release': 3,
@@ -8635,8 +8888,13 @@ export const SOUNDS: SoundSpec[] = [
     tweaks: [
       {
         id: 'env_f.attack',
-        try: 'Raise to 3.5',
+        try: 'Raise to 6.2',
         hear: 'Slower, more dramatic swells.',
+      },
+      {
+        id: 'vco.sub',
+        try: 'Switch off',
+        hear: 'A smaller section, without the floor.',
       },
     ],
   },
@@ -8646,7 +8904,7 @@ export const SOUNDS: SoundSpec[] = [
     ref: 'A dreamy, rocking eighth-note arpeggio, hopeful and bittersweet, like College’s “A Real Hero”',
     artist: 'College',
     tags: ['seq', 'synthwave', 'dreamwave', 'arpeggio', '2010s'],
-    level: 1,
+    level: 2,
     blurb: 'A dreamy, rocking eighth-note arpeggio, hopeful and bittersweet.',
     how: 'College’s “A Real Hero” rocks on a dreamy, bittersweet arpeggio. UP/DOWN in eighths through held chords; a square, a ringing tail and the ensemble.',
     bpm: 94,
@@ -8709,6 +8967,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.waveform',
         try: 'Set to SAW',
         hear: 'A brighter, more urgent arpeggio.',
+      },
+      {
+        id: 'kbd.arpMode',
+        try: 'Set to UP',
+        hear: 'It climbs, and stops rocking.',
       },
     ],
   },
@@ -8785,6 +9048,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.waveform',
         try: 'Set to SAW',
         hear: 'A brighter, bolder lead.',
+      },
+      {
+        id: 'kbd.portamento',
+        try: 'Raise to 3',
+        hear: 'Slower, dreamier slides.',
       },
     ],
   },
@@ -8885,6 +9153,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Set to 4’',
         hear: 'An octave up: a squeakier, more psychedelic organ.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Drop to 4.5',
+        hear: 'A muffled organ from the next room.',
+      },
     ],
   },
   {
@@ -8959,6 +9232,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.res',
         try: 'Raise to 5',
         hear: 'A more synthetic, resonant riff.',
+      },
+      {
+        id: 'ens.on',
+        try: 'Switch off',
+        hear: 'A narrower, harder riff.',
       },
     ],
   },
@@ -9058,6 +9336,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.sub',
         try: 'Switch off',
         hear: 'Lighter, more piano-like stabs.',
+      },
+      {
+        id: 'vcf.envMod',
+        try: 'Raise to 5',
+        hear: 'A sharper front on every stab.',
       },
     ],
   },
@@ -9170,6 +9453,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch on',
         hear: 'A wider, echoier skank.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 4.5',
+        hear: 'A wetter, more pointed skank.',
+      },
     ],
   },
   {
@@ -9267,6 +9555,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 6.5',
         hear: 'Brighter, more bell-like chimes.',
       },
+      {
+        id: 'env_a.release',
+        try: 'Raise to 6',
+        hear: 'The chimes hang over into each other.',
+      },
     ],
   },
   {
@@ -9275,7 +9568,7 @@ export const SOUNDS: SoundSpec[] = [
     ref: 'Sharp, bright, syncopated stabs as a 1970s disco string section played them',
     artist: '1970s disco strings',
     tags: ['strings', 'disco', '70s'],
-    level: 1,
+    level: 2,
     blurb: 'Sharp, bright, syncopated disco string stabs.',
     how: 'Chic’s disco hits lean on sharp, bright string stabs. A pulse with LFO PWM, a quick attack and decay, and the ensemble.',
     bpm: 120,
@@ -9376,6 +9669,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 4.5',
         hear: 'Stabs that hang in the air.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Drop to 4.5',
+        hear: 'Darker strings from the back of the stage.',
+      },
     ],
   },
   {
@@ -9453,6 +9751,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Set to UP',
         hear: 'A rising, more hopeful pattern.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 5.5',
+        hear: 'A wetter, more insistent pluck.',
+      },
     ],
   },
   {
@@ -9465,22 +9768,9 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A punchy, breathy, syncopated flute riff driving a jazz-funk groove.',
     how: 'Brian Jackson’s flute drives “The Bottle”. A square with noise for breath, a bright, key-following filter, vibrato that waits, UNISON 1.',
     bpm: 112,
-    riff: [
-      [0, 74, 0.2, 0.8],
-      [0.5, 77, 0.2, 0.8],
-      [1, 74, 0.2, 0.8],
-      [1.5, 72, 0.2, 0.8],
-      [2, 69, 0.2, 0.8],
-      [2.5, 72, 0.2, 0.8],
-      [3, 74, 0.2, 0.8],
-      [4, 74, 0.2, 0.8],
-      [4.5, 77, 0.2, 0.8],
-      [5, 79, 0.2, 0.8],
-      [5.5, 77, 0.2, 0.8],
-      [6, 74, 0.2, 0.8],
-      [6.5, 72, 0.2, 0.8],
-      [7, 69, 0.2, 0.8],
-    ],
+    riff: beatRiff(
+      'D5*0.5~0.2 F5*0.5~0.2 D5*0.5~0.2 C5*0.5~0.2 A4*0.5~0.2 C5*0.5~0.2 D5*1 D5*0.5~0.2 F5*0.5~0.2 G5*0.5~0.2 F5*0.5~0.2 D5*0.5~0.2 C5*0.5~0.2 A4*1'
+    ),
     steps: [
       {
         title: 'Breath',
@@ -9508,7 +9798,7 @@ export const SOUNDS: SoundSpec[] = [
           'env_f.release': 3,
           'vco.lfoMod': 1.5,
           'lfo.rate': 5.99,
-          'lfo.delay': 3.5,
+          'lfo.delay': 1.6,
         },
         listen: 'a bright, breathy flute.',
       },
@@ -9533,6 +9823,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch off',
         hear: 'A cleaner, whistle-like flute.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Drop to 4.5',
+        hear: 'A darker, wooden flute.',
+      },
     ],
   },
   {
@@ -9541,28 +9836,13 @@ export const SOUNDS: SoundSpec[] = [
     ref: 'Soft, cool strings swaying gently under a breezy bossa nova',
     artist: 'Bossa nova',
     tags: ['strings', 'bossa nova', 'brazilian', '60s'],
-    level: 1,
+    level: 2,
     blurb: 'Soft, cool, gently swaying strings under a breezy bossa nova.',
     how: 'Bossa nova floats on soft, cool strings. A pulse with LFO PWM, a soft filter, gentle swells and the ensemble.',
     bpm: 124,
-    riff: [
-      [0, 53, 7.9],
-      [0, 57, 7.9],
-      [0, 60, 7.9],
-      [0, 64, 7.9],
-      [8, 55, 7.9],
-      [8, 59, 7.9],
-      [8, 62, 7.9],
-      [8, 65, 7.9],
-      [16, 55, 3.9],
-      [16, 58, 3.9],
-      [16, 62, 3.9],
-      [16, 65, 3.9],
-      [20, 54, 3.9],
-      [20, 58, 3.9],
-      [20, 61, 3.9],
-      [20, 64, 3.9],
-    ],
+    riff: beatRiff(
+      'F3+A3+C4+E4*3 F3+A3+C4+E4*5 G3+B3+D4+F4*3 G3+B3+D4+F4*2 G3+A#3+D4+F4*1.5 F#3+A#3+C#4+E4*1.5'
+    ),
     steps: [
       {
         title: 'Strings',
@@ -9587,7 +9867,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 0.5,
           'vcf.envMod': 1,
           'vcf.kybd': '70',
-          'env_f.attack': 1.5,
+          'env_f.attack': 5,
           'env_f.decay': 5,
           'env_f.sustain': 8,
           'env_f.release': 4,
@@ -9599,7 +9879,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A gentle attack, a long release; the ensemble on.',
         set: {
-          'env_a.attack': 1.5,
+          'env_a.attack': 5.2,
           'env_a.decay': 5,
           'env_a.sustain': 9,
           'env_a.release': 4.5,
@@ -9614,6 +9894,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.cutoff',
         try: 'Raise to 6.5',
         hear: 'Brighter, sunnier strings.',
+      },
+      {
+        id: 'env_a.attack',
+        try: 'Drop to 2',
+        hear: 'The bow is quicker, and the sway turns to steps.',
       },
     ],
   },
@@ -9703,6 +9988,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 6',
         hear: 'Longer, ringing strings.',
       },
+      {
+        id: 'vco.pw',
+        try: 'Raise to 8',
+        hear: 'A thin, wiry string.',
+      },
     ],
   },
   {
@@ -9782,6 +10072,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'ens.on',
         try: 'Switch on',
         hear: 'A wider, echoing, satellite-like lead.',
+      },
+      {
+        id: 'vco.lfoMod',
+        try: 'Drop to 0.5',
+        hear: 'The quaver steadies, and half the character goes.',
       },
     ],
   },
@@ -9878,6 +10173,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Set to SAW',
         hear: 'A brassier, more aggressive ostinato.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 5',
+        hear: 'A rubberier prowl.',
+      },
     ],
   },
   {
@@ -9958,6 +10258,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 6',
         hear: 'A sharper, more electric bite.',
       },
+      {
+        id: 'vco.sub',
+        try: 'Switch off',
+        hear: 'A lighter agent.',
+      },
     ],
   },
   {
@@ -9970,12 +10275,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A blaring, wailing, siren-like synth chord for a TV detective.',
     how: 'Quincy Jones opened “Ironside” with a blaring synth siren. A saw chord with a slow LFO bending its pitch up and down like a siren, and the ensemble.',
     bpm: 90,
-    riff: [
-      [0, 60, 3.9],
-      [0, 66, 3.9],
-      [8, 60, 3.9],
-      [8, 66, 3.9],
-    ],
+    riff: beatRiff('C4+F#4*8~3.9 C4+F#4*4 D#4+A4*4'),
     steps: [
       {
         title: 'Saw',
@@ -10026,6 +10326,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'lfo.rate',
         try: 'Raise to 6',
         hear: 'A faster, more urgent siren.',
+      },
+      {
+        id: 'vco.lfoMod',
+        try: 'Drop to 2',
+        hear: 'The wail becomes a worried wobble.',
       },
     ],
   },
@@ -10109,6 +10414,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 8',
         hear: 'A sillier, more vocal quack.',
       },
+      {
+        id: 'vcf.envMod',
+        try: 'Raise to 6',
+        hear: 'A wider “wow” on each note.',
+      },
     ],
   },
   {
@@ -10178,6 +10488,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'lfo.waveform',
         try: 'Set to SINE',
         hear: 'A smoother, wave-like swirl.',
+      },
+      {
+        id: 'vcf.lfoMod',
+        try: 'Drop to 2',
+        hear: 'A shallower swirl.',
       },
     ],
   },
@@ -10254,6 +10569,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Set to RSAW',
         hear: 'Sweeps that fall instead.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 7',
+        hear: 'The sweep whistles as it climbs.',
+      },
     ],
   },
   {
@@ -10266,16 +10586,11 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A warm, buzzing, vintage organ drone holding steady under a motorik groove.',
     how: 'Stereolab’s krautpop hums on warm vintage organ drones. A square and the sub like two drawbars, a quick vibrato and the ensemble.',
     bpm: 128,
-    riff: [
-      [0, 57, 7.9],
-      [0, 60, 7.9],
-      [0, 64, 7.9],
-      [0, 67, 7.9],
-      [8, 50, 7.9],
-      [8, 53, 7.9],
-      [8, 57, 7.9],
-      [8, 60, 7.9],
-    ],
+    riff: beatRiff(
+      'A3+E4*8 D3+A3*8',
+      'C4*1.5 D4*1.5 C4*1 B3*2 C4*2 F3*1.5 G3*1.5 F3*1 E3*2 F3*2',
+      'G4*8 C4*8'
+    ),
     steps: [
       {
         title: 'Drawbars',
@@ -10328,6 +10643,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 7.5',
         hear: 'A brighter, buzzier Farfisa.',
       },
+      {
+        id: 'vco.sub',
+        try: 'Switch off',
+        hear: 'The lower drawbar goes in.',
+      },
     ],
   },
   {
@@ -10340,20 +10660,10 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'An eerie, warped, slightly seasick organ from an old library record.',
     how: 'Broadcast’s psychedelia sounds like warped library records. A thin square with the high-pass up, a slow LFO bending the pitch like stretched tape.',
     bpm: 96,
-    riff: [
-      [0, 50, 3.9],
-      [0, 53, 3.9],
-      [0, 57, 3.9],
-      [4, 58, 3.9],
-      [4, 62, 3.9],
-      [4, 65, 3.9],
-      [8, 55, 3.9],
-      [8, 58, 3.9],
-      [8, 62, 3.9],
-      [12, 57, 3.9],
-      [12, 61, 3.9],
-      [12, 64, 3.9],
-    ],
+    riff: beatRiff(
+      'D3+A3*4 A#2+F3*4 G2+D3*4 A2+E3*4',
+      '-*0.5 F4*1 E4*0.5 D4*2 -*0.5 D4*1 C4*0.5 A#3*2 -*0.5 A#3*1 A3*0.5 G3*2 -*0.5 C#4*1 D4*0.5 E4*2'
+    ),
     steps: [
       {
         title: 'Thin',
@@ -10390,7 +10700,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A soft attack, full sustain; the ensemble on.',
         set: {
-          'env_a.attack': 0.5,
+          'env_a.attack': 3.5,
           'env_a.decay': 4,
           'env_a.sustain': 10,
           'env_a.release': 3,
@@ -10406,6 +10716,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 2.8',
         hear: 'A badly stretched, melting tape.',
       },
+      {
+        id: 'lfo.rate',
+        try: 'Raise to 4.5',
+        hear: 'The tape wobbles faster: more seasick than sleepy.',
+      },
     ],
   },
   {
@@ -10418,14 +10733,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'An uneasy pad that flicks between bright and dark like a faded 1970s warning film.',
     how: 'The Advisory Circle’s hauntology recalls the eerie electronic music of 1970s public-information films. A pulse with PWM and the high-pass; a slow SQUARE LFO flicks the filter between bright and dark.',
     bpm: 70,
-    riff: [
-      [0, 50, 7.9],
-      [0, 52, 7.9],
-      [0, 57, 7.9],
-      [8, 48, 7.9],
-      [8, 50, 7.9],
-      [8, 55, 7.9],
-    ],
+    riff: beatRiff('D3+E3+A3*8 C3+D3+G3*8', '-*4 F4*4 -*4 E4*2 D4*2'),
     steps: [
       {
         title: 'Pale',
@@ -10449,7 +10757,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 3.5,
           'vcf.envMod': 0,
           'vcf.kybd': '70',
-          'env_f.attack': 3,
+          'env_f.attack': 6.5,
           'env_f.decay': 5,
           'env_f.sustain': 10,
           'env_f.release': 6,
@@ -10464,7 +10772,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A slow attack, a long release; the ensemble on.',
         set: {
-          'env_a.attack': 4,
+          'env_a.attack': 6.5,
           'env_a.decay': 5,
           'env_a.sustain': 10,
           'env_a.release': 6,
@@ -10479,6 +10787,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'lfo.waveform',
         try: 'Set to SINE',
         hear: 'A smoother, breathing unease.',
+      },
+      {
+        id: 'vcf.lfoMod',
+        try: 'Raise to 3',
+        hear: 'A harder flick between the two.',
       },
     ],
   },
@@ -10563,6 +10876,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Double it',
         hear: 'Pumping in eighths: more frantic.',
       },
+      {
+        id: 'vcf.lfoMod',
+        try: 'Raise to 6',
+        hear: 'A deeper duck on every beat.',
+      },
     ],
   },
   {
@@ -10639,6 +10957,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 7',
         hear: 'Plucks that hang like echoes.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 5',
+        hear: 'Each chop says a small vowel.',
+      },
     ],
   },
   {
@@ -10714,6 +11037,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 5',
         hear: 'Longer, rounder notes.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Drop to 4',
+        hear: 'A rounder, darker thump.',
+      },
     ],
   },
   {
@@ -10722,7 +11050,7 @@ export const SOUNDS: SoundSpec[] = [
     ref: 'A soft, slow, glowing arpeggio, minimal and patient, for the electronica of Kiasmos',
     artist: 'Kiasmos',
     tags: ['seq', 'minimal', 'electronic', 'arpeggio', '2010s'],
-    level: 1,
+    level: 2,
     blurb: 'A soft, slow, glowing arpeggio, minimal and beautiful.',
     how: 'Kiasmos blend minimal techno with modern classical calm. The arpeggiator UP in eighths with HOLD; a soft pulse with a long, ringing tail, and a slow LFO glow on the filter.',
     bpm: 120,
@@ -10791,6 +11119,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Set to UP/DOWN',
         hear: 'A gently rocking glow.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 5',
+        hear: 'The glow narrows to a point.',
+      },
     ],
   },
   {
@@ -10845,7 +11178,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 4,
           'vcf.envMod': 2,
           'vcf.kybd': '70',
-          'env_f.attack': 1.5,
+          'env_f.attack': 5,
           'env_f.decay': 5,
           'env_f.sustain': 7,
           'env_f.release': 5,
@@ -10857,7 +11190,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A gentle attack, a long release; the ensemble on.',
         set: {
-          'env_a.attack': 1.5,
+          'env_a.attack': 5,
           'env_a.decay': 5,
           'env_a.sustain': 9,
           'env_a.release': 5.5,
@@ -10872,6 +11205,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.res',
         try: 'Raise to 6',
         hear: 'A more singing, ghostly pad.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 6',
+        hear: 'The memory comes back into focus.',
       },
     ],
   },
@@ -10944,6 +11282,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 6',
         hear: 'A wilder, glittering shimmer.',
       },
+      {
+        id: 'kbd.arpMode',
+        try: 'Set to RANDOM',
+        hear: 'The pattern dissolves altogether.',
+      },
     ],
   },
   {
@@ -10956,24 +11299,9 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'Soft, warm, wavering jazz chords between a club and a concert hall.',
     how: 'Floating Points plays jazz-rich chords on vintage synths. A saw through a soft filter with the high-pass a little up, a gentle vibrato that waits, and the ensemble.',
     bpm: 110,
-    riff: [
-      [0, 50, 3.9],
-      [0, 53, 3.9],
-      [0, 57, 3.9],
-      [0, 60, 3.9],
-      [4, 55, 3.9],
-      [4, 59, 3.9],
-      [4, 62, 3.9],
-      [4, 65, 3.9],
-      [8, 48, 3.9],
-      [8, 52, 3.9],
-      [8, 55, 3.9],
-      [8, 59, 3.9],
-      [12, 57, 3.9],
-      [12, 61, 3.9],
-      [12, 64, 3.9],
-      [12, 67, 3.9],
-    ],
+    riff: beatRiff(
+      'D3+F3+A3+C4*1.5 D3+F3+A3+E4*2.5 G3+B3+D4+F4*1.5 G3+B3+D4+E4*2.5 C3+E3+G3+B3*1.5 C3+E3+G3+D4*2.5 A3+C#4+E4+G4*1.5 A3+C#4+E4+F4*2.5'
+    ),
     steps: [
       {
         title: 'Warm',
@@ -11026,6 +11354,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.res',
         try: 'Raise to 5',
         hear: 'A more vocal, analogue chord.',
+      },
+      {
+        id: 'hpf.cutoff',
+        try: 'Drop to 0',
+        hear: 'More weight in the left hand.',
       },
     ],
   },
@@ -11091,7 +11424,7 @@ export const SOUNDS: SoundSpec[] = [
           'env_f.release': 3,
           'vco.lfoMod': 1.5,
           'lfo.rate': 5.85,
-          'lfo.delay': 3,
+          'lfo.delay': 1.5,
         },
         listen: 'a fresh, singing flute.',
       },
@@ -11100,7 +11433,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A soft attack; the ensemble on.',
         set: {
-          'env_a.attack': 0.5,
+          'env_a.attack': 3.5,
           'env_a.decay': 4,
           'env_a.sustain': 10,
           'env_a.release': 3.5,
@@ -11115,6 +11448,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'noise.on',
         try: 'Switch on',
         hear: 'Breath in the flute.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Drop to 4',
+        hear: 'A lower sun: a rounder, darker flute.',
       },
     ],
   },
@@ -11218,6 +11556,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 6',
         hear: 'A brighter, more modern piano.',
       },
+      {
+        id: 'env_a.release',
+        try: 'Raise to 6.5',
+        hear: 'As if the pedal were down.',
+      },
     ],
   },
   {
@@ -11230,21 +11573,11 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'Slow, deep, sorrowful strings moving with great patience.',
     how: 'Górecki’s “Symphony of Sorrowful Songs” moves with great, slow patience. A saw through a dark filter, very slow envelopes, a gentle vibrato that waits, and the ensemble.',
     bpm: 50,
-    riff: [
-      [0, 57, 7.9],
-      [0, 60, 7.9],
-      [0, 64, 7.9],
-      [8, 43, 7.9],
-      [8, 52, 7.9],
-      [8, 55, 7.9],
-      [8, 59, 7.9],
-      [16, 53, 7.9],
-      [16, 57, 7.9],
-      [16, 60, 7.9],
-      [24, 50, 7.9],
-      [24, 53, 7.9],
-      [24, 57, 7.9],
-    ],
+    riff: beatRiff(
+      'A2+E3*4 G2+E3*4 F2+C3*4 D2+A2*4',
+      '-*1 C4*3 -*1 B3*3 -*1 A3*3 -*1 F3*3',
+      '-*2 E4*2 -*2 G4*2 -*2 F4*2 -*2 A3*2'
+    ),
     steps: [
       {
         title: 'Strings',
@@ -11269,7 +11602,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 1,
           'vcf.envMod': 1.5,
           'vcf.kybd': '70',
-          'env_f.attack': 4,
+          'env_f.attack': 7,
           'env_f.decay': 5,
           'env_f.sustain': 8,
           'env_f.release': 7,
@@ -11281,7 +11614,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'amp',
         why: 'A slow attack, a long release; the ensemble on.',
         set: {
-          'env_a.attack': 5,
+          'env_a.attack': 7,
           'env_a.decay': 5,
           'env_a.sustain': 10,
           'env_a.release': 7,
@@ -11294,8 +11627,13 @@ export const SOUNDS: SoundSpec[] = [
     tweaks: [
       {
         id: 'env_a.attack',
-        try: 'Raise to 7',
+        try: 'Raise to 8',
         hear: 'Even slower, bowed swells.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 5.5',
+        hear: 'Light on the strings.',
       },
     ],
   },
@@ -11368,6 +11706,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.cutoff',
         try: 'Raise to 4',
         hear: 'A punchier, more present bass.',
+      },
+      {
+        id: 'vco.sub',
+        try: 'Switch on',
+        hear: 'Another octave underneath, felt more than heard.',
       },
     ],
   },
@@ -11451,6 +11794,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Set to SAW',
         hear: 'A grittier, overdriven organ.',
       },
+      {
+        id: 'vcf.envMod',
+        try: 'Raise to 3',
+        hear: 'A key click at the front of each note.',
+      },
     ],
   },
   {
@@ -11529,6 +11877,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'noise.on',
         try: 'Switch off',
         hear: 'A cleaner, rounder pluck.',
+      },
+      {
+        id: 'env_a.decay',
+        try: 'Drop to 3',
+        hear: 'A dry knock, with no ring.',
       },
     ],
   },
@@ -11613,6 +11966,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch on',
         hear: 'A chorused, palm-wine shimmer.',
       },
+      {
+        id: 'env_a.decay',
+        try: 'Raise to 5',
+        hear: 'The strings ring into each other.',
+      },
     ],
   },
   {
@@ -11696,6 +12054,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 8',
         hear: 'A more vocal, vocoder-like riff.',
       },
+      {
+        id: 'vco.sub',
+        try: 'Switch off',
+        hear: 'A lighter robot.',
+      },
     ],
   },
   {
@@ -11704,7 +12067,7 @@ export const SOUNDS: SoundSpec[] = [
     ref: 'Bright, bouncing string chords that push a joyful 1970s symphonic-pop song along',
     artist: '1970s symphonic pop',
     tags: ['strings', 'symphonic pop', 'rock', '70s'],
-    level: 1,
+    level: 2,
     blurb: 'Bright, bouncing, sunny string chords pushing a joyful pop song along.',
     how: 'ELO’s symphonic pop bounces on bright, sunny strings. A pulse with LFO PWM in eighths, bright, with the ensemble.',
     bpm: 88,
@@ -11855,8 +12218,13 @@ export const SOUNDS: SoundSpec[] = [
     tweaks: [
       {
         id: 'env_a.attack',
-        try: 'Raise to 2',
+        try: 'Raise to 4.5',
         hear: 'Smoother, bowed strings.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Drop to 5',
+        hear: 'A cloud over the sun.',
       },
     ],
   },
@@ -11935,6 +12303,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.res',
         try: 'Raise to 4',
         hear: 'A more vocal, Moog-like lead.',
+      },
+      {
+        id: 'lfo.delay',
+        try: 'Drop to 0',
+        hear: 'The vibrato arrives with the note, and sounds less sung.',
       },
     ],
   },
@@ -12015,6 +12388,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Set to SQUARE',
         hear: 'A rounder, softer bass.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 7',
+        hear: 'A wetter pop.',
+      },
     ],
   },
   {
@@ -12061,7 +12439,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 2,
           'vcf.envMod': 4,
           'vcf.kybd': '40',
-          'env_f.attack': 1,
+          'env_f.attack': 4.6,
           'env_f.decay': 4,
           'env_f.sustain': 6,
           'env_f.release': 3,
@@ -12076,7 +12454,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'glide',
         why: 'UNISON 1, a short PORTAMENTO; the ensemble on.',
         set: {
-          'env_a.attack': 0.5,
+          'env_a.attack': 2.5,
           'env_a.decay': 4,
           'env_a.sustain': 10,
           'env_a.release': 3,
@@ -12092,8 +12470,13 @@ export const SOUNDS: SoundSpec[] = [
     tweaks: [
       {
         id: 'env_f.attack',
-        try: 'Raise to 2.5',
+        try: 'Raise to 5.8',
         hear: 'A softer, more breathy blow.',
+      },
+      {
+        id: 'noise.on',
+        try: 'Switch off',
+        hear: 'No breath: a plain synth lead.',
       },
     ],
   },
@@ -12173,6 +12556,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.res',
         try: 'Raise to 7',
         hear: 'A harder, more acid-edged stab.',
+      },
+      {
+        id: 'vcf.envMod',
+        try: 'Raise to 6',
+        hear: 'Harder stabs.',
       },
     ],
   },
@@ -12332,6 +12720,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 5',
         hear: 'A brighter, more plucky drive.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Drop to 4',
+        hear: 'Behind the wall, before the drop.',
+      },
     ],
   },
   {
@@ -12426,6 +12819,12 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 5.5',
         hear: 'A brighter, more aggressive roll.',
       },
+      {
+        id: 'vcf.res',
+        try: 'Raise to 6',
+        hear: 'A sharper, wetter roll.',
+      },
     ],
   },
+  ...ADVANCED,
 ];
