@@ -397,7 +397,7 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.sustain': 0,
           'adsr.release': 6.5,
         },
-        listen: 'each note sweeping open and fading out while held.',
+        listen: 'each note starting open, then closing and fading out while held.',
       },
       {
         title: 'Glide between notes',

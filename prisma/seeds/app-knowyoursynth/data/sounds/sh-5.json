@@ -403,7 +403,7 @@
         {
           "title": "A resonant, moving filter",
           "module": "filter",
-          "why": "The VCF fairly low with some resonance, opened by the ADSR and moved by LFO-2’s sine.\n- VCF cutoff frequency 3 · 159 Hz\n- VCF resonance 5\n- VCF keyboard follow 7 · 70 %\n- VCF envelope sensitivity 7.5\n- VCF mod source LFO-2 sine\n- VCF mod 2\n- ADSR decay 6 · 1.4 s\n- ADSR sustain 0\n- ADSR release 6.5 · 1.9 s\n- Listen for: each note sweeping open and fading out while held.",
+          "why": "The VCF fairly low with some resonance, opened by the ADSR and moved by LFO-2’s sine.\n- VCF cutoff frequency 3 · 159 Hz\n- VCF resonance 5\n- VCF keyboard follow 7 · 70 %\n- VCF envelope sensitivity 7.5\n- VCF mod source LFO-2 sine\n- VCF mod 2\n- ADSR decay 6 · 1.4 s\n- ADSR sustain 0\n- ADSR release 6.5 · 1.9 s\n- Listen for: each note starting open, then closing and fading out while held.",
           "set": {
             "vcf.cutoff": 3,
             "vcf.res": 5,
@@ -14082,7 +14082,7 @@
     },
     {
       "id": "sh5-wet-finger-glass",
-      "name": "Wet Finger on Glass",
+      "name": "Rim of a Wine Glass",
       "ref": "A glass rubbed to singing, slow to start, pure, with a faint squeak of skin",
       "artist": "Gothic chamber music",
       "tags": ["keys", "glass", "split", "ambient"],

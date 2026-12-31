@@ -11,21 +11,30 @@
  */
 import { tempoMap } from '@/lib/app/synths/defs/sh-101-kit';
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
+import { BASSES } from '@/scripts/app/sounds/ms-1/basses';
+import { EFFECT_SOUNDS } from '@/scripts/app/sounds/ms-1/effect-sounds';
+import { LEADS } from '@/scripts/app/sounds/ms-1/leads';
+import { PERCUSSION, PLUCKS } from '@/scripts/app/sounds/ms-1/plucks';
+import { SEQUENCES } from '@/scripts/app/sounds/ms-1/sequences';
+import { beatRiff } from '@/scripts/app/sounds/riff-songs';
 import { attack, cutoff, decay, glide, lfo, lfoHigh } from '@/scripts/app/sounds/sh-101/kit';
+
+export { EFFECTS } from '@/scripts/app/sounds/ms-1/effects';
 
 /** TEMPO at `bpm`, to a tenth. */
 const tempo = (bpm: number): number => Math.round(tempoMap.fromBpm(bpm) * 10) / 10;
 
-export const SOUNDS: SoundSpec[] = [
+/** The first eight (t-275). The rest are in files by kind. */
+const FIRST: SoundSpec[] = [
   {
     id: 'ms1-triangle-sub',
     name: 'Triangle Sub Bass',
-    ref: 'The MS-1’s triangle, which the SH-101 has no slider for: a deep, clean bass with the filter wide open',
+    ref: 'The MS-1’s triangle, which the SH-101 has no slider for: a deep, clean bass with next to nothing on top',
     artist: 'Drum and bass',
     tags: ['bass', 'sub', 'clean'],
     level: 1,
     blurb: 'A smooth, deep bass with almost nothing on top.',
-    how: 'A triangle is nearly a pure tone: its harmonics are few and faint. On an SH-101 you would get here by closing the filter on a sawtooth. On the MS-1 you push up one slider, and the filter is still free for something else.',
+    how: 'A triangle is nearly a pure tone: its harmonics are few and faint. On an SH-101 you would get here by closing the filter on a sawtooth. On the MS-1 you push up one slider and it is nearly there. The filter, at about 420 Hz, has only the corners of the sub to round off.',
     bpm: 86,
     riff: [
       [0, 41, 1.4],
@@ -290,11 +299,8 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A chord that goes on climbing by itself while the filter sweeps over it.',
     how: 'The SH-101’s arpeggiator plays the keys you hold and no others. The MS-1’s order 7 starts an octave below them and climbs over two octaves, so three keys make a six-note run. A second press of ARP latches it, and a slow modulator then has time to sweep across many notes, because the arpeggio runs at TEMPO and not at the LFO’s speed.',
     bpm: 132,
-    riff: [
-      [0, 57, 0.9],
-      [0, 60, 0.9],
-      [0, 64, 0.9],
-    ],
+    // Held for two bars each: a chord let go sooner starts the climb again before it is over
+    riff: beatRiff('A3+C4+E4*8 F3+A3+C4*8'),
     steps: [
       {
         title: 'Latch a chord',
@@ -342,13 +348,13 @@ export const SOUNDS: SoundSpec[] = [
   },
   {
     id: 'ms1-feedback-drive',
-    name: 'Feedback Drive Bass',
-    ref: 'PHONES patched back into EXT AUDIO, a way to overdrive a synth that has no drive control',
+    name: 'Fed-Back Bass',
+    ref: 'PHONES patched back into EXT AUDIO, a way to fatten a synth that has only one oscillator',
     artist: 'EBM',
-    tags: ['bass', 'distorted', '80s'],
+    tags: ['bass', 'patched', '80s'],
     level: 3,
-    blurb: 'A thick bass on the edge of howling.',
-    how: 'The MS-1 lets an outside sound into its mixer, and the SH-101 does not. Give it its own output and the sound goes round again, louder and dirtier, for as long as a key is down. EXT AUDIO is the drive: low it thickens, high it takes over.',
+    blurb: 'A bass standing on its own shoulders.',
+    how: 'The MS-1 lets an outside sound into its mixer, and the SH-101 does not. Give it its own output and the sound goes round again for as long as a key is down. Each trip is through the low filter, so what is added is mostly bottom: the bass gets louder and rounder, and the edge that RES gave it sinks back. EXT AUDIO sets how much comes round.',
     bpm: 122,
     riff: [
       [0, 40, 0.2],
@@ -375,19 +381,19 @@ export const SOUNDS: SoundSpec[] = [
         why: 'PHONES into EXT AUDIO, with its slider partly up.',
         cables: [['j.phones', 'j.ext_audio']],
         set: { 'mix.ext': 4 },
-        listen: 'the bass thickening and starting to snarl.',
+        listen: 'the bass getting thicker and heavier.',
       },
       {
         title: 'Cut it off',
         module: 'env',
-        why: 'Short notes, so the feedback never gets away.',
+        why: 'Short notes, so the extra weight does not run them together.',
         set: { 'env.decay': decay(0.25), 'env.sustain': 3, 'env.release': decay(0.05) },
       },
     ],
-    context: { 'mix.ext': 'In this sound: the drive.' },
+    context: { 'mix.ext': 'In this sound: the weight.' },
     tweaks: [
-      { id: 'mix.ext', try: 'Raise EXT AUDIO to 6', hear: 'The loop taking over from the note.' },
-      { id: 'vcf.res', try: 'Raise RES to 6', hear: 'The feedback finding a pitch to howl at.' },
+      { id: 'mix.ext', try: 'Raise EXT AUDIO to 9', hear: 'More weight still, and less edge.' },
+      { id: 'vcf.res', try: 'Raise RES to 6', hear: 'The edge comes back, on top of the weight.' },
     ],
   },
   {
@@ -444,7 +450,17 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise NOISE to 4',
         hear: 'A breathier player, close to the microphone.',
       },
-      { id: 'mix.pulse', try: 'Raise PULSE to 2', hear: 'A hint of clarinet.' },
+      { id: 'mix.pulse', try: 'Raise PULSE to 5', hear: 'A hint of clarinet.' },
     ],
   },
+];
+
+export const SOUNDS: SoundSpec[] = [
+  ...FIRST,
+  ...BASSES,
+  ...LEADS,
+  ...SEQUENCES,
+  ...EFFECT_SOUNDS,
+  ...PLUCKS,
+  ...PERCUSSION,
 ];

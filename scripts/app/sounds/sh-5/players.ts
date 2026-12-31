@@ -1501,7 +1501,7 @@ export const PLAYERS: SoundSpec[] = [
   },
   {
     id: 'sh5-wet-finger-glass',
-    name: 'Wet Finger on Glass',
+    name: 'Rim of a Wine Glass',
     ref: 'A glass rubbed to singing, slow to start, pure, with a faint squeak of skin',
     artist: 'Gothic chamber music',
     tags: ['keys', 'glass', 'split', 'ambient'],
