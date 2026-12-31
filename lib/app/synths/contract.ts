@@ -228,6 +228,22 @@ export interface SynthDef {
    * none, and is offered no lane for it. `lib/app/synths/lib/performance.ts` reads this.
    */
   performance?: PerformanceInputs;
+  /** What `lib/own-effects.ts` cannot read from the engine about the synth's own effects. Most synths need none. */
+  ownEffects?: OwnEffects;
+}
+
+/** Names and conditions for a synth's own effects (`SynthDef.ownEffects`). */
+export interface OwnEffects {
+  /** The drive stage is an effect of its own on the panel, by this name. Absent, it is the filter's or amplifier's. */
+  drive?: string;
+  /** What the panel calls the chorus, where not Chorus. */
+  chorus?: string;
+  /** What the panel calls the tremolo, where not always Tremolo. */
+  tremolo?: (v: ControlValues) => string;
+  /** The jack or matrix row the delay or reverb comes out of, where it is heard only once that is patched. */
+  output?: string;
+  /** The jack or matrix column that turns the reverb up, so a patch there makes it heard with its knob at nothing. */
+  mixInput?: string;
 }
 
 /** The performance wheels a synth has (`SynthDef.performance`). */

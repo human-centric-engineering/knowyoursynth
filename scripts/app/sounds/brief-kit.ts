@@ -15,6 +15,8 @@ export interface Played {
   cables: number;
   /** The library pattern it plays by default, if it has one. */
   pattern: Pattern | null;
+  /** The synth's own effects that are on (`lib/own-effects.ts`), by name. */
+  ownFx: string[];
   /** Whether the synth's own arpeggiator is running, which breaks up the chords it is given. */
   arpeggiating: boolean;
 }
@@ -31,6 +33,7 @@ export interface Ability {
 export type Share = readonly [least: number, most: number];
 
 export interface Targets {
+  /** Patches given the outboard rack. A synth with effects of its own wants fewer (`library-blueprint.md`). */
   effects: Share;
   /** Patches that play a library pattern, not only a riff. */
   pattern: Share;

@@ -917,6 +917,7 @@ const td3: SynthDef & { version: number } = {
     values: { 'filter.cutoff': 10, 'filter.res': 0, 'filter.envMod': 0, 'amp.accent': 0 },
   },
   toEngine,
+  ownEffects: { drive: 'Distortion' },
 };
 
 export default td3;

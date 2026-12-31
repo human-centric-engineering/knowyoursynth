@@ -126,12 +126,15 @@ const OpenSchema = z.boolean();
 export function FxRack({
   fx,
   patchFx = null,
+  own = [],
   onChange,
   deck = false,
 }: {
   fx: RackFx;
   /** The effects the patch on the panel comes with, if any. */
   patchFx?: PatternFx | null;
+  /** The synth's own effects that are on, on the panel as it is (`lib/own-effects.ts`). */
+  own?: string[];
   onChange: (fx: RackFx) => void;
   deck?: boolean;
 }) {
@@ -191,6 +194,12 @@ export function FxRack({
                 )}
               </button>
             </h2>
+          )}
+          {own.length > 0 && (
+            <p className="text-xs text-(--kys-muted)">
+              This synth is already using its own {inWords(own)}, set on the panel.
+              {open && ' Add from the rack only what it lacks.'}
+            </p>
           )}
           {open && (
             <p className="text-xs text-(--kys-faint)">

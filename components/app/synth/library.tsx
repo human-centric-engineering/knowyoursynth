@@ -22,7 +22,7 @@
 
 import { memo, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-import { AudioWaveform } from 'lucide-react';
+import { AudioWaveform, Waves } from 'lucide-react';
 
 import { inWords, patchUnits } from '@/components/app/synth/effects-switch';
 import { StarButton } from '@/components/app/synth/favourites';
@@ -73,6 +73,8 @@ export type LibraryMine = Omit<MySoundsListProps, 'query' | 'onClearQuery'>;
 
 export interface LibraryProps {
   presets: Preset[];
+  /** The synth's own effects a patch uses, by name (`lib/own-effects.ts`); the same function from render to render. */
+  ownEffects?: (preset: Preset) => string[];
   /** The user's own patches, offered beside the library as Mine. Left out, there is only the library. */
   mine?: LibraryMine;
   /** Its family siblings' sounds, listed after its own under their own heading. */
@@ -132,6 +134,7 @@ interface PatchRowProps {
   /** How far the user has got through its lesson. Not for a sibling's, whose progress is not kept here. */
   mark?: LessonMark;
   starred?: boolean | null;
+  ownEffects?: LibraryProps['ownEffects'];
   onChoose: (id: string) => void;
   onStar?: (id: string) => void;
 }
@@ -144,6 +147,7 @@ const PatchRow = memo(function PatchRow({
   from,
   mark,
   starred = null,
+  ownEffects,
   onChoose,
   onStar,
 }: PatchRowProps) {
@@ -152,7 +156,10 @@ const PatchRow = memo(function PatchRow({
   const about = kind ? p.blurb : p.ref;
   const tags = p.tags.slice(1, 3);
   const fx = soundFx(p);
-  const comes = fx && `Comes with ${inWords(patchUnits(fx))}`;
+  const comes = fx && `Comes with ${inWords(patchUnits(fx))} from the effects rack`;
+  // Worked out from the finished panel, so once for each patch and not at every render of its row
+  const own = useMemo(() => ownEffects?.(p) ?? [], [ownEffects, p]);
+  const uses = own.length > 0 && `Uses the synth’s own ${inWords(own)}`;
   return (
     <ListRow
       title={p.name}
@@ -172,8 +179,13 @@ const PatchRow = memo(function PatchRow({
         <>
           <span className="kys-patch-kind">
             {kind ?? kindName(p.tags[0] ?? '')}
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-1">
               {!kind && <LevelDots level={p.level} />}
+              {uses && (
+                <span role="img" aria-label={uses} title={uses} className="kys-patch-own-fx">
+                  <Waves size={13} aria-hidden="true" />
+                </span>
+              )}
               {comes && (
                 <span role="img" aria-label={comes} title={comes} className="kys-patch-fx">
                   <AudioWaveform size={13} aria-hidden="true" />
@@ -193,6 +205,7 @@ const PatchRow = memo(function PatchRow({
 
 export function Library({
   presets,
+  ownEffects,
   mine,
   siblings = NO_SIBLINGS,
   currentSibling = null,
@@ -318,6 +331,7 @@ export function Library({
                   <PatchRow
                     id={start.id}
                     preset={start}
+                    ownEffects={ownEffects}
                     kind="Start"
                     on={start.id === currentId}
                     onChoose={choose}
@@ -328,6 +342,7 @@ export function Library({
                     key={p.id}
                     id={p.id}
                     preset={p}
+                    ownEffects={ownEffects}
                     on={p.id === currentId}
                     mark={marks?.get(p.id)}
                     starred={isStarred?.(p.id) ?? null}
@@ -346,6 +361,7 @@ export function Library({
                       key={key}
                       id={key}
                       preset={preset}
+                      ownEffects={ownEffects}
                       from={fromName}
                       on={key === currentSibling}
                       onChoose={chooseSibling}

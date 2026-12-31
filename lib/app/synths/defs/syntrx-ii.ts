@@ -1905,6 +1905,7 @@ const syntrxII: SynthDef & { version: number } = {
     ],
   },
   toEngine,
+  ownEffects: { output: 'r.fx' },
 };
 
 export default syntrxII;

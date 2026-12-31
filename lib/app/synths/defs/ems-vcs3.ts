@@ -1505,6 +1505,7 @@ const emsVcs3: SynthDef & { version: number } = {
     ],
   },
   toEngine,
+  ownEffects: { output: 'r.rev', mixInput: 'c.revMix' },
 };
 
 export default emsVcs3;
