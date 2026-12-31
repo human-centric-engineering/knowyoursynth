@@ -105,7 +105,7 @@ const EXPORTED: {
   { id: 'behringer-wave', sounds: 14, timeline: 5, relatives: 3, unusual: 15, limits: 4 },
   { id: 'matriarch', sounds: 15, timeline: 5, relatives: 3, unusual: 16, limits: 5 },
   { id: 'sh-101', sounds: 150, timeline: 6, relatives: 3, unusual: 10, limits: 3 },
-  { id: 'ms-1', sounds: 8, timeline: 4, relatives: 3, unusual: 11, limits: 3 },
+  { id: 'ms-1', sounds: 100, timeline: 4, relatives: 3, unusual: 11, limits: 3 },
   { id: 'transcendent-2000', sounds: 14, timeline: 6, relatives: 3, unusual: 15, limits: 4 },
   { id: 'east-beast', sounds: 9, timeline: 4, relatives: 3, unusual: 13, limits: 4 },
   { id: 'west-pest', sounds: 9, timeline: 4, relatives: 3, unusual: 15, limits: 4 },

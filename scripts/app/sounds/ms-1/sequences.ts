@@ -1049,7 +1049,7 @@ export const SEQUENCES: SoundSpec[] = [
     id: 'ms1-harmonic-clock',
     name: 'Clock with a Singing Spring',
     ref: 'A whistling filter that follows the keys, shaken by the note’s own pulse',
-    artist: 'Electro',
+    artist: 'Detroit electro',
     tags: ['seq', 'fm', 'bells'],
     level: 2,
     blurb: 'Tick, and a tiny bell inside the tick.',

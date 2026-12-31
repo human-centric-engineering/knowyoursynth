@@ -135,7 +135,17 @@
           "try": "Move FREQ between 3 and 7",
           "hear": "The growl changing shape, like a mouth."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.656
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "ms1-accent-acid",
@@ -211,7 +221,18 @@
           "try": "Raise FREQ slowly to 6",
           "hear": "The squelch climbing to a scream."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.18,
+          "tone": 0.744
+        },
+        "delay": {
+          "time": 0.323,
+          "feedback": 0.3,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "ms1-velocity-pluck",
@@ -289,7 +310,18 @@
           "try": "Raise D to 8",
           "hear": "Longer notes, more like a piano."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.32,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "ms1-audio-rate-clang",
@@ -356,7 +388,18 @@
           "try": "Turn WAVEFORM to Square",
           "hear": "Two clear notes fighting."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "ms1-latched-octaves",
@@ -427,7 +470,22 @@
           "try": "Raise SUB OSC to 6",
           "hear": "The climb gets a shadow an octave below."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.32,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "ms1-feedback-drive",
@@ -579,7 +637,13 @@
           "try": "Raise PULSE to 5",
           "hear": "A hint of clarinet."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "ms1-pinch-of-grit",
@@ -671,7 +735,17 @@
           "try": "Turn FM SOURCE to Sawtooth",
           "hear": "A different edge at the same pitch."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.656
+        },
+        "reverb": {
+          "size": 0.045,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "ms1-octave-below-ghost",
@@ -846,7 +920,17 @@
           "try": "Turn FM SOURCE to the pulse two octaves down",
           "hear": "Thinner, and more like spitting."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.621
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "ms1-pull-the-pin",
@@ -1044,7 +1128,17 @@
           "try": "Lower VCF MOD to 0",
           "hear": "The jaw stops, and only the growl is left."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.18,
+          "tone": 0.621
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "ms1-bite-then-butter",
@@ -1136,7 +1230,13 @@
           "try": "Lower FM AMOUNT to 0",
           "hear": "All butter."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "ms1-filter-fuzz",
@@ -1228,7 +1328,17 @@
           "try": "Lower FM AMOUNT to 0 and raise NOISE to 4 instead",
           "hear": "A hiss beside the note, and no fuzz on it."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.25,
+          "tone": 0.621
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "ms1-spitting-engine",
@@ -1321,7 +1431,13 @@
           "try": "Turn FM SOURCE to the square two octaves down",
           "hear": "Two cycles in four: heavier, and less nervous."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.045,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "ms1-hit-it-to-break-it",
@@ -1426,7 +1542,17 @@
           "try": "Lower FM AMOUNT to 0",
           "hear": "Hard notes are only brighter now."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.656
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "ms1-lean-on-the-one",
@@ -1625,7 +1751,18 @@
           "try": "Press ACCENT",
           "hear": "The threes vanish and the line goes flat."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.301,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "ms1-only-the-hard-ones",
@@ -1850,7 +1987,22 @@
           "try": "Raise RES to 9.6",
           "hear": "It whistles all the time and stops being special."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.18,
+          "tone": 0.744
+        },
+        "delay": {
+          "time": 0.286,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "ms1-swell-and-sigh",
@@ -1933,7 +2085,13 @@
           "try": "Raise RES to 8",
           "hear": "The sigh turns into a clear “ow”."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "ms1-ghosts-and-thumps",
@@ -2036,7 +2194,7 @@
       "id": "ms1-acid-by-weight",
       "name": "Acid by Weight",
       "ref": "An acid line whose notes have six strengths, where an accent has two",
-      "artist": "Acid house",
+      "artist": "Chicago acid",
       "tags": ["bass", "acid", "velocity"],
       "level": 3,
       "blurb": "Not shout and whisper, but every shade between.",
@@ -2146,7 +2304,18 @@
           "try": "Raise ENV to 7",
           "hear": "The envelope takes over and the shades are lost."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.336,
+          "feedback": 0.32,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "ms1-fretless",
@@ -2239,7 +2408,17 @@
           "try": "Raise A to 5",
           "hear": "A slower “mwah”, almost a bowed note."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "ms1-trapdoor",
@@ -2424,7 +2603,17 @@
           "try": "Lower KYBD to 4",
           "hear": "Slider and cable now make one octave for one octave, and the two players turn into one."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "ms1-chainsaw-bass",
@@ -2520,7 +2709,17 @@
           "try": "Move LFO RATE to L",
           "hear": "Half the speed: you can nearly count the teeth."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.22,
+          "tone": 0.656
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "ms1-long-pipe",
@@ -2608,7 +2807,13 @@
           "try": "Lower VCF MOD to 0",
           "hear": "The player stops humming."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "ms1-razor-wire",
@@ -2715,7 +2920,17 @@
           "try": "Move LFO RATE to L",
           "hear": "A quarter of the speed: wire to flutter."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "ms1-growl-turns-over",
@@ -2811,7 +3026,13 @@
           "try": "Ride LFO/CLK RATE from 3 up to 7",
           "hear": "Turning over, then thrashing about."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "ms1-pinch-and-punch",
@@ -2908,7 +3129,17 @@
           "try": "Raise FREQ to 9",
           "hear": "No punch, all pinch."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "ms1-dancehall-pump",
@@ -3082,7 +3313,18 @@
           "try": "Press ACCENT",
           "hear": "The soft keys start bright groups too."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.323,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "ms1-purr",
@@ -3167,7 +3409,13 @@
           "try": "Lower D to 3.5",
           "hear": "The purr gets claws."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "ms1-church-pedal",
@@ -3244,7 +3492,13 @@
           "try": "Lower TRIANGLE to 0",
           "hear": "Only the lower pipe, and the tune gets hard to follow."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "ms1-console-bass",
@@ -3432,7 +3686,18 @@
           "try": "Lower FM AMOUNT to 0",
           "hear": "The machines are mended: only bright and dark are left."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.3,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "ms1-hurdy-gurdy",
@@ -3531,7 +3796,13 @@
           "try": "Turn FM SOURCE to Pulse",
           "hear": "The foot is glued down: a plain fiddle-like tone."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "ms1-kazoo",
@@ -3730,7 +4001,18 @@
           "try": "Raise NOISE to 4",
           "hear": "More air than flute."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.28,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "ms1-amplifier-on-fire",
@@ -3829,7 +4111,22 @@
           "try": "Lower RES to 4",
           "hear": "The fire is out and it only growls."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.688
+        },
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "ms1-growl-when-pushed",
@@ -3932,7 +4229,18 @@
           "try": "Lower FM AMOUNT to 0",
           "hear": "Bright and dull notes, and good manners throughout."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.28,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "ms1-under-the-breath",
@@ -4029,7 +4337,22 @@
           "try": "Raise VCO MOD to 2",
           "hear": "More vibrato. Too much, probably."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.571,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.25
+        }
+      }
     },
     {
       "id": "ms1-sforzando-horn",
@@ -4113,7 +4436,13 @@
           "try": "Raise RES to 5",
           "hear": "The burst turns to a “wah”, with a mute in."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "ms1-shout-and-answer",
@@ -4207,7 +4536,18 @@
           "try": "Ride RES from 3 up to 8",
           "hear": "The shouts pick up an accent of another kind."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.349,
+          "feedback": 0.3,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "ms1-two-notes-at-once",
@@ -4306,7 +4646,18 @@
           "try": "Raise VCO MOD to 7.07",
           "hear": "The two notes are an octave apart, and friendlier."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.462,
+          "feedback": 0.32,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "ms1-robot-at-the-door",
@@ -4400,7 +4751,18 @@
           "try": "Lower VCF MOD to 0",
           "hear": "It was a person after all."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.123,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "ms1-gravel-throat",
@@ -4492,7 +4854,22 @@
           "try": "Lower LFO/CLK RATE to 4",
           "hear": "The stones get further apart, and you hear each one as a wrong note."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.18,
+          "tone": 0.688
+        },
+        "delay": {
+          "time": 0.24,
+          "feedback": 0.25,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "ms1-hive",
@@ -4599,7 +4976,22 @@
           "try": "Move LFO RATE to L",
           "hear": "Half the speed, and they are nearly asleep."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.508,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.263,
+          "feedback": 0.28,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "ms1-flutter-tongue",
@@ -4687,7 +5079,13 @@
           "try": "Move the envelope switch to GATE + TRIG",
           "hear": "The tongue is still, and each note starts and dies away."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "ms1-musical-saw",
@@ -4784,7 +5182,13 @@
           "try": "Lower VCO MOD to 0",
           "hear": "The knee stops, and so does the crying."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "ms1-glass-rims",
@@ -4859,7 +5263,13 @@
           "try": "Raise RES to 9",
           "hear": "Now it is setting your teeth on edge."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "ms1-longer-shadow",
@@ -4941,7 +5351,18 @@
           "try": "Ride TRIANGLE from 6 down to 2",
           "hear": "The walker fades, and the shadow goes on alone."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.699,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "ms1-one-line-strings",
@@ -5030,7 +5451,17 @@
           "try": "Raise PULSE WIDTH to 9.5",
           "hear": "A larger section, and less rehearsal."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "ms1-three-keys-six-notes",
@@ -5121,7 +5552,22 @@
           "try": "Raise FREQ slowly to 8",
           "hear": "The sun coming up over the motorway."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.386,
+          "feedback": 0.32,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "ms1-waterfall",
@@ -5208,7 +5654,22 @@
           "try": "Press STEP ► until lamp 5 lights",
           "hear": "The water runs uphill."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.634,
+          "feedback": 0.4,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "ms1-two-fingers",
@@ -5294,7 +5755,18 @@
           "try": "Press STEP ► until lamp 4 lights",
           "hear": "Two notes in no order. Worse, somehow."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.356,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "ms1-down-to-the-cellar",
@@ -5380,7 +5852,22 @@
           "try": "Ride ENV from 1.5 up to 6",
           "hear": "Someone is running down."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "ms1-change-the-order",
@@ -5467,7 +5954,22 @@
           "try": "Raise RES to 7.5",
           "hear": "The high steps start to chime."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.349,
+          "feedback": 0.35,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "ms1-shuffle-the-chord",
@@ -5563,7 +6065,22 @@
           "try": "Lower PULSE WIDTH to 0",
           "hear": "The sweep stops, and the shuffle is all there is."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.451,
+          "feedback": 0.35,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "ms1-garden-chimes",
@@ -5652,7 +6169,18 @@
           "try": "Raise TEMPO to 6.5",
           "hear": "A storm."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.904,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "ms1-grinder-sparks",
@@ -5748,7 +6276,18 @@
           "try": "Raise KYBD to 10",
           "hear": "All four keys make the same spark at different heights."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "ms1-music-at-sea",
@@ -5851,7 +6390,18 @@
           "try": "Raise LFO/CLK RATE to 7",
           "hear": "Not the sea any more: a nervous vibrato."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "ms1-clouds-passing",
@@ -5949,7 +6499,22 @@
           "try": "Ride VCF MOD from 2 up to 7",
           "hear": "Haze to thunder."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.336,
+          "feedback": 0.42,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "ms1-lights-on-off",
@@ -6051,7 +6616,22 @@
           "try": "Turn WAVEFORM to Triangle",
           "hear": "A sunrise and a sunset instead."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.296,
+          "feedback": 0.32,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "ms1-stutter-steps",
@@ -6255,7 +6835,18 @@
           "try": "Raise LFO/CLK RATE to 5",
           "hear": "The pulse shimmers faster, and the colours keep to the notes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.323,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "ms1-press-the-lamp",
@@ -6348,7 +6939,22 @@
           "try": "Raise FREQ to 9",
           "hear": "It is all chorus, and the lamp does nothing you can hear."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.286,
+          "feedback": 0.32,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "ms1-rust-creeping-in",
@@ -6446,7 +7052,18 @@
           "try": "Turn FM SOURCE to Noise with FM AMOUNT up",
           "hear": "It is not rust now, it is sand."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.312,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "ms1-six-kinds-of-dirt",
@@ -6649,7 +7266,18 @@
           "try": "Press ACCENT",
           "hear": "Every note is in the spotlight, and the slow tune is gone."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.291,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "ms1-clave-in-the-hands",
@@ -6758,7 +7386,18 @@
           "try": "Raise FREQ to 8",
           "hear": "The clave melts away."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.28,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "ms1-written-crescendo",
@@ -6863,7 +7502,18 @@
           "try": "Raise RES to 7",
           "hear": "You can hear each step of the approach."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "ms1-echoes-by-hand",
@@ -7056,7 +7706,18 @@
           "try": "Raise SUB OSC to 6",
           "hear": "The sub follows the voltage too."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.403,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "ms1-tuned-to-one-note",
@@ -7156,13 +7817,24 @@
           "try": "Lower LFO/CLK RATE to 9.3",
           "hear": "Now nobody is at home."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.394,
+          "feedback": 0.35,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "ms1-harmonic-clock",
       "name": "Clock with a Singing Spring",
       "ref": "A whistling filter that follows the keys, shaken by the note’s own pulse",
-      "artist": "Electro",
+      "artist": "Detroit electro",
       "tags": ["seq", "fm", "bells"],
       "level": 2,
       "blurb": "Tick, and a tiny bell inside the tick.",
@@ -7252,7 +7924,18 @@
           "try": "Turn FM SOURCE to the square an octave down",
           "hear": "A bigger clock."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.3,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "ms1-wobble-to-clang",
@@ -7499,7 +8182,13 @@
           "try": "Lower LFO/CLK RATE to 6",
           "hear": "The clicks turn out to be little whistles."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "ms1-cicadas",
@@ -7580,7 +8269,13 @@
           "try": "Raise VCF MOD to 4",
           "hear": "A larger and more worrying insect."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "ms1-road-drill",
@@ -7763,7 +8458,13 @@
           "try": "Move FREQ between 4 and 6",
           "hear": "The cave has other rooms."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 1,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "ms1-fireflies",
@@ -7847,7 +8548,18 @@
           "try": "Lower R to 3",
           "hear": "Sparks, not fireflies."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.624,
+          "feedback": 0.4,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "ms1-dial-up",
@@ -8030,7 +8742,13 @@
           "try": "Ride D from 5 up to 7",
           "hear": "Longer tongues, in a bigger gourd."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "ms1-screw-in-the-strings",
@@ -8125,7 +8843,13 @@
           "try": "Lower VCO MOD to 0",
           "hear": "The tuner has been."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "ms1-tines",
@@ -8218,7 +8942,17 @@
           "try": "Raise FREQ to 7",
           "hear": "It barks at everything."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "ms1-dulcimer-bounce",
@@ -8318,7 +9052,13 @@
           "try": "Raise R to 7.5",
           "hear": "Nobody has damped the strings."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "ms1-ice-bells",
@@ -8408,7 +9148,22 @@
           "try": "Turn RANGE to 8′",
           "hear": "Not ice now. A dustbin lid."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.605,
+          "feedback": 0.4,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "ms1-steel-pan",
@@ -8505,7 +9260,13 @@
           "try": "Press ACCENT",
           "hear": "A whole band of show-offs."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "ms1-wrist-hats",
@@ -8895,7 +9656,13 @@
           "try": "Raise D to 6",
           "hear": "It has been hung up properly."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "ms1-scrapyard-gong",
@@ -8989,7 +9756,13 @@
           "try": "Raise ENV to 6.5",
           "hear": "Struck by someone larger."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "ms1-loose-wires",
@@ -9078,7 +9851,18 @@
           "try": "Lower LFO/CLK RATE to 7",
           "hear": "So loose that you can count the slaps."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.296,
+          "feedback": 0.3,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "ms1-drum-roll",
@@ -9243,7 +10027,18 @@
           "try": "Ride RES from 5 up to 9",
           "hear": "The drums turn from boxes into bottles."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.3,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.18
+        }
+      }
     }
   ]
 }

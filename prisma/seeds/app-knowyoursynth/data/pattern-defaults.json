@@ -10451,6 +10451,330 @@
     {
       "sound": "sh-101/sh101-saucer-landing",
       "pattern": "researched:sh-101-songs/sh101-saucer-landing"
+    },
+    {
+      "sound": "ms-1/ms1-triangle-sub",
+      "pattern": "researched:ms-1-songs/ms1-triangle-sub"
+    },
+    {
+      "sound": "ms-1/ms1-fm-growl",
+      "pattern": "researched:ms-1-songs/ms1-fm-growl"
+    },
+    {
+      "sound": "ms-1/ms1-accent-acid",
+      "pattern": "researched:ms-1-songs/ms1-accent-acid"
+    },
+    {
+      "sound": "ms-1/ms1-feedback-drive",
+      "pattern": "researched:ms-1-songs/ms1-feedback-drive"
+    },
+    {
+      "sound": "ms-1/ms1-pinch-of-grit",
+      "pattern": "researched:ms-1-songs/ms1-pinch-of-grit"
+    },
+    {
+      "sound": "ms-1/ms1-octave-below-ghost",
+      "pattern": "researched:ms-1-songs/ms1-octave-below-ghost"
+    },
+    {
+      "sound": "ms-1/ms1-torn-in-quarters",
+      "pattern": "researched:ms-1-songs/ms1-torn-in-quarters"
+    },
+    {
+      "sound": "ms-1/ms1-pull-the-pin",
+      "pattern": "researched:ms-1-songs/ms1-pull-the-pin"
+    },
+    {
+      "sound": "ms-1/ms1-chewed-bass",
+      "pattern": "researched:ms-1-songs/ms1-chewed-bass"
+    },
+    {
+      "sound": "ms-1/ms1-bite-then-butter",
+      "pattern": "researched:ms-1-songs/ms1-bite-then-butter"
+    },
+    {
+      "sound": "ms-1/ms1-filter-fuzz",
+      "pattern": "researched:ms-1-songs/ms1-filter-fuzz"
+    },
+    {
+      "sound": "ms-1/ms1-spitting-engine",
+      "pattern": "researched:ms-1-songs/ms1-spitting-engine"
+    },
+    {
+      "sound": "ms-1/ms1-hit-it-to-break-it",
+      "pattern": "researched:ms-1-songs/ms1-hit-it-to-break-it"
+    },
+    {
+      "sound": "ms-1/ms1-lean-on-the-one",
+      "pattern": "researched:ms-1-songs/ms1-lean-on-the-one"
+    },
+    {
+      "sound": "ms-1/ms1-threes-on-top",
+      "pattern": "researched:ms-1-songs/ms1-threes-on-top"
+    },
+    {
+      "sound": "ms-1/ms1-only-the-hard-ones",
+      "pattern": "researched:ms-1-songs/ms1-only-the-hard-ones"
+    },
+    {
+      "sound": "ms-1/ms1-squeal-on-demand",
+      "pattern": "researched:ms-1-songs/ms1-squeal-on-demand"
+    },
+    {
+      "sound": "ms-1/ms1-swell-and-sigh",
+      "pattern": "researched:ms-1-songs/ms1-swell-and-sigh"
+    },
+    {
+      "sound": "ms-1/ms1-ghosts-and-thumps",
+      "pattern": "researched:ms-1-songs/ms1-ghosts-and-thumps"
+    },
+    {
+      "sound": "ms-1/ms1-acid-by-weight",
+      "pattern": "researched:ms-1-songs/ms1-acid-by-weight"
+    },
+    {
+      "sound": "ms-1/ms1-fretless",
+      "pattern": "researched:ms-1-songs/ms1-fretless"
+    },
+    {
+      "sound": "ms-1/ms1-trapdoor",
+      "pattern": "researched:ms-1-songs/ms1-trapdoor"
+    },
+    {
+      "sound": "ms-1/ms1-steeper-than-the-keys",
+      "pattern": "researched:ms-1-songs/ms1-steeper-than-the-keys"
+    },
+    {
+      "sound": "ms-1/ms1-chainsaw-bass",
+      "pattern": "researched:ms-1-songs/ms1-chainsaw-bass"
+    },
+    {
+      "sound": "ms-1/ms1-long-pipe",
+      "pattern": "researched:ms-1-songs/ms1-long-pipe"
+    },
+    {
+      "sound": "ms-1/ms1-razor-wire",
+      "pattern": "researched:ms-1-songs/ms1-razor-wire"
+    },
+    {
+      "sound": "ms-1/ms1-growl-turns-over",
+      "pattern": "researched:ms-1-songs/ms1-growl-turns-over"
+    },
+    {
+      "sound": "ms-1/ms1-pinch-and-punch",
+      "pattern": "researched:ms-1-songs/ms1-pinch-and-punch"
+    },
+    {
+      "sound": "ms-1/ms1-dancehall-pump",
+      "pattern": "researched:ms-1-songs/ms1-dancehall-pump"
+    },
+    {
+      "sound": "ms-1/ms1-console-bass",
+      "pattern": "researched:ms-1-songs/ms1-console-bass"
+    },
+    {
+      "sound": "ms-1/ms1-broken-machines",
+      "pattern": "researched:ms-1-songs/ms1-broken-machines"
+    },
+    {
+      "sound": "ms-1/ms1-soft-flute",
+      "pattern": "researched:ms-1-songs/ms1-soft-flute"
+    },
+    {
+      "sound": "ms-1/ms1-hurdy-gurdy",
+      "pattern": "researched:ms-1-songs/ms1-hurdy-gurdy"
+    },
+    {
+      "sound": "ms-1/ms1-overblown",
+      "pattern": "researched:ms-1-songs/ms1-overblown"
+    },
+    {
+      "sound": "ms-1/ms1-amplifier-on-fire",
+      "pattern": "researched:ms-1-songs/ms1-amplifier-on-fire"
+    },
+    {
+      "sound": "ms-1/ms1-growl-when-pushed",
+      "pattern": "researched:ms-1-songs/ms1-growl-when-pushed"
+    },
+    {
+      "sound": "ms-1/ms1-under-the-breath",
+      "pattern": "researched:ms-1-songs/ms1-under-the-breath"
+    },
+    {
+      "sound": "ms-1/ms1-sforzando-horn",
+      "pattern": "researched:ms-1-songs/ms1-sforzando-horn"
+    },
+    {
+      "sound": "ms-1/ms1-shout-and-answer",
+      "pattern": "researched:ms-1-songs/ms1-shout-and-answer"
+    },
+    {
+      "sound": "ms-1/ms1-two-notes-at-once",
+      "pattern": "researched:ms-1-songs/ms1-two-notes-at-once"
+    },
+    {
+      "sound": "ms-1/ms1-robot-at-the-door",
+      "pattern": "researched:ms-1-songs/ms1-robot-at-the-door"
+    },
+    {
+      "sound": "ms-1/ms1-hive",
+      "pattern": "researched:ms-1-songs/ms1-hive"
+    },
+    {
+      "sound": "ms-1/ms1-flutter-tongue",
+      "pattern": "researched:ms-1-songs/ms1-flutter-tongue"
+    },
+    {
+      "sound": "ms-1/ms1-musical-saw",
+      "pattern": "researched:ms-1-songs/ms1-musical-saw"
+    },
+    {
+      "sound": "ms-1/ms1-longer-shadow",
+      "pattern": "researched:ms-1-songs/ms1-longer-shadow"
+    },
+    {
+      "sound": "ms-1/ms1-one-line-strings",
+      "pattern": "researched:ms-1-songs/ms1-one-line-strings"
+    },
+    {
+      "sound": "ms-1/ms1-latched-octaves",
+      "pattern": "researched:ms-1-songs/ms1-latched-octaves"
+    },
+    {
+      "sound": "ms-1/ms1-three-keys-six-notes",
+      "pattern": "researched:ms-1-songs/ms1-three-keys-six-notes"
+    },
+    {
+      "sound": "ms-1/ms1-waterfall",
+      "pattern": "researched:ms-1-songs/ms1-waterfall"
+    },
+    {
+      "sound": "ms-1/ms1-two-fingers",
+      "pattern": "researched:ms-1-songs/ms1-two-fingers"
+    },
+    {
+      "sound": "ms-1/ms1-down-to-the-cellar",
+      "pattern": "researched:ms-1-songs/ms1-down-to-the-cellar"
+    },
+    {
+      "sound": "ms-1/ms1-change-the-order",
+      "pattern": "researched:ms-1-songs/ms1-change-the-order"
+    },
+    {
+      "sound": "ms-1/ms1-shuffle-the-chord",
+      "pattern": "researched:ms-1-songs/ms1-shuffle-the-chord"
+    },
+    {
+      "sound": "ms-1/ms1-garden-chimes",
+      "pattern": "researched:ms-1-songs/ms1-garden-chimes"
+    },
+    {
+      "sound": "ms-1/ms1-grinder-sparks",
+      "pattern": "researched:ms-1-songs/ms1-grinder-sparks"
+    },
+    {
+      "sound": "ms-1/ms1-music-at-sea",
+      "pattern": "researched:ms-1-songs/ms1-music-at-sea"
+    },
+    {
+      "sound": "ms-1/ms1-clouds-passing",
+      "pattern": "researched:ms-1-songs/ms1-clouds-passing"
+    },
+    {
+      "sound": "ms-1/ms1-lights-on-off",
+      "pattern": "researched:ms-1-songs/ms1-lights-on-off"
+    },
+    {
+      "sound": "ms-1/ms1-stutter-steps",
+      "pattern": "researched:ms-1-songs/ms1-stutter-steps"
+    },
+    {
+      "sound": "ms-1/ms1-coat-of-paint",
+      "pattern": "researched:ms-1-songs/ms1-coat-of-paint"
+    },
+    {
+      "sound": "ms-1/ms1-press-the-lamp",
+      "pattern": "researched:ms-1-songs/ms1-press-the-lamp"
+    },
+    {
+      "sound": "ms-1/ms1-rust-creeping-in",
+      "pattern": "researched:ms-1-songs/ms1-rust-creeping-in"
+    },
+    {
+      "sound": "ms-1/ms1-six-kinds-of-dirt",
+      "pattern": "researched:ms-1-songs/ms1-six-kinds-of-dirt"
+    },
+    {
+      "sound": "ms-1/ms1-tune-in-the-accents",
+      "pattern": "researched:ms-1-songs/ms1-tune-in-the-accents"
+    },
+    {
+      "sound": "ms-1/ms1-clave-in-the-hands",
+      "pattern": "researched:ms-1-songs/ms1-clave-in-the-hands"
+    },
+    {
+      "sound": "ms-1/ms1-written-crescendo",
+      "pattern": "researched:ms-1-songs/ms1-written-crescendo"
+    },
+    {
+      "sound": "ms-1/ms1-echoes-by-hand",
+      "pattern": "researched:ms-1-songs/ms1-echoes-by-hand"
+    },
+    {
+      "sound": "ms-1/ms1-tuned-to-one-note",
+      "pattern": "researched:ms-1-songs/ms1-tuned-to-one-note"
+    },
+    {
+      "sound": "ms-1/ms1-harmonic-clock",
+      "pattern": "researched:ms-1-songs/ms1-harmonic-clock"
+    },
+    {
+      "sound": "ms-1/ms1-velocity-pluck",
+      "pattern": "researched:ms-1-songs/ms1-velocity-pluck"
+    },
+    {
+      "sound": "ms-1/ms1-bottle-top-mbira",
+      "pattern": "researched:ms-1-songs/ms1-bottle-top-mbira"
+    },
+    {
+      "sound": "ms-1/ms1-tines",
+      "pattern": "researched:ms-1-songs/ms1-tines"
+    },
+    {
+      "sound": "ms-1/ms1-dulcimer-bounce",
+      "pattern": "researched:ms-1-songs/ms1-dulcimer-bounce"
+    },
+    {
+      "sound": "ms-1/ms1-ice-bells",
+      "pattern": "researched:ms-1-songs/ms1-ice-bells"
+    },
+    {
+      "sound": "ms-1/ms1-steel-pan",
+      "pattern": "researched:ms-1-songs/ms1-steel-pan"
+    },
+    {
+      "sound": "ms-1/ms1-slap-and-tone",
+      "pattern": "researched:ms-1-songs/ms1-slap-and-tone"
+    },
+    {
+      "sound": "ms-1/ms1-dented-cowbell",
+      "pattern": "researched:ms-1-songs/ms1-dented-cowbell"
+    },
+    {
+      "sound": "ms-1/ms1-drum-roll",
+      "pattern": "researched:ms-1-songs/ms1-drum-roll"
+    },
+    {
+      "sound": "ms-1/ms1-wobble-to-clang",
+      "pattern": "researched:ms-1-songs/ms1-wobble-to-clang"
+    },
+    {
+      "sound": "ms-1/ms1-rhythm-becomes-a-note",
+      "pattern": "researched:ms-1-songs/ms1-rhythm-becomes-a-note"
+    },
+    {
+      "sound": "ms-1/ms1-dial-up",
+      "pattern": "researched:ms-1-songs/ms1-dial-up"
     }
   ],
   "notDefault": [

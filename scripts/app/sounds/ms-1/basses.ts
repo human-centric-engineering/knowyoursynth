@@ -791,7 +791,7 @@ export const BASSES: SoundSpec[] = [
     id: 'ms1-acid-by-weight',
     name: 'Acid by Weight',
     ref: 'An acid line whose notes have six strengths, where an accent has two',
-    artist: 'Acid house',
+    artist: 'Chicago acid',
     tags: ['bass', 'acid', 'velocity'],
     level: 3,
     blurb: 'Not shout and whisper, but every shade between.',
