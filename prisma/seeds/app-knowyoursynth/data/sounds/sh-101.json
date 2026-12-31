@@ -13731,24 +13731,24 @@
         {
           "title": "Skin",
           "module": "filter",
-          "why": "A broad peak at about twelve hundred cycles.\n- VCF FREQ 6.3 · 1.2 kHz\n- VCF RES 4\n- VCF ENV 1\n- VCF KYBD 0 · 0 %",
+          "why": "A broad peak at about fifteen hundred cycles, opened further by each strike.\n- VCF FREQ 6.6 · 1.5 kHz\n- VCF RES 3\n- VCF ENV 3\n- VCF KYBD 0 · 0 %",
           "set": {
-            "vcf.freq": 6.3,
-            "vcf.res": 4,
-            "vcf.env": 1,
+            "vcf.freq": 6.6,
+            "vcf.res": 3,
+            "vcf.env": 3,
             "vcf.kybd": 0
           }
         },
         {
           "title": "Several at once, nearly",
           "module": "env",
-          "why": "The trigger on LFO at twenty-eight strikes a second, each very short.\n- Envelope trigger switch LFO\n- LFO/CLK RATE 9.9 · 28 Hz\n- Envelope ATTACK 0 · 2 ms\n- Envelope DECAY 2.6 · 18 ms\n- Envelope SUSTAIN 2.5 · 25 %\n- Listen for: a burst of three.",
+          "why": "The trigger on LFO at twenty-eight strikes a second, each very short.\n- Envelope trigger switch LFO\n- LFO/CLK RATE 9.9 · 28 Hz\n- Envelope ATTACK 0 · 2 ms\n- Envelope DECAY 2.8 · 22 ms\n- Envelope SUSTAIN 3 · 30 %\n- Listen for: a burst of three.",
           "set": {
             "env.trigger": "lfo",
             "lfo.rate": 9.9,
             "env.attack": 0,
-            "env.decay": 2.6,
-            "env.sustain": 2.5
+            "env.decay": 2.8,
+            "env.sustain": 3
           }
         },
         {

@@ -192,12 +192,17 @@ export const PERCUSSION: SoundSpec[] = [
         'mix.sub': 0,
         'mix.noise': 10,
       }),
-      step('Skin', 'filter', 'A broad peak at about twelve hundred cycles.', {
-        'vcf.freq': cutoff(1200),
-        'vcf.res': 4,
-        'vcf.env': 1,
-        'vcf.kybd': 0,
-      }),
+      step(
+        'Skin',
+        'filter',
+        'A broad peak at about fifteen hundred cycles, opened further by each strike.',
+        {
+          'vcf.freq': cutoff(1500),
+          'vcf.res': 3,
+          'vcf.env': 3,
+          'vcf.kybd': 0,
+        }
+      ),
       step(
         'Several at once, nearly',
         'env',
@@ -206,8 +211,8 @@ export const PERCUSSION: SoundSpec[] = [
           'env.trigger': 'lfo',
           'lfo.rate': lfo(28),
           'env.attack': 0,
-          'env.decay': decay(0.018),
-          'env.sustain': 2.5,
+          'env.decay': decay(0.022),
+          'env.sustain': 3,
         },
         'a burst of three.'
       ),
