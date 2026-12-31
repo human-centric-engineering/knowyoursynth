@@ -7,7 +7,10 @@
  *
  * See `.context/app/sound-specs.md`.
  */
+import { ADVANCED } from '@/scripts/app/sounds/donner-b1/advanced';
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
+
+export { EFFECTS } from '@/scripts/app/sounds/donner-b1/effects';
 
 export const SOUNDS: SoundSpec[] = [
   {
@@ -255,7 +258,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['bass', 'acid', 'dub', 'downtempo'],
     level: 2,
     blurb: 'A sparse, rubbery line that the delay throws back and forth into the gaps.',
-    how: 'A slow acid voice with plenty of room between the notes. The delay is set to about three sixteenths at this tempo, so each echo lands off the beat, and FEEDBACK keeps the echoes coming. The line is written sparse so the echoes have space.',
+    how: 'A slow acid voice with plenty of room between the notes. The delay is set to three sixteenths at this tempo, so each echo lands off the beat, and FEEDBACK keeps the echoes coming. The line is written sparse so the echoes have space.',
     bpm: 96,
     riff: [
       [0, 36, 0.1375, 1],
@@ -297,12 +300,12 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The delay repeats the sound after the saturation, so it echoes whatever you hear.',
         set: {
           'dly.on': true,
-          'dly.time': 9,
+          'dly.time': 9.7,
           'dly.level': 5,
           'dly.feedback': 0,
         },
         notes: {
-          'dly.time': 'close to three sixteenths at 96 BPM, so the echoes fall off the beat.',
+          'dly.time': 'three sixteenths at 96 BPM, so the echoes fall off the beat.',
           'dly.level': 'the echoes sit a little under the dry line.',
           'dly.feedback': 'one echo per note.',
         },
@@ -339,6 +342,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 9',
         hear: 'Every echo squelches too.',
       },
+      {
+        id: 'dly.feedback',
+        try: 'Push to 9 on the last note of the phrase, then pull it back',
+        hear: 'The echoes pile into a cloud and clear before the line returns.',
+      },
     ],
   },
   {
@@ -350,7 +358,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 2,
     blurb:
       'A driving line with rolls: some steps play two, three or four times inside their own length.',
-    how: 'RATCHET repeats a step inside its own length. Here some steps play twice, some three or four times, so the line stutters into the next beat. A short decay keeps each repeat crisp, and a little saturation glues them together.',
+    how: 'RATCHET repeats a step inside its own length. Here some steps play twice, some three or four times, so the line stutters into the next beat. A short decay gives each repeat its own pluck, and a little saturation glues them together.',
     bpm: 132,
     riff: [
       [0, 36, 0.1375, 1],
@@ -423,7 +431,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hear what DECAY does to a roll',
         module: 'env',
-        why: 'With a long decay the repeats run into each other and the roll turns into a smear.',
+        why: 'Each repeat is cut off before the next, so they never run together. But with a long decay the filter has hardly closed when the next one opens it, and the pluck goes.',
         set: {
           'env.decay': 5,
         },
@@ -431,7 +439,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.decay': 'about half a second.',
         },
         listen:
-          'the rolls blurring into single, wobbling notes. Bring it back down when you have heard it.',
+          'the rolls turning flat and buzzy, with no pluck in them. Bring it back down when you have heard it.',
       },
       {
         title: 'Back to tight, with some grit',
@@ -651,7 +659,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['bass', 'house', 'deep'],
     level: 1,
     blurb: 'A dark, round bass with the filter almost shut and no squelch.',
-    how: 'Not every bass needs to squelch. With CUTOFF low, RESONANCE and DEPTH down, the B1 gives a dark, warm bass that sits under a track. The square wave down low is close to a pure tone, felt as much as heard.',
+    how: 'Not every bass needs to squelch. With CUT OFF low, RESONANCE and DEPTH down, the B1 gives a dark, warm bass that sits under a track. The square wave down low is close to a pure tone, felt as much as heard.',
     bpm: 120,
     riff: [
       [0, 33, 0.1375, 0.8],
@@ -673,7 +681,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Close the filter',
         module: 'filter',
-        why: 'A low CUTOFF lets through only the lowest harmonics.',
+        why: 'A low CUT OFF lets through only the lowest harmonics.',
         set: {
           'vco.wave': 'sq',
           'vcf.cutoff': 2,
@@ -773,7 +781,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'A lead with gaps sounds bigger with the delay filling them.',
         set: {
           'dly.on': true,
-          'dly.time': 8,
+          'dly.time': 8.7,
           'dly.level': 4,
           'dly.feedback': 4,
         },
@@ -956,14 +964,14 @@ export const SOUNDS: SoundSpec[] = [
         listen: 'some notes clipped short, some held. Same pitch every time, still a groove.',
       },
       {
-        title: 'Shorten DECAY and lose it',
+        title: 'Shorten DECAY and lose some of it',
         module: 'env',
-        why: 'Once DECAY is shorter than the shortest gate, every note dies on its own and the gate lengths stop mattering.',
+        why: 'With DECAY short, a held note has gone dull and quiet before its gate ends, so long and short sound more alike.',
         set: {
           'env.decay': 1,
         },
         listen:
-          'the groove going flat, every note the same click. Turn DECAY back up to bring the gate lengths back.',
+          'the groove flattening, the long notes shrinking towards the short ones. Turn DECAY back up to bring the gate lengths back.',
       },
       {
         title: 'Back up, with saturation',
@@ -1003,7 +1011,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['seq', 'rock', 'post-punk', '80s'],
     level: 2,
     blurb: 'Plain eighth notes that the delay turns into a chiming, galloping sixteenth pattern.',
-    how: 'The Edge played simple eighth notes into a delay set to a dotted eighth, so every repeat fell between the notes he played and the guitar seemed to play twice as fast. At 100 BPM a dotted eighth is 450 ms, so the delay TIME goes near the top.',
+    how: 'Set a delay to a dotted eighth and play plain eighth notes into it: every repeat falls between the notes, and the line seems to play twice as fast. Eighties rock guitar made a style of it. At 100 BPM a dotted eighth is 450 ms, so the delay TIME goes near the top.',
     bpm: 100,
     riff: [
       [0, 52, 0.4, 0.8],
@@ -1065,7 +1073,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         id: 'dly.time',
         try: 'Drop to 8',
-        hear: 'The echo lands on the off-beat sixteenth and the gallop becomes a stutter.',
+        hear: 'The echo lands on top of the next note and the gallop is gone.',
       },
       {
         id: 'dly.on',
@@ -1150,6 +1158,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 9',
         hear: 'The echoes pile up and nearly run away.',
       },
+      {
+        id: 'sat.tone',
+        try: 'Raise to 7',
+        hear: 'The warm hum becomes a fuzzy radio.',
+      },
     ],
   },
   {
@@ -1160,7 +1173,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['lead', 'dub', 'reggae', '70s'],
     level: 2,
     blurb: 'A reedy, minor-key melodica melody floating in echo.',
-    how: 'In dub, the melodica plays haunting minor melodies over the rhythm. A reedy square, PITCH set to put it in key, and a long echo.',
+    how: 'In dub, the melodica plays haunting minor melodies over the rhythm. A reedy square and a long echo.',
     bpm: 76,
     riff: [
       [0, 69, 0.9],
@@ -1212,6 +1225,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Turn to −5',
         hear: 'The same melody lower, darker.',
       },
+      {
+        id: 'dly.level',
+        try: 'Turn up to 9 on the last note of a phrase',
+        hear: 'The end of the phrase hangs in the air after the tune has stopped.',
+      },
     ],
   },
   {
@@ -1222,7 +1240,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['seq', 'krautrock', 'ambient', '80s'],
     level: 2,
     blurb: 'A gently pulsing two-chord sequence that echoes into a long, hypnotic shimmer.',
-    how: 'Göttsching’s hour-long E2-E4 rocks between two chords over a steady sequence while echoes multiply. A soft pluck and an echo that fills the gaps.',
+    how: 'Göttsching’s hour-long E2-E4 rocks between two chords over a steady sequence while echoes multiply. A soft pluck on every sixteenth, and an echo that lands each note under the next.',
     bpm: 124,
     riff: [
       [0, 40, 0.1375, 0.8],
@@ -1260,10 +1278,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Shimmer',
         module: 'fx',
-        why: 'A sixteenth-note echo at 124 BPM is about 120 ms, which fills in the gaps; some feedback.',
+        why: 'A sixteenth-note echo at 112 BPM is about 135 ms. The pattern plays every sixteenth, so each note comes back under the next one and the chord blurs together.',
         set: {
           'dly.on': true,
-          'dly.time': 4.5,
+          'dly.time': 4.8,
           'dly.feedback': 4.5,
           'dly.level': 5,
         },
@@ -1274,8 +1292,13 @@ export const SOUNDS: SoundSpec[] = [
     tweaks: [
       {
         id: 'dly.time',
-        try: 'Raise to 8',
+        try: 'Raise to 7.5',
         hear: 'Eighth-note echoes, a slower shimmer.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Open and close it very slowly',
+        hear: 'The whole evening of this kind of music is in that one movement.',
       },
     ],
   },
@@ -1360,6 +1383,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 6',
         hear: 'A surf-style echo trail.',
       },
+      {
+        id: 'dly.time',
+        try: 'Raise to 7',
+        hear: 'The slap separates into a distinct second note, and the snap is gone.',
+      },
     ],
   },
   {
@@ -1419,6 +1447,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Drop to 5',
         hear: 'A smaller, tighter space.',
       },
+      {
+        id: 'vcf.resonance',
+        try: 'Drop to 4',
+        hear: 'The drips lose their ping and become dull taps.',
+      },
     ],
   },
   {
@@ -1475,6 +1508,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 5',
         hear: 'A clearer, brighter stab.',
       },
+      {
+        id: 'dly.feedback',
+        try: 'Drop to 3',
+        hear: 'The haze clears, and you can count the stabs again.',
+      },
     ],
   },
   {
@@ -1511,10 +1549,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swallowed',
         module: 'fx',
-        why: 'A long TIME with medium-high feedback.',
+        why: 'A dotted-eighth echo at 110 BPM, about 410 ms, with medium-high feedback.',
         set: {
           'dly.on': true,
-          'dly.time': 9.5,
+          'dly.time': 9.2,
           'dly.feedback': 6,
           'dly.level': 5,
         },
@@ -1527,6 +1565,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'dly.level',
         try: 'Raise to 8',
         hear: 'The echoes louder than the notes.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 3.5',
+        hear: 'The bass comes out of the dark, and the room seems smaller.',
       },
     ],
   },
@@ -1584,17 +1627,22 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Turn to −7',
         hear: 'Lower, dimmer stars.',
       },
+      {
+        id: 'dly.feedback',
+        try: 'Drop to 2',
+        hear: 'Each star blinks once or twice and is gone.',
+      },
     ],
   },
   {
     id: 'b1-echo-throw',
     name: 'Echo Throw',
-    ref: 'A single note thrown into the delay with the feedback pushed up until it swells and smears',
+    ref: 'A single note thrown into the delay with the feedback pushed up until it repeats on and on',
     artist: 'Dub',
     tags: ['fx', 'dub', 'reggae'],
     level: 2,
     blurb: 'A single note thrown into an echo that feeds back and swells.',
-    how: 'Dub engineers “throw” a sound into the echo and push the feedback up so it swells and smears. One note, then the delay at its highest feedback.',
+    how: 'Dub engineers “throw” a sound into the echo and push the feedback up so it hangs there. One note, then the delay at its highest feedback.',
     bpm: 76,
     riff: [
       [0, 55, 0.1375, 0.8],
@@ -1630,7 +1678,7 @@ export const SOUNDS: SoundSpec[] = [
           'dly.feedback': 'near the top, so the echo barely dies',
           'out.master': 'up, because there is only one note',
         },
-        listen: 'the note echoing on and on, swelling and smearing.',
+        listen: 'the note echoing on and on, a little quieter and darker each time.',
       },
     ],
     context: {
@@ -1641,6 +1689,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'sat.on',
         try: 'Switch on',
         hear: 'The echoes get grittier as they pile up.',
+      },
+      {
+        id: 'dly.feedback',
+        try: 'Let it down to 3 while the echoes are still going',
+        hear: 'They die away in two or three repeats, and the air is clear for the next throw.',
       },
     ],
   },
@@ -1707,6 +1760,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Drop to 5',
         hear: 'A tighter, busier echo.',
       },
+      {
+        id: 'vco.wave',
+        try: 'Switch to the sawtooth',
+        hear: 'A brighter, more metallic sequence.',
+      },
     ],
   },
   {
@@ -1717,7 +1775,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['pluck', 'post-punk', 'ambient', '80s'],
     level: 2,
     blurb: 'Delicate, echoing, arpeggiated notes like a clean guitar in a big room.',
-    how: 'Vini Reilly of The Durutti Column played delicate, arpeggiated clean guitar through echo. A soft pluck and a dotted echo.',
+    how: 'Post-punk had a quiet side: delicate, arpeggiated clean guitar played through echo. A soft pluck and a dotted echo.',
     bpm: 96,
     riff: [
       [0, 57, 0.4],
@@ -1772,6 +1830,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 7',
         hear: 'A wash of echoes.',
       },
+      {
+        id: 'dly.level',
+        try: 'Drop to 0',
+        hear: 'A plain line of notes: the shimmer was all delay.',
+      },
     ],
   },
   {
@@ -1782,7 +1845,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['seq', 'minimalism', 'psychedelic', '60s'],
     level: 2,
     blurb: 'Fast, bright, modal patterns spun through a tape delay into a shimmering web.',
-    how: 'Terry Riley spun fast keyboard patterns through tape delays so they piled into a shimmering web. A fast Dorian pattern with an echo that fills the gaps.',
+    how: 'Terry Riley spun fast keyboard patterns through tape delays so they piled into a shimmering web. A fast Dorian pattern with an echo that brings each note back three notes later.',
     bpm: 132,
     riff: [
       [0, 62, 0.1375, 0.8],
@@ -1836,10 +1899,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Web',
         module: 'fx',
-        why: 'A dotted-eighth at 132 BPM is about 340 ms; medium feedback.',
+        why: 'A dotted-eighth at 140 BPM is about 320 ms; medium feedback.',
         set: {
           'dly.on': true,
-          'dly.time': 8.5,
+          'dly.time': 8.2,
           'dly.feedback': 5,
           'dly.level': 5,
         },
@@ -1852,6 +1915,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'dly.time',
         try: 'Drop to 3',
         hear: 'A metallic, flanging blur.',
+      },
+      {
+        id: 'dly.level',
+        try: 'Drop to 2',
+        hear: 'The second organ steps back, and the pattern sounds half empty.',
       },
     ],
   },
@@ -1909,6 +1977,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch on',
         hear: 'The loop gets warmer and dirtier as it builds.',
       },
+      {
+        id: 'dly.feedback',
+        try: 'Drop to 4',
+        hear: 'The layers fall away: only the last note or two is still there.',
+      },
     ],
   },
   {
@@ -1957,10 +2030,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Echo',
         module: 'fx',
-        why: 'An eighth at 138 BPM is about 220 ms; moderate feedback.',
+        why: 'A sixteenth at 138 BPM is about 110 ms, so each echo falls halfway to the next note; moderate feedback.',
         set: {
           'dly.on': true,
-          'dly.time': 6.8,
+          'dly.time': 4,
           'dly.feedback': 4,
           'dly.level': 5.5,
         },
@@ -1973,6 +2046,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'dly.time',
         try: 'Raise to 8.4',
         hear: 'A dotted echo, more of a gallop.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Open to 6 over eight bars',
+        hear: 'The plucks go from a tick to a ringing line: the build of a trance record.',
       },
     ],
   },
@@ -2032,6 +2110,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'sat.drive',
         try: 'Raise to 8',
         hear: 'A more broken, crunchy tape.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 6',
+        hear: 'The keys come out from under the blanket.',
       },
     ],
   },
@@ -2112,7 +2195,7 @@ export const SOUNDS: SoundSpec[] = [
           'sat.drive': 8,
           'sat.tone': 7,
           'dly.on': true,
-          'dly.time': 4.5,
+          'dly.time': 4,
           'dly.feedback': 2,
           'dly.level': 4,
         },
@@ -2125,6 +2208,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.pitch',
         try: 'Set to 0',
         hear: 'Back down as a bass line.',
+      },
+      {
+        id: 'sat.drive',
+        try: 'Drop to 3',
+        hear: 'The scream turns back into a squelch.',
       },
     ],
   },
@@ -2190,6 +2278,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Drop to 2',
         hear: 'A straighter, fingered funk.',
       },
+      {
+        id: 'sat.drive',
+        try: 'Raise to 9',
+        hear: 'The bass flattens into a square block of fuzz.',
+      },
     ],
   },
   {
@@ -2254,6 +2347,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch to Sawtooth',
         hear: 'A brighter, more modern tone.',
       },
+      {
+        id: 'sat.drive',
+        try: 'Raise to 7',
+        hear: 'The tape warmth turns to an overloaded amp.',
+      },
     ],
   },
   {
@@ -2315,6 +2413,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 7',
         hear: 'The echo comes forward and fills the mix.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 3',
+        hear: 'You hear the note’s edge, and the echoes get in the way of the next one.',
+      },
     ],
   },
   {
@@ -2371,6 +2474,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.resonance',
         try: 'Raise to 9.5',
         hear: 'Wetter, more liquid drops.',
+      },
+      {
+        id: 'env.decay',
+        try: 'Raise to 5',
+        hear: 'The drops lengthen into soft plucks.',
       },
     ],
   },
@@ -2453,6 +2561,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 7.5',
         hear: 'A thicker haze.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Open slowly to 6.5',
+        hear: 'The sun gets higher.',
+      },
     ],
   },
   {
@@ -2521,6 +2634,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch on',
         hear: 'A saturated, more aggressive acid echo.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Open it slowly to 5 and back',
+        hear: 'The line brightens, and the echoes brighten a dotted eighth later.',
+      },
     ],
   },
   {
@@ -2531,15 +2649,15 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['fx', 'dub', 'siren'],
     level: 2,
     blurb: 'A swooping siren whose echoes swoop after it.',
-    how: 'A sound-system siren goes through the echo, so every swoop is chased by its own repeats.',
+    how: 'A sound-system siren goes through the echo, so every swoop is chased by its own repeats. Each low note slides up into a high one, and the next swoop is struck again: one long slide would share one envelope and fade away.',
     bpm: 76,
     riff: [
       [0, 60, 0.53, 0.8],
-      [0.5, 72, 0.53, 0.8],
+      [0.5, 72, 0.45, 0.8],
       [1, 60, 0.53, 0.8],
-      [1.5, 72, 1.03, 0.8],
+      [1.5, 72, 0.95, 0.8],
       [2.5, 60, 0.53, 0.8],
-      [3, 72, 0.53, 0.8],
+      [3, 72, 0.45, 0.8],
       [3.5, 60, 0.495, 0.8],
     ],
     steps: [
@@ -2577,6 +2695,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Drop to 3',
         hear: 'A metallic, phasing siren.',
       },
+      {
+        id: 'vcf.resonance',
+        try: 'Raise to 9',
+        hear: 'The siren turns to a whistle.',
+      },
     ],
   },
   {
@@ -2587,7 +2710,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['fx', 'experimental'],
     level: 2,
     blurb: 'A short echo fed back on itself until notes buzz and flutter.',
-    how: 'With the delay TIME at its shortest and the feedback high, each note returns 40 times a second and the repeats blur into a fluttering, metallic buzz.',
+    how: 'With the delay TIME at its shortest and the feedback high, each note returns 25 times a second and the repeats blur into a fluttering, metallic buzz.',
     bpm: 100,
     riff: [
       [0, 48, 0.1375, 0.8],
@@ -2638,6 +2761,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'dly.time',
         try: 'Raise to 2',
         hear: 'A slower flutter, like a ping-pong ball bouncing.',
+      },
+      {
+        id: 'dly.feedback',
+        try: 'Drop to 3',
+        hear: 'The rattle shrinks to a short metallic tick.',
       },
     ],
   },
@@ -2701,6 +2829,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 9',
         hear: 'The echo nearly runs away.',
       },
+      {
+        id: 'sat.drive',
+        try: 'Drop to 1',
+        hear: 'A cleaner lead that fades sooner: the saturation was holding it up.',
+      },
     ],
   },
   {
@@ -2757,6 +2890,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'dly.time',
         try: 'Raise to 10',
         hear: 'Lazier, longer bounces.',
+      },
+      {
+        id: 'dly.level',
+        try: 'Drop to 0',
+        hear: 'Only the chop is left, and the groove goes with the echo.',
       },
     ],
   },
@@ -2824,6 +2962,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.resonance',
         try: 'Raise to 8.5',
         hear: 'Glassier and more liquid.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Ride it between 2.5 and 5',
+        hear: 'The sequence moves nearer and further away.',
       },
     ],
   },
@@ -2906,6 +3049,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Drop to 2',
         hear: 'A muffled, building version.',
       },
+      {
+        id: 'dly.on',
+        try: 'Switch the delay off',
+        hear: 'The pattern loses its skitter: the extra sixteenths were echoes.',
+      },
     ],
   },
   {
@@ -2954,7 +3102,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'A sixteenth echo of about 120 ms; light feedback.',
         set: {
           'dly.on': true,
-          'dly.time': 4.5,
+          'dly.time': 4.3,
           'dly.feedback': 2.5,
           'dly.level': 4,
         },
@@ -2967,6 +3115,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.wave',
         try: 'Switch to Sawtooth',
         hear: 'A buzzier, brasher bass.',
+      },
+      {
+        id: 'vcf.depth',
+        try: 'Raise to 8',
+        hear: 'The notes start with a zap.',
       },
     ],
   },
@@ -3023,17 +3176,22 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 8',
         hear: 'More tonal, like tuned toms.',
       },
+      {
+        id: 'vcf.depth',
+        try: 'Drop to 3',
+        hear: 'The blip loses its click and turns to a soft bleep.',
+      },
     ],
   },
   {
     id: 'b1-ymo',
     name: 'Tokyo Sequence',
-    ref: 'Bright square waves galloping through a pentatonic figure, with Yellow Magic Orchestra’s bounce',
+    ref: 'Bright square waves galloping through octave jumps, with Yellow Magic Orchestra’s bounce',
     artist: 'Yellow Magic Orchestra',
     tags: ['seq', 'synth-pop', 'techno-pop', '70s'],
     level: 2,
     blurb: 'A bouncy, bright, galloping square-wave sequence from Tokyo.',
-    how: 'Yellow Magic Orchestra built bright, galloping sequenced patterns with square waves. A galloping rhythm on a pentatonic figure.',
+    how: 'Yellow Magic Orchestra built bright, galloping sequenced patterns with square waves. A galloping rhythm that jumps between octaves.',
     bpm: 136,
     riff: [
       [0, 45, 0.1375, 0.8],
@@ -3084,6 +3242,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch on',
         hear: 'An echoing, spacier sequence.',
       },
+      {
+        id: 'vco.wave',
+        try: 'Switch to the sawtooth',
+        hear: 'A buzzier machine, less like a toy.',
+      },
     ],
   },
   {
@@ -3128,10 +3291,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Air',
         module: 'fx',
-        why: 'A long echo with gentle feedback at a low LEVEL.',
+        why: 'An eighth-note echo at 69 BPM, about 430 ms, with gentle feedback at a low LEVEL.',
         set: {
           'dly.on': true,
-          'dly.time': 10,
+          'dly.time': 9.4,
           'dly.feedback': 4,
           'dly.level': 3.5,
         },
@@ -3144,6 +3307,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.pitch',
         try: 'Turn to −5',
         hear: 'Lower and more melancholy.',
+      },
+      {
+        id: 'env.decay',
+        try: 'Drop to 3',
+        hear: 'The long notes shrink to plucks, and the melody turns shy.',
       },
     ],
   },
@@ -3211,6 +3379,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch to Square',
         hear: 'A softer, clarinet-like theme.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 6',
+        hear: 'The tune steps forward, brighter and a little less wistful.',
+      },
     ],
   },
   {
@@ -3259,10 +3432,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swirl',
         module: 'fx',
-        why: 'A dotted-eighth echo at 100 BPM, about 450 ms; medium feedback.',
+        why: 'A dotted-eighth echo at 144 BPM, about 310 ms; medium feedback.',
         set: {
           'dly.on': true,
-          'dly.time': 9.6,
+          'dly.time': 8.1,
           'dly.feedback': 5,
           'dly.level': 5,
         },
@@ -3273,20 +3446,25 @@ export const SOUNDS: SoundSpec[] = [
     tweaks: [
       {
         id: 'dly.time',
-        try: 'Drop to 6',
+        try: 'Drop to 6.5',
         hear: 'A busier, glittering swirl.',
+      },
+      {
+        id: 'vcf.resonance',
+        try: 'Drop to 2',
+        hear: 'The glassy ring is gone and you hear a plain square.',
       },
     ],
   },
   {
     id: 'b1-vangelis-triplets',
-    name: 'Triumphant Triplets',
-    ref: 'Rolling triplet arpeggios rising under a big theme, a figure Vangelis returned to again and again',
+    name: 'Triumphant Sequence',
+    ref: 'A quick minor figure rolling round and round under a big theme, as Vangelis used in his film scores',
     artist: 'Vangelis',
     tags: ['seq', 'film', 'electronic', 'arpeggio', '80s'],
     level: 2,
     blurb: 'Rising, rolling triplet arpeggios under a triumphant theme.',
-    how: 'Vangelis often ran rolling triplet figures under his big themes. A bright, plucked arpeggio in triplets with an echo.',
+    how: 'Vangelis ran quick, rolling sequences under his big film themes. A bright, plucked figure in sixteenths with an echo that weaves between its notes.',
     bpm: 70,
     riff: [
       [0, 48, 0.3],
@@ -3351,19 +3529,19 @@ export const SOUNDS: SoundSpec[] = [
           'env.decay': 3,
           'vca.accent': 0,
         },
-        listen: 'a bright, plucked triplet.',
+        listen: 'a bright, plucked sequence.',
       },
       {
         title: 'Grandeur',
         module: 'fx',
-        why: 'An echo of about 290 ms, one triplet behind at 70 BPM; moderate feedback.',
+        why: 'A dotted-eighth echo at 110 BPM, about 410 ms, so each note returns three notes later; moderate feedback.',
         set: {
           'dly.on': true,
-          'dly.time': 7.9,
+          'dly.time': 9.2,
           'dly.feedback': 4,
           'dly.level': 4.5,
         },
-        listen: 'rolling, triumphant triplet arpeggios.',
+        listen: 'a rolling, triumphant sequence, thicker than one line.',
       },
     ],
     context: {},
@@ -3372,6 +3550,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.pitch',
         try: 'Turn to +7',
         hear: 'A brighter, higher roll.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Open slowly to 7',
+        hear: 'The sequence rises like a curtain.',
       },
     ],
   },
@@ -3444,6 +3627,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch to Sawtooth',
         hear: 'Brighter, more like a Moog lead.',
       },
+      {
+        id: 'env.decay',
+        try: 'Raise to 4',
+        hear: 'The notes run together, and two voices are harder to follow.',
+      },
     ],
   },
   {
@@ -3513,6 +3701,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 7',
         hear: 'A ringing, harp-like minuet.',
       },
+      {
+        id: 'vco.wave',
+        try: 'Switch to the sawtooth',
+        hear: 'A brighter, more stringy harpsichord.',
+      },
     ],
   },
   {
@@ -3579,17 +3772,22 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 8',
         hear: 'The echoes start to swirl.',
       },
+      {
+        id: 'dly.level',
+        try: 'Drop to 0',
+        hear: 'A round, dry bass: the studio has gone home.',
+      },
     ],
   },
   {
     id: 'b1-scientist',
     name: 'Scientist Drop-Out',
-    ref: 'The riff plays, then drops out for a bar while its echo carries on alone, as Scientist mixed dub',
+    ref: 'The riff plays, then drops out for half a bar while its echo carries on alone, as Scientist mixed dub',
     artist: 'Scientist',
     tags: ['bass', 'dub', 'reggae', '80s'],
     level: 2,
     blurb: 'A bass line that drops out and leaves only its echoes behind.',
-    how: 'Scientist mixed dub by dropping instruments out so their echoes carried on alone. The riff plays, then stops for a bar while the echo plays on.',
+    how: 'Scientist mixed dub by dropping instruments out so their echoes carried on alone. The riff plays, then stops for half a bar while the echo plays on.',
     bpm: 76,
     riff: [
       [0, 33, 0.2375, 0.8],
@@ -3620,7 +3818,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Echo carries on',
         module: 'fx',
-        why: 'An eighth echo at 76 BPM, about 390 ms, with high feedback so it fills the empty bar.',
+        why: 'An eighth echo at 76 BPM, about 390 ms, with high feedback so it fills the gap.',
         set: {
           'dly.on': true,
           'dly.time': 9,
@@ -3637,17 +3835,22 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Drop to 2',
         hear: 'The drop-outs become real silence.',
       },
+      {
+        id: 'dly.level',
+        try: 'Turn up to 8 as the bass drops out',
+        hear: 'The echoes take over the empty bars.',
+      },
     ],
   },
   {
     id: 'b1-dilla-bass',
     name: 'Behind-the-Beat Bass',
-    ref: 'A warm, lazy bass with notes landing just behind the grid, swaying drunk on a J Dilla beat',
+    ref: 'A warm, lazy bass sliding between long notes, made to sway under a J Dilla beat',
     artist: 'J Dilla',
     tags: ['bass', 'hip hop', 'neo soul', '00s'],
     level: 3,
     blurb: 'A warm, lazy bass that lands a fraction late, drunk on the beat.',
-    how: 'J Dilla’s beats famously sit slightly behind the grid. Some notes here start a little late (off the sixteenth grid), which gives the drunken, swaying feel.',
+    how: 'J Dilla’s beats famously sit slightly behind the grid, and the bass under them is low, warm and unhurried. Long notes slide into one another here, so the line leans where a plucked bass would step.',
     bpm: 88,
     riff: [
       [0, 38, 0.8],
@@ -3685,7 +3888,7 @@ export const SOUNDS: SoundSpec[] = [
           'sat.drive': 3,
           'sat.tone': 2.5,
         },
-        listen: 'a lazy, swaying, behind-the-beat bass.',
+        listen: 'a lazy, swaying bass that slides from note to note.',
       },
     ],
     context: {},
@@ -3694,6 +3897,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'sat.drive',
         try: 'Raise to 7',
         hear: 'A dirtier, sampled-from-vinyl bass.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 4.5',
+        hear: 'The bass gets a fingertip, and is less of a cushion.',
       },
     ],
   },
@@ -3733,13 +3941,13 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Shadow',
         module: 'fx',
-        why: 'Light saturation, and a long echo at a low LEVEL.',
+        why: 'Light saturation, and a dotted-eighth echo at 104 BPM, about 430 ms, at a low LEVEL.',
         set: {
           'sat.on': true,
           'sat.drive': 3,
           'sat.tone': 2,
           'dly.on': true,
-          'dly.time': 9.8,
+          'dly.time': 9.4,
           'dly.feedback': 4,
           'dly.level': 3,
         },
@@ -3753,6 +3961,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 7',
         hear: 'A sinister whistle in the bass.',
       },
+      {
+        id: 'dly.level',
+        try: 'Raise to 6',
+        hear: 'The bass blurs into a heavy fog.',
+      },
     ],
   },
   {
@@ -3763,7 +3976,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['lead', 'trip hop', 'downtempo', '90s'],
     level: 2,
     blurb: 'An eerie, sliding, theremin-like line from a smoky 1990s spy film.',
-    how: 'Portishead mixed trip-hop beats with eerie, sliding lead lines like a theremin in an old spy film. Slides between every note and an echo.',
+    how: 'Portishead mixed trip-hop beats with eerie, sliding lead lines like a theremin in an old spy film. SLIDE stays lit so that every note glides from the one before, and an echo adds the smoke.',
     bpm: 76,
     riff: [
       [0, 64, 0.78, 0.8],
@@ -3787,6 +4000,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.resonance': 2,
           'vcf.depth': 0,
           'env.decay': 10,
+          'seq.slide': true,
           'vca.accent': 0,
         },
         listen: 'a soft, eerie tone with slides.',
@@ -3810,6 +4024,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.pitch',
         try: 'Turn to −7',
         hear: 'Lower and more ominous.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 6.5',
+        hear: 'The lead opens from a hum to a cry.',
       },
     ],
   },
@@ -3866,6 +4085,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'sat.tone',
         try: 'Raise to 8',
         hear: 'A crunchier, brighter break-up.',
+      },
+      {
+        id: 'sat.drive',
+        try: 'Drop to 2',
+        hear: 'The grit clears, and it is an ordinary house bass.',
       },
     ],
   },
@@ -3928,6 +4152,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 7',
         hear: 'More knock, like a talking drum.',
       },
+      {
+        id: 'dly.on',
+        try: 'Switch the delay off',
+        hear: 'The line loses its small answering taps.',
+      },
     ],
   },
   {
@@ -3986,7 +4215,7 @@ export const SOUNDS: SoundSpec[] = [
           'sat.drive': 5,
           'sat.tone': 5,
           'dly.on': true,
-          'dly.time': 5,
+          'dly.time': 4.4,
           'dly.feedback': 2.5,
           'dly.level': 3,
         },
@@ -3999,6 +4228,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.pitch',
         try: 'Turn to +3',
         hear: 'In a different key, still in tune with itself.',
+      },
+      {
+        id: 'sat.drive',
+        try: 'Push it to 8',
+        hear: 'The kitchen-table acid turns to a scream.',
       },
     ],
   },
@@ -4062,8 +4296,13 @@ export const SOUNDS: SoundSpec[] = [
     tweaks: [
       {
         id: 'dly.time',
-        try: 'Raise to 8.8',
+        try: 'Raise to 9.1',
         hear: 'A dotted echo, more of a gallop.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Open to 6 over eight bars',
+        hear: 'The bass goes from the tunnel to the open road.',
       },
     ],
   },
@@ -4121,6 +4360,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'env.decay',
         try: 'Raise to 3',
         hear: 'Fuller, more like dub chords.',
+      },
+      {
+        id: 'dly.feedback',
+        try: 'Drop to 3',
+        hear: 'The click stands nearly alone, with two or three echoes.',
       },
     ],
   },
@@ -4184,6 +4428,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 7.5',
         hear: 'A wetter, acid-tinged roll.',
       },
+      {
+        id: 'vcf.depth',
+        try: 'Drop to 2',
+        hear: 'The knock leaves the notes, and only the roll is left.',
+      },
     ],
   },
   {
@@ -4245,6 +4494,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 8',
         hear: 'A zappier, more laser-like bass.',
       },
+      {
+        id: 'dly.level',
+        try: 'Drop to 0',
+        hear: 'The bounce was half echo.',
+      },
     ],
   },
   {
@@ -4301,6 +4555,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.resonance',
         try: 'Raise to 8',
         hear: 'A glassier pulse.',
+      },
+      {
+        id: 'vco.wave',
+        try: 'Switch to the sawtooth',
+        hear: 'A rougher pulse with more edge for the echoes to blur.',
       },
     ],
   },
@@ -4361,12 +4620,17 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 8',
         hear: 'A swirling, endless drift.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 3.5',
+        hear: 'The bass surfaces, and the drift is less deep.',
+      },
     ],
   },
   {
     id: 'b1-global-comm',
     name: 'Ambient Pulse Bloom',
-    ref: 'Resonant pulses that swell and fade in long echoes, blooming slowly like Global Communication’s “76:14”',
+    ref: 'Resonant pulses that fade slowly through long echoes, blooming slowly like Global Communication’s “76:14”',
     artist: 'Global Communication',
     tags: ['seq', 'ambient', 'ambient techno', '90s'],
     level: 2,
@@ -4401,14 +4665,14 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bloom',
         module: 'fx',
-        why: 'A long echo, about 470 ms, with medium-high feedback.',
+        why: 'An eighth-note echo at 76 BPM, about 400 ms, with medium-high feedback.',
         set: {
           'dly.on': true,
-          'dly.time': 9.8,
+          'dly.time': 9.1,
           'dly.feedback': 6,
           'dly.level': 5,
         },
-        listen: 'a blooming, slowly swelling pulse.',
+        listen: 'each pulse opening into a slow trail of echoes.',
       },
     ],
     context: {},
@@ -4417,6 +4681,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.resonance',
         try: 'Raise to 9',
         hear: 'A singing, ringing bloom.',
+      },
+      {
+        id: 'env.decay',
+        try: 'Drop to 1.5',
+        hear: 'The blooms close up into drops.',
       },
     ],
   },
@@ -4531,6 +4800,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch to Sawtooth',
         hear: 'Brighter and more trance-like.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Open slowly to 6.5',
+        hear: 'The arpeggio goes from a murmur to a shimmer.',
+      },
     ],
   },
   {
@@ -4601,7 +4875,7 @@ export const SOUNDS: SoundSpec[] = [
           'sat.drive': 4.5,
           'sat.tone': 5,
           'dly.on': true,
-          'dly.time': 4.4,
+          'dly.time': 4,
           'dly.feedback': 2,
           'dly.level': 3,
         },
@@ -4614,6 +4888,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.cutoff',
         try: 'Raise to 5',
         hear: 'Brighter, nearer the peak of the build.',
+      },
+      {
+        id: 'sat.drive',
+        try: 'Raise to 8',
+        hear: 'The bass snarls, and its echoes snarl with it.',
       },
     ],
   },
@@ -4677,6 +4956,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 7',
         hear: 'More dub, less house.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 3',
+        hear: 'The bass has more bite and less weight.',
+      },
     ],
   },
   {
@@ -4721,10 +5005,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Effects',
         module: 'fx',
-        why: 'A long echo with moderate feedback at a low LEVEL.',
+        why: 'A dotted-eighth echo at 120 BPM, about 370 ms, with moderate feedback at a low LEVEL.',
         set: {
           'dly.on': true,
-          'dly.time': 9.4,
+          'dly.time': 8.8,
           'dly.feedback': 4.5,
           'dly.level': 3,
         },
@@ -4737,6 +5021,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.resonance',
         try: 'Raise to 7',
         hear: 'A singing resonance on each pulse.',
+      },
+      {
+        id: 'dly.level',
+        try: 'Raise to 6',
+        hear: 'The echoes blur the line into a landscape.',
       },
     ],
   },
@@ -4806,6 +5095,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Turn to −5',
         hear: 'A lower, more wistful melody.',
       },
+      {
+        id: 'vcf.resonance',
+        try: 'Drop to 2',
+        hear: 'The tune loses its glass and turns to plain beeps.',
+      },
     ],
   },
   {
@@ -4870,6 +5164,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.resonance',
         try: 'Raise to 9.5',
         hear: 'Glassier, colder.',
+      },
+      {
+        id: 'env.decay',
+        try: 'Raise to 4',
+        hear: 'The cold ticks soften into notes.',
       },
     ],
   },
@@ -4951,6 +5250,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch to Square',
         hear: 'A rounder, more fingered tone.',
       },
+      {
+        id: 'sat.drive',
+        try: 'Raise to 7',
+        hear: 'The amp starts to give out under the runs.',
+      },
     ],
   },
   {
@@ -5019,6 +5323,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 6',
         hear: 'More like a harp.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 6.5',
+        hear: 'The pluck gains a wire edge.',
+      },
     ],
   },
   {
@@ -5063,13 +5372,13 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Effects',
         module: 'fx',
-        why: 'Gentle saturation for tape warmth, and a dotted-eighth echo at 100 BPM.',
+        why: 'Gentle saturation for tape warmth, and a dotted-eighth echo at 176 BPM, about 255 ms.',
         set: {
           'sat.on': true,
           'sat.drive': 2.5,
           'sat.tone': 3,
           'dly.on': true,
-          'dly.time': 9.6,
+          'dly.time': 7.3,
           'dly.feedback': 3.5,
           'dly.level': 4,
         },
@@ -5082,6 +5391,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.pitch',
         try: 'Turn to −2',
         hear: 'A slightly lower, hazier key.',
+      },
+      {
+        id: 'dly.on',
+        try: 'Switch the delay off',
+        hear: 'The lead stands alone, and you hear each note fade.',
       },
     ],
   },
@@ -5150,6 +5464,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.cutoff',
         try: 'Raise to 4.5',
         hear: 'Brighter, nearer the top of the build.',
+      },
+      {
+        id: 'sat.drive',
+        try: 'Drop to 2',
+        hear: 'The weight goes: the saturation was most of the bass.',
       },
     ],
   },
@@ -5223,6 +5542,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.wave',
         try: 'Switch to Square',
         hear: 'More like a kalimba.',
+      },
+      {
+        id: 'dly.on',
+        try: 'Switch the delay off',
+        hear: 'The pluck stops tumbling and plays only what is written.',
       },
     ],
   },
@@ -5308,6 +5632,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 9',
         hear: 'A heavier, fuzzier psychedelia.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Ride it between 2 and 5',
+        hear: 'The pulse goes under water and comes up again.',
+      },
     ],
   },
   {
@@ -5346,13 +5675,13 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Effects',
         module: 'fx',
-        why: 'Warm saturation with a dark tone, and a long, low echo.',
+        why: 'Warm saturation with a dark tone, and a low echo a beat behind, about 430 ms at 138 BPM.',
         set: {
           'sat.on': true,
           'sat.drive': 5,
           'sat.tone': 2,
           'dly.on': true,
-          'dly.time': 9.2,
+          'dly.time': 9.4,
           'dly.feedback': 4,
           'dly.level': 2.5,
         },
@@ -5365,6 +5694,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.cutoff',
         try: 'Raise to 4',
         hear: 'More growl, like a reese.',
+      },
+      {
+        id: 'sat.drive',
+        try: 'Raise to 8',
+        hear: 'The sub growls, and small speakers can hear it.',
       },
     ],
   },
@@ -5431,6 +5765,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 5',
         hear: 'A harder, more piano-like hammer.',
       },
+      {
+        id: 'env.decay',
+        try: 'Raise to 6',
+        hear: 'The felt notes run into one another, like a piano with its pedal down.',
+      },
     ],
   },
   {
@@ -5492,6 +5831,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch to Sawtooth',
         hear: 'Brighter, more like a Moog bass.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 4.5',
+        hear: 'The bass turns from round to plucky.',
+      },
     ],
   },
   {
@@ -5539,7 +5883,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'A sixteenth echo of about 120 ms; light feedback.',
         set: {
           'dly.on': true,
-          'dly.time': 4.5,
+          'dly.time': 4.3,
           'dly.feedback': 2.5,
           'dly.level': 3.5,
         },
@@ -5552,6 +5896,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.resonance',
         try: 'Raise to 7',
         hear: 'A more acidic roll.',
+      },
+      {
+        id: 'dly.on',
+        try: 'Switch the delay off',
+        hear: 'The roll turns into a plain offbeat bass.',
       },
     ],
   },
@@ -5614,6 +5963,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.depth',
         try: 'Drop to 2',
         hear: 'Rounder, more deep-house.',
+      },
+      {
+        id: 'sat.drive',
+        try: 'Raise to 7',
+        hear: 'The bounce gets dirtier and pushes harder.',
       },
     ],
   },
@@ -5728,6 +6082,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 5',
         hear: 'Brighter, for the peak of the track.',
       },
+      {
+        id: 'dly.feedback',
+        try: 'Drop to 2',
+        hear: 'The sequence dries out, and each note stands apart.',
+      },
     ],
   },
   {
@@ -5796,6 +6155,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'env.decay',
         try: 'Raise to 3',
         hear: 'The chops blur back into a held note.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 7',
+        hear: 'The chops go from soft to slicing.',
       },
     ],
   },
@@ -5870,6 +6234,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Drop to 2',
         hear: 'Darker and more muffled, like the next room.',
       },
+      {
+        id: 'vcf.resonance',
+        try: 'Drop to 4',
+        hear: 'Dirt without squelch: a rough bass with no voice.',
+      },
     ],
   },
   {
@@ -5938,6 +6307,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Turn to +2',
         hear: 'A brighter, more hopeful key.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Open to 6.5 over eight bars',
+        hear: 'The line lifts out of the drums.',
+      },
     ],
   },
   {
@@ -6002,10 +6376,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Effects',
         module: 'fx',
-        why: 'A short echo of about 110 ms, light feedback, at a low LEVEL.',
+        why: 'A sixteenth echo at 100 BPM, about 150 ms, with light feedback at a low LEVEL.',
         set: {
           'dly.on': true,
-          'dly.time': 4,
+          'dly.time': 5.2,
           'dly.feedback': 2.5,
           'dly.level': 3,
         },
@@ -6018,6 +6392,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'env.decay',
         try: 'Raise to 6',
         hear: 'Like the sustain pedal held down.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 5',
+        hear: 'The felt comes off the hammers.',
       },
     ],
   },
@@ -6088,6 +6467,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Turn slowly up to 6',
         hear: 'The sequence unfolds and opens.',
       },
+      {
+        id: 'dly.feedback',
+        try: 'Raise to 7',
+        hear: 'The sequence thickens into a haze.',
+      },
     ],
   },
   {
@@ -6142,6 +6526,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 10',
         hear: 'A distorted, trap-metal 808.',
       },
+      {
+        id: 'env.decay',
+        try: 'Drop to 4',
+        hear: 'The boom shortens to a thud.',
+      },
     ],
   },
   {
@@ -6184,10 +6573,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Effects',
         module: 'fx',
-        why: 'A long echo with moderate feedback.',
+        why: 'An eighth-note echo at 84 BPM, about 360 ms, with moderate feedback.',
         set: {
           'dly.on': true,
-          'dly.time': 9.6,
+          'dly.time': 8.7,
           'dly.feedback': 5,
           'dly.level': 4.5,
         },
@@ -6200,6 +6589,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.resonance',
         try: 'Raise to 9.5',
         hear: 'A singing, whistling drift.',
+      },
+      {
+        id: 'vcf.depth',
+        try: 'Drop to 1',
+        hear: 'The squelch melts away and leaves a slow, nasal hum.',
       },
     ],
   },
@@ -6255,6 +6649,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.cutoff',
         try: 'Turn slowly up to 5',
         hear: 'The stab opens out, the dub-techno move.',
+      },
+      {
+        id: 'env.decay',
+        try: 'Raise to 4',
+        hear: 'The stabs lengthen and lean on their own echoes.',
       },
     ],
   },
@@ -6337,6 +6736,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch to Square',
         hear: 'Softer, more like a synth than a guitar.',
       },
+      {
+        id: 'dly.on',
+        try: 'Switch the delay off',
+        hear: 'The road is still straight, but half the traffic has gone.',
+      },
     ],
   },
   {
@@ -6394,6 +6798,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Turn to −7',
         hear: 'A bigger, deeper bell.',
       },
+      {
+        id: 'vcf.resonance',
+        try: 'Drop to 3',
+        hear: 'The bell loses its ring, and you hear a square wave behind it.',
+      },
     ],
   },
   {
@@ -6444,10 +6853,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Effects',
         module: 'fx',
-        why: 'A short echo, about 160 ms, light feedback.',
+        why: 'A sixteenth echo at 60 BPM, about 250 ms, with light feedback.',
         set: {
           'dly.on': true,
-          'dly.time': 5.5,
+          'dly.time': 7.3,
           'dly.feedback': 2.5,
           'dly.level': 3.5,
         },
@@ -6460,6 +6869,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'env.decay',
         try: 'Raise to 6',
         hear: 'Ringing, more like a glockenspiel.',
+      },
+      {
+        id: 'vcf.resonance',
+        try: 'Drop to 1',
+        hear: 'The little hammers stop ringing.',
       },
     ],
   },
@@ -6544,6 +6958,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Turn to −5',
         hear: 'A lower, darker cadence.',
       },
+      {
+        id: 'env.decay',
+        try: 'Raise to 4',
+        hear: 'The dry snap softens into a ringing string.',
+      },
     ],
   },
   {
@@ -6604,6 +7023,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'dly.on',
         try: 'Switch on',
         hear: 'A ringing, echoing saz.',
+      },
+      {
+        id: 'vcf.resonance',
+        try: 'Drop to 2',
+        hear: 'The nasal twang flattens out.',
       },
     ],
   },
@@ -6706,6 +7130,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Turn to −7',
         hear: 'A lower, bass-balalaika tremolo.',
       },
+      {
+        id: 'env.decay',
+        try: 'Raise to 2.5',
+        hear: 'The strum slows down: each note rings into the next.',
+      },
     ],
   },
   {
@@ -6790,6 +7219,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'dly.on',
         try: 'Switch on',
         hear: 'A bouzouki in a taverna’s echo.',
+      },
+      {
+        id: 'vcf.resonance',
+        try: 'Drop to 1',
+        hear: 'The metal goes out of the strings.',
       },
     ],
   },
@@ -6936,6 +7370,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch to Square',
         hear: 'A softer, more lute-like tone.',
       },
+      {
+        id: 'dly.on',
+        try: 'Switch the delay off',
+        hear: 'The pairs of strings become single ones.',
+      },
     ],
   },
   {
@@ -6983,10 +7422,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Effects',
         module: 'fx',
-        why: 'A long echo with gentle feedback.',
+        why: 'An eighth-note echo at 84 BPM, about 360 ms, with gentle feedback.',
         set: {
           'dly.on': true,
-          'dly.time': 9.6,
+          'dly.time': 8.7,
           'dly.feedback': 4,
           'dly.level': 4,
         },
@@ -6999,6 +7438,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.resonance',
         try: 'Raise to 9',
         hear: 'A brighter, metallic ring.',
+      },
+      {
+        id: 'env.decay',
+        try: 'Drop to 2',
+        hear: 'The hand damps the steel.',
       },
     ],
   },
@@ -7075,6 +7519,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 5',
         hear: 'Ringing, undamped strings.',
       },
+      {
+        id: 'vcf.resonance',
+        try: 'Drop to 1',
+        hear: 'The struck wire turns into a plain blip.',
+      },
     ],
   },
   {
@@ -7141,6 +7590,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.wave',
         try: 'Switch to Sawtooth',
         hear: 'A brighter, more piano-like run.',
+      },
+      {
+        id: 'env.decay',
+        try: 'Raise to 4',
+        hear: 'The dampers come off, and the run blurs.',
       },
     ],
   },
@@ -7221,6 +7675,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 9',
         hear: 'A slower, dreamier shimmer.',
       },
+      {
+        id: 'vcf.resonance',
+        try: 'Drop to 1',
+        hear: 'The hammers lose their silver.',
+      },
     ],
   },
   {
@@ -7290,6 +7749,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch on',
         hear: 'A cascading wash of strings.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 6.5',
+        hear: 'Fingernails in place of fingertips.',
+      },
     ],
   },
   {
@@ -7346,6 +7810,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 6',
         hear: 'A brighter, ringing glass.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 7',
+        hear: 'The glass turns to a reedy organ.',
+      },
     ],
   },
   {
@@ -7356,15 +7825,15 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['lead', 'classical', 'modern'],
     level: 2,
     blurb: 'A swooping, singing, otherworldly tone gliding between notes.',
-    how: 'The ondes Martenot is an early electronic instrument with a singing, gliding tone; Messiaen wrote for it in his Turangalîla Symphony. Slides between every note and a soft resonance.',
+    how: 'The ondes Martenot is an early electronic instrument with a singing, gliding tone; Messiaen wrote for it in his Turangalîla Symphony. SLIDE stays lit so that every note glides from the one before, with a soft resonance.',
     bpm: 60,
     riff: [
-      [0, 60, 1.03, 0.8],
-      [1, 64, 1.03, 0.8],
-      [2, 67, 1.03, 0.8],
-      [3, 71, 1.03, 0.8],
-      [4, 69, 1.03, 0.8],
-      [5, 66, 1.03, 0.8],
+      [0, 60, 0.95, 0.8],
+      [1, 64, 0.95, 0.8],
+      [2, 67, 0.95, 0.8],
+      [3, 71, 0.95, 0.8],
+      [4, 69, 0.95, 0.8],
+      [5, 66, 0.95, 0.8],
       [6, 67, 1.995, 0.8],
     ],
     steps: [
@@ -7378,6 +7847,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.resonance': 4,
           'vcf.depth': 0,
           'env.decay': 10,
+          'seq.slide': true,
           'vca.accent': 0,
         },
         listen: 'a soft, singing tone that glides.',
@@ -7401,6 +7871,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.wave',
         try: 'Switch to Square',
         hear: 'A purer, more vocal tone.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 6',
+        hear: 'The voice opens from an “oo” towards an “ah”.',
       },
     ],
   },
@@ -7477,6 +7952,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 6',
         hear: 'A slower shimmer.',
       },
+      {
+        id: 'env.decay',
+        try: 'Drop to 2',
+        hear: 'The pedal comes up, and the bars stop ringing.',
+      },
     ],
   },
   {
@@ -7487,7 +7967,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['lead', 'hawaiian', 'steel guitar', '30s'],
     level: 2,
     blurb: 'A sweet, sliding, singing steel-guitar melody under palm trees.',
-    how: 'The Hawaiian steel guitar slides a steel bar along the strings, so every note glides. Slides into most notes and a soft echo.',
+    how: 'The Hawaiian steel guitar slides a steel bar along the strings, so every note glides. Slides into the long notes and a soft echo.',
     bpm: 80,
     riff: [
       [0, 60, 0.4875, 0.8],
@@ -7537,6 +8017,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.pitch',
         try: 'Turn to +7',
         hear: 'Higher and sweeter.',
+      },
+      {
+        id: 'vcf.resonance',
+        try: 'Raise to 7',
+        hear: 'The slide gains a singing, vocal edge.',
       },
     ],
   },
@@ -7608,6 +8093,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch off',
         hear: 'A single, plainer reed.',
       },
+      {
+        id: 'vco.wave',
+        try: 'Switch to the sawtooth',
+        hear: 'A fuller, brighter reed.',
+      },
     ],
   },
   {
@@ -7659,6 +8149,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.pitch',
         try: 'Turn to −7',
         hear: 'A deeper, more distant ping.',
+      },
+      {
+        id: 'vcf.resonance',
+        try: 'Drop to 3',
+        hear: 'The ping turns into a dull knock.',
       },
     ],
   },
@@ -7720,6 +8215,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 9',
         hear: 'A larger, more echoing bridge.',
       },
+      {
+        id: 'vcf.resonance',
+        try: 'Raise to 8',
+        hear: 'The computer’s bleeps get a chirp at the front.',
+      },
     ],
   },
   {
@@ -7765,6 +8265,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.pitch',
         try: 'Turn to −7',
         hear: 'A heavier ball.',
+      },
+      {
+        id: 'vcf.depth',
+        try: 'Drop to 3',
+        hear: 'The bat hits a softer ball.',
       },
     ],
   },
@@ -7821,6 +8326,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 4',
         hear: 'Slower, whistling shots.',
       },
+      {
+        id: 'vcf.resonance',
+        try: 'Drop to 3',
+        hear: 'The zap loses its pitch and becomes a cough.',
+      },
     ],
   },
   {
@@ -7868,6 +8378,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.pitch',
         try: 'Turn to −7',
         hear: 'An even bigger bell.',
+      },
+      {
+        id: 'vcf.resonance',
+        try: 'Drop to 3',
+        hear: 'The hum of the bell goes, and it is only a low square wave.',
       },
     ],
   },
@@ -7920,6 +8435,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'dly.time',
         try: 'Raise to 10',
         hear: 'A bowl in a great hall.',
+      },
+      {
+        id: 'dly.feedback',
+        try: 'Drop to 1',
+        hear: 'The metal shimmer round the note fades.',
       },
     ],
   },
@@ -7977,6 +8497,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.wave',
         try: 'Switch to Square',
         hear: 'A hollower, more distant song.',
+      },
+      {
+        id: 'dly.feedback',
+        try: 'Drop to 2',
+        hear: 'The ocean shrinks to a pool.',
       },
     ],
   },
@@ -8037,6 +8562,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Turn to −7',
         hear: 'Bigger, deeper chimes.',
       },
+      {
+        id: 'env.decay',
+        try: 'Raise to 7',
+        hear: 'The chimes ring into each other.',
+      },
     ],
   },
   {
@@ -8081,6 +8611,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'dly.on',
         try: 'Switch on',
         hear: 'A clock in a big, empty hallway.',
+      },
+      {
+        id: 'vcf.depth',
+        try: 'Drop to 3',
+        hear: 'The tick loses its click.',
       },
     ],
   },
@@ -8131,6 +8666,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.resonance',
         try: 'Raise to 9',
         hear: 'A pingier, metallic typewriter.',
+      },
+      {
+        id: 'vcf.depth',
+        try: 'Drop to 4',
+        hear: 'The keys land on felt.',
       },
     ],
   },
@@ -8203,6 +8743,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 8',
         hear: 'A raucous, buzzing gurdy.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 7',
+        hear: 'The wheel bites harder on the string.',
+      },
     ],
   },
   {
@@ -8271,6 +8816,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'env.decay',
         try: 'Raise to 8',
         hear: 'Undamped strings ringing together.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 7',
+        hear: 'Wire strings in place of gut.',
       },
     ],
   },
@@ -8353,6 +8903,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch to Sawtooth',
         hear: 'Brassier, more anthemic.',
       },
+      {
+        id: 'dly.on',
+        try: 'Switch the delay off',
+        hear: 'The line thins to single notes.',
+      },
     ],
   },
   {
@@ -8433,6 +8988,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch to Square',
         hear: 'A hollower, earlier Depeche sound.',
       },
+      {
+        id: 'sat.drive',
+        try: 'Drop to 1',
+        hear: 'The metal goes, and a plain bass is left.',
+      },
     ],
   },
   {
@@ -8502,6 +9062,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch on',
         hear: 'An echoing, spacier pump.',
       },
+      {
+        id: 'vcf.depth',
+        try: 'Drop to 1',
+        hear: 'The attack goes out of the notes, and the line stops driving.',
+      },
     ],
   },
   {
@@ -8556,6 +9121,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.depth',
         try: 'Raise to 7',
         hear: 'A rubberier, more Hi-NRG bass.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 5.5',
+        hear: 'The bass moves to the front of the mix.',
       },
     ],
   },
@@ -8624,7 +9194,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'A short echo at a low LEVEL.',
         set: {
           'dly.on': true,
-          'dly.time': 4.5,
+          'dly.time': 4.3,
           'dly.feedback': 2,
           'dly.level': 3,
         },
@@ -8637,6 +9207,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.resonance',
         try: 'Raise to 8',
         hear: 'A glassier, more acid riff.',
+      },
+      {
+        id: 'dly.on',
+        try: 'Switch the delay off',
+        hear: 'The riff walks where it used to run.',
       },
     ],
   },
@@ -8690,7 +9265,7 @@ export const SOUNDS: SoundSpec[] = [
           'sat.drive': 6,
           'sat.tone': 5,
           'dly.on': true,
-          'dly.time': 5,
+          'dly.time': 4.4,
           'dly.feedback': 2,
           'dly.level': 3,
         },
@@ -8703,6 +9278,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'sat.drive',
         try: 'Raise to 10',
         hear: 'An even heavier, guitar-like riff.',
+      },
+      {
+        id: 'sat.tone',
+        try: 'Drop to 1',
+        hear: 'The machine is heard through a wall.',
       },
     ],
   },
@@ -8757,6 +9337,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch to Sawtooth',
         hear: 'Buzzier, more like a Pro-One.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Drop to 1.5',
+        hear: 'The riff sinks into a dark hum.',
+      },
     ],
   },
   {
@@ -8805,10 +9390,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Effects',
         module: 'fx',
-        why: 'A short echo, about 140 ms.',
+        why: 'A sixteenth echo at 120 BPM, about 125 ms.',
         set: {
           'dly.on': true,
-          'dly.time': 5,
+          'dly.time': 4.5,
           'dly.feedback': 2,
           'dly.level': 3,
         },
@@ -8821,6 +9406,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.pitch',
         try: 'Turn to +2',
         hear: 'A brighter key.',
+      },
+      {
+        id: 'vco.wave',
+        try: 'Switch to the sawtooth',
+        hear: 'A rougher engine.',
       },
     ],
   },
@@ -8866,6 +9456,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.resonance',
         try: 'Raise to 6',
         hear: 'A slightly squelchier pump.',
+      },
+      {
+        id: 'env.decay',
+        try: 'Raise to 5',
+        hear: 'The offbeats swell and lean on the kick.',
       },
     ],
   },
@@ -8947,6 +9542,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Drop to 0',
         hear: 'Even tighter and faster.',
       },
+      {
+        id: 'sat.drive',
+        try: 'Raise to 7',
+        hear: 'The octaves grind.',
+      },
     ],
   },
   {
@@ -9005,7 +9605,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'A short echo at a low LEVEL, like a chiptune’s fake echo channel.',
         set: {
           'dly.on': true,
-          'dly.time': 4.5,
+          'dly.time': 4,
           'dly.feedback': 1,
           'dly.level': 3,
         },
@@ -9018,6 +9618,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.cutoff',
         try: 'Drop to 5',
         hear: 'Softer, like a speaker inside the console.',
+      },
+      {
+        id: 'dly.on',
+        try: 'Switch the delay off',
+        hear: 'The tune is drier and plainer, as it would be from one small speaker.',
       },
     ],
   },
@@ -9071,6 +9676,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.pitch',
         try: 'Turn to −5',
         hear: 'A darker, dungeon version.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Drop to 3',
+        hear: 'The hero is playing in the next room.',
       },
     ],
   },
@@ -9148,6 +9758,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Drop to 3',
         hear: 'Less wah, more muted chicken-pickin’.',
       },
+      {
+        id: 'vcf.depth',
+        try: 'Drop to 2',
+        hear: 'The pedal stops moving, and the scratch is only a scratch.',
+      },
     ],
   },
   {
@@ -9196,6 +9811,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.wave',
         try: 'Switch to Sawtooth',
         hear: 'A brighter, more synthy bass.',
+      },
+      {
+        id: 'env.decay',
+        try: 'Drop to 0.5',
+        hear: 'The bass becomes a drum.',
       },
     ],
   },
@@ -9265,6 +9885,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'dly.on',
         try: 'Switch on',
         hear: 'A dance-hall echo.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Drop to 2.5',
+        hear: 'A duller guitar with old strings.',
       },
     ],
   },
@@ -9347,6 +9972,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Turn to −5',
         hear: 'A lower, rhythm-guitar version.',
       },
+      {
+        id: 'dly.on',
+        try: 'Switch the delay off',
+        hear: 'One guitar where there seemed to be two.',
+      },
     ],
   },
   {
@@ -9399,6 +10029,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vcf.cutoff',
         try: 'Raise to 4',
         hear: 'More like a bass guitar than a surdo.',
+      },
+      {
+        id: 'env.decay',
+        try: 'Raise to 5',
+        hear: 'The drum skin loosens and the notes boom.',
       },
     ],
   },
@@ -9465,6 +10100,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 4',
         hear: 'Legato, more like a slow milonga.',
       },
+      {
+        id: 'sat.drive',
+        try: 'Raise to 8',
+        hear: 'The stamps get heavier and rougher.',
+      },
     ],
   },
   {
@@ -9528,6 +10168,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'sat.drive',
         try: 'Raise to 8',
         hear: 'A louder, rougher blat.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 6',
+        hear: 'The horn is blown harder.',
       },
     ],
   },
@@ -9597,6 +10242,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch to Sawtooth',
         hear: 'More like a bowed cello.',
       },
+      {
+        id: 'env.decay',
+        try: 'Raise to 5',
+        hear: 'The keys are held down longer, and the line turns smooth.',
+      },
     ],
   },
   {
@@ -9649,6 +10299,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'dly.on',
         try: 'Switch on',
         hear: 'An old recording in a big room.',
+      },
+      {
+        id: 'env.decay',
+        try: 'Raise to 4',
+        hear: 'The left hand uses the pedal.',
       },
     ],
   },
@@ -9707,6 +10362,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch to Sawtooth',
         hear: 'A brighter, synth-funk version.',
       },
+      {
+        id: 'vcf.resonance',
+        try: 'Raise to 7',
+        hear: 'More acid, less jazz.',
+      },
     ],
   },
   {
@@ -9758,7 +10418,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'A sixteenth echo at 120 BPM, about 125 ms; no feedback.',
         set: {
           'dly.on': true,
-          'dly.time': 4.7,
+          'dly.time': 4.5,
           'dly.feedback': 0,
           'dly.level': 4.5,
         },
@@ -9772,6 +10432,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch off',
         hear: 'A plainer eighth-note bass.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 6',
+        hear: 'The bass comes up over the strings.',
+      },
     ],
   },
   {
@@ -9783,7 +10448,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 1,
     blurb: 'A soft minor arpeggio rising slowly, with a dotted echo like moonlight on water.',
     how: 'A soft minor-seventh arpeggio at a slow tempo, with an echo set to a dotted eighth so the repeats ripple between the notes.',
-    bpm: 84,
+    bpm: 90,
     riff: [
       [0, 52, 0.4],
       [0.5, 55, 0.4],
@@ -9836,7 +10501,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Effects',
         module: 'fx',
-        why: 'At 84 BPM a dotted eighth is about 535 ms, just past the B1’s longest; the longest TIME is close. Medium feedback.',
+        why: 'At 90 BPM a dotted eighth is 500 ms, the B1’s longest TIME. Medium feedback.',
         set: {
           'dly.on': true,
           'dly.time': 10,
@@ -9852,6 +10517,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'dly.feedback',
         try: 'Raise to 7.5',
         hear: 'A thicker, hazier ripple.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Open slowly to 6',
+        hear: 'The moon clears the trees.',
       },
     ],
   },
@@ -9898,10 +10568,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Effects',
         module: 'fx',
-        why: 'A long echo, gentle feedback, low LEVEL.',
+        why: 'An eighth-note echo at 72 BPM, about 420 ms, with gentle feedback at a low LEVEL.',
         set: {
           'dly.on': true,
-          'dly.time': 10,
+          'dly.time': 9.3,
           'dly.feedback': 3.5,
           'dly.level': 3.5,
         },
@@ -9914,6 +10584,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.pitch',
         try: 'Turn to +5',
         hear: 'A brighter, music-box key.',
+      },
+      {
+        id: 'dly.level',
+        try: 'Drop to 0',
+        hear: 'The tune is closer, and more alone.',
       },
     ],
   },
@@ -9971,6 +10646,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 8.5',
         hear: 'A brighter, singing glow.',
       },
+      {
+        id: 'dly.feedback',
+        try: 'Raise to 8.5',
+        hear: 'The colours overlap and take much longer to fade.',
+      },
     ],
   },
   {
@@ -10023,6 +10703,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'vco.pitch',
         try: 'Turn to −7',
         hear: 'A deeper ocean.',
+      },
+      {
+        id: 'dly.feedback',
+        try: 'Drop to 3',
+        hear: 'The water goes still between the notes.',
       },
     ],
   },
@@ -10087,6 +10772,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch to Square',
         hear: 'Softer, more like a koto.',
       },
+      {
+        id: 'env.decay',
+        try: 'Raise to 7',
+        hear: 'The plucks glow for longer.',
+      },
     ],
   },
   {
@@ -10145,6 +10835,11 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Raise to 10',
         hear: 'Fireflies spread across a wider field.',
       },
+      {
+        id: 'dly.feedback',
+        try: 'Raise to 8',
+        hear: 'Each spark leaves a trail of others.',
+      },
     ],
   },
   {
@@ -10199,6 +10894,11 @@ export const SOUNDS: SoundSpec[] = [
         id: 'sat.on',
         try: 'Switch on',
         hear: 'A warmer, dirtier swell.',
+      },
+      {
+        id: 'vcf.cutoff',
+        try: 'Open slowly to 5',
+        hear: 'The last light comes back for a moment.',
       },
     ],
   },
@@ -10280,6 +10980,12 @@ export const SOUNDS: SoundSpec[] = [
         try: 'Switch to Square',
         hear: 'More like a recorder.',
       },
+      {
+        id: 'vcf.cutoff',
+        try: 'Raise to 7',
+        hear: 'Brighter strings, on a sunnier day.',
+      },
     ],
   },
+  ...ADVANCED,
 ];

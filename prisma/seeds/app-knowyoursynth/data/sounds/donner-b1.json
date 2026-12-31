@@ -107,7 +107,18 @@
           "try": "Switch the saturation on",
           "hear": "The same line, thicker and angrier."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.336,
+          "feedback": 0.25,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "b1-saturated-acid",
@@ -214,7 +225,7 @@
       "tags": ["bass", "acid", "dub", "downtempo"],
       "level": 2,
       "blurb": "A sparse, rubbery line that the delay throws back and forth into the gaps.",
-      "how": "A slow acid voice with plenty of room between the notes. The delay is set to about three sixteenths at this tempo, so each echo lands off the beat, and FEEDBACK keeps the echoes coming. The line is written sparse so the echoes have space.",
+      "how": "A slow acid voice with plenty of room between the notes. The delay is set to three sixteenths at this tempo, so each echo lands off the beat, and FEEDBACK keeps the echoes coming. The line is written sparse so the echoes have space.",
       "phrase": {
         "bpm": 96,
         "loop": true,
@@ -251,10 +262,10 @@
         {
           "title": "Turn the delay on",
           "module": "fx",
-          "why": "The delay repeats the sound after the saturation, so it echoes whatever you hear.\n- DELAY ON/OFF on\n- Delay TIME 9 · 390 ms: close to three sixteenths at 96 BPM, so the echoes fall off the beat.\n- Delay LEVEL 5: the echoes sit a little under the dry line.\n- Delay FEEDBACK 0: one echo per note.\n- Listen for: every note answered once, in the gaps.",
+          "why": "The delay repeats the sound after the saturation, so it echoes whatever you hear.\n- DELAY ON/OFF on\n- Delay TIME 9.7 · 460 ms: three sixteenths at 96 BPM, so the echoes fall off the beat.\n- Delay LEVEL 5: the echoes sit a little under the dry line.\n- Delay FEEDBACK 0: one echo per note.\n- Listen for: every note answered once, in the gaps.",
           "set": {
             "dly.on": true,
-            "dly.time": 9,
+            "dly.time": 9.7,
             "dly.level": 5,
             "dly.feedback": 0
           }
@@ -283,6 +294,11 @@
           "id": "vcf.resonance",
           "try": "Raise to 9",
           "hear": "Every echo squelches too."
+        },
+        {
+          "id": "dly.feedback",
+          "try": "Push to 9 on the last note of the phrase, then pull it back",
+          "hear": "The echoes pile into a cloud and clear before the line returns."
         }
       ]
     },
@@ -294,7 +310,7 @@
       "tags": ["bass", "acid", "techno", "10s"],
       "level": 2,
       "blurb": "A driving line with rolls: some steps play two, three or four times inside their own length.",
-      "how": "RATCHET repeats a step inside its own length. Here some steps play twice, some three or four times, so the line stutters into the next beat. A short decay keeps each repeat crisp, and a little saturation glues them together.",
+      "how": "RATCHET repeats a step inside its own length. Here some steps play twice, some three or four times, so the line stutters into the next beat. A short decay gives each repeat its own pluck, and a little saturation glues them together.",
       "phrase": {
         "bpm": 132,
         "loop": true,
@@ -366,7 +382,7 @@
         {
           "title": "Hear what DECAY does to a roll",
           "module": "env",
-          "why": "With a long decay the repeats run into each other and the roll turns into a smear.\n- DECAY 5 · 510 ms: about half a second.\n- Listen for: the rolls blurring into single, wobbling notes. Bring it back down when you have heard it.",
+          "why": "Each repeat is cut off before the next, so they never run together. But with a long decay the filter has hardly closed when the next one opens it, and the pluck goes.\n- DECAY 5 · 510 ms: about half a second.\n- Listen for: the rolls turning flat and buzzy, with no pluck in them. Bring it back down when you have heard it.",
           "set": {
             "env.decay": 5
           }
@@ -561,7 +577,18 @@
           "try": "Switch the delay on",
           "hear": "The glides trail off into echoes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.296,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "b1-deep-sub",
@@ -571,7 +598,7 @@
       "tags": ["bass", "house", "deep"],
       "level": 1,
       "blurb": "A dark, round bass with the filter almost shut and no squelch.",
-      "how": "Not every bass needs to squelch. With CUTOFF low, RESONANCE and DEPTH down, the B1 gives a dark, warm bass that sits under a track. The square wave down low is close to a pure tone, felt as much as heard.",
+      "how": "Not every bass needs to squelch. With CUT OFF low, RESONANCE and DEPTH down, the B1 gives a dark, warm bass that sits under a track. The square wave down low is close to a pure tone, felt as much as heard.",
       "phrase": {
         "bpm": 120,
         "loop": true,
@@ -596,7 +623,7 @@
         {
           "title": "Close the filter",
           "module": "filter",
-          "why": "A low CUTOFF lets through only the lowest harmonics.\n- WAVE Square\n- CUTOFF 2 · 378 Hz: dark and round.\n- RESONANCE 1\n- DEPTH (envelope to filter) 1: no peak and almost no movement.\n- DECAY 6 · 690 ms: long, steady notes.\n- ACCENT (VCA) 2\n- Listen for: a warm, heavy bass with no squelch at all.",
+          "why": "A low CUT OFF lets through only the lowest harmonics.\n- WAVE Square\n- CUTOFF 2 · 378 Hz: dark and round.\n- RESONANCE 1\n- DEPTH (envelope to filter) 1: no peak and almost no movement.\n- DECAY 6 · 690 ms: long, steady notes.\n- ACCENT (VCA) 2\n- Listen for: a warm, heavy bass with no squelch at all.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2,
@@ -685,10 +712,10 @@
         {
           "title": "Give it echoes",
           "module": "fx",
-          "why": "A lead with gaps sounds bigger with the delay filling them.\n- DELAY ON/OFF on\n- Delay TIME 8 · 300 ms\n- Delay LEVEL 4\n- Delay FEEDBACK 4\n- Listen for: each phrase answered by a trail of echoes.",
+          "why": "A lead with gaps sounds bigger with the delay filling them.\n- DELAY ON/OFF on\n- Delay TIME 8.7 · 360 ms\n- Delay LEVEL 4\n- Delay FEEDBACK 4\n- Listen for: each phrase answered by a trail of echoes.",
           "set": {
             "dly.on": true,
-            "dly.time": 8,
+            "dly.time": 8.7,
             "dly.level": 4,
             "dly.feedback": 4
           }
@@ -859,9 +886,9 @@
           }
         },
         {
-          "title": "Shorten DECAY and lose it",
+          "title": "Shorten DECAY and lose some of it",
           "module": "env",
-          "why": "Once DECAY is shorter than the shortest gate, every note dies on its own and the gate lengths stop mattering.\n- DECAY 1 · 160 ms\n- Listen for: the groove going flat, every note the same click. Turn DECAY back up to bring the gate lengths back.",
+          "why": "With DECAY short, a held note has gone dull and quiet before its gate ends, so long and short sound more alike.\n- DECAY 1 · 160 ms\n- Listen for: the groove flattening, the long notes shrinking towards the short ones. Turn DECAY back up to bring the gate lengths back.",
           "set": {
             "env.decay": 1
           }
@@ -903,7 +930,7 @@
       "tags": ["seq", "rock", "post-punk", "80s"],
       "level": 2,
       "blurb": "Plain eighth notes that the delay turns into a chiming, galloping sixteenth pattern.",
-      "how": "The Edge played simple eighth notes into a delay set to a dotted eighth, so every repeat fell between the notes he played and the guitar seemed to play twice as fast. At 100 BPM a dotted eighth is 450 ms, so the delay TIME goes near the top.",
+      "how": "Set a delay to a dotted eighth and play plain eighth notes into it: every repeat falls between the notes, and the line seems to play twice as fast. Eighties rock guitar made a style of it. At 100 BPM a dotted eighth is 450 ms, so the delay TIME goes near the top.",
       "phrase": {
         "bpm": 100,
         "loop": true,
@@ -959,7 +986,7 @@
         {
           "id": "dly.time",
           "try": "Drop to 8",
-          "hear": "The echo lands on the off-beat sixteenth and the gallop becomes a stutter."
+          "hear": "The echo lands on top of the next note and the gallop is gone."
         },
         {
           "id": "dly.on",
@@ -1039,6 +1066,11 @@
           "id": "dly.feedback",
           "try": "Raise to 9",
           "hear": "The echoes pile up and nearly run away."
+        },
+        {
+          "id": "sat.tone",
+          "try": "Raise to 7",
+          "hear": "The warm hum becomes a fuzzy radio."
         }
       ]
     },
@@ -1050,7 +1082,7 @@
       "tags": ["lead", "dub", "reggae", "70s"],
       "level": 2,
       "blurb": "A reedy, minor-key melodica melody floating in echo.",
-      "how": "In dub, the melodica plays haunting minor melodies over the rhythm. A reedy square, PITCH set to put it in key, and a long echo.",
+      "how": "In dub, the melodica plays haunting minor melodies over the rhythm. A reedy square and a long echo.",
       "phrase": {
         "bpm": 76,
         "loop": true,
@@ -1102,6 +1134,11 @@
           "id": "vco.pitch",
           "try": "Turn to −5",
           "hear": "The same melody lower, darker."
+        },
+        {
+          "id": "dly.level",
+          "try": "Turn up to 9 on the last note of a phrase",
+          "hear": "The end of the phrase hangs in the air after the tune has stopped."
         }
       ]
     },
@@ -1113,7 +1150,7 @@
       "tags": ["seq", "krautrock", "ambient", "80s"],
       "level": 2,
       "blurb": "A gently pulsing two-chord sequence that echoes into a long, hypnotic shimmer.",
-      "how": "Göttsching’s hour-long E2-E4 rocks between two chords over a steady sequence while echoes multiply. A soft pluck and an echo that fills the gaps.",
+      "how": "Göttsching’s hour-long E2-E4 rocks between two chords over a steady sequence while echoes multiply. A soft pluck on every sixteenth, and an echo that lands each note under the next.",
       "phrase": {
         "bpm": 124,
         "loop": true,
@@ -1153,10 +1190,10 @@
         {
           "title": "Shimmer",
           "module": "fx",
-          "why": "A sixteenth-note echo at 124 BPM is about 120 ms, which fills in the gaps; some feedback.\n- DELAY ON/OFF on\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 5\n- Listen for: a pulse that shimmers into a hypnotic blur.",
+          "why": "A sixteenth-note echo at 112 BPM is about 135 ms. The pattern plays every sixteenth, so each note comes back under the next one and the chord blurs together.\n- DELAY ON/OFF on\n- Delay TIME 4.8 · 130 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 5\n- Listen for: a pulse that shimmers into a hypnotic blur.",
           "set": {
             "dly.on": true,
-            "dly.time": 4.5,
+            "dly.time": 4.8,
             "dly.feedback": 4.5,
             "dly.level": 5
           }
@@ -1166,8 +1203,13 @@
       "tweaks": [
         {
           "id": "dly.time",
-          "try": "Raise to 8",
+          "try": "Raise to 7.5",
           "hear": "Eighth-note echoes, a slower shimmer."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Open and close it very slowly",
+          "hear": "The whole evening of this kind of music is in that one movement."
         }
       ]
     },
@@ -1252,6 +1294,11 @@
           "id": "dly.feedback",
           "try": "Raise to 6",
           "hear": "A surf-style echo trail."
+        },
+        {
+          "id": "dly.time",
+          "try": "Raise to 7",
+          "hear": "The slap separates into a distinct second note, and the snap is gone."
         }
       ]
     },
@@ -1309,8 +1356,19 @@
           "id": "dly.time",
           "try": "Drop to 5",
           "hear": "A smaller, tighter space."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Drop to 4",
+          "hear": "The drips lose their ping and become dull taps."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "b1-dub-techno-echo",
@@ -1363,6 +1421,11 @@
           "id": "vcf.cutoff",
           "try": "Raise to 5",
           "hear": "A clearer, brighter stab."
+        },
+        {
+          "id": "dly.feedback",
+          "try": "Drop to 3",
+          "hear": "The haze clears, and you can count the stabs again."
         }
       ]
     },
@@ -1402,10 +1465,10 @@
         {
           "title": "Swallowed",
           "module": "fx",
-          "why": "A long TIME with medium-high feedback.\n- DELAY ON/OFF on\n- Delay TIME 9.5 · 440 ms\n- Delay FEEDBACK 6\n- Delay LEVEL 5\n- Listen for: sparse pulses swallowed by echo.",
+          "why": "A dotted-eighth echo at 110 BPM, about 410 ms, with medium-high feedback.\n- DELAY ON/OFF on\n- Delay TIME 9.2 · 410 ms\n- Delay FEEDBACK 6\n- Delay LEVEL 5\n- Listen for: sparse pulses swallowed by echo.",
           "set": {
             "dly.on": true,
-            "dly.time": 9.5,
+            "dly.time": 9.2,
             "dly.feedback": 6,
             "dly.level": 5
           }
@@ -1417,6 +1480,11 @@
           "id": "dly.level",
           "try": "Raise to 8",
           "hear": "The echoes louder than the notes."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 3.5",
+          "hear": "The bass comes out of the dark, and the room seems smaller."
         }
       ]
     },
@@ -1474,18 +1542,23 @@
           "id": "vco.pitch",
           "try": "Turn to −7",
           "hear": "Lower, dimmer stars."
+        },
+        {
+          "id": "dly.feedback",
+          "try": "Drop to 2",
+          "hear": "Each star blinks once or twice and is gone."
         }
       ]
     },
     {
       "id": "b1-echo-throw",
       "name": "Echo Throw",
-      "ref": "A single note thrown into the delay with the feedback pushed up until it swells and smears",
+      "ref": "A single note thrown into the delay with the feedback pushed up until it repeats on and on",
       "artist": "Dub",
       "tags": ["fx", "dub", "reggae"],
       "level": 2,
       "blurb": "A single note thrown into an echo that feeds back and swells.",
-      "how": "Dub engineers “throw” a sound into the echo and push the feedback up so it swells and smears. One note, then the delay at its highest feedback.",
+      "how": "Dub engineers “throw” a sound into the echo and push the feedback up so it hangs there. One note, then the delay at its highest feedback.",
       "phrase": {
         "bpm": 76,
         "loop": true,
@@ -1511,7 +1584,7 @@
         {
           "title": "Throw",
           "module": "fx",
-          "why": "A long TIME, the feedback near the top and the LEVEL high.\n- DELAY ON/OFF on\n- Delay TIME 9.4 · 430 ms\n- Delay FEEDBACK 8.5: near the top, so the echo barely dies\n- Delay LEVEL 7\n- MASTER 10: up, because there is only one note\n- Listen for: the note echoing on and on, swelling and smearing.",
+          "why": "A long TIME, the feedback near the top and the LEVEL high.\n- DELAY ON/OFF on\n- Delay TIME 9.4 · 430 ms\n- Delay FEEDBACK 8.5: near the top, so the echo barely dies\n- Delay LEVEL 7\n- MASTER 10: up, because there is only one note\n- Listen for: the note echoing on and on, a little quieter and darker each time.",
           "set": {
             "dly.on": true,
             "dly.time": 9.4,
@@ -1529,6 +1602,11 @@
           "id": "sat.on",
           "try": "Switch on",
           "hear": "The echoes get grittier as they pile up."
+        },
+        {
+          "id": "dly.feedback",
+          "try": "Let it down to 3 while the echoes are still going",
+          "hear": "They die away in two or three repeats, and the air is clear for the next throw."
         }
       ]
     },
@@ -1595,6 +1673,11 @@
           "id": "dly.time",
           "try": "Drop to 5",
           "hear": "A tighter, busier echo."
+        },
+        {
+          "id": "vco.wave",
+          "try": "Switch to the sawtooth",
+          "hear": "A brighter, more metallic sequence."
         }
       ]
     },
@@ -1606,7 +1689,7 @@
       "tags": ["pluck", "post-punk", "ambient", "80s"],
       "level": 2,
       "blurb": "Delicate, echoing, arpeggiated notes like a clean guitar in a big room.",
-      "how": "Vini Reilly of The Durutti Column played delicate, arpeggiated clean guitar through echo. A soft pluck and a dotted echo.",
+      "how": "Post-punk had a quiet side: delicate, arpeggiated clean guitar played through echo. A soft pluck and a dotted echo.",
       "phrase": {
         "bpm": 96,
         "loop": true,
@@ -1661,6 +1744,11 @@
           "id": "dly.feedback",
           "try": "Raise to 7",
           "hear": "A wash of echoes."
+        },
+        {
+          "id": "dly.level",
+          "try": "Drop to 0",
+          "hear": "A plain line of notes: the shimmer was all delay."
         }
       ]
     },
@@ -1672,7 +1760,7 @@
       "tags": ["seq", "minimalism", "psychedelic", "60s"],
       "level": 2,
       "blurb": "Fast, bright, modal patterns spun through a tape delay into a shimmering web.",
-      "how": "Terry Riley spun fast keyboard patterns through tape delays so they piled into a shimmering web. A fast Dorian pattern with an echo that fills the gaps.",
+      "how": "Terry Riley spun fast keyboard patterns through tape delays so they piled into a shimmering web. A fast Dorian pattern with an echo that brings each note back three notes later.",
       "phrase": {
         "bpm": 132,
         "loop": true,
@@ -1728,10 +1816,10 @@
         {
           "title": "Web",
           "module": "fx",
-          "why": "A dotted-eighth at 132 BPM is about 340 ms; medium feedback.\n- DELAY ON/OFF on\n- Delay TIME 8.5 · 340 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: a shimmering web of echoing patterns.",
+          "why": "A dotted-eighth at 140 BPM is about 320 ms; medium feedback.\n- DELAY ON/OFF on\n- Delay TIME 8.2 · 320 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: a shimmering web of echoing patterns.",
           "set": {
             "dly.on": true,
-            "dly.time": 8.5,
+            "dly.time": 8.2,
             "dly.feedback": 5,
             "dly.level": 5
           }
@@ -1743,6 +1831,11 @@
           "id": "dly.time",
           "try": "Drop to 3",
           "hear": "A metallic, flanging blur."
+        },
+        {
+          "id": "dly.level",
+          "try": "Drop to 2",
+          "hear": "The second organ steps back, and the pattern sounds half empty."
         }
       ]
     },
@@ -1800,6 +1893,11 @@
           "id": "sat.on",
           "try": "Switch on",
           "hear": "The loop gets warmer and dirtier as it builds."
+        },
+        {
+          "id": "dly.feedback",
+          "try": "Drop to 4",
+          "hear": "The layers fall away: only the last note or two is still there."
         }
       ]
     },
@@ -1851,10 +1949,10 @@
         {
           "title": "Echo",
           "module": "fx",
-          "why": "An eighth at 138 BPM is about 220 ms; moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 6.8 · 220 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 5.5\n- Listen for: a plucked riff with an echo filling the gaps.",
+          "why": "A sixteenth at 138 BPM is about 110 ms, so each echo falls halfway to the next note; moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 4 · 110 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 5.5\n- Listen for: a plucked riff with an echo filling the gaps.",
           "set": {
             "dly.on": true,
-            "dly.time": 6.8,
+            "dly.time": 4,
             "dly.feedback": 4,
             "dly.level": 5.5
           }
@@ -1866,6 +1964,11 @@
           "id": "dly.time",
           "try": "Raise to 8.4",
           "hear": "A dotted echo, more of a gallop."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Open to 6 over eight bars",
+          "hear": "The plucks go from a tick to a ringing line: the build of a trance record."
         }
       ]
     },
@@ -1926,6 +2029,11 @@
           "id": "sat.drive",
           "try": "Raise to 8",
           "hear": "A more broken, crunchy tape."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 6",
+          "hear": "The keys come out from under the blanket."
         }
       ]
     },
@@ -2001,13 +2109,13 @@
         {
           "title": "Saturate and echo",
           "module": "fx",
-          "why": "Heavy saturation with a bright tone, and a short sixteenth echo.\n- SATURATION ON/OFF on\n- Saturation DRIVE 8\n- Saturation TONE 7\n- DELAY ON/OFF on\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 4\n- Listen for: a saturated, squealing lead.",
+          "why": "Heavy saturation with a bright tone, and a short sixteenth echo.\n- SATURATION ON/OFF on\n- Saturation DRIVE 8\n- Saturation TONE 7\n- DELAY ON/OFF on\n- Delay TIME 4 · 110 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 4\n- Listen for: a saturated, squealing lead.",
           "set": {
             "sat.on": true,
             "sat.drive": 8,
             "sat.tone": 7,
             "dly.on": true,
-            "dly.time": 4.5,
+            "dly.time": 4,
             "dly.feedback": 2,
             "dly.level": 4
           }
@@ -2019,6 +2127,11 @@
           "id": "vco.pitch",
           "try": "Set to 0",
           "hear": "Back down as a bass line."
+        },
+        {
+          "id": "sat.drive",
+          "try": "Drop to 3",
+          "hear": "The scream turns back into a squelch."
         }
       ]
     },
@@ -2084,6 +2197,11 @@
           "id": "vcf.depth",
           "try": "Drop to 2",
           "hear": "A straighter, fingered funk."
+        },
+        {
+          "id": "sat.drive",
+          "try": "Raise to 9",
+          "hear": "The bass flattens into a square block of fuzz."
         }
       ]
     },
@@ -2149,6 +2267,11 @@
           "id": "vco.wave",
           "try": "Switch to Sawtooth",
           "hear": "A brighter, more modern tone."
+        },
+        {
+          "id": "sat.drive",
+          "try": "Raise to 7",
+          "hear": "The tape warmth turns to an overloaded amp."
         }
       ]
     },
@@ -2211,6 +2334,11 @@
           "id": "dly.level",
           "try": "Raise to 7",
           "hear": "The echo comes forward and fills the mix."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 3",
+          "hear": "You hear the note’s edge, and the echoes get in the way of the next one."
         }
       ]
     },
@@ -2269,6 +2397,11 @@
           "id": "vcf.resonance",
           "try": "Raise to 9.5",
           "hear": "Wetter, more liquid drops."
+        },
+        {
+          "id": "env.decay",
+          "try": "Raise to 5",
+          "hear": "The drops lengthen into soft plucks."
         }
       ]
     },
@@ -2351,6 +2484,11 @@
           "id": "dly.feedback",
           "try": "Raise to 7.5",
           "hear": "A thicker haze."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Open slowly to 6.5",
+          "hear": "The sun gets higher."
         }
       ]
     },
@@ -2420,6 +2558,11 @@
           "id": "sat.on",
           "try": "Switch on",
           "hear": "A saturated, more aggressive acid echo."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Open it slowly to 5 and back",
+          "hear": "The line brightens, and the echoes brighten a dotted eighth later."
         }
       ]
     },
@@ -2431,17 +2574,17 @@
       "tags": ["fx", "dub", "siren"],
       "level": 2,
       "blurb": "A swooping siren whose echoes swoop after it.",
-      "how": "A sound-system siren goes through the echo, so every swoop is chased by its own repeats.",
+      "how": "A sound-system siren goes through the echo, so every swoop is chased by its own repeats. Each low note slides up into a high one, and the next swoop is struck again: one long slide would share one envelope and fade away.",
       "phrase": {
         "bpm": 76,
         "loop": true,
         "steps": [
           [0, 60, 0.53, 0.8],
-          [0.5, 72, 0.53, 0.8],
+          [0.5, 72, 0.45, 0.8],
           [1, 60, 0.53, 0.8],
-          [1.5, 72, 1.03, 0.8],
+          [1.5, 72, 0.95, 0.8],
           [2.5, 60, 0.53, 0.8],
-          [3, 72, 0.53, 0.8],
+          [3, 72, 0.45, 0.8],
           [3.5, 60, 0.495, 0.8]
         ]
       },
@@ -2477,6 +2620,11 @@
           "id": "dly.time",
           "try": "Drop to 3",
           "hear": "A metallic, phasing siren."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Raise to 9",
+          "hear": "The siren turns to a whistle."
         }
       ]
     },
@@ -2488,7 +2636,7 @@
       "tags": ["fx", "experimental"],
       "level": 2,
       "blurb": "A short echo fed back on itself until notes buzz and flutter.",
-      "how": "With the delay TIME at its shortest and the feedback high, each note returns 40 times a second and the repeats blur into a fluttering, metallic buzz.",
+      "how": "With the delay TIME at its shortest and the feedback high, each note returns 25 times a second and the repeats blur into a fluttering, metallic buzz.",
       "phrase": {
         "bpm": 100,
         "loop": true,
@@ -2537,6 +2685,11 @@
           "id": "dly.time",
           "try": "Raise to 2",
           "hear": "A slower flutter, like a ping-pong ball bouncing."
+        },
+        {
+          "id": "dly.feedback",
+          "try": "Drop to 3",
+          "hear": "The rattle shrinks to a short metallic tick."
         }
       ]
     },
@@ -2600,6 +2753,11 @@
           "id": "dly.feedback",
           "try": "Raise to 9",
           "hear": "The echo nearly runs away."
+        },
+        {
+          "id": "sat.drive",
+          "try": "Drop to 1",
+          "hear": "A cleaner lead that fades sooner: the saturation was holding it up."
         }
       ]
     },
@@ -2658,6 +2816,11 @@
           "id": "dly.time",
           "try": "Raise to 10",
           "hear": "Lazier, longer bounces."
+        },
+        {
+          "id": "dly.level",
+          "try": "Drop to 0",
+          "hear": "Only the chop is left, and the groove goes with the echo."
         }
       ]
     },
@@ -2726,6 +2889,11 @@
           "id": "vcf.resonance",
           "try": "Raise to 8.5",
           "hear": "Glassier and more liquid."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride it between 2.5 and 5",
+          "hear": "The sequence moves nearer and further away."
         }
       ]
     },
@@ -2808,6 +2976,11 @@
           "id": "vcf.cutoff",
           "try": "Drop to 2",
           "hear": "A muffled, building version."
+        },
+        {
+          "id": "dly.on",
+          "try": "Switch the delay off",
+          "hear": "The pattern loses its skitter: the extra sixteenths were echoes."
         }
       ]
     },
@@ -2856,10 +3029,10 @@
         {
           "title": "Futurist",
           "module": "fx",
-          "why": "A sixteenth echo of about 120 ms; light feedback.\n- DELAY ON/OFF on\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 4\n- Listen for: a robotic Detroit electro bass.",
+          "why": "A sixteenth echo of about 120 ms; light feedback.\n- DELAY ON/OFF on\n- Delay TIME 4.3 · 120 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 4\n- Listen for: a robotic Detroit electro bass.",
           "set": {
             "dly.on": true,
-            "dly.time": 4.5,
+            "dly.time": 4.3,
             "dly.feedback": 2.5,
             "dly.level": 4
           }
@@ -2871,6 +3044,11 @@
           "id": "vco.wave",
           "try": "Switch to Sawtooth",
           "hear": "A buzzier, brasher bass."
+        },
+        {
+          "id": "vcf.depth",
+          "try": "Raise to 8",
+          "hear": "The notes start with a zap."
         }
       ]
     },
@@ -2928,18 +3106,23 @@
           "id": "vcf.resonance",
           "try": "Raise to 8",
           "hear": "More tonal, like tuned toms."
+        },
+        {
+          "id": "vcf.depth",
+          "try": "Drop to 3",
+          "hear": "The blip loses its click and turns to a soft bleep."
         }
       ]
     },
     {
       "id": "b1-ymo",
       "name": "Tokyo Sequence",
-      "ref": "Bright square waves galloping through a pentatonic figure, with Yellow Magic Orchestra’s bounce",
+      "ref": "Bright square waves galloping through octave jumps, with Yellow Magic Orchestra’s bounce",
       "artist": "Yellow Magic Orchestra",
       "tags": ["seq", "synth-pop", "techno-pop", "70s"],
       "level": 2,
       "blurb": "A bouncy, bright, galloping square-wave sequence from Tokyo.",
-      "how": "Yellow Magic Orchestra built bright, galloping sequenced patterns with square waves. A galloping rhythm on a pentatonic figure.",
+      "how": "Yellow Magic Orchestra built bright, galloping sequenced patterns with square waves. A galloping rhythm that jumps between octaves.",
       "phrase": {
         "bpm": 136,
         "loop": true,
@@ -2991,6 +3174,11 @@
           "id": "dly.on",
           "try": "Switch on",
           "hear": "An echoing, spacier sequence."
+        },
+        {
+          "id": "vco.wave",
+          "try": "Switch to the sawtooth",
+          "hear": "A buzzier machine, less like a toy."
         }
       ]
     },
@@ -3038,10 +3226,10 @@
         {
           "title": "Air",
           "module": "fx",
-          "why": "A long echo with gentle feedback at a low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 3.5\n- Listen for: a delicate melody hanging in the air.",
+          "why": "An eighth-note echo at 69 BPM, about 430 ms, with gentle feedback at a low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 9.4 · 430 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 3.5\n- Listen for: a delicate melody hanging in the air.",
           "set": {
             "dly.on": true,
-            "dly.time": 10,
+            "dly.time": 9.4,
             "dly.feedback": 4,
             "dly.level": 3.5
           }
@@ -3053,8 +3241,19 @@
           "id": "vco.pitch",
           "try": "Turn to −5",
           "hear": "Lower and more melancholy."
+        },
+        {
+          "id": "env.decay",
+          "try": "Drop to 3",
+          "hear": "The long notes shrink to plucks, and the melody turns shy."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "b1-hisaishi",
@@ -3120,8 +3319,19 @@
           "id": "vco.wave",
           "try": "Switch to Square",
           "hear": "A softer, clarinet-like theme."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 6",
+          "hear": "The tune steps forward, brighter and a little less wistful."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "b1-snowflakes",
@@ -3171,10 +3381,10 @@
         {
           "title": "Swirl",
           "module": "fx",
-          "why": "A dotted-eighth echo at 100 BPM, about 450 ms; medium feedback.\n- DELAY ON/OFF on\n- Delay TIME 9.6 · 450 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: snowflakes swirling in an echo.",
+          "why": "A dotted-eighth echo at 144 BPM, about 310 ms; medium feedback.\n- DELAY ON/OFF on\n- Delay TIME 8.1 · 310 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: snowflakes swirling in an echo.",
           "set": {
             "dly.on": true,
-            "dly.time": 9.6,
+            "dly.time": 8.1,
             "dly.feedback": 5,
             "dly.level": 5
           }
@@ -3184,20 +3394,35 @@
       "tweaks": [
         {
           "id": "dly.time",
-          "try": "Drop to 6",
+          "try": "Drop to 6.5",
           "hear": "A busier, glittering swirl."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Drop to 2",
+          "hear": "The glassy ring is gone and you hear a plain square."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.25
+        }
+      }
     },
     {
       "id": "b1-vangelis-triplets",
-      "name": "Triumphant Triplets",
-      "ref": "Rolling triplet arpeggios rising under a big theme, a figure Vangelis returned to again and again",
+      "name": "Triumphant Sequence",
+      "ref": "A quick minor figure rolling round and round under a big theme, as Vangelis used in his film scores",
       "artist": "Vangelis",
       "tags": ["seq", "film", "electronic", "arpeggio", "80s"],
       "level": 2,
       "blurb": "Rising, rolling triplet arpeggios under a triumphant theme.",
-      "how": "Vangelis often ran rolling triplet figures under his big themes. A bright, plucked arpeggio in triplets with an echo.",
+      "how": "Vangelis ran quick, rolling sequences under his big film themes. A bright, plucked figure in sixteenths with an echo that weaves between its notes.",
       "phrase": {
         "bpm": 70,
         "loop": true,
@@ -3256,7 +3481,7 @@
         {
           "title": "Pluck",
           "module": "filter",
-          "why": "A saw with a middle-bright cutoff, a quick DEPTH and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 968 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, plucked triplet.",
+          "why": "A saw with a middle-bright cutoff, a quick DEPTH and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 968 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, plucked sequence.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4.5,
@@ -3269,10 +3494,10 @@
         {
           "title": "Grandeur",
           "module": "fx",
-          "why": "An echo of about 290 ms, one triplet behind at 70 BPM; moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 7.9 · 290 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4.5\n- Listen for: rolling, triumphant triplet arpeggios.",
+          "why": "A dotted-eighth echo at 110 BPM, about 410 ms, so each note returns three notes later; moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 9.2 · 410 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4.5\n- Listen for: a rolling, triumphant sequence, thicker than one line.",
           "set": {
             "dly.on": true,
-            "dly.time": 7.9,
+            "dly.time": 9.2,
             "dly.feedback": 4,
             "dly.level": 4.5
           }
@@ -3284,6 +3509,11 @@
           "id": "vco.pitch",
           "try": "Turn to +7",
           "hear": "A brighter, higher roll."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Open slowly to 7",
+          "hear": "The sequence rises like a curtain."
         }
       ]
     },
@@ -3357,8 +3587,19 @@
           "id": "vco.wave",
           "try": "Switch to Sawtooth",
           "hear": "Brighter, more like a Moog lead."
+        },
+        {
+          "id": "env.decay",
+          "try": "Raise to 4",
+          "hear": "The notes run together, and two voices are harder to follow."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.159,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "b1-minuet-g",
@@ -3428,8 +3669,19 @@
           "id": "env.decay",
           "try": "Raise to 7",
           "hear": "A ringing, harp-like minuet."
+        },
+        {
+          "id": "vco.wave",
+          "try": "Switch to the sawtooth",
+          "hear": "A brighter, more stringy harpsichord."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "b1-mad-professor",
@@ -3495,18 +3747,23 @@
           "id": "dly.feedback",
           "try": "Raise to 8",
           "hear": "The echoes start to swirl."
+        },
+        {
+          "id": "dly.level",
+          "try": "Drop to 0",
+          "hear": "A round, dry bass: the studio has gone home."
         }
       ]
     },
     {
       "id": "b1-scientist",
       "name": "Scientist Drop-Out",
-      "ref": "The riff plays, then drops out for a bar while its echo carries on alone, as Scientist mixed dub",
+      "ref": "The riff plays, then drops out for half a bar while its echo carries on alone, as Scientist mixed dub",
       "artist": "Scientist",
       "tags": ["bass", "dub", "reggae", "80s"],
       "level": 2,
       "blurb": "A bass line that drops out and leaves only its echoes behind.",
-      "how": "Scientist mixed dub by dropping instruments out so their echoes carried on alone. The riff plays, then stops for a bar while the echo plays on.",
+      "how": "Scientist mixed dub by dropping instruments out so their echoes carried on alone. The riff plays, then stops for half a bar while the echo plays on.",
       "phrase": {
         "bpm": 76,
         "loop": true,
@@ -3539,7 +3796,7 @@
         {
           "title": "Echo carries on",
           "module": "fx",
-          "why": "An eighth echo at 76 BPM, about 390 ms, with high feedback so it fills the empty bar.\n- DELAY ON/OFF on\n- Delay TIME 9 · 390 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 5.5\n- Listen for: the bass dropping out and its echoes carrying on.",
+          "why": "An eighth echo at 76 BPM, about 390 ms, with high feedback so it fills the gap.\n- DELAY ON/OFF on\n- Delay TIME 9 · 390 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 5.5\n- Listen for: the bass dropping out and its echoes carrying on.",
           "set": {
             "dly.on": true,
             "dly.time": 9,
@@ -3554,18 +3811,23 @@
           "id": "dly.feedback",
           "try": "Drop to 2",
           "hear": "The drop-outs become real silence."
+        },
+        {
+          "id": "dly.level",
+          "try": "Turn up to 8 as the bass drops out",
+          "hear": "The echoes take over the empty bars."
         }
       ]
     },
     {
       "id": "b1-dilla-bass",
       "name": "Behind-the-Beat Bass",
-      "ref": "A warm, lazy bass with notes landing just behind the grid, swaying drunk on a J Dilla beat",
+      "ref": "A warm, lazy bass sliding between long notes, made to sway under a J Dilla beat",
       "artist": "J Dilla",
       "tags": ["bass", "hip hop", "neo soul", "00s"],
       "level": 3,
       "blurb": "A warm, lazy bass that lands a fraction late, drunk on the beat.",
-      "how": "J Dilla’s beats famously sit slightly behind the grid. Some notes here start a little late (off the sixteenth grid), which gives the drunken, swaying feel.",
+      "how": "J Dilla’s beats famously sit slightly behind the grid, and the bass under them is low, warm and unhurried. Long notes slide into one another here, so the line leans where a plucked bass would step.",
       "phrase": {
         "bpm": 88,
         "loop": true,
@@ -3599,7 +3861,7 @@
         {
           "title": "Tape",
           "module": "fx",
-          "why": "Gentle saturation with a dark tone.\n- SATURATION ON/OFF on\n- Saturation DRIVE 3\n- Saturation TONE 2.5\n- Listen for: a lazy, swaying, behind-the-beat bass.",
+          "why": "Gentle saturation with a dark tone.\n- SATURATION ON/OFF on\n- Saturation DRIVE 3\n- Saturation TONE 2.5\n- Listen for: a lazy, swaying bass that slides from note to note.",
           "set": {
             "sat.on": true,
             "sat.drive": 3,
@@ -3613,6 +3875,11 @@
           "id": "sat.drive",
           "try": "Raise to 7",
           "hear": "A dirtier, sampled-from-vinyl bass."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 4.5",
+          "hear": "The bass gets a fingertip, and is less of a cushion."
         }
       ]
     },
@@ -3654,13 +3921,13 @@
         {
           "title": "Shadow",
           "module": "fx",
-          "why": "Light saturation, and a long echo at a low LEVEL.\n- SATURATION ON/OFF on\n- Saturation DRIVE 3\n- Saturation TONE 2\n- DELAY ON/OFF on\n- Delay TIME 9.8 · 480 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 3\n- Listen for: a dark pulse with a shadow of echo.",
+          "why": "Light saturation, and a dotted-eighth echo at 104 BPM, about 430 ms, at a low LEVEL.\n- SATURATION ON/OFF on\n- Saturation DRIVE 3\n- Saturation TONE 2\n- DELAY ON/OFF on\n- Delay TIME 9.4 · 430 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 3\n- Listen for: a dark pulse with a shadow of echo.",
           "set": {
             "sat.on": true,
             "sat.drive": 3,
             "sat.tone": 2,
             "dly.on": true,
-            "dly.time": 9.8,
+            "dly.time": 9.4,
             "dly.feedback": 4,
             "dly.level": 3
           }
@@ -3672,6 +3939,11 @@
           "id": "vcf.resonance",
           "try": "Raise to 7",
           "hear": "A sinister whistle in the bass."
+        },
+        {
+          "id": "dly.level",
+          "try": "Raise to 6",
+          "hear": "The bass blurs into a heavy fog."
         }
       ]
     },
@@ -3683,7 +3955,7 @@
       "tags": ["lead", "trip hop", "downtempo", "90s"],
       "level": 2,
       "blurb": "An eerie, sliding, theremin-like line from a smoky 1990s spy film.",
-      "how": "Portishead mixed trip-hop beats with eerie, sliding lead lines like a theremin in an old spy film. Slides between every note and an echo.",
+      "how": "Portishead mixed trip-hop beats with eerie, sliding lead lines like a theremin in an old spy film. SLIDE stays lit so that every note glides from the one before, and an echo adds the smoke.",
       "phrase": {
         "bpm": 76,
         "loop": true,
@@ -3703,13 +3975,14 @@
         {
           "title": "Eerie",
           "module": "filter",
-          "why": "A square into a middle cutoff, no DEPTH, a little resonance; the longest decay.\n- WAVE Square\n- CUTOFF 4 · 802 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, eerie tone with slides.",
+          "why": "A square into a middle cutoff, no DEPTH, a little resonance; the longest decay.\n- WAVE Square\n- CUTOFF 4 · 802 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- SLIDE lit\n- ACCENT (VCA) 0\n- Listen for: a soft, eerie tone with slides.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
             "vcf.resonance": 2,
             "vcf.depth": 0,
             "env.decay": 10,
+            "seq.slide": true,
             "vca.accent": 0
           }
         },
@@ -3731,8 +4004,19 @@
           "id": "vco.pitch",
           "try": "Turn to −7",
           "hear": "Lower and more ominous."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 6.5",
+          "hear": "The lead opens from a hum to a cry."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "b1-lofi-house",
@@ -3788,6 +4072,11 @@
           "id": "sat.tone",
           "try": "Raise to 8",
           "hear": "A crunchier, brighter break-up."
+        },
+        {
+          "id": "sat.drive",
+          "try": "Drop to 2",
+          "hear": "The grit clears, and it is an ordinary house bass."
         }
       ]
     },
@@ -3850,6 +4139,11 @@
           "id": "vcf.depth",
           "try": "Raise to 7",
           "hear": "More knock, like a talking drum."
+        },
+        {
+          "id": "dly.on",
+          "try": "Switch the delay off",
+          "hear": "The line loses its small answering taps."
         }
       ]
     },
@@ -3905,13 +4199,13 @@
         {
           "title": "Grit and echo",
           "module": "fx",
-          "why": "Moderate saturation and a short, low echo.\n- SATURATION ON/OFF on\n- Saturation DRIVE 5\n- Saturation TONE 5\n- DELAY ON/OFF on\n- Delay TIME 5 · 140 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3\n- Listen for: a loose, home-made acid jam.",
+          "why": "Moderate saturation and a short, low echo.\n- SATURATION ON/OFF on\n- Saturation DRIVE 5\n- Saturation TONE 5\n- DELAY ON/OFF on\n- Delay TIME 4.4 · 120 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3\n- Listen for: a loose, home-made acid jam.",
           "set": {
             "sat.on": true,
             "sat.drive": 5,
             "sat.tone": 5,
             "dly.on": true,
-            "dly.time": 5,
+            "dly.time": 4.4,
             "dly.feedback": 2.5,
             "dly.level": 3
           }
@@ -3923,6 +4217,11 @@
           "id": "vco.pitch",
           "try": "Turn to +3",
           "hear": "In a different key, still in tune with itself."
+        },
+        {
+          "id": "sat.drive",
+          "try": "Push it to 8",
+          "hear": "The kitchen-table acid turns to a scream."
         }
       ]
     },
@@ -3987,8 +4286,13 @@
       "tweaks": [
         {
           "id": "dly.time",
-          "try": "Raise to 8.8",
+          "try": "Raise to 9.1",
           "hear": "A dotted echo, more of a gallop."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Open to 6 over eight bars",
+          "hear": "The bass goes from the tunnel to the open road."
         }
       ]
     },
@@ -4044,6 +4348,11 @@
           "id": "env.decay",
           "try": "Raise to 3",
           "hear": "Fuller, more like dub chords."
+        },
+        {
+          "id": "dly.feedback",
+          "try": "Drop to 3",
+          "hear": "The click stands nearly alone, with two or three echoes."
         }
       ]
     },
@@ -4107,6 +4416,11 @@
           "id": "vcf.resonance",
           "try": "Raise to 7.5",
           "hear": "A wetter, acid-tinged roll."
+        },
+        {
+          "id": "vcf.depth",
+          "try": "Drop to 2",
+          "hear": "The knock leaves the notes, and only the roll is left."
         }
       ]
     },
@@ -4169,6 +4483,11 @@
           "id": "vcf.resonance",
           "try": "Raise to 8",
           "hear": "A zappier, more laser-like bass."
+        },
+        {
+          "id": "dly.level",
+          "try": "Drop to 0",
+          "hear": "The bounce was half echo."
         }
       ]
     },
@@ -4227,6 +4546,11 @@
           "id": "vcf.resonance",
           "try": "Raise to 8",
           "hear": "A glassier pulse."
+        },
+        {
+          "id": "vco.wave",
+          "try": "Switch to the sawtooth",
+          "hear": "A rougher pulse with more edge for the echoes to blur."
         }
       ]
     },
@@ -4287,13 +4611,18 @@
           "id": "dly.feedback",
           "try": "Raise to 8",
           "hear": "A swirling, endless drift."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 3.5",
+          "hear": "The bass surfaces, and the drift is less deep."
         }
       ]
     },
     {
       "id": "b1-global-comm",
       "name": "Ambient Pulse Bloom",
-      "ref": "Resonant pulses that swell and fade in long echoes, blooming slowly like Global Communication’s “76:14”",
+      "ref": "Resonant pulses that fade slowly through long echoes, blooming slowly like Global Communication’s “76:14”",
       "artist": "Global Communication",
       "tags": ["seq", "ambient", "ambient techno", "90s"],
       "level": 2,
@@ -4330,10 +4659,10 @@
         {
           "title": "Bloom",
           "module": "fx",
-          "why": "A long echo, about 470 ms, with medium-high feedback.\n- DELAY ON/OFF on\n- Delay TIME 9.8 · 480 ms\n- Delay FEEDBACK 6\n- Delay LEVEL 5\n- Listen for: a blooming, slowly swelling pulse.",
+          "why": "An eighth-note echo at 76 BPM, about 400 ms, with medium-high feedback.\n- DELAY ON/OFF on\n- Delay TIME 9.1 · 400 ms\n- Delay FEEDBACK 6\n- Delay LEVEL 5\n- Listen for: each pulse opening into a slow trail of echoes.",
           "set": {
             "dly.on": true,
-            "dly.time": 9.8,
+            "dly.time": 9.1,
             "dly.feedback": 6,
             "dly.level": 5
           }
@@ -4345,6 +4674,11 @@
           "id": "vcf.resonance",
           "try": "Raise to 9",
           "hear": "A singing, ringing bloom."
+        },
+        {
+          "id": "env.decay",
+          "try": "Drop to 1.5",
+          "hear": "The blooms close up into drops."
         }
       ]
     },
@@ -4459,6 +4793,11 @@
           "id": "vco.wave",
           "try": "Switch to Sawtooth",
           "hear": "Brighter and more trance-like."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Open slowly to 6.5",
+          "hear": "The arpeggio goes from a murmur to a shimmer."
         }
       ]
     },
@@ -4526,13 +4865,13 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Moderate saturation and a short, low echo.\n- SATURATION ON/OFF on\n- Saturation DRIVE 4.5\n- Saturation TONE 5\n- DELAY ON/OFF on\n- Delay TIME 4.4 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a relentless, building line.",
+          "why": "Moderate saturation and a short, low echo.\n- SATURATION ON/OFF on\n- Saturation DRIVE 4.5\n- Saturation TONE 5\n- DELAY ON/OFF on\n- Delay TIME 4 · 110 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a relentless, building line.",
           "set": {
             "sat.on": true,
             "sat.drive": 4.5,
             "sat.tone": 5,
             "dly.on": true,
-            "dly.time": 4.4,
+            "dly.time": 4,
             "dly.feedback": 2,
             "dly.level": 3
           }
@@ -4544,6 +4883,11 @@
           "id": "vcf.cutoff",
           "try": "Raise to 5",
           "hear": "Brighter, nearer the peak of the build."
+        },
+        {
+          "id": "sat.drive",
+          "try": "Raise to 8",
+          "hear": "The bass snarls, and its echoes snarl with it."
         }
       ]
     },
@@ -4607,6 +4951,11 @@
           "id": "dly.level",
           "try": "Raise to 7",
           "hear": "More dub, less house."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 3",
+          "hear": "The bass has more bite and less weight."
         }
       ]
     },
@@ -4654,10 +5003,10 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A long echo with moderate feedback at a low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 9.4 · 430 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 3\n- Listen for: a hypnotic pulse in a dreamscape.",
+          "why": "A dotted-eighth echo at 120 BPM, about 370 ms, with moderate feedback at a low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 8.8 · 370 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 3\n- Listen for: a hypnotic pulse in a dreamscape.",
           "set": {
             "dly.on": true,
-            "dly.time": 9.4,
+            "dly.time": 8.8,
             "dly.feedback": 4.5,
             "dly.level": 3
           }
@@ -4669,6 +5018,11 @@
           "id": "vcf.resonance",
           "try": "Raise to 7",
           "hear": "A singing resonance on each pulse."
+        },
+        {
+          "id": "dly.level",
+          "try": "Raise to 6",
+          "hear": "The echoes blur the line into a landscape."
         }
       ]
     },
@@ -4738,6 +5092,11 @@
           "id": "vco.pitch",
           "try": "Turn to −5",
           "hear": "A lower, more wistful melody."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Drop to 2",
+          "hear": "The tune loses its glass and turns to plain beeps."
         }
       ]
     },
@@ -4804,6 +5163,11 @@
           "id": "vcf.resonance",
           "try": "Raise to 9.5",
           "hear": "Glassier, colder."
+        },
+        {
+          "id": "env.decay",
+          "try": "Raise to 4",
+          "hear": "The cold ticks soften into notes."
         }
       ]
     },
@@ -4885,6 +5249,11 @@
           "id": "vco.wave",
           "try": "Switch to Square",
           "hear": "A rounder, more fingered tone."
+        },
+        {
+          "id": "sat.drive",
+          "try": "Raise to 7",
+          "hear": "The amp starts to give out under the runs."
         }
       ]
     },
@@ -4954,6 +5323,11 @@
           "id": "env.decay",
           "try": "Raise to 6",
           "hear": "More like a harp."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 6.5",
+          "hear": "The pluck gains a wire edge."
         }
       ]
     },
@@ -5001,13 +5375,13 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Gentle saturation for tape warmth, and a dotted-eighth echo at 100 BPM.\n- SATURATION ON/OFF on\n- Saturation DRIVE 2.5\n- Saturation TONE 3\n- DELAY ON/OFF on\n- Delay TIME 9.6 · 450 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 4\n- Listen for: a warm, sunlit melody.",
+          "why": "Gentle saturation for tape warmth, and a dotted-eighth echo at 176 BPM, about 255 ms.\n- SATURATION ON/OFF on\n- Saturation DRIVE 2.5\n- Saturation TONE 3\n- DELAY ON/OFF on\n- Delay TIME 7.3 · 250 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 4\n- Listen for: a warm, sunlit melody.",
           "set": {
             "sat.on": true,
             "sat.drive": 2.5,
             "sat.tone": 3,
             "dly.on": true,
-            "dly.time": 9.6,
+            "dly.time": 7.3,
             "dly.feedback": 3.5,
             "dly.level": 4
           }
@@ -5019,6 +5393,11 @@
           "id": "vco.pitch",
           "try": "Turn to −2",
           "hear": "A slightly lower, hazier key."
+        },
+        {
+          "id": "dly.on",
+          "try": "Switch the delay off",
+          "hear": "The lead stands alone, and you hear each note fade."
         }
       ]
     },
@@ -5088,6 +5467,11 @@
           "id": "vcf.cutoff",
           "try": "Raise to 4.5",
           "hear": "Brighter, nearer the top of the build."
+        },
+        {
+          "id": "sat.drive",
+          "try": "Drop to 2",
+          "hear": "The weight goes: the saturation was most of the bass."
         }
       ]
     },
@@ -5162,6 +5546,11 @@
           "id": "vco.wave",
           "try": "Switch to Square",
           "hear": "More like a kalimba."
+        },
+        {
+          "id": "dly.on",
+          "try": "Switch the delay off",
+          "hear": "The pluck stops tumbling and plays only what is written."
         }
       ]
     },
@@ -5247,6 +5636,11 @@
           "id": "sat.drive",
           "try": "Raise to 9",
           "hear": "A heavier, fuzzier psychedelia."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride it between 2 and 5",
+          "hear": "The pulse goes under water and comes up again."
         }
       ]
     },
@@ -5288,13 +5682,13 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Warm saturation with a dark tone, and a long, low echo.\n- SATURATION ON/OFF on\n- Saturation DRIVE 5\n- Saturation TONE 2\n- DELAY ON/OFF on\n- Delay TIME 9.2 · 410 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 2.5\n- Listen for: a dark, warm, rainy sub.",
+          "why": "Warm saturation with a dark tone, and a low echo a beat behind, about 430 ms at 138 BPM.\n- SATURATION ON/OFF on\n- Saturation DRIVE 5\n- Saturation TONE 2\n- DELAY ON/OFF on\n- Delay TIME 9.4 · 430 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 2.5\n- Listen for: a dark, warm, rainy sub.",
           "set": {
             "sat.on": true,
             "sat.drive": 5,
             "sat.tone": 2,
             "dly.on": true,
-            "dly.time": 9.2,
+            "dly.time": 9.4,
             "dly.feedback": 4,
             "dly.level": 2.5
           }
@@ -5306,6 +5700,11 @@
           "id": "vcf.cutoff",
           "try": "Raise to 4",
           "hear": "More growl, like a reese."
+        },
+        {
+          "id": "sat.drive",
+          "try": "Raise to 8",
+          "hear": "The sub growls, and small speakers can hear it."
         }
       ]
     },
@@ -5372,6 +5771,11 @@
           "id": "vcf.cutoff",
           "try": "Raise to 5",
           "hear": "A harder, more piano-like hammer."
+        },
+        {
+          "id": "env.decay",
+          "try": "Raise to 6",
+          "hear": "The felt notes run into one another, like a piano with its pedal down."
         }
       ]
     },
@@ -5434,6 +5838,11 @@
           "id": "vco.wave",
           "try": "Switch to Sawtooth",
           "hear": "Brighter, more like a Moog bass."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 4.5",
+          "hear": "The bass turns from round to plucky."
         }
       ]
     },
@@ -5481,10 +5890,10 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A sixteenth echo of about 120 ms; light feedback.\n- DELAY ON/OFF on\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3.5\n- Listen for: a rolling, hypnotic progressive bass.",
+          "why": "A sixteenth echo of about 120 ms; light feedback.\n- DELAY ON/OFF on\n- Delay TIME 4.3 · 120 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3.5\n- Listen for: a rolling, hypnotic progressive bass.",
           "set": {
             "dly.on": true,
-            "dly.time": 4.5,
+            "dly.time": 4.3,
             "dly.feedback": 2.5,
             "dly.level": 3.5
           }
@@ -5496,6 +5905,11 @@
           "id": "vcf.resonance",
           "try": "Raise to 7",
           "hear": "A more acidic roll."
+        },
+        {
+          "id": "dly.on",
+          "try": "Switch the delay off",
+          "hear": "The roll turns into a plain offbeat bass."
         }
       ]
     },
@@ -5559,6 +5973,11 @@
           "id": "vcf.depth",
           "try": "Drop to 2",
           "hear": "Rounder, more deep-house."
+        },
+        {
+          "id": "sat.drive",
+          "try": "Raise to 7",
+          "hear": "The bounce gets dirtier and pushes harder."
         }
       ]
     },
@@ -5673,6 +6092,11 @@
           "id": "vcf.cutoff",
           "try": "Raise to 5",
           "hear": "Brighter, for the peak of the track."
+        },
+        {
+          "id": "dly.feedback",
+          "try": "Drop to 2",
+          "hear": "The sequence dries out, and each note stands apart."
         }
       ]
     },
@@ -5743,6 +6167,11 @@
           "id": "env.decay",
           "try": "Raise to 3",
           "hear": "The chops blur back into a held note."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 7",
+          "hear": "The chops go from soft to slicing."
         }
       ]
     },
@@ -5817,6 +6246,11 @@
           "id": "sat.tone",
           "try": "Drop to 2",
           "hear": "Darker and more muffled, like the next room."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Drop to 4",
+          "hear": "Dirt without squelch: a rough bass with no voice."
         }
       ]
     },
@@ -5886,6 +6320,11 @@
           "id": "vco.pitch",
           "try": "Turn to +2",
           "hear": "A brighter, more hopeful key."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Open to 6.5 over eight bars",
+          "hear": "The line lifts out of the drums."
         }
       ]
     },
@@ -5953,10 +6392,10 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo of about 110 ms, light feedback, at a low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 4 · 110 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3\n- Listen for: a soft, hypnotic piano-like pulse.",
+          "why": "A sixteenth echo at 100 BPM, about 150 ms, with light feedback at a low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 5.2 · 150 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3\n- Listen for: a soft, hypnotic piano-like pulse.",
           "set": {
             "dly.on": true,
-            "dly.time": 4,
+            "dly.time": 5.2,
             "dly.feedback": 2.5,
             "dly.level": 3
           }
@@ -5968,6 +6407,11 @@
           "id": "env.decay",
           "try": "Raise to 6",
           "hear": "Like the sustain pedal held down."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 5",
+          "hear": "The felt comes off the hammers."
         }
       ]
     },
@@ -6038,6 +6482,11 @@
           "id": "vcf.cutoff",
           "try": "Turn slowly up to 6",
           "hear": "The sequence unfolds and opens."
+        },
+        {
+          "id": "dly.feedback",
+          "try": "Raise to 7",
+          "hear": "The sequence thickens into a haze."
         }
       ]
     },
@@ -6093,6 +6542,11 @@
           "id": "sat.drive",
           "try": "Raise to 10",
           "hear": "A distorted, trap-metal 808."
+        },
+        {
+          "id": "env.decay",
+          "try": "Drop to 4",
+          "hear": "The boom shortens to a thud."
         }
       ]
     },
@@ -6138,10 +6592,10 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A long echo with moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 9.6 · 450 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 4.5\n- Listen for: a slow acid line floating in echo.",
+          "why": "An eighth-note echo at 84 BPM, about 360 ms, with moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 8.7 · 360 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 4.5\n- Listen for: a slow acid line floating in echo.",
           "set": {
             "dly.on": true,
-            "dly.time": 9.6,
+            "dly.time": 8.7,
             "dly.feedback": 5,
             "dly.level": 4.5
           }
@@ -6153,6 +6607,11 @@
           "id": "vcf.resonance",
           "try": "Raise to 9.5",
           "hear": "A singing, whistling drift."
+        },
+        {
+          "id": "vcf.depth",
+          "try": "Drop to 1",
+          "hear": "The squelch melts away and leaves a slow, nasal hum."
         }
       ]
     },
@@ -6209,6 +6668,11 @@
           "id": "vcf.cutoff",
           "try": "Turn slowly up to 5",
           "hear": "The stab opens out, the dub-techno move."
+        },
+        {
+          "id": "env.decay",
+          "try": "Raise to 4",
+          "hear": "The stabs lengthen and lean on their own echoes."
         }
       ]
     },
@@ -6291,6 +6755,11 @@
           "id": "vco.wave",
           "try": "Switch to Square",
           "hear": "Softer, more like a synth than a guitar."
+        },
+        {
+          "id": "dly.on",
+          "try": "Switch the delay off",
+          "hear": "The road is still straight, but half the traffic has gone."
         }
       ]
     },
@@ -6349,8 +6818,19 @@
           "id": "vco.pitch",
           "try": "Turn to −7",
           "hear": "A bigger, deeper bell."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Drop to 3",
+          "hear": "The bell loses its ring, and you hear a square wave behind it."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "b1-celesta",
@@ -6402,10 +6882,10 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo, about 160 ms, light feedback.\n- DELAY ON/OFF on\n- Delay TIME 5.5 · 160 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3.5\n- Listen for: a delicate, twinkling celesta.",
+          "why": "A sixteenth echo at 60 BPM, about 250 ms, with light feedback.\n- DELAY ON/OFF on\n- Delay TIME 7.3 · 250 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3.5\n- Listen for: a delicate, twinkling celesta.",
           "set": {
             "dly.on": true,
-            "dly.time": 5.5,
+            "dly.time": 7.3,
             "dly.feedback": 2.5,
             "dly.level": 3.5
           }
@@ -6417,8 +6897,19 @@
           "id": "env.decay",
           "try": "Raise to 6",
           "hear": "Ringing, more like a glockenspiel."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Drop to 1",
+          "hear": "The little hammers stop ringing."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "b1-flamenco",
@@ -6501,8 +6992,19 @@
           "id": "vco.pitch",
           "try": "Turn to −5",
           "hear": "A lower, darker cadence."
+        },
+        {
+          "id": "env.decay",
+          "try": "Raise to 4",
+          "hear": "The dry snap softens into a ringing string."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.205,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "b1-saz",
@@ -6564,8 +7066,19 @@
           "id": "dly.on",
           "try": "Switch on",
           "hear": "A ringing, echoing saz."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Drop to 2",
+          "hear": "The nasal twang flattens out."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "b1-balalaika",
@@ -6667,8 +7180,23 @@
           "id": "vco.pitch",
           "try": "Turn to −7",
           "hear": "A lower, bass-balalaika tremolo."
+        },
+        {
+          "id": "env.decay",
+          "try": "Raise to 2.5",
+          "hear": "The strum slows down: each note rings into the next."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.586,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "b1-bouzouki",
@@ -6754,8 +7282,23 @@
           "id": "dly.on",
           "try": "Switch on",
           "hear": "A bouzouki in a taverna’s echo."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Drop to 1",
+          "hear": "The metal goes out of the strings."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.537,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.159,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "b1-mandolin",
@@ -6900,8 +7443,23 @@
           "id": "vco.wave",
           "try": "Switch to Square",
           "hear": "A softer, more lute-like tone."
+        },
+        {
+          "id": "dly.on",
+          "try": "Switch the delay off",
+          "hear": "The pairs of strings become single ones."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.562,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.159,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "b1-handpan",
@@ -6950,10 +7508,10 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A long echo with gentle feedback.\n- DELAY ON/OFF on\n- Delay TIME 9.6 · 450 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4\n- Listen for: calm, ringing handpan tones.",
+          "why": "An eighth-note echo at 84 BPM, about 360 ms, with gentle feedback.\n- DELAY ON/OFF on\n- Delay TIME 8.7 · 360 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4\n- Listen for: calm, ringing handpan tones.",
           "set": {
             "dly.on": true,
-            "dly.time": 9.6,
+            "dly.time": 8.7,
             "dly.feedback": 4,
             "dly.level": 4
           }
@@ -6965,8 +7523,19 @@
           "id": "vcf.resonance",
           "try": "Raise to 9",
           "hear": "A brighter, metallic ring."
+        },
+        {
+          "id": "env.decay",
+          "try": "Drop to 2",
+          "hear": "The hand damps the steel."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "b1-yangqin",
@@ -7041,8 +7610,19 @@
           "id": "env.decay",
           "try": "Raise to 5",
           "hear": "Ringing, undamped strings."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Drop to 1",
+          "hear": "The struck wire turns into a plain blip."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "b1-cimbalom",
@@ -7110,8 +7690,19 @@
           "id": "vco.wave",
           "try": "Switch to Sawtooth",
           "hear": "A brighter, more piano-like run."
+        },
+        {
+          "id": "env.decay",
+          "try": "Raise to 4",
+          "hear": "The dampers come off, and the run blurs."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.25,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "b1-santoor",
@@ -7190,8 +7781,23 @@
           "id": "dly.time",
           "try": "Raise to 9",
           "hear": "A slower, dreamier shimmer."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Drop to 1",
+          "hear": "The hammers lose their silver."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.2
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "b1-kora",
@@ -7261,8 +7867,24 @@
           "id": "dly.on",
           "try": "Switch on",
           "hear": "A cascading wash of strings."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 6.5",
+          "hear": "Fingernails in place of fingertips."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.2,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "b1-glass-armonica",
@@ -7318,8 +7940,23 @@
           "id": "vcf.resonance",
           "try": "Raise to 6",
           "hear": "A brighter, ringing glass."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 7",
+          "hear": "The glass turns to a reedy organ."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "b1-ondes",
@@ -7329,17 +7966,17 @@
       "tags": ["lead", "classical", "modern"],
       "level": 2,
       "blurb": "A swooping, singing, otherworldly tone gliding between notes.",
-      "how": "The ondes Martenot is an early electronic instrument with a singing, gliding tone; Messiaen wrote for it in his Turangalîla Symphony. Slides between every note and a soft resonance.",
+      "how": "The ondes Martenot is an early electronic instrument with a singing, gliding tone; Messiaen wrote for it in his Turangalîla Symphony. SLIDE stays lit so that every note glides from the one before, with a soft resonance.",
       "phrase": {
         "bpm": 60,
         "loop": true,
         "steps": [
-          [0, 60, 1.03, 0.8],
-          [1, 64, 1.03, 0.8],
-          [2, 67, 1.03, 0.8],
-          [3, 71, 1.03, 0.8],
-          [4, 69, 1.03, 0.8],
-          [5, 66, 1.03, 0.8],
+          [0, 60, 0.95, 0.8],
+          [1, 64, 0.95, 0.8],
+          [2, 67, 0.95, 0.8],
+          [3, 71, 0.95, 0.8],
+          [4, 69, 0.95, 0.8],
+          [5, 66, 0.95, 0.8],
           [6, 67, 1.995, 0.8]
         ]
       },
@@ -7347,13 +7984,14 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a glow of resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 665 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, singing tone that glides.",
+          "why": "A saw with a middle cutoff, a glow of resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 665 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- SLIDE lit\n- ACCENT (VCA) 0\n- Listen for: a soft, singing tone that glides.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3.5,
             "vcf.resonance": 4,
             "vcf.depth": 0,
             "env.decay": 10,
+            "seq.slide": true,
             "vca.accent": 0
           }
         },
@@ -7375,8 +8013,19 @@
           "id": "vco.wave",
           "try": "Switch to Square",
           "hear": "A purer, more vocal tone."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 6",
+          "hear": "The voice opens from an “oo” towards an “ah”."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "b1-vibraphone",
@@ -7451,8 +8100,19 @@
           "id": "dly.time",
           "try": "Raise to 6",
           "hear": "A slower shimmer."
+        },
+        {
+          "id": "env.decay",
+          "try": "Drop to 2",
+          "hear": "The pedal comes up, and the bars stop ringing."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "b1-steel-guitar",
@@ -7462,7 +8122,7 @@
       "tags": ["lead", "hawaiian", "steel guitar", "30s"],
       "level": 2,
       "blurb": "A sweet, sliding, singing steel-guitar melody under palm trees.",
-      "how": "The Hawaiian steel guitar slides a steel bar along the strings, so every note glides. Slides into most notes and a soft echo.",
+      "how": "The Hawaiian steel guitar slides a steel bar along the strings, so every note glides. Slides into the long notes and a soft echo.",
       "phrase": {
         "bpm": 80,
         "loop": true,
@@ -7513,8 +8173,19 @@
           "id": "vco.pitch",
           "try": "Turn to +7",
           "hear": "Higher and sweeter."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Raise to 7",
+          "hear": "The slide gains a singing, vocal edge."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "b1-musette",
@@ -7584,8 +8255,23 @@
           "id": "dly.on",
           "try": "Switch off",
           "hear": "A single, plainer reed."
+        },
+        {
+          "id": "vco.wave",
+          "try": "Switch to the sawtooth",
+          "hear": "A fuller, brighter reed."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.677,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "b1-sonar",
@@ -7637,8 +8323,19 @@
           "id": "vco.pitch",
           "try": "Turn to −7",
           "hear": "A deeper, more distant ping."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Drop to 3",
+          "hear": "The ping turns into a dull knock."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "b1-space-station",
@@ -7698,6 +8395,11 @@
           "id": "dly.time",
           "try": "Raise to 9",
           "hear": "A larger, more echoing bridge."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Raise to 8",
+          "hear": "The computer’s bleeps get a chirp at the front."
         }
       ]
     },
@@ -7746,8 +8448,19 @@
           "id": "vco.pitch",
           "try": "Turn to −7",
           "hear": "A heavier ball."
+        },
+        {
+          "id": "vcf.depth",
+          "try": "Drop to 3",
+          "hear": "The bat hits a softer ball."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "b1-raygun",
@@ -7802,6 +8515,11 @@
           "id": "env.decay",
           "try": "Raise to 4",
           "hear": "Slower, whistling shots."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Drop to 3",
+          "hear": "The zap loses its pitch and becomes a cough."
         }
       ]
     },
@@ -7851,8 +8569,19 @@
           "id": "vco.pitch",
           "try": "Turn to −7",
           "hear": "An even bigger bell."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Drop to 3",
+          "hear": "The hum of the bell goes, and it is only a low square wave."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.955,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "b1-singing-bowl",
@@ -7904,8 +8633,19 @@
           "id": "dly.time",
           "try": "Raise to 10",
           "hear": "A bowl in a great hall."
+        },
+        {
+          "id": "dly.feedback",
+          "try": "Drop to 1",
+          "hear": "The metal shimmer round the note fades."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "b1-whale-song",
@@ -7962,8 +8702,19 @@
           "id": "vco.wave",
           "try": "Switch to Square",
           "hear": "A hollower, more distant song."
+        },
+        {
+          "id": "dly.feedback",
+          "try": "Drop to 2",
+          "hear": "The ocean shrinks to a pool."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 1,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "b1-wind-chimes",
@@ -8022,8 +8773,19 @@
           "id": "vco.pitch",
           "try": "Turn to −7",
           "hear": "Bigger, deeper chimes."
+        },
+        {
+          "id": "env.decay",
+          "try": "Raise to 7",
+          "hear": "The chimes ring into each other."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "b1-clock",
@@ -8069,8 +8831,19 @@
           "id": "dly.on",
           "try": "Switch on",
           "hear": "A clock in a big, empty hallway."
+        },
+        {
+          "id": "vcf.depth",
+          "try": "Drop to 3",
+          "hear": "The tick loses its click."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "b1-typewriter",
@@ -8121,6 +8894,11 @@
           "id": "vcf.resonance",
           "try": "Raise to 9",
           "hear": "A pingier, metallic typewriter."
+        },
+        {
+          "id": "vcf.depth",
+          "try": "Drop to 4",
+          "hear": "The keys land on felt."
         }
       ]
     },
@@ -8193,8 +8971,23 @@
           "id": "sat.drive",
           "try": "Raise to 8",
           "hear": "A raucous, buzzing gurdy."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 7",
+          "hear": "The wheel bites harder on the string."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "b1-celtic-harp",
@@ -8263,8 +9056,19 @@
           "id": "env.decay",
           "try": "Raise to 8",
           "hear": "Undamped strings ringing together."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 7",
+          "hear": "Wire strings in place of gut."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "b1-omd",
@@ -8345,6 +9149,11 @@
           "id": "vco.wave",
           "try": "Switch to Sawtooth",
           "hear": "Brassier, more anthemic."
+        },
+        {
+          "id": "dly.on",
+          "try": "Switch the delay off",
+          "hear": "The line thins to single notes."
         }
       ]
     },
@@ -8426,6 +9235,11 @@
           "id": "vco.wave",
           "try": "Switch to Square",
           "hear": "A hollower, earlier Depeche sound."
+        },
+        {
+          "id": "sat.drive",
+          "try": "Drop to 1",
+          "hear": "The metal goes, and a plain bass is left."
         }
       ]
     },
@@ -8497,6 +9311,11 @@
           "id": "dly.on",
           "try": "Switch on",
           "hear": "An echoing, spacier pump."
+        },
+        {
+          "id": "vcf.depth",
+          "try": "Drop to 1",
+          "hear": "The attack goes out of the notes, and the line stops driving."
         }
       ]
     },
@@ -8554,6 +9373,11 @@
           "id": "vcf.depth",
           "try": "Raise to 7",
           "hear": "A rubberier, more Hi-NRG bass."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 5.5",
+          "hear": "The bass moves to the front of the mix."
         }
       ]
     },
@@ -8621,10 +9445,10 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo at a low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a hypnotic sequenced riff.",
+          "why": "A short echo at a low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 4.3 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a hypnotic sequenced riff.",
           "set": {
             "dly.on": true,
-            "dly.time": 4.5,
+            "dly.time": 4.3,
             "dly.feedback": 2,
             "dly.level": 3
           }
@@ -8636,6 +9460,11 @@
           "id": "vcf.resonance",
           "try": "Raise to 8",
           "hear": "A glassier, more acid riff."
+        },
+        {
+          "id": "dly.on",
+          "try": "Switch the delay off",
+          "hear": "The riff walks where it used to run."
         }
       ]
     },
@@ -8685,13 +9514,13 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Saturation with a middle tone, and a short echo.\n- SATURATION ON/OFF on\n- Saturation DRIVE 6\n- Saturation TONE 5\n- DELAY ON/OFF on\n- Delay TIME 5 · 140 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a cold, heavy machine riff.",
+          "why": "Saturation with a middle tone, and a short echo.\n- SATURATION ON/OFF on\n- Saturation DRIVE 6\n- Saturation TONE 5\n- DELAY ON/OFF on\n- Delay TIME 4.4 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a cold, heavy machine riff.",
           "set": {
             "sat.on": true,
             "sat.drive": 6,
             "sat.tone": 5,
             "dly.on": true,
-            "dly.time": 5,
+            "dly.time": 4.4,
             "dly.feedback": 2,
             "dly.level": 3
           }
@@ -8703,6 +9532,11 @@
           "id": "sat.drive",
           "try": "Raise to 10",
           "hear": "An even heavier, guitar-like riff."
+        },
+        {
+          "id": "sat.tone",
+          "try": "Drop to 1",
+          "hear": "The machine is heard through a wall."
         }
       ]
     },
@@ -8758,6 +9592,11 @@
           "id": "vco.wave",
           "try": "Switch to Sawtooth",
           "hear": "Buzzier, more like a Pro-One."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Drop to 1.5",
+          "hear": "The riff sinks into a dark hum."
         }
       ]
     },
@@ -8809,10 +9648,10 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo, about 140 ms.\n- DELAY ON/OFF on\n- Delay TIME 5 · 140 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a relaxed, rolling drive.",
+          "why": "A sixteenth echo at 120 BPM, about 125 ms.\n- DELAY ON/OFF on\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a relaxed, rolling drive.",
           "set": {
             "dly.on": true,
-            "dly.time": 5,
+            "dly.time": 4.5,
             "dly.feedback": 2,
             "dly.level": 3
           }
@@ -8824,6 +9663,11 @@
           "id": "vco.pitch",
           "try": "Turn to +2",
           "hear": "A brighter key."
+        },
+        {
+          "id": "vco.wave",
+          "try": "Switch to the sawtooth",
+          "hear": "A rougher engine."
         }
       ]
     },
@@ -8871,6 +9715,11 @@
           "id": "vcf.resonance",
           "try": "Raise to 6",
           "hear": "A slightly squelchier pump."
+        },
+        {
+          "id": "env.decay",
+          "try": "Raise to 5",
+          "hear": "The offbeats swell and lean on the kick."
         }
       ]
     },
@@ -8952,6 +9801,11 @@
           "id": "env.decay",
           "try": "Drop to 0",
           "hear": "Even tighter and faster."
+        },
+        {
+          "id": "sat.drive",
+          "try": "Raise to 7",
+          "hear": "The octaves grind."
         }
       ]
     },
@@ -9010,10 +9864,10 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo at a low LEVEL, like a chiptune’s fake echo channel.\n- DELAY ON/OFF on\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 1\n- Delay LEVEL 3\n- Listen for: a cheerful pocket-console melody.",
+          "why": "A short echo at a low LEVEL, like a chiptune’s fake echo channel.\n- DELAY ON/OFF on\n- Delay TIME 4 · 110 ms\n- Delay FEEDBACK 1\n- Delay LEVEL 3\n- Listen for: a cheerful pocket-console melody.",
           "set": {
             "dly.on": true,
-            "dly.time": 4.5,
+            "dly.time": 4,
             "dly.feedback": 1,
             "dly.level": 3
           }
@@ -9025,6 +9879,11 @@
           "id": "vcf.cutoff",
           "try": "Drop to 5",
           "hear": "Softer, like a speaker inside the console."
+        },
+        {
+          "id": "dly.on",
+          "try": "Switch the delay off",
+          "hear": "The tune is drier and plainer, as it would be from one small speaker."
         }
       ]
     },
@@ -9080,8 +9939,20 @@
           "id": "vco.pitch",
           "try": "Turn to −5",
           "hear": "A darker, dungeon version."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Drop to 3",
+          "hear": "The hero is playing in the next room."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.312,
+          "feedback": 0.25,
+          "mix": 0.15
+        }
+      }
     },
     {
       "id": "b1-wah-echo",
@@ -9157,6 +10028,11 @@
           "id": "vcf.resonance",
           "try": "Drop to 3",
           "hear": "Less wah, more muted chicken-pickin’."
+        },
+        {
+          "id": "vcf.depth",
+          "try": "Drop to 2",
+          "hear": "The pedal stops moving, and the scratch is only a scratch."
         }
       ]
     },
@@ -9208,6 +10084,11 @@
           "id": "vco.wave",
           "try": "Switch to Sawtooth",
           "hear": "A brighter, more synthy bass."
+        },
+        {
+          "id": "env.decay",
+          "try": "Drop to 0.5",
+          "hear": "The bass becomes a drum."
         }
       ]
     },
@@ -9279,8 +10160,28 @@
           "id": "dly.on",
           "try": "Switch on",
           "hear": "A dance-hall echo."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Drop to 2.5",
+          "hear": "A duller guitar with old strings."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.508,
+          "depth": 0.25
+        },
+        "delay": {
+          "time": 0.211,
+          "feedback": 0.22,
+          "mix": 0.13
+        },
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.13
+        }
+      }
     },
     {
       "id": "b1-soukous",
@@ -9361,6 +10262,11 @@
           "id": "vco.pitch",
           "try": "Turn to −5",
           "hear": "A lower, rhythm-guitar version."
+        },
+        {
+          "id": "dly.on",
+          "try": "Switch the delay off",
+          "hear": "One guitar where there seemed to be two."
         }
       ]
     },
@@ -9416,6 +10322,11 @@
           "id": "vcf.cutoff",
           "try": "Raise to 4",
           "hear": "More like a bass guitar than a surdo."
+        },
+        {
+          "id": "env.decay",
+          "try": "Raise to 5",
+          "hear": "The drum skin loosens and the notes boom."
         }
       ]
     },
@@ -9482,8 +10393,19 @@
           "id": "env.decay",
           "try": "Raise to 4",
           "hear": "Legato, more like a slow milonga."
+        },
+        {
+          "id": "sat.drive",
+          "try": "Raise to 8",
+          "hear": "The stamps get heavier and rougher."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "b1-second-line",
@@ -9547,8 +10469,19 @@
           "id": "sat.drive",
           "try": "Raise to 8",
           "hear": "A louder, rougher blat."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 6",
+          "hear": "The horn is blown harder."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.15
+        }
+      }
     },
     {
       "id": "b1-continuo",
@@ -9617,8 +10550,19 @@
           "id": "vco.wave",
           "try": "Switch to Sawtooth",
           "hear": "More like a bowed cello."
+        },
+        {
+          "id": "env.decay",
+          "try": "Raise to 5",
+          "hear": "The keys are held down longer, and the line turns smooth."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.295,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "b1-stride",
@@ -9672,8 +10616,19 @@
           "id": "dly.on",
           "try": "Switch on",
           "hear": "An old recording in a big room."
+        },
+        {
+          "id": "env.decay",
+          "try": "Raise to 4",
+          "hear": "The left hand uses the pedal."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.15
+        }
+      }
     },
     {
       "id": "b1-acid-jazz",
@@ -9731,6 +10686,11 @@
           "id": "vco.wave",
           "try": "Switch to Sawtooth",
           "hear": "A brighter, synth-funk version."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Raise to 7",
+          "hear": "More acid, less jazz."
         }
       ]
     },
@@ -9782,10 +10742,10 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A sixteenth echo at 120 BPM, about 125 ms; no feedback.\n- DELAY ON/OFF on\n- Delay TIME 4.7 · 130 ms\n- Delay FEEDBACK 0\n- Delay LEVEL 4.5\n- Listen for: a doubled, bouncing disco bass.",
+          "why": "A sixteenth echo at 120 BPM, about 125 ms; no feedback.\n- DELAY ON/OFF on\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 0\n- Delay LEVEL 4.5\n- Listen for: a doubled, bouncing disco bass.",
           "set": {
             "dly.on": true,
-            "dly.time": 4.7,
+            "dly.time": 4.5,
             "dly.feedback": 0,
             "dly.level": 4.5
           }
@@ -9797,6 +10757,11 @@
           "id": "dly.on",
           "try": "Switch off",
           "hear": "A plainer eighth-note bass."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 6",
+          "hear": "The bass comes up over the strings."
         }
       ]
     },
@@ -9810,7 +10775,7 @@
       "blurb": "A soft minor arpeggio rising slowly, with a dotted echo like moonlight on water.",
       "how": "A soft minor-seventh arpeggio at a slow tempo, with an echo set to a dotted eighth so the repeats ripple between the notes.",
       "phrase": {
-        "bpm": 84,
+        "bpm": 90,
         "loop": true,
         "steps": [
           [0, 52, 0.4],
@@ -9864,7 +10829,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "At 84 BPM a dotted eighth is about 535 ms, just past the B1’s longest; the longest TIME is close. Medium feedback.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: a soft arpeggio rippling like moonlight.",
+          "why": "At 90 BPM a dotted eighth is 500 ms, the B1’s longest TIME. Medium feedback.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: a soft arpeggio rippling like moonlight.",
           "set": {
             "dly.on": true,
             "dly.time": 10,
@@ -9879,6 +10844,11 @@
           "id": "dly.feedback",
           "try": "Raise to 7.5",
           "hear": "A thicker, hazier ripple."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Open slowly to 6",
+          "hear": "The moon clears the trees."
         }
       ]
     },
@@ -9927,10 +10897,10 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A long echo, gentle feedback, low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 3.5\n- Listen for: a soft lullaby echoing gently.",
+          "why": "An eighth-note echo at 72 BPM, about 420 ms, with gentle feedback at a low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 9.3 · 420 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 3.5\n- Listen for: a soft lullaby echoing gently.",
           "set": {
             "dly.on": true,
-            "dly.time": 10,
+            "dly.time": 9.3,
             "dly.feedback": 3.5,
             "dly.level": 3.5
           }
@@ -9942,8 +10912,19 @@
           "id": "vco.pitch",
           "try": "Turn to +5",
           "hear": "A brighter, music-box key."
+        },
+        {
+          "id": "dly.level",
+          "try": "Drop to 0",
+          "hear": "The tune is closer, and more alone."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "b1-aurora",
@@ -9999,8 +10980,23 @@
           "id": "vcf.resonance",
           "try": "Raise to 8.5",
           "hear": "A brighter, singing glow."
+        },
+        {
+          "id": "dly.feedback",
+          "try": "Raise to 8.5",
+          "hear": "The colours overlap and take much longer to fade."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.224,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "b1-tide",
@@ -10053,6 +11049,11 @@
           "id": "vco.pitch",
           "try": "Turn to −7",
           "hear": "A deeper ocean."
+        },
+        {
+          "id": "dly.feedback",
+          "try": "Drop to 3",
+          "hear": "The water goes still between the notes."
         }
       ]
     },
@@ -10117,6 +11118,11 @@
           "id": "vco.wave",
           "try": "Switch to Square",
           "hear": "Softer, more like a koto."
+        },
+        {
+          "id": "env.decay",
+          "try": "Raise to 7",
+          "hear": "The plucks glow for longer."
         }
       ]
     },
@@ -10176,6 +11182,11 @@
           "id": "dly.time",
           "try": "Raise to 10",
           "hear": "Fireflies spread across a wider field."
+        },
+        {
+          "id": "dly.feedback",
+          "try": "Raise to 8",
+          "hear": "Each spark leaves a trail of others."
         }
       ]
     },
@@ -10232,8 +11243,23 @@
           "id": "sat.on",
           "try": "Switch on",
           "hear": "A warmer, dirtier swell."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Open slowly to 5",
+          "hear": "The last light comes back for a moment."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.169,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "b1-meadow",
@@ -10313,6 +11339,1201 @@
           "id": "vco.wave",
           "try": "Switch to Square",
           "hear": "More like a recorder."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 7",
+          "hear": "Brighter strings, on a sunnier day."
+        }
+      ]
+    },
+    {
+      "id": "b1-bass-in-canon",
+      "name": "Bass in Canon",
+      "ref": "A bass line and its own echo, fitted together like two players in a round",
+      "artist": "Minimal techno",
+      "tags": ["bass", "minimal", "techno", "hypnotic"],
+      "level": 3,
+      "blurb": "Eighth notes with a loud dotted echo: one line goes in and two come out.",
+      "how": "The line plays plain eighth notes. The delay answers each one three sixteenths later, so every echo falls in a gap, and by then the line has moved on to another note. The echo is a second bass playing the same tune late, as in a round. FEEDBACK is at 0, because a third voice would cover the second.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 33, 0.1375, 0.8],
+          [0.5, 40, 0.1375, 0.8],
+          [1, 33, 0.1375, 0.8],
+          [1.5, 36, 0.1375, 0.8],
+          [2, 40, 0.1375, 0.8],
+          [2.5, 33, 0.1375, 0.8],
+          [3, 31, 0.1375, 0.8],
+          [3.5, 28, 0.1375, 0.8],
+          [4, 29, 0.1375, 0.8],
+          [4.5, 36, 0.1375, 0.8],
+          [5, 29, 0.1375, 0.8],
+          [5.5, 33, 0.1375, 0.8],
+          [6, 28, 0.1375, 0.8],
+          [6.5, 35, 0.1375, 0.8],
+          [7, 28, 0.1375, 0.8],
+          [7.5, 31, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A dry, short bass",
+          "module": "filter",
+          "why": "The notes have to stop early, or they cover the echoes. A low filter, a quick envelope and no accent keep them short and even.\n- WAVE Sawtooth\n- PITCH 0 · 0 st\n- CUTOFF 3 · 551 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 4\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- SATURATION ON/OFF off\n- Listen for: plain eighth notes with gaps between them.",
+          "set": {
+            "vco.wave": "saw",
+            "vco.pitch": 0,
+            "vcf.cutoff": 3,
+            "vcf.resonance": 4,
+            "vcf.depth": 4,
+            "env.decay": 2,
+            "vca.accent": 0,
+            "sat.on": false
+          }
+        },
+        {
+          "title": "Set the second player going",
+          "module": "fx",
+          "why": "TIME at three sixteenths of 120 BPM drops each echo into the gap after the next note. One repeat only.\n- DELAY ON/OFF on\n- Delay TIME 8.9 · 380 ms\n- Delay FEEDBACK 0\n- Delay LEVEL 3\n- Listen for: a quiet answer to every note, always one move behind.",
+          "set": {
+            "dly.on": true,
+            "dly.time": 8.9,
+            "dly.feedback": 0,
+            "dly.level": 3
+          }
+        },
+        {
+          "title": "Bring it level",
+          "module": "fx",
+          "why": "With LEVEL near the top the echo is as loud as the line, and it is hard to say which is which. The song brings it in and out here.\n- Delay LEVEL 9\n- Listen for: running sixteenths, in two voices.",
+          "set": {
+            "dly.level": 9
+          }
+        }
+      ],
+      "context": {
+        "dly.time": "Three sixteenths. An eighth would drop each echo on the next note instead.",
+        "dly.level": "How loud the second player is. It is the knob to ride.",
+        "env.decay": "Short, to leave room for the echoes."
+      },
+      "tweaks": [
+        {
+          "id": "dly.level",
+          "try": "Ride it from 1 up to 9 and back",
+          "hear": "One bass becomes two, then one again."
+        },
+        {
+          "id": "dly.time",
+          "try": "Set it to 7.3, an eighth note",
+          "hear": "Each echo lands on the next note, and the second player vanishes behind the first."
+        }
+      ]
+    },
+    {
+      "id": "b1-one-note-thrown",
+      "name": "One Note Thrown",
+      "ref": "A dry dub bass whose last note is opened into the echo by hand",
+      "artist": "Dub",
+      "tags": ["bass", "dub", "reggae"],
+      "level": 3,
+      "blurb": "The bass stays dry until LEVEL comes up on one note, and the gap after it fills.",
+      "how": "The delay is on all the time and repeats everything it hears, but with LEVEL near the bottom you hardly hear it. Turn LEVEL up as the last note of the phrase plays and the echoes come forward into the gap. Turn it down before the bass comes back. A dub engineer does the same with the echo’s fader: the notes stay clean and the space between them does not.",
+      "phrase": {
+        "bpm": 72,
+        "loop": true,
+        "steps": [
+          [0, 38, 0.5, 0.8],
+          [0.75, 38, 0.1375, 0.8],
+          [1.5, 41, 0.5, 0.8],
+          [2, 33, 0.5, 0.8],
+          [2.5, 36, 0.5, 0.8],
+          [3, 38, 0.5, 0.8],
+          [4, 38, 0.5, 0.8],
+          [4.75, 38, 0.1375, 0.8],
+          [5.5, 41, 0.5, 0.8],
+          [6, 43, 0.5, 0.8],
+          [7.75, 33, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A round, dry bass",
+          "module": "osc",
+          "why": "The square through a nearly closed filter: weight, and little else.\n- WAVE Square\n- PITCH 0 · 0 st\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- SATURATION ON/OFF off\n- Listen for: a deep line with a long gap near the end.",
+          "set": {
+            "vco.wave": "sq",
+            "vco.pitch": 0,
+            "vcf.cutoff": 2.5,
+            "vcf.resonance": 2,
+            "vcf.depth": 2,
+            "env.decay": 6,
+            "vca.accent": 0,
+            "sat.on": false
+          }
+        },
+        {
+          "title": "An echo waiting behind it",
+          "module": "fx",
+          "why": "TIME is an eighth note at 72 BPM, and FEEDBACK is high enough to last through the gap. LEVEL stays almost shut.\n- DELAY ON/OFF on\n- Delay TIME 9.3 · 420 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 1\n- Listen for: nearly the same dry bass.",
+          "set": {
+            "dly.on": true,
+            "dly.time": 9.3,
+            "dly.feedback": 7,
+            "dly.level": 1
+          }
+        },
+        {
+          "title": "Throw the last note",
+          "module": "fx",
+          "why": "Nothing new to set. Turn LEVEL up to about 8 on the high G in the last bar, and down again on the note after the gap. The song does it for you.\n- Listen for: the G repeating in the gap, then the dry bass walking back in."
+        }
+      ],
+      "context": {
+        "dly.level": "The hand on the echo: down for the line, up for the gap.",
+        "dly.feedback": "How far the thrown note carries. Too much and it runs under the next bar."
+      },
+      "tweaks": [
+        {
+          "id": "dly.level",
+          "try": "Turn it up on the last long note only, then straight back",
+          "hear": "One note opens into a long hall, and the rest stay dry."
+        },
+        {
+          "id": "dly.feedback",
+          "try": "Drop to 2",
+          "hear": "The thrown note answers once or twice and stops."
+        }
+      ]
+    },
+    {
+      "id": "b1-straight-into-swing",
+      "name": "Straight into Swing",
+      "ref": "Notes on the beat only, and an echo two triplets late that makes them shuffle",
+      "artist": "Shuffle techno",
+      "tags": ["bass", "techno", "shuffle", "groove"],
+      "level": 3,
+      "blurb": "You play square on the beat. The delay supplies the shuffle.",
+      "how": "Every note is on a beat, as stiff as can be. TIME is set to two thirds of a beat, so each echo lands where a shuffle’s late off-beat goes. Only the delay is swinging. FEEDBACK stays at 0, as a second repeat would fall a third of the way into the next beat and blur it.",
+      "phrase": {
+        "bpm": 130,
+        "loop": true,
+        "steps": [
+          [0, 28, 0.1375, 0.8],
+          [1, 28, 0.1375, 0.8],
+          [2, 31, 0.1375, 0.8],
+          [3, 28, 0.1375, 0.8],
+          [4, 33, 0.1375, 0.8],
+          [5, 28, 0.1375, 0.8],
+          [6, 26, 0.1375, 0.8],
+          [7, 35, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Four square beats",
+          "module": "filter",
+          "why": "A short, rubbery bass. DECAY has to finish each note well before its echo arrives.\n- WAVE Sawtooth\n- PITCH 0 · 0 st\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 5\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: one plain note on every beat.",
+          "set": {
+            "vco.wave": "saw",
+            "vco.pitch": 0,
+            "vcf.cutoff": 2.5,
+            "vcf.resonance": 5,
+            "vcf.depth": 5,
+            "env.decay": 2,
+            "vca.accent": 0
+          }
+        },
+        {
+          "title": "Dirt, for body",
+          "module": "fx",
+          "why": "The saturation comes before the delay, so the echoes are as thick as the notes.\n- SATURATION ON/OFF on\n- Saturation DRIVE 4\n- Saturation TONE 4\n- Listen for: the same beats, heavier.",
+          "set": {
+            "sat.on": true,
+            "sat.drive": 4,
+            "sat.tone": 4
+          }
+        },
+        {
+          "title": "Add the swing",
+          "module": "fx",
+          "why": "Two thirds of a beat at 130 BPM is a little over 300 ms.\n- DELAY ON/OFF on\n- Delay TIME 8.1 · 310 ms\n- Delay FEEDBACK 0\n- Delay LEVEL 7\n- Listen for: a rolling shuffle from a line with no swing in it.",
+          "set": {
+            "dly.on": true,
+            "dly.time": 8.1,
+            "dly.feedback": 0,
+            "dly.level": 7
+          }
+        }
+      ],
+      "context": {
+        "dly.time": "The swing. Shorter pulls the echo to the straight off-beat.",
+        "dly.level": "How strong the off-beat is.",
+        "vcf.cutoff": "Opens notes and echoes together."
+      },
+      "tweaks": [
+        {
+          "id": "dly.time",
+          "try": "Turn down to 6.9",
+          "hear": "The echo moves to the straight off-beat and the shuffle turns into a march."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride it slowly between 2.5 and 5.5",
+          "hear": "The groove opens. Each echo is as bright as the note it repeats."
+        }
+      ]
+    },
+    {
+      "id": "b1-harmony-from-echo",
+      "name": "Harmony from the Echo",
+      "ref": "A sequence of rising and falling thirds, with an echo a beat late that turns it into chords",
+      "artist": "Ambient techno",
+      "tags": ["seq", "ambient", "techno", "melodic"],
+      "level": 3,
+      "blurb": "One note at a time, and still you hear chords: the echo holds the other half.",
+      "how": "The B1 plays one note at a time. Here the delay is a whole beat late, and the sequence is written so that each beat is a third above or below the one before. When a note comes back it meets its own third. The harmony is planned in the notes and played by the delay.",
+      "phrase": {
+        "bpm": 128,
+        "loop": true,
+        "steps": [
+          [0, 45, 0.1375, 0.8],
+          [0.5, 52, 0.1375, 0.8],
+          [1, 48, 0.1375, 0.8],
+          [1.5, 55, 0.1375, 0.8],
+          [2, 52, 0.1375, 0.8],
+          [2.5, 59, 0.1375, 0.8],
+          [3, 55, 0.1375, 0.8],
+          [3.5, 62, 0.1375, 0.8],
+          [4, 52, 0.1375, 0.8],
+          [4.5, 59, 0.1375, 0.8],
+          [5, 48, 0.1375, 0.8],
+          [5.5, 55, 0.1375, 0.8],
+          [6, 45, 0.1375, 0.8],
+          [6.5, 52, 0.1375, 0.8],
+          [7, 41, 0.1375, 0.8],
+          [7.5, 48, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A clear, round note",
+          "module": "osc",
+          "why": "The square with a little resonance. The notes have to be plain enough for two at once to sound like a chord.\n- WAVE Square\n- PITCH 0 · 0 st\n- CUTOFF 3.5 · 665 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 2.5\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- SATURATION ON/OFF off\n- Listen for: a line climbing in thirds and coming down again.",
+          "set": {
+            "vco.wave": "sq",
+            "vco.pitch": 0,
+            "vcf.cutoff": 3.5,
+            "vcf.resonance": 4,
+            "vcf.depth": 2.5,
+            "env.decay": 3.5,
+            "vca.accent": 0,
+            "sat.on": false
+          }
+        },
+        {
+          "title": "A beat late",
+          "module": "fx",
+          "why": "TIME is one beat at 128 BPM. With LEVEL high, the note from the beat before is as clear as the one being played.\n- DELAY ON/OFF on\n- Delay TIME 9.7 · 460 ms\n- Delay FEEDBACK 1.5\n- Delay LEVEL 8\n- Listen for: pairs of notes a third apart, all the way up and down.",
+          "set": {
+            "dly.on": true,
+            "dly.time": 9.7,
+            "dly.feedback": 1.5,
+            "dly.level": 8
+          }
+        }
+      ],
+      "context": {
+        "dly.time": "One beat, the distance between one third and the next.",
+        "dly.level": "The balance between the two halves of the chord.",
+        "vcf.cutoff": "Low is a hum, high is a chime."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride it from 3.5 to 6.5 over two bars",
+          "hear": "The chords brighten. The echo follows a beat behind."
+        },
+        {
+          "id": "dly.on",
+          "try": "Switch the delay off",
+          "hear": "The chords were never played: it is a single line."
+        }
+      ]
+    },
+    {
+      "id": "b1-steel-pipe",
+      "name": "Steel Pipe",
+      "ref": "A bass put through a delay so short that the repeats ring like metal",
+      "artist": "Industrial",
+      "tags": ["bass", "industrial", "metallic", "dark"],
+      "level": 3,
+      "blurb": "TIME at its shortest is no echo. It is a pipe the bass has to shout down.",
+      "how": "At 40 ms the repeats come 25 times a second, too fast to hear one by one. They pile up on some frequencies and cancel others, which is what the inside of a pipe does. FEEDBACK sets how hard the pipe rings. Some notes fit it and boom, and others come out thin.",
+      "phrase": {
+        "bpm": 118,
+        "loop": true,
+        "steps": [
+          [0, 28, 0.1375, 0.8],
+          [0.75, 28, 0.1375, 0.8],
+          [1.5, 40, 0.1375, 0.8],
+          [2, 28, 0.1375, 0.8],
+          [2.5, 31, 0.1375, 0.8],
+          [3.5, 38, 0.1375, 0.8],
+          [4, 28, 0.1375, 0.8],
+          [4.75, 28, 0.1375, 0.8],
+          [5.5, 40, 0.1375, 0.8],
+          [6, 24, 0.1375, 0.8],
+          [6.5, 23, 0.1375, 0.8],
+          [7.5, 26, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A short, hard hit",
+          "module": "filter",
+          "why": "The pipe does the ringing, so the bass only has to strike it.\n- WAVE Sawtooth\n- PITCH 0 · 0 st\n- CUTOFF 3 · 551 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 6\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: dry knocks.",
+          "set": {
+            "vco.wave": "saw",
+            "vco.pitch": 0,
+            "vcf.cutoff": 3,
+            "vcf.resonance": 3,
+            "vcf.depth": 6,
+            "env.decay": 1,
+            "vca.accent": 0
+          }
+        },
+        {
+          "title": "Rough edges",
+          "module": "fx",
+          "why": "Saturation adds upper harmonics, which give the pipe more to ring with.\n- SATURATION ON/OFF on\n- Saturation DRIVE 5\n- Saturation TONE 6\n- Listen for: the knocks turn to clangs.",
+          "set": {
+            "sat.on": true,
+            "sat.drive": 5,
+            "sat.tone": 6
+          }
+        },
+        {
+          "title": "Into the pipe",
+          "module": "fx",
+          "why": "TIME at the bottom and FEEDBACK up: the notes now have a metal body round them.\n- DELAY ON/OFF on\n- Delay TIME 0 · 40 ms\n- Delay FEEDBACK 6\n- Delay LEVEL 7\n- Listen for: a hollow, metallic tail on every hit.",
+          "set": {
+            "dly.on": true,
+            "dly.time": 0,
+            "dly.feedback": 6,
+            "dly.level": 7
+          }
+        }
+      ],
+      "context": {
+        "dly.time": "The length of the pipe. Any longer and it falls apart into echoes.",
+        "dly.feedback": "How long the metal rings, and the knob to ride."
+      },
+      "tweaks": [
+        {
+          "id": "dly.feedback",
+          "try": "Ride it between 3 and 9.5",
+          "hear": "The pipe goes from a dull tube to a long, ringing one."
+        },
+        {
+          "id": "dly.time",
+          "try": "Raise slowly to 3",
+          "hear": "The ring breaks up into a flutter, and then into separate echoes."
+        }
+      ]
+    },
+    {
+      "id": "b1-bending-echo",
+      "name": "Bending Echo",
+      "ref": "A few short stabs, and a hand on TIME that bends their echoes up and down",
+      "artist": "Dub",
+      "tags": ["fx", "dub", "experimental", "space"],
+      "level": 3,
+      "blurb": "The keys play three notes. The tune between them is all in the TIME knob.",
+      "how": "The delay reads back what it recorded. Turn TIME while it is reading and it has to hurry or drag to reach its new place, so the echoes rise as TIME shortens and sink as it lengthens. When the knob stops, so does the bend. High FEEDBACK keeps the stabs going round long enough to play with.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 57, 0.1375, 0.8],
+          [4, 52, 0.1375, 0.8],
+          [7.75, 45, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Something to throw",
+          "module": "filter",
+          "why": "A short, nasal stab. The bend is easiest to hear on a note with a clear pitch.\n- WAVE Sawtooth\n- PITCH 0 · 0 st\n- CUTOFF 4.5 · 968 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- SATURATION ON/OFF off\n- Listen for: three dry stabs and a lot of nothing.",
+          "set": {
+            "vco.wave": "saw",
+            "vco.pitch": 0,
+            "vcf.cutoff": 4.5,
+            "vcf.resonance": 5,
+            "vcf.depth": 3,
+            "env.decay": 2,
+            "vca.accent": 0,
+            "sat.on": false
+          }
+        },
+        {
+          "title": "Keep them going",
+          "module": "fx",
+          "why": "The longest TIME, a beat at 120 BPM, with FEEDBACK high, so the gap is full of repeats.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 8.5\n- Delay LEVEL 8\n- MASTER 9: up, because the stabs are short and few.\n- Listen for: each stab repeating once a beat, darker every time.",
+          "set": {
+            "dly.on": true,
+            "dly.time": 10,
+            "dly.feedback": 8.5,
+            "dly.level": 8,
+            "out.master": 9
+          }
+        },
+        {
+          "title": "Bend them",
+          "module": "fx",
+          "why": "Nothing new to set. Turn TIME down to about 5 while they repeat, wait, and turn it back. The song plays it.\n- Listen for: the echoes swooping up as the knob goes down, and sinking as it comes back."
+        }
+      ],
+      "context": {
+        "dly.time": "The instrument. Only the turning bends the pitch.",
+        "dly.feedback": "How long you have before the echoes are gone."
+      },
+      "tweaks": [
+        {
+          "id": "dly.time",
+          "try": "Sweep from 10 to 5 and back, slowly and then fast",
+          "hear": "The faster you turn, the further the echoes bend."
+        },
+        {
+          "id": "sat.on",
+          "try": "Switch the saturation on",
+          "hear": "Rougher stabs, and rougher echoes with them."
+        }
+      ]
+    },
+    {
+      "id": "b1-only-accents-tear",
+      "name": "Only the Accents Tear",
+      "ref": "Drive set so that plain notes pass clean and the accented ones break up",
+      "artist": "Acid techno",
+      "tags": ["bass", "acid", "techno", "dynamic"],
+      "level": 3,
+      "blurb": "A tidy bass line with four notes in it that bite.",
+      "how": "The saturation comes after the VCA, so a louder note drives it harder. ACCENT makes the marked notes louder and brighter. With DRIVE set low, the plain notes stay nearly clean and the accents go over the edge. You are using ACCENT to choose which notes are distorted.",
+      "phrase": {
+        "bpm": 134,
+        "loop": true,
+        "steps": [
+          [0, 31, 0.1375, 0.8],
+          [0.5, 31, 0.1375, 0.8],
+          [0.75, 34, 0.1375, 0.8],
+          [1, 31, 0.1375, 1],
+          [1.5, 38, 0.1375, 0.8],
+          [2, 31, 0.1375, 0.8],
+          [2.25, 29, 0.1375, 0.8],
+          [2.75, 31, 0.1375, 0.8],
+          [3.25, 26, 0.1375, 1],
+          [3.75, 29, 0.1375, 0.8],
+          [4, 31, 0.1375, 0.8],
+          [4.5, 31, 0.1375, 0.8],
+          [4.75, 34, 0.1375, 0.8],
+          [5, 31, 0.1375, 1],
+          [5.5, 41, 0.1375, 0.8],
+          [6, 38, 0.28, 0.8],
+          [6.25, 36, 0.1375, 0.8],
+          [6.75, 34, 0.1375, 0.8],
+          [7.25, 31, 0.1375, 1],
+          [7.75, 29, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A modest acid voice",
+          "module": "filter",
+          "why": "A low filter and a medium peak keep the plain notes small, with room above them.\n- WAVE Sawtooth\n- PITCH 0 · 0 st\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- DELAY ON/OFF off\n- Listen for: an even, rather polite line.",
+          "set": {
+            "vco.wave": "saw",
+            "vco.pitch": 0,
+            "vcf.cutoff": 2.5,
+            "vcf.resonance": 7,
+            "vcf.depth": 4,
+            "env.decay": 2.5,
+            "vca.accent": 0,
+            "dly.on": false
+          }
+        },
+        {
+          "title": "Make four notes jump",
+          "module": "env",
+          "why": "ACCENT near the top. The marked notes are now much louder, and open the filter too.\n- ACCENT (VCA) 9\n- Listen for: four notes leaping out of the line.",
+          "set": {
+            "vca.accent": 9
+          }
+        },
+        {
+          "title": "Find the edge",
+          "module": "fx",
+          "why": "Bring DRIVE up from 0 and stop as soon as the accents crackle.\n- SATURATION ON/OFF on\n- Saturation DRIVE 4\n- Saturation TONE 7\n- Listen for: grit on the accents and much less on the notes between them.",
+          "set": {
+            "sat.on": true,
+            "sat.drive": 4,
+            "sat.tone": 7
+          }
+        }
+      ],
+      "context": {
+        "sat.drive": "Where the edge is. Higher and every note is over it.",
+        "vca.accent": "How far over the edge the accents go."
+      },
+      "tweaks": [
+        {
+          "id": "sat.drive",
+          "try": "Ride it between 2 and 7",
+          "hear": "First only the accents tear, and then the whole line does."
+        },
+        {
+          "id": "vca.accent",
+          "try": "Drop to 2",
+          "hear": "All the notes are treated alike, and the line loses its teeth."
+        }
+      ]
+    },
+    {
+      "id": "b1-fuzz-trails",
+      "name": "Fuzz Trails",
+      "ref": "A fuzz bass whose tone is turned by hand while its echoes keep the old one",
+      "artist": "Big beat",
+      "tags": ["bass", "big beat", "fuzz", "90s"],
+      "level": 3,
+      "blurb": "Close TONE and the notes go dark, while the echoes behind them are still bright.",
+      "how": "The saturation comes before the delay. An echo is a recording of a note as it left the saturation, so turning TONE changes the notes from now on and leaves the echoes as they were. Ride TONE and the line answers itself in a different voice. A pedal after the echo could not do that.",
+      "phrase": {
+        "bpm": 124,
+        "loop": true,
+        "steps": [
+          [0, 38, 0.1375, 0.8],
+          [0.75, 38, 0.1375, 0.8],
+          [1.5, 41, 0.1375, 0.8],
+          [2, 38, 0.1375, 0.8],
+          [2.75, 36, 0.1375, 0.8],
+          [3.25, 33, 0.1375, 0.8],
+          [4, 38, 0.1375, 0.8],
+          [4.75, 38, 0.1375, 0.8],
+          [5.5, 43, 0.1375, 0.8],
+          [6, 41, 0.1375, 0.8],
+          [6.75, 38, 0.1375, 0.8],
+          [7.25, 36, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A bass to spoil",
+          "module": "filter",
+          "why": "The filter is open enough to feed the saturation plenty of harmonics.\n- WAVE Sawtooth\n- PITCH 0 · 0 st\n- CUTOFF 4 · 802 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a plain, punchy riff with holes in it.",
+          "set": {
+            "vco.wave": "saw",
+            "vco.pitch": 0,
+            "vcf.cutoff": 4,
+            "vcf.resonance": 3,
+            "vcf.depth": 3,
+            "env.decay": 3,
+            "vca.accent": 0
+          }
+        },
+        {
+          "title": "Fuzz",
+          "module": "fx",
+          "why": "DRIVE high enough to flatten the notes. TONE starts dark.\n- SATURATION ON/OFF on\n- Saturation DRIVE 7\n- Saturation TONE 3\n- Listen for: a thick, woolly fuzz.",
+          "set": {
+            "sat.on": true,
+            "sat.drive": 7,
+            "sat.tone": 3
+          }
+        },
+        {
+          "title": "Echo the fuzz",
+          "module": "fx",
+          "why": "A dotted eighth at 124 BPM, so the repeats land in the holes.\n- DELAY ON/OFF on\n- Delay TIME 8.7 · 360 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 6\n- Listen for: the riff answered in its own gaps. Now turn TONE.",
+          "set": {
+            "dly.on": true,
+            "dly.time": 8.7,
+            "dly.feedback": 4,
+            "dly.level": 6
+          }
+        }
+      ],
+      "context": {
+        "sat.tone": "The colour of the next note. The echoes keep the colour of the last ones.",
+        "dly.level": "How well you hear the difference between the two."
+      },
+      "tweaks": [
+        {
+          "id": "sat.tone",
+          "try": "Ride it between 2 and 9, about once every two bars",
+          "hear": "On the way down, dark notes are followed by bright echoes, and on the way up the other way round."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Drop to 2",
+          "hear": "Less goes into the fuzz, and it turns to a round growl."
+        }
+      ]
+    },
+    {
+      "id": "b1-fuzz-organ",
+      "name": "Fuzz Organ",
+      "ref": "Drive all the way up, so that fading notes hold steady like an organ’s",
+      "artist": "Psychedelic rock",
+      "tags": ["keys", "organ", "fuzz", "psychedelic"],
+      "level": 3,
+      "blurb": "The B1 has no sustain. Enough DRIVE will pretend it has.",
+      "how": "Every note on the B1 starts to fade as soon as it is struck, because its one envelope has no sustain. Full DRIVE clips the loud start and the quieter end of a note to the same height, so a long note holds nearly level until you let go. It is a compressor made of fuzz.",
+      "phrase": {
+        "bpm": 96,
+        "loop": true,
+        "steps": [
+          [0, 52, 0.75, 0.8],
+          [0.75, 55, 0.1375, 0.8],
+          [1, 57, 0.75, 0.8],
+          [2, 59, 0.5, 0.8],
+          [2.5, 57, 0.5, 0.8],
+          [3, 55, 0.75, 0.8],
+          [4, 52, 0.75, 0.8],
+          [4.75, 55, 0.1375, 0.8],
+          [5, 57, 0.75, 0.8],
+          [5.75, 59, 0.1375, 0.8],
+          [6, 62, 0.5, 0.8],
+          [6.5, 59, 0.5, 0.8],
+          [7, 57, 1, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A reedy square",
+          "module": "osc",
+          "why": "The square has only odd harmonics, as a cheap transistor organ’s wave does. The filter is half open and still.\n- WAVE Square\n- PITCH 0 · 0 st\n- CUTOFF 5 · 1.2 kHz\n- RESONANCE 1\n- DEPTH (envelope to filter) 0\n- ACCENT (VCA) 0\n- DELAY ON/OFF off\n- Listen for: a hollow tone.",
+          "set": {
+            "vco.wave": "sq",
+            "vco.pitch": 0,
+            "vcf.cutoff": 5,
+            "vcf.resonance": 1,
+            "vcf.depth": 0,
+            "vca.accent": 0,
+            "dly.on": false
+          }
+        },
+        {
+          "title": "The longest fade it has",
+          "module": "env",
+          "why": "DECAY at the top. A held note still sinks, and that is what we are about to hide.\n- DECAY 10 · 2.2 s\n- Listen for: the long notes dying away under your finger.",
+          "set": {
+            "env.decay": 10
+          }
+        },
+        {
+          "title": "Flatten it",
+          "module": "fx",
+          "why": "DRIVE full up. The fade is still going on inside, but it all comes out at one height.\n- SATURATION ON/OFF on\n- Saturation DRIVE 10\n- Saturation TONE 4\n- Listen for: notes that hold, and stop dead when they end.",
+          "set": {
+            "sat.on": true,
+            "sat.drive": 10,
+            "sat.tone": 4
+          }
+        }
+      ],
+      "context": {
+        "sat.drive": "The sustain. Turn it down and the fade comes back.",
+        "sat.tone": "The organ’s tone tab, and the knob to ride.",
+        "env.decay": "Long, so there is still something to clip at the end of a note."
+      },
+      "tweaks": [
+        {
+          "id": "sat.drive",
+          "try": "Drop to 2",
+          "hear": "The notes sink again: the sustain was all in the clipping."
+        },
+        {
+          "id": "sat.tone",
+          "try": "Ride it between 2 and 7",
+          "hear": "The organ goes from a hum to a snarl without getting less steady."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.979,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
+    },
+    {
+      "id": "b1-two-hand-squelch",
+      "name": "Two-Hand Squelch",
+      "ref": "CUT OFF and DEPTH turned against each other, so the line changes shape and not size",
+      "artist": "Acid house",
+      "tags": ["bass", "acid", "house", "squelch"],
+      "level": 3,
+      "blurb": "One hand closes the filter as the other deepens the envelope.",
+      "how": "CUT OFF is where the filter rests, and DEPTH is how far each note throws it open. Raise one while you lower the other and the notes stay about as bright at their peak. What changes is how they fall. With CUT OFF high they are flat and buzzy, and with DEPTH high they start in the same place and dive.",
+      "phrase": {
+        "bpm": 123,
+        "loop": true,
+        "steps": [
+          [0, 36, 0.1375, 0.8],
+          [0.25, 36, 0.1375, 0.8],
+          [0.75, 48, 0.1375, 1],
+          [1, 36, 0.1375, 0.8],
+          [1.5, 39, 0.28, 0.8],
+          [1.75, 41, 0.1375, 0.8],
+          [2.25, 36, 0.1375, 0.8],
+          [2.5, 36, 0.1375, 1],
+          [3, 34, 0.1375, 0.8],
+          [3.5, 36, 0.1375, 0.8],
+          [4, 36, 0.1375, 0.8],
+          [4.25, 36, 0.1375, 0.8],
+          [4.75, 48, 0.1375, 1],
+          [5, 36, 0.1375, 0.8],
+          [5.5, 43, 0.28, 0.8],
+          [5.75, 41, 0.1375, 0.8],
+          [6.25, 39, 0.1375, 0.8],
+          [6.5, 36, 0.1375, 1],
+          [7, 31, 0.1375, 0.8],
+          [7.5, 34, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Flat and buzzy",
+          "module": "filter",
+          "why": "Start with the filter open and hardly moving. RESONANCE is already high, so the peak is there, standing still.\n- WAVE Sawtooth\n- PITCH 0 · 0 st\n- CUTOFF 5.5 · 1.4 kHz\n- RESONANCE 8\n- DEPTH (envelope to filter) 1.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 6\n- SATURATION ON/OFF off\n- DELAY ON/OFF off\n- Listen for: a nasal line that sits in one place.",
+          "set": {
+            "vco.wave": "saw",
+            "vco.pitch": 0,
+            "vcf.cutoff": 5.5,
+            "vcf.resonance": 8,
+            "vcf.depth": 1.5,
+            "env.decay": 3,
+            "vca.accent": 6,
+            "sat.on": false,
+            "dly.on": false
+          }
+        },
+        {
+          "title": "Trade one for the other",
+          "module": "filter",
+          "why": "CUT OFF down, DEPTH up. The notes still start bright, but now they have somewhere to fall.\n- CUTOFF 2.5 · 457 Hz\n- DEPTH (envelope to filter) 6\n- Listen for: the full squelch, on the same notes.",
+          "set": {
+            "vcf.cutoff": 2.5,
+            "vcf.depth": 6
+          }
+        }
+      ],
+      "context": {
+        "vcf.cutoff": "One hand: where each note comes to rest.",
+        "vcf.depth": "The other hand: how far it falls to get there."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride it from 2.5 to 5.5 while DEPTH goes the other way",
+          "hear": "The squelch flattens into a buzz, and digs itself back in."
+        },
+        {
+          "id": "vcf.depth",
+          "try": "Turn it down to 1.5 and leave CUT OFF at 2.5",
+          "hear": "With only one hand moving, the line just goes dark."
+        }
+      ]
+    },
+    {
+      "id": "b1-climbing-accents",
+      "name": "Climbing Accents",
+      "ref": "Four accents in a row, each opening the filter further than the last",
+      "artist": "Acid house",
+      "tags": ["bass", "acid", "house", "build"],
+      "level": 3,
+      "blurb": "Same note, same accent, four times: and the filter keeps climbing.",
+      "how": "An accent gives the filter a push that takes a moment to die away. If the next accent comes before that, it starts from higher up. With RESONANCE high the push is bigger and dies more slowly, so four accented sixteenths in a row climb like a staircase. A single accent never gets that far.",
+      "phrase": {
+        "bpm": 126,
+        "loop": true,
+        "steps": [
+          [0, 33, 0.1375, 0.8],
+          [0.5, 33, 0.1375, 0.8],
+          [1, 36, 0.1375, 0.8],
+          [1.5, 33, 0.1375, 0.8],
+          [1.75, 31, 0.1375, 0.8],
+          [2, 33, 0.1375, 0.8],
+          [2.5, 28, 0.1375, 0.8],
+          [3, 33, 0.1375, 1],
+          [3.25, 33, 0.1375, 1],
+          [3.5, 33, 0.1375, 1],
+          [3.75, 33, 0.1375, 1],
+          [4, 33, 0.1375, 0.8],
+          [4.5, 33, 0.1375, 0.8],
+          [5, 38, 0.1375, 0.8],
+          [5.5, 36, 0.1375, 0.8],
+          [5.75, 33, 0.1375, 0.8],
+          [6, 31, 0.1375, 0.8],
+          [6.5, 28, 0.1375, 0.8],
+          [7, 33, 0.1375, 1],
+          [7.25, 33, 0.1375, 1],
+          [7.5, 36, 0.1375, 1],
+          [7.75, 40, 0.1375, 1]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A dark line",
+          "module": "filter",
+          "why": "CUT OFF and DEPTH low. The accents need headroom to climb into.\n- WAVE Sawtooth\n- PITCH 0 · 0 st\n- CUTOFF 2 · 378 Hz\n- RESONANCE 9\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- SATURATION ON/OFF off\n- DELAY ON/OFF off\n- Listen for: a sleepy bass. The four quick notes at the end of the bar are all the same.",
+          "set": {
+            "vco.wave": "saw",
+            "vco.pitch": 0,
+            "vcf.cutoff": 2,
+            "vcf.resonance": 9,
+            "vcf.depth": 3,
+            "env.decay": 3,
+            "vca.accent": 0,
+            "sat.on": false,
+            "dly.on": false
+          }
+        },
+        {
+          "title": "Let the accents climb",
+          "module": "env",
+          "why": "ACCENT up. With RESONANCE at 9 each push outlasts a sixteenth, so they pile up.\n- ACCENT (VCA) 8\n- Listen for: the four notes stepping upwards, though the pitch does not move.",
+          "set": {
+            "vca.accent": 8
+          }
+        }
+      ],
+      "context": {
+        "vca.accent": "The size of each stair.",
+        "vcf.resonance": "How big the push is, and how slowly it dies."
+      },
+      "tweaks": [
+        {
+          "id": "vca.accent",
+          "try": "Ride it from 2 to 9 over two bars",
+          "hear": "The staircase grows out of a flat run."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Drop to 3",
+          "hear": "The pushes are small and quick to die, and the four notes come out nearly level."
+        }
+      ]
+    },
+    {
+      "id": "b1-long-and-short",
+      "name": "Long and Short",
+      "ref": "DECAY ridden under a line whose accents always stay short",
+      "artist": "Acid trance",
+      "tags": ["bass", "acid", "trance", "90s"],
+      "level": 3,
+      "blurb": "Turn DECAY up and the plain notes stretch, while the accents stay clipped.",
+      "how": "DECAY sets how fast the filter closes, but an accented note ignores it and always closes quickly. With DECAY low, the two sound alike apart from their loudness. Turn it up and they part company: the plain notes drawl, and the accents snap across them. One knob gives the line its rhythm.",
+      "phrase": {
+        "bpm": 138,
+        "loop": true,
+        "steps": [
+          [0, 40, 0.5, 0.8],
+          [0.5, 40, 0.1375, 1],
+          [1, 43, 0.5, 0.8],
+          [1.5, 40, 0.1375, 0.8],
+          [1.75, 38, 0.1375, 1],
+          [2, 40, 0.5, 0.8],
+          [2.5, 35, 0.1375, 1],
+          [3, 38, 0.5, 0.8],
+          [3.5, 40, 0.5, 0.8],
+          [4, 40, 0.5, 0.8],
+          [4.5, 40, 0.1375, 1],
+          [5, 45, 0.5, 0.8],
+          [5.5, 43, 0.1375, 0.8],
+          [5.75, 40, 0.1375, 1],
+          [6, 38, 0.5, 0.8],
+          [6.5, 35, 0.1375, 1],
+          [7, 38, 0.5, 0.8],
+          [7.5, 35, 0.5, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Everything short",
+          "module": "filter",
+          "why": "A strong squelch with DECAY low, so all the notes are the same size.\n- WAVE Sawtooth\n- PITCH 0 · 0 st\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 8\n- DEPTH (envelope to filter) 6\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 7\n- SATURATION ON/OFF off\n- Listen for: a tight, clipped line.",
+          "set": {
+            "vco.wave": "saw",
+            "vco.pitch": 0,
+            "vcf.cutoff": 2.5,
+            "vcf.resonance": 8,
+            "vcf.depth": 6,
+            "env.decay": 1.5,
+            "vca.accent": 7,
+            "sat.on": false
+          }
+        },
+        {
+          "title": "Stretch the plain notes",
+          "module": "env",
+          "why": "DECAY up. The accents do not follow.\n- DECAY 5 · 510 ms\n- Listen for: long, wet notes with short, sharp ones across them.",
+          "set": {
+            "env.decay": 5
+          }
+        },
+        {
+          "title": "A little space",
+          "module": "fx",
+          "why": "A dotted eighth at 138 BPM, kept low so it does not hide the difference in length.\n- DELAY ON/OFF on\n- Delay TIME 8.4 · 330 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a light rattle behind the line.",
+          "set": {
+            "dly.on": true,
+            "dly.time": 8.4,
+            "dly.feedback": 2,
+            "dly.level": 3
+          }
+        }
+      ],
+      "context": {
+        "env.decay": "The length of the plain notes, and the knob to ride.",
+        "vca.accent": "Which notes snap, and how hard."
+      },
+      "tweaks": [
+        {
+          "id": "env.decay",
+          "try": "Ride it between 1.5 and 8",
+          "hear": "The line goes from clipped to drawling. The accents never change length."
+        },
+        {
+          "id": "vca.accent",
+          "try": "Turn it to 0",
+          "hear": "The accented notes lose their push, and are only short."
+        }
+      ]
+    },
+    {
+      "id": "b1-wobble-by-hand",
+      "name": "Wobble by Hand",
+      "ref": "A half-time dubstep bass with a hand on CUT OFF doing an LFO’s job",
+      "artist": "Dubstep",
+      "tags": ["bass", "dubstep", "uk", "wobble"],
+      "level": 3,
+      "blurb": "The B1 has no LFO, so your wrist is the LFO.",
+      "how": "A dubstep wobble is a low-pass filter opening and closing in time, and most synths give the job to an LFO. The B1 has none. A slow enough wobble can be played by hand: CUT OFF up and back once every two beats. DEPTH is at 0, so nothing else moves the filter, and the saturation makes each opening growl.",
+      "phrase": {
+        "bpm": 140,
+        "loop": true,
+        "steps": [
+          [0, 29, 1.75, 0.8],
+          [2, 29, 1.75, 0.8],
+          [4, 32, 1.75, 0.8],
+          [6, 27, 1, 0.8],
+          [7, 28, 0.75, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A long, dark note",
+          "module": "osc",
+          "why": "A sawtooth held for most of half a bar, with the filter nearly shut. DECAY is long, so the note lasts through its wobble.\n- WAVE Sawtooth\n- PITCH 0 · 0 st\n- CUTOFF 1.5 · 314 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 0\n- DECAY 9 · 1.6 s\n- ACCENT (VCA) 0\n- DELAY ON/OFF off\n- Listen for: a low hum.",
+          "set": {
+            "vco.wave": "saw",
+            "vco.pitch": 0,
+            "vcf.cutoff": 1.5,
+            "vcf.resonance": 5,
+            "vcf.depth": 0,
+            "env.decay": 9,
+            "vca.accent": 0,
+            "dly.on": false
+          }
+        },
+        {
+          "title": "Something to growl with",
+          "module": "fx",
+          "why": "DRIVE thickens the opening and holds the note up as it fades.\n- SATURATION ON/OFF on\n- Saturation DRIVE 6\n- Saturation TONE 5\n- Listen for: a heavier hum, waiting.",
+          "set": {
+            "sat.on": true,
+            "sat.drive": 6,
+            "sat.tone": 5
+          }
+        },
+        {
+          "title": "Play the wobble",
+          "module": "filter",
+          "why": "Nothing new to set. Turn CUT OFF up to about 5 and back, once for each long note. The song does it for you.\n- Listen for: one slow “wow” to a note."
+        }
+      ],
+      "context": {
+        "vcf.cutoff": "The wobble. Its speed is your wrist’s.",
+        "sat.drive": "How much the open part growls."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Turn it up and back once every two beats, then once a bar",
+          "hear": "The same notes, at half the speed: the wobble is the rhythm."
+        },
+        {
+          "id": "sat.tone",
+          "try": "Raise to 9",
+          "hear": "The growl turns to a rasp."
+        }
+      ]
+    },
+    {
+      "id": "b1-dive-on-pitch",
+      "name": "Dive on PITCH",
+      "ref": "A long sub note pulled down a fifth by the tuning knob",
+      "artist": "Trap",
+      "tags": ["bass", "trap", "hip hop", "sub"],
+      "level": 3,
+      "blurb": "PITCH is there for tuning. Turned while a note rings, it is a bend.",
+      "how": "The B1 has no pitch wheel, but PITCH tunes the oscillator over a fifth each way, and it works while a note sounds. Hold a long sub and turn PITCH to the bottom, and the note falls away under the beat. Bring it back to the centre in the gap, where nobody hears it. A slide would need another key. This does not.",
+      "phrase": {
+        "bpm": 140,
+        "loop": true,
+        "steps": [
+          [0, 29, 1.5, 0.8],
+          [1.5, 29, 0.5, 0.8],
+          [2.5, 29, 1, 0.8],
+          [3.5, 32, 0.5, 0.8],
+          [4, 29, 1.5, 0.8],
+          [5, 29, 1.75, 0.8],
+          [7, 29, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A long sub",
+          "module": "osc",
+          "why": "The square through a nearly shut filter, with a slow DECAY, so a held note lasts long enough to bend.\n- WAVE Square\n- PITCH 0 · 0 st\n- CUTOFF 1.5 · 314 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 2\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- DELAY ON/OFF off\n- Listen for: a deep, round boom.",
+          "set": {
+            "vco.wave": "sq",
+            "vco.pitch": 0,
+            "vcf.cutoff": 1.5,
+            "vcf.resonance": 0,
+            "vcf.depth": 2,
+            "env.decay": 8,
+            "vca.accent": 0,
+            "dly.on": false
+          }
+        },
+        {
+          "title": "Make it carry",
+          "module": "fx",
+          "why": "Some DRIVE, so small speakers have harmonics to follow the bend by.\n- SATURATION ON/OFF on\n- Saturation DRIVE 5\n- Saturation TONE 4\n- Listen for: the same boom with an edge.",
+          "set": {
+            "sat.on": true,
+            "sat.drive": 5,
+            "sat.tone": 4
+          }
+        },
+        {
+          "title": "Pull it down",
+          "module": "osc",
+          "why": "Nothing new to set. On the last long note, turn PITCH from the centre to the bottom, and back after the short note that follows. The song plays it.\n- Listen for: the floor dropping out at the end of the phrase."
+        }
+      ],
+      "context": {
+        "vco.pitch": "The bend. At the centre it is in tune.",
+        "env.decay": "Long, so there is still a note there at the bottom."
+      },
+      "tweaks": [
+        {
+          "id": "vco.pitch",
+          "try": "Turn it to −7 through the last long note, then back to 0 in the gap",
+          "hear": "The sub dives a fifth and comes back in tune."
+        },
+        {
+          "id": "sat.drive",
+          "try": "Raise to 9",
+          "hear": "A torn, buzzing dive."
+        }
+      ]
+    },
+    {
+      "id": "b1-slides-in-breaths",
+      "name": "Slides in Breaths",
+      "ref": "A sliding lead that strikes again at the start of every phrase, before it can fade",
+      "artist": "Acid jazz",
+      "tags": ["lead", "glide", "expressive", "melodic"],
+      "level": 3,
+      "blurb": "Three or four notes to a breath: slide through them, then strike again.",
+      "how": "A slid note glides from the last one and does not start the envelope again. That gives it its voice, and it is also a trap: a long run of slides shares one fading envelope and sinks as it goes. So the tune is phrased as a singer would phrase it. Each breath is one struck note with a few slid after it, and the next breath strikes afresh.",
+      "phrase": {
+        "bpm": 100,
+        "loop": true,
+        "steps": [
+          [0, 52, 0.78, 0.8],
+          [0.75, 55, 0.28, 0.8],
+          [1, 57, 0.75, 0.8],
+          [2.5, 59, 0.53, 0.8],
+          [3, 62, 0.53, 0.8],
+          [3.5, 59, 0.75, 0.8],
+          [4.5, 57, 0.28, 0.8],
+          [4.75, 55, 0.28, 0.8],
+          [5, 52, 1, 0.8],
+          [6.5, 50, 0.53, 0.8],
+          [7, 52, 0.78, 0.8],
+          [7.75, 55, 0.1375, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A voice",
+          "module": "filter",
+          "why": "A sawtooth with a gentle peak. DEPTH is low: a big sweep would only be heard on the struck notes.\n- WAVE Sawtooth\n- PITCH 0 · 0 st\n- CUTOFF 4.5 · 968 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 1\n- DECAY 8 · 1.2 s: long enough for one breath, not for two.\n- ACCENT (VCA) 0\n- Listen for: phrases that lean from note to note, each a little softer at its end.",
+          "set": {
+            "vco.wave": "saw",
+            "vco.pitch": 0,
+            "vcf.cutoff": 4.5,
+            "vcf.resonance": 4,
+            "vcf.depth": 1,
+            "env.decay": 8,
+            "vca.accent": 0
+          }
+        },
+        {
+          "title": "Hold the ends up",
+          "module": "fx",
+          "why": "Light saturation lifts the quiet end of each breath.\n- SATURATION ON/OFF on\n- Saturation DRIVE 3.5\n- Saturation TONE 4\n- Listen for: a warmer, steadier voice.",
+          "set": {
+            "sat.on": true,
+            "sat.drive": 3.5,
+            "sat.tone": 4
+          }
+        },
+        {
+          "title": "Fill the breaths",
+          "module": "fx",
+          "why": "A dotted eighth at 100 BPM. The rests between the phrases leave it room.\n- DELAY ON/OFF on\n- Delay TIME 9.6 · 450 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 4\n- Listen for: each phrase trailing into the gap after it.",
+          "set": {
+            "dly.on": true,
+            "dly.time": 9.6,
+            "dly.feedback": 3.5,
+            "dly.level": 4
+          }
+        }
+      ],
+      "context": {
+        "env.decay": "The length of a breath.",
+        "vcf.cutoff": "How wide the voice opens."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride it between 4 and 6.5, up through each phrase",
+          "hear": "The voice swells into the high notes, which the envelope will not do by itself."
+        },
+        {
+          "id": "env.decay",
+          "try": "Drop to 4",
+          "hear": "Each phrase runs out of breath before its last note."
         }
       ]
     }
