@@ -17320,7 +17320,7 @@
       "fx": {
         "chorus": {
           "rate": 0.268,
-          "depth": 0.4
+          "depth": 0.25
         },
         "reverb": {
           "size": 1,

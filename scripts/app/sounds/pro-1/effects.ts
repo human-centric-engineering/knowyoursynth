@@ -133,7 +133,7 @@ export const EFFECTS: Record<string, PatternFx> = {
   'abrasive-fm-drone': voiced(40, { drive: [0.24, 4600], room: [3.6, 0.28] }),
   'radiophonic-drone': voiced(40, { echo: [0.5, 0.42, 0.24], room: [4.4, 0.34] }),
   'wandering-sine-tones': voiced(40, { echo: [0.5, 0.45, 0.28], room: [5, 0.38] }),
-  'p1-aguirre-drone': voiced(50, { chorus: [0.3, 0.4], room: [5, 0.38] }),
+  'p1-aguirre-drone': voiced(50, { chorus: [0.3, 0.25], room: [5, 0.38] }),
   'p1-brokendate-pad': voiced(90, {
     chorus: [0.4, 0.35],
     echo: [0.75, 0.3, 0.16],
