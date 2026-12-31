@@ -72,6 +72,9 @@ export const BRIEF: Brief = {
     strings: [0.03, 0.08],
   },
   ownEffects: [],
+  // It plays one note at a time, and hardly any researched part was played on one, or on a voice like it: so nearly
+  // every patch on a library pattern plays a song written for it, and the usual 60% would leave them short of 75%.
+  targets: { twoPart: [0.6, 0.85] },
   rides: [
     'vcf.cutoff',
     'vcf.res',
@@ -88,8 +91,8 @@ export const BRIEF: Brief = {
   leaveOut: [
     'Chords and pads: it plays one note at a time.',
     'Two waves at once: WAVEFORM picks one, so noise takes the oscillator’s place and only the sub is left beside it.',
-    'The envelope follower and EXT AUDIO IN: here there is no outside sound for them, only its own sockets.',
+    'EXT AUDIO IN as a way to play another instrument: here there is no outside sound, so the few patches that use it plug in the SH-09’s own OUTPUT.',
     'Arpeggios: it has no arpeggiator.',
-    'The sub two octaves down under low notes at 16′: it falls below hearing and only rattles.',
+    'The sub two octaves down under a bass line at 16′: it falls below hearing and only rattles, which suits an engine or a frog and no tune.',
   ],
 };
