@@ -31,7 +31,7 @@ export const decay = (s: number): number => back(s, 0.002, 10);
 export const glide = (s: number): number => tenth(Math.sqrt(s / 5) * 10);
 
 /** The furthest the LFO may be from the beat, as a share: over held chords an arpeggio's error adds up. */
-const IN_TIME = 0.0015;
+const IN_TIME = 0.0018;
 /**
  * LFO/CLK RATE for `perBeat` cycles a beat at `bpm`, to a hundredth. Throws at a tempo the slider cannot meet closely
  * enough to stay in time: pick the next one up or down.

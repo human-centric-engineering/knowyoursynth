@@ -9659,6 +9659,194 @@
     {
       "sound": "donner-b1/b1-slides-in-breaths",
       "pattern": "researched:donner-b1-songs/b1-slides-in-breaths"
+    },
+    {
+      "sound": "sh-101/sh101-three-floors-down",
+      "pattern": "researched:sh-101-songs/sh101-three-floors-down"
+    },
+    {
+      "sound": "sh-101/sh101-steppers-dub-bass",
+      "pattern": "researched:sh-101-songs/sh101-steppers-dub-bass"
+    },
+    {
+      "sound": "sh-101/sh101-garage-organ-bass",
+      "pattern": "researched:sh-101-songs/sh101-garage-organ-bass"
+    },
+    {
+      "sound": "sh-101/sh101-grime-square",
+      "pattern": "researched:sh-101-songs/sh101-grime-square"
+    },
+    {
+      "sound": "sh-101/sh101-post-punk-pick",
+      "pattern": "researched:sh-101-songs/sh101-post-punk-pick"
+    },
+    {
+      "sound": "sh-101/sh101-deep-house-round",
+      "pattern": "researched:sh-101-songs/sh101-deep-house-round"
+    },
+    {
+      "sound": "sh-101/sh101-rave-offbeat",
+      "pattern": "researched:sh-101-songs/sh101-rave-offbeat"
+    },
+    {
+      "sound": "sh-101/sh101-ebm-hammer",
+      "pattern": "researched:sh-101-songs/sh101-ebm-hammer"
+    },
+    {
+      "sound": "sh-101/sh101-filter-house-bass",
+      "pattern": "researched:sh-101-songs/sh101-filter-house-bass"
+    },
+    {
+      "sound": "sh-101/sh101-disco-octaves",
+      "pattern": "researched:sh-101-songs/sh101-disco-octaves"
+    },
+    {
+      "sound": "sh-101/sh101-detroit-sequence-bass",
+      "pattern": "researched:sh-101-songs/sh101-detroit-sequence-bass"
+    },
+    {
+      "sound": "sh-101/sh101-wow-bass",
+      "pattern": "researched:sh-101-songs/sh101-wow-bass"
+    },
+    {
+      "sound": "sh-101/sh101-psy-roll",
+      "pattern": "researched:sh-101-songs/sh101-psy-roll"
+    },
+    {
+      "sound": "sh-101/sh101-tuned-peak-bass",
+      "pattern": "researched:sh-101-songs/sh101-tuned-peak-bass"
+    },
+    {
+      "sound": "sh-101/sh101-bleep-sub",
+      "pattern": "researched:sh-101-songs/sh101-bleep-sub"
+    },
+    {
+      "sound": "sh-101/sh101-boom-sine",
+      "pattern": "researched:sh-101-songs/sh101-boom-sine"
+    },
+    {
+      "sound": "sh-101/sh101-log-drum",
+      "pattern": "researched:sh-101-songs/sh101-log-drum"
+    },
+    {
+      "sound": "sh-101/sh101-rubber-pulse",
+      "pattern": "researched:sh-101-songs/sh101-rubber-pulse"
+    },
+    {
+      "sound": "sh-101/sh101-two-squeezes",
+      "pattern": "researched:sh-101-songs/sh101-two-squeezes"
+    },
+    {
+      "sound": "sh-101/sh101-one-oscillator-reese",
+      "pattern": "researched:sh-101-songs/sh101-one-oscillator-reese"
+    },
+    {
+      "sound": "sh-101/sh101-told-to-slide",
+      "pattern": "researched:sh-101-songs/sh101-told-to-slide"
+    },
+    {
+      "sound": "sh-101/sh101-every-note-slides",
+      "pattern": "researched:sh-101-songs/sh101-every-note-slides"
+    },
+    {
+      "sound": "sh-101/sh101-acid-by-fingers",
+      "pattern": "researched:sh-101-songs/sh101-acid-by-fingers"
+    },
+    {
+      "sound": "sh-101/sh101-warp-bass",
+      "pattern": "researched:sh-101-songs/sh101-warp-bass"
+    },
+    {
+      "sound": "sh-101/sh101-slurred-pocket",
+      "pattern": "researched:sh-101-songs/sh101-slurred-pocket"
+    },
+    {
+      "sound": "sh-101/sh101-one-breath",
+      "pattern": "researched:sh-101-songs/sh101-one-breath"
+    },
+    {
+      "sound": "sh-101/sh101-one-finger-sixteenths",
+      "pattern": "researched:sh-101-songs/sh101-one-finger-sixteenths"
+    },
+    {
+      "sound": "sh-101/sh101-motorway-eighths",
+      "pattern": "researched:sh-101-songs/sh101-motorway-eighths"
+    },
+    {
+      "sound": "sh-101/sh101-triplet-roll",
+      "pattern": "researched:sh-101-songs/sh101-triplet-roll"
+    },
+    {
+      "sound": "sh-101/sh101-half-on-half-off",
+      "pattern": "researched:sh-101-songs/sh101-half-on-half-off"
+    },
+    {
+      "sound": "sh-101/sh101-wobble-on-the-key",
+      "pattern": "researched:sh-101-songs/sh101-wobble-on-the-key"
+    },
+    {
+      "sound": "sh-101/sh101-keys-reset-the-clock",
+      "pattern": "researched:sh-101-songs/sh101-keys-reset-the-clock"
+    },
+    {
+      "sound": "sh-101/sh101-width-machine",
+      "pattern": "researched:sh-101-songs/sh101-width-machine"
+    },
+    {
+      "sound": "sh-101/sh101-random-vowels",
+      "pattern": "researched:sh-101-songs/sh101-random-vowels"
+    },
+    {
+      "sound": "sh-101/sh101-human-touch-bass",
+      "pattern": "researched:sh-101-songs/sh101-human-touch-bass"
+    },
+    {
+      "sound": "sh-101/sh101-joined-notes-share",
+      "pattern": "researched:sh-101-songs/sh101-joined-notes-share"
+    },
+    {
+      "sound": "sh-101/sh101-sandpaper-bass",
+      "pattern": "researched:sh-101-songs/sh101-sandpaper-bass"
+    },
+    {
+      "sound": "sh-101/sh101-tick-tock-bass",
+      "pattern": "researched:sh-101-songs/sh101-tick-tock-bass"
+    },
+    {
+      "sound": "sh-101/sh101-throat-bass",
+      "pattern": "researched:sh-101-songs/sh101-throat-bass"
+    },
+    {
+      "sound": "sh-101/sh101-lever-growl",
+      "pattern": "researched:sh-101-songs/sh101-lever-growl"
+    },
+    {
+      "sound": "sh-101/sh101-lever-dive",
+      "pattern": "researched:sh-101-songs/sh101-lever-dive"
+    },
+    {
+      "sound": "sh-101/sh101-lever-wah-funk",
+      "pattern": "researched:sh-101-songs/sh101-lever-wah-funk"
+    },
+    {
+      "sound": "sh-101/sh101-deep-pulse-bass",
+      "pattern": "researched:sh-101-songs/sh101-deep-pulse-bass"
+    },
+    {
+      "sound": "sh-101/sh101-electric-bass",
+      "pattern": "researched:sh-101-songs/sh101-electric-bass"
+    },
+    {
+      "sound": "sh-101/sh101-funky-bass",
+      "pattern": "researched:sh-101-songs/sh101-funky-bass"
+    },
+    {
+      "sound": "sh-101/sh101-lfo-chug",
+      "pattern": "researched:sh-101-songs/sh101-lfo-chug"
+    },
+    {
+      "sound": "sh-101/sh101-tuba",
+      "pattern": "researched:sh-101-songs/sh101-tuba"
     }
   ],
   "notDefault": [
