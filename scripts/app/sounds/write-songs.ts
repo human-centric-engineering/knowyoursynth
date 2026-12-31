@@ -40,6 +40,7 @@ const TASKS: Record<string, { task: string; at: string }> = {
   'take-5': { task: 't-517', at: '2026-12-30' },
   'donner-b1': { task: 't-519', at: '2026-12-31' },
   'pro-1': { task: 't-495', at: '2026-12-31' },
+  'sh-101': { task: 't-520', at: '2026-12-31' },
 };
 const RULING =
   'no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02)';
