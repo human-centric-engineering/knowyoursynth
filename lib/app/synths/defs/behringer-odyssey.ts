@@ -1684,6 +1684,7 @@ const behringerOdyssey: SynthDef & { version: number } = {
     ],
   },
   toEngine,
+  ownEffects: { drive: 'Drive' },
 };
 
 export default behringerOdyssey;

@@ -76,6 +76,17 @@ describe('FxRack collapsed summary', () => {
     expect(header().textContent).toContain('off · this patch comes with Delay');
   });
 
+  it('says which of the synth’s own effects are on, folded or not, and nothing where none are', () => {
+    const { rerender } = render(<FxRack fx={FX_DEFAULT} own={['Delay']} onChange={vi.fn()} />);
+    expect(screen.getByText(/already using its own Delay/)).toBeInTheDocument();
+    rerender(<FxRack fx={FX_DEFAULT} own={['Overdrive', 'Reverb']} deck onChange={vi.fn()} />);
+    expect(screen.getByText(/its own Overdrive and Reverb/).textContent).toContain(
+      'Add from the rack only what it lacks'
+    );
+    rerender(<FxRack fx={FX_DEFAULT} onChange={vi.fn()} />);
+    expect(screen.queryByText(/already using its own/)).toBeNull();
+  });
+
   it('keeps the cards hidden while folded', () => {
     setup();
     expect(screen.queryByText('Drive')).toBeNull();

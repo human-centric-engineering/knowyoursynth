@@ -833,6 +833,7 @@ const donnerB1: SynthDef & { version: number } = {
     values: { 'vcf.cutoff': 10, 'vcf.resonance': 0, 'vcf.depth': 0, 'vca.accent': 0 },
   },
   toEngine,
+  ownEffects: { drive: 'Saturation' },
 };
 
 export default donnerB1;

@@ -1332,6 +1332,7 @@ const jupiter4: SynthDef & { version: number } = {
   // The wheel stands in for the BEND/MODULATION lever (`toEngine` above). MIDI's own number for a mod wheel is CC 1.
   performance: { wheel: { cc: 1 } },
   toEngine,
+  ownEffects: { chorus: 'Ensemble' },
   modular,
   // its slope is not documented, where the engine's ladder is 24 dB
   slopeUnstated: true,

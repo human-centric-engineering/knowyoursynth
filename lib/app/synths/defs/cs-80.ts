@@ -1743,6 +1743,7 @@ const cs80: SynthDef & { version: number } = {
     values: { 'ch1.lpf': 10, 'ch1.resL': 0 },
   },
   toEngine,
+  ownEffects: { tremolo: (v) => (v['trem.tremolo'] === 'on' ? 'Tremolo' : 'Chorus') },
   voiceParts: [{ name: 'Channel I' }, { name: 'Channel II' }],
   signalNames: {
     env1: 'the filter envelope',

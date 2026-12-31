@@ -316,7 +316,24 @@ describe('Library: patches that come with effects (`f-patch-effects`)', () => {
     const bare = { ...sounds[1], fx: undefined, defaultPattern: undefined };
     render(<Library presets={[{ ...sounds[0], fx }, bare]} currentId={null} onSelect={vi.fn()} />);
     const marks = screen.getAllByRole('img', { name: /^Comes with/ });
-    expect(marks.map((m) => m.getAttribute('aria-label'))).toEqual(['Comes with Delay and Reverb']);
+    expect(marks.map((m) => m.getAttribute('aria-label'))).toEqual([
+      'Comes with Delay and Reverb from the effects rack',
+    ]);
+  });
+
+  it('marks a patch that uses the synth’s own effects apart from one that comes with the rack’s', () => {
+    const bare = { ...sounds[1], fx: undefined, defaultPattern: undefined };
+    const own = (p: { id: string }) => (p.id === bare.id ? ['Saturation', 'Delay'] : []);
+    const rack = { ...sounds[0], fx: { reverb: { size: 0.4, mix: 0.2 } } };
+    render(<Library presets={[rack, bare]} ownEffects={own} currentId={null} onSelect={vi.fn()} />);
+    const rowOf = (name: string) => screen.getByText(name).closest('li')!;
+    expect(
+      within(rowOf(bare.name)).getByRole('img', {
+        name: 'Uses the synth’s own Saturation and Delay',
+      })
+    ).toBeInTheDocument();
+    expect(within(rowOf(bare.name)).queryByRole('img', { name: /^Comes with/ })).toBeNull();
+    expect(within(rowOf(rack.name)).queryByRole('img', { name: /^Uses/ })).toBeNull();
   });
 });
 
