@@ -84,7 +84,7 @@ export const EFFECTS: Record<string, PatternFx> = {
   }),
   'sh101-oboe-squeeze': voiced(72, { room: [2.8, 0.26] }),
   'sh101-one-squeeze-a-phrase': voiced(104, { echo: [0.5, 0.25, 0.18], room: [1.6, 0.18] }),
-  'sh101-bright-up-high': voiced(120, {
+  'sh101-brighter-climb': voiced(120, {
     chorus: [0.6, 0.3],
     echo: [0.75, 0.3, 0.2],
     room: [1.6, 0.16],

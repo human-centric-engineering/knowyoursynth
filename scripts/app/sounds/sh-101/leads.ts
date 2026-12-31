@@ -631,7 +631,7 @@ export const LEADS: SoundSpec[] = [
     ],
   },
   {
-    id: 'sh101-bright-up-high',
+    id: 'sh101-brighter-climb',
     name: 'Brighter as It Climbs',
     ref: 'KYBD, the slider that ties the filter to the keyboard, on a lead that covers two octaves',
     artist: 'Italo disco',

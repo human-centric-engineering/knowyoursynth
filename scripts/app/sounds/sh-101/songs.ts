@@ -1136,7 +1136,7 @@ const LEADS: RiffSong[] = [
       'G and C, then E minor and D. PULSE WIDTH is moved once a bar, so one channel plays three characters.',
   },
   {
-    sound: 'sh101-bright-up-high',
+    sound: 'sh101-brighter-climb',
     name: 'Brighter as it climbs: two more ladders',
     role: 'lead_line',
     genre: 'Italo disco',
@@ -2324,7 +2324,7 @@ const REST: RiffSong[] = [
   {
     sound: 'sh101-saucer-landing',
     name: 'Saucer landing: it has seen you',
-    role: 'ambient',
+    role: 'lead_line',
     genre: 'Film music',
     b: beats('G5:7.5 . . .', '. . . .', 'D#5:7.5 . . .', '. . . .'),
     lanes: {

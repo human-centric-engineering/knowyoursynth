@@ -9464,7 +9464,7 @@
       }
     },
     {
-      "key": "researched:sh-101-songs/sh101-bright-up-high",
+      "key": "researched:sh-101-songs/sh101-brighter-climb",
       "name": "Brighter as it climbs: two more ladders",
       "role": "lead_line",
       "tempo": { "min": 102, "max": 138 },
@@ -9557,7 +9557,7 @@
         ],
         "chain": [0, 0, 0, 1]
       },
-      "sounds": ["sh-101/sh101-bright-up-high"],
+      "sounds": ["sh-101/sh101-brighter-climb"],
       "research": {
         "work": "An original pattern, written for the sound",
         "part": "The whole song: parts AAAB",
@@ -20912,7 +20912,7 @@
     {
       "key": "researched:sh-101-songs/sh101-saucer-landing",
       "name": "Saucer landing: it has seen you",
-      "role": "ambient",
+      "role": "lead_line",
       "tempo": { "min": 51, "max": 69 },
       "inspiredBy": { "kind": "genre", "label": "Film music" },
       "fidelity": "in_the_style_of",
