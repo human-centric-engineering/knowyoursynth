@@ -83,7 +83,7 @@ const EXPORTED: {
   { id: 'deckards-dream', sounds: 13, timeline: 3, relatives: 3, unusual: 8, limits: 3 },
   { id: 'protein', sounds: 13, timeline: 6, relatives: 3, unusual: 9, limits: 3 },
   { id: 'crema', sounds: 13, timeline: 5, relatives: 3, unusual: 7, limits: 3 },
-  { id: 'sh-09', sounds: 13, timeline: 5, relatives: 3, unusual: 9, limits: 4 },
+  { id: 'sh-09', sounds: 150, timeline: 5, relatives: 3, unusual: 9, limits: 4 },
   { id: 'sh-5', sounds: 16, timeline: 7, relatives: 3, unusual: 10, limits: 5 },
   { id: 'ms-5', sounds: 10, timeline: 4, relatives: 2, unusual: 8, limits: 4 },
   { id: 'minimoog-model-d', sounds: 150, timeline: 9, relatives: 5, unusual: 35, limits: 4 },

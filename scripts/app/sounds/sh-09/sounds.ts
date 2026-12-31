@@ -8,6 +8,15 @@
  * See `.context/app/sound-specs.md`.
  */
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
+import { BASSES } from '@/scripts/app/sounds/sh-09/basses';
+import { KEYS } from '@/scripts/app/sounds/sh-09/keys';
+import { LEADS } from '@/scripts/app/sounds/sh-09/leads';
+import { PERCUSSION } from '@/scripts/app/sounds/sh-09/percussion';
+import { SCENES } from '@/scripts/app/sounds/sh-09/scenes';
+import { SEQUENCES } from '@/scripts/app/sounds/sh-09/sequences';
+import { STRINGS } from '@/scripts/app/sounds/sh-09/strings';
+
+export { EFFECTS } from '@/scripts/app/sounds/sh-09/effects';
 
 export const SOUNDS: SoundSpec[] = [
   {
@@ -166,12 +175,12 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'sh09-sub-bass',
     name: 'Sub Bass',
-    ref: 'A sawtooth with a square two octaves under it, the deep, plucked synth bass of 1980s electronic pop',
+    ref: 'A sawtooth with a square an octave under it, the deep, plucked synth bass of 1980s electronic pop',
     artist: 'Synth-pop',
     tags: ['bass', '80s'],
     level: 1,
     blurb: 'A round, deep bass from the sawtooth and the sub-oscillator.',
-    how: 'The sub-oscillator is a square locked one or two octaves under the VCO, so it adds depth with no tuning to do. Mixed under the sawtooth and through a filter the envelope plucks open, it makes a full bass from one oscillator. Decay and release are the same, so a note ends the same way whether it is held or let go.',
+    how: 'The sub-oscillator is a square locked one or two octaves under the VCO, so it adds depth with no tuning to do. One octave is enough for notes this low: at two, it would sit below what an ear can hear. Mixed under the sawtooth and through a filter the envelope plucks open, it makes a full bass from one oscillator. Decay and release are the same, so a note ends the same way whether it is held or let go.',
     bpm: 116,
     riff: [
       [0, 45, 0.4],
@@ -195,11 +204,11 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Add the sub-oscillator',
         module: 'mixer',
-        why: 'SUB OSC up in the mixer, with the switch on the square two octaves down.',
+        why: 'SUB OSC up in the mixer, with the switch on the square one octave down.',
         set: {
-          'sub.mode': 'sq2',
+          'sub.mode': 'sq1',
           'mix.sub': 7,
-          'vco.range': '16',
+          'vco.range': '8',
         },
         listen: 'a deep floor under the sawtooth that moves with every note.',
       },
@@ -498,12 +507,12 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'sh09-trill',
     name: 'Square-Wave Trill',
-    ref: 'The LFO square jumping the pitch by a whole tone, an automatic trill on a flute-like lead',
+    ref: 'The LFO square jumping the pitch across a whole tone, an automatic trill on a flute-like lead',
     artist: 'Electronic pop',
     tags: ['lead', 'trill'],
     level: 2,
-    blurb: 'Every held note trills a tone up and down by itself.',
-    how: 'The modulator’s square wave jumps between two values, so on the VCO’s pitch it gives a trill. VCO MOD sets the interval: here about a whole tone. The rate is the speed of the trill.',
+    blurb: 'Every held note trills between two notes a tone apart, by itself.',
+    how: 'The modulator’s square wave jumps between two values, so on the VCO’s pitch it gives a trill. It goes as far below the key as above it: here a semitone each way, which makes a whole tone in all. So the key you press is the note between the two you hear, and is never heard itself. VCO MOD sets the distance and RATE the speed.',
     bpm: 90,
     riff: [
       [0, 72, 1.8],
@@ -528,13 +537,13 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Trill with the square',
         module: 'lfo',
-        why: 'The modulator on square, a fast rate, and VCO MOD set so the jump is about a whole tone.',
+        why: 'The modulator on square, a fast rate, and VCO MOD set so the jump is a semitone to each side of the key.',
         set: {
           'lfo.mode': 'square',
           'lfo.rate': 7,
           'vco.mod': 2.9,
         },
-        listen: 'each note flicking a tone up and back.',
+        listen: 'each note flicking between the semitone above it and the one below.',
       },
     ],
     context: {},
@@ -542,7 +551,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         id: 'vco.mod',
         try: 'Raise VCO MOD to 5',
-        hear: 'A wider jump, about a sixth.',
+        hear: 'A wider jump, three semitones to each side: a tritone in all.',
       },
     ],
   },
@@ -554,7 +563,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['fx', 'sample-hold', '70s'],
     level: 1,
     blurb: 'A held note burbles through random pitches, like a 1970s film computer.',
-    how: 'Random (S/H) takes a new random value from the noise on every cycle of the modulator. Sent to the VCO, each value is a new pitch; RATE sets how often it jumps. A sharp envelope on GATE + TRIG keeps each note clear.',
+    how: 'Random (S/H) takes a new random value from the noise on every cycle of the modulator. Sent to the VCO, each value is a new pitch, here up to two semitones either side of the key; RATE sets how often it jumps. A sharp envelope on GATE + TRIG keeps each note clear.',
     bpm: 90,
     riff: [
       [0, 60, 3.6],
@@ -600,7 +609,7 @@ export const SOUNDS: SoundSpec[] = [
     artist: 'Electronic',
     tags: ['seq', 'sample-hold'],
     level: 2,
-    blurb: 'A steady note whose tone jumps to a new random colour on every beat.',
+    blurb: 'A steady note whose tone jumps to a new random colour twice in every beat.',
     how: 'The manual’s favourite use of S/H: on the VCF with plenty of resonance. The pitch stays put while the tone leaps around it at the modulator’s rate.',
     bpm: 100,
     riff: [[0, 48, 7.6]],
@@ -611,10 +620,10 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The modulator on Random (S/H), sent to the filter with VCF MOD.',
         set: {
           'lfo.mode': 'sh',
-          'lfo.rate': 6,
+          'lfo.rate': 5.83,
           'vcf.mod': 6,
         },
-        listen: 'the tone of a held note changing several times a second.',
+        listen: 'the tone of a held note changing a little over three times a second.',
       },
       {
         title: 'Resonance makes it sing',
@@ -636,7 +645,7 @@ export const SOUNDS: SoundSpec[] = [
       },
       {
         id: 'env.mode',
-        try: 'Set the envelope to LFO and lower sustain to 0',
+        try: 'Set the envelope to LFO, lower S to 0 and raise D to 5.5',
         hear: 'A new pluck on every step.',
       },
     ],
@@ -649,7 +658,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['seq', 'rhythm', '80s'],
     level: 2,
     blurb: 'One held key pulses in a steady rhythm, each pulse a fresh pluck.',
-    how: 'With the envelope switch on LFO, the envelope starts again on every cycle of the modulator while a key is held. A short envelope with no sustain turns that into a train of plucks; RATE sets the tempo.',
+    how: 'With the envelope switch on LFO, the envelope starts again on every cycle of the modulator while a key is held. A short envelope with no sustain turns that into a train of plucks. RATE sets the tempo: here four to the beat. The modulator runs freely and does not wait for your key, so the pulses are even, but a note may begin partway through one.',
     bpm: 100,
     riff: [
       [0, 45, 3.8],
@@ -661,13 +670,13 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Retrigger from the LFO',
         module: 'env',
-        why: 'The envelope on LFO, short with no sustain, and the modulator at about six pulses a second.',
+        why: 'The envelope on LFO, short with no sustain, and the modulator at four pulses to the beat, between six and seven a second.',
         set: {
           'env.mode': 'lfo',
           'env.decay': 5.2,
           'env.sustain': 0,
           'env.release': 5.2,
-          'lfo.rate': 7,
+          'lfo.rate': 7.26,
         },
         listen: 'a held note breaking into a stream of short plucks.',
       },
@@ -688,8 +697,8 @@ export const SOUNDS: SoundSpec[] = [
     tweaks: [
       {
         id: 'lfo.rate',
-        try: 'Change RATE',
-        hear: 'The pulses speeding up or slowing down.',
+        try: 'Lower RATE to 5.83',
+        hear: 'Half the speed: two pulses to the beat.',
       },
     ],
   },
@@ -701,7 +710,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['lead', 'sine'],
     level: 3,
     blurb: 'A pure, whistling sine played by the filter itself, with no oscillator at all.',
-    how: 'At the top of RESONANCE the VCF rings on its own as a sine wave. It follows the keyboard, so it plays in tune; CUTOFF FREQ. sets where it sits. With the VCO mixed out, the filter is the only sound, and VCF MOD gives it vibrato.',
+    how: 'At the top of RESONANCE the VCF rings on its own as a sine wave. It follows the keyboard, and CUTOFF FREQ. tunes it: at 4.3 it whistles the note you play. With the VCO mixed out, the filter is the only sound, and a trace of VCF MOD gives it vibrato.',
     bpm: 76,
     riff: [
       [0, 72, 1.8],
@@ -723,21 +732,21 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Let the filter ring',
         module: 'filter',
-        why: 'RESONANCE fully up makes the filter oscillate; the cutoff puts its pitch near the note played.',
+        why: 'RESONANCE fully up makes the filter oscillate; the cutoff puts its pitch on the note played.',
         set: {
           'vcf.res': 10,
-          'vcf.cutoff': 4.7,
+          'vcf.cutoff': 4.3,
         },
         listen: 'a pure whistle that follows the keys.',
       },
       {
         title: 'Shape and vibrato',
         module: 'env',
-        why: 'A soft attack and release, and delayed sine on the cutoff, which here is the pitch.',
+        why: 'A soft attack and release, and delayed sine on the cutoff, which here is the pitch. Keep VCF MOD tiny: at 1 it would swing nearly half an octave each way.',
         set: {
           'env.attack': 4,
           'env.release': 5,
-          'vcf.mod': 1,
+          'vcf.mod': 0.12,
           'lfo.delay': 5,
           'lfo.rate': 6.5,
         },
@@ -808,4 +817,11 @@ export const SOUNDS: SoundSpec[] = [
       },
     ],
   },
+  ...BASSES,
+  ...LEADS,
+  ...SEQUENCES,
+  ...PERCUSSION,
+  ...SCENES,
+  ...KEYS,
+  ...STRINGS,
 ];

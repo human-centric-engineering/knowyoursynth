@@ -21,7 +21,7 @@ export const LEADS: SoundSpec[] = [
   // ── Filter FM ──
   {
     id: 'ms1-hurdy-gurdy',
-    name: 'Hurdy-Gurdy',
+    name: 'Wheel and Strings',
     ref: 'The hurdy-gurdy, a string rubbed by a wheel, with a loose bridge that buzzes against the wood',
     artist: 'Medieval folk',
     tags: ['lead', 'fm', 'folk'],

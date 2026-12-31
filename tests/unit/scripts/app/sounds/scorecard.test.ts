@@ -33,6 +33,7 @@ import { BRIEF as PRO_1 } from '@/scripts/app/sounds/pro-1/brief';
 import { BRIEF as PRO_800 } from '@/scripts/app/sounds/pro-800/brief';
 import { score } from '@/scripts/app/sounds/scorecard';
 import { BRIEF as SH_101 } from '@/scripts/app/sounds/sh-101/brief';
+import { BRIEF as SH_09 } from '@/scripts/app/sounds/sh-09/brief';
 import { BRIEF as TAKE_5 } from '@/scripts/app/sounds/take-5/brief';
 import { BRIEF as TB_303 } from '@/scripts/app/sounds/tb-303/brief';
 import { BRIEF as TD_3 } from '@/scripts/app/sounds/td-3/brief';
@@ -52,6 +53,7 @@ const BRIEFS: Record<string, Brief> = {
   'take-5': TAKE_5,
   'donner-b1': DONNER_B1,
   'sh-101': SH_101,
+  'sh-09': SH_09,
   'ms-1': MS_1,
 };
 const [written] = writeSounds(modelD, SOUNDS.slice(0, 1));

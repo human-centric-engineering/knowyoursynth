@@ -338,7 +338,7 @@ export const EFFECT_SOUNDS: SoundSpec[] = [
     tags: ['fx', 'riser', '2010s'],
     level: 1,
     blurb: 'Up, and up, and up, and then nothing.',
-    how: 'Two things rise at once. Hold a low key, press a high one without letting go, and PORTAMENTO takes seconds to climb there. Meanwhile the envelope’s attack, just as slow, opens the filter and lets the noise in. When you lift your hands everything stops, and that silence is what the drop falls into.',
+    how: 'Two things rise at once. Hold a low key, press a high one, let go of the low one straight after, and PORTAMENTO takes seconds to climb. On GATE the lowest key held is the one you hear, so the climb starts as the low key lifts. Meanwhile the envelope’s attack, just as slow, opens the filter and lets the noise in. When you lift your hands everything stops, and that silence is what the drop falls into.',
     bpm: 128,
     riff: line(
       'C3:2^ . C6:28 .',

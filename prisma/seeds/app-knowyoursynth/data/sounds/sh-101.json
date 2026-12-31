@@ -11435,7 +11435,7 @@
       "tags": ["fx", "riser", "2010s"],
       "level": 1,
       "blurb": "Up, and up, and up, and then nothing.",
-      "how": "Two things rise at once. Hold a low key, press a high one without letting go, and PORTAMENTO takes seconds to climb there. Meanwhile the envelope’s attack, just as slow, opens the filter and lets the noise in. When you lift your hands everything stops, and that silence is what the drop falls into.",
+      "how": "Two things rise at once. Hold a low key, press a high one, let go of the low one straight after, and PORTAMENTO takes seconds to climb. On GATE the lowest key held is the one you hear, so the climb starts as the low key lifts. Meanwhile the envelope’s attack, just as slow, opens the filter and lets the noise in. When you lift your hands everything stops, and that silence is what the drop falls into.",
       "phrase": {
         "bpm": 128,
         "loop": true,
@@ -11961,7 +11961,7 @@
       "tags": ["pluck", "glide", "world"],
       "level": 2,
       "blurb": "A sharp pluck, and now and then a note that is pulled up after it has sounded.",
-      "how": "The bend comes after the pluck, so it must not pluck again. With the trigger on GATE a joined note only moves the pitch, and AUTO makes that move a slide. Pluck D, then press E without lifting: one string, struck once, pulled up a tone. Notes with a gap between them are plucked as usual.",
+      "how": "The bend comes after the pluck, so it must not pluck again. With the trigger on GATE a joined note only moves the pitch, and AUTO makes that move a slide. Pluck D, press E, and only then lift D. On GATE the lowest key held is the one you hear, so the note bends as D comes up: one string, struck once, pulled up a tone. Notes with a gap between them are plucked as usual.",
       "phrase": {
         "bpm": 84,
         "loop": true,
