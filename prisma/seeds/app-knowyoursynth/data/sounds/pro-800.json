@@ -13332,10 +13332,11 @@
         {
           "title": "Take the top off",
           "module": "filter",
-          "why": "A lowish cutoff keeps the slides gentle.\n- CUTOFF 5 · 566 Hz\n- RESONANCE 1.5 · 15 %\n- Listen for: the same chords, further away.",
+          "why": "A lowish cutoff keeps the slides gentle. KEYBOARD at 1/2 lets higher notes stay a little brighter.\n- CUTOFF 5 · 566 Hz\n- RESONANCE 1.5 · 15 %\n- Filter keyboard tracking 1/2\n- Listen for: the same chords, further away.",
           "set": {
             "vcf.cutoff": 5,
-            "vcf.res": 1.5
+            "vcf.res": 1.5,
+            "vcf.kbd": "half"
           }
         },
         {
@@ -13419,9 +13420,10 @@
         {
           "title": "The bite",
           "module": "filter",
-          "why": "The filter starts nearly closed and the envelope throws it open.\n- CUTOFF 4.2 · 320 Hz\n- RESONANCE 1.5 · 15 %\n- Filter envelope amount +3\n- Filter envelope attack 1.5 · 4 ms\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 3 · 30 %\n- Listen for: a “wah” at the front of each chord.",
+          "why": "The filter starts nearly closed and the envelope throws it open. KEYBOARD at 1/2 lets higher notes stay a little brighter.\n- CUTOFF 4.2 · 320 Hz\n- Filter keyboard tracking 1/2\n- RESONANCE 1.5 · 15 %\n- Filter envelope amount +3\n- Filter envelope attack 1.5 · 4 ms\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 3 · 30 %\n- Listen for: a “wah” at the front of each chord.",
           "set": {
             "vcf.cutoff": 4.2,
+            "vcf.kbd": "half",
             "vcf.res": 1.5,
             "vcf.env": 3,
             "fenv.attack": 1.5,
@@ -13867,9 +13869,10 @@
         {
           "title": "Push it out",
           "module": "filter",
-          "why": "A brass envelope that stays fairly open.\n- CUTOFF 4.8 · 490 Hz\n- Filter envelope amount +2.4\n- Filter envelope attack 2 · 8 ms\n- Filter envelope decay 6 · 610 ms\n- Filter envelope sustain 5 · 50 %\n- Listen for: the chord leaning forward.",
+          "why": "A brass envelope that stays fairly open. KEYBOARD at 1/2 lets higher notes stay a little brighter.\n- CUTOFF 4.8 · 490 Hz\n- Filter keyboard tracking 1/2\n- Filter envelope amount +2.4\n- Filter envelope attack 2 · 8 ms\n- Filter envelope decay 6 · 610 ms\n- Filter envelope sustain 5 · 50 %\n- Listen for: the chord leaning forward.",
           "set": {
             "vcf.cutoff": 4.8,
+            "vcf.kbd": "half",
             "vcf.env": 2.4,
             "fenv.attack": 2,
             "fenv.decay": 6,
@@ -13979,10 +13982,11 @@
         {
           "title": "Stay in the way",
           "module": "filter",
-          "why": "The filter is open and has no envelope of its own, to leave the sweep to the sync.\n- CUTOFF 6.8 · 2.0 kHz\n- RESONANCE 1 · 10 %\n- Listen for: all of the tear, with only the fizz taken off.",
+          "why": "The filter is open and has no envelope of its own, to leave the sweep to the sync. KEYBOARD at 1/2 lets higher notes stay a little brighter.\n- CUTOFF 6.8 · 2.0 kHz\n- RESONANCE 1 · 10 %\n- Filter keyboard tracking 1/2\n- Listen for: all of the tear, with only the fizz taken off.",
           "set": {
             "vcf.cutoff": 6.8,
-            "vcf.res": 1
+            "vcf.res": 1,
+            "vcf.kbd": "half"
           }
         },
         {

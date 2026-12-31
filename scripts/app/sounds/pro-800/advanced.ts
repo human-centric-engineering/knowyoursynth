@@ -44,8 +44,8 @@ export const ADVANCED: SoundSpec[] = [
       {
         title: 'Take the top off',
         module: 'filter',
-        why: 'A lowish cutoff keeps the slides gentle.',
-        set: { 'vcf.cutoff': 5, 'vcf.res': 1.5 },
+        why: 'A lowish cutoff keeps the slides gentle. KEYBOARD at 1/2 lets higher notes stay a little brighter.',
+        set: { 'vcf.cutoff': 5, 'vcf.res': 1.5, 'vcf.kbd': 'half' },
         listen: 'the same chords, further away.',
       },
       {
@@ -99,9 +99,10 @@ export const ADVANCED: SoundSpec[] = [
       {
         title: 'The bite',
         module: 'filter',
-        why: 'The filter starts nearly closed and the envelope throws it open.',
+        why: 'The filter starts nearly closed and the envelope throws it open. KEYBOARD at 1/2 lets higher notes stay a little brighter.',
         set: {
           'vcf.cutoff': 4.2,
+          'vcf.kbd': 'half',
           'vcf.res': 1.5,
           'vcf.env': 3,
           'fenv.attack': 1.5,
@@ -392,9 +393,10 @@ export const ADVANCED: SoundSpec[] = [
       {
         title: 'Push it out',
         module: 'filter',
-        why: 'A brass envelope that stays fairly open.',
+        why: 'A brass envelope that stays fairly open. KEYBOARD at 1/2 lets higher notes stay a little brighter.',
         set: {
           'vcf.cutoff': 4.8,
+          'vcf.kbd': 'half',
           'vcf.env': 2.4,
           'fenv.attack': 2,
           'fenv.decay': 6,
@@ -465,8 +467,8 @@ export const ADVANCED: SoundSpec[] = [
       {
         title: 'Stay in the way',
         module: 'filter',
-        why: 'The filter is open and has no envelope of its own, to leave the sweep to the sync.',
-        set: { 'vcf.cutoff': 6.8, 'vcf.res': 1 },
+        why: 'The filter is open and has no envelope of its own, to leave the sweep to the sync. KEYBOARD at 1/2 lets higher notes stay a little brighter.',
+        set: { 'vcf.cutoff': 6.8, 'vcf.res': 1, 'vcf.kbd': 'half' },
         listen: 'all of the tear, with only the fizz taken off.',
       },
       {

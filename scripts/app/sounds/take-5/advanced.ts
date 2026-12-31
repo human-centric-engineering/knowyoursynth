@@ -619,8 +619,8 @@ export const ADVANCED: SoundSpec[] = [
       {
         title: 'Struck and left to ring',
         module: 'amp',
-        why: 'No sustain and a long decay.',
-        set: { 'env2.decay': 7, 'env2.sustain': 0, 'env2.release': 6.5 },
+        why: 'No sustain and a long decay. CUTOFF comes down a little, to round off the strike.',
+        set: { 'vcf.cutoff': 7, 'env2.decay': 7, 'env2.sustain': 0, 'env2.release': 6.5 },
         listen: 'a glass bell.',
       },
       {
@@ -684,8 +684,8 @@ export const ADVANCED: SoundSpec[] = [
       {
         title: 'Let it ring',
         module: 'amp',
-        why: 'A long decay, to leave time for the change to be heard.',
-        set: { 'env2.decay': 7.2, 'env2.sustain': 1, 'env2.release': 6 },
+        why: 'A long decay, to leave time for the change to be heard. CUTOFF comes down a little, to round off the strike.',
+        set: { 'vcf.cutoff': 7, 'env2.decay': 7.2, 'env2.sustain': 1, 'env2.release': 6 },
         listen: 'one long, even ring.',
       },
       {
@@ -758,8 +758,8 @@ export const ADVANCED: SoundSpec[] = [
       {
         title: 'Hit it',
         module: 'amp',
-        why: 'A short decay and no sustain.',
-        set: { 'env2.decay': 5, 'env2.sustain': 0, 'env2.release': 4.5 },
+        why: 'A short decay and no sustain. CUTOFF comes down a little, to round off the strike.',
+        set: { 'vcf.cutoff': 7, 'env2.decay': 5, 'env2.sustain': 0, 'env2.release': 4.5 },
         listen: 'the same can, sixteen times.',
       },
       {

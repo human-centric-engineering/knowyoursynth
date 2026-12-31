@@ -16753,8 +16753,9 @@
         {
           "title": "Struck and left to ring",
           "module": "amp",
-          "why": "No sustain and a long decay.\n- ENV 2 DECAY 7 · 1.6 s\n- ENV 2 SUSTAIN 0 · 0 %\n- ENV 2 RELEASE 6.5 · 1.1 s\n- Listen for: a glass bell.",
+          "why": "No sustain and a long decay. CUTOFF comes down a little, to round off the strike.\n- CUTOFF 7 · 2.3 kHz\n- ENV 2 DECAY 7 · 1.6 s\n- ENV 2 SUSTAIN 0 · 0 %\n- ENV 2 RELEASE 6.5 · 1.1 s\n- Listen for: a glass bell.",
           "set": {
+            "vcf.cutoff": 7,
             "env2.decay": 7,
             "env2.sustain": 0,
             "env2.release": 6.5
@@ -16850,8 +16851,9 @@
         {
           "title": "Let it ring",
           "module": "amp",
-          "why": "A long decay, to leave time for the change to be heard.\n- ENV 2 DECAY 7.2 · 1.9 s\n- ENV 2 SUSTAIN 1 · 10 %\n- ENV 2 RELEASE 6 · 700 ms\n- Listen for: one long, even ring.",
+          "why": "A long decay, to leave time for the change to be heard. CUTOFF comes down a little, to round off the strike.\n- CUTOFF 7 · 2.3 kHz\n- ENV 2 DECAY 7.2 · 1.9 s\n- ENV 2 SUSTAIN 1 · 10 %\n- ENV 2 RELEASE 6 · 700 ms\n- Listen for: one long, even ring.",
           "set": {
+            "vcf.cutoff": 7,
             "env2.decay": 7.2,
             "env2.sustain": 1,
             "env2.release": 6
@@ -16951,8 +16953,9 @@
         {
           "title": "Hit it",
           "module": "amp",
-          "why": "A short decay and no sustain.\n- ENV 2 DECAY 5 · 300 ms\n- ENV 2 SUSTAIN 0 · 0 %\n- ENV 2 RELEASE 4.5 · 190 ms\n- Listen for: the same can, sixteen times.",
+          "why": "A short decay and no sustain. CUTOFF comes down a little, to round off the strike.\n- CUTOFF 7 · 2.3 kHz\n- ENV 2 DECAY 5 · 300 ms\n- ENV 2 SUSTAIN 0 · 0 %\n- ENV 2 RELEASE 4.5 · 190 ms\n- Listen for: the same can, sixteen times.",
           "set": {
+            "vcf.cutoff": 7,
             "env2.decay": 5,
             "env2.sustain": 0,
             "env2.release": 4.5
