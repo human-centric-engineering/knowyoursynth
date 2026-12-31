@@ -13,6 +13,11 @@
  */
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
 import { BASSES } from '@/scripts/app/sounds/sh-101/basses';
+import { LEADS } from '@/scripts/app/sounds/sh-101/leads';
+import { SEQUENCES } from '@/scripts/app/sounds/sh-101/sequences';
+import { EFFECT_SOUNDS } from '@/scripts/app/sounds/sh-101/effect-sounds';
+import { PERCUSSION } from '@/scripts/app/sounds/sh-101/percussion';
+import { KEYBOARDS, PLUCKS } from '@/scripts/app/sounds/sh-101/plucks';
 import { attack, clock, cutoff, decay, glide, lfo } from '@/scripts/app/sounds/sh-101/kit';
 
 export { EFFECTS } from '@/scripts/app/sounds/sh-101/effects';
@@ -855,4 +860,13 @@ const FIRST: SoundSpec[] = [
   },
 ];
 
-export const SOUNDS: SoundSpec[] = [...FIRST, ...BASSES];
+export const SOUNDS: SoundSpec[] = [
+  ...FIRST,
+  ...BASSES,
+  ...LEADS,
+  ...SEQUENCES,
+  ...EFFECT_SOUNDS,
+  ...PLUCKS,
+  ...KEYBOARDS,
+  ...PERCUSSION,
+];

@@ -433,9 +433,9 @@ export const BASSES: SoundSpec[] = [
         'mixer',
         'SAW and PULSE together, both from the same VCO, so they lock into one hard wave.',
         {
-          'mix.saw': 7,
-          'mix.pulse': 7,
-          'mix.sub': 4,
+          'mix.saw': 9,
+          'mix.pulse': 9,
+          'mix.sub': 7,
           'sub.wave': 'oct1_square',
           'vco.pw': 4,
           'vco.pwm_mode': 'man',

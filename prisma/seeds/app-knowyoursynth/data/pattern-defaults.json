@@ -9847,6 +9847,326 @@
     {
       "sound": "sh-101/sh101-tuba",
       "pattern": "researched:sh-101-songs/sh101-tuba"
+    },
+    {
+      "sound": "sh-101/sh101-first-solo",
+      "pattern": "researched:sh-101-songs/sh101-first-solo"
+    },
+    {
+      "sound": "sh-101/sh101-grace-notes",
+      "pattern": "researched:sh-101-songs/sh101-grace-notes"
+    },
+    {
+      "sound": "sh-101/sh101-elastic-lead",
+      "pattern": "researched:sh-101-songs/sh101-elastic-lead"
+    },
+    {
+      "sound": "sh-101/sh101-acid-scream",
+      "pattern": "researched:sh-101-songs/sh101-acid-scream"
+    },
+    {
+      "sound": "sh-101/sh101-shimmer-solo",
+      "pattern": "researched:sh-101-songs/sh101-shimmer-solo"
+    },
+    {
+      "sound": "sh-101/sh101-stadium-one",
+      "pattern": "researched:sh-101-songs/sh101-stadium-one"
+    },
+    {
+      "sound": "sh-101/sh101-warehouse-hoover",
+      "pattern": "researched:sh-101-songs/sh101-warehouse-hoover"
+    },
+    {
+      "sound": "sh-101/sh101-oboe-squeeze",
+      "pattern": "researched:sh-101-songs/sh101-oboe-squeeze"
+    },
+    {
+      "sound": "sh-101/sh101-one-squeeze-a-phrase",
+      "pattern": "researched:sh-101-songs/sh101-one-squeeze-a-phrase"
+    },
+    {
+      "sound": "sh-101/sh101-cartridge-hero",
+      "pattern": "researched:sh-101-songs/sh101-cartridge-hero"
+    },
+    {
+      "sound": "sh-101/sh101-bright-up-high",
+      "pattern": "researched:sh-101-songs/sh101-bright-up-high"
+    },
+    {
+      "sound": "sh-101/sh101-desert-whistle",
+      "pattern": "researched:sh-101-songs/sh101-desert-whistle"
+    },
+    {
+      "sound": "sh-101/sh101-hands-in-the-air",
+      "pattern": "researched:sh-101-songs/sh101-hands-in-the-air"
+    },
+    {
+      "sound": "sh-101/sh101-bottle-pipe",
+      "pattern": "researched:sh-101-songs/sh101-bottle-pipe"
+    },
+    {
+      "sound": "sh-101/sh101-late-vibrato",
+      "pattern": "researched:sh-101-songs/sh101-late-vibrato"
+    },
+    {
+      "sound": "sh-101/sh101-plunger-trumpet",
+      "pattern": "researched:sh-101-songs/sh101-plunger-trumpet"
+    },
+    {
+      "sound": "sh-101/sh101-bent-blue",
+      "pattern": "researched:sh-101-songs/sh101-bent-blue"
+    },
+    {
+      "sound": "sh-101/sh101-talking-lever",
+      "pattern": "researched:sh-101-songs/sh101-talking-lever"
+    },
+    {
+      "sound": "sh-101/sh101-push-to-growl",
+      "pattern": "researched:sh-101-songs/sh101-push-to-growl"
+    },
+    {
+      "sound": "sh-101/sh101-square-trill",
+      "pattern": "researched:sh-101-songs/sh101-square-trill"
+    },
+    {
+      "sound": "sh-101/sh101-key-in-the-middle",
+      "pattern": "researched:sh-101-songs/sh101-key-in-the-middle"
+    },
+    {
+      "sound": "sh-101/sh101-bad-reception",
+      "pattern": "researched:sh-101-songs/sh101-bad-reception"
+    },
+    {
+      "sound": "sh-101/sh101-patchwork-lead",
+      "pattern": "researched:sh-101-songs/sh101-patchwork-lead"
+    },
+    {
+      "sound": "sh-101/sh101-village-band",
+      "pattern": "researched:sh-101-songs/sh101-village-band"
+    },
+    {
+      "sound": "sh-101/sh101-tremolo-picking",
+      "pattern": "researched:sh-101-songs/sh101-tremolo-picking"
+    },
+    {
+      "sound": "sh-101/sh101-trance-gate-lead",
+      "pattern": "researched:sh-101-songs/sh101-trance-gate-lead"
+    },
+    {
+      "sound": "sh-101/sh101-flutter-shuffle",
+      "pattern": "researched:sh-101-songs/sh101-flutter-shuffle"
+    },
+    {
+      "sound": "sh-101/sh101-west-coast-worm",
+      "pattern": "researched:sh-101-songs/sh101-west-coast-worm"
+    },
+    {
+      "sound": "sh-101/sh101-pulse-stairs",
+      "pattern": "researched:sh-101-songs/sh101-pulse-stairs"
+    },
+    {
+      "sound": "sh-101/sh101-violin",
+      "pattern": "researched:sh-101-songs/sh101-violin"
+    },
+    {
+      "sound": "sh-101/sh101-first-arpeggio",
+      "pattern": "researched:sh-101-songs/sh101-first-arpeggio"
+    },
+    {
+      "sound": "sh-101/sh101-glass-runs",
+      "pattern": "researched:sh-101-songs/sh101-glass-runs"
+    },
+    {
+      "sound": "sh-101/sh101-dice-arpeggio",
+      "pattern": "researched:sh-101-songs/sh101-dice-arpeggio"
+    },
+    {
+      "sound": "sh-101/sh101-octave-answer",
+      "pattern": "researched:sh-101-songs/sh101-octave-answer"
+    },
+    {
+      "sound": "sh-101/sh101-light-and-shade",
+      "pattern": "researched:sh-101-songs/sh101-light-and-shade"
+    },
+    {
+      "sound": "sh-101/sh101-triplet-ladder",
+      "pattern": "researched:sh-101-songs/sh101-triplet-ladder"
+    },
+    {
+      "sound": "sh-101/sh101-one-voice-chord",
+      "pattern": "researched:sh-101-songs/sh101-one-voice-chord"
+    },
+    {
+      "sound": "sh-101/sh101-coast-road",
+      "pattern": "researched:sh-101-songs/sh101-coast-road"
+    },
+    {
+      "sound": "sh-101/sh101-curling-steps",
+      "pattern": "researched:sh-101-songs/sh101-curling-steps"
+    },
+    {
+      "sound": "sh-101/sh101-gliding-ladder",
+      "pattern": "researched:sh-101-songs/sh101-gliding-ladder"
+    },
+    {
+      "sound": "sh-101/sh101-zap-ladder",
+      "pattern": "researched:sh-101-songs/sh101-zap-ladder"
+    },
+    {
+      "sound": "sh-101/sh101-big-wheel",
+      "pattern": "researched:sh-101-songs/sh101-big-wheel"
+    },
+    {
+      "sound": "sh-101/sh101-shaker-ladder",
+      "pattern": "researched:sh-101-songs/sh101-shaker-ladder"
+    },
+    {
+      "sound": "sh-101/sh101-pinched-runs",
+      "pattern": "researched:sh-101-songs/sh101-pinched-runs"
+    },
+    {
+      "sound": "sh-101/sh101-washed-out-run",
+      "pattern": "researched:sh-101-songs/sh101-washed-out-run"
+    },
+    {
+      "sound": "sh-101/sh101-five-over-four",
+      "pattern": "researched:sh-101-songs/sh101-five-over-four"
+    },
+    {
+      "sound": "sh-101/sh101-three-over-two",
+      "pattern": "researched:sh-101-songs/sh101-three-over-two"
+    },
+    {
+      "sound": "sh-101/sh101-any-note-one-key",
+      "pattern": "researched:sh-101-songs/sh101-any-note-one-key"
+    },
+    {
+      "sound": "sh-101/sh101-berlin-lines",
+      "pattern": "researched:sh-101-songs/sh101-berlin-lines"
+    },
+    {
+      "sound": "sh-101/sh101-peak-hour",
+      "pattern": "researched:sh-101-songs/sh101-peak-hour"
+    },
+    {
+      "sound": "sh-101/sh101-pebbles",
+      "pattern": "researched:sh-101-songs/sh101-pebbles"
+    },
+    {
+      "sound": "sh-101/sh101-ratchet",
+      "pattern": "researched:sh-101-songs/sh101-ratchet"
+    },
+    {
+      "sound": "sh-101/sh101-threes-in-the-filter",
+      "pattern": "researched:sh-101-songs/sh101-threes-in-the-filter"
+    },
+    {
+      "sound": "sh-101/sh101-slides-for-accents",
+      "pattern": "researched:sh-101-songs/sh101-slides-for-accents"
+    },
+    {
+      "sound": "sh-101/sh101-reed-clock",
+      "pattern": "researched:sh-101-songs/sh101-reed-clock"
+    },
+    {
+      "sound": "sh-101/sh101-random-filter",
+      "pattern": "researched:sh-101-songs/sh101-random-filter"
+    },
+    {
+      "sound": "sh-101/sh101-clocked-arp",
+      "pattern": "researched:sh-101-songs/sh101-clocked-arp"
+    },
+    {
+      "sound": "sh-101/sh101-synth-drum",
+      "pattern": "researched:sh-101-songs/sh101-synth-drum"
+    },
+    {
+      "sound": "sh-101/sh101-jazz-organ",
+      "pattern": "researched:sh-101-songs/sh101-jazz-organ"
+    },
+    {
+      "sound": "sh-101/sh101-nylon-string",
+      "pattern": "researched:sh-101-songs/sh101-nylon-string"
+    },
+    {
+      "sound": "sh-101/sh101-koto-bend",
+      "pattern": "researched:sh-101-songs/sh101-koto-bend"
+    },
+    {
+      "sound": "sh-101/sh101-wire-snap",
+      "pattern": "researched:sh-101-songs/sh101-wire-snap"
+    },
+    {
+      "sound": "sh-101/sh101-music-box",
+      "pattern": "researched:sh-101-songs/sh101-music-box"
+    },
+    {
+      "sound": "sh-101/sh101-whistled-marimba",
+      "pattern": "researched:sh-101-songs/sh101-whistled-marimba"
+    },
+    {
+      "sound": "sh-101/sh101-harp-sweep",
+      "pattern": "researched:sh-101-songs/sh101-harp-sweep"
+    },
+    {
+      "sound": "sh-101/sh101-buzzing-bridge",
+      "pattern": "researched:sh-101-songs/sh101-buzzing-bridge"
+    },
+    {
+      "sound": "sh-101/sh101-one-note-stab",
+      "pattern": "researched:sh-101-songs/sh101-one-note-stab"
+    },
+    {
+      "sound": "sh-101/sh101-sunrise-pluck",
+      "pattern": "researched:sh-101-songs/sh101-sunrise-pluck"
+    },
+    {
+      "sound": "sh-101/sh101-pinched-clav",
+      "pattern": "researched:sh-101-songs/sh101-pinched-clav"
+    },
+    {
+      "sound": "sh-101/sh101-parlour-harmonium",
+      "pattern": "researched:sh-101-songs/sh101-parlour-harmonium"
+    },
+    {
+      "sound": "sh-101/sh101-quill-harpsichord",
+      "pattern": "researched:sh-101-songs/sh101-quill-harpsichord"
+    },
+    {
+      "sound": "sh-101/sh101-toy-piano",
+      "pattern": "researched:sh-101-songs/sh101-toy-piano"
+    },
+    {
+      "sound": "sh-101/sh101-picture-palace",
+      "pattern": "researched:sh-101-songs/sh101-picture-palace"
+    },
+    {
+      "sound": "sh-101/sh101-garage-band-organ",
+      "pattern": "researched:sh-101-songs/sh101-garage-band-organ"
+    },
+    {
+      "sound": "sh-101/sh101-held-hats",
+      "pattern": "researched:sh-101-songs/sh101-held-hats"
+    },
+    {
+      "sound": "sh-101/sh101-whistle-bongos",
+      "pattern": "researched:sh-101-songs/sh101-whistle-bongos"
+    },
+    {
+      "sound": "sh-101/sh101-one-voice-kit",
+      "pattern": "researched:sh-101-songs/sh101-one-voice-kit"
+    },
+    {
+      "sound": "sh-101/sh101-lever-cuica",
+      "pattern": "researched:sh-101-songs/sh101-lever-cuica"
+    },
+    {
+      "sound": "sh-101/sh101-throttle",
+      "pattern": "researched:sh-101-songs/sh101-throttle"
+    },
+    {
+      "sound": "sh-101/sh101-saucer-landing",
+      "pattern": "researched:sh-101-songs/sh101-saucer-landing"
     }
   ],
   "notDefault": [
