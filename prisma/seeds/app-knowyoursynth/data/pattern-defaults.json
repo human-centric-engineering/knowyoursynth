@@ -11235,6 +11235,494 @@
     {
       "sound": "ms-1/ms1-dial-up",
       "pattern": "researched:ms-1-songs/ms1-dial-up"
+    },
+    {
+      "sound": "sh-5/sh5-floor-stays-put",
+      "pattern": "researched:sh-5-songs/sh5-floor-stays-put"
+    },
+    {
+      "sound": "sh-5/sh5-fifth-in-basement",
+      "pattern": "researched:sh-5-songs/sh5-fifth-in-basement"
+    },
+    {
+      "sound": "sh-5/sh5-boxwood",
+      "pattern": "researched:sh-5-songs/sh5-boxwood"
+    },
+    {
+      "sound": "sh-5/sh5-torn-paper",
+      "pattern": "researched:sh-5-songs/sh5-torn-paper"
+    },
+    {
+      "sound": "sh-5/sh5-talking-floorboards",
+      "pattern": "researched:sh-5-songs/sh5-talking-floorboards"
+    },
+    {
+      "sound": "sh-5/sh5-note-nobody-played",
+      "pattern": "researched:sh-5-songs/sh5-note-nobody-played"
+    },
+    {
+      "sound": "sh-5/sh5-width-hits-first",
+      "pattern": "researched:sh-5-songs/sh5-width-hits-first"
+    },
+    {
+      "sound": "sh-5/sh5-slow-blade",
+      "pattern": "researched:sh-5-songs/sh5-slow-blade"
+    },
+    {
+      "sound": "sh-5/sh5-clocked-eighths",
+      "pattern": "researched:sh-5-songs/sh5-clocked-eighths"
+    },
+    {
+      "sound": "sh-5/sh5-pump-from-within",
+      "pattern": "researched:sh-5-songs/sh5-pump-from-within"
+    },
+    {
+      "sound": "sh-5/sh5-threes-under-fours",
+      "pattern": "researched:sh-5-songs/sh5-threes-under-fours"
+    },
+    {
+      "sound": "sh-5/sh5-top-and-bottom",
+      "pattern": "researched:sh-5-songs/sh5-top-and-bottom"
+    },
+    {
+      "sound": "sh-5/sh5-through-a-keyhole",
+      "pattern": "researched:sh-5-songs/sh5-through-a-keyhole"
+    },
+    {
+      "sound": "sh-5/sh5-four-step-filter",
+      "pattern": "researched:sh-5-songs/sh5-four-step-filter"
+    },
+    {
+      "sound": "sh-5/sh5-liquid-dice",
+      "pattern": "researched:sh-5-songs/sh5-liquid-dice"
+    },
+    {
+      "sound": "sh-5/sh5-plectrum",
+      "pattern": "researched:sh-5-songs/sh5-plectrum"
+    },
+    {
+      "sound": "sh-5/sh5-wide-saws-small-room",
+      "pattern": "researched:sh-5-songs/sh5-wide-saws-small-room"
+    },
+    {
+      "sound": "sh-5/sh5-fretless-elbow",
+      "pattern": "researched:sh-5-songs/sh5-fretless-elbow"
+    },
+    {
+      "sound": "sh-5/sh5-gravel-pit",
+      "pattern": "researched:sh-5-songs/sh5-gravel-pit"
+    },
+    {
+      "sound": "sh-5/sh5-tide-bass",
+      "pattern": "researched:sh-5-songs/sh5-tide-bass"
+    },
+    {
+      "sound": "sh-5/sh5-factory-gate",
+      "pattern": "researched:sh-5-songs/sh5-factory-gate"
+    },
+    {
+      "sound": "sh-5/sh5-wire-in-the-rubber",
+      "pattern": "researched:sh-5-songs/sh5-wire-in-the-rubber"
+    },
+    {
+      "sound": "sh-5/sh5-side-door-reese",
+      "pattern": "researched:sh-5-songs/sh5-side-door-reese"
+    },
+    {
+      "sound": "sh-5/sh5-tear-along-the-line",
+      "pattern": "researched:sh-5-songs/sh5-tear-along-the-line"
+    },
+    {
+      "sound": "sh-5/sh5-sync-by-hand",
+      "pattern": "researched:sh-5-songs/sh5-sync-by-hand"
+    },
+    {
+      "sound": "sh-5/sh5-slow-tear",
+      "pattern": "researched:sh-5-songs/sh5-slow-tear"
+    },
+    {
+      "sound": "sh-5/sh5-sirens-in-the-wire",
+      "pattern": "researched:sh-5-songs/sh5-sirens-in-the-wire"
+    },
+    {
+      "sound": "sh-5/sh5-two-faces",
+      "pattern": "researched:sh-5-songs/sh5-two-faces"
+    },
+    {
+      "sound": "sh-5/sh5-choirboy",
+      "pattern": "researched:sh-5-songs/sh5-choirboy"
+    },
+    {
+      "sound": "sh-5/sh5-ah-to-ee",
+      "pattern": "researched:sh-5-songs/sh5-ah-to-ee"
+    },
+    {
+      "sound": "sh-5/sh5-nose-and-throat",
+      "pattern": "researched:sh-5-songs/sh5-nose-and-throat"
+    },
+    {
+      "sound": "sh-5/sh5-flutter-tongue",
+      "pattern": "researched:sh-5-songs/sh5-flutter-tongue"
+    },
+    {
+      "sound": "sh-5/sh5-three-notes-two-strings",
+      "pattern": "researched:sh-5-songs/sh5-three-notes-two-strings"
+    },
+    {
+      "sound": "sh-5/sh5-crossed-swords",
+      "pattern": "researched:sh-5-songs/sh5-crossed-swords"
+    },
+    {
+      "sound": "sh-5/sh5-thin-ice",
+      "pattern": "researched:sh-5-songs/sh5-thin-ice"
+    },
+    {
+      "sound": "sh-5/sh5-telephone-solo",
+      "pattern": "researched:sh-5-songs/sh5-telephone-solo"
+    },
+    {
+      "sound": "sh-5/sh5-only-one-shakes",
+      "pattern": "researched:sh-5-songs/sh5-only-one-shakes"
+    },
+    {
+      "sound": "sh-5/sh5-both-blades",
+      "pattern": "researched:sh-5-songs/sh5-both-blades"
+    },
+    {
+      "sound": "sh-5/sh5-pipers-hand",
+      "pattern": "researched:sh-5-songs/sh5-pipers-hand"
+    },
+    {
+      "sound": "sh-5/sh5-long-slide-home",
+      "pattern": "researched:sh-5-songs/sh5-long-slide-home"
+    },
+    {
+      "sound": "sh-5/sh5-unsteady-hand",
+      "pattern": "researched:sh-5-songs/sh5-unsteady-hand"
+    },
+    {
+      "sound": "sh-5/sh5-sparks-off-the-wheel",
+      "pattern": "researched:sh-5-songs/sh5-sparks-off-the-wheel"
+    },
+    {
+      "sound": "sh-5/sh5-minor-shout",
+      "pattern": "researched:sh-5-songs/sh5-minor-shout"
+    },
+    {
+      "sound": "sh-5/sh5-fuzz-into-feedback",
+      "pattern": "researched:sh-5-songs/sh5-fuzz-into-feedback"
+    },
+    {
+      "sound": "sh-5/sh5-second-string-bends",
+      "pattern": "researched:sh-5-songs/sh5-second-string-bends"
+    },
+    {
+      "sound": "sh-5/sh5-octave-flicker",
+      "pattern": "researched:sh-5-songs/sh5-octave-flicker"
+    },
+    {
+      "sound": "sh-5/sh5-elbow-on-the-bender",
+      "pattern": "researched:sh-5-songs/sh5-elbow-on-the-bender"
+    },
+    {
+      "sound": "sh-5/sh5-whistler-and-shadow",
+      "pattern": "researched:sh-5-songs/sh5-whistler-and-shadow"
+    },
+    {
+      "sound": "sh-5/sh5-overtones-by-hand",
+      "pattern": "researched:sh-5-songs/sh5-overtones-by-hand"
+    },
+    {
+      "sound": "sh-5/sh5-heavy-thirds",
+      "pattern": "researched:sh-5-songs/sh5-heavy-thirds"
+    },
+    {
+      "sound": "sh-5/sh5-whistle",
+      "pattern": "researched:sh-5-songs/sh5-whistle"
+    },
+    {
+      "sound": "sh-5/sh5-berlin-two-filters",
+      "pattern": "researched:sh-5-songs/sh5-berlin-two-filters"
+    },
+    {
+      "sound": "sh-5/sh5-four-note-machine",
+      "pattern": "researched:sh-5-songs/sh5-four-note-machine"
+    },
+    {
+      "sound": "sh-5/sh5-up-the-hill",
+      "pattern": "researched:sh-5-songs/sh5-up-the-hill"
+    },
+    {
+      "sound": "sh-5/sh5-cellar-stairs",
+      "pattern": "researched:sh-5-songs/sh5-cellar-stairs"
+    },
+    {
+      "sound": "sh-5/sh5-marbles-on-glass",
+      "pattern": "researched:sh-5-songs/sh5-marbles-on-glass"
+    },
+    {
+      "sound": "sh-5/sh5-two-clocks",
+      "pattern": "researched:sh-5-songs/sh5-two-clocks"
+    },
+    {
+      "sound": "sh-5/sh5-triplet-engine",
+      "pattern": "researched:sh-5-songs/sh5-triplet-engine"
+    },
+    {
+      "sound": "sh-5/sh5-sync-sixteenths",
+      "pattern": "researched:sh-5-songs/sh5-sync-sixteenths"
+    },
+    {
+      "sound": "sh-5/sh5-tin-factory",
+      "pattern": "researched:sh-5-songs/sh5-tin-factory"
+    },
+    {
+      "sound": "sh-5/sh5-frost-line",
+      "pattern": "researched:sh-5-songs/sh5-frost-line"
+    },
+    {
+      "sound": "sh-5/sh5-side-to-side",
+      "pattern": "researched:sh-5-songs/sh5-side-to-side"
+    },
+    {
+      "sound": "sh-5/sh5-babble",
+      "pattern": "researched:sh-5-songs/sh5-babble"
+    },
+    {
+      "sound": "sh-5/sh5-locked-fifths-run",
+      "pattern": "researched:sh-5-songs/sh5-locked-fifths-run"
+    },
+    {
+      "sound": "sh-5/sh5-third-envelope",
+      "pattern": "researched:sh-5-songs/sh5-third-envelope"
+    },
+    {
+      "sound": "sh-5/sh5-ramps",
+      "pattern": "researched:sh-5-songs/sh5-ramps"
+    },
+    {
+      "sound": "sh-5/sh5-reeds-in-a-row",
+      "pattern": "researched:sh-5-songs/sh5-reeds-in-a-row"
+    },
+    {
+      "sound": "sh-5/sh5-own-hat",
+      "pattern": "researched:sh-5-songs/sh5-own-hat"
+    },
+    {
+      "sound": "sh-5/sh5-own-echo",
+      "pattern": "researched:sh-5-songs/sh5-own-echo"
+    },
+    {
+      "sound": "sh-5/sh5-sh-trigger",
+      "pattern": "researched:sh-5-songs/sh5-sh-trigger"
+    },
+    {
+      "sound": "sh-5/sh5-triangle-kick",
+      "pattern": "researched:sh-5-songs/sh5-triangle-kick"
+    },
+    {
+      "sound": "sh-5/sh5-disco-drop",
+      "pattern": "researched:sh-5-songs/sh5-disco-drop"
+    },
+    {
+      "sound": "sh-5/sh5-shell-and-wires",
+      "pattern": "researched:sh-5-songs/sh5-shell-and-wires"
+    },
+    {
+      "sound": "sh-5/sh5-anvil",
+      "pattern": "researched:sh-5-songs/sh5-anvil"
+    },
+    {
+      "sound": "sh-5/sh5-agogo-pair",
+      "pattern": "researched:sh-5-songs/sh5-agogo-pair"
+    },
+    {
+      "sound": "sh-5/sh5-two-square-cymbal",
+      "pattern": "researched:sh-5-songs/sh5-two-square-cymbal"
+    },
+    {
+      "sound": "sh-5/sh5-stick-on-a-pipe",
+      "pattern": "researched:sh-5-songs/sh5-stick-on-a-pipe"
+    },
+    {
+      "sound": "sh-5/sh5-thumb-tongues",
+      "pattern": "researched:sh-5-songs/sh5-thumb-tongues"
+    },
+    {
+      "sound": "sh-5/sh5-shaker-off-clock",
+      "pattern": "researched:sh-5-songs/sh5-shaker-off-clock"
+    },
+    {
+      "sound": "sh-5/sh5-tabla-halves",
+      "pattern": "researched:sh-5-songs/sh5-tabla-halves"
+    },
+    {
+      "sound": "sh-5/sh5-never-the-same-hit",
+      "pattern": "researched:sh-5-songs/sh5-never-the-same-hit"
+    },
+    {
+      "sound": "sh-5/sh5-no-hands-kit",
+      "pattern": "researched:sh-5-songs/sh5-no-hands-kit"
+    },
+    {
+      "sound": "sh-5/sh5-three-hands-clapping",
+      "pattern": "researched:sh-5-songs/sh5-three-hands-clapping"
+    },
+    {
+      "sound": "sh-5/sh5-electric-woodpecker",
+      "pattern": "researched:sh-5-songs/sh5-electric-woodpecker"
+    },
+    {
+      "sound": "sh-5/sh5-voice-in-tin-helmet",
+      "pattern": "researched:sh-5-songs/sh5-voice-in-tin-helmet"
+    },
+    {
+      "sound": "sh-5/sh5-radio-between-stations",
+      "pattern": "researched:sh-5-songs/sh5-radio-between-stations"
+    },
+    {
+      "sound": "sh-5/sh5-rain-harder",
+      "pattern": "researched:sh-5-songs/sh5-rain-harder"
+    },
+    {
+      "sound": "sh-5/sh5-outboard-motor",
+      "pattern": "researched:sh-5-songs/sh5-outboard-motor"
+    },
+    {
+      "sound": "sh-5/sh5-red-alert",
+      "pattern": "researched:sh-5-songs/sh5-red-alert"
+    },
+    {
+      "sound": "sh-5/sh5-ghost-on-stairs",
+      "pattern": "researched:sh-5-songs/sh5-ghost-on-stairs"
+    },
+    {
+      "sound": "sh-5/sh5-chimes-no-hurry",
+      "pattern": "researched:sh-5-songs/sh5-chimes-no-hurry"
+    },
+    {
+      "sound": "sh-5/sh5-whales-far-off",
+      "pattern": "researched:sh-5-songs/sh5-whales-far-off"
+    },
+    {
+      "sound": "sh-5/sh5-factory-at-night",
+      "pattern": "researched:sh-5-songs/sh5-factory-at-night"
+    },
+    {
+      "sound": "sh-5/sh5-harmonic-weather",
+      "pattern": "researched:sh-5-songs/sh5-harmonic-weather"
+    },
+    {
+      "sound": "sh-5/sh5-bell-never-stops",
+      "pattern": "researched:sh-5-songs/sh5-bell-never-stops"
+    },
+    {
+      "sound": "sh-5/sh5-breathing-room",
+      "pattern": "researched:sh-5-songs/sh5-breathing-room"
+    },
+    {
+      "sound": "sh-5/sh5-two-filters-passing",
+      "pattern": "researched:sh-5-songs/sh5-two-filters-passing"
+    },
+    {
+      "sound": "sh-5/sh5-slow-eclipse",
+      "pattern": "researched:sh-5-songs/sh5-slow-eclipse"
+    },
+    {
+      "sound": "sh-5/sh5-pwm",
+      "pattern": "researched:sh-5-songs/sh5-pwm"
+    },
+    {
+      "sound": "sh-5/sh5-trombone",
+      "pattern": "researched:sh-5-songs/sh5-trombone"
+    },
+    {
+      "sound": "sh-5/sh5-brass-with-lip",
+      "pattern": "researched:sh-5-songs/sh5-brass-with-lip"
+    },
+    {
+      "sound": "sh-5/sh5-horn-across-valley",
+      "pattern": "researched:sh-5-songs/sh5-horn-across-valley"
+    },
+    {
+      "sound": "sh-5/sh5-bright-trumpet-bell",
+      "pattern": "researched:sh-5-songs/sh5-bright-trumpet-bell"
+    },
+    {
+      "sound": "sh-5/sh5-parallel-horns",
+      "pattern": "researched:sh-5-songs/sh5-parallel-horns"
+    },
+    {
+      "sound": "sh-5/sh5-castle-gate",
+      "pattern": "researched:sh-5-songs/sh5-castle-gate"
+    },
+    {
+      "sound": "sh-5/sh5-harmon-mute",
+      "pattern": "researched:sh-5-songs/sh5-harmon-mute"
+    },
+    {
+      "sound": "sh-5/sh5-cello-with-body",
+      "pattern": "researched:sh-5-songs/sh5-cello-with-body"
+    },
+    {
+      "sound": "sh-5/sh5-two-pulses-ensemble",
+      "pattern": "researched:sh-5-songs/sh5-two-pulses-ensemble"
+    },
+    {
+      "sound": "sh-5/sh5-fiddle-open-string",
+      "pattern": "researched:sh-5-songs/sh5-fiddle-open-string"
+    },
+    {
+      "sound": "sh-5/sh5-trembling-bows",
+      "pattern": "researched:sh-5-songs/sh5-trembling-bows"
+    },
+    {
+      "sound": "sh-5/sh5-bass-section-bows",
+      "pattern": "researched:sh-5-songs/sh5-bass-section-bows"
+    },
+    {
+      "sound": "sh-5/sh5-viola-double-stop",
+      "pattern": "researched:sh-5-songs/sh5-viola-double-stop"
+    },
+    {
+      "sound": "sh-5/sh5-clarinet-chalumeau",
+      "pattern": "researched:sh-5-songs/sh5-clarinet-chalumeau"
+    },
+    {
+      "sound": "sh-5/sh5-comic-bassoon",
+      "pattern": "researched:sh-5-songs/sh5-comic-bassoon"
+    },
+    {
+      "sound": "sh-5/sh5-tubular-bells",
+      "pattern": "researched:sh-5-songs/sh5-tubular-bells"
+    },
+    {
+      "sound": "sh-5/sh5-electric-piano-tine",
+      "pattern": "researched:sh-5-songs/sh5-electric-piano-tine"
+    },
+    {
+      "sound": "sh-5/sh5-clavichord",
+      "pattern": "researched:sh-5-songs/sh5-clavichord"
+    },
+    {
+      "sound": "sh-5/sh5-two-rank-organ",
+      "pattern": "researched:sh-5-songs/sh5-two-rank-organ"
+    },
+    {
+      "sound": "sh-5/sh5-steel-pan",
+      "pattern": "researched:sh-5-songs/sh5-steel-pan"
+    },
+    {
+      "sound": "sh-5/sh5-musette",
+      "pattern": "researched:sh-5-songs/sh5-musette"
+    },
+    {
+      "sound": "sh-5/sh5-prepared-piano",
+      "pattern": "researched:sh-5-songs/sh5-prepared-piano"
+    },
+    {
+      "sound": "sh-5/sh5-wet-finger-glass",
+      "pattern": "researched:sh-5-songs/sh5-wet-finger-glass"
     }
   ],
   "notDefault": [

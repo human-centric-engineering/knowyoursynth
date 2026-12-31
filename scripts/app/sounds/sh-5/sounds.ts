@@ -11,6 +11,15 @@
  */
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
 import { held } from '@/scripts/app/sounds/lesson-writer';
+import { BASSES } from '@/scripts/app/sounds/sh-5/basses';
+import { sampleFor } from '@/scripts/app/sounds/sh-5/kit';
+import { LEADS } from '@/scripts/app/sounds/sh-5/leads';
+import { PERCUSSION } from '@/scripts/app/sounds/sh-5/percussion';
+import { PLAYERS } from '@/scripts/app/sounds/sh-5/players';
+import { SCENES } from '@/scripts/app/sounds/sh-5/scenes';
+import { SEQUENCES } from '@/scripts/app/sounds/sh-5/sequences';
+
+export { EFFECTS } from '@/scripts/app/sounds/sh-5/effects';
 
 export const SOUNDS: SoundSpec[] = [
   {
@@ -50,7 +59,8 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vca.out': 'up, since the high-pass takes much of the level away',
           'vcf.kybd': 'the thinness follows the keys, so high notes are not left with nothing',
-          'vcf.sens': 'the ADSR moves the cutoff a little, so each note brightens as it swells',
+          'vcf.sens':
+            'the ADSR moves the cutoff a little, so each note thins to its edge as it swells',
         },
         listen: 'a thin, scratchy buzz with little body.',
       },
@@ -101,7 +111,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 3,
     blurb:
       'A brassy, sliding trombone that blares as each note starts and swells on the fixed envelope.',
-    how: 'The guide’s trombone. Two pulse waves, VCO-1 at 16′ and VCO-2 at 4′, are locked together by SYNC on STRONG, so the higher one adds a brassy edge in tune with the lower. The VCF is mostly closed; the ADSR opens it with each note and lets it settle back, the blare of a brass attack. The VCA is on the fixed envelope, the middle of its switch, which swells and fades on its own. Slow vibrato from LFO-2 on both VCOs and the cutoff, and a little portamento, make the slide.',
+    how: 'The guide’s trombone. Two pulse waves, VCO-1 at 16′ and VCO-2 at 4′, are locked together by SYNC on STRONG, so the higher one adds a brassy edge in tune with the lower. The VCF is mostly closed; the ADSR opens it over a fifth of a second and lets it settle back to half way, the blare of a brass attack. The VCA is on the fixed envelope, the middle of its switch, which takes about a third of a second to swell, so the ADSR must not hurry: a quick blare would be over before there was any loudness to hear it with. Slow vibrato from LFO-2 on both VCOs and the cutoff, and a little portamento, make the slide.',
     bpm: 76,
     riff: [
       [0, 55, 1.8],
@@ -116,7 +126,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two pulse waves locked two octaves apart',
         module: 'osc',
-        why: 'Both VCOs on the pulse wave, set wide by hand, VCO-1 at 16′ and VCO-2 at 4′, and SYNC on STRONG so VCO-2 follows VCO-1 exactly.',
+        why: 'Both VCOs on the pulse wave, their PULSE WIDTH well up by hand, which makes them narrow and reedy, VCO-1 at 16′ and VCO-2 at 4′, and SYNC on STRONG so VCO-2 follows VCO-1 exactly.',
         set: {
           'vco1.wave': 'pulse',
           'vco1.pw': 7.5,
@@ -138,25 +148,25 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A filter that blares and settles',
         module: 'filter',
-        why: 'The VCF closed down, with the ADSR opening it at the start of each note and letting it fall back to a low sustain.',
+        why: 'The VCF closed down, with the ADSR opening it at the start of each note and letting it fall back to half way.',
         set: {
           'vcf.cutoff': 2.5,
           'vcf.res': 1.5,
           'vcf.kybd': 5.5,
           'vcf.sens': 6.5,
-          'adsr.attack': 1,
-          'adsr.decay': 2,
-          'adsr.sustain': 2,
-          'adsr.release': 2,
+          'adsr.attack': 4,
+          'adsr.decay': 4.5,
+          'adsr.sustain': 5,
+          'adsr.release': 3,
         },
-        listen: 'each note opening bright and quickly mellowing, the blare of brass.',
+        listen: 'each note opening up and then mellowing, the blare of brass.',
       },
       {
         title: 'A swell on the fixed envelope',
         module: 'amp',
         why: 'The VCA’s switch in its middle, the fixed envelope: a slow rise and fall with no controls of its own.',
         set: { 'vca.env': 'fixed' },
-        listen: 'the loudness swelling in a little behind the blare and fading slowly.',
+        listen: 'the loudness swelling in with the blare, and a slow fade when you let go.',
       },
       {
         title: 'Slow vibrato and a slide',
@@ -179,7 +189,7 @@ export const SOUNDS: SoundSpec[] = [
     ],
     context: {
       'vca.env':
-        'In this sound: the fixed envelope swells and fades on its own, behind the ADSR’s blare.',
+        'In this sound: the fixed envelope swells and fades on its own, under the ADSR’s blare.',
     },
     tweaks: [
       {
@@ -188,9 +198,9 @@ export const SOUNDS: SoundSpec[] = [
         hear: 'A harder, brighter blare at the start of each note.',
       },
       {
-        id: 'vco.sync',
-        try: 'Set SYNC to OFF',
-        hear: 'The two pulse waves drifting against each other, a looser, less brassy sound.',
+        id: 'adsr.attack',
+        try: 'Lower ATTACK to 1',
+        hear: 'The blare shrinks to a spit at the front of joined notes, and on a note that starts from silence it is over before the swell has got going.',
       },
     ],
   },
@@ -387,7 +397,7 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.sustain': 0,
           'adsr.release': 6.5,
         },
-        listen: 'each note sweeping open and fading out while held.',
+        listen: 'each note starting open, then closing and fading out while held.',
       },
       {
         title: 'Glide between notes',
@@ -718,8 +728,8 @@ export const SOUNDS: SoundSpec[] = [
       },
       {
         id: 'vco.sync',
-        try: 'Set SYNC to WEAK',
-        hear: 'The two notes holding perfectly in tune with each other, with no slow beating.',
+        try: 'Set PITCH (VCO-2) to 3.9, then SYNC to WEAK',
+        hear: 'The slow churn between the two notes stopping. At 4, the third of a piano, the two are too far from a true third for WEAK to catch.',
       },
     ],
   },
@@ -879,12 +889,12 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'sh5-hpf-fuzz',
     name: 'High-Pass Fuzz',
-    ref: 'A fuzz guitar: a pulse whose width the envelope narrows, through a resonant high-pass that does not follow the keys',
+    ref: 'A fuzz guitar: a pulse that starts thin and fattens as the envelope falls, through a resonant high-pass that does not follow the keys',
     artist: 'Rock',
     tags: ['lead', 'filter', 'imitation'],
     level: 3,
     blurb: 'A sharp, piercing, guitar-like fuzz that rings and fades.',
-    how: 'The guide’s high-pass example. VCO-2’s pulse wave, its width narrowed by the ADSR, goes through the VCF on high-pass with strong resonance, which gives the sharp, piercing tone of a fuzz guitar. KYBD FOLLOW at 0 keeps the resonance in one place whatever is played, which the guide says gives resonance and feedback together. The ADSR decays and releases slowly, like a sustained guitar note.',
+    how: 'The guide’s high-pass example. VCO-2’s pulse wave, its width on the ADSR, goes through the VCF on high-pass with strong resonance, which gives the sharp, piercing tone of a fuzz guitar. KYBD FOLLOW at 0 keeps the resonance in one place whatever is played, which the guide says gives resonance and feedback together. The ADSR falls over two and a half seconds, like a string left to ring. The pulse is at its thinnest when the envelope is at its height, so each note starts sharp and fattens as it dies away.',
     bpm: 96,
     riff: [
       [0, 52, 0.45],
@@ -898,7 +908,7 @@ export const SOUNDS: SoundSpec[] = [
     ],
     steps: [
       {
-        title: 'VCO-2’s pulse, narrowed by the envelope',
+        title: 'VCO-2’s pulse, shaped by the envelope',
         module: 'osc',
         why: 'VCO-2 on the pulse wave at 16′, its PW switch on the ADSR, alone in the mixer.',
         set: {
@@ -908,11 +918,11 @@ export const SOUNDS: SoundSpec[] = [
           'vco2.range': '16',
           'mixer.vco1': 0,
           'mixer.vco2': 10,
-          'adsr.decay': 10,
+          'adsr.decay': 6.9,
           'adsr.sustain': 0,
-          'adsr.release': 10,
+          'adsr.release': 6.5,
         },
-        listen: 'a buzzing tone that thins and fades as each note goes on.',
+        listen: 'a buzzing tone that starts thin, and fattens as it fades.',
       },
       {
         title: 'A resonant high-pass',
@@ -1034,7 +1044,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['seq', 'sample-hold', '70s'],
     level: 2,
     blurb: 'A note that pulses on its own while a key is held.',
-    how: 'The guide’s example of triggering with the sample and hold. The AR’s TRIG switch is on S/H, so its clock fires the AR again and again, about three times a second, with no key needed; the keys only set the pitch. Both the VCF and the VCA follow the AR. If RELEASE is longer than the time between samples the pulses run into a steady tone, and if ATTACK is, there is no sound, as the guide says.',
+    how: 'The guide’s example of triggering with the sample and hold. The AR’s TRIG switch is on S/H, so its clock fires the AR again and again, twice in a beat at this tempo, with no key needed; the keys only set the pitch. Both the VCF and the VCA follow the AR. If RELEASE is longer than the time between samples the pulses run into a steady tone, and if ATTACK is, there is hardly any sound, as the guide says.',
     bpm: 84,
     riff: [
       [0, 60, 4],
@@ -1066,7 +1076,7 @@ export const SOUNDS: SoundSpec[] = [
           'vca.env': 'ar',
           'ar.trig_src': 'sh',
           'ar.release': 3.5,
-          'sh.time': 3.5,
+          'sh.time': sampleFor(84, 0.5),
         },
         listen: 'pulses about three times a second, the pitch following the keys.',
       },
@@ -1087,4 +1097,10 @@ export const SOUNDS: SoundSpec[] = [
       },
     ],
   },
+  ...BASSES,
+  ...LEADS,
+  ...SEQUENCES,
+  ...PERCUSSION,
+  ...SCENES,
+  ...PLAYERS,
 ];

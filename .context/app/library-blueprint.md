@@ -130,8 +130,8 @@ All 76 other libraries are brought up to the blueprint, each with its own brief.
 Jupiter-8 (t-487) are done, and this page is corrected from them (t-488). The Minimoog Model D (t-489), the D MINI (t-510), the
 Poly D (t-507), the Jupiter-4 (t-490), the Jupiter-6 (t-511), the Pro-800 and Take 5 (t-517), the Donner B1 (t-519),
 Poly D (t-507), the Jupiter-4 (t-490), the Jupiter-6 (t-511), the Pro-800 and Take 5 (t-517), the Donner B1 (t-519),
-the Pro-1 (t-495), the SH-101 (t-520), the SH-09 (t-522) and the MS-1 (t-521) are done since. The rest follow in groups
-of like synths, on the Hub under §73.
+the Pro-1 (t-495), the SH-101 (t-520), the SH-09 (t-522), the MS-1 (t-521) and the SH-5 (t-523) are done since. The rest
+follow in groups of like synths, on the Hub under §73.
 
 **One synth is one PR**, sized L, so the owner can listen to each as it lands. Two share a PR, sized XL, only where
 one's patches carry over to the other, as the TB-303's did to the TD-3. A group is split into those tasks when it is
