@@ -36,8 +36,8 @@ export const BRIEF: Brief = {
     {
       name: 'Filter FM locked to the note',
       why: 'A wave or a sub shakes the filter at its own pitch, unheard itself. A Model D gives up OSC 3 and holds the wheel up for it.',
-      // The depth is squared: below 2 it is under a fifth of an octave
-      used: (p) => num(p, 'vcf.fm_amount') >= 2,
+      // The depth is squared: below 2 it is under a fifth of an octave. NOISE has no pitch, so it locks to nothing
+      used: (p) => num(p, 'vcf.fm_amount') >= 2 && p.values['vcf.fm_source'] !== 'noise',
     },
     {
       name: 'Accents that open the filter',
@@ -95,6 +95,8 @@ export const BRIEF: Brief = {
     pluck: [0.05, 0.12],
   },
   ownEffects: [],
+  // Few researched patterns fit it, and an accent or a touch patch needs its own riff's strengths: most are songs written for it
+  targets: { twoPart: [0.6, 0.85] },
   rides: [
     'vcf.fm_amount',
     'vcf.freq',
