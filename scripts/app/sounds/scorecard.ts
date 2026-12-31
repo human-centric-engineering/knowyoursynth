@@ -13,6 +13,7 @@ import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
 import { PatternSchema, type Pattern } from '@/lib/app/sequencer/pattern';
 import { getSynthDef } from '@/lib/app/synths/defs';
+import { ownEffects } from '@/lib/app/synths/lib/own-effects';
 import { presetState } from '@/lib/app/synths/lib/patch';
 import { validatePreset } from '@/lib/app/synths/validate';
 import {
@@ -147,7 +148,8 @@ function libraryOf(id: string, patterns: Map<string, Pattern>): Played[] {
     const pattern = patterns.get(`${id}/${checked.value.id}`) ?? null;
     const patched = Object.fromEntries(cables.flatMap((c) => [c.from, c.to]).map((j) => [j, true]));
     const arpeggiating = isArpeggiating(def.toEngine(values, { wheel: 0, patched }));
-    return { sound: checked.value, values, cables: cables.length, pattern, arpeggiating };
+    const ownFx = ownEffects(def, values, cables);
+    return { sound: checked.value, values, cables: cables.length, pattern, ownFx, arpeggiating };
   });
 }
 
@@ -175,6 +177,12 @@ async function main([only]: string[]): Promise<void> {
       `${only}: ${library.length} patches${toWrite ? `, ${toWrite} short of ${size}` : ''}${brief ? '' : ', no brief yet'}\n`
     );
     s.shares.forEach((l) => console.log(show(l)));
+    const own = library.filter((p) => p.ownFx.length);
+    const either = library.filter((p) => p.ownFx.length || (p.sound.fx ?? p.pattern?.fx));
+    if (own.length)
+      console.log(
+        `\n  ${own.length} use the synth's own effects (${pct(own.length / library.length)}), and ${either.length} have those or the rack's (${pct(either.length / library.length)})`
+      );
     if (plain.length) console.log(`\nOnly slow block chords: ${plain.join(', ')}`);
     if (!brief) return;
     console.log('\nKinds of sound');

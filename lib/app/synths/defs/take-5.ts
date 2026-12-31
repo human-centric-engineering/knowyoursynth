@@ -1683,6 +1683,7 @@ const take5: SynthDef & { version: number } = {
     values: { 'vcf.cutoff': 10 },
   },
   toEngine,
+  ownEffects: { drive: 'Overdrive' },
 };
 
 export default take5;

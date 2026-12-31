@@ -16,7 +16,8 @@ makes a library its own is the synth's **brief**, decided before a patch is writ
 - **Part B holds its notes as long as they are written** (`heldThrough` in `riff-songs.ts`) where the riff mixes short
   notes and long: left to itself, part B takes the riff's usual length, and its long notes are cut to silence.
 - **The synth's own effects come first.** Where it has a chorus or a spring, use that, and add from the outboard rack only
-  what it lacks.
+  what it lacks. Such a synth wants far fewer patches on the rack than the target below: 15–45% (owner's ruling,
+  2026-12-31), set in its brief. The scorecard counts both, and says how many patches have either.
 
 ## Starting targets
 

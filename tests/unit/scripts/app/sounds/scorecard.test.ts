@@ -53,6 +53,7 @@ const played = (over: Partial<Played> = {}, steps?: Notes): Played => ({
   values: {},
   cables: 0,
   pattern: null,
+  ownFx: [],
   arpeggiating: false,
   ...over,
 });

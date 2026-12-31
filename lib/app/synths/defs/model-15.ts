@@ -1868,6 +1868,7 @@ const model15: SynthDef & { version: number } = {
     },
   },
   toEngine,
+  ownEffects: { output: 'j.rev_out' },
 };
 
 export default model15;
