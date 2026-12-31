@@ -39,6 +39,7 @@ const TASKS: Record<string, { task: string; at: string }> = {
   'pro-800': { task: 't-517', at: '2026-12-30' },
   'take-5': { task: 't-517', at: '2026-12-30' },
   'donner-b1': { task: 't-519', at: '2026-12-31' },
+  'pro-1': { task: 't-495', at: '2026-12-31' },
   'sh-101': { task: 't-520', at: '2026-12-31' },
 };
 const RULING =

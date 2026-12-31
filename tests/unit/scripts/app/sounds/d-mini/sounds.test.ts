@@ -135,6 +135,7 @@ describe('the library against its brief', () => {
       values: presetState(dMini, sound, sound.steps.length - 1).values,
       cables: 0,
       pattern: song ? buildRiffSong(dMini, sound, song) : null,
+      ownFx: [],
       arpeggiating: false,
     };
   });

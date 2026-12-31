@@ -9661,6 +9661,290 @@
       "pattern": "researched:donner-b1-songs/b1-slides-in-breaths"
     },
     {
+      "sound": "pro-1/p1-one-clock-arp",
+      "pattern": "researched:pro-1-songs/p1-one-clock-arp"
+    },
+    {
+      "sound": "pro-1/p1-paper-lanterns",
+      "pattern": "researched:pro-1-songs/p1-paper-lanterns"
+    },
+    {
+      "sound": "pro-1/p1-tearing-ladder",
+      "pattern": "researched:pro-1-songs/p1-tearing-ladder"
+    },
+    {
+      "sound": "pro-1/p1-glass-staircase",
+      "pattern": "researched:pro-1-songs/p1-glass-staircase"
+    },
+    {
+      "sound": "pro-1/p1-squeaking-climb",
+      "pattern": "researched:pro-1-songs/p1-squeaking-climb"
+    },
+    {
+      "sound": "pro-1/sync-lead",
+      "pattern": "researched:pro-1-songs/sync-lead"
+    },
+    {
+      "sound": "pro-1/sync-twang-pluck",
+      "pattern": "researched:pro-1-songs/sync-twang-pluck"
+    },
+    {
+      "sound": "pro-1/p1-rockit-scratch",
+      "pattern": "researched:pro-1-songs/p1-rockit-scratch"
+    },
+    {
+      "sound": "pro-1/sync-stab-block",
+      "pattern": "researched:pro-1-songs/sync-stab-block"
+    },
+    {
+      "sound": "pro-1/slow-vowel-pad",
+      "pattern": "researched:pro-1-songs/slow-vowel-pad"
+    },
+    {
+      "sound": "pro-1/polymod-glass-bells",
+      "pattern": "researched:pro-1-songs/polymod-glass-bells"
+    },
+    {
+      "sound": "pro-1/polymod-electric-piano",
+      "pattern": "researched:pro-1-songs/polymod-electric-piano"
+    },
+    {
+      "sound": "pro-1/bowed-glass-pad",
+      "pattern": "researched:pro-1-songs/bowed-glass-pad"
+    },
+    {
+      "sound": "pro-1/fm-metal-clank",
+      "pattern": "researched:pro-1-songs/fm-metal-clank"
+    },
+    {
+      "sound": "pro-1/p1-africa-kalimba",
+      "pattern": "researched:pro-1-songs/p1-africa-kalimba"
+    },
+    {
+      "sound": "pro-1/p1-music-non-stop",
+      "pattern": "researched:pro-1-songs/p1-music-non-stop"
+    },
+    {
+      "sound": "pro-1/growl-funk-lead",
+      "pattern": "researched:pro-1-songs/growl-funk-lead"
+    },
+    {
+      "sound": "pro-1/tenor-sax-lead",
+      "pattern": "researched:pro-1-songs/tenor-sax-lead"
+    },
+    {
+      "sound": "pro-1/p1-rattling-lute",
+      "pattern": "researched:pro-1-songs/p1-rattling-lute"
+    },
+    {
+      "sound": "pro-1/pwm-strings",
+      "pattern": "researched:pro-1-songs/pwm-strings"
+    },
+    {
+      "sound": "pro-1/key-tracked-pwm-strings",
+      "pattern": "researched:pro-1-songs/key-tracked-pwm-strings"
+    },
+    {
+      "sound": "pro-1/p1-brokendate-pad",
+      "pattern": "researched:pro-1-songs/p1-brokendate-pad"
+    },
+    {
+      "sound": "pro-1/repeat-breathing-pad",
+      "pattern": "researched:pro-1-songs/repeat-breathing-pad"
+    },
+    {
+      "sound": "pro-1/p1-crimewave-chip",
+      "pattern": "researched:pro-1-songs/p1-crimewave-chip"
+    },
+    {
+      "sound": "pro-1/radiophonic-drone",
+      "pattern": "researched:pro-1-songs/radiophonic-drone"
+    },
+    {
+      "sound": "pro-1/oscb-octave-seq",
+      "pattern": "researched:pro-1-songs/oscb-octave-seq"
+    },
+    {
+      "sound": "pro-1/repeat-pulse",
+      "pattern": "researched:pro-1-songs/repeat-pulse"
+    },
+    {
+      "sound": "pro-1/liquid-reso-bass",
+      "pattern": "researched:pro-1-songs/liquid-reso-bass"
+    },
+    {
+      "sound": "pro-1/squelch-funk-stabs",
+      "pattern": "researched:pro-1-songs/squelch-funk-stabs"
+    },
+    {
+      "sound": "pro-1/pulse-bass",
+      "pattern": "researched:pro-1-songs/pulse-bass"
+    },
+    {
+      "sound": "pro-1/feedback-drive-bass",
+      "pattern": "researched:pro-1-songs/feedback-drive-bass"
+    },
+    {
+      "sound": "pro-1/triangle-sub-bass",
+      "pattern": "researched:pro-1-songs/triangle-sub-bass"
+    },
+    {
+      "sound": "pro-1/p1-fade-to-grey-bass",
+      "pattern": "researched:pro-1-songs/p1-fade-to-grey-bass"
+    },
+    {
+      "sound": "pro-1/p1-word-up-bass",
+      "pattern": "researched:pro-1-songs/p1-word-up-bass"
+    },
+    {
+      "sound": "pro-1/p1-egypt-bass",
+      "pattern": "researched:pro-1-songs/p1-egypt-bass"
+    },
+    {
+      "sound": "pro-1/p1-super-freak-bass",
+      "pattern": "researched:pro-1-songs/p1-super-freak-bass"
+    },
+    {
+      "sound": "pro-1/p1-let-the-music-play",
+      "pattern": "researched:pro-1-songs/p1-let-the-music-play"
+    },
+    {
+      "sound": "pro-1/p1-turbo-killer-bass",
+      "pattern": "researched:pro-1-songs/p1-turbo-killer-bass"
+    },
+    {
+      "sound": "pro-1/p1-seventeen-bass",
+      "pattern": "researched:pro-1-songs/p1-seventeen-bass"
+    },
+    {
+      "sound": "pro-1/p1-outstanding-bass",
+      "pattern": "researched:pro-1-songs/p1-outstanding-bass"
+    },
+    {
+      "sound": "pro-1/whistle-filter-lead",
+      "pattern": "researched:pro-1-songs/whistle-filter-lead"
+    },
+    {
+      "sound": "pro-1/synthwave-saw-lead",
+      "pattern": "researched:pro-1-songs/synthwave-saw-lead"
+    },
+    {
+      "sound": "pro-1/prophet-brass-lead",
+      "pattern": "researched:pro-1-songs/prophet-brass-lead"
+    },
+    {
+      "sound": "pro-1/waking-vibrato-lead",
+      "pattern": "researched:pro-1-songs/waking-vibrato-lead"
+    },
+    {
+      "sound": "pro-1/pitch-dip-squiggle-lead",
+      "pattern": "researched:pro-1-songs/pitch-dip-squiggle-lead"
+    },
+    {
+      "sound": "pro-1/p1-vienna-solo",
+      "pattern": "researched:pro-1-songs/p1-vienna-solo"
+    },
+    {
+      "sound": "pro-1/p1-inspector-norse",
+      "pattern": "researched:pro-1-songs/p1-inspector-norse"
+    },
+    {
+      "sound": "pro-1/p1-video-killed-lead",
+      "pattern": "researched:pro-1-songs/p1-video-killed-lead"
+    },
+    {
+      "sound": "pro-1/p1-kids-in-america",
+      "pattern": "researched:pro-1-songs/p1-kids-in-america"
+    },
+    {
+      "sound": "pro-1/p1-ninos-del-parque",
+      "pattern": "researched:pro-1-songs/p1-ninos-del-parque"
+    },
+    {
+      "sound": "pro-1/p1-i-feel-space",
+      "pattern": "researched:pro-1-songs/p1-i-feel-space"
+    },
+    {
+      "sound": "pro-1/p1-i-ran-arp",
+      "pattern": "researched:pro-1-songs/p1-i-ran-arp"
+    },
+    {
+      "sound": "pro-1/p1-moskow-diskow",
+      "pattern": "researched:pro-1-songs/p1-moskow-diskow"
+    },
+    {
+      "sound": "pro-1/p1-do-ya-wanna-funk",
+      "pattern": "researched:pro-1-songs/p1-do-ya-wanna-funk"
+    },
+    {
+      "sound": "pro-1/p1-your-love-seq",
+      "pattern": "researched:pro-1-songs/p1-your-love-seq"
+    },
+    {
+      "sound": "pro-1/smooth-layer-line",
+      "pattern": "researched:pro-1-songs/smooth-layer-line"
+    },
+    {
+      "sound": "pro-1/p1-14-31-pad",
+      "pattern": "researched:pro-1-songs/p1-14-31-pad"
+    },
+    {
+      "sound": "pro-1/p1-xtal-pad",
+      "pattern": "researched:pro-1-songs/p1-xtal-pad"
+    },
+    {
+      "sound": "pro-1/p1-loves-theme-strings",
+      "pattern": "researched:pro-1-songs/p1-loves-theme-strings"
+    },
+    {
+      "sound": "pro-1/p1-cello-sustain",
+      "pattern": "researched:pro-1-songs/p1-cello-sustain"
+    },
+    {
+      "sound": "pro-1/p1-1901-pluck",
+      "pattern": "researched:pro-1-songs/p1-1901-pluck"
+    },
+    {
+      "sound": "pro-1/p1-cant-go-for-that",
+      "pattern": "researched:pro-1-songs/p1-cant-go-for-that"
+    },
+    {
+      "sound": "pro-1/open-trumpet-lead",
+      "pattern": "researched:pro-1-songs/open-trumpet-lead"
+    },
+    {
+      "sound": "pro-1/hollow-clarinet",
+      "pattern": "researched:pro-1-songs/hollow-clarinet"
+    },
+    {
+      "sound": "pro-1/breathy-flute",
+      "pattern": "researched:pro-1-songs/breathy-flute"
+    },
+    {
+      "sound": "pro-1/p1-songbird-sax",
+      "pattern": "researched:pro-1-songs/p1-songbird-sax"
+    },
+    {
+      "sound": "pro-1/p1-down-under-flute",
+      "pattern": "researched:pro-1-songs/p1-down-under-flute"
+    },
+    {
+      "sound": "pro-1/p1-rosanna-brass",
+      "pattern": "researched:pro-1-songs/p1-rosanna-brass"
+    },
+    {
+      "sound": "pro-1/p1-get-down-brass",
+      "pattern": "researched:pro-1-songs/p1-get-down-brass"
+    },
+    {
+      "sound": "pro-1/electro-tom",
+      "pattern": "researched:pro-1-songs/electro-tom"
+    },
+    {
+      "sound": "pro-1/p1-miami-boom",
+      "pattern": "researched:pro-1-songs/p1-miami-boom"
+    },
+    {
       "sound": "sh-101/sh101-three-floors-down",
       "pattern": "researched:sh-101-songs/sh101-three-floors-down"
     },
@@ -10421,29 +10705,9 @@
       "pattern": "researched:japan/ghosts-tones"
     },
     {
-      "sound": "pro-1/growl-funk-lead",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
-      "pattern": "researched:bernie-worrell/knee-deep-synth-line"
-    },
-    {
-      "sound": "pro-1/pitch-dip-squiggle-lead",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
-      "pattern": "researched:bernie-worrell/knee-deep-synth-line"
-    },
-    {
       "sound": "pro-1/pitch-drop-blip",
       "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
       "pattern": "researched:soft-cell/tainted-love-bink"
-    },
-    {
-      "sound": "pro-1/smooth-layer-line",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
-      "pattern": "researched:gary-numan/this-wreckage-arpeggio"
-    },
-    {
-      "sound": "pro-1/squelch-funk-stabs",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
-      "pattern": "researched:talking-heads/girlfriend-is-better-stabs"
     },
     {
       "sound": "solar-42n/solar-curved-air",
