@@ -1154,6 +1154,4476 @@
           "hear": "The pulses running into each other, a steady tone, as the guide warns."
         }
       ]
+    },
+    {
+      "id": "sh5-floor-stays-put",
+      "name": "The Floor Stays Put",
+      "ref": "A plucked synth bass whose low note goes round the filter, so it never thins as the filter closes",
+      "artist": "Synth-pop",
+      "tags": ["bass", "split", "80s"],
+      "level": 1,
+      "blurb": "The buzz closes down on every note. The floor under it does not move.",
+      "how": "Each source in the mixer has its own way out. Here the sawtooth goes through the VCF, which the ADSR plucks shut, and VCO-2’s triangle an octave down goes straight to the VCA. The VCA follows the AR, which simply holds while a key is down. So the top of the sound moves and the bottom stays exactly where it is.",
+      "phrase": {
+        "bpm": 108,
+        "loop": true,
+        "steps": [
+          [0, 40, 0.65, 0.8],
+          [0.75, 40, 0.15, 0.8],
+          [1.5, 40, 0.4, 0.8],
+          [2, 43, 0.4, 0.8],
+          [2.5, 45, 0.4, 0.8],
+          [3, 47, 0.4, 0.8],
+          [3.5, 45, 0.4, 0.8],
+          [4, 40, 0.65, 0.8],
+          [4.75, 40, 0.15, 0.8],
+          [5.5, 38, 0.4, 0.8],
+          [6, 38, 0.4, 0.8],
+          [6.5, 40, 0.9, 0.8],
+          [7.5, 35, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Send the low note round the filter",
+          "module": "mixer",
+          "why": "VCO-2’s triangle at 16′, with its switch on VCA. VCO-1’s sawtooth keeps its switch on VCF.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-1 level 8\n- VCO-1 destination VCF\n- VCO-2 wave form Triangle\n- VCO-2 range 16′\n- VCO-2 level 6\n- VCO-2 destination VCA\n- Listen for: a buzz with a round note an octave under it.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "mixer.vco1": 8,
+            "mixer.vco1_dest": "vcf",
+            "vco2.wave": "tri",
+            "vco2.range": "16",
+            "mixer.vco2": 6,
+            "mixer.vco2_dest": "vca"
+          }
+        },
+        {
+          "title": "Hold the loudness still",
+          "module": "amp",
+          "why": "The VCA on the AR: full at once, and gone when you let go.\n- VCA envelope AR\n- AR attack 0 · 2 ms\n- AR release 1.5 · 38 ms\n- VCA hold 0\n- Listen for: notes that stay level for as long as you hold them.",
+          "set": {
+            "vca.env": "ar",
+            "ar.attack": 0,
+            "ar.release": 1.5,
+            "vca.hold": 0
+          }
+        },
+        {
+          "title": "Pluck only the top",
+          "module": "filter",
+          "why": "The VCF low, opened by the ADSR, which falls back in a third of a second.\n- VCF cutoff frequency 2.8 · 138 Hz\n- VCF resonance 3\n- VCF envelope ADSR\n- VCF envelope sensitivity 5.5\n- ADSR attack 0 · 2 ms\n- ADSR decay 3.7 · 320 ms\n- ADSR sustain 0\n- ADSR release 3 · 200 ms\n- Listen for: a bright pluck that closes, and a floor that does not.",
+          "set": {
+            "vcf.cutoff": 2.8,
+            "vcf.res": 3,
+            "vcf.env": "adsr",
+            "vcf.sens": 5.5,
+            "adsr.attack": 0,
+            "adsr.decay": 3.7,
+            "adsr.sustain": 0,
+            "adsr.release": 3
+          }
+        }
+      ],
+      "context": {
+        "mixer.vco2_dest": "The whole idea. On VCA, no filter setting can touch the low note."
+      },
+      "tweaks": [
+        {
+          "id": "mixer.vco2_dest",
+          "try": "Set VCO-2’s switch to VCF",
+          "hear": "The floor sinks away with the pluck, as it would on most synths."
+        },
+        {
+          "id": "vcf.sens",
+          "try": "Raise SENS. to 7.5",
+          "hear": "A sharper pluck, on the same floor."
+        }
+      ]
+    },
+    {
+      "id": "sh5-fifth-in-basement",
+      "name": "Fifth in the Basement",
+      "ref": "Two low sawtooths a fifth apart, held in step by weak sync so the interval never beats",
+      "artist": "Doom rock",
+      "tags": ["bass", "fifth", "sync"],
+      "level": 1,
+      "blurb": "One key, a power chord, and nothing between the two notes that wobbles.",
+      "how": "VCO-2 is tuned a fifth up, and a hair more. Left alone, the two sawtooths slide through each other, and low down you hear that as a slow churn. SYNC on WEAK pulls VCO-2 into step with VCO-1 wherever the interval is already nearly true, so the chord stands still like a slab.",
+      "phrase": {
+        "bpm": 72,
+        "loop": true,
+        "steps": [
+          [0, 45, 1.9, 0.8],
+          [2.5, 45, 0.4, 0.8],
+          [3, 48, 0.9, 0.8],
+          [4, 43, 1.9, 0.8],
+          [6.5, 43, 0.4, 0.8],
+          [7, 40, 0.9, 0.8],
+          [8, 41, 1.9, 0.8],
+          [10, 40, 1.9, 0.8],
+          [12, 45, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Stack a fifth",
+          "module": "osc",
+          "why": "VCO-1’s sawtooth at 16′. VCO-2’s an octave higher, with PITCH brought back down nearly five semitones: that leaves a fifth, and a hair over.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 16′\n- VCO-1 level 8\n- VCO-2 wave form Sawtooth\n- VCO-2 range 8′\n- VCO-2 pitch −4.95 · -4.9 st\n- VCO-2 level 7.5\n- Listen for: a power chord under one finger.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "16",
+            "mixer.vco1": 8,
+            "vco2.wave": "saw",
+            "vco2.range": "8",
+            "vco2.pitch": -4.95,
+            "mixer.vco2": 7.5
+          }
+        },
+        {
+          "title": "Lock them",
+          "module": "osc",
+          "why": "SYNC to WEAK. It holds an interval without forcing the two on to one note, as STRONG would.\n- Sync Weak\n- Listen for: the churn between the two notes gone.",
+          "set": {
+            "vco.sync": "weak"
+          }
+        },
+        {
+          "title": "Take the glare off",
+          "module": "filter",
+          "why": "The VCF part closed, with the ADSR opening it a little on each note.\n- VCF cutoff frequency 4.6 · 480 Hz\n- VCF resonance 2\n- VCF envelope sensitivity 2.5\n- ADSR attack 0 · 2 ms\n- ADSR decay 6 · 1.4 s\n- ADSR sustain 5\n- ADSR release 3 · 200 ms\n- Listen for: a heavy, dark chord with an edge at the front.",
+          "set": {
+            "vcf.cutoff": 4.6,
+            "vcf.res": 2,
+            "vcf.sens": 2.5,
+            "adsr.attack": 0,
+            "adsr.decay": 6,
+            "adsr.sustain": 5,
+            "adsr.release": 3
+          }
+        }
+      ],
+      "context": {
+        "vco.sync": "WEAK keeps the fifth. STRONG would turn it into a bright unison."
+      },
+      "tweaks": [
+        {
+          "id": "vco.sync",
+          "try": "Set SYNC to OFF",
+          "hear": "The slab starts to churn: the two notes are sliding through each other again."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride CUTOFF FREQ. from 3.5 to 6.5",
+          "hear": "The slab turning to face the light."
+        }
+      ]
+    },
+    {
+      "id": "sh5-boxwood",
+      "name": "Boxwood Bass",
+      "ref": "A short, hollow bass that sounds like a wooden box, made with the band-pass filter alone",
+      "artist": "Minimal house",
+      "tags": ["bass", "bpf", "house"],
+      "level": 1,
+      "blurb": "A square wave in a box. The big filter sits this one out.",
+      "how": "VCO-1 is sent to the band-pass filter and nowhere else, so the VCF has nothing to do. The band-pass lets one region through and holds it there: nothing on the panel can move it but your hand. That fixed bump is what a wooden body does to a string. It stays in the same place whichever note you play, and the ear takes it for a box.",
+      "phrase": {
+        "bpm": 122,
+        "loop": true,
+        "steps": [
+          [0, 36, 0.15, 0.8],
+          [0.75, 36, 0.15, 0.8],
+          [1.5, 39, 0.15, 0.8],
+          [1.75, 36, 0.15, 0.8],
+          [2.5, 31, 0.4, 0.8],
+          [3, 34, 0.15, 0.8],
+          [3.5, 36, 0.4, 0.8],
+          [4, 36, 0.15, 0.8],
+          [4.75, 36, 0.15, 0.8],
+          [5.5, 41, 0.15, 0.8],
+          [5.75, 39, 0.15, 0.8],
+          [6.5, 36, 0.15, 0.8],
+          [6.75, 34, 0.15, 0.8],
+          [7, 31, 0.4, 0.8],
+          [7.5, 34, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Use the other filter",
+          "module": "mixer",
+          "why": "A square wave at 8′, its switch on BPF. It is silent until the band-pass LEVEL comes up.\n- VCO-1 wave form Square\n- VCO-1 range 8′\n- VCO-1 level 9\n- VCO-1 destination BPF\n- VCO-2 level 0\n- Listen for: nothing yet.",
+          "set": {
+            "vco1.wave": "square",
+            "vco1.range": "8",
+            "mixer.vco1": 9,
+            "mixer.vco1_dest": "bpf",
+            "mixer.vco2": 0
+          }
+        },
+        {
+          "title": "Build the box",
+          "module": "filter",
+          "why": "The band low, a medium RESONANCE for the shape of the body, and LEVEL up.\n- Band-pass frequency 1.6 · 209 Hz\n- Band-pass resonance 6\n- Band-pass level 10\n- Listen for: a hollow, woody note.",
+          "set": {
+            "bpf.freq": 1.6,
+            "bpf.res": 6,
+            "bpf.level": 10
+          }
+        },
+        {
+          "title": "Knock on it",
+          "module": "env",
+          "why": "A short decay to nothing on the ADSR, which the VCA follows.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0 · 2 ms\n- ADSR decay 3.5 · 280 ms\n- ADSR sustain 0\n- ADSR release 3 · 200 ms\n- Out level 9\n- Listen for: a knock with a note in it.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0,
+            "adsr.decay": 3.5,
+            "adsr.sustain": 0,
+            "adsr.release": 3,
+            "vca.out": 9
+          }
+        }
+      ],
+      "context": {
+        "bpf.freq": "The size of the box. Lower is bigger."
+      },
+      "tweaks": [
+        {
+          "id": "bpf.freq",
+          "try": "Ride FREQUENCY from 1 to 4",
+          "hear": "The box shrinks from a tea chest to a cigar box."
+        },
+        {
+          "id": "bpf.res",
+          "try": "Lower RESONANCE to 2",
+          "hear": "The box goes soft: cardboard."
+        }
+      ]
+    },
+    {
+      "id": "sh5-torn-paper",
+      "name": "Torn Paper Bass",
+      "ref": "A bass with a ripping edge on every note, from synced VCO-2 swept by the envelope over a steady low triangle",
+      "artist": "Electro",
+      "tags": ["bass", "sync", "split"],
+      "level": 2,
+      "blurb": "A rip at the front of every note, and a calm bass beneath it.",
+      "how": "With SYNC on STRONG, VCO-2 has to start its wave again every time VCO-1 does. Push its pitch up and it still sounds VCO-1’s note, but the wave is cut short in a new place, which tears the tone. The ADSR does the pushing and lets go in a fifth of a second. VCO-1 is heard too, but as a triangle straight into the VCA, so the bottom is never torn.",
+      "phrase": {
+        "bpm": 116,
+        "loop": true,
+        "steps": [
+          [0, 43, 0.4, 0.8],
+          [0.75, 43, 0.15, 0.8],
+          [1, 41, 0.15, 0.8],
+          [1.25, 43, 0.15, 0.8],
+          [2, 46, 0.4, 0.8],
+          [2.5, 43, 0.4, 0.8],
+          [3, 38, 0.4, 0.8],
+          [3.5, 41, 0.4, 0.8],
+          [4, 43, 0.4, 0.8],
+          [4.75, 43, 0.15, 0.8],
+          [5, 48, 0.15, 0.8],
+          [5.25, 46, 0.15, 0.8],
+          [6, 43, 0.4, 0.8],
+          [6.5, 41, 0.4, 0.8],
+          [7, 38, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Tie VCO-2 to VCO-1",
+          "module": "osc",
+          "why": "SYNC on STRONG, with VCO-2’s sawtooth set a little sharp so the tie already shows.\n- VCO-1 wave form Triangle\n- VCO-1 range 8′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 8′\n- VCO-2 pitch 3 · +3 st\n- Sync Strong\n- VCO-1 level 0\n- VCO-2 level 8\n- VCO-2 destination VCF\n- Listen for: a hard, buzzing note, and still the key you play.",
+          "set": {
+            "vco1.wave": "tri",
+            "vco1.range": "8",
+            "vco2.wave": "saw",
+            "vco2.range": "8",
+            "vco2.pitch": 3,
+            "vco.sync": "strong",
+            "mixer.vco1": 0,
+            "mixer.vco2": 8,
+            "mixer.vco2_dest": "vcf"
+          }
+        },
+        {
+          "title": "Tear it",
+          "module": "env",
+          "why": "VCO-2’s MOD switch on ADSR, with MOD well up, and a short decay.\n- VCO-2 mod source ADSR\n- VCO-2 mod 7.5\n- ADSR attack 0 · 2 ms\n- ADSR decay 3.2 · 230 ms\n- ADSR sustain 0\n- ADSR release 2 · 100 ms\n- VCA envelope AR\n- AR attack 0 · 2 ms\n- AR release 1.5 · 38 ms\n- VCA hold 0\n- Listen for: a rip at the start of every note.",
+          "set": {
+            "vco2.mod_src": "adsr",
+            "vco2.mod": 7.5,
+            "adsr.attack": 0,
+            "adsr.decay": 3.2,
+            "adsr.sustain": 0,
+            "adsr.release": 2,
+            "vca.env": "ar",
+            "ar.attack": 0,
+            "ar.release": 1.5,
+            "vca.hold": 0
+          }
+        },
+        {
+          "title": "Lay the bass under it",
+          "module": "mixer",
+          "why": "VCO-1’s triangle up, its switch on VCA, and the VCF closed a little over the rip.\n- VCO-1 level 6\n- VCO-1 destination VCA\n- VCF cutoff frequency 6.2 · 1.4 kHz\n- VCF resonance 2\n- VCF envelope sensitivity 0\n- Listen for: paper tearing over a warm low note.",
+          "set": {
+            "mixer.vco1": 6,
+            "mixer.vco1_dest": "vca",
+            "vcf.cutoff": 6.2,
+            "vcf.res": 2,
+            "vcf.sens": 0
+          }
+        }
+      ],
+      "context": {
+        "vco.sync": "STRONG is what keeps the tune while VCO-2’s pitch goes flying.",
+        "vco2.mod": "How far the envelope throws VCO-2: a little over an octave here."
+      },
+      "tweaks": [
+        {
+          "id": "vco2.mod",
+          "try": "Raise MOD (VCO-2) to 10",
+          "hear": "A longer rip, two octaves of it."
+        },
+        {
+          "id": "vco.sync",
+          "try": "Set SYNC to OFF",
+          "hear": "The rip becomes a pitch dive, and the tune falls apart."
+        },
+        {
+          "id": "vco2.pitch",
+          "try": "Ride PITCH (VCO-2) from 0 to 7",
+          "hear": "The body of the note changes colour under the rip."
+        }
+      ]
+    },
+    {
+      "id": "sh5-talking-floorboards",
+      "name": "Talking Floorboards",
+      "ref": "A bass that says vowels, one filter for the throat and one for the mouth",
+      "artist": "Electro-funk",
+      "tags": ["bass", "formant", "funk"],
+      "level": 3,
+      "blurb": "Something under the house is trying to say “wow”.",
+      "how": "A vowel is two peaks in the tone at once. The VCF on BPF makes the lower one, and the envelope swings it up and back in each note, as an opening jaw does. The band-pass filter makes the upper one, and nothing moves that but a hand. Ride its FREQUENCY and the same line changes from “wow” to “yeah”.",
+      "phrase": {
+        "bpm": 100,
+        "loop": true,
+        "steps": [
+          [0, 38, 0.9, 0.8],
+          [1.25, 38, 0.15, 0.8],
+          [1.5, 41, 0.4, 0.8],
+          [2, 38, 0.65, 0.8],
+          [2.75, 36, 0.15, 0.8],
+          [3, 38, 0.9, 0.8],
+          [4.5, 33, 0.4, 0.8],
+          [5, 36, 0.4, 0.8],
+          [5.5, 38, 0.4, 0.8],
+          [6, 41, 0.65, 0.8],
+          [6.75, 38, 0.15, 0.8],
+          [7, 43, 0.4, 0.8],
+          [7.5, 41, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Feed both filters",
+          "module": "mixer",
+          "why": "One sawtooth at 8′, its switch on VCF + BPF.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-1 level 9\n- VCO-1 destination VCF + BPF\n- VCO-2 level 0\n- Listen for: a plain buzz.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "mixer.vco1": 9,
+            "mixer.vco1_dest": "vcf_bpf",
+            "mixer.vco2": 0
+          }
+        },
+        {
+          "title": "The throat",
+          "module": "filter",
+          "why": "The VCF on BPF, low and resonant, with the ADSR lifting it an octave and a half and letting it down.\n- VCF mode BPF\n- VCF cutoff frequency 3.6 · 240 Hz\n- VCF resonance 5\n- VCF envelope ADSR\n- VCF envelope sensitivity 1.9\n- ADSR attack 3.6 · 150 ms\n- ADSR decay 3.6 · 300 ms\n- ADSR sustain 1\n- ADSR release 2 · 100 ms\n- VCA envelope AR\n- AR attack 0.5 · 4 ms\n- AR release 1.5 · 38 ms\n- VCA hold 0\n- Listen for: “wuh, wuh”.",
+          "set": {
+            "vcf.mode": "bpf",
+            "vcf.cutoff": 3.6,
+            "vcf.res": 5,
+            "vcf.env": "adsr",
+            "vcf.sens": 1.9,
+            "adsr.attack": 3.6,
+            "adsr.decay": 3.6,
+            "adsr.sustain": 1,
+            "adsr.release": 2,
+            "vca.env": "ar",
+            "ar.attack": 0.5,
+            "ar.release": 1.5,
+            "vca.hold": 0
+          }
+        },
+        {
+          "title": "The mouth",
+          "module": "filter",
+          "why": "The band-pass a little over 1 kHz, narrow, and loud enough to hear beside the first. FREQUENCY is the one to ride.\n- Band-pass frequency 5.2 · 1.1 kHz\n- Band-pass resonance 7.5\n- Band-pass level 6\n- Listen for: a word instead of a wah.",
+          "set": {
+            "bpf.freq": 5.2,
+            "bpf.res": 7.5,
+            "bpf.level": 6
+          }
+        }
+      ],
+      "context": {
+        "bpf.freq": "The second peak of the vowel. It alone turns “ow” into “ay”.",
+        "adsr.attack": "How slowly the jaw drops."
+      },
+      "tweaks": [
+        {
+          "id": "bpf.freq",
+          "try": "Ride FREQUENCY from 4.5 to 7",
+          "hear": "The floorboards change their mind, from “wow” to “yeah”."
+        },
+        {
+          "id": "vcf.sens",
+          "try": "Raise SENS. to 3",
+          "hear": "A bigger mouth and a cruder word."
+        }
+      ]
+    },
+    {
+      "id": "sh5-note-nobody-played",
+      "name": "The Note Nobody Played",
+      "ref": "A deep bass an octave under both oscillators, made by multiplying two triangles a fifth apart",
+      "artist": "Dub techno",
+      "tags": ["bass", "ring-mod", "sub"],
+      "level": 2,
+      "blurb": "Neither oscillator is playing the low note you hear. The ring modulator worked it out.",
+      "how": "The ring modulator gives back the sum and the difference of what goes in. Two triangles a fifth apart are in the ratio 3 to 2. The difference is 1, which is an octave below the lower of the two, and the sum is 5, a soft third on top. Both VCOs are silent in the mixer: only their product comes out. SYNC on WEAK keeps the fifth exact, so the low note holds still.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 53, 1.4, 0.8],
+          [1.5, 53, 0.4, 0.8],
+          [3, 56, 0.4, 0.8],
+          [3.5, 53, 0.4, 0.8],
+          [4, 51, 1.4, 0.8],
+          [5.5, 53, 0.4, 0.8],
+          [6.5, 48, 0.9, 0.8],
+          [7.5, 48, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Tune a fifth",
+          "module": "osc",
+          "why": "VCO-1’s triangle at 8′. VCO-2’s at 4′ with PITCH down nearly five semitones, which leaves a fifth, and SYNC on WEAK to make it exact.\n- VCO-1 wave form Triangle\n- VCO-1 range 8′\n- VCO-2 wave form Triangle\n- VCO-2 range 4′\n- VCO-2 pitch −4.95 · -4.9 st\n- VCO-2 keyboard follow On\n- Sync Weak\n- Listen for: only VCO-1 so far.",
+          "set": {
+            "vco1.wave": "tri",
+            "vco1.range": "8",
+            "vco2.wave": "tri",
+            "vco2.range": "4",
+            "vco2.pitch": -4.95,
+            "vco2.kybd": "on",
+            "vco.sync": "weak"
+          }
+        },
+        {
+          "title": "Hear only the product",
+          "module": "mixer",
+          "why": "RING MOD up, with X on VCO-1 and Y on VCO-2, and both VCOs down.\n- Ring modulator X VCO-1\n- Ring modulator Y VCO-2\n- VCO-1 level 0\n- VCO-2 level 0\n- Ring mod level 10\n- Ring mod destination VCF\n- Listen for: a note an octave lower than either.",
+          "set": {
+            "ring.x": "vco1",
+            "ring.y": "vco2",
+            "mixer.vco1": 0,
+            "mixer.vco2": 0,
+            "mixer.ring": 10,
+            "mixer.ring_dest": "vcf"
+          }
+        },
+        {
+          "title": "Leave the depth",
+          "module": "filter",
+          "why": "The VCF closed over the upper part, with a small push from the ADSR.\n- VCF cutoff frequency 3.3 · 195 Hz\n- VCF resonance 1\n- VCF envelope sensitivity 2\n- ADSR attack 0 · 2 ms\n- ADSR decay 4.4 · 530 ms\n- ADSR sustain 5\n- ADSR release 3 · 200 ms\n- Out level 9\n- Listen for: a deep, soft bass with a trace of a chord in its attack.",
+          "set": {
+            "vcf.cutoff": 3.3,
+            "vcf.res": 1,
+            "vcf.sens": 2,
+            "adsr.attack": 0,
+            "adsr.decay": 4.4,
+            "adsr.sustain": 5,
+            "adsr.release": 3,
+            "vca.out": 9
+          }
+        }
+      ],
+      "context": {
+        "vco2.pitch": "It makes the fifth. Move it far and the product is a bell, and not a bass."
+      },
+      "tweaks": [
+        {
+          "id": "vco2.pitch",
+          "try": "Set PITCH (VCO-2) to −6.95",
+          "hear": "A fourth instead of a fifth, and the hidden note drops to an octave and a half under."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride CUTOFF FREQ. from 3 to 6",
+          "hear": "The third on top comes out of hiding."
+        }
+      ]
+    },
+    {
+      "id": "sh5-width-hits-first",
+      "name": "Width Hits First",
+      "ref": "A bass that starts thin and wiry and fattens into a square within the note",
+      "artist": "New wave",
+      "tags": ["bass", "pwm", "80s"],
+      "level": 1,
+      "blurb": "All wire for a moment, then all wood. No filter moves.",
+      "how": "VCO-2’s pulse width can follow the ADSR. When the envelope is at its peak the pulse is at its thinnest, and as it falls the wave opens out into a square. So the pick is in the shape of the wave and not in the filter, which stays where you set it. The VCA is on the AR, so nothing gets quieter while it happens.",
+      "phrase": {
+        "bpm": 138,
+        "loop": true,
+        "steps": [
+          [0, 45, 0.4, 0.8],
+          [0.5, 45, 0.4, 0.8],
+          [1, 45, 0.4, 0.8],
+          [1.5, 40, 0.4, 0.8],
+          [2, 45, 0.4, 0.8],
+          [2.5, 45, 0.4, 0.8],
+          [3, 48, 0.4, 0.8],
+          [3.5, 45, 0.4, 0.8],
+          [4, 41, 0.4, 0.8],
+          [4.5, 41, 0.4, 0.8],
+          [5, 41, 0.4, 0.8],
+          [5.5, 48, 0.4, 0.8],
+          [6, 43, 0.4, 0.8],
+          [6.5, 43, 0.4, 0.8],
+          [7, 47, 0.4, 0.8],
+          [7.5, 43, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Give the width to the envelope",
+          "module": "osc",
+          "why": "VCO-2 on the pulse at 8′, its PW switch on ADSR and PULSE WIDTH high. VCO-1 is out.\n- VCO-1 level 0\n- VCO-2 wave form Pulse\n- VCO-2 range 8′\n- VCO-2 pulse width source ADSR\n- VCO-2 pulse width 9\n- VCO-2 level 9\n- VCO-2 destination VCF\n- Listen for: a thin, reedy bass.",
+          "set": {
+            "mixer.vco1": 0,
+            "vco2.wave": "pulse",
+            "vco2.range": "8",
+            "vco2.pw_src": "adsr",
+            "vco2.pw": 9,
+            "mixer.vco2": 9,
+            "mixer.vco2_dest": "vcf"
+          }
+        },
+        {
+          "title": "Let it fatten",
+          "module": "env",
+          "why": "A decay of a third of a second to nothing on the ADSR. The VCA listens to the AR.\n- ADSR attack 0 · 2 ms\n- ADSR decay 3.7 · 320 ms\n- ADSR sustain 0\n- ADSR release 1.5 · 38 ms\n- VCA envelope AR\n- AR attack 0 · 2 ms\n- AR release 1.5 · 38 ms\n- VCA hold 0\n- Listen for: a wiry front and a round tail.",
+          "set": {
+            "adsr.attack": 0,
+            "adsr.decay": 3.7,
+            "adsr.sustain": 0,
+            "adsr.release": 1.5,
+            "vca.env": "ar",
+            "ar.attack": 0,
+            "ar.release": 1.5,
+            "vca.hold": 0
+          }
+        },
+        {
+          "title": "Round the corners",
+          "module": "filter",
+          "why": "The VCF still, and closed enough to lose the fizz.\n- VCF cutoff frequency 5.6 · 957 Hz\n- VCF resonance 1\n- VCF envelope sensitivity 0\n- Listen for: a pick, then a string.",
+          "set": {
+            "vcf.cutoff": 5.6,
+            "vcf.res": 1,
+            "vcf.sens": 0
+          }
+        }
+      ],
+      "context": {
+        "vco2.pw": "How thin the wave is when the note is struck."
+      },
+      "tweaks": [
+        {
+          "id": "adsr.decay",
+          "try": "Ride DECAY from 2.5 to 5",
+          "hear": "From a click at the front to a note that never quite fattens."
+        },
+        {
+          "id": "vco2.pw",
+          "try": "Lower PULSE WIDTH (VCO-2) to 5",
+          "hear": "A softer pick: thumb instead of plectrum."
+        }
+      ]
+    },
+    {
+      "id": "sh5-slow-blade",
+      "name": "Slow Blade",
+      "ref": "A sustained bass whose pulse width drifts, wide and warm from one oscillator",
+      "artist": "Deep house",
+      "tags": ["bass", "pwm", "house"],
+      "level": 1,
+      "blurb": "One oscillator that sounds like two, turning over about once a bar.",
+      "how": "LFO-2’s triangle sweeps VCO-1’s pulse from square to thin and back, and the moving edge sounds like a second, slightly detuned oscillator. The LFO starts again with every key, always from the square end. So a short note is round, and only a long one goes through the whole turn.",
+      "phrase": {
+        "bpm": 121,
+        "loop": true,
+        "steps": [
+          [0, 41, 1.4, 0.8],
+          [1.5, 44, 0.4, 0.8],
+          [2.5, 41, 0.9, 0.8],
+          [3.5, 39, 0.4, 0.8],
+          [4, 36, 2.4, 0.8],
+          [6.5, 39, 0.4, 0.8],
+          [7, 41, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Sweep the pulse",
+          "module": "osc",
+          "why": "VCO-1 on the pulse at 8′, its PW switch on LFO-2’s triangle, PULSE WIDTH for the depth and the LFO at a bar long.\n- VCO-1 wave form Pulse\n- VCO-1 range 8′\n- VCO-1 pulse width source LFO-2 triangle\n- VCO-1 pulse width 8.5\n- LFO-2 rate 2.19 · 0.50 Hz\n- VCO-1 level 9\n- VCO-2 level 0\n- Listen for: a hollow bass that slowly turns its edge to you.",
+          "set": {
+            "vco1.wave": "pulse",
+            "vco1.range": "8",
+            "vco1.pw_src": "tri",
+            "vco1.pw": 8.5,
+            "lfo2.rate": 2.19,
+            "mixer.vco1": 9,
+            "mixer.vco2": 0
+          }
+        },
+        {
+          "title": "Warm it",
+          "module": "filter",
+          "why": "The VCF part closed and still.\n- VCF cutoff frequency 4.9 · 590 Hz\n- VCF resonance 1.5\n- VCF envelope sensitivity 1.5\n- Listen for: the turning felt more than heard.",
+          "set": {
+            "vcf.cutoff": 4.9,
+            "vcf.res": 1.5,
+            "vcf.sens": 1.5
+          }
+        },
+        {
+          "title": "Let it lean",
+          "module": "env",
+          "why": "A slight fall to a strong sustain.\n- ADSR attack 0.5 · 4 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 7\n- ADSR release 3 · 200 ms\n- VCA envelope ADSR\n- VCA hold 0\n- Listen for: long notes that sit back.",
+          "set": {
+            "adsr.attack": 0.5,
+            "adsr.decay": 5,
+            "adsr.sustain": 7,
+            "adsr.release": 3,
+            "vca.env": "adsr",
+            "vca.hold": 0
+          }
+        }
+      ],
+      "context": {
+        "vco1.pw_src": "The triangle rises and falls. The sawtooth beside it would jump once a turn."
+      },
+      "tweaks": [
+        {
+          "id": "lfo2.rate",
+          "try": "Raise RATE (LFO-2) to 5",
+          "hear": "A quick shimmer, more chorus than blade."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride CUTOFF FREQ. from 4 to 6.5",
+          "hear": "The edge catches the light as it turns."
+        }
+      ]
+    },
+    {
+      "id": "sh5-clocked-eighths",
+      "name": "Clocked Eighths",
+      "ref": "Held bass notes chopped into even eighths by a filter that LFO-2 strikes",
+      "artist": "Italo disco",
+      "tags": ["bass", "self-fired", "disco"],
+      "level": 2,
+      "blurb": "The hand changes the note. A clock does the plucking.",
+      "how": "The two envelopes have two bosses. The VCA’s ADSR is fired by the keys, so a note lasts as long as you hold it. The AR moves the filter, and its TRIG switch is on LFO-2, so the filter is struck twice in every beat while the note goes on underneath. LFO-2 starts again with each key, so the first pluck always lands with your finger.",
+      "phrase": {
+        "bpm": 118,
+        "loop": true,
+        "steps": [
+          [0, 45, 3.9, 0.8],
+          [4, 41, 1.9, 0.8],
+          [6, 43, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two sawtooths",
+          "module": "osc",
+          "why": "Both VCOs at 8′ and 16′, a hair apart.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 16′\n- VCO-2 pitch 0.05 · +0.1 st\n- Sync Off\n- VCO-1 level 7.5\n- VCO-2 level 7.5\n- Listen for: a wide, bright bass.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "vco2.wave": "saw",
+            "vco2.range": "16",
+            "vco2.pitch": 0.05,
+            "vco.sync": "off",
+            "mixer.vco1": 7.5,
+            "mixer.vco2": 7.5
+          }
+        },
+        {
+          "title": "Give the filter to the AR",
+          "module": "filter",
+          "why": "The VCF low, its envelope switch on AR and SENS. well up.\n- VCF cutoff frequency 2.6 · 121 Hz\n- VCF resonance 4\n- VCF envelope AR\n- VCF envelope sensitivity 5.5\n- AR attack 0 · 2 ms\n- AR release 2.2 · 110 ms\n- Listen for: the filter opening while a key is down.",
+          "set": {
+            "vcf.cutoff": 2.6,
+            "vcf.res": 4,
+            "vcf.env": "ar",
+            "vcf.sens": 5.5,
+            "ar.attack": 0,
+            "ar.release": 2.2
+          }
+        },
+        {
+          "title": "Give the AR to the clock",
+          "module": "env",
+          "why": "TRIG AR on LFO-2, and RATE at two pulses to the beat. The ADSR stays with the keys.\n- AR trigger LFO-2\n- LFO-2 rate 4.98 · 3.94 Hz\n- ADSR trigger KYBD\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0 · 2 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 9\n- ADSR release 2 · 100 ms\n- Listen for: one held key, eight plucks to the bar.",
+          "set": {
+            "ar.trig_src": "lfo2",
+            "lfo2.rate": 4.98,
+            "adsr.trig_src": "kybd",
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0,
+            "adsr.decay": 5,
+            "adsr.sustain": 9,
+            "adsr.release": 2
+          }
+        }
+      ],
+      "context": {
+        "ar.trig_src": "On LFO-2 the AR ignores the keys and keeps the beat.",
+        "ar.release": "How long each pluck rings. Its first half is held open by the clock."
+      },
+      "tweaks": [
+        {
+          "id": "ar.release",
+          "try": "Ride RELEASE (AR) from 1 to 4",
+          "hear": "Dots, then dashes, then one long smear."
+        },
+        {
+          "id": "lfo2.rate",
+          "try": "Raise RATE (LFO-2) to 7.1",
+          "hear": "Sixteenths, from the same held key."
+        },
+        {
+          "id": "vcf.sens",
+          "try": "Ride SENS. from 4 to 7",
+          "hear": "The clock stepping forward and back in the mix."
+        }
+      ]
+    },
+    {
+      "id": "sh5-pump-from-within",
+      "name": "Pump from Within",
+      "ref": "A bass that ducks on the beat and swells after it, with no kick drum telling it to",
+      "artist": "French house",
+      "tags": ["bass", "self-fired", "house"],
+      "level": 2,
+      "blurb": "It gets out of the way of a kick drum that is not there.",
+      "how": "House producers duck a bass with a compressor that listens to the kick. Here LFO-2 fires the ADSR once a beat, and the ADSR has a slow attack: the VCA starts each beat shut and swells through the first half. Its release carries over the second. The AR, fired by your key, only opens the filter. The ADSR is not listening to you at all, so the pulse goes on after you let go.",
+      "phrase": {
+        "bpm": 124,
+        "loop": true,
+        "steps": [
+          [0, 48, 3.9, 0.8],
+          [4, 44, 3.9, 0.8],
+          [8, 46, 3.9, 0.8],
+          [12, 41, 2.9, 0.8],
+          [15, 43, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Something thick",
+          "module": "osc",
+          "why": "Two sawtooths at 8′, a tenth of a semitone apart.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 8′\n- VCO-2 pitch 0.1 · +0.1 st\n- Sync Off\n- VCO-1 level 8\n- VCO-2 level 8\n- Listen for: a broad, slowly turning buzz.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "vco2.wave": "saw",
+            "vco2.range": "8",
+            "vco2.pitch": 0.1,
+            "vco.sync": "off",
+            "mixer.vco1": 8,
+            "mixer.vco2": 8
+          }
+        },
+        {
+          "title": "The key opens the filter",
+          "module": "filter",
+          "why": "The VCF on the AR, fired by the keys, with a slow attack.\n- VCF cutoff frequency 3.6 · 240 Hz\n- VCF resonance 2\n- VCF envelope AR\n- VCF envelope sensitivity 3\n- AR trigger KYBD\n- AR attack 6.2 · 800 ms\n- AR release 4 · 400 ms\n- Listen for: long notes that brighten.",
+          "set": {
+            "vcf.cutoff": 3.6,
+            "vcf.res": 2,
+            "vcf.env": "ar",
+            "vcf.sens": 3,
+            "ar.trig_src": "kybd",
+            "ar.attack": 6.2,
+            "ar.release": 4
+          }
+        },
+        {
+          "title": "The clock works the volume",
+          "module": "env",
+          "why": "TRIG ADSR on LFO-2, one pulse to the beat, with an attack of a fifth of a second.\n- ADSR trigger LFO-2\n- LFO-2 rate 4.1 · 2.06 Hz\n- ADSR attack 4 · 200 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 9\n- ADSR release 3.2 · 230 ms\n- VCA envelope ADSR\n- VCA hold 0\n- Listen for: the bass breathing in on every beat.",
+          "set": {
+            "adsr.trig_src": "lfo2",
+            "lfo2.rate": 4.1,
+            "adsr.attack": 4,
+            "adsr.decay": 5,
+            "adsr.sustain": 9,
+            "adsr.release": 3.2,
+            "vca.env": "adsr",
+            "vca.hold": 0
+          }
+        }
+      ],
+      "context": {
+        "adsr.attack": "How long it hides from the kick."
+      },
+      "tweaks": [
+        {
+          "id": "adsr.attack",
+          "try": "Ride ATTACK (ADSR) from 2 to 4.6",
+          "hear": "From a throb to a deep pump."
+        },
+        {
+          "id": "adsr.trig_src",
+          "try": "Set TRIG ADSR to KYBD",
+          "hear": "The pump stops, and it is only a long note again."
+        }
+      ]
+    },
+    {
+      "id": "sh5-threes-under-fours",
+      "name": "Threes under Fours",
+      "ref": "A plucked line in even time with a filter pulse in dotted eighths rolling through it",
+      "artist": "Progressive house",
+      "tags": ["bass", "self-fired", "polyrhythm"],
+      "level": 3,
+      "blurb": "Your fingers count four. Its filter counts three.",
+      "how": "The keys fire the ADSR, which plucks the VCA. LFO-2 fires the AR, which strikes the filter every three sixteenths. A key sets LFO-2 back to its start, so the two would meet on every note if every note were new. This line holds its notes for a whole bar, and in the space between two keys the threes get out of step with the drums and come home again.",
+      "phrase": {
+        "bpm": 126,
+        "loop": true,
+        "steps": [
+          [0, 38, 3.9, 0.8],
+          [4, 38, 3.9, 0.8],
+          [8, 41, 3.9, 0.8],
+          [12, 36, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A hollow pair",
+          "module": "osc",
+          "why": "A square and a sawtooth, an octave apart.\n- VCO-1 wave form Square\n- VCO-1 range 8′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 4′\n- VCO-2 pitch 0 · 0 st\n- Sync Strong\n- VCO-1 level 8\n- VCO-2 level 5.5\n- Listen for: a solid, organ-like bass.",
+          "set": {
+            "vco1.wave": "square",
+            "vco1.range": "8",
+            "vco2.wave": "saw",
+            "vco2.range": "4",
+            "vco2.pitch": 0,
+            "vco.sync": "strong",
+            "mixer.vco1": 8,
+            "mixer.vco2": 5.5
+          }
+        },
+        {
+          "title": "Four from the hand",
+          "module": "env",
+          "why": "The VCA on the ADSR, fired by the keys, with a slow fall.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR trigger KYBD\n- ADSR attack 0 · 2 ms\n- ADSR decay 8 · 4.6 s\n- ADSR sustain 4\n- ADSR release 2 · 100 ms\n- Listen for: long notes, sinking a little.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.trig_src": "kybd",
+            "adsr.attack": 0,
+            "adsr.decay": 8,
+            "adsr.sustain": 4,
+            "adsr.release": 2
+          }
+        },
+        {
+          "title": "Three from the clock",
+          "module": "env",
+          "why": "The VCF on the AR, TRIG AR on LFO-2, and RATE at a pulse every three sixteenths.\n- VCF cutoff frequency 2.4 · 105 Hz\n- VCF resonance 5.5\n- VCF envelope AR\n- VCF envelope sensitivity 5.5\n- AR trigger LFO-2\n- AR attack 0 · 2 ms\n- AR release 2.8 · 170 ms\n- LFO-2 rate 4.52 · 2.81 Hz\n- Listen for: a rolling accent that walks across the bar.",
+          "set": {
+            "vcf.cutoff": 2.4,
+            "vcf.res": 5.5,
+            "vcf.env": "ar",
+            "vcf.sens": 5.5,
+            "ar.trig_src": "lfo2",
+            "ar.attack": 0,
+            "ar.release": 2.8,
+            "lfo2.rate": 4.52
+          }
+        }
+      ],
+      "context": {
+        "lfo2.rate": "Three sixteenths to a pulse. Two would make it square."
+      },
+      "tweaks": [
+        {
+          "id": "lfo2.rate",
+          "try": "Lower RATE (LFO-2) to 4.13",
+          "hear": "One to the beat, and the roll goes flat."
+        },
+        {
+          "id": "vcf.res",
+          "try": "Ride RESONANCE from 4 to 7.5",
+          "hear": "The threes start to whistle."
+        }
+      ]
+    },
+    {
+      "id": "sh5-top-and-bottom",
+      "name": "Top and Bottom Only",
+      "ref": "A bass with a clean low note and a thin edge, and nothing in the middle where the singer is",
+      "artist": "Pop production",
+      "tags": ["bass", "high-pass", "split"],
+      "level": 2,
+      "blurb": "It leaves a hole in its own middle and invites you to sing in it.",
+      "how": "VCO-2’s triangle goes straight to the VCA, which gives the bottom. VCO-1’s sawtooth goes through the VCF set to high-pass, so only its edge is left. What is missing is the muddy region between. An engineer would cut that with an equaliser. Here it never gets made.",
+      "phrase": {
+        "bpm": 104,
+        "loop": true,
+        "steps": [
+          [0, 36, 0.65, 0.8],
+          [0.75, 36, 0.15, 0.8],
+          [1.5, 43, 0.4, 0.8],
+          [2, 46, 0.4, 0.8],
+          [2.5, 43, 0.15, 0.8],
+          [2.75, 41, 0.15, 0.8],
+          [3, 39, 0.4, 0.8],
+          [3.5, 36, 0.4, 0.8],
+          [4, 32, 0.65, 0.8],
+          [4.75, 32, 0.15, 0.8],
+          [5.5, 39, 0.4, 0.8],
+          [6, 34, 0.4, 0.8],
+          [6.5, 34, 0.4, 0.8],
+          [7, 35, 0.4, 0.8],
+          [7.5, 34, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "The bottom",
+          "module": "mixer",
+          "why": "VCO-2 on the triangle at 8′, its switch on VCA.\n- VCO-2 wave form Triangle\n- VCO-2 range 8′\n- VCO-2 level 10\n- VCO-2 destination VCA\n- VCO-1 level 0\n- Listen for: a pure, round low note.",
+          "set": {
+            "vco2.wave": "tri",
+            "vco2.range": "8",
+            "mixer.vco2": 10,
+            "mixer.vco2_dest": "vca",
+            "mixer.vco1": 0
+          }
+        },
+        {
+          "title": "The top",
+          "module": "filter",
+          "why": "VCO-1’s sawtooth at 8′ into the VCF, its mode on HPF and CUTOFF FREQ. high enough to leave only an edge.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-1 level 9.5\n- VCO-1 destination VCF\n- VCF mode HPF\n- VCF cutoff frequency 6.8 · 2.2 kHz\n- VCF resonance 3\n- VCF keyboard follow 3 · 30 %\n- VCF envelope sensitivity 0\n- Listen for: a wire laid along the top of the note.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "mixer.vco1": 9.5,
+            "mixer.vco1_dest": "vcf",
+            "vcf.mode": "hpf",
+            "vcf.cutoff": 6.8,
+            "vcf.res": 3,
+            "vcf.kybd": 3,
+            "vcf.sens": 0
+          }
+        },
+        {
+          "title": "Keep it short",
+          "module": "env",
+          "why": "A medium fall and a quick stop.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0 · 2 ms\n- ADSR decay 4.8 · 700 ms\n- ADSR sustain 4\n- ADSR release 1.8 · 68 ms\n- Listen for: a tidy bass that stays out of the way.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0,
+            "adsr.decay": 4.8,
+            "adsr.sustain": 4,
+            "adsr.release": 1.8
+          }
+        }
+      ],
+      "context": {
+        "vcf.mode": "HPF: a higher CUTOFF FREQ. here means thinner, and not brighter."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.mode",
+          "try": "Set the VCF to LPF",
+          "hear": "The hole fills up, and so does the mix."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride CUTOFF FREQ. from 5.5 to 8",
+          "hear": "The hole gets wider."
+        }
+      ]
+    },
+    {
+      "id": "sh5-through-a-keyhole",
+      "name": "Through a Keyhole",
+      "ref": "A narrow, nasal bass with neither lows nor highs, the filter on band-pass",
+      "artist": "Trip-hop",
+      "tags": ["bass", "bpf", "lo-fi"],
+      "level": 1,
+      "blurb": "A bass overheard from the next room, through the smallest gap.",
+      "how": "The VCF’s mode switch in its middle, BPF, takes away what is above the cutoff and what is below it too. A Model D can only take the top off. What is left sounds like an old record or a small speaker, and it leaves the real low end free for something else. The ADSR nudges the gap up and lets it fall on each note.",
+      "phrase": {
+        "bpm": 84,
+        "loop": true,
+        "steps": [
+          [0, 40, 0.9, 0.8],
+          [1.5, 40, 0.15, 0.8],
+          [1.75, 43, 0.15, 0.8],
+          [2, 40, 0.4, 0.8],
+          [2.5, 38, 0.4, 0.8],
+          [3, 35, 0.9, 0.8],
+          [4, 40, 0.65, 0.8],
+          [4.75, 40, 0.15, 0.8],
+          [5, 46, 0.4, 0.8],
+          [5.5, 45, 0.4, 0.8],
+          [6, 43, 0.4, 0.8],
+          [6.5, 40, 0.4, 0.8],
+          [7, 38, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A full bass",
+          "module": "osc",
+          "why": "The sawtooth at 8′, and VCO-2’s square an octave under it.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-2 wave form Square\n- VCO-2 range 16′\n- VCO-1 level 9\n- VCO-2 level 7\n- Listen for: everything, at once.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "vco2.wave": "square",
+            "vco2.range": "16",
+            "mixer.vco1": 9,
+            "mixer.vco2": 7
+          }
+        },
+        {
+          "title": "Close the door on it",
+          "module": "filter",
+          "why": "The VCF on BPF at a few hundred hertz, with some RESONANCE.\n- VCF mode BPF\n- VCF cutoff frequency 4.2 · 364 Hz\n- VCF resonance 3.5\n- VCF envelope sensitivity 1.5\n- Listen for: the same bass, down the hall.",
+          "set": {
+            "vcf.mode": "bpf",
+            "vcf.cutoff": 4.2,
+            "vcf.res": 3.5,
+            "vcf.sens": 1.5
+          }
+        },
+        {
+          "title": "Lazy fingers",
+          "module": "env",
+          "why": "A slow fall to a low sustain.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0.5 · 4 ms\n- ADSR decay 5.2 · 900 ms\n- ADSR sustain 4\n- ADSR release 3 · 200 ms\n- Listen for: notes that slump.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0.5,
+            "adsr.decay": 5.2,
+            "adsr.sustain": 4,
+            "adsr.release": 3
+          }
+        }
+      ],
+      "context": {
+        "vcf.mode": "BPF: a gap, with a wall on each side."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride CUTOFF FREQ. from 3 to 6.5",
+          "hear": "The keyhole moves up the door."
+        },
+        {
+          "id": "vcf.mode",
+          "try": "Set the VCF to LPF",
+          "hear": "The door opens."
+        }
+      ]
+    },
+    {
+      "id": "sh5-four-step-filter",
+      "name": "Four-Step Filter",
+      "ref": "Held notes with a repeating pattern of four filter steps, sampled from LFO-1",
+      "artist": "Techno",
+      "tags": ["bass", "sample-hold", "techno"],
+      "level": 3,
+      "blurb": "Sample and hold is not only for random. Feed it a slope and it draws stairs.",
+      "how": "The sample and hold takes a reading of whatever you give it and keeps it until the next. Give it LFO-1’s falling sawtooth, and sample four times in each fall, and you get four steps down, over and over. On the cutoff that is a pattern a sequencer might have written. LFO-1 starts again with each key and the sampling clock does not, so where the stairs begin can shift by a step, but their shape does not.",
+      "phrase": {
+        "bpm": 130,
+        "loop": true,
+        "steps": [
+          [0, 40, 3.9, 0.8],
+          [4, 40, 1.9, 0.8],
+          [6, 43, 1.9, 0.8],
+          [8, 38, 3.9, 0.8],
+          [12, 40, 2.9, 0.8],
+          [15, 35, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A plain low buzz",
+          "module": "osc",
+          "why": "The sawtooth at 8′ with a square an octave down.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-2 wave form Square\n- VCO-2 range 16′\n- VCO-1 level 8\n- VCO-2 level 7\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0 · 2 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 8\n- ADSR release 2 · 100 ms\n- Listen for: long, level notes.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "vco2.wave": "square",
+            "vco2.range": "16",
+            "mixer.vco1": 8,
+            "mixer.vco2": 7,
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0,
+            "adsr.decay": 5,
+            "adsr.sustain": 8,
+            "adsr.release": 2
+          }
+        },
+        {
+          "title": "Cut the slope into stairs",
+          "module": "lfo",
+          "why": "The S/H on LFO-1’s sawtooth. LFO-1 takes a beat to fall, and SAMPLE TIME is a sixteenth.\n- Sample and hold source LFO-1 sawtooth\n- LFO-1 reverse Sawtooth\n- LFO-1 rate 4.17 · 2.17 Hz\n- Sample time 5.83 · 120 ms\n- Lag time 0 · none\n- Listen for: no change yet: nothing is listening to it.",
+          "set": {
+            "sh.src": "saw",
+            "lfo1.reverse": "saw",
+            "lfo1.rate": 4.17,
+            "sh.time": 5.83,
+            "sh.lag": 0
+          }
+        },
+        {
+          "title": "Walk the filter down them",
+          "module": "filter",
+          "why": "The VCF resonant, its MOD switch on S/H and MOD up for a spread of about four octaves from top to bottom.\n- VCF cutoff frequency 4.4 · 418 Hz\n- VCF resonance 5.5\n- VCF envelope sensitivity 0\n- VCF mod source S/H\n- VCF mod 6\n- Listen for: four falling steps to the beat, from one held key.",
+          "set": {
+            "vcf.cutoff": 4.4,
+            "vcf.res": 5.5,
+            "vcf.sens": 0,
+            "vcf.mod_src": "sh",
+            "vcf.mod": 6
+          }
+        }
+      ],
+      "context": {
+        "sh.src": "On a repeating wave the steps repeat. On RANDOM they never would.",
+        "lfo1.rate": "How many samples fit in one slope, and so how many steps the pattern has."
+      },
+      "tweaks": [
+        {
+          "id": "lfo1.reverse",
+          "try": "Set REVERSE",
+          "hear": "The stairs go up."
+        },
+        {
+          "id": "lfo1.rate",
+          "try": "Lower RATE (LFO-1) to 3.62",
+          "hear": "Six steps, rolling across the four."
+        },
+        {
+          "id": "vcf.mod",
+          "try": "Ride MOD (VCF) from 3.5 to 7",
+          "hear": "From a hint of stairs to a cliff."
+        }
+      ]
+    },
+    {
+      "id": "sh5-liquid-dice",
+      "name": "Liquid Dice",
+      "ref": "A dub bass whose tone slides from one random place to the next",
+      "artist": "Dub",
+      "tags": ["bass", "sample-hold", "dub"],
+      "level": 2,
+      "blurb": "Every half beat it picks a new tone, and then it pours itself there.",
+      "how": "The sample and hold takes a new random value every half beat and sends it to the cutoff. LAG TIME is what makes this patch: it turns each jump into a slide, so nothing clicks and the filter seems to swim. A triangle goes round the filter to the VCA, so the bottom stays firm while the top swims.",
+      "phrase": {
+        "bpm": 74,
+        "loop": true,
+        "steps": [
+          [0.5, 45, 0.4, 0.8],
+          [1, 45, 0.9, 0.8],
+          [2, 48, 0.4, 0.8],
+          [2.5, 45, 0.4, 0.8],
+          [3, 43, 0.9, 0.8],
+          [4.5, 38, 0.4, 0.8],
+          [5, 38, 0.9, 0.8],
+          [6, 40, 0.4, 0.8],
+          [6.5, 43, 0.4, 0.8],
+          [7, 45, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A firm bottom",
+          "module": "mixer",
+          "why": "VCO-2’s triangle at 16′ straight to the VCA, and VCO-1’s sawtooth into the VCF.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-1 level 8\n- VCO-1 destination VCF\n- VCO-2 wave form Triangle\n- VCO-2 range 16′\n- VCO-2 level 7\n- VCO-2 destination VCA\n- Listen for: a round bass with a bright top.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "mixer.vco1": 8,
+            "mixer.vco1_dest": "vcf",
+            "vco2.wave": "tri",
+            "vco2.range": "16",
+            "mixer.vco2": 7,
+            "mixer.vco2_dest": "vca"
+          }
+        },
+        {
+          "title": "Something to swim in",
+          "module": "filter",
+          "why": "The VCF low, with a medium RESONANCE, its MOD switch on S/H.\n- VCF cutoff frequency 4 · 317 Hz\n- VCF resonance 5\n- VCF envelope sensitivity 0\n- VCF mod source S/H\n- VCF mod 5.5\n- Listen for: the tone jumping about.",
+          "set": {
+            "vcf.cutoff": 4,
+            "vcf.res": 5,
+            "vcf.sens": 0,
+            "vcf.mod_src": "sh",
+            "vcf.mod": 5.5
+          }
+        },
+        {
+          "title": "Pour, don’t jump",
+          "module": "lfo",
+          "why": "RANDOM, a sample every half beat, and LAG TIME well up.\n- Sample and hold source Random\n- Sample time 3.26 · 410 ms\n- Lag time 5.5 · 150 ms\n- Listen for: the tone sliding from place to place.",
+          "set": {
+            "sh.src": "random",
+            "sh.time": 3.26,
+            "sh.lag": 5.5
+          }
+        },
+        {
+          "title": "Round the notes",
+          "module": "env",
+          "why": "A soft edge at each end.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 1 · 10 ms\n- ADSR decay 6 · 1.4 s\n- ADSR sustain 7\n- ADSR release 3.4 · 260 ms\n- Listen for: a lazy, wet bass.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 1,
+            "adsr.decay": 6,
+            "adsr.sustain": 7,
+            "adsr.release": 3.4
+          }
+        }
+      ],
+      "context": {
+        "sh.lag": "At 0 it is dice. Up here it is water."
+      },
+      "tweaks": [
+        {
+          "id": "sh.lag",
+          "try": "Ride LAG TIME from 0 to 8",
+          "hear": "From clicks, to pouring, to hardly moving at all."
+        },
+        {
+          "id": "vcf.mod",
+          "try": "Raise MOD (VCF) to 7.5",
+          "hear": "Some notes nearly close, and others nearly scream."
+        }
+      ]
+    },
+    {
+      "id": "sh5-plectrum",
+      "name": "Plectrum",
+      "ref": "A picked bass guitar: a flick of noise through the filter, and the string going round it",
+      "artist": "Post-punk",
+      "tags": ["bass", "split", "imitation"],
+      "level": 2,
+      "blurb": "A pick is only a flick of noise, if the string is somewhere else.",
+      "how": "The noise goes through the VCF, and the ADSR shuts the VCF within a tenth of a second, so all that gets through is a click of the pick. The string goes to the VCA by itself, where the AR holds it. With one route for everything, a filter that closed on the noise would close on the string as well.",
+      "phrase": {
+        "bpm": 152,
+        "loop": true,
+        "steps": [
+          [0, 50, 0.4, 0.8],
+          [0.5, 50, 0.4, 0.8],
+          [1, 50, 0.4, 0.8],
+          [1.5, 50, 0.4, 0.8],
+          [2, 45, 0.4, 0.8],
+          [2.5, 45, 0.4, 0.8],
+          [3, 48, 0.4, 0.8],
+          [3.5, 45, 0.4, 0.8],
+          [4, 46, 0.4, 0.8],
+          [4.5, 46, 0.4, 0.8],
+          [5, 46, 0.4, 0.8],
+          [5.5, 50, 0.4, 0.8],
+          [6, 48, 0.4, 0.8],
+          [6.5, 48, 0.4, 0.8],
+          [7, 52, 0.4, 0.8],
+          [7.5, 48, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "The string goes round",
+          "module": "mixer",
+          "why": "VCO-1 on a slightly narrow pulse at 16′, its switch on BPF for a little body, and the band-pass wide.\n- VCO-1 wave form Pulse\n- VCO-1 range 16′\n- VCO-1 pulse width source Manual\n- VCO-1 pulse width 4\n- VCO-1 level 9.5\n- VCO-1 destination BPF\n- Band-pass frequency 3 · 398 Hz\n- Band-pass resonance 1.5\n- Band-pass level 10\n- VCO-2 level 0\n- Listen for: a plain, woody string.",
+          "set": {
+            "vco1.wave": "pulse",
+            "vco1.range": "16",
+            "vco1.pw_src": "manual",
+            "vco1.pw": 4,
+            "mixer.vco1": 9.5,
+            "mixer.vco1_dest": "bpf",
+            "bpf.freq": 3,
+            "bpf.res": 1.5,
+            "bpf.level": 10,
+            "mixer.vco2": 0
+          }
+        },
+        {
+          "title": "The pick goes through",
+          "module": "filter",
+          "why": "White noise into the VCF, shut, with the ADSR throwing it open for an instant.\n- Noise colour White\n- Noise level 8\n- Noise destination VCF\n- VCF cutoff frequency 0 · 20 Hz\n- VCF resonance 0\n- VCF envelope ADSR\n- VCF envelope sensitivity 9.5\n- ADSR attack 0 · 2 ms\n- ADSR decay 1.8 · 68 ms\n- ADSR sustain 0\n- ADSR release 0.5 · 5 ms\n- Listen for: a click at the front of each note.",
+          "set": {
+            "noise.colour": "white",
+            "mixer.noise": 8,
+            "mixer.noise_dest": "vcf",
+            "vcf.cutoff": 0,
+            "vcf.res": 0,
+            "vcf.env": "adsr",
+            "vcf.sens": 9.5,
+            "adsr.attack": 0,
+            "adsr.decay": 1.8,
+            "adsr.sustain": 0,
+            "adsr.release": 0.5
+          }
+        },
+        {
+          "title": "Hold the string",
+          "module": "amp",
+          "why": "The VCA on the AR, with a short release.\n- VCA envelope AR\n- VCA hold 0\n- AR attack 0 · 2 ms\n- AR release 2 · 100 ms\n- Out level 9\n- Listen for: a pick, and a string that rings until you lift.",
+          "set": {
+            "vca.env": "ar",
+            "vca.hold": 0,
+            "ar.attack": 0,
+            "ar.release": 2,
+            "vca.out": 9
+          }
+        }
+      ],
+      "context": {
+        "mixer.noise": "How hard you dig in."
+      },
+      "tweaks": [
+        {
+          "id": "adsr.decay",
+          "try": "Raise DECAY to 3",
+          "hear": "A softer, scrapier pick."
+        },
+        {
+          "id": "mixer.noise",
+          "try": "Ride NOISE from 4 to 9",
+          "hear": "From a thumb to a coin."
+        },
+        {
+          "id": "bpf.freq",
+          "try": "Raise FREQUENCY to 5",
+          "hear": "You are picking nearer the bridge."
+        }
+      ]
+    },
+    {
+      "id": "sh5-wide-saws-small-room",
+      "name": "Wide Saws, Small Room",
+      "ref": "Two detuned sawtooths with a slow sway between them, the plain big synth bass",
+      "artist": "Arena synth-pop",
+      "tags": ["bass", "detuned", "80s"],
+      "level": 1,
+      "blurb": "Two saws and a small lie about their tuning.",
+      "how": "Two sawtooths on the same note sound like one. Move the second by a tenth of a semitone and the two slide past each other a couple of times a second, and the ear hears width. Leave SYNC off here: it would pull them together and undo the work.",
+      "phrase": {
+        "bpm": 112,
+        "loop": true,
+        "steps": [
+          [0, 48, 0.4, 0.8],
+          [0.5, 48, 0.4, 0.8],
+          [1.5, 48, 0.4, 0.8],
+          [2, 43, 0.9, 0.8],
+          [3, 46, 0.9, 0.8],
+          [4, 44, 0.4, 0.8],
+          [4.5, 44, 0.4, 0.8],
+          [5.5, 44, 0.4, 0.8],
+          [6, 39, 0.9, 0.8],
+          [7, 46, 0.4, 0.8],
+          [7.5, 47, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Tell the lie",
+          "module": "osc",
+          "why": "Both sawtooths at 16′, VCO-2’s PITCH at 0.12 and SYNC off.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 16′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 16′\n- VCO-2 pitch 0.12 · +0.1 st\n- Sync Off\n- VCO-1 level 8\n- VCO-2 level 8\n- Listen for: a slow swirl in every held note.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "16",
+            "vco2.wave": "saw",
+            "vco2.range": "16",
+            "vco2.pitch": 0.12,
+            "vco.sync": "off",
+            "mixer.vco1": 8,
+            "mixer.vco2": 8
+          }
+        },
+        {
+          "title": "Make it speak",
+          "module": "filter",
+          "why": "A half-closed VCF with a good push from the ADSR.\n- VCF cutoff frequency 4.2 · 364 Hz\n- VCF resonance 2\n- VCF envelope sensitivity 4\n- Listen for: a bright front on each note.",
+          "set": {
+            "vcf.cutoff": 4.2,
+            "vcf.res": 2,
+            "vcf.sens": 4
+          }
+        },
+        {
+          "title": "Stand it up",
+          "module": "env",
+          "why": "A quick fall to a firm sustain.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0 · 2 ms\n- ADSR decay 4.4 · 530 ms\n- ADSR sustain 5\n- ADSR release 2.4 · 130 ms\n- Listen for: a big, square-shouldered bass.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0,
+            "adsr.decay": 4.4,
+            "adsr.sustain": 5,
+            "adsr.release": 2.4
+          }
+        }
+      ],
+      "context": {
+        "vco2.pitch": "The lie. Keep it small."
+      },
+      "tweaks": [
+        {
+          "id": "vco2.pitch",
+          "try": "Raise PITCH (VCO-2) to 0.3",
+          "hear": "The sway turns into a wobble, and then into being out of tune."
+        },
+        {
+          "id": "vco.sync",
+          "try": "Set SYNC to WEAK",
+          "hear": "The width collapses: the two have been made to agree."
+        }
+      ]
+    },
+    {
+      "id": "sh5-fretless-elbow",
+      "name": "Fretless Elbow",
+      "ref": "A sliding, singing bass with a fixed nose, like a fretless played near the bridge",
+      "artist": "Art rock",
+      "tags": ["bass", "glide", "formant"],
+      "level": 2,
+      "blurb": "The notes slide. The nose stays on.",
+      "how": "A fretless bass has a honk that sits in one place up the spectrum while the notes slide underneath. The band-pass filter does that here: it has no way to follow the keys, so its bump stays still. The VCF beside it does the opposite. It follows the keys and dips a little within each note. PORTAMENTO joins every note to the last, and LFO-2 adds a slow vibrato that waits.",
+      "phrase": {
+        "bpm": 78,
+        "loop": true,
+        "steps": [
+          [0, 48, 2.4, 0.8],
+          [2.5, 47, 0.4, 0.8],
+          [3, 43, 0.9, 0.8],
+          [4, 45, 1.9, 0.8],
+          [6, 40, 0.9, 0.8],
+          [7, 43, 0.9, 0.8],
+          [8, 41, 2.4, 0.8],
+          [10.5, 40, 0.4, 0.8],
+          [11, 38, 0.9, 0.8],
+          [12, 43, 2.9, 0.8],
+          [15, 47, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "One string, two filters",
+          "module": "mixer",
+          "why": "VCO-1’s sawtooth at 16′ into VCF + BPF.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 16′\n- VCO-1 level 9\n- VCO-1 destination VCF + BPF\n- VCO-2 level 0\n- Listen for: a dull buzz.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "16",
+            "mixer.vco1": 9,
+            "mixer.vco1_dest": "vcf_bpf",
+            "mixer.vco2": 0
+          }
+        },
+        {
+          "title": "Body and nose",
+          "module": "filter",
+          "why": "The VCF low and following the keys, and the band-pass as a narrow bump near 700 Hz.\n- VCF cutoff frequency 4.4 · 418 Hz\n- VCF resonance 1\n- VCF keyboard follow 5 · 50 %\n- VCF envelope sensitivity 1.8\n- Band-pass frequency 4.2 · 692 Hz\n- Band-pass resonance 7\n- Band-pass level 4.5\n- Listen for: a round note that talks through its nose.",
+          "set": {
+            "vcf.cutoff": 4.4,
+            "vcf.res": 1,
+            "vcf.kybd": 5,
+            "vcf.sens": 1.8,
+            "bpf.freq": 4.2,
+            "bpf.res": 7,
+            "bpf.level": 4.5
+          }
+        },
+        {
+          "title": "Take the frets out",
+          "module": "glide",
+          "why": "PORTAMENTO on VARIABLE, at about a tenth of a second, and an attack a finger might make.\n- Portamento Variable\n- Portamento time 1.3 · 100 ms\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 1.8 · 36 ms\n- ADSR decay 6 · 1.4 s\n- ADSR sustain 6\n- ADSR release 3.4 · 260 ms\n- Listen for: notes that lean into each other.",
+          "set": {
+            "ctrl.porta_mode": "variable",
+            "ctrl.porta_time": 1.3,
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 1.8,
+            "adsr.decay": 6,
+            "adsr.sustain": 6,
+            "adsr.release": 3.4
+          }
+        },
+        {
+          "title": "Roll the finger",
+          "module": "lfo",
+          "why": "LFO-2’s sine on VCO-1, held back a second and a half.\n- VCO-1 mod source LFO-2 sine\n- VCO-1 mod 1.1\n- LFO-2 rate 5.2 · 4.27 Hz\n- LFO-2 delay time 3.8 · 1.5 s\n- Listen for: long notes that begin to sing.",
+          "set": {
+            "vco1.mod_src": "sine",
+            "vco1.mod": 1.1,
+            "lfo2.rate": 5.2,
+            "lfo2.delay": 3.8
+          }
+        }
+      ],
+      "context": {
+        "bpf.freq": "The nose. It does not follow the keys, and that is the point of it."
+      },
+      "tweaks": [
+        {
+          "id": "bpf.level",
+          "try": "Ride LEVEL (BPF) from 1 to 8",
+          "hear": "From a hum to a full-on honk."
+        },
+        {
+          "id": "ctrl.porta_time",
+          "try": "Raise PORTAMENTO TIME to 2.5",
+          "hear": "Slides you could hang washing on."
+        }
+      ]
+    },
+    {
+      "id": "sh5-knuckles",
+      "name": "Knuckles",
+      "ref": "A snappy, hollow funk bass, two pulses and a resonant pluck",
+      "artist": "Funk",
+      "tags": ["bass", "funk", "pulse"],
+      "level": 1,
+      "blurb": "Short, rude and right on the front of the beat.",
+      "how": "Two narrow pulses an octave apart, locked by SYNC on STRONG so they strike as one. RESONANCE is well up and the ADSR snaps the VCF shut in a fifth of a second, which puts a “dow” on the front. The gaps in the line do as much work as the notes.",
+      "phrase": {
+        "bpm": 102,
+        "loop": true,
+        "steps": [
+          [0, 40, 0.15, 0.8],
+          [0.5, 40, 0.15, 0.8],
+          [0.75, 43, 0.15, 0.8],
+          [1.25, 45, 0.15, 0.8],
+          [1.75, 40, 0.15, 0.8],
+          [2, 50, 0.15, 0.8],
+          [2.5, 47, 0.15, 0.8],
+          [2.75, 45, 0.15, 0.8],
+          [3, 43, 0.15, 0.8],
+          [3.5, 40, 0.4, 0.8],
+          [4.5, 40, 0.15, 0.8],
+          [4.75, 40, 0.15, 0.8],
+          [5.25, 46, 0.15, 0.8],
+          [5.5, 45, 0.15, 0.8],
+          [5.75, 43, 0.15, 0.8],
+          [6, 40, 0.15, 0.8],
+          [6.5, 38, 0.4, 0.8],
+          [7, 35, 0.15, 0.8],
+          [7.25, 38, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two reeds, one stroke",
+          "module": "osc",
+          "why": "Pulses at 8′ and 4′, both half narrow, with SYNC on STRONG.\n- VCO-1 wave form Pulse\n- VCO-1 pulse width source Manual\n- VCO-1 pulse width 5\n- VCO-1 range 8′\n- VCO-2 wave form Pulse\n- VCO-2 pulse width source Manual\n- VCO-2 pulse width 6\n- VCO-2 range 4′\n- Sync Strong\n- VCO-1 level 9\n- VCO-2 level 6.5\n- Listen for: a hard, clean honk.",
+          "set": {
+            "vco1.wave": "pulse",
+            "vco1.pw_src": "manual",
+            "vco1.pw": 5,
+            "vco1.range": "8",
+            "vco2.wave": "pulse",
+            "vco2.pw_src": "manual",
+            "vco2.pw": 6,
+            "vco2.range": "4",
+            "vco.sync": "strong",
+            "mixer.vco1": 9,
+            "mixer.vco2": 6.5
+          }
+        },
+        {
+          "title": "Say “dow”",
+          "module": "filter",
+          "why": "Low cutoff, high RESONANCE and a strong push.\n- VCF cutoff frequency 2.6 · 121 Hz\n- VCF resonance 6\n- VCF envelope sensitivity 5.5\n- Listen for: the honk with its mouth open.",
+          "set": {
+            "vcf.cutoff": 2.6,
+            "vcf.res": 6,
+            "vcf.sens": 5.5
+          }
+        },
+        {
+          "title": "Snap it shut",
+          "module": "env",
+          "why": "A fifth of a second, and nothing after.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0 · 2 ms\n- ADSR decay 3.6 · 300 ms\n- ADSR sustain 1\n- ADSR release 2 · 100 ms\n- Listen for: knuckles on a table.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0,
+            "adsr.decay": 3.6,
+            "adsr.sustain": 1,
+            "adsr.release": 2
+          }
+        }
+      ],
+      "context": {
+        "vcf.res": "The “d” in “dow”."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.sens",
+          "try": "Ride SENS. from 3.5 to 7",
+          "hear": "From a mumble to a bark."
+        },
+        {
+          "id": "adsr.decay",
+          "try": "Raise DECAY to 4.6",
+          "hear": "The funk leaks out: a gap is a note as well."
+        }
+      ]
+    },
+    {
+      "id": "sh5-gravel-pit",
+      "name": "Gravel Pit",
+      "ref": "A clean low note with a churning copy of itself ground up beside it",
+      "artist": "Industrial",
+      "tags": ["bass", "ring-mod", "split"],
+      "level": 2,
+      "blurb": "One half of it is a bass. The other half has been through a crusher.",
+      "how": "The ring modulator’s Y input can take an LFO in place of VCO-2. Multiply VCO-1 by a sine at 18 times a second and you get two copies of the note, one 18 Hz above and one 18 Hz below, with the note itself gone. The two churn against each other, and low down that is gravel. The clean triangle goes straight to the VCA beside it.",
+      "phrase": {
+        "bpm": 92,
+        "loop": true,
+        "steps": [
+          [0, 36, 1.4, 0.8],
+          [1.5, 36, 0.4, 0.8],
+          [2, 39, 0.9, 0.8],
+          [3, 36, 0.4, 0.8],
+          [3.5, 42, 0.4, 0.8],
+          [4, 41, 1.4, 0.8],
+          [5.5, 39, 0.4, 0.8],
+          [6, 36, 0.9, 0.8],
+          [7.5, 34, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "The clean half",
+          "module": "osc",
+          "why": "VCO-2’s triangle at 8′, straight to the VCA.\n- VCO-2 wave form Triangle\n- VCO-2 range 8′\n- VCO-2 level 6.5\n- VCO-2 destination VCA\n- VCO-1 level 0\n- Listen for: a plain, deep note.",
+          "set": {
+            "vco2.wave": "tri",
+            "vco2.range": "8",
+            "mixer.vco2": 6.5,
+            "mixer.vco2_dest": "vca",
+            "mixer.vco1": 0
+          }
+        },
+        {
+          "title": "The crusher",
+          "module": "mixer",
+          "why": "VCO-1’s sawtooth into X, the shape switch on LFO-2’s sine into Y, and RING MOD up into the VCF.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- Ring modulator X VCO-1\n- Ring modulator Y Shape\n- Ring modulator shape LFO-2 sine\n- LFO-2 rate 9.7 · 18 Hz\n- LFO-2 delay time 0 · none\n- Ring mod level 10\n- Ring mod destination VCF\n- Listen for: a grinding churn on top of the note.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "ring.x": "vco1",
+            "ring.y": "shape",
+            "ring.shape": "sine",
+            "lfo2.rate": 9.7,
+            "lfo2.delay": 0,
+            "mixer.ring": 10,
+            "mixer.ring_dest": "vcf"
+          }
+        },
+        {
+          "title": "Keep the dust down",
+          "module": "filter",
+          "why": "The VCF closed until the churn is a rumble, and resonant enough to growl.\n- VCF cutoff frequency 4.8 · 551 Hz\n- VCF resonance 4\n- VCF envelope sensitivity 2\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0 · 2 ms\n- ADSR decay 5.5 · 1.1 s\n- ADSR sustain 6\n- ADSR release 2.4 · 130 ms\n- Listen for: a bass with stones in it.",
+          "set": {
+            "vcf.cutoff": 4.8,
+            "vcf.res": 4,
+            "vcf.sens": 2,
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0,
+            "adsr.decay": 5.5,
+            "adsr.sustain": 6,
+            "adsr.release": 2.4
+          }
+        }
+      ],
+      "context": {
+        "ring.shape": "What the sawtooth is multiplied by. The sine splits it cleanly in two."
+      },
+      "tweaks": [
+        {
+          "id": "lfo2.rate",
+          "try": "Lower RATE (LFO-2) to 6",
+          "hear": "The gravel slows until you can count the stones."
+        },
+        {
+          "id": "mixer.ring",
+          "try": "Ride RING MOD from 4 to 10",
+          "hear": "More lorries."
+        }
+      ]
+    },
+    {
+      "id": "sh5-tide-bass",
+      "name": "Tide Bass",
+      "ref": "A slow bass that opens and closes like water, on the envelope that has no controls",
+      "artist": "Ambient techno",
+      "tags": ["bass", "swell", "ambient"],
+      "level": 1,
+      "blurb": "The third envelope has no knobs. It only knows how to be a tide.",
+      "how": "Between AR and ADSR the switches have a middle position, a fixed envelope with a slow rise and a slow fall and no controls at all. Here it moves the filter: each long note opens over a third of a second and, once you let go, closes over twice that. The ADSR holds the loudness, with a release long enough to let the closing be heard.",
+      "phrase": {
+        "bpm": 92,
+        "loop": true,
+        "steps": [
+          [0, 50, 2.9, 0.8],
+          [4, 46, 2.9, 0.8],
+          [8, 48, 2.9, 0.8],
+          [12, 43, 2.9, 0.8],
+          [15, 45, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Deep water",
+          "module": "osc",
+          "why": "The sawtooth at 8′, and VCO-2’s triangle an octave under.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-2 wave form Triangle\n- VCO-2 range 16′\n- VCO-2 pitch 0 · 0 st\n- VCO-1 level 8\n- VCO-2 level 8\n- Listen for: a wide low buzz.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "vco2.wave": "tri",
+            "vco2.range": "16",
+            "vco2.pitch": 0,
+            "mixer.vco1": 8,
+            "mixer.vco2": 8
+          }
+        },
+        {
+          "title": "Give it to the fixed envelope",
+          "module": "filter",
+          "why": "The VCF’s envelope switch in the middle, a low cutoff, and SENS. for the height of the tide.\n- VCF envelope Fixed\n- VCF cutoff frequency 2.8 · 138 Hz\n- VCF resonance 3\n- VCF envelope sensitivity 6.5\n- Listen for: the tone coming in.",
+          "set": {
+            "vcf.env": "fixed",
+            "vcf.cutoff": 2.8,
+            "vcf.res": 3,
+            "vcf.sens": 6.5
+          }
+        },
+        {
+          "title": "Let it go out",
+          "module": "env",
+          "why": "A long release on the ADSR, so the VCA is still open as the filter closes.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 1.5 · 22 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 9\n- ADSR release 5.2 · 900 ms\n- Listen for: and going out again in the gap.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 1.5,
+            "adsr.decay": 5,
+            "adsr.sustain": 9,
+            "adsr.release": 5.2
+          }
+        }
+      ],
+      "context": {
+        "vcf.env": "FIXED: a swell and a fade, and no arguments."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.sens",
+          "try": "Ride SENS. from 4 to 9",
+          "hear": "A calm day, then a spring tide."
+        },
+        {
+          "id": "vcf.res",
+          "try": "Raise RESONANCE to 6",
+          "hear": "You can hear the water’s edge moving."
+        }
+      ]
+    },
+    {
+      "id": "sh5-factory-gate",
+      "name": "Factory Gate",
+      "ref": "A cold, marching bass in sixteenths, hard on and hard off",
+      "artist": "EBM",
+      "tags": ["bass", "ebm", "80s"],
+      "level": 1,
+      "blurb": "It clocks in, it clocks out, and it never smiles.",
+      "how": "Two sawtooths an octave apart, tied by SYNC on STRONG so that every sixteenth is the same as the last. The ADSR opens the VCF and drops it again inside each step. RELEASE is short, so there is a clean slot of silence before the next one, and that slot is what makes it march.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 41, 0.15, 0.8],
+          [0.25, 41, 0.15, 0.8],
+          [0.5, 53, 0.15, 0.8],
+          [0.75, 41, 0.15, 0.8],
+          [1, 41, 0.15, 0.8],
+          [1.25, 41, 0.15, 0.8],
+          [1.5, 44, 0.15, 0.8],
+          [1.75, 41, 0.15, 0.8],
+          [2, 41, 0.15, 0.8],
+          [2.25, 41, 0.15, 0.8],
+          [2.5, 53, 0.15, 0.8],
+          [2.75, 41, 0.15, 0.8],
+          [3, 39, 0.15, 0.8],
+          [3.25, 39, 0.15, 0.8],
+          [3.5, 36, 0.15, 0.8],
+          [3.75, 39, 0.15, 0.8],
+          [4, 41, 0.15, 0.8],
+          [4.25, 41, 0.15, 0.8],
+          [4.5, 53, 0.15, 0.8],
+          [4.75, 41, 0.15, 0.8],
+          [5, 41, 0.15, 0.8],
+          [5.25, 41, 0.15, 0.8],
+          [5.5, 44, 0.15, 0.8],
+          [5.75, 46, 0.15, 0.8],
+          [6, 37, 0.15, 0.8],
+          [6.25, 37, 0.15, 0.8],
+          [6.5, 49, 0.15, 0.8],
+          [6.75, 37, 0.15, 0.8],
+          [7, 39, 0.15, 0.8],
+          [7.25, 39, 0.15, 0.8],
+          [7.5, 43, 0.15, 0.8],
+          [7.75, 40, 0.15, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two in step",
+          "module": "osc",
+          "why": "Sawtooths at 16′ and 8′ with SYNC on STRONG.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 16′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 8′\n- Sync Strong\n- VCO-1 level 8\n- VCO-2 level 7.5\n- Listen for: a stern, bright bass.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "16",
+            "vco2.wave": "saw",
+            "vco2.range": "8",
+            "vco.sync": "strong",
+            "mixer.vco1": 8,
+            "mixer.vco2": 7.5
+          }
+        },
+        {
+          "title": "A hard bite",
+          "module": "filter",
+          "why": "The VCF half closed, with a push from the ADSR.\n- VCF cutoff frequency 3.4 · 209 Hz\n- VCF resonance 4\n- VCF envelope sensitivity 4.5\n- Listen for: teeth on every step.",
+          "set": {
+            "vcf.cutoff": 3.4,
+            "vcf.res": 4,
+            "vcf.sens": 4.5
+          }
+        },
+        {
+          "title": "Clock in, clock out",
+          "module": "env",
+          "why": "A quick fall, no sustain and a very short release.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0 · 2 ms\n- ADSR decay 3 · 200 ms\n- ADSR sustain 2\n- ADSR release 0.8 · 10 ms\n- Listen for: boots.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0,
+            "adsr.decay": 3,
+            "adsr.sustain": 2,
+            "adsr.release": 0.8
+          }
+        }
+      ],
+      "context": {
+        "adsr.release": "The slot between the steps. Longer, and they stop marching."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride CUTOFF FREQ. from 2.8 to 5",
+          "hear": "The gates open."
+        },
+        {
+          "id": "adsr.release",
+          "try": "Raise RELEASE to 3.5",
+          "hear": "The march turns into a jog."
+        }
+      ]
+    },
+    {
+      "id": "sh5-wire-in-the-rubber",
+      "name": "Wire in the Rubber",
+      "ref": "A soft plucked bass with a thread of clanging metal in its own filter beside it",
+      "artist": "Leftfield house",
+      "tags": ["bass", "ring-mod", "bpf", "split"],
+      "level": 3,
+      "blurb": "Rubber on the outside, and something in it that rattles.",
+      "how": "Three jobs for two oscillators. VCO-1 goes through the VCF as the rubber. VCO-2 is never heard by itself: it holds one high pitch with KYBD FOLLOW off, and only meets VCO-1 in the ring modulator. That product goes to the band-pass filter, which keeps a thin slice. So each key has the same rubber and a different rattle.",
+      "phrase": {
+        "bpm": 119,
+        "loop": true,
+        "steps": [
+          [0, 45, 0.4, 0.8],
+          [0.75, 45, 0.15, 0.8],
+          [1.5, 48, 0.15, 0.8],
+          [1.75, 45, 0.15, 0.8],
+          [2.5, 52, 0.4, 0.8],
+          [3, 50, 0.15, 0.8],
+          [3.25, 48, 0.15, 0.8],
+          [3.5, 45, 0.4, 0.8],
+          [4, 41, 0.4, 0.8],
+          [4.75, 41, 0.15, 0.8],
+          [5.5, 45, 0.15, 0.8],
+          [5.75, 41, 0.15, 0.8],
+          [6.5, 43, 0.4, 0.8],
+          [7, 43, 0.15, 0.8],
+          [7.25, 44, 0.65, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "The rubber",
+          "module": "filter",
+          "why": "VCO-1’s sawtooth at 16′ through a low VCF, plucked by the ADSR.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 16′\n- VCO-1 level 9.5\n- VCO-1 destination VCF\n- VCF cutoff frequency 3.3 · 195 Hz\n- VCF resonance 3\n- VCF envelope sensitivity 4\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0 · 2 ms\n- ADSR decay 4 · 400 ms\n- ADSR sustain 2\n- ADSR release 2.6 · 150 ms\n- Listen for: a soft, elastic pluck.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "16",
+            "mixer.vco1": 9.5,
+            "mixer.vco1_dest": "vcf",
+            "vcf.cutoff": 3.3,
+            "vcf.res": 3,
+            "vcf.sens": 4,
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0,
+            "adsr.decay": 4,
+            "adsr.sustain": 2,
+            "adsr.release": 2.6
+          }
+        },
+        {
+          "title": "A pitch that does not move",
+          "module": "osc",
+          "why": "VCO-2 on the square at 2′, tuned off the scale, with KYBD FOLLOW off and its slider down.\n- VCO-2 wave form Square\n- VCO-2 range 2′\n- VCO-2 pitch 2.6 · +2.6 st\n- VCO-2 keyboard follow Off\n- VCO-2 level 0\n- Listen for: no change: it is waiting for the ring modulator.",
+          "set": {
+            "vco2.wave": "square",
+            "vco2.range": "2",
+            "vco2.pitch": 2.6,
+            "vco2.kybd": "off",
+            "mixer.vco2": 0
+          }
+        },
+        {
+          "title": "The wire",
+          "module": "mixer",
+          "why": "RING MOD to the band-pass filter, high and narrow.\n- Ring modulator X VCO-1\n- Ring modulator Y VCO-2\n- Ring mod level 8\n- Ring mod destination BPF\n- Band-pass frequency 6.8 · 2.3 kHz\n- Band-pass resonance 6\n- Band-pass level 6\n- Listen for: a rattle that changes with every key.",
+          "set": {
+            "ring.x": "vco1",
+            "ring.y": "vco2",
+            "mixer.ring": 8,
+            "mixer.ring_dest": "bpf",
+            "bpf.freq": 6.8,
+            "bpf.res": 6,
+            "bpf.level": 6
+          }
+        }
+      ],
+      "context": {
+        "vco2.kybd": "Off, so the rattle is in a different key from each note.",
+        "mixer.ring_dest": "The metal has a filter to itself, and the pluck cannot dull it."
+      },
+      "tweaks": [
+        {
+          "id": "mixer.ring",
+          "try": "Ride RING MOD from 3 to 9",
+          "hear": "From a clean bass to a bag of spoons."
+        },
+        {
+          "id": "vco2.kybd",
+          "try": "Set KYBD FOLLOW (VCO-2) to on",
+          "hear": "The rattle falls into tune, and gets polite."
+        },
+        {
+          "id": "bpf.freq",
+          "try": "Lower FREQUENCY to 4.5",
+          "hear": "Bigger spoons."
+        }
+      ]
+    },
+    {
+      "id": "sh5-two-storeys",
+      "name": "Two Storeys",
+      "ref": "A rock bass with a square on the ground floor and a sawtooth two octaves up",
+      "artist": "Glam rock",
+      "tags": ["bass", "octaves", "70s"],
+      "level": 1,
+      "blurb": "A stomp downstairs and a buzz upstairs, and one key works both.",
+      "how": "VCO-1’s square at 32′ gives the stomp and VCO-2’s sawtooth at 8′ the buzz. A gap of two octaves leaves each one its own room. TRANSPOSE is on H, so the line sits under your hand in the middle of the keyboard. SYNC on STRONG keeps the attack the same every time.",
+      "phrase": {
+        "bpm": 128,
+        "loop": true,
+        "steps": [
+          [0, 45, 0.9, 0.8],
+          [1, 45, 0.4, 0.8],
+          [1.5, 45, 0.4, 0.8],
+          [2, 48, 0.9, 0.8],
+          [3, 50, 0.9, 0.8],
+          [4, 45, 0.9, 0.8],
+          [5, 45, 0.4, 0.8],
+          [5.5, 43, 0.4, 0.8],
+          [6, 40, 0.9, 0.8],
+          [7, 43, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Build upwards",
+          "module": "osc",
+          "why": "The square at 32′, the sawtooth at 8′, SYNC on STRONG and TRANSPOSE on H.\n- VCO-1 wave form Square\n- VCO-1 range 32′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 8′\n- Sync Strong\n- Transpose H\n- VCO-1 level 9\n- VCO-2 level 7\n- Listen for: a deep stomp with a buzz on top.",
+          "set": {
+            "vco1.wave": "square",
+            "vco1.range": "32",
+            "vco2.wave": "saw",
+            "vco2.range": "8",
+            "vco.sync": "strong",
+            "ctrl.transpose": "h",
+            "mixer.vco1": 9,
+            "mixer.vco2": 7
+          }
+        },
+        {
+          "title": "Boots, not slippers",
+          "module": "filter",
+          "why": "The VCF part closed, with some RESONANCE and a short push.\n- VCF cutoff frequency 4.6 · 480 Hz\n- VCF resonance 3\n- VCF envelope sensitivity 3\n- Listen for: a bite at the front.",
+          "set": {
+            "vcf.cutoff": 4.6,
+            "vcf.res": 3,
+            "vcf.sens": 3
+          }
+        },
+        {
+          "title": "Hold your ground",
+          "module": "env",
+          "why": "A quick fall to a strong sustain.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0 · 2 ms\n- ADSR decay 4 · 400 ms\n- ADSR sustain 7\n- ADSR release 1.8 · 68 ms\n- Listen for: a bass that will not sit down.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0,
+            "adsr.decay": 4,
+            "adsr.sustain": 7,
+            "adsr.release": 1.8
+          }
+        }
+      ],
+      "context": {
+        "vco1.range": "The ground floor."
+      },
+      "tweaks": [
+        {
+          "id": "vco2.range",
+          "try": "Set RANGE (VCO-2) to 4′",
+          "hear": "A third storey: more shout, less body."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride CUTOFF FREQ. from 3.5 to 6.5",
+          "hear": "The crowd coming in from the street."
+        }
+      ]
+    },
+    {
+      "id": "sh5-side-door-reese",
+      "name": "Side-Door Reese",
+      "ref": "A dark, moving detuned bass with a clean sub beside it and a hollow above",
+      "artist": "Drum and bass",
+      "tags": ["bass", "detuned", "split", "90s"],
+      "level": 2,
+      "blurb": "The churn is upstairs. The sub came in by the side door.",
+      "how": "A sawtooth pair that churns also makes the lowest octave come and go, and a dance floor needs that to stay. So the work is shared out. VCO-1’s pulse is swept by LFO-2, which churns like two oscillators, and it goes through both filters. VCO-2 is a plain triangle that takes the side door, straight to the VCA, and nothing moves it.",
+      "phrase": {
+        "bpm": 170,
+        "loop": true,
+        "steps": [
+          [0, 41, 2.9, 0.8],
+          [3, 44, 0.9, 0.8],
+          [4, 41, 1.9, 0.8],
+          [6, 39, 1.9, 0.8],
+          [8, 37, 2.9, 0.8],
+          [11, 39, 0.9, 0.8],
+          [12, 36, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Churn from one oscillator",
+          "module": "osc",
+          "why": "VCO-1’s pulse at 8′, swept by LFO-2’s triangle.\n- VCO-1 wave form Pulse\n- VCO-1 range 8′\n- VCO-1 pulse width source LFO-2 triangle\n- VCO-1 pulse width 9.5\n- LFO-2 rate 2.8 · 0.79 Hz\n- VCO-1 level 9\n- VCO-1 destination VCF + BPF\n- Listen for: a phasey, turning buzz.",
+          "set": {
+            "vco1.wave": "pulse",
+            "vco1.range": "8",
+            "vco1.pw_src": "tri",
+            "vco1.pw": 9.5,
+            "lfo2.rate": 2.8,
+            "mixer.vco1": 9,
+            "mixer.vco1_dest": "vcf_bpf"
+          }
+        },
+        {
+          "title": "The side door",
+          "module": "mixer",
+          "why": "VCO-2’s triangle at 8′ straight to the VCA.\n- VCO-2 wave form Triangle\n- VCO-2 range 8′\n- VCO-2 level 7.5\n- VCO-2 destination VCA\n- Listen for: a sub that holds still while the top turns.",
+          "set": {
+            "vco2.wave": "tri",
+            "vco2.range": "8",
+            "mixer.vco2": 7.5,
+            "mixer.vco2_dest": "vca"
+          }
+        },
+        {
+          "title": "Two dark windows",
+          "module": "filter",
+          "why": "The VCF low, and the band-pass a good way above it, so there is a hollow between the two.\n- VCF cutoff frequency 4 · 317 Hz\n- VCF resonance 2\n- VCF envelope sensitivity 0\n- Band-pass frequency 5.4 · 1.2 kHz\n- Band-pass resonance 5\n- Band-pass level 5\n- VCA envelope AR\n- VCA hold 0\n- AR attack 1 · 10 ms\n- AR release 2 · 100 ms\n- Listen for: a dark growl with a clean floor.",
+          "set": {
+            "vcf.cutoff": 4,
+            "vcf.res": 2,
+            "vcf.sens": 0,
+            "bpf.freq": 5.4,
+            "bpf.res": 5,
+            "bpf.level": 5,
+            "vca.env": "ar",
+            "vca.hold": 0,
+            "ar.attack": 1,
+            "ar.release": 2
+          }
+        }
+      ],
+      "context": {
+        "mixer.vco2_dest": "The side door. Nothing that moves can reach the sub."
+      },
+      "tweaks": [
+        {
+          "id": "bpf.freq",
+          "try": "Ride FREQUENCY from 3.5 to 7.5",
+          "hear": "The upper window slides, and the growl talks."
+        },
+        {
+          "id": "lfo2.rate",
+          "try": "Raise RATE (LFO-2) to 5",
+          "hear": "The churn gets nervous."
+        }
+      ]
+    },
+    {
+      "id": "sh5-tear-along-the-line",
+      "name": "Tear along the Line",
+      "ref": "A ripping sync lead: a synced sawtooth whose pitch the envelope drags down through its harmonics",
+      "artist": "New wave",
+      "tags": ["lead", "sync", "80s"],
+      "level": 2,
+      "blurb": "It sounds like tearing metal, and it never leaves the tune.",
+      "how": "SYNC on STRONG makes VCO-2 start its wave again each time VCO-1 does, so the two share a pitch whatever VCO-2’s own knobs say. The ADSR then throws VCO-2 nearly two octaves up and lets it slide back over half a second. You never hear that slide as a pitch. You hear it as harmonics lighting up and going out. Only VCO-2 is in the mixer.",
+      "phrase": {
+        "bpm": 126,
+        "loop": true,
+        "steps": [
+          [0, 64, 1.4, 0.8],
+          [1.5, 62, 0.4, 0.8],
+          [2, 64, 0.9, 0.8],
+          [3, 67, 0.9, 0.8],
+          [4, 69, 1.4, 0.8],
+          [5.5, 67, 0.4, 0.8],
+          [6, 64, 1.9, 0.8],
+          [8, 62, 1.4, 0.8],
+          [9.5, 64, 0.4, 0.8],
+          [10, 67, 0.9, 0.8],
+          [11, 64, 0.9, 0.8],
+          [12, 62, 0.4, 0.8],
+          [12.5, 60, 0.4, 0.8],
+          [13, 59, 2.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Tie the two together",
+          "module": "osc",
+          "why": "SYNC on STRONG, and only VCO-2 in the mixer.\n- VCO-1 range 8′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 8′\n- VCO-2 pitch 2 · +2 st\n- Sync Strong\n- VCO-1 level 0\n- VCO-2 level 9\n- VCO-2 destination VCF\n- Listen for: a hard, bright note.",
+          "set": {
+            "vco1.range": "8",
+            "vco2.wave": "saw",
+            "vco2.range": "8",
+            "vco2.pitch": 2,
+            "vco.sync": "strong",
+            "mixer.vco1": 0,
+            "mixer.vco2": 9,
+            "mixer.vco2_dest": "vcf"
+          }
+        },
+        {
+          "title": "Give VCO-2 to the envelope",
+          "module": "env",
+          "why": "MOD on ADSR and well up, with a decay of half a second.\n- VCO-2 mod source ADSR\n- VCO-2 mod 9\n- ADSR attack 0 · 2 ms\n- ADSR decay 4.4 · 530 ms\n- ADSR sustain 1\n- ADSR release 3 · 200 ms\n- Listen for: every note ripping open.",
+          "set": {
+            "vco2.mod_src": "adsr",
+            "vco2.mod": 9,
+            "adsr.attack": 0,
+            "adsr.decay": 4.4,
+            "adsr.sustain": 1,
+            "adsr.release": 3
+          }
+        },
+        {
+          "title": "Let the note stand",
+          "module": "amp",
+          "why": "The VCA on the AR, so the loudness does not fall with the rip, and a VCF just closed enough to spare your teeth.\n- VCA envelope AR\n- VCA hold 0\n- AR attack 0 · 2 ms\n- AR release 2.4 · 130 ms\n- VCF cutoff frequency 7.6 · 3.8 kHz\n- VCF resonance 1\n- VCF envelope sensitivity 0\n- Listen for: a rip that settles into a solid, buzzing tone.",
+          "set": {
+            "vca.env": "ar",
+            "vca.hold": 0,
+            "ar.attack": 0,
+            "ar.release": 2.4,
+            "vcf.cutoff": 7.6,
+            "vcf.res": 1,
+            "vcf.sens": 0
+          }
+        }
+      ],
+      "context": {
+        "vco2.mod": "How far up the harmonics each note begins."
+      },
+      "tweaks": [
+        {
+          "id": "adsr.decay",
+          "try": "Ride DECAY from 3 to 6",
+          "hear": "From a zip to a long, slow tear."
+        },
+        {
+          "id": "vco2.mod",
+          "try": "Lower MOD (VCO-2) to 5",
+          "hear": "Only a growl at the front of the note."
+        }
+      ]
+    },
+    {
+      "id": "sh5-sync-by-hand",
+      "name": "Sync by Hand",
+      "ref": "A synced lead whose tone is swept by a hand on VCO-2’s PITCH knob, with no envelope to help",
+      "artist": "Hard rock",
+      "tags": ["lead", "sync", "hands-on"],
+      "level": 2,
+      "blurb": "One hand plays. The other turns a tuning knob, and nothing goes out of tune.",
+      "how": "PITCH on VCO-2 should put it out of tune. With SYNC on STRONG it cannot: VCO-1 keeps calling it back, and what changes is the shape of the wave. So a tuning knob becomes a tone control with a grip and a snarl no filter has. VCO-2 is at 4′, so the sweep runs through a brighter stretch, from five semitones up to nineteen.",
+      "phrase": {
+        "bpm": 134,
+        "loop": true,
+        "steps": [
+          [0, 57, 0.4, 0.8],
+          [0.5, 57, 0.4, 0.8],
+          [1, 60, 0.4, 0.8],
+          [1.5, 57, 0.4, 0.8],
+          [2, 64, 0.9, 0.8],
+          [3, 62, 0.9, 0.8],
+          [4, 57, 0.4, 0.8],
+          [4.5, 57, 0.4, 0.8],
+          [5, 60, 0.4, 0.8],
+          [5.5, 62, 0.4, 0.8],
+          [6, 64, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A tuning knob that cannot detune",
+          "module": "osc",
+          "why": "VCO-2’s sawtooth at 4′, SYNC on STRONG, and VCO-1 heard a little beneath it.\n- VCO-1 wave form Square\n- VCO-1 range 8′\n- VCO-1 level 5\n- VCO-2 wave form Sawtooth\n- VCO-2 range 4′\n- VCO-2 pitch −3 · -3 st\n- VCO-2 mod 0\n- Sync Strong\n- VCO-2 level 9\n- Listen for: a snarling lead. PITCH (VCO-2) stays near −3 here: your hand, or the lane, does the rest.",
+          "set": {
+            "vco1.wave": "square",
+            "vco1.range": "8",
+            "mixer.vco1": 5,
+            "vco2.wave": "saw",
+            "vco2.range": "4",
+            "vco2.pitch": -3,
+            "vco2.mod": 0,
+            "vco.sync": "strong",
+            "mixer.vco2": 9
+          }
+        },
+        {
+          "title": "Some meat on it",
+          "module": "filter",
+          "why": "The VCF nearly open with a little RESONANCE.\n- VCF cutoff frequency 7.4 · 3.3 kHz\n- VCF resonance 2.5\n- VCF envelope sensitivity 1\n- Listen for: an edge you can lean on.",
+          "set": {
+            "vcf.cutoff": 7.4,
+            "vcf.res": 2.5,
+            "vcf.sens": 1
+          }
+        },
+        {
+          "title": "Plug it straight in",
+          "module": "env",
+          "why": "On at once, and off quickly.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0 · 2 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 8\n- ADSR release 2.2 · 110 ms\n- Listen for: a lead that is ready to be turned.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0,
+            "adsr.decay": 5,
+            "adsr.sustain": 8,
+            "adsr.release": 2.2
+          }
+        }
+      ],
+      "context": {
+        "vco2.pitch": "The tone, and not the tuning, for as long as SYNC is on STRONG."
+      },
+      "tweaks": [
+        {
+          "id": "vco2.pitch",
+          "try": "Ride PITCH (VCO-2) from −7 to 7 while a note is held",
+          "hear": "One harmonic after another steps forward."
+        },
+        {
+          "id": "vco.sync",
+          "try": "Set SYNC to OFF and try that again",
+          "hear": "Now it is only a badly tuned oscillator."
+        }
+      ]
+    },
+    {
+      "id": "sh5-slow-tear",
+      "name": "Slow Tear",
+      "ref": "A synced note that opens over most of a second, harmonics climbing one by one",
+      "artist": "Symphonic rock",
+      "tags": ["lead", "sync", "swell"],
+      "level": 2,
+      "blurb": "It starts as a clean note and slowly loses its temper.",
+      "how": "A sync sweep is usually a rip downwards, because an envelope falls quickly. This one goes up, and takes its time. The ADSR has an attack of about three quarters of a second and holds at the top, so VCO-2 climbs away from VCO-1 and the harmonics arrive in order. The AR has already opened the VCA, so you hear the whole climb and not only the end.",
+      "phrase": {
+        "bpm": 76,
+        "loop": true,
+        "steps": [
+          [0, 62, 2.9, 0.8],
+          [3, 65, 0.9, 0.8],
+          [4, 64, 2.9, 0.8],
+          [7, 60, 0.9, 0.8],
+          [8, 62, 1.9, 0.8],
+          [10, 69, 1.9, 0.8],
+          [12, 67, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Begin in unison",
+          "module": "osc",
+          "why": "Both VCOs at 8′ with SYNC on STRONG, VCO-2 alone in the mixer.\n- VCO-1 range 8′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 8′\n- VCO-2 pitch 0 · 0 st\n- Sync Strong\n- VCO-1 level 0\n- VCO-2 level 9\n- Listen for: a plain sawtooth.",
+          "set": {
+            "vco1.range": "8",
+            "vco2.wave": "saw",
+            "vco2.range": "8",
+            "vco2.pitch": 0,
+            "vco.sync": "strong",
+            "mixer.vco1": 0,
+            "mixer.vco2": 9
+          }
+        },
+        {
+          "title": "Climb slowly",
+          "module": "env",
+          "why": "VCO-2’s MOD on ADSR, with a long ATTACK and SUSTAIN near the top.\n- VCO-2 mod source ADSR\n- VCO-2 mod 8\n- ADSR attack 6.1 · 750 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 8\n- ADSR release 4 · 400 ms\n- VCA envelope AR\n- VCA hold 0\n- AR attack 1.5 · 22 ms\n- AR release 4 · 400 ms\n- Listen for: the note baring its teeth as you hold it.",
+          "set": {
+            "vco2.mod_src": "adsr",
+            "vco2.mod": 8,
+            "adsr.attack": 6.1,
+            "adsr.decay": 5,
+            "adsr.sustain": 8,
+            "adsr.release": 4,
+            "vca.env": "ar",
+            "vca.hold": 0,
+            "ar.attack": 1.5,
+            "ar.release": 4
+          }
+        },
+        {
+          "title": "File them down",
+          "module": "filter",
+          "why": "The VCF part closed and still.\n- VCF cutoff frequency 7 · 2.5 kHz\n- VCF resonance 2\n- VCF envelope sensitivity 0\n- Listen for: a climb with less glare.",
+          "set": {
+            "vcf.cutoff": 7,
+            "vcf.res": 2,
+            "vcf.sens": 0
+          }
+        }
+      ],
+      "context": {
+        "adsr.attack": "How long the note keeps its temper."
+      },
+      "tweaks": [
+        {
+          "id": "adsr.attack",
+          "try": "Ride ATTACK (ADSR) from 5 to 7.5",
+          "hear": "Quick to anger, then very slow."
+        },
+        {
+          "id": "vco2.mod",
+          "try": "Raise MOD (VCO-2) to 10",
+          "hear": "It climbs two whole octaves before it stops."
+        }
+      ]
+    },
+    {
+      "id": "sh5-sirens-in-the-wire",
+      "name": "Sirens in the Wire",
+      "ref": "A steady note whose harmonics wail up and down, a siren that keeps its pitch",
+      "artist": "Industrial rock",
+      "tags": ["lead", "sync", "lfo"],
+      "level": 2,
+      "blurb": "All the wailing of a siren, on a note that does not move an inch.",
+      "how": "LFO-2’s sine swings VCO-2’s pitch by an octave either way. Without sync that is an air raid. With SYNC on STRONG the note stays put and the wail goes into its harmonics instead. The LFO starts again with every key, so each note begins its wail at the same place, and DELAY TIME gives it a moment of calm first.",
+      "phrase": {
+        "bpm": 98,
+        "loop": true,
+        "steps": [
+          [0, 60, 1.9, 0.8],
+          [2, 63, 0.9, 0.8],
+          [3, 65, 0.9, 0.8],
+          [4, 67, 2.9, 0.8],
+          [7, 65, 0.9, 0.8],
+          [8, 63, 1.9, 0.8],
+          [10, 60, 0.9, 0.8],
+          [11, 58, 0.9, 0.8],
+          [12, 60, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Sync them, high",
+          "module": "osc",
+          "why": "VCO-2 at 4′, SYNC on STRONG, VCO-1 silent.\n- VCO-1 range 8′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 4′\n- VCO-2 pitch 2 · +2 st\n- Sync Strong\n- VCO-1 level 0\n- VCO-2 level 9\n- Listen for: a wiry, nasal tone.",
+          "set": {
+            "vco1.range": "8",
+            "vco2.wave": "saw",
+            "vco2.range": "4",
+            "vco2.pitch": 2,
+            "vco.sync": "strong",
+            "mixer.vco1": 0,
+            "mixer.vco2": 9
+          }
+        },
+        {
+          "title": "Wail",
+          "module": "lfo",
+          "why": "VCO-2’s MOD on LFO-2’s sine, wide, twice a second, and slow to arrive.\n- VCO-2 mod source LFO-2 sine\n- VCO-2 mod 7\n- LFO-2 rate 4.1 · 2.06 Hz\n- LFO-2 delay time 2.4 · 960 ms\n- Listen for: the tone swooping while the note stands still.",
+          "set": {
+            "vco2.mod_src": "sine",
+            "vco2.mod": 7,
+            "lfo2.rate": 4.1,
+            "lfo2.delay": 2.4
+          }
+        },
+        {
+          "title": "Give it room",
+          "module": "env",
+          "why": "A soft edge at each end, and a VCF that trims the top.\n- VCF cutoff frequency 7.2 · 2.9 kHz\n- VCF resonance 3\n- VCF envelope sensitivity 0\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 1.5 · 22 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 9\n- ADSR release 4 · 400 ms\n- Listen for: a lead with an alarm trapped inside it.",
+          "set": {
+            "vcf.cutoff": 7.2,
+            "vcf.res": 3,
+            "vcf.sens": 0,
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 1.5,
+            "adsr.decay": 5,
+            "adsr.sustain": 9,
+            "adsr.release": 4
+          }
+        }
+      ],
+      "context": {
+        "lfo2.delay": "The calm before it."
+      },
+      "tweaks": [
+        {
+          "id": "vco2.mod",
+          "try": "Ride MOD (VCO-2) from 3 to 9",
+          "hear": "From unease to emergency."
+        },
+        {
+          "id": "lfo2.rate",
+          "try": "Raise RATE (LFO-2) to 6.5",
+          "hear": "The wail tightens into a warble."
+        }
+      ]
+    },
+    {
+      "id": "sh5-two-faces",
+      "name": "Two Faces",
+      "ref": "One note that swaps between a bright tone and a dark one in time, by jumping a synced oscillator",
+      "artist": "Electroclash",
+      "tags": ["lead", "sync", "rhythmic"],
+      "level": 3,
+      "blurb": "It says the same thing twice, once with a smile.",
+      "how": "LFO-2’s square jumps VCO-2 a fifth up and then a fifth down, twice in every beat. SYNC on STRONG hides the jump in pitch, so all you hear is the note changing its face: above VCO-1 it snarls, below it goes hollow. The key starts the LFO again with the square high, so every note begins with the snarl.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 53, 0.9, 0.8],
+          [1, 56, 0.9, 0.8],
+          [2, 60, 1.4, 0.8],
+          [3.5, 58, 0.4, 0.8],
+          [4, 56, 0.9, 0.8],
+          [5, 58, 0.9, 0.8],
+          [6, 53, 1.9, 0.8],
+          [8, 51, 0.9, 0.8],
+          [9, 53, 0.9, 0.8],
+          [10, 56, 1.4, 0.8],
+          [11.5, 53, 0.4, 0.8],
+          [12, 48, 0.9, 0.8],
+          [13, 51, 0.9, 0.8],
+          [14, 53, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Tie them",
+          "module": "osc",
+          "why": "SYNC on STRONG, VCO-2’s sawtooth a little sharp, and VCO-1’s triangle beneath for body.\n- VCO-1 wave form Triangle\n- VCO-1 range 8′\n- VCO-1 level 6\n- VCO-2 wave form Sawtooth\n- VCO-2 range 8′\n- VCO-2 pitch 2 · +2 st\n- Sync Strong\n- VCO-2 level 9\n- Listen for: a buzzing lead.",
+          "set": {
+            "vco1.wave": "tri",
+            "vco1.range": "8",
+            "mixer.vco1": 6,
+            "vco2.wave": "saw",
+            "vco2.range": "8",
+            "vco2.pitch": 2,
+            "vco.sync": "strong",
+            "mixer.vco2": 9
+          }
+        },
+        {
+          "title": "Swap",
+          "module": "lfo",
+          "why": "VCO-2’s MOD on LFO-2’s square, a fifth each way, at eighth notes.\n- VCO-2 mod source LFO-2 square\n- VCO-2 mod 5.4\n- LFO-2 rate 5 · 4.00 Hz\n- Listen for: snarl, hollow, snarl, hollow.",
+          "set": {
+            "vco2.mod_src": "square",
+            "vco2.mod": 5.4,
+            "lfo2.rate": 5
+          }
+        },
+        {
+          "title": "Stand still",
+          "module": "env",
+          "why": "A plain gate, and an open VCF.\n- VCF cutoff frequency 6.8 · 2.2 kHz\n- VCF resonance 2\n- VCF envelope sensitivity 0\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0 · 2 ms\n- ADSR decay 4 · 400 ms\n- ADSR sustain 9\n- ADSR release 1.6 · 46 ms\n- Listen for: a rhythm made only of tone.",
+          "set": {
+            "vcf.cutoff": 6.8,
+            "vcf.res": 2,
+            "vcf.sens": 0,
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0,
+            "adsr.decay": 4,
+            "adsr.sustain": 9,
+            "adsr.release": 1.6
+          }
+        }
+      ],
+      "context": {
+        "vco2.mod": "How different the two faces are."
+      },
+      "tweaks": [
+        {
+          "id": "lfo2.rate",
+          "try": "Raise RATE (LFO-2) to 7.15",
+          "hear": "Sixteenths: it starts to stammer."
+        },
+        {
+          "id": "vco2.pitch",
+          "try": "Ride PITCH (VCO-2) from −2 to 6",
+          "hear": "Both faces change, and never to the same thing."
+        }
+      ]
+    },
+    {
+      "id": "sh5-choirboy",
+      "name": "Choirboy",
+      "ref": "One high voice singing “ah” in a stone room, two filters making the vowel",
+      "artist": "Sacred choral music",
+      "tags": ["lead", "formant", "vocal"],
+      "level": 2,
+      "blurb": "Two bumps in the tone and a late vibrato, and somebody is standing there.",
+      "how": "The ear hears a mouth when two resonances stand side by side in the right places. For “ah” they are close together, near 800 Hz and 1,300 Hz. The VCF on BPF makes the first and the band-pass filter the second, both fed by one sawtooth. Neither follows the keys, as a head does not change size when the note does. LFO-2’s sine arrives after a second, as a trained voice’s vibrato does.",
+      "phrase": {
+        "bpm": 66,
+        "loop": true,
+        "steps": [
+          [0, 69, 1.9, 0.8],
+          [2, 72, 0.9, 0.8],
+          [3, 71, 0.4, 0.8],
+          [3.5, 69, 0.4, 0.8],
+          [4, 67, 1.9, 0.8],
+          [6, 69, 0.9, 0.8],
+          [7, 64, 0.9, 0.8],
+          [8, 65, 1.9, 0.8],
+          [10, 67, 0.9, 0.8],
+          [11, 69, 0.9, 0.8],
+          [12, 64, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Breath in the pipes",
+          "module": "mixer",
+          "why": "VCO-1’s sawtooth at 8′ into VCF + BPF.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-1 level 6.8\n- VCO-1 destination VCF + BPF\n- VCO-2 level 0\n- Listen for: a bare buzz.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "mixer.vco1": 6.8,
+            "mixer.vco1_dest": "vcf_bpf",
+            "mixer.vco2": 0
+          }
+        },
+        {
+          "title": "Say “ah”",
+          "module": "filter",
+          "why": "The VCF on BPF for the first bump, the band-pass for the second.\n- VCF mode BPF\n- VCF cutoff frequency 5.35 · 805 Hz\n- VCF resonance 4.5\n- VCF keyboard follow 0 · 0 %\n- VCF envelope sensitivity 0\n- Band-pass frequency 5.6 · 1.3 kHz\n- Band-pass resonance 7.5\n- Band-pass level 5\n- Listen for: a mouth, open.",
+          "set": {
+            "vcf.mode": "bpf",
+            "vcf.cutoff": 5.35,
+            "vcf.res": 4.5,
+            "vcf.kybd": 0,
+            "vcf.sens": 0,
+            "bpf.freq": 5.6,
+            "bpf.res": 7.5,
+            "bpf.level": 5
+          }
+        },
+        {
+          "title": "Take a breath first",
+          "module": "env",
+          "why": "A soft attack and a soft end.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 3.6 · 150 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 9\n- ADSR release 3.6 · 300 ms\n- Listen for: a voice that begins and ends gently.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 3.6,
+            "adsr.decay": 5,
+            "adsr.sustain": 9,
+            "adsr.release": 3.6
+          }
+        },
+        {
+          "title": "Vibrato, when it is ready",
+          "module": "lfo",
+          "why": "LFO-2’s sine on VCO-1, about five times a second, delayed.\n- VCO-1 mod source LFO-2 sine\n- VCO-1 mod 1.3\n- LFO-2 rate 5.7 · 5.01 Hz\n- LFO-2 delay time 3.6 · 1.4 s\n- Portamento Variable\n- Portamento time 0.8 · 38 ms\n- Listen for: long notes that come alive halfway.",
+          "set": {
+            "vco1.mod_src": "sine",
+            "vco1.mod": 1.3,
+            "lfo2.rate": 5.7,
+            "lfo2.delay": 3.6,
+            "ctrl.porta_mode": "variable",
+            "ctrl.porta_time": 0.8
+          }
+        }
+      ],
+      "context": {
+        "bpf.freq": "The second resonance. It says which vowel it is.",
+        "vcf.kybd": "At 0, because a singer’s head stays the same size."
+      },
+      "tweaks": [
+        {
+          "id": "bpf.freq",
+          "try": "Raise FREQUENCY to 6.6",
+          "hear": "“Ah” turns to “eh”."
+        },
+        {
+          "id": "bpf.level",
+          "try": "Ride LEVEL (BPF) from 0 to 7",
+          "hear": "The voice walks out from inside the oboe."
+        }
+      ]
+    },
+    {
+      "id": "sh5-ah-to-ee",
+      "name": "Ah to Ee by Hand",
+      "ref": "A voice that changes vowel as it sings, one hand on each filter",
+      "artist": "Vocoder pop",
+      "tags": ["lead", "formant", "hands-on"],
+      "level": 3,
+      "blurb": "Two knobs, turned opposite ways, and it is talking to you.",
+      "how": "Going from “ah” to “ee” the first resonance falls and the second one climbs, so the two filters have to move apart. No modulation on the panel can do that, as the band-pass has no modulation input. Two hands can. Turn CUTOFF FREQ. down while FREQUENCY goes up, and stop where the word is.",
+      "phrase": {
+        "bpm": 88,
+        "loop": true,
+        "steps": [
+          [0, 55, 1.9, 0.8],
+          [2, 58, 0.9, 0.8],
+          [3, 60, 0.9, 0.8],
+          [4, 62, 2.9, 0.8],
+          [7, 60, 0.9, 0.8],
+          [8, 58, 1.9, 0.8],
+          [10, 55, 0.9, 0.8],
+          [11, 53, 0.9, 0.8],
+          [12, 55, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Something to say it with",
+          "module": "mixer",
+          "why": "Two sawtooths at 8′, slightly apart, both into VCF + BPF.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-1 level 5.5\n- VCO-1 destination VCF + BPF\n- VCO-2 wave form Sawtooth\n- VCO-2 range 8′\n- VCO-2 pitch 0.07 · +0.1 st\n- VCO-2 level 5.5\n- VCO-2 destination VCF + BPF\n- Listen for: a double buzz.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "mixer.vco1": 5.5,
+            "mixer.vco1_dest": "vcf_bpf",
+            "vco2.wave": "saw",
+            "vco2.range": "8",
+            "vco2.pitch": 0.07,
+            "mixer.vco2": 5.5,
+            "mixer.vco2_dest": "vcf_bpf"
+          }
+        },
+        {
+          "title": "Start at “ah”",
+          "module": "filter",
+          "why": "The VCF on BPF near 750 Hz, the band-pass near 1,150 Hz, both narrow. These are the two to ride.\n- VCF mode BPF\n- VCF cutoff frequency 5.2 · 726 Hz\n- VCF resonance 5\n- VCF keyboard follow 0 · 0 %\n- VCF envelope sensitivity 0\n- Band-pass frequency 5.3 · 1.1 kHz\n- Band-pass resonance 8\n- Band-pass level 6\n- Listen for: “aaah”.",
+          "set": {
+            "vcf.mode": "bpf",
+            "vcf.cutoff": 5.2,
+            "vcf.res": 5,
+            "vcf.kybd": 0,
+            "vcf.sens": 0,
+            "bpf.freq": 5.3,
+            "bpf.res": 8,
+            "bpf.level": 6
+          }
+        },
+        {
+          "title": "Hold it",
+          "module": "env",
+          "why": "A soft start and a full sustain, so the vowel has time to change.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 2.8 · 87 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 10\n- ADSR release 3.4 · 260 ms\n- Listen for: a voice waiting for its next word.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 2.8,
+            "adsr.decay": 5,
+            "adsr.sustain": 10,
+            "adsr.release": 3.4
+          }
+        }
+      ],
+      "context": {
+        "vcf.cutoff": "The jaw. Down for “ee”.",
+        "bpf.freq": "The tongue. Up for “ee”."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Lower CUTOFF FREQ. to 3.9 as the other goes up",
+          "hear": "The jaw closes."
+        },
+        {
+          "id": "bpf.freq",
+          "try": "Raise FREQUENCY to 6.9 as the first goes down",
+          "hear": "“Aaaaeeee”. Move only one of them and it is a vowel nobody uses."
+        }
+      ]
+    },
+    {
+      "id": "sh5-nose-and-throat",
+      "name": "Nose and Throat",
+      "ref": "A bright lead with one fixed honk in it, the band-pass beside an open low-pass",
+      "artist": "Synth-funk",
+      "tags": ["lead", "formant", "funk"],
+      "level": 1,
+      "blurb": "A plain lead, with a nose added.",
+      "how": "The VCF is a normal low-pass, and by itself this is a normal lead. Then the band-pass filter comes in beside it and adds a narrow honk near 1.5 kHz. It does not replace anything: the two are heard together. As the notes move, different harmonics pass through that one spot, and each comes out with a slightly different face.",
+      "phrase": {
+        "bpm": 106,
+        "loop": true,
+        "steps": [
+          [0, 57, 0.4, 0.8],
+          [0.5, 60, 0.4, 0.8],
+          [1, 62, 0.4, 0.8],
+          [1.5, 64, 0.4, 0.8],
+          [2.5, 62, 0.4, 0.8],
+          [3, 60, 0.4, 0.8],
+          [3.5, 57, 0.4, 0.8],
+          [4, 55, 0.65, 0.8],
+          [4.75, 57, 0.15, 0.8],
+          [5, 60, 0.4, 0.8],
+          [5.5, 62, 0.4, 0.8],
+          [6, 57, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Both ways at once",
+          "module": "mixer",
+          "why": "VCO-1’s sawtooth at 8′ with its switch on VCF + BPF.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-1 level 9\n- VCO-1 destination VCF + BPF\n- VCO-2 level 0\n- Listen for: a sawtooth.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "mixer.vco1": 9,
+            "mixer.vco1_dest": "vcf_bpf",
+            "mixer.vco2": 0
+          }
+        },
+        {
+          "title": "The throat",
+          "module": "filter",
+          "why": "The VCF part closed, with a small push from the ADSR.\n- VCF mode LPF\n- VCF cutoff frequency 4.8 · 551 Hz\n- VCF resonance 2\n- VCF envelope sensitivity 2.5\n- Listen for: a round, ordinary lead.",
+          "set": {
+            "vcf.mode": "lpf",
+            "vcf.cutoff": 4.8,
+            "vcf.res": 2,
+            "vcf.sens": 2.5
+          }
+        },
+        {
+          "title": "The nose",
+          "module": "filter",
+          "why": "The band-pass near 1.5 kHz, narrow, and LEVEL up until it honks.\n- Band-pass frequency 5.9 · 1.5 kHz\n- Band-pass resonance 8\n- Band-pass level 6\n- Listen for: the same lead with an attitude.",
+          "set": {
+            "bpf.freq": 5.9,
+            "bpf.res": 8,
+            "bpf.level": 6
+          }
+        },
+        {
+          "title": "Keep it moving",
+          "module": "env",
+          "why": "A quick fall to a good sustain.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0 · 2 ms\n- ADSR decay 4.4 · 530 ms\n- ADSR sustain 6\n- ADSR release 2.4 · 130 ms\n- Listen for: a line that struts.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0,
+            "adsr.decay": 4.4,
+            "adsr.sustain": 6,
+            "adsr.release": 2.4
+          }
+        }
+      ],
+      "context": {
+        "bpf.level": "How much nose."
+      },
+      "tweaks": [
+        {
+          "id": "bpf.freq",
+          "try": "Ride FREQUENCY from 4.5 to 7.5",
+          "hear": "The honk slides from duck to mosquito."
+        },
+        {
+          "id": "bpf.level",
+          "try": "Lower LEVEL (BPF) to 0",
+          "hear": "Back to a lead with no character reference."
+        }
+      ]
+    },
+    {
+      "id": "sh5-flutter-tongue",
+      "name": "Flutter Tongue",
+      "ref": "A clean, blown lead whose long notes break into a fast flutter by themselves",
+      "artist": "Jazz-rock",
+      "tags": ["lead", "ring-mod", "delayed"],
+      "level": 2,
+      "blurb": "Play short and it is polite. Lean on a note and it growls.",
+      "how": "DELAY TIME holds back LFO-2’s sine wherever the sine is used, and that includes the ring modulator. So VCO-1 times the delayed sine is silent when a note starts, and grows over the next second. The ring gives you the note split in two, 15 Hz above and 15 Hz below. Mixed with the note itself, that is a flutter, like a flautist rolling an “r”.",
+      "phrase": {
+        "bpm": 94,
+        "loop": true,
+        "steps": [
+          [0, 64, 0.4, 0.8],
+          [0.5, 67, 0.4, 0.8],
+          [1, 69, 2.4, 0.8],
+          [3.5, 67, 0.4, 0.8],
+          [4, 64, 0.4, 0.8],
+          [4.5, 62, 0.4, 0.8],
+          [5, 64, 2.9, 0.8],
+          [8, 62, 0.4, 0.8],
+          [8.5, 64, 0.4, 0.8],
+          [9, 67, 1.9, 0.8],
+          [11, 69, 0.9, 0.8],
+          [12, 71, 0.4, 0.8],
+          [12.5, 69, 3.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A clean horn",
+          "module": "osc",
+          "why": "VCO-1’s pulse, a little narrow, through a half-closed VCF.\n- VCO-1 wave form Pulse\n- VCO-1 range 8′\n- VCO-1 pulse width source Manual\n- VCO-1 pulse width 3.5\n- VCO-1 level 8\n- VCO-1 destination VCF\n- VCO-2 level 0\n- VCF cutoff frequency 5.6 · 957 Hz\n- VCF resonance 1.5\n- VCF keyboard follow 4 · 40 %\n- VCF envelope sensitivity 2\n- Listen for: a smooth, reedy lead.",
+          "set": {
+            "vco1.wave": "pulse",
+            "vco1.range": "8",
+            "vco1.pw_src": "manual",
+            "vco1.pw": 3.5,
+            "mixer.vco1": 8,
+            "mixer.vco1_dest": "vcf",
+            "mixer.vco2": 0,
+            "vcf.cutoff": 5.6,
+            "vcf.res": 1.5,
+            "vcf.kybd": 4,
+            "vcf.sens": 2
+          }
+        },
+        {
+          "title": "The “r”, later",
+          "module": "mixer",
+          "why": "X on VCO-1, Y on the shape, LFO-2’s sine at 15 a second, DELAY TIME up, and RING MOD in beside the note.\n- Ring modulator X VCO-1\n- Ring modulator Y Shape\n- Ring modulator shape LFO-2 sine\n- LFO-2 rate 9.1 · 15 Hz\n- LFO-2 delay time 3.4 · 1.4 s\n- Ring mod level 8.5\n- Ring mod destination VCF\n- Listen for: long notes that start to roll.",
+          "set": {
+            "ring.x": "vco1",
+            "ring.y": "shape",
+            "ring.shape": "sine",
+            "lfo2.rate": 9.1,
+            "lfo2.delay": 3.4,
+            "mixer.ring": 8.5,
+            "mixer.ring_dest": "vcf"
+          }
+        },
+        {
+          "title": "Blow",
+          "module": "env",
+          "why": "A soft, quick attack.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 2.2 · 57 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 8\n- ADSR release 2.8 · 170 ms\n- Listen for: a player with something to say.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 2.2,
+            "adsr.decay": 5,
+            "adsr.sustain": 8,
+            "adsr.release": 2.8
+          }
+        }
+      ],
+      "context": {
+        "lfo2.delay": "It holds back the sine, and here the sine is the flutter."
+      },
+      "tweaks": [
+        {
+          "id": "mixer.ring",
+          "try": "Ride RING MOD from 4 to 10",
+          "hear": "More roll in the “r”."
+        },
+        {
+          "id": "lfo2.delay",
+          "try": "Drop DELAY TIME to 0",
+          "hear": "It growls from the first instant and wears out its welcome."
+        }
+      ]
+    },
+    {
+      "id": "sh5-three-notes-two-strings",
+      "name": "Three Notes from Two Strings",
+      "ref": "A thick lead of a note, a fifth, and an octave below that neither oscillator plays",
+      "artist": "Stoner rock",
+      "tags": ["lead", "ring-mod", "fifth"],
+      "level": 2,
+      "blurb": "Two oscillators and a multiplier make a power trio.",
+      "how": "VCO-1 plays the key and VCO-2 a fifth above it, locked by SYNC on WEAK. Multiply them and the ring modulator adds the difference, an octave below VCO-1. A distorted guitar does the same to a power chord, and that is why it sounds bigger than its strings. Here the third note has a slider of its own.",
+      "phrase": {
+        "bpm": 82,
+        "loop": true,
+        "steps": [
+          [0, 52, 1.4, 0.8],
+          [1.5, 52, 0.4, 0.8],
+          [2, 55, 0.9, 0.8],
+          [3, 57, 0.9, 0.8],
+          [4, 58, 0.9, 0.8],
+          [5, 57, 0.4, 0.8],
+          [5.5, 55, 0.4, 0.8],
+          [6, 52, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two strings",
+          "module": "osc",
+          "why": "Sawtooths, VCO-2 at 4′ with PITCH nearly five semitones down, which is a fifth above VCO-1, and SYNC on WEAK.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 4′\n- VCO-2 pitch −4.95 · -4.9 st\n- VCO-2 keyboard follow On\n- Sync Weak\n- VCO-1 level 8\n- VCO-2 level 7.5\n- Listen for: a steady power chord.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "vco2.wave": "saw",
+            "vco2.range": "4",
+            "vco2.pitch": -4.95,
+            "vco2.kybd": "on",
+            "vco.sync": "weak",
+            "mixer.vco1": 8,
+            "mixer.vco2": 7.5
+          }
+        },
+        {
+          "title": "The third note",
+          "module": "mixer",
+          "why": "X on VCO-1, Y on VCO-2, and RING MOD up.\n- Ring modulator X VCO-1\n- Ring modulator Y VCO-2\n- Ring mod level 9.5\n- Ring mod destination VCF\n- Listen for: a floor opening under the chord.",
+          "set": {
+            "ring.x": "vco1",
+            "ring.y": "vco2",
+            "mixer.ring": 9.5,
+            "mixer.ring_dest": "vcf"
+          }
+        },
+        {
+          "title": "An old amplifier",
+          "module": "filter",
+          "why": "The VCF part closed, with some RESONANCE and a slow fall.\n- VCF cutoff frequency 5.2 · 726 Hz\n- VCF resonance 3\n- VCF envelope sensitivity 2\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0.3 · 3 ms\n- ADSR decay 7 · 2.6 s\n- ADSR sustain 5\n- ADSR release 3 · 200 ms\n- Listen for: three notes, one finger.",
+          "set": {
+            "vcf.cutoff": 5.2,
+            "vcf.res": 3,
+            "vcf.sens": 2,
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0.3,
+            "adsr.decay": 7,
+            "adsr.sustain": 5,
+            "adsr.release": 3
+          }
+        }
+      ],
+      "context": {
+        "mixer.ring": "The bass player."
+      },
+      "tweaks": [
+        {
+          "id": "mixer.ring",
+          "try": "Ride RING MOD from 0 to 10",
+          "hear": "The bass player arrives."
+        },
+        {
+          "id": "vco2.pitch",
+          "try": "Set PITCH (VCO-2) to −6",
+          "hear": "A diminished fifth, and the third note goes somewhere horrible."
+        }
+      ]
+    },
+    {
+      "id": "sh5-crossed-swords",
+      "name": "Crossed Swords",
+      "ref": "A clashing, metallic lead that is still in tune, ring modulation of an oscillator torn by sync",
+      "artist": "Progressive rock",
+      "tags": ["lead", "ring-mod", "sync"],
+      "level": 3,
+      "blurb": "Every note is two blades meeting, and they always ring in key.",
+      "how": "A ring modulator makes notes that are in no scale, unless both its inputs repeat at the same rate. SYNC on STRONG makes sure of that: VCO-2 is torn by the ADSR, but it still starts again with VCO-1, and so their product does too. You get all the clash and keep the tune. The VCF is on HPF, so what comes through is mostly edge.",
+      "phrase": {
+        "bpm": 112,
+        "loop": true,
+        "steps": [
+          [0, 62, 0.4, 0.8],
+          [0.5, 65, 0.4, 0.8],
+          [1, 67, 0.4, 0.8],
+          [1.5, 69, 0.4, 0.8],
+          [2, 72, 0.9, 0.8],
+          [3, 69, 0.9, 0.8],
+          [4, 67, 0.4, 0.8],
+          [4.5, 65, 0.4, 0.8],
+          [5, 67, 0.4, 0.8],
+          [5.5, 65, 0.4, 0.8],
+          [6, 62, 0.9, 0.8],
+          [7, 60, 0.4, 0.8],
+          [7.5, 62, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Tear one against the other",
+          "module": "osc",
+          "why": "SYNC on STRONG, VCO-2’s MOD on ADSR and high.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 8′\n- VCO-2 pitch 4 · +4 st\n- VCO-2 keyboard follow On\n- Sync Strong\n- VCO-2 mod source ADSR\n- VCO-2 mod 8\n- ADSR attack 0 · 2 ms\n- ADSR decay 4.6 · 610 ms\n- ADSR sustain 2\n- ADSR release 3 · 200 ms\n- Listen for: only VCO-1, for now.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "vco2.wave": "saw",
+            "vco2.range": "8",
+            "vco2.pitch": 4,
+            "vco2.kybd": "on",
+            "vco.sync": "strong",
+            "vco2.mod_src": "adsr",
+            "vco2.mod": 8,
+            "adsr.attack": 0,
+            "adsr.decay": 4.6,
+            "adsr.sustain": 2,
+            "adsr.release": 3
+          }
+        },
+        {
+          "title": "Listen to the clash",
+          "module": "mixer",
+          "why": "RING MOD up, both VCOs down.\n- Ring modulator X VCO-1\n- Ring modulator Y VCO-2\n- VCO-1 level 0\n- VCO-2 level 0\n- Ring mod level 10\n- Ring mod destination VCF\n- Listen for: steel on steel, on the note you played.",
+          "set": {
+            "ring.x": "vco1",
+            "ring.y": "vco2",
+            "mixer.vco1": 0,
+            "mixer.vco2": 0,
+            "mixer.ring": 10,
+            "mixer.ring_dest": "vcf"
+          }
+        },
+        {
+          "title": "Only the edge",
+          "module": "filter",
+          "why": "The VCF on HPF, following the keys, and the VCA on the AR.\n- VCF mode HPF\n- VCF cutoff frequency 4.8 · 551 Hz\n- VCF resonance 2.5\n- VCF keyboard follow 6 · 60 %\n- VCF envelope sensitivity 0\n- VCA envelope AR\n- VCA hold 0\n- AR attack 0 · 2 ms\n- AR release 2.6 · 150 ms\n- Out level 9\n- Listen for: a bright, hard blade.",
+          "set": {
+            "vcf.mode": "hpf",
+            "vcf.cutoff": 4.8,
+            "vcf.res": 2.5,
+            "vcf.kybd": 6,
+            "vcf.sens": 0,
+            "vca.env": "ar",
+            "vca.hold": 0,
+            "ar.attack": 0,
+            "ar.release": 2.6,
+            "vca.out": 9
+          }
+        }
+      ],
+      "context": {
+        "vco.sync": "What keeps the clash in tune."
+      },
+      "tweaks": [
+        {
+          "id": "vco.sync",
+          "try": "Set SYNC to OFF",
+          "hear": "The blades miss, and the tune goes with them."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride CUTOFF FREQ. from 3 to 6.5",
+          "hear": "From a sword to the light on it."
+        },
+        {
+          "id": "adsr.decay",
+          "try": "Raise DECAY to 6",
+          "hear": "The blades slide along each other before they part."
+        }
+      ]
+    },
+    {
+      "id": "sh5-thin-ice",
+      "name": "Thin Ice",
+      "ref": "A cold, whistling lead with all its weight taken out by a resonant high-pass",
+      "artist": "Cold wave",
+      "tags": ["lead", "high-pass", "80s"],
+      "level": 2,
+      "blurb": "There is nothing under it, and you can hear that.",
+      "how": "The VCF on HPF takes the bottom out, and RESONANCE puts a sharp ridge right where the cut is. KYBD FOLLOW keeps that ridge the same distance above every note, so the line stays equally thin all the way up. SENS. pushes the ridge up when the note is struck and lets it settle: the ice creaks, and then it holds.",
+      "phrase": {
+        "bpm": 132,
+        "loop": true,
+        "steps": [
+          [0, 59, 0.9, 0.8],
+          [1, 62, 0.9, 0.8],
+          [2, 66, 1.4, 0.8],
+          [3.5, 64, 0.4, 0.8],
+          [4, 62, 0.9, 0.8],
+          [5, 61, 0.9, 0.8],
+          [6, 59, 1.9, 0.8],
+          [8, 57, 0.9, 0.8],
+          [9, 59, 0.9, 0.8],
+          [10, 62, 1.4, 0.8],
+          [11.5, 61, 0.4, 0.8],
+          [12, 54, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two blades of skate",
+          "module": "osc",
+          "why": "A sawtooth at 8′ and a square at 4′, a hair apart.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-2 wave form Square\n- VCO-2 range 4′\n- VCO-2 pitch 0.06 · +0.1 st\n- VCO-1 level 8.5\n- VCO-2 level 6\n- Listen for: a full, bright pair.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "vco2.wave": "square",
+            "vco2.range": "4",
+            "vco2.pitch": 0.06,
+            "mixer.vco1": 8.5,
+            "mixer.vco2": 6
+          }
+        },
+        {
+          "title": "Take the lake away",
+          "module": "filter",
+          "why": "HPF, high, with a ridge of RESONANCE and full KYBD FOLLOW.\n- VCF mode HPF\n- VCF cutoff frequency 6.3 · 1.6 kHz\n- VCF resonance 5.5\n- VCF keyboard follow 10 · 100 %\n- VCF envelope sensitivity 1.2\n- Out level 9\n- Listen for: only a cold edge left.",
+          "set": {
+            "vcf.mode": "hpf",
+            "vcf.cutoff": 6.3,
+            "vcf.res": 5.5,
+            "vcf.kybd": 10,
+            "vcf.sens": 1.2,
+            "vca.out": 9
+          }
+        },
+        {
+          "title": "Creak, then hold",
+          "module": "env",
+          "why": "A half-second fall to a firm sustain.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0.5 · 4 ms\n- ADSR decay 4.6 · 610 ms\n- ADSR sustain 6\n- ADSR release 4 · 400 ms\n- Listen for: a crack at the front of each note.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0.5,
+            "adsr.decay": 4.6,
+            "adsr.sustain": 6,
+            "adsr.release": 4
+          }
+        }
+      ],
+      "context": {
+        "vcf.kybd": "At 10 every note is as thin as the last."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride CUTOFF FREQ. from 4.5 to 7.5",
+          "hear": "The ice gets thinner as you walk out."
+        },
+        {
+          "id": "vcf.res",
+          "try": "Raise RESONANCE to 7.5",
+          "hear": "It begins to sing."
+        }
+      ]
+    },
+    {
+      "id": "sh5-telephone-solo",
+      "name": "Telephone Solo",
+      "ref": "A solo played down a phone line: a lead with only its middle left",
+      "artist": "Lo-fi pop",
+      "tags": ["lead", "bpf", "lo-fi"],
+      "level": 1,
+      "blurb": "Somebody is playing a solo, and they have rung you up so you can hear it.",
+      "how": "A phone line keeps only the middle of a sound, and the ear knows it at once. The VCF’s BPF position does that with one switch. A little RESONANCE makes the line boxy. Then play it as if it were a huge solo. The distance does the rest.",
+      "phrase": {
+        "bpm": 90,
+        "loop": true,
+        "steps": [
+          [0, 64, 0.65, 0.8],
+          [0.75, 62, 0.15, 0.8],
+          [1, 64, 0.4, 0.8],
+          [1.5, 67, 0.4, 0.8],
+          [2, 69, 1.4, 0.8],
+          [3.5, 67, 0.4, 0.8],
+          [4, 64, 0.4, 0.8],
+          [4.5, 62, 0.4, 0.8],
+          [5, 60, 0.4, 0.8],
+          [5.5, 62, 0.4, 0.8],
+          [6, 64, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A big solo",
+          "module": "osc",
+          "why": "Two sawtooths at 8′, slightly apart.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 8′\n- VCO-2 pitch 0.1 · +0.1 st\n- VCO-1 level 6.5\n- VCO-2 level 6.5\n- Listen for: a wide lead, in the room with you.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "vco2.wave": "saw",
+            "vco2.range": "8",
+            "vco2.pitch": 0.1,
+            "mixer.vco1": 6.5,
+            "mixer.vco2": 6.5
+          }
+        },
+        {
+          "title": "Down the line",
+          "module": "filter",
+          "why": "The VCF on BPF at about 1.2 kHz.\n- VCF mode BPF\n- VCF cutoff frequency 5.9 · 1.2 kHz\n- VCF resonance 4\n- VCF envelope sensitivity 0\n- Listen for: the same lead, in another town.",
+          "set": {
+            "vcf.mode": "bpf",
+            "vcf.cutoff": 5.9,
+            "vcf.res": 4,
+            "vcf.sens": 0
+          }
+        },
+        {
+          "title": "Play it with feeling",
+          "module": "env",
+          "why": "A soft attack, a full sustain, and vibrato that arrives late.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 1.2 · 14 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 9\n- ADSR release 3 · 200 ms\n- VCO-1 mod source LFO-2 sine\n- VCO-1 mod 1.4\n- LFO-2 rate 5.8 · 5.17 Hz\n- LFO-2 delay time 2.5 · 1.0 s\n- Listen for: a big gesture in a small box.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 1.2,
+            "adsr.decay": 5,
+            "adsr.sustain": 9,
+            "adsr.release": 3,
+            "vco1.mod_src": "sine",
+            "vco1.mod": 1.4,
+            "lfo2.rate": 5.8,
+            "lfo2.delay": 2.5
+          }
+        }
+      ],
+      "context": {
+        "vcf.mode": "BPF is the phone."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.mode",
+          "try": "Set the VCF to LPF",
+          "hear": "They have come round to your house."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride CUTOFF FREQ. from 4.5 to 7",
+          "hear": "A worse line, and then a cheaper phone."
+        }
+      ]
+    },
+    {
+      "id": "sh5-only-one-shakes",
+      "name": "Only One Shakes",
+      "ref": "A unison lead where one oscillator has vibrato and the other holds its note",
+      "artist": "Italian prog",
+      "tags": ["lead", "vibrato", "70s"],
+      "level": 2,
+      "blurb": "Two players on one note. One of them is nervous.",
+      "how": "Each VCO has a MOD knob of its own, so vibrato can be given to one and not the other. VCO-1 shakes. VCO-2 stands still on the same pitch. The space between them opens and closes six times a second, and that thickens the note while your ear still has one true pitch to follow. If both shook, it would only be vibrato.",
+      "phrase": {
+        "bpm": 86,
+        "loop": true,
+        "steps": [
+          [0, 67, 1.4, 0.8],
+          [1.5, 65, 0.4, 0.8],
+          [2, 64, 0.9, 0.8],
+          [3, 60, 0.9, 0.8],
+          [4, 62, 2.9, 0.8],
+          [7, 64, 0.9, 0.8],
+          [8, 65, 1.4, 0.8],
+          [9.5, 64, 0.4, 0.8],
+          [10, 62, 0.9, 0.8],
+          [11, 59, 0.9, 0.8],
+          [12, 60, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two on one note",
+          "module": "osc",
+          "why": "Sawtooths at 8′, both at the same pitch, with SYNC off.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 8′\n- VCO-2 pitch 0 · 0 st\n- VCO-2 mod 0\n- Sync Off\n- VCO-1 level 8\n- VCO-2 level 8\n- Listen for: one plain sawtooth, a little louder.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "vco2.wave": "saw",
+            "vco2.range": "8",
+            "vco2.pitch": 0,
+            "vco2.mod": 0,
+            "vco.sync": "off",
+            "mixer.vco1": 8,
+            "mixer.vco2": 8
+          }
+        },
+        {
+          "title": "Shake one of them",
+          "module": "lfo",
+          "why": "LFO-2’s sine on VCO-1 only, with a short delay.\n- VCO-1 mod source LFO-2 sine\n- VCO-1 mod 1.8\n- LFO-2 rate 6 · 5.52 Hz\n- LFO-2 delay time 1.2 · 480 ms\n- Listen for: the note thickening as the shake arrives.",
+          "set": {
+            "vco1.mod_src": "sine",
+            "vco1.mod": 1.8,
+            "lfo2.rate": 6,
+            "lfo2.delay": 1.2
+          }
+        },
+        {
+          "title": "Round it",
+          "module": "filter",
+          "why": "The VCF part closed and following the keys.\n- VCF cutoff frequency 5.6 · 957 Hz\n- VCF resonance 2.5\n- VCF keyboard follow 5 · 50 %\n- VCF envelope sensitivity 2\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 1.5 · 22 ms\n- ADSR decay 5.5 · 1.1 s\n- ADSR sustain 7\n- ADSR release 3.4 · 260 ms\n- Listen for: a warm lead with a shimmer in it.",
+          "set": {
+            "vcf.cutoff": 5.6,
+            "vcf.res": 2.5,
+            "vcf.kybd": 5,
+            "vcf.sens": 2,
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 1.5,
+            "adsr.decay": 5.5,
+            "adsr.sustain": 7,
+            "adsr.release": 3.4
+          }
+        }
+      ],
+      "context": {
+        "vco1.mod": "The nervous one."
+      },
+      "tweaks": [
+        {
+          "id": "vco1.mod",
+          "try": "Raise MOD (VCO-1) to 3.5",
+          "hear": "He is not coping."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride CUTOFF FREQ. from 4.5 to 7",
+          "hear": "The lights going up on both of them."
+        }
+      ]
+    },
+    {
+      "id": "sh5-both-blades",
+      "name": "Both Blades Moving",
+      "ref": "Two pulse waves whose widths move in different ways, one on an LFO and one with the note",
+      "artist": "Electro-pop",
+      "tags": ["lead", "pwm", "80s"],
+      "level": 2,
+      "blurb": "One blade keeps turning. The other opens once and stays.",
+      "how": "VCO-1’s pulse width is on LFO-1’s sawtooth, which jumps and then slides back, over and over. VCO-2’s is on the ADSR, which goes one way and waits. So part of the shimmer is always moving and part of it belongs to the note you just played. A Model D’s pulses keep the width you set.",
+      "phrase": {
+        "bpm": 114,
+        "loop": true,
+        "steps": [
+          [0, 60, 0.9, 0.8],
+          [1, 67, 0.9, 0.8],
+          [2, 65, 0.4, 0.8],
+          [2.5, 63, 0.4, 0.8],
+          [3, 62, 0.9, 0.8],
+          [4, 63, 1.4, 0.8],
+          [5.5, 62, 0.4, 0.8],
+          [6, 60, 1.9, 0.8],
+          [8, 58, 0.9, 0.8],
+          [9, 65, 0.9, 0.8],
+          [10, 63, 0.4, 0.8],
+          [10.5, 62, 0.4, 0.8],
+          [11, 60, 0.9, 0.8],
+          [12, 62, 1.4, 0.8],
+          [13.5, 58, 0.4, 0.8],
+          [14, 55, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "The blade that turns",
+          "module": "osc",
+          "why": "VCO-1’s pulse at 8′, its PW switch on LFO-1’s sawtooth, just over once a second.\n- VCO-1 wave form Pulse\n- VCO-1 range 8′\n- VCO-1 pulse width source LFO-1 sawtooth\n- VCO-1 pulse width 7.5\n- LFO-1 reverse Sawtooth\n- LFO-1 rate 3.3 · 1.14 Hz\n- VCO-1 level 8\n- Listen for: a sweep that snaps and slides.",
+          "set": {
+            "vco1.wave": "pulse",
+            "vco1.range": "8",
+            "vco1.pw_src": "saw",
+            "vco1.pw": 7.5,
+            "lfo1.reverse": "saw",
+            "lfo1.rate": 3.3,
+            "mixer.vco1": 8
+          }
+        },
+        {
+          "title": "The blade that opens",
+          "module": "osc",
+          "why": "VCO-2’s pulse at 4′, its PW switch on ADSR.\n- VCO-2 wave form Pulse\n- VCO-2 range 4′\n- VCO-2 pitch 0.05 · +0.1 st\n- VCO-2 pulse width source ADSR\n- VCO-2 pulse width 8.5\n- VCO-2 level 7\n- Listen for: a second edge, different on every note.",
+          "set": {
+            "vco2.wave": "pulse",
+            "vco2.range": "4",
+            "vco2.pitch": 0.05,
+            "vco2.pw_src": "adsr",
+            "vco2.pw": 8.5,
+            "mixer.vco2": 7
+          }
+        },
+        {
+          "title": "Let it open slowly",
+          "module": "env",
+          "why": "A slow attack for the width, on the ADSR. The VCA is on the AR and does not wait.\n- ADSR attack 5.4 · 500 ms\n- ADSR decay 6 · 1.4 s\n- ADSR sustain 6\n- ADSR release 4 · 400 ms\n- VCA envelope AR\n- VCA hold 0\n- AR attack 0.8 · 7 ms\n- AR release 3 · 200 ms\n- VCF cutoff frequency 6.6 · 1.9 kHz\n- VCF resonance 1.5\n- VCF envelope sensitivity 0\n- Listen for: a lead that glitters from two directions.",
+          "set": {
+            "adsr.attack": 5.4,
+            "adsr.decay": 6,
+            "adsr.sustain": 6,
+            "adsr.release": 4,
+            "vca.env": "ar",
+            "vca.hold": 0,
+            "ar.attack": 0.8,
+            "ar.release": 3,
+            "vcf.cutoff": 6.6,
+            "vcf.res": 1.5,
+            "vcf.sens": 0
+          }
+        }
+      ],
+      "context": {
+        "adsr.attack": "How long VCO-2 takes to thin out."
+      },
+      "tweaks": [
+        {
+          "id": "lfo1.rate",
+          "try": "Raise RATE (LFO-1) to 5",
+          "hear": "The turning blade becomes a propeller."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride CUTOFF FREQ. from 5 to 8",
+          "hear": "More light on the steel."
+        }
+      ]
+    },
+    {
+      "id": "sh5-pipers-hand",
+      "name": "Piper’s Hand",
+      "ref": "A reedy tune over a drone that will not change, both from one key at a time",
+      "artist": "Highland folk",
+      "tags": ["lead", "drone", "split", "folk"],
+      "level": 1,
+      "blurb": "You play the tune. The bag plays the other note.",
+      "how": "KYBD FOLLOW off on VCO-2 takes it off the keyboard: it stays on one D whatever you play. VCO-1 has the tune. The drone goes straight to the VCA and the reed through a filter, so they sound like two pipes. The one VCA lets both through, so the drone stops when you lift your hand. Pipers do not lift, so play the notes joined up.",
+      "phrase": {
+        "bpm": 84,
+        "loop": true,
+        "steps": [
+          [0, 62, 0.9, 0.8],
+          [1, 64, 0.4, 0.8],
+          [1.5, 66, 0.4, 0.8],
+          [2, 69, 0.9, 0.8],
+          [3, 66, 0.4, 0.8],
+          [3.5, 64, 0.4, 0.8],
+          [4, 62, 0.4, 0.8],
+          [4.5, 64, 0.4, 0.8],
+          [5, 66, 0.4, 0.8],
+          [5.5, 62, 0.4, 0.8],
+          [6, 59, 0.9, 0.8],
+          [7, 57, 0.9, 0.8],
+          [8, 62, 0.9, 0.8],
+          [9, 64, 0.4, 0.8],
+          [9.5, 66, 0.4, 0.8],
+          [10, 69, 0.9, 0.8],
+          [11, 71, 0.4, 0.8],
+          [11.5, 69, 0.4, 0.8],
+          [12, 66, 0.4, 0.8],
+          [12.5, 64, 0.4, 0.8],
+          [13, 62, 2.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "The drone pipe",
+          "module": "osc",
+          "why": "VCO-2’s square at 16′, PITCH up two semitones to D, KYBD FOLLOW off, straight to the VCA.\n- VCO-2 wave form Square\n- VCO-2 range 16′\n- VCO-2 pitch 2 · +2 st\n- VCO-2 keyboard follow Off\n- VCO-2 level 5.5\n- VCO-2 destination VCA\n- VCO-1 level 0\n- Listen for: one low D, on any key.",
+          "set": {
+            "vco2.wave": "square",
+            "vco2.range": "16",
+            "vco2.pitch": 2,
+            "vco2.kybd": "off",
+            "mixer.vco2": 5.5,
+            "mixer.vco2_dest": "vca",
+            "mixer.vco1": 0
+          }
+        },
+        {
+          "title": "The chanter",
+          "module": "osc",
+          "why": "VCO-1 on a narrow pulse at 8′, through the VCF.\n- VCO-1 wave form Pulse\n- VCO-1 range 8′\n- VCO-1 pulse width source Manual\n- VCO-1 pulse width 7.5\n- VCO-1 level 9\n- VCO-1 destination VCF\n- Listen for: a sharp, bright reed over the drone.",
+          "set": {
+            "vco1.wave": "pulse",
+            "vco1.range": "8",
+            "vco1.pw_src": "manual",
+            "vco1.pw": 7.5,
+            "mixer.vco1": 9,
+            "mixer.vco1_dest": "vcf"
+          }
+        },
+        {
+          "title": "Air and leather",
+          "module": "filter",
+          "why": "A bump of RESONANCE, and an envelope with nothing to do but open and close.\n- VCF cutoff frequency 6.8 · 2.2 kHz\n- VCF resonance 3.5\n- VCF keyboard follow 3 · 30 %\n- VCF envelope sensitivity 0\n- VCA envelope AR\n- VCA hold 0\n- AR attack 0.5 · 4 ms\n- AR release 2 · 100 ms\n- Listen for: pipes on the next hill.",
+          "set": {
+            "vcf.cutoff": 6.8,
+            "vcf.res": 3.5,
+            "vcf.kybd": 3,
+            "vcf.sens": 0,
+            "vca.env": "ar",
+            "vca.hold": 0,
+            "ar.attack": 0.5,
+            "ar.release": 2
+          }
+        }
+      ],
+      "context": {
+        "vco2.kybd": "Off, and VCO-2 forgets there is a keyboard."
+      },
+      "tweaks": [
+        {
+          "id": "vco2.pitch",
+          "try": "Set PITCH (VCO-2) to −3",
+          "hear": "The drone moves to A, and the same tune sounds unfinished."
+        },
+        {
+          "id": "vca.hold",
+          "try": "Raise HOLD to 3",
+          "hear": "Now the pipes never stop, even when you do."
+        }
+      ]
+    },
+    {
+      "id": "sh5-long-slide-home",
+      "name": "Long Slide Home",
+      "ref": "A slow, sliding lead over two octaves, every note reached by a long glide",
+      "artist": "Space rock",
+      "tags": ["lead", "glide", "70s"],
+      "level": 1,
+      "blurb": "It never arrives anywhere without going past everything on the way.",
+      "how": "PORTAMENTO on VARIABLE takes half a second to get from any key to any other. That is the same time for a small step as for a big one, so an octave rushes and a semitone crawls. The tune is written in wide jumps, to make the most of it. The switch’s other position, FIXED, takes far longer than the knob can.",
+      "phrase": {
+        "bpm": 72,
+        "loop": true,
+        "steps": [
+          [0, 57, 1.9, 0.8],
+          [2, 64, 1.9, 0.8],
+          [4, 69, 2.9, 0.8],
+          [7, 67, 0.9, 0.8],
+          [8, 62, 1.9, 0.8],
+          [10, 64, 1.9, 0.8],
+          [12, 57, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A plain, strong voice",
+          "module": "osc",
+          "why": "A sawtooth and a triangle at 8′, a hair apart.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-2 wave form Triangle\n- VCO-2 range 4′\n- VCO-2 pitch 0.05 · +0.1 st\n- VCO-1 level 8\n- VCO-2 level 6\n- Listen for: a simple, singing tone.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "vco2.wave": "tri",
+            "vco2.range": "4",
+            "vco2.pitch": 0.05,
+            "mixer.vco1": 8,
+            "mixer.vco2": 6
+          }
+        },
+        {
+          "title": "Take the long way",
+          "module": "glide",
+          "why": "PORTAMENTO on VARIABLE, its TIME at half a second.\n- Portamento Variable\n- Portamento time 2.9 · 500 ms\n- Listen for: each note sliding in from the one before.",
+          "set": {
+            "ctrl.porta_mode": "variable",
+            "ctrl.porta_time": 2.9
+          }
+        },
+        {
+          "title": "Leave the door open",
+          "module": "env",
+          "why": "A gentle attack and a long release, with the VCF half closed.\n- VCF cutoff frequency 5.8 · 1.1 kHz\n- VCF resonance 2.5\n- VCF keyboard follow 4 · 40 %\n- VCF envelope sensitivity 1.5\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 2.5 · 71 ms\n- ADSR decay 6 · 1.4 s\n- ADSR sustain 8\n- ADSR release 5 · 800 ms\n- Listen for: one long line with no corners.",
+          "set": {
+            "vcf.cutoff": 5.8,
+            "vcf.res": 2.5,
+            "vcf.kybd": 4,
+            "vcf.sens": 1.5,
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 2.5,
+            "adsr.decay": 6,
+            "adsr.sustain": 8,
+            "adsr.release": 5
+          }
+        }
+      ],
+      "context": {
+        "ctrl.porta_time": "How far away home is."
+      },
+      "tweaks": [
+        {
+          "id": "ctrl.porta_time",
+          "try": "Ride PORTAMENTO TIME from 1 to 5",
+          "hear": "From a lean to a landslide."
+        },
+        {
+          "id": "vcf.res",
+          "try": "Raise RESONANCE to 5.5",
+          "hear": "The slides start to whistle."
+        }
+      ]
+    },
+    {
+      "id": "sh5-unsteady-hand",
+      "name": "Unsteady Hand",
+      "ref": "A lead with a human, wandering pitch, made from smoothed random steps",
+      "artist": "Hauntology",
+      "tags": ["lead", "sample-hold", "lo-fi"],
+      "level": 2,
+      "blurb": "An LFO is too regular to be a person. This is not.",
+      "how": "The sample and hold picks a new random value about six times a second, and LAG TIME smooths each jump into a drift. A little of that on VCO-1’s pitch is a vibrato with no pattern in it: some notes waver, some sag, some hold. VCO-2 has none of it and stays true, so there is always a note for the wandering one to come back to.",
+      "phrase": {
+        "bpm": 80,
+        "loop": true,
+        "steps": [
+          [0, 64, 1.9, 0.8],
+          [2, 66, 0.9, 0.8],
+          [3, 67, 0.9, 0.8],
+          [4, 71, 1.9, 0.8],
+          [6, 69, 0.9, 0.8],
+          [7, 67, 0.9, 0.8],
+          [8, 66, 1.9, 0.8],
+          [10, 62, 0.9, 0.8],
+          [11, 66, 0.9, 0.8],
+          [12, 64, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "One steady, one not",
+          "module": "osc",
+          "why": "A triangle on each VCO at 8′. The unsteady one is louder.\n- VCO-1 wave form Triangle\n- VCO-1 range 8′\n- VCO-2 wave form Triangle\n- VCO-2 range 8′\n- VCO-2 pitch 0 · 0 st\n- VCO-2 mod 0\n- VCO-1 level 9.5\n- VCO-2 level 5\n- Listen for: a soft, flute-like tone.",
+          "set": {
+            "vco1.wave": "tri",
+            "vco1.range": "8",
+            "vco2.wave": "tri",
+            "vco2.range": "8",
+            "vco2.pitch": 0,
+            "vco2.mod": 0,
+            "mixer.vco1": 9.5,
+            "mixer.vco2": 5
+          }
+        },
+        {
+          "title": "Let the hand wander",
+          "module": "lfo",
+          "why": "VCO-1’s MOD on S/H, RANDOM, six samples a second, and enough LAG TIME to lose the corners.\n- VCO-1 mod source S/H\n- VCO-1 mod 1.6\n- Sample and hold source Random\n- Sample time 5 · 170 ms\n- Lag time 4.5 · 100 ms\n- Listen for: a waver you cannot predict.",
+          "set": {
+            "vco1.mod_src": "sh",
+            "vco1.mod": 1.6,
+            "sh.src": "random",
+            "sh.time": 5,
+            "sh.lag": 4.5
+          }
+        },
+        {
+          "title": "An old tape",
+          "module": "env",
+          "why": "The VCF a little closed, a soft attack and a slow end.\n- VCF cutoff frequency 6.2 · 1.4 kHz\n- VCF resonance 1\n- VCF envelope sensitivity 0\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 2.6 · 76 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 8\n- ADSR release 4.4 · 530 ms\n- Out level 8.5\n- Listen for: a tune half remembered.",
+          "set": {
+            "vcf.cutoff": 6.2,
+            "vcf.res": 1,
+            "vcf.sens": 0,
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 2.6,
+            "adsr.decay": 5,
+            "adsr.sustain": 8,
+            "adsr.release": 4.4,
+            "vca.out": 8.5
+          }
+        }
+      ],
+      "context": {
+        "sh.lag": "It turns random notes into a random drift."
+      },
+      "tweaks": [
+        {
+          "id": "sh.lag",
+          "try": "Drop LAG TIME to 0",
+          "hear": "The hand turns into a fault in the wiring."
+        },
+        {
+          "id": "vco1.mod",
+          "try": "Ride MOD (VCO-1) from 0.5 to 3",
+          "hear": "From a slight chill to real trouble."
+        }
+      ]
+    },
+    {
+      "id": "sh5-sparks-off-the-wheel",
+      "name": "Sparks off the Wheel",
+      "ref": "A held lead showered with fast random filter jumps",
+      "artist": "Acid house",
+      "tags": ["lead", "sample-hold", "acid"],
+      "level": 1,
+      "blurb": "Hold a note against the grinder.",
+      "how": "The sample and hold throws the VCF’s cutoff to a new place on every sixteenth note, and high RESONANCE turns each place into a spark. The notes underneath are long and plain. The clock does not start again with your key, so sparks and notes agree on the tempo but not always on the moment.",
+      "phrase": {
+        "bpm": 128,
+        "loop": true,
+        "steps": [
+          [0, 57, 2.9, 0.8],
+          [3, 60, 0.9, 0.8],
+          [4, 62, 2.9, 0.8],
+          [7, 64, 0.9, 0.8],
+          [8, 67, 2.9, 0.8],
+          [11, 64, 0.9, 0.8],
+          [12, 62, 1.9, 0.8],
+          [14, 60, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Metal to grind",
+          "module": "osc",
+          "why": "VCO-1’s sawtooth at 8′.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-1 level 9\n- VCO-2 level 0\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0.5 · 4 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 9\n- ADSR release 3 · 200 ms\n- Listen for: a plain, bright note.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "mixer.vco1": 9,
+            "mixer.vco2": 0,
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0.5,
+            "adsr.decay": 5,
+            "adsr.sustain": 9,
+            "adsr.release": 3
+          }
+        },
+        {
+          "title": "Sharpen it",
+          "module": "filter",
+          "why": "The VCF half closed, with RESONANCE high.\n- VCF cutoff frequency 5.2 · 726 Hz\n- VCF resonance 6.5\n- VCF envelope sensitivity 0\n- Listen for: a hollow, whistling edge.",
+          "set": {
+            "vcf.cutoff": 5.2,
+            "vcf.res": 6.5,
+            "vcf.sens": 0
+          }
+        },
+        {
+          "title": "Switch the wheel on",
+          "module": "lfo",
+          "why": "The VCF’s MOD on S/H, RANDOM, a sample every sixteenth, no lag.\n- VCF mod source S/H\n- VCF mod 6\n- Sample and hold source Random\n- Sample time 5.8 · 120 ms\n- Lag time 0 · none\n- Listen for: sparks.",
+          "set": {
+            "vcf.mod_src": "sh",
+            "vcf.mod": 6,
+            "sh.src": "random",
+            "sh.time": 5.8,
+            "sh.lag": 0
+          }
+        }
+      ],
+      "context": {
+        "vcf.mod": "How far the sparks fly."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.mod",
+          "try": "Ride MOD (VCF) from 3 to 8",
+          "hear": "From a glow to a fire hazard."
+        },
+        {
+          "id": "sh.time",
+          "try": "Lower SAMPLE TIME to 4.38",
+          "hear": "Half as many, and each one lands harder."
+        }
+      ]
+    },
+    {
+      "id": "sh5-minor-shout",
+      "name": "Minor Shout",
+      "ref": "A rave stab with a minor third built in, the same sad chord on every key",
+      "artist": "Rave",
+      "tags": ["lead", "interval", "90s"],
+      "level": 1,
+      "blurb": "One finger, two notes, and a field full of people.",
+      "how": "VCO-2 is tuned three semitones above VCO-1, so every key plays a minor third. Sampled chords did the same on rave records: one chord, moved about whole. The harmony slides around with no regard for the key it is in, and that is exactly the sound. Keep the notes short, with silence round them.",
+      "phrase": {
+        "bpm": 136,
+        "loop": true,
+        "steps": [
+          [0, 64, 0.4, 0.8],
+          [0.75, 64, 0.15, 0.8],
+          [1.5, 64, 0.4, 0.8],
+          [2, 67, 0.4, 0.8],
+          [3, 66, 0.4, 0.8],
+          [3.5, 62, 0.4, 0.8],
+          [4, 64, 0.4, 0.8],
+          [4.75, 64, 0.15, 0.8],
+          [5.5, 64, 0.4, 0.8],
+          [6, 59, 0.4, 0.8],
+          [6.75, 59, 0.15, 0.8],
+          [7, 62, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Build the chord in",
+          "module": "osc",
+          "why": "Two sawtooths at 8′, VCO-2’s PITCH at 3.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 8′\n- VCO-2 pitch 3 · +3 st\n- Sync Off\n- VCO-1 level 8.5\n- VCO-2 level 8.5\n- Listen for: a sad little chord on every key.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "vco2.wave": "saw",
+            "vco2.range": "8",
+            "vco2.pitch": 3,
+            "vco.sync": "off",
+            "mixer.vco1": 8.5,
+            "mixer.vco2": 8.5
+          }
+        },
+        {
+          "title": "Give it a shout",
+          "module": "filter",
+          "why": "The VCF half closed, with a strong push from the ADSR.\n- VCF cutoff frequency 4.6 · 480 Hz\n- VCF resonance 3\n- VCF envelope sensitivity 4\n- Listen for: “wah!”",
+          "set": {
+            "vcf.cutoff": 4.6,
+            "vcf.res": 3,
+            "vcf.sens": 4
+          }
+        },
+        {
+          "title": "And stop",
+          "module": "env",
+          "why": "A quick fall and a quick stop.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0 · 2 ms\n- ADSR decay 4 · 400 ms\n- ADSR sustain 4\n- ADSR release 2.6 · 150 ms\n- Listen for: a stab, and air.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0,
+            "adsr.decay": 4,
+            "adsr.sustain": 4,
+            "adsr.release": 2.6
+          }
+        }
+      ],
+      "context": {
+        "vco2.pitch": "At 3 it is minor. At 4 it is a different party."
+      },
+      "tweaks": [
+        {
+          "id": "vco2.pitch",
+          "try": "Set PITCH (VCO-2) to 4",
+          "hear": "Major: the sun comes up."
+        },
+        {
+          "id": "vcf.sens",
+          "try": "Ride SENS. from 2.5 to 6",
+          "hear": "The crowd getting closer."
+        }
+      ]
+    },
+    {
+      "id": "sh5-fuzz-into-feedback",
+      "name": "Fuzz into Feedback",
+      "ref": "A fuzzy guitar lead that a second filter coaxes into howling on one harmonic",
+      "artist": "Shoegaze",
+      "tags": ["lead", "bpf", "hands-on", "guitar"],
+      "level": 3,
+      "blurb": "Walk towards the amplifier with one slider.",
+      "how": "A guitar feeds back when the room picks out one harmonic of a held note and keeps giving it more. The band-pass filter at high RESONANCE does the picking: whatever harmonic of your note is nearest its FREQUENCY rings far above the rest. Its LEVEL is how near the amplifier you stand. Because the band stays still, some notes howl and others do not, and that is just as true of a guitar.",
+      "phrase": {
+        "bpm": 78,
+        "loop": true,
+        "steps": [
+          [0, 57, 2.9, 0.8],
+          [3, 55, 0.4, 0.8],
+          [3.5, 57, 0.4, 0.8],
+          [4, 60, 2.9, 0.8],
+          [7, 59, 0.4, 0.8],
+          [7.5, 57, 0.4, 0.8],
+          [8, 55, 2.9, 0.8],
+          [11, 52, 0.9, 0.8],
+          [12, 57, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A fuzz box",
+          "module": "mixer",
+          "why": "Two narrow pulses, slightly apart. VCO-1 goes to the VCF. VCO-2 goes to the band-pass filter and nowhere else, with its slider at the top.\n- VCO-1 wave form Pulse\n- VCO-1 range 8′\n- VCO-1 pulse width source Manual\n- VCO-1 pulse width 7\n- VCO-1 level 6.2\n- VCO-1 destination VCF\n- VCO-2 wave form Pulse\n- VCO-2 range 8′\n- VCO-2 pulse width source Manual\n- VCO-2 pulse width 8.5\n- VCO-2 pitch 0.06 · +0.1 st\n- VCO-2 level 10\n- VCO-2 destination BPF\n- Listen for: a ragged, buzzing string.",
+          "set": {
+            "vco1.wave": "pulse",
+            "vco1.range": "8",
+            "vco1.pw_src": "manual",
+            "vco1.pw": 7,
+            "mixer.vco1": 6.2,
+            "mixer.vco1_dest": "vcf",
+            "vco2.wave": "pulse",
+            "vco2.range": "8",
+            "vco2.pw_src": "manual",
+            "vco2.pw": 8.5,
+            "vco2.pitch": 0.06,
+            "mixer.vco2": 10,
+            "mixer.vco2_dest": "bpf"
+          }
+        },
+        {
+          "title": "The amplifier",
+          "module": "filter",
+          "why": "The VCF part closed, and a slow fall on the ADSR.\n- VCF mode LPF\n- VCF cutoff frequency 5.6 · 957 Hz\n- VCF resonance 2\n- VCF envelope sensitivity 1.5\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0 · 2 ms\n- ADSR decay 7.5 · 3.5 s\n- ADSR sustain 6\n- ADSR release 4 · 400 ms\n- Listen for: a warm, broken lead.",
+          "set": {
+            "vcf.mode": "lpf",
+            "vcf.cutoff": 5.6,
+            "vcf.res": 2,
+            "vcf.sens": 1.5,
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0,
+            "adsr.decay": 7.5,
+            "adsr.sustain": 6,
+            "adsr.release": 4
+          }
+        },
+        {
+          "title": "The howl",
+          "module": "filter",
+          "why": "The band-pass at RESONANCE 9, near 880 Hz, two octaves above the A that the tune keeps coming back to. LEVEL stays low: ride it.\n- Band-pass frequency 4.72 · 879 Hz\n- Band-pass resonance 9\n- Band-pass level 3\n- Out level 9.5\n- Listen for: a thin whine behind the held notes.",
+          "set": {
+            "bpf.freq": 4.72,
+            "bpf.res": 9,
+            "bpf.level": 3,
+            "vca.out": 9.5
+          }
+        }
+      ],
+      "context": {
+        "bpf.level": "Your distance from the amplifier.",
+        "bpf.freq": "Which harmonic the room likes."
+      },
+      "tweaks": [
+        {
+          "id": "bpf.level",
+          "try": "Ride LEVEL (BPF) from 0 to 9 on a long note",
+          "hear": "The note lets go of the string and takes off."
+        },
+        {
+          "id": "bpf.freq",
+          "try": "Ride FREQUENCY from 4 to 6",
+          "hear": "The howl jumps from one harmonic to the next."
+        }
+      ]
+    },
+    {
+      "id": "sh5-second-string-bends",
+      "name": "Second String Bends In",
+      "ref": "A country lead with a second string pulled up into tune on every note",
+      "artist": "Country rock",
+      "tags": ["lead", "bend", "guitar"],
+      "level": 2,
+      "blurb": "One string is fretted. The other is on its way.",
+      "how": "VCO-1 plays the note straight. VCO-2 begins two semitones low and is pulled up to meet it, as a guitarist bends one string while another rings. The ADSR does the bending. It rises over a third of a second and stays up, MOD sets how far it pulls, and PITCH starts VCO-2 that same distance below. The VCA is on the AR, so the note speaks before the bend has finished.",
+      "phrase": {
+        "bpm": 104,
+        "loop": true,
+        "steps": [
+          [0, 62, 1.4, 0.8],
+          [1.5, 64, 0.4, 0.8],
+          [2, 67, 1.9, 0.8],
+          [4, 64, 0.9, 0.8],
+          [5, 62, 0.4, 0.8],
+          [5.5, 59, 0.4, 0.8],
+          [6, 62, 1.9, 0.8],
+          [8, 55, 0.9, 0.8],
+          [9, 57, 0.4, 0.8],
+          [9.5, 59, 0.4, 0.8],
+          [10, 62, 1.9, 0.8],
+          [12, 64, 0.9, 0.8],
+          [13, 62, 2.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two strings",
+          "module": "osc",
+          "why": "Both VCOs at 8′. VCO-2’s PITCH at −2.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 8′\n- VCO-2 pitch −2 · -2 st\n- Sync Off\n- VCO-1 level 7.5\n- VCO-2 level 8\n- Listen for: two notes a tone apart, arguing.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "vco2.wave": "saw",
+            "vco2.range": "8",
+            "vco2.pitch": -2,
+            "vco.sync": "off",
+            "mixer.vco1": 7.5,
+            "mixer.vco2": 8
+          }
+        },
+        {
+          "title": "Pull one up",
+          "module": "env",
+          "why": "VCO-2’s MOD on ADSR at just under 3, which is two semitones, with a rise of a third of a second and a full sustain.\n- VCO-2 mod source ADSR\n- VCO-2 mod 2.9\n- ADSR attack 4.7 · 320 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 10\n- ADSR release 5 · 800 ms\n- VCA envelope AR\n- VCA hold 0\n- AR attack 0 · 2 ms\n- AR release 2.8 · 170 ms\n- Listen for: the argument settled, every time.",
+          "set": {
+            "vco2.mod_src": "adsr",
+            "vco2.mod": 2.9,
+            "adsr.attack": 4.7,
+            "adsr.decay": 5,
+            "adsr.sustain": 10,
+            "adsr.release": 5,
+            "vca.env": "ar",
+            "vca.hold": 0,
+            "ar.attack": 0,
+            "ar.release": 2.8
+          }
+        },
+        {
+          "title": "A clean amplifier",
+          "module": "filter",
+          "why": "The VCF part closed, following the keys.\n- VCF cutoff frequency 5.4 · 834 Hz\n- VCF resonance 2\n- VCF keyboard follow 5 · 50 %\n- VCF envelope sensitivity 0\n- Listen for: a string leaning on another.",
+          "set": {
+            "vcf.cutoff": 5.4,
+            "vcf.res": 2,
+            "vcf.kybd": 5,
+            "vcf.sens": 0
+          }
+        }
+      ],
+      "context": {
+        "vco2.mod": "It has to undo what PITCH did, and no more.",
+        "adsr.attack": "How fast the finger pushes."
+      },
+      "tweaks": [
+        {
+          "id": "adsr.attack",
+          "try": "Ride ATTACK (ADSR) from 3 to 6",
+          "hear": "From a twang to a slow, painful bend."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise CUTOFF FREQ. to 7",
+          "hear": "The bridge pickup."
+        }
+      ]
+    },
+    {
+      "id": "sh5-octave-flicker",
+      "name": "Octave Flicker",
+      "ref": "A lead that jumps an octave and back on its own, sixteen times a bar",
+      "artist": "Eurodisco",
+      "tags": ["lead", "trill", "disco"],
+      "level": 1,
+      "blurb": "Two notes for the price of one, and no practice needed.",
+      "how": "LFO-2’s square on VCO-1 swings as far below the key as above it, so a six-semitone swing makes an octave with your key stuck in the middle of it. PITCH puts that right: turned up six, the lower note is the key you play and the upper is its octave. The LFO starts high with every key, so the top one always comes first.",
+      "phrase": {
+        "bpm": 122,
+        "loop": true,
+        "steps": [
+          [0, 62, 1.4, 0.8],
+          [1.5, 60, 0.4, 0.8],
+          [2, 57, 0.9, 0.8],
+          [3, 60, 0.9, 0.8],
+          [4, 62, 0.9, 0.8],
+          [5, 65, 0.9, 0.8],
+          [6, 67, 1.9, 0.8],
+          [8, 65, 1.4, 0.8],
+          [9.5, 62, 0.4, 0.8],
+          [10, 60, 0.9, 0.8],
+          [11, 57, 0.9, 0.8],
+          [12, 60, 0.9, 0.8],
+          [13, 62, 2.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Off to one side",
+          "module": "osc",
+          "why": "VCO-1’s square at 8′, its PITCH at 6.\n- VCO-1 wave form Square\n- VCO-1 range 8′\n- VCO-1 pitch 6 · +6 st\n- VCO-1 level 8.5\n- VCO-2 level 0\n- Listen for: a note half an octave too high.",
+          "set": {
+            "vco1.wave": "square",
+            "vco1.range": "8",
+            "vco1.pitch": 6,
+            "mixer.vco1": 8.5,
+            "mixer.vco2": 0
+          }
+        },
+        {
+          "title": "Flicker",
+          "module": "lfo",
+          "why": "MOD on LFO-2’s square at 5, which is six semitones each way, eight swings to the bar.\n- VCO-1 mod source LFO-2 square\n- VCO-1 mod 5\n- LFO-2 rate 5.05 · 4.06 Hz\n- Listen for: octaves, on the key you play.",
+          "set": {
+            "vco1.mod_src": "square",
+            "vco1.mod": 5,
+            "lfo2.rate": 5.05
+          }
+        },
+        {
+          "title": "Clip it on",
+          "module": "env",
+          "why": "A plain gate with a slight fall, and the VCF part closed.\n- VCF cutoff frequency 6.2 · 1.4 kHz\n- VCF resonance 2\n- VCF envelope sensitivity 1.5\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0 · 2 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 7\n- ADSR release 2 · 100 ms\n- Listen for: a dance-floor tune from one finger.",
+          "set": {
+            "vcf.cutoff": 6.2,
+            "vcf.res": 2,
+            "vcf.sens": 1.5,
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0,
+            "adsr.decay": 5,
+            "adsr.sustain": 7,
+            "adsr.release": 2
+          }
+        }
+      ],
+      "context": {
+        "vco1.pitch": "It moves the whole swing up, so its bottom lands on your key."
+      },
+      "tweaks": [
+        {
+          "id": "vco1.mod",
+          "try": "Set MOD (VCO-1) to 3.54 and PITCH to 3",
+          "hear": "Half an octave: a flicker with a bad conscience."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Ride CUTOFF FREQ. from 4.5 to 8",
+          "hear": "The mirror ball coming round."
+        }
+      ]
+    },
+    {
+      "id": "sh5-elbow-on-the-bender",
+      "name": "Elbow on the Bender",
+      "ref": "A lead with a wah pedal where the pitch bender used to be",
+      "artist": "Afrofunk",
+      "tags": ["lead", "bender", "funk"],
+      "level": 2,
+      "blurb": "Push the lever and the note opens its mouth. The pitch stays where it was.",
+      "how": "The BENDER has a switch: VCO, or VCF. On VCF the lever stops bending the note and moves the cutoff, two octaves up or two octaves down. With a resonant filter that is a wah, and you play it with the hand that would have been bending. It comes back to the middle when you let go, as a pedal does not.",
+      "phrase": {
+        "bpm": 108,
+        "loop": true,
+        "steps": [
+          [0, 55, 0.4, 0.8],
+          [0.5, 58, 0.4, 0.8],
+          [1, 60, 0.4, 0.8],
+          [1.5, 62, 0.4, 0.8],
+          [2, 65, 0.4, 0.8],
+          [2.5, 62, 0.4, 0.8],
+          [3, 60, 0.9, 0.8],
+          [4, 58, 0.4, 0.8],
+          [4.5, 60, 0.4, 0.8],
+          [5, 55, 0.9, 0.8],
+          [6, 53, 0.4, 0.8],
+          [6.5, 55, 1.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A nasal pair",
+          "module": "osc",
+          "why": "A sawtooth and a narrow pulse at 8′.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-2 wave form Pulse\n- VCO-2 range 8′\n- VCO-2 pulse width source Manual\n- VCO-2 pulse width 7\n- VCO-2 pitch 0.05 · +0.1 st\n- VCO-1 level 8\n- VCO-2 level 6.5\n- Listen for: a raw, reedy lead.",
+          "set": {
+            "vco1.wave": "saw",
+            "vco1.range": "8",
+            "vco2.wave": "pulse",
+            "vco2.range": "8",
+            "vco2.pw_src": "manual",
+            "vco2.pw": 7,
+            "vco2.pitch": 0.05,
+            "mixer.vco1": 8,
+            "mixer.vco2": 6.5
+          }
+        },
+        {
+          "title": "A pedal, half down",
+          "module": "filter",
+          "why": "A strong RESONANCE, with CUTOFF FREQ. where there is room to go either way.\n- VCF cutoff frequency 5 · 632 Hz\n- VCF resonance 6\n- VCF envelope sensitivity 0\n- Listen for: a wah stopped in the middle.",
+          "set": {
+            "vcf.cutoff": 5,
+            "vcf.res": 6,
+            "vcf.sens": 0
+          }
+        },
+        {
+          "title": "Give it to the lever",
+          "module": "mod",
+          "why": "The BENDER’s switch on VCF. On the app’s keyboard strip the lever is the pitch wheel.\n- Bender destination VCF\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 0 · 2 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 8\n- ADSR release 2.4 · 130 ms\n- Listen for: nothing new until you push.",
+          "set": {
+            "ctrl.bend_dest": "vcf",
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 0,
+            "adsr.decay": 5,
+            "adsr.sustain": 8,
+            "adsr.release": 2.4
+          }
+        }
+      ],
+      "context": {
+        "ctrl.bend_dest": "On VCF the lever is a wah pedal for your thumb."
+      },
+      "tweaks": [
+        {
+          "id": "ctrl.bend_dest",
+          "try": "Push the pitch wheel up and down as you play",
+          "hear": "“Wow”, “ow”, and everything between."
+        },
+        {
+          "id": "vcf.res",
+          "try": "Raise RESONANCE to 7.5",
+          "hear": "The pedal starts to squeal."
+        }
+      ]
+    },
+    {
+      "id": "sh5-whistler-and-shadow",
+      "name": "Whistler and His Shadow",
+      "ref": "A whistled tune with a soft low note moving under it, one from the filter and one from an oscillator",
+      "artist": "Italian western",
+      "tags": ["lead", "sine", "split", "film"],
+      "level": 3,
+      "blurb": "The filter whistles. The oscillator walks behind it.",
+      "how": "With RESONANCE near the top the VCF rings by itself, and KYBD FOLLOW at 10 tunes that ring to the keys. Usually that is all you can hear, as an oscillator sent through a ringing filter only fights it. Here VCO-2’s triangle goes round, straight to the VCA. So the filter has the tune to itself, and the oscillator is its shadow an octave and more below.",
+      "phrase": {
+        "bpm": 70,
+        "loop": true,
+        "steps": [
+          [0, 64, 0.9, 0.8],
+          [1, 69, 0.9, 0.8],
+          [2, 71, 0.4, 0.8],
+          [2.5, 72, 0.4, 0.8],
+          [3, 71, 1.9, 0.8],
+          [5, 69, 0.9, 0.8],
+          [6, 67, 0.4, 0.8],
+          [6.5, 64, 0.4, 0.8],
+          [7, 62, 0.9, 0.8],
+          [8, 64, 3.9, 0.8],
+          [12, 60, 0.9, 0.8],
+          [13, 64, 2.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "The whistler",
+          "module": "filter",
+          "why": "No source in the VCF at all. RESONANCE at 9.5 makes it ring, and CUTOFF FREQ. puts the ring an octave above the key.\n- VCO-1 level 0\n- VCF mode LPF\n- VCF resonance 9.5\n- VCF cutoff frequency 4.73 · 525 Hz\n- VCF keyboard follow 10 · 100 %\n- VCF envelope sensitivity 0\n- Listen for: a pure whistle.",
+          "set": {
+            "mixer.vco1": 0,
+            "vcf.mode": "lpf",
+            "vcf.res": 9.5,
+            "vcf.cutoff": 4.73,
+            "vcf.kybd": 10,
+            "vcf.sens": 0
+          }
+        },
+        {
+          "title": "The shadow",
+          "module": "mixer",
+          "why": "VCO-2’s triangle at 16′, its switch on VCA.\n- VCO-2 wave form Triangle\n- VCO-2 range 16′\n- VCO-2 level 6.5\n- VCO-2 destination VCA\n- Listen for: someone walking two octaves below.",
+          "set": {
+            "vco2.wave": "tri",
+            "vco2.range": "16",
+            "mixer.vco2": 6.5,
+            "mixer.vco2_dest": "vca"
+          }
+        },
+        {
+          "title": "Lips and nerves",
+          "module": "lfo",
+          "why": "LFO-2’s sine on the cutoff, late, which is vibrato for the whistler alone. A short slide between notes.\n- VCF mod source LFO-2 sine\n- VCF mod 1.6\n- LFO-2 rate 5.8 · 5.17 Hz\n- LFO-2 delay time 2.6 · 1.0 s\n- Portamento Variable\n- Portamento time 1.1 · 73 ms\n- Listen for: the whistle trembling, and the shadow not.",
+          "set": {
+            "vcf.mod_src": "sine",
+            "vcf.mod": 1.6,
+            "lfo2.rate": 5.8,
+            "lfo2.delay": 2.6,
+            "ctrl.porta_mode": "variable",
+            "ctrl.porta_time": 1.1
+          }
+        },
+        {
+          "title": "No hurry",
+          "module": "env",
+          "why": "A soft attack and a soft end.\n- VCA envelope ADSR\n- VCA hold 0\n- ADSR attack 2.8 · 87 ms\n- ADSR decay 5 · 800 ms\n- ADSR sustain 9\n- ADSR release 4 · 400 ms\n- Listen for: an empty street.",
+          "set": {
+            "vca.env": "adsr",
+            "vca.hold": 0,
+            "adsr.attack": 2.8,
+            "adsr.decay": 5,
+            "adsr.sustain": 9,
+            "adsr.release": 4
+          }
+        }
+      ],
+      "context": {
+        "mixer.vco2_dest": "On VCA the triangle never touches the ringing filter.",
+        "vcf.cutoff": "The whistler’s tuning."
+      },
+      "tweaks": [
+        {
+          "id": "mixer.vco2_dest",
+          "try": "Set VCO-2’s switch to VCF",
+          "hear": "The shadow walks into the whistler, and both stumble."
+        },
+        {
+          "id": "vcf.mod",
+          "try": "Ride MOD (VCF) from 0.5 to 2.5",
+          "hear": "The whistler sees who is behind him."
+        }
+      ]
+    },
+    {
+      "id": "sh5-overtones-by-hand",
+      "name": "Overtones by Hand",
+      "ref": "A tune picked out of the harmonics of one low note, like a throat singer’s whistle",
+      "artist": "Central Asian throat singing",
+      "tags": ["lead", "bpf", "drone", "hands-on"],
+      "level": 3,
+      "blurb": "The key hardly moves. The tune is already inside it.",
+      "how": "A very narrow pulse holds every harmonic at nearly the same strength, and the harmonics are the notes of a bugle: octave, fifth, octave, third, fifth. A throat singer brings one out at a time by shaping the mouth. Here the band-pass is the mouth, narrow enough to let one through. Sweep FREQUENCY slowly over one held low note and they step forward in turn. The hum underneath is VCO-2, which goes straight to the VCA so that nothing you sweep can touch it.",
+      "phrase": {
+        "bpm": 60,
+        "loop": true,
+        "steps": [
+          [0, 50, 7.9, 0.8],
+          [8, 48, 3.9, 0.8],
+          [12, 50, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A note full of notes",
+          "module": "osc",
+          "why": "VCO-1’s pulse at 16′, as thin as it goes, its switch on BPF and its slider at the top.\n- VCO-1 wave form Pulse\n- VCO-1 range 16′\n- VCO-1 pulse width source Manual\n- VCO-1 pulse width 9.6\n- VCO-1 level 10\n- VCO-1 destination BPF\n- VCO-2 level 0\n- Listen for: nothing: the band-pass is shut.",
+          "set": {
+            "vco1.wave": "pulse",
+            "vco1.range": "16",
+            "vco1.pw_src": "manual",
+            "vco1.pw": 9.6,
+            "mixer.vco1": 10,
+            "mixer.vco1_dest": "bpf",
+            "mixer.vco2": 0
+          }
+        },
+        {
+          "title": "The mouth",
+          "module": "filter",
+          "why": "The band-pass at RESONANCE 9 and full LEVEL. FREQUENCY is the tune.\n- Band-pass frequency 4.2 · 692 Hz\n- Band-pass resonance 9\n- Band-pass level 10\n- Out level 10\n- Listen for: one thin whistle.",
+          "set": {
+            "bpf.freq": 4.2,
+            "bpf.res": 9,
+            "bpf.level": 10,
+            "vca.out": 10
+          }
+        },
+        {
+          "title": "The chest",
+          "module": "mixer",
+          "why": "VCO-2’s triangle at 16′, quietly, straight to the VCA.\n- VCO-2 wave form Triangle\n- VCO-2 range 16′\n- VCO-2 level 2.6\n- VCO-2 destination VCA\n- Listen for: a dark hum with the whistle standing on it.",
+          "set": {
+            "vco2.wave": "tri",
+            "vco2.range": "16",
+            "mixer.vco2": 2.6,
+            "mixer.vco2_dest": "vca"
+          }
+        },
+        {
+          "title": "A long breath",
+          "module": "env",
+          "why": "A slow start, and a full sustain for as long as you can hold it.\n- VCA envelope AR\n- VCA hold 0\n- AR attack 4.4 · 260 ms\n- AR release 5 · 800 ms\n- Listen for: a singer, breathing in.",
+          "set": {
+            "vca.env": "ar",
+            "vca.hold": 0,
+            "ar.attack": 4.4,
+            "ar.release": 5
+          }
+        }
+      ],
+      "context": {
+        "bpf.freq": "The tune. Go slowly: the harmonics are closer together the higher you go."
+      },
+      "tweaks": [
+        {
+          "id": "bpf.freq",
+          "try": "Ride FREQUENCY slowly from 3 to 6.5",
+          "hear": "A bugle call, from inside one note."
+        },
+        {
+          "id": "bpf.res",
+          "try": "Lower RESONANCE (BPF) to 6",
+          "hear": "The singer is out of practice: two or three harmonics at a time."
+        }
+      ]
     }
   ]
 }

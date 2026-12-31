@@ -11,6 +11,8 @@
  */
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
 import { held } from '@/scripts/app/sounds/lesson-writer';
+import { BASSES } from '@/scripts/app/sounds/sh-5/basses';
+import { LEADS } from '@/scripts/app/sounds/sh-5/leads';
 
 export const SOUNDS: SoundSpec[] = [
   {
@@ -1087,4 +1089,6 @@ export const SOUNDS: SoundSpec[] = [
       },
     ],
   },
+  ...BASSES,
+  ...LEADS,
 ];
