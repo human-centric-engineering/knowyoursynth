@@ -740,17 +740,6 @@ export const SONGS: RiffSong[] = [
     notes: 'A phrase in D minor twice, then one that falls from C and drops a fifth to rest.',
   },
   {
-    sound: 'bassoon-reed-solo',
-    name: 'Reed solo: the old joke',
-    role: 'lead_line',
-    genre: 'Chamber music',
-    b: `G3:6^ . . . . . E3:2^ . F3:4^ . . . D3:4^ . . . E3:3^ . . C3:3^ . . B2:2^ . C3:11 ${times(11, '.')}`,
-    lanes: swell('filter.cutoff', 4.2, 4.8, 5.4),
-    chain: AAB,
-    notes:
-      'A phrase that goes up for a look, twice, then one that walks back down to C. CUTOFF opens the reed on the high notes.',
-  },
-  {
     sound: 'breathy-flute',
     name: 'Flute line: high pasture',
     role: 'lead_line',
