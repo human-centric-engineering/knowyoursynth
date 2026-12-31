@@ -92,6 +92,7 @@ const CANCELLED = [
   'mantis mantis-tanpura-drone',
   'model-15 m15-gaita-chanter',
   'model-15 m15-khomus-overtones',
+  'ms-1 ms1-one-key-whole-tune',
 ];
 
 interface Panel {

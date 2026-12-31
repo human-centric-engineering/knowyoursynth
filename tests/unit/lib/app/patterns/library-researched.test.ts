@@ -532,6 +532,7 @@ describe('the research batches', () => {
     't-517',
     't-519',
     't-520',
+    't-521',
     't-522',
   ];
   /**
@@ -552,6 +553,7 @@ describe('the research batches', () => {
     't-517',
     't-519',
     't-520',
+    't-521',
     't-522',
   ];
 

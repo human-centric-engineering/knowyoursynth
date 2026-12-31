@@ -27,6 +27,7 @@ import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
 import { BRIEF as MINIMOOG } from '@/scripts/app/sounds/minimoog-model-d/brief';
 import { BRIEF as MODEL_D } from '@/scripts/app/sounds/model-d/brief';
 import { SOUNDS } from '@/scripts/app/sounds/model-d/sounds';
+import { BRIEF as MS_1 } from '@/scripts/app/sounds/ms-1/brief';
 import { BRIEF as POLY_D } from '@/scripts/app/sounds/poly-d/brief';
 import { BRIEF as PRO_1 } from '@/scripts/app/sounds/pro-1/brief';
 import { BRIEF as PRO_800 } from '@/scripts/app/sounds/pro-800/brief';
@@ -53,6 +54,7 @@ const BRIEFS: Record<string, Brief> = {
   'donner-b1': DONNER_B1,
   'sh-101': SH_101,
   'sh-09': SH_09,
+  'ms-1': MS_1,
 };
 const [written] = writeSounds(modelD, SOUNDS.slice(0, 1));
 type Notes = Played['sound']['phrase']['steps'];
@@ -514,6 +516,25 @@ describe('the briefs', () => {
       expect(used(name, { 'bend.vcf': 7 }, [60], ['@bend'])).toBe(true);
       expect(used(name, { 'bend.vcf': 0 }, [60], ['@bend'])).toBe(false);
       expect(used(name, { 'bend.vcf': 7 })).toBe(false);
+    });
+  });
+
+  describe('the MS-1’s', () => {
+    const used = asks('ms-1', MS_1);
+
+    it('do not call FM from the noise locked to the note', () => {
+      const name = 'Filter FM locked to the note';
+      expect(used(name, { 'vcf.fm_amount': 5, 'vcf.fm_source': 'sub1' })).toBe(true);
+      expect(used(name, { 'vcf.fm_amount': 1, 'vcf.fm_source': 'sub1' })).toBe(false);
+      expect(used(name, { 'vcf.fm_amount': 5, 'vcf.fm_source': 'noise' })).toBe(false);
+    });
+
+    it('count only an LFO faster than the SH-101’s, and only where it reaches something', () => {
+      const name = 'An LFO as fast as a note';
+      const fast = { 'lfo.range': 'high', 'lfo.rate': 9.5, 'vco.mod': 5, 'vcf.mod': 0 };
+      expect(used(name, fast)).toBe(true);
+      expect(used(name, { ...fast, 'lfo.range': 'low' })).toBe(false);
+      expect(used(name, { ...fast, 'vco.mod': 0 })).toBe(false);
     });
   });
 
