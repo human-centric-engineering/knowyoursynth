@@ -49,6 +49,10 @@ describe('ownEffects', () => {
     ],
     ['se-02', { 'delay.amount': 5 }, ['Delay']],
     ['matriarch', { 'dly.mix': 5 }, ['Delay']],
+    ['teo-5', { 'drive.amount': 0, 'fx.on': true, 'fx.type': 'lofi', 'fx.mix': 8 }, ['Lo-fi']],
+    ['crema', { 'fx1.type': 'tremolo', 'fx1.amount': 6 }, ['Tremolo']],
+    ['protein', { 'fx1.type': 'tremolo', 'fx1.amount': 6 }, ['Tremolo']],
+    ['protein', { 'fx1.type': 'tremolo', 'fx1.amount': 0 }, []],
   ])('%s with %j uses %j', (id, values, names) => {
     expect(on(id, values)).toEqual(names);
   });
@@ -57,9 +61,35 @@ describe('ownEffects', () => {
     expect(on('ems-vcs3', { 'rev.mix': 5 })).toEqual([]);
     expect(on('ems-vcs3', { 'rev.mix': 5 }, [['r.rev', 'c.out1']])).toEqual(['Reverb']);
     expect(on('ems-vcs3', { 'rev.mix': 0 }, [['r.rev', 'c.out1']])).toEqual([]);
+    // A voltage pinned to its MIX makes it heard with the knob at nothing
+    expect(
+      on('ems-vcs3', { 'rev.mix': 0 }, [
+        ['r.rev', 'c.out1'],
+        ['r.trap', 'c.revMix'],
+      ])
+    ).toEqual(['Reverb']);
     expect(on('syntrx-ii', { 'fx.type': 'reverb' }, [['r.fx', 'c.out1']])).toEqual(['Reverb']);
     expect(on('syntrx-ii', { 'fx.type': 'delay' }, [['r.fx', 'c.out1']])).toEqual(['Delay']);
     expect(on('syntrx-ii', { 'fx.type': 'delay' })).toEqual([]);
+  });
+
+  it('goes by an algorithm’s own MIX as an insert, and not as a send, which is all effect', () => {
+    const def = getSynthDef('deepmind-12d')!;
+    const names = (mode: 'insert' | 'send' | 'bypass') =>
+      ownEffects(
+        {
+          ...def,
+          toEngine: (v, c) => ({
+            ...def.toEngine(v, c),
+            fx: { mode, routing: 1, slots: [{ alg: 'hallrev', level: 1, p: { MIX: 0 } }] },
+          }),
+        },
+        def.init,
+        []
+      );
+    expect(names('insert')).toEqual([]);
+    expect(names('send')).toEqual(['Reverb']);
+    expect(names('bypass')).toEqual([]);
   });
 
   it('names none, and does not throw, for a panel the definition cannot work out', () => {
