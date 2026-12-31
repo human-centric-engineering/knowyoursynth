@@ -149,8 +149,7 @@ describe('the arpeggios', () => {
     // Fewer means the search has stopped finding them, not that synths have lost theirs.
     expect(SYNTHS.length).toBeGreaterThan(30);
     expect(ALL.length).toBeGreaterThan(230);
-    // The PRO-1's library leaves its arpeggiator alone.
-    expect([...BY_SYNTH].filter(([, found]) => !found.length).map(([id]) => id)).toEqual(['pro-1']);
+    expect([...BY_SYNTH].filter(([, found]) => !found.length).map(([id]) => id)).toEqual([]);
   });
 
   it('need every exception made for them', () => {

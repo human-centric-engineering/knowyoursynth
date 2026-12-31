@@ -28,6 +28,7 @@ import { BRIEF as MINIMOOG } from '@/scripts/app/sounds/minimoog-model-d/brief';
 import { BRIEF as MODEL_D } from '@/scripts/app/sounds/model-d/brief';
 import { SOUNDS } from '@/scripts/app/sounds/model-d/sounds';
 import { BRIEF as POLY_D } from '@/scripts/app/sounds/poly-d/brief';
+import { BRIEF as PRO_1 } from '@/scripts/app/sounds/pro-1/brief';
 import { BRIEF as PRO_800 } from '@/scripts/app/sounds/pro-800/brief';
 import { score } from '@/scripts/app/sounds/scorecard';
 import { BRIEF as TAKE_5 } from '@/scripts/app/sounds/take-5/brief';
@@ -44,6 +45,7 @@ const BRIEFS: Record<string, Brief> = {
   'd-mini': D_MINI,
   'poly-d': POLY_D,
   'jupiter-4': JUPITER_4,
+  'pro-1': PRO_1,
   'pro-800': PRO_800,
   'take-5': TAKE_5,
   'donner-b1': DONNER_B1,
@@ -366,6 +368,46 @@ describe('the briefs', () => {
             notes.map((midi) => [0, midi, 1, 0.8])
           )
         );
+
+  describe('the Pro-1’s', () => {
+    const used = asks('pro-1', PRO_1);
+    const b = { 'oscB.tri': true, 'mod.oscBAmt': 6, 'mod.oscBRoute': 'direct' };
+
+    it('sync counts only when something drags the locked oscillator', () => {
+      const sync = { 'oscA.sync': true, 'oscA.saw': true, 'mix.oscA': 8, 'mod.envAmt': 7 };
+      const swept = { ...sync, 'mod.envRoute': 'direct', 'mod.toAFreq': 'direct' };
+      expect(used('Sync, swept', swept)).toBe(true);
+      expect(used('Sync, swept', { ...swept, 'mod.toAFreq': 'off' })).toBe(false);
+      expect(used('Sync, swept', { ...swept, 'oscA.sync': false })).toBe(false);
+    });
+
+    it('tell Oscillator B on the pitch from Oscillator B on the filter, and from B slowed to an LFO', () => {
+      const heard = { ...b, 'oscA.saw': true, 'mix.oscA': 8, 'oscB.lo': 'normal' };
+      const both = (set: Played['values']) => [
+        used('Oscillator B shaking A’s pitch', { ...heard, ...set }),
+        used('Oscillator B shaking the filter', { ...heard, ...set }),
+      ];
+      expect(both({ 'mod.toAFreq': 'direct', 'mod.toFilter': 'off' })).toEqual([true, false]);
+      expect(both({ 'mod.toAFreq': 'off', 'mod.toFilter': 'direct' })).toEqual([false, true]);
+      expect(both({ 'mod.toAFreq': 'direct', 'mod.toFilter': 'direct', 'oscB.lo': 'lo' })).toEqual([
+        false,
+        false,
+      ]);
+    });
+
+    it('a slow Oscillator B is a second LFO only beside a first with work of its own', () => {
+      const slow = { ...b, 'oscB.lo': 'lo', 'mod.toAPw': 'direct', 'mod.lfoAmt': 0 };
+      expect(used('A second LFO', slow)).toBe(false);
+      expect(used('A second LFO', { ...slow, 'mode.repeat': true, 'mode.drone': false })).toBe(
+        true
+      );
+    });
+
+    it('REPEAT stops under DRONE, whose held gate it cannot fire', () => {
+      expect(used('REPEAT on a held key', { 'mode.repeat': true, 'mode.drone': false })).toBe(true);
+      expect(used('REPEAT on a held key', { 'mode.repeat': true, 'mode.drone': true })).toBe(false);
+    });
+  });
 
   describe('the Pro-800’s', () => {
     const used = asks('pro-800', PRO_800);
