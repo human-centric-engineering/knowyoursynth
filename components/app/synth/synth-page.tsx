@@ -98,12 +98,19 @@ import {
   splitPerformance,
   wheelSays,
 } from '@/lib/app/synths/lib/performance';
+import { ownEffects, patchOwnEffects } from '@/lib/app/synths/lib/own-effects';
 import { tempoBpmOf } from '@/lib/app/synths/lib/tempo';
 import { predict } from '@/lib/app/synths/lib/predict';
 import type { Prediction } from '@/lib/app/synths/lib/predict';
 import { createMapper, probeNotes } from '@/lib/app/synths/lib/soundmap';
 import type { Mapper } from '@/lib/app/synths/lib/soundmap';
-import type { ControlValue, ControlValues, Phrase, SynthDef } from '@/lib/app/synths/contract';
+import type {
+  ControlValue,
+  ControlValues,
+  Phrase,
+  Preset,
+  SynthDef,
+} from '@/lib/app/synths/contract';
 import type { SynthEvent } from '@/lib/app/synths/audio/dsp-core';
 import type {
   CatalogueSound,
@@ -1441,6 +1448,13 @@ function Synth({
     },
     [synthDef, sess.cables, wheel, bend, splitPoint.at]
   );
+
+  // The synth's own effects (t-518): those on now, for the rack, and those a patch uses, for its row in the library.
+  const ownOn = useMemo(
+    () => ownEffects(synthDef, sess.values, sess.cables),
+    [synthDef, sess.values, sess.cables]
+  );
+  const ownEffectsOfPatch = useCallback((p: Preset) => patchOwnEffects(synthDef, p), [synthDef]);
 
   // The error is set only when it changes: this runs on every frame of a glide, and setting state each time (even to
   // the same '') chains an update onto every one, which React reports as an update loop.
@@ -3902,6 +3916,7 @@ function Synth({
     <div ref={libraryRef} className="kys-patches-box">
       <Library
         presets={detail.sounds}
+        ownEffects={ownEffectsOfPatch}
         mine={{
           signedIn: authPending ? null : signedIn,
           synthName: def.name,
@@ -5072,7 +5087,7 @@ function Synth({
                             <Sequencer {...seqProps} rack keyboard={keyboardAs('strip')} />
                           </SequencerRack>
                         }
-                        effects={<FxRack {...effects} deck />}
+                        effects={<FxRack {...effects} own={ownOn} deck />}
                         scope={
                           <div className="kys-deck-row">
                             {harmonics(true)}
@@ -5196,7 +5211,7 @@ function Synth({
                         {keyboardAs(false)}
                         <div className="h-28 min-w-0">{scopeBox(false)}</div>
                       </div>
-                      <FxRack {...effects} />
+                      <FxRack {...effects} own={ownOn} />
                     </div>
                   )}
                 </div>

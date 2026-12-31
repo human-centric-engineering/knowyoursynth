@@ -16,7 +16,8 @@ makes a library its own is the synth's **brief**, decided before a patch is writ
 - **Part B holds its notes as long as they are written** (`heldThrough` in `riff-songs.ts`) where the riff mixes short
   notes and long: left to itself, part B takes the riff's usual length, and its long notes are cut to silence.
 - **The synth's own effects come first.** Where it has a chorus or a spring, use that, and add from the outboard rack only
-  what it lacks.
+  what it lacks. Such a synth wants far fewer patches on the rack than the target below: 15–45% (owner's ruling,
+  2026-12-31), set in its brief. The scorecard counts both, and says how many patches have either.
 
 ## Starting targets
 
@@ -127,8 +128,8 @@ rest of its set is written.
 
 All 76 other libraries are brought up to the blueprint, each with its own brief. The TB-303 and TD-3 (t-486) and the
 Jupiter-8 (t-487) are done, and this page is corrected from them (t-488). The Minimoog Model D (t-489), the D MINI (t-510), the
-Poly D (t-507), the Jupiter-4 (t-490), the Jupiter-6 (t-511), the Pro-800 and Take 5 (t-517), and the Pro-1 (t-495) are done since. The rest follow in groups of like synths, on the
-Hub under §73.
+Poly D (t-507), the Jupiter-4 (t-490), the Jupiter-6 (t-511), the Pro-800 and Take 5 (t-517), the Donner B1 (t-519)
+and the Pro-1 (t-495) are done since. The rest follow in groups of like synths, on the Hub under §73.
 
 **One synth is one PR**, sized L, so the owner can listen to each as it lands. Two share a PR, sized XL, only where
 one's patches carry over to the other, as the TB-303's did to the TD-3. A group is split into those tasks when it is

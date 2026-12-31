@@ -9555,6 +9555,394 @@
     {
       "sound": "pro-1/p1-miami-boom",
       "pattern": "researched:pro-1-songs/p1-miami-boom"
+    },
+    {
+      "sound": "donner-b1/b1-first-acid",
+      "pattern": "researched:donner-b1-songs/b1-first-acid"
+    },
+    {
+      "sound": "donner-b1/b1-saturated-acid",
+      "pattern": "researched:donner-b1-songs/b1-saturated-acid"
+    },
+    {
+      "sound": "donner-b1/b1-gliding-line",
+      "pattern": "researched:donner-b1-songs/b1-gliding-line"
+    },
+    {
+      "sound": "donner-b1/b1-acid-lead",
+      "pattern": "researched:donner-b1-songs/b1-acid-lead"
+    },
+    {
+      "sound": "donner-b1/b1-gated-stabs",
+      "pattern": "researched:donner-b1-songs/b1-gated-stabs"
+    },
+    {
+      "sound": "donner-b1/b1-acid-echo",
+      "pattern": "researched:donner-b1-songs/b1-acid-echo"
+    },
+    {
+      "sound": "donner-b1/b1-bedroom-acid",
+      "pattern": "researched:donner-b1-songs/b1-bedroom-acid"
+    },
+    {
+      "sound": "donner-b1/b1-music-box-acid",
+      "pattern": "researched:donner-b1-songs/b1-music-box-acid"
+    },
+    {
+      "sound": "donner-b1/b1-ambient-acid-echo",
+      "pattern": "researched:donner-b1-songs/b1-ambient-acid-echo"
+    },
+    {
+      "sound": "donner-b1/b1-dub-echo",
+      "pattern": "researched:donner-b1-songs/b1-dub-echo"
+    },
+    {
+      "sound": "donner-b1/b1-black-ark",
+      "pattern": "researched:donner-b1-songs/b1-black-ark"
+    },
+    {
+      "sound": "donner-b1/b1-dub-bass-echo",
+      "pattern": "researched:donner-b1-songs/b1-dub-bass-echo"
+    },
+    {
+      "sound": "donner-b1/b1-mad-professor",
+      "pattern": "researched:donner-b1-songs/b1-mad-professor"
+    },
+    {
+      "sound": "donner-b1/b1-scientist",
+      "pattern": "researched:donner-b1-songs/b1-scientist"
+    },
+    {
+      "sound": "donner-b1/b1-dub-chord-melodica",
+      "pattern": "researched:donner-b1-songs/b1-dub-chord-melodica"
+    },
+    {
+      "sound": "donner-b1/b1-echo-throw",
+      "pattern": "researched:donner-b1-songs/b1-echo-throw"
+    },
+    {
+      "sound": "donner-b1/b1-siren-echo",
+      "pattern": "researched:donner-b1-songs/b1-siren-echo"
+    },
+    {
+      "sound": "donner-b1/b1-orb-drift",
+      "pattern": "researched:donner-b1-songs/b1-orb-drift"
+    },
+    {
+      "sound": "donner-b1/b1-leftfield",
+      "pattern": "researched:donner-b1-songs/b1-leftfield"
+    },
+    {
+      "sound": "donner-b1/b1-consumed",
+      "pattern": "researched:donner-b1-songs/b1-consumed"
+    },
+    {
+      "sound": "donner-b1/b1-dub-techno-echo",
+      "pattern": "researched:donner-b1-songs/b1-dub-techno-echo"
+    },
+    {
+      "sound": "donner-b1/b1-dub-techno-chord",
+      "pattern": "researched:donner-b1-songs/b1-dub-techno-chord"
+    },
+    {
+      "sound": "donner-b1/b1-minimal-dub",
+      "pattern": "researched:donner-b1-songs/b1-minimal-dub"
+    },
+    {
+      "sound": "donner-b1/b1-deep-sub",
+      "pattern": "researched:donner-b1-songs/b1-deep-sub"
+    },
+    {
+      "sound": "donner-b1/b1-saturated-lead",
+      "pattern": "researched:donner-b1-songs/b1-saturated-lead"
+    },
+    {
+      "sound": "donner-b1/b1-carl-craig",
+      "pattern": "researched:donner-b1-songs/b1-carl-craig"
+    },
+    {
+      "sound": "donner-b1/b1-rhythim",
+      "pattern": "researched:donner-b1-songs/b1-rhythim"
+    },
+    {
+      "sound": "donner-b1/b1-model-500",
+      "pattern": "researched:donner-b1-songs/b1-model-500"
+    },
+    {
+      "sound": "donner-b1/b1-lofi-house",
+      "pattern": "researched:donner-b1-songs/b1-lofi-house"
+    },
+    {
+      "sound": "donner-b1/b1-afro-house",
+      "pattern": "researched:donner-b1-songs/b1-afro-house"
+    },
+    {
+      "sound": "donner-b1/b1-deep-tech",
+      "pattern": "researched:donner-b1-songs/b1-deep-tech"
+    },
+    {
+      "sound": "donner-b1/b1-electro-echo",
+      "pattern": "researched:donner-b1-songs/b1-electro-echo"
+    },
+    {
+      "sound": "donner-b1/b1-prog-house",
+      "pattern": "researched:donner-b1-songs/b1-prog-house"
+    },
+    {
+      "sound": "donner-b1/b1-tech-house",
+      "pattern": "researched:donner-b1-songs/b1-tech-house"
+    },
+    {
+      "sound": "donner-b1/b1-melodic-techno",
+      "pattern": "researched:donner-b1-songs/b1-melodic-techno"
+    },
+    {
+      "sound": "donner-b1/b1-trance-gate",
+      "pattern": "researched:donner-b1-songs/b1-trance-gate"
+    },
+    {
+      "sound": "donner-b1/b1-sasha-digweed",
+      "pattern": "researched:donner-b1-songs/b1-sasha-digweed"
+    },
+    {
+      "sound": "donner-b1/b1-eurodance",
+      "pattern": "researched:donner-b1-songs/b1-eurodance"
+    },
+    {
+      "sound": "donner-b1/b1-eurobeat",
+      "pattern": "researched:donner-b1-songs/b1-eurobeat"
+    },
+    {
+      "sound": "donner-b1/b1-bicep",
+      "pattern": "researched:donner-b1-songs/b1-bicep"
+    },
+    {
+      "sound": "donner-b1/b1-caribou",
+      "pattern": "researched:donner-b1-songs/b1-caribou"
+    },
+    {
+      "sound": "donner-b1/b1-harmonia",
+      "pattern": "researched:donner-b1-songs/b1-harmonia"
+    },
+    {
+      "sound": "donner-b1/b1-sunrise-echo",
+      "pattern": "researched:donner-b1-songs/b1-sunrise-echo"
+    },
+    {
+      "sound": "donner-b1/b1-moonrise-arp",
+      "pattern": "researched:donner-b1-songs/b1-moonrise-arp"
+    },
+    {
+      "sound": "donner-b1/b1-ambient-pulse",
+      "pattern": "researched:donner-b1-songs/b1-ambient-pulse"
+    },
+    {
+      "sound": "donner-b1/b1-plaid",
+      "pattern": "researched:donner-b1-songs/b1-plaid"
+    },
+    {
+      "sound": "donner-b1/b1-autechre",
+      "pattern": "researched:donner-b1-songs/b1-autechre"
+    },
+    {
+      "sound": "donner-b1/b1-kiasmos",
+      "pattern": "researched:donner-b1-songs/b1-kiasmos"
+    },
+    {
+      "sound": "donner-b1/b1-krautrock-motorik",
+      "pattern": "researched:donner-b1-songs/b1-krautrock-motorik"
+    },
+    {
+      "sound": "donner-b1/b1-global-comm",
+      "pattern": "researched:donner-b1-songs/b1-global-comm"
+    },
+    {
+      "sound": "donner-b1/b1-dusk-swell",
+      "pattern": "researched:donner-b1-songs/b1-dusk-swell"
+    },
+    {
+      "sound": "donner-b1/b1-tide",
+      "pattern": "researched:donner-b1-songs/b1-tide"
+    },
+    {
+      "sound": "donner-b1/b1-square-bounce",
+      "pattern": "researched:donner-b1-songs/b1-square-bounce"
+    },
+    {
+      "sound": "donner-b1/b1-slapback",
+      "pattern": "researched:donner-b1-songs/b1-slapback"
+    },
+    {
+      "sound": "donner-b1/b1-saturated-funk",
+      "pattern": "researched:donner-b1-songs/b1-saturated-funk"
+    },
+    {
+      "sound": "donner-b1/b1-soul-tape-bass",
+      "pattern": "researched:donner-b1-songs/b1-soul-tape-bass"
+    },
+    {
+      "sound": "donner-b1/b1-outrun",
+      "pattern": "researched:donner-b1-songs/b1-outrun"
+    },
+    {
+      "sound": "donner-b1/b1-squarepusher",
+      "pattern": "researched:donner-b1-songs/b1-squarepusher"
+    },
+    {
+      "sound": "donner-b1/b1-burial",
+      "pattern": "researched:donner-b1-songs/b1-burial"
+    },
+    {
+      "sound": "donner-b1/b1-sat-808",
+      "pattern": "researched:donner-b1-songs/b1-sat-808"
+    },
+    {
+      "sound": "donner-b1/b1-afrobeats",
+      "pattern": "researched:donner-b1-songs/b1-afrobeats"
+    },
+    {
+      "sound": "donner-b1/b1-samba",
+      "pattern": "researched:donner-b1-songs/b1-samba"
+    },
+    {
+      "sound": "donner-b1/b1-tango",
+      "pattern": "researched:donner-b1-songs/b1-tango"
+    },
+    {
+      "sound": "donner-b1/b1-second-line",
+      "pattern": "researched:donner-b1-songs/b1-second-line"
+    },
+    {
+      "sound": "donner-b1/b1-continuo",
+      "pattern": "researched:donner-b1-songs/b1-continuo"
+    },
+    {
+      "sound": "donner-b1/b1-stride",
+      "pattern": "researched:donner-b1-songs/b1-stride"
+    },
+    {
+      "sound": "donner-b1/b1-acid-jazz",
+      "pattern": "researched:donner-b1-songs/b1-acid-jazz"
+    },
+    {
+      "sound": "donner-b1/b1-disco-echo",
+      "pattern": "researched:donner-b1-songs/b1-disco-echo"
+    },
+    {
+      "sound": "donner-b1/b1-space-echo-lead",
+      "pattern": "researched:donner-b1-songs/b1-space-echo-lead"
+    },
+    {
+      "sound": "donner-b1/b1-numan",
+      "pattern": "researched:donner-b1-songs/b1-numan"
+    },
+    {
+      "sound": "donner-b1/b1-wah-echo",
+      "pattern": "researched:donner-b1-songs/b1-wah-echo"
+    },
+    {
+      "sound": "donner-b1/b1-game-boy",
+      "pattern": "researched:donner-b1-songs/b1-game-boy"
+    },
+    {
+      "sound": "donner-b1/b1-overworld",
+      "pattern": "researched:donner-b1-songs/b1-overworld"
+    },
+    {
+      "sound": "donner-b1/b1-lofi-echo-keys",
+      "pattern": "researched:donner-b1-songs/b1-lofi-echo-keys"
+    },
+    {
+      "sound": "donner-b1/b1-hurdy-gurdy",
+      "pattern": "researched:donner-b1-songs/b1-hurdy-gurdy"
+    },
+    {
+      "sound": "donner-b1/b1-durutti",
+      "pattern": "researched:donner-b1-songs/b1-durutti"
+    },
+    {
+      "sound": "donner-b1/b1-trance-pluck",
+      "pattern": "researched:donner-b1-songs/b1-trance-pluck"
+    },
+    {
+      "sound": "donner-b1/b1-bonobo",
+      "pattern": "researched:donner-b1-songs/b1-bonobo"
+    },
+    {
+      "sound": "donner-b1/b1-kora",
+      "pattern": "researched:donner-b1-songs/b1-kora"
+    },
+    {
+      "sound": "donner-b1/b1-highlife",
+      "pattern": "researched:donner-b1-songs/b1-highlife"
+    },
+    {
+      "sound": "donner-b1/b1-soukous",
+      "pattern": "researched:donner-b1-songs/b1-soukous"
+    },
+    {
+      "sound": "donner-b1/b1-cimbalom",
+      "pattern": "researched:donner-b1-songs/b1-cimbalom"
+    },
+    {
+      "sound": "donner-b1/b1-bass-in-canon",
+      "pattern": "researched:donner-b1-songs/b1-bass-in-canon"
+    },
+    {
+      "sound": "donner-b1/b1-one-note-thrown",
+      "pattern": "researched:donner-b1-songs/b1-one-note-thrown"
+    },
+    {
+      "sound": "donner-b1/b1-straight-into-swing",
+      "pattern": "researched:donner-b1-songs/b1-straight-into-swing"
+    },
+    {
+      "sound": "donner-b1/b1-harmony-from-echo",
+      "pattern": "researched:donner-b1-songs/b1-harmony-from-echo"
+    },
+    {
+      "sound": "donner-b1/b1-steel-pipe",
+      "pattern": "researched:donner-b1-songs/b1-steel-pipe"
+    },
+    {
+      "sound": "donner-b1/b1-bending-echo",
+      "pattern": "researched:donner-b1-songs/b1-bending-echo"
+    },
+    {
+      "sound": "donner-b1/b1-only-accents-tear",
+      "pattern": "researched:donner-b1-songs/b1-only-accents-tear"
+    },
+    {
+      "sound": "donner-b1/b1-fuzz-trails",
+      "pattern": "researched:donner-b1-songs/b1-fuzz-trails"
+    },
+    {
+      "sound": "donner-b1/b1-fuzz-organ",
+      "pattern": "researched:donner-b1-songs/b1-fuzz-organ"
+    },
+    {
+      "sound": "donner-b1/b1-two-hand-squelch",
+      "pattern": "researched:donner-b1-songs/b1-two-hand-squelch"
+    },
+    {
+      "sound": "donner-b1/b1-climbing-accents",
+      "pattern": "researched:donner-b1-songs/b1-climbing-accents"
+    },
+    {
+      "sound": "donner-b1/b1-long-and-short",
+      "pattern": "researched:donner-b1-songs/b1-long-and-short"
+    },
+    {
+      "sound": "donner-b1/b1-wobble-by-hand",
+      "pattern": "researched:donner-b1-songs/b1-wobble-by-hand"
+    },
+    {
+      "sound": "donner-b1/b1-dive-on-pitch",
+      "pattern": "researched:donner-b1-songs/b1-dive-on-pitch"
+    },
+    {
+      "sound": "donner-b1/b1-slides-in-breaths",
+      "pattern": "researched:donner-b1-songs/b1-slides-in-breaths"
     }
   ],
   "notDefault": [
@@ -9627,16 +10015,6 @@
       "sound": "deepmind-12d/staccato-saw-lead",
       "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
       "pattern": "researched:harold-faltermeyer/axel-f-theme"
-    },
-    {
-      "sound": "donner-b1/b1-burial",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
-      "pattern": "researched:burial/archangel-bass-low"
-    },
-    {
-      "sound": "donner-b1/b1-numan",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
-      "pattern": "researched:gary-numan/this-wreckage-arpeggio"
     },
     {
       "sound": "e7/e7-axel-lead",

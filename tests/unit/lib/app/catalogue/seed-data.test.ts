@@ -57,7 +57,7 @@ const EXPORTED: {
   { id: 'tb-303', sounds: 164, timeline: 5, relatives: 3, unusual: 9, limits: 4 },
   { id: 'td-3', sounds: 160, timeline: 4, relatives: 3, unusual: 9, limits: 4 },
   // Written straight into the app (`scripts/native-synths.ts`), not exported: these counts are its own files'.
-  { id: 'donner-b1', sounds: 150, timeline: 4, relatives: 3, unusual: 9, limits: 3 },
+  { id: 'donner-b1', sounds: 165, timeline: 4, relatives: 3, unusual: 9, limits: 3 },
   { id: 'take-5', sounds: 215, timeline: 3, relatives: 3, unusual: 9, limits: 3 },
   { id: 'cs-80', sounds: 13, timeline: 3, relatives: 3, unusual: 11, limits: 3 },
   { id: 'super-gemini', sounds: 208, timeline: 3, relatives: 3, unusual: 11, limits: 3 },

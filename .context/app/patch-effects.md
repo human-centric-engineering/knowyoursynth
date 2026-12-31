@@ -28,6 +28,11 @@ model for how every synth's patches are voiced; what else a library should hold 
   patch that comes with effects, or while the rack is on.
 - A patch that comes with effects **still names them, struck through, while they are off**. The tip says it comes with them.
 - **In the library** such a patch has a small wave under its kind, with the units in its tip.
+- **The synth's own effects** (a Donner B1's delay, a Poly D's chorus) are told apart from the rack's: a patch that uses
+  them has a second mark, in the accent colour, and the rack says which are on, following the panel. Both read
+  `ownEffects()` in `lib/app/synths/lib/own-effects.ts`, which works from what `toEngine()` gives the voice, so a new
+  synth is covered without a list. `SynthDef.ownEffects` adds only what the engine cannot say: that a drive stage is an
+  effect, another name for one, or the output that must be patched before it is heard.
 
 ## Voicing a library
 

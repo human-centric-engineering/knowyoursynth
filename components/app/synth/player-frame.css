@@ -721,6 +721,10 @@
 .kys-patch-fx {
   color: var(--kys-muted);
 }
+/* The synth's own effects: another shape, and the accent, so the two are told apart. */
+.kys-patch-own-fx {
+  color: var(--kys-accent-text);
+}
 
 @media (min-width: 1024px) {
   .kys-deck-hint {
