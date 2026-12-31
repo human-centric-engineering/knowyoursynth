@@ -19,6 +19,7 @@ import {
   type Played,
 } from '@/scripts/app/sounds/brief-kit';
 import { BRIEF as D_MINI } from '@/scripts/app/sounds/d-mini/brief';
+import { BRIEF as DONNER_B1 } from '@/scripts/app/sounds/donner-b1/brief';
 import { BRIEF as JUPITER_4 } from '@/scripts/app/sounds/jupiter-4/brief';
 import { BRIEF as JUPITER_6 } from '@/scripts/app/sounds/jupiter-6/brief';
 import { BRIEF as JUPITER_8 } from '@/scripts/app/sounds/jupiter-8/brief';
@@ -45,6 +46,7 @@ const BRIEFS: Record<string, Brief> = {
   'jupiter-4': JUPITER_4,
   'pro-800': PRO_800,
   'take-5': TAKE_5,
+  'donner-b1': DONNER_B1,
 };
 const [written] = writeSounds(modelD, SOUNDS.slice(0, 1));
 type Notes = Played['sound']['phrase']['steps'];
@@ -416,6 +418,36 @@ describe('the briefs', () => {
       expect(used(name, { ...moving, ...quiet })).toBe(false);
       expect(used(name, { ...moving, ...quiet, 'osc1.pulse': true })).toBe(true);
       expect(used(name, { ...moving, 'osc1.pulse': true, 'lfo.amount': 0 })).toBe(false);
+    });
+  });
+
+  describe('the Donner B1’s', () => {
+    const used = asks('donner-b1', DONNER_B1);
+    const echo = { 'dly.on': true, 'dly.level': 5, 'dly.time': 10 };
+
+    it('time its own echo against the tempo the sound plays at', () => {
+      const ability = DONNER_B1.abilities.find((a) => a.name === 'An echo that joins the riff')!;
+      const joins = (bpm: number, set: Played['values'] = {}) =>
+        ability.used(played({ values: { ...echo, ...set }, pattern: { ...riff, bpm } }));
+      // TIME at the top is half a second: a beat at 120, a dotted eighth at 90, and nothing at 108
+      expect([120, 90, 108].map((bpm) => joins(bpm))).toEqual([true, true, false]);
+      expect(joins(120, { 'dly.level': 0 })).toBe(false);
+      expect(joins(120, { 'dly.on': false })).toBe(false);
+    });
+
+    it('count an echo as thrown only where a lane rides the delay', () => {
+      const ability = DONNER_B1.abilities.find((a) => a.name === 'The echo thrown by hand')!;
+      const thrown = (lanes: string[], set: Played['values'] = {}) =>
+        ability.used(played({ values: { ...echo, ...set }, pattern: { ...riff, lanes } }));
+      expect(thrown(['dly.feedback'])).toBe(true);
+      expect(thrown(['vcf.cutoff'])).toBe(false);
+      expect(thrown(['dly.feedback'], { 'dly.on': false })).toBe(false);
+    });
+
+    it('want the saturation driven, not only switched on', () => {
+      expect(used('Its own saturation', { 'sat.on': true, 'sat.drive': 4 })).toBe(true);
+      expect(used('Its own saturation', { 'sat.on': true, 'sat.drive': 2 })).toBe(false);
+      expect(used('Its own saturation', { 'sat.on': false, 'sat.drive': 8 })).toBe(false);
     });
   });
 

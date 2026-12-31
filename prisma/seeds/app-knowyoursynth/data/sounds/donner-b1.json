@@ -3989,10 +3989,10 @@
         {
           "title": "Smoke",
           "module": "fx",
-          "why": "An echo of about 390 ms with moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 9 · 390 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 4.5\n- Listen for: an eerie, sliding spy-film line.",
+          "why": "An echo of about 350 ms, an eighth note at 85 BPM, with moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 8.6 · 350 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 4.5\n- Listen for: an eerie, sliding spy-film line.",
           "set": {
             "dly.on": true,
-            "dly.time": 9,
+            "dly.time": 8.6,
             "dly.feedback": 4.5,
             "dly.level": 4.5
           }
@@ -12035,11 +12035,12 @@
         {
           "title": "Flatten it",
           "module": "fx",
-          "why": "DRIVE full up. The fade is still going on inside, but it all comes out at one height.\n- SATURATION ON/OFF on\n- Saturation DRIVE 10\n- Saturation TONE 4\n- Listen for: notes that hold, and stop dead when they end.",
+          "why": "DRIVE full up. The fade is still going on inside, but it all comes out at one height.\n- SATURATION ON/OFF on\n- Saturation DRIVE 10\n- Saturation TONE 4\n- MASTER 6: down: a note that never sinks is a loud one.\n- Listen for: notes that hold, and stop dead when they end.",
           "set": {
             "sat.on": true,
             "sat.drive": 10,
-            "sat.tone": 4
+            "sat.tone": 4,
+            "out.master": 6
           }
         }
       ],

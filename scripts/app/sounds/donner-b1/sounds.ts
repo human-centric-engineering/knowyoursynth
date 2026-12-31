@@ -4008,10 +4008,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Smoke',
         module: 'fx',
-        why: 'An echo of about 390 ms with moderate feedback.',
+        why: 'An echo of about 350 ms, an eighth note at 85 BPM, with moderate feedback.',
         set: {
           'dly.on': true,
-          'dly.time': 9,
+          'dly.time': 8.6,
           'dly.feedback': 4.5,
           'dly.level': 4.5,
         },
