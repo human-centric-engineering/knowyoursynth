@@ -5273,7 +5273,7 @@
         {
           "title": "A plain, strong voice",
           "module": "osc",
-          "why": "A sawtooth and a triangle at 8′, a hair apart.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-2 wave form Triangle\n- VCO-2 range 4′\n- VCO-2 pitch 0.05 · +0.1 st\n- VCO-1 level 8\n- VCO-2 level 6\n- Listen for: a simple, singing tone.",
+          "why": "A sawtooth at 8′ and a triangle an octave above it, a hair sharp.\n- VCO-1 wave form Sawtooth\n- VCO-1 range 8′\n- VCO-2 wave form Triangle\n- VCO-2 range 4′\n- VCO-2 pitch 0.05 · +0.1 st\n- VCO-1 level 8\n- VCO-2 level 6\n- Listen for: a simple, singing tone.",
           "set": {
             "vco1.wave": "saw",
             "vco1.range": "8",
@@ -11248,7 +11248,7 @@
         {
           "title": "The throb",
           "module": "mixer",
-          "why": "VCO-2’s triangle at 16′, straight to the VCA, with LFO-2’s sine on the VCA’s MOD.\n- VCO-2 wave form Triangle\n- VCO-2 range 8′\n- VCO-2 pitch 0 · 0 st\n- VCO-2 keyboard follow On\n- VCO-2 level 8\n- VCO-2 destination VCA\n- VCO-1 level 0\n- VCA mod source LFO-2 sine\n- VCA mod 5\n- LFO-2 rate 3.2 · 1.06 Hz\n- LFO-2 delay time 0 · none\n- Listen for: something large, turning over.",
+          "why": "VCO-2’s triangle at 8′, straight to the VCA, with LFO-2’s sine on the VCA’s MOD.\n- VCO-2 wave form Triangle\n- VCO-2 range 8′\n- VCO-2 pitch 0 · 0 st\n- VCO-2 keyboard follow On\n- VCO-2 level 8\n- VCO-2 destination VCA\n- VCO-1 level 0\n- VCA mod source LFO-2 sine\n- VCA mod 5\n- LFO-2 rate 3.2 · 1.06 Hz\n- LFO-2 delay time 0 · none\n- Listen for: something large, turning over.",
           "set": {
             "vco2.wave": "tri",
             "vco2.range": "8",
@@ -11717,7 +11717,7 @@
         {
           "title": "A low, open chord",
           "module": "osc",
-          "why": "VCO-1’s pulse at 8′ and VCO-2’s triangle a fifth above it, locked by SYNC on WEAK.\n- VCO-1 wave form Square\n- VCO-1 range 8′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 4′\n- VCO-2 pitch −4.95 · -4.9 st\n- Sync Weak\n- VCO-1 level 8\n- VCO-2 level 7\n- Listen for: a plain fifth.",
+          "why": "VCO-1’s square at 8′ and VCO-2’s sawtooth a fifth above it, locked by SYNC on WEAK.\n- VCO-1 wave form Square\n- VCO-1 range 8′\n- VCO-2 wave form Sawtooth\n- VCO-2 range 4′\n- VCO-2 pitch −4.95 · -4.9 st\n- Sync Weak\n- VCO-1 level 8\n- VCO-2 level 7\n- Listen for: a plain fifth.",
           "set": {
             "vco1.wave": "square",
             "vco1.range": "8",

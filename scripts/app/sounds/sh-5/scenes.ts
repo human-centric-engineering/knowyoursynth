@@ -1239,7 +1239,7 @@ export const SCENES: SoundSpec[] = [
       step(
         'mixer',
         'The throb',
-        'VCO-2’s triangle at 16′, straight to the VCA, with LFO-2’s sine on the VCA’s MOD.',
+        'VCO-2’s triangle at 8′, straight to the VCA, with LFO-2’s sine on the VCA’s MOD.',
         {
           'vco2.wave': 'tri',
           'vco2.range': '8',
@@ -1612,7 +1612,7 @@ export const SCENES: SoundSpec[] = [
       step(
         'osc',
         'A low, open chord',
-        'VCO-1’s pulse at 8′ and VCO-2’s triangle a fifth above it, locked by SYNC on WEAK.',
+        'VCO-1’s square at 8′ and VCO-2’s sawtooth a fifth above it, locked by SYNC on WEAK.',
         {
           'vco1.wave': 'square',
           'vco1.range': '8',

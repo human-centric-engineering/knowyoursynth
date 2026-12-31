@@ -1116,7 +1116,7 @@ export const LEADS: SoundSpec[] = [
       step(
         'osc',
         'A plain, strong voice',
-        'A sawtooth and a triangle at 8′, a hair apart.',
+        'A sawtooth at 8′ and a triangle an octave above it, a hair sharp.',
         {
           'vco1.wave': 'saw',
           'vco1.range': '8',
