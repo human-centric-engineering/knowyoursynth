@@ -8,12 +8,21 @@
  *   npx tsx scripts/app/sounds/write.ts sh-101
  *   npm run check:synths -- sh-101 --compare
  *
- * See `.context/app/sound-specs.md`.
+ * The rest of the library is in files by kind (`basses.ts` and its neighbours, t-520), the songs in `songs.ts` and the
+ * effects in `effects.ts`. See `.context/app/sound-specs.md`.
  */
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
-import { attack, cutoff, decay, glide, lfo } from '@/scripts/app/sounds/sh-101/kit';
+import { BASSES } from '@/scripts/app/sounds/sh-101/basses';
+import { LEADS } from '@/scripts/app/sounds/sh-101/leads';
+import { SEQUENCES } from '@/scripts/app/sounds/sh-101/sequences';
+import { EFFECT_SOUNDS } from '@/scripts/app/sounds/sh-101/effect-sounds';
+import { PERCUSSION } from '@/scripts/app/sounds/sh-101/percussion';
+import { KEYBOARDS, PLUCKS } from '@/scripts/app/sounds/sh-101/plucks';
+import { attack, clock, cutoff, decay, glide, lfo } from '@/scripts/app/sounds/sh-101/kit';
 
-export const SOUNDS: SoundSpec[] = [
+export { EFFECTS } from '@/scripts/app/sounds/sh-101/effects';
+
+const FIRST: SoundSpec[] = [
   {
     id: 'sh101-pacific-bass',
     name: 'Snaking Octave Bass',
@@ -179,13 +188,15 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soften both ends',
         module: 'env',
-        why: 'A slight attack and a longer release, with a short slide between the notes you join.',
-        set: {
-          'env.attack': attack(0.06),
-          'env.release': decay(0.5),
-          'porta.mode': 'auto',
-          'porta.time': glide(0.12),
-        },
+        why: 'A slight attack and a longer release.',
+        set: { 'env.attack': attack(0.06), 'env.release': decay(0.5) },
+      },
+      {
+        title: 'Blur the steps',
+        module: 'glide',
+        why: 'PORTAMENTO on ON, so every note is reached by a short slide, joined to the last or not.',
+        set: { 'porta.mode': 'on', 'porta.time': glide(0.12) },
+        listen: 'each new note leaning in from the one before.',
       },
     ],
     context: {
@@ -759,8 +770,7 @@ export const SOUNDS: SoundSpec[] = [
         title: 'Start the arpeggio',
         module: 'mode',
         why: 'Press U & D and hold a chord. The rate gives eight notes a second.',
-        // 8 Hz to a hundredth, where lfo() rounds to a tenth: the arpeggio's clock would drift off the beat.
-        set: { 'arp.mode': 'up_down', 'lfo.rate': 7.68 },
+        set: { 'arp.mode': 'up_down', 'lfo.rate': clock(120, 4) },
         listen: 'the chord running up and back down.',
       },
       {
@@ -818,7 +828,7 @@ export const SOUNDS: SoundSpec[] = [
         why: 'The switch on LFO, the rate at eight a second, and a decay short enough to leave a gap.',
         set: {
           'env.trigger': 'lfo',
-          'lfo.rate': lfo(8),
+          'lfo.rate': clock(120, 4),
           'env.decay': decay(0.12),
           'env.sustain': 0,
           'env.release': decay(0.05),
@@ -848,4 +858,15 @@ export const SOUNDS: SoundSpec[] = [
       { id: 'lfo.rate', try: 'Raise LFO/CLK RATE to 9.5', hear: 'The hits blurring into a rasp.' },
     ],
   },
+];
+
+export const SOUNDS: SoundSpec[] = [
+  ...FIRST,
+  ...BASSES,
+  ...LEADS,
+  ...SEQUENCES,
+  ...EFFECT_SOUNDS,
+  ...PLUCKS,
+  ...KEYBOARDS,
+  ...PERCUSSION,
 ];

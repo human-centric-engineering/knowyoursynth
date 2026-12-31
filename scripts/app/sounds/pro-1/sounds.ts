@@ -8,6 +8,9 @@
  * See `.context/app/sound-specs.md`.
  */
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
+import { ARPEGGIOS } from '@/scripts/app/sounds/pro-1/arpeggios';
+
+export { EFFECTS } from '@/scripts/app/sounds/pro-1/effects';
 
 export const SOUNDS: SoundSpec[] = [
   {
@@ -668,7 +671,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['bass', 'electro', '80s'],
     level: 3,
     blurb: 'Solid resonant bass that snarls when you push the mod wheel.',
-    how: 'Oscillator B is wired to the filter cutoff through the WHEEL bus. Because B is running at audio rate, it shakes the filter fifty or more times a second. You do not hear that as wobble but as a rough, growling set of extra overtones. With the mod wheel down the patch is a clean bass; push the wheel and the growl comes in as far as you like.',
+    how: 'Oscillator B is wired to the filter cutoff through the WHEEL bus. Because B is running at audio rate, it shakes the filter fifty or more times a second. You do not hear that as wobble but as a rough, growling set of extra overtones. With the mod wheel down the patch is a clean bass; push the wheel and the growl comes in as far as you like. The mod wheel starts down and no pattern moves it, so you will not hear the growl until you push it.',
     bpm: 108,
     riff: [
       [0, 48, 0.7],
@@ -1022,13 +1025,13 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'mode.repeat': true,
           'mode.drone': false,
-          'lfo.rate': 7.8,
+          'lfo.rate': 7.77,
         },
         notes: {
           'mode.repeat': 'the LFO acts as a gate generator.',
           'mode.drone': 'the gate follows your key, so the stream stops when you let go.',
           'lfo.rate':
-            'the tempo. About eight pulses a second is sixteenth notes at around 120 bpm. Turn it up for faster, down for slower.',
+            'the tempo. Eight pulses a second is sixteenth notes at 120 bpm. Turn it up for faster, down for slower.',
         },
         listen:
           'hold one key and hear a driving pulse line. Change the held note and the pulses follow. If you lengthen loudness DECAY past the gap between pulses, they run together.',
@@ -3044,7 +3047,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb:
       'Hold one note and the filter pulses in sixteenths on top of it, like a sequencer running under a drone.',
     how: 'A cable from LFO OUT to GATE/CLK lets the pulse-wave LFO fire the filter envelope again and again at its own rate. In this app that jack only reaches the filter envelope, so the volume envelope is not affected: it opens when you press the key and stays open. The result is a steady held note with a row of bright filter pulses on top. Compare it with REPEAT mode, which re-fires both envelopes and leaves silence between the pulses.',
-    bpm: 120,
+    bpm: 118,
     riff: [
       [0, 45, 1.95],
       [2, 48, 1.95],
@@ -3149,12 +3152,12 @@ export const SOUNDS: SoundSpec[] = [
           'lfo.tri': false,
           'lfo.saw': false,
           'lfo.pulse': true,
-          'lfo.rate': 7.77,
+          'lfo.rate': 7.74,
         },
         notes: {
           'lfo.tri': 'the gate shape.',
           'lfo.rate':
-            'about sixteenth notes at 120 bpm. 6.6 is about eighth notes. The LFO runs freely, so the pulses are not locked to the riff player; set the rate by ear.',
+            'sixteenth notes at 118 bpm. 6.6 is about eighth notes. The LFO runs freely, so the pulses are not locked to the riff player; set the rate by ear.',
         },
         listen: 'nothing yet. The LFO is not connected to anything.',
       },
@@ -3168,8 +3171,7 @@ export const SOUNDS: SoundSpec[] = [
       },
     ],
     context: {
-      'lfo.rate':
-        'The speed of the pulses. 6.6 is about eighth notes at 120 bpm, 7.8 about sixteenths.',
+      'lfo.rate': 'The speed of the pulses. 6.6 is about eighth notes at 118 bpm, 7.74 sixteenths.',
       'lfo.pulse': 'The pulse shape gives a clean on/off gate. It is high for half of each cycle.',
       'filter.env': 'The brightness of each pulse.',
       'fenv.decay':
@@ -6490,7 +6492,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['bass', 'p-funk', 'funk', '80s'],
     level: 2,
     blurb: 'Fat, elastic bass that says "bwow" on each note and slurs between overlapping ones.',
-    how: 'The rubbery quality comes from three settings working together. A lot of resonance turns the filter sweep into a vowel. A filter ATTACK of about 20 ms means the sweep rises before it falls, so the note says "bwow" and not "dow". AUTO glide slides the pitch only when two keys overlap, and because RETRIG is off those overlapped notes also skip the "bwow", so they sound stretched out of the note before. A saw with a square wave an octave below keeps the low end solid underneath the resonance.',
+    how: 'The rubbery quality comes from three settings working together. A lot of resonance turns the filter sweep into a vowel. A filter ATTACK of about 20 ms means the sweep rises before it falls, so the note says "bwow" and not "dow". AUTO glide slides the pitch only when two keys overlap, and because RETRIG is off those overlapped notes also skip the "bwow", so they sound stretched out of the note before. The pattern it opens with plays its notes apart, so nothing slides there: the stretch is yours to play. A saw with a square wave an octave below keeps the low end solid underneath the resonance.',
     bpm: 108,
     riff: [
       [0, 36, 0.45],
@@ -6606,7 +6608,7 @@ export const SOUNDS: SoundSpec[] = [
             'overlapping notes do not restart the sweep either, so they sound stretched out of the note before.',
         },
         listen:
-          'in the riff two pairs of notes overlap. Those bend up or down out of the one before with no new "bwow"; the detached notes each get their own.',
+          'hold one key and press another. The pitch bends to it with no new "bwow". Lift between them and each gets its own, as every note of the opening pattern does.',
       },
     ],
     context: {
@@ -7991,7 +7993,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['brass', 'lead', 'synth-pop', 'british', '80s'],
     level: 2,
     blurb: 'Soft, rounded horn-like lead for slow melodies, with a light vibrato.',
-    how: 'This is synth brass with the blare taken out. The tone is mostly Oscillator B’s triangle with a quieter saw from Oscillator A for a little buzz. The filter starts nearly closed and the envelope opens it over about 115 ms, which is slow enough to hear as the note swelling, the way a softly blown horn does. It never opens far, so the sound stays round. A shallow 5 Hz vibrato on both oscillators and AUTO glide on overlapping notes make a slow line sing.',
+    how: 'This is synth brass with the blare taken out. The tone is mostly Oscillator B’s triangle with a quieter saw from Oscillator A for a little buzz. The filter starts nearly closed and the envelope opens it over about 115 ms, which is slow enough to hear as the note swelling, the way a softly blown horn does. It never opens far, so the sound stays round. A shallow 5 Hz vibrato on both oscillators and AUTO glide on overlapping notes make a slow line sing. The pattern it opens with plays its notes apart, so nothing slides there: hold one key into the next to hear the slur.',
     bpm: 76,
     riff: [
       [0, 65, 1.4],
@@ -8128,7 +8130,7 @@ export const SOUNDS: SoundSpec[] = [
             'overlapping notes change pitch without restarting the envelopes, so they carry on from the last note’s level.',
         },
         listen:
-          'in the riff the second note runs into the third. That join is slurred, and every detached note gets its own swell.',
+          'hold one key and press another. The join is slurred, with no second swell. Let go first and each note gets its own, as in the opening pattern.',
       },
     ],
     context: {
@@ -8348,7 +8350,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['lead', 'french house', '90s', 'patch'],
     level: 3,
     blurb: 'Low, filtered riff sound with a gritty edge that gets rougher the louder the note is.',
-    how: 'The riff tone is two saws behind a filter that is mostly closed, with enough resonance to give each note a "wow". Closing the filter normally makes a sound smooth. Here a cable takes the synth’s own output and sends it to CUTOFF CV, so the filter is pushed open and shut by the wave it has just produced, once for every cycle of the note. That bends the shape of the wave and puts back a rough set of high overtones without opening the filter. AUTO glide slides the pitch between overlapping notes.',
+    how: 'The riff tone is two saws behind a filter that is mostly closed, with enough resonance to give each note a "wow". Closing the filter normally makes a sound smooth. Here a cable takes the synth’s own output and sends it to CUTOFF CV, so the filter is pushed open and shut by the wave it has just produced, once for every cycle of the note. That bends the shape of the wave and puts back a rough set of high overtones without opening the filter. AUTO glide slides the pitch between overlapping notes. The pattern it opens with plays its notes apart, so nothing slides there: it is there for your own playing.',
     bpm: 112,
     riff: [
       [0, 52, 0.45],
@@ -8449,7 +8451,7 @@ export const SOUNDS: SoundSpec[] = [
             'those overlapped notes also skip the "wow", because the envelopes do not restart.',
         },
         listen:
-          'in the riff two pairs of notes overlap. Those slur with no new "wow"; the rest each get their own.',
+          'hold one key and press another. The second slurs up or down with no new "wow". In the opening pattern every note is separate, so each gets its own.',
       },
       {
         title: 'Patch AUDIO OUT into CUTOFF CV',
@@ -10159,7 +10161,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['bass', 'downtempo', 'british', '2000s'],
     level: 1,
     blurb: 'Warm, soft bass whose notes swell open instead of hitting, for slow, unhurried lines.',
-    how: 'A square wave has a hollow, woody tone because it is missing every other overtone. A quiet triangle from Oscillator B, one octave up, fills in the first of the missing ones and warms the sound. The filter starts almost shut and its envelope takes about 80 ms to open it, so each note swells into place. There is no resonance and no sharp edge anywhere. AUTO glide slides overlapping notes into each other.',
+    how: 'A square wave has a hollow, woody tone because it is missing every other overtone. A quiet triangle from Oscillator B, one octave up, fills in the first of the missing ones and warms the sound. The filter starts almost shut and its envelope takes about 80 ms to open it, so each note swells into place. There is no resonance and no sharp edge anywhere. AUTO glide slides overlapping notes into each other. The pattern it opens with plays its notes apart, so nothing slides there: hold one key into the next to hear it.',
     bpm: 84,
     riff: [
       [0, 45, 1.4],
@@ -10271,7 +10273,7 @@ export const SOUNDS: SoundSpec[] = [
           'mode.retrig': 'those overlapped notes skip the swell as well.',
         },
         listen:
-          'in the riff the second note runs into the third and slides; separate notes swell in on pitch.',
+          'hold one key and press another, and the pitch slides across with no new swell. Separate notes, as in the opening pattern, swell in on pitch.',
       },
     ],
     context: {
@@ -12003,7 +12005,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['wind', 'lead', 'solo'],
     level: 3,
     blurb: 'Reedy tenor-register solo voice with a resonant middle and a growl on the mod wheel.',
-    how: 'A saxophone is a reed and a cone, so the tone is a full harmonic spread with a strong peak in the middle of the range. Oscillator A supplies the sawtooth, Oscillator B a narrow pulse tuned a hair sharp against it, and a trace of noise sits in the body of the note. Resonance at 4.5 puts the peak in. The note shape is built to be blown rather than struck: a 22 ms attack, sustain at full, and a release of about 90 ms so the line stops when you stop. Oscillator B is also wired to the filter through the WHEEL bus, so pushing the mod wheel part-way through a held note adds the rasp a player gets by growling into the horn.',
+    how: 'A saxophone is a reed and a cone, so the tone is a full harmonic spread with a strong peak in the middle of the range. Oscillator A supplies the sawtooth, Oscillator B a narrow pulse tuned a hair sharp against it, and a trace of noise sits in the body of the note. Resonance at 4.5 puts the peak in. The note shape is built to be blown rather than struck: a 22 ms attack, sustain at full, and a release of about 90 ms so the line stops when you stop. Oscillator B is also wired to the filter through the WHEEL bus, so pushing the mod wheel part-way through a held note adds the rasp a player gets by growling into the horn. The mod wheel starts down and no pattern moves it, so you will not hear the growl until you push it.',
     bpm: 92,
     riff: [
       [0, 58, 1.6],
@@ -12604,7 +12606,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['wind', 'lead', 'solo'],
     level: 2,
     blurb: 'Dark, buzzy double-reed voice for slow lines in the octave below middle C.',
-    how: 'A double reed makes a narrow, buzzy pulse rather than a smooth wave, so Oscillator A is a pulse at width 3 with a sawtooth from Oscillator B underneath for weight. The filter is low, at about 480 Hz, which is where the bassoon’s body sits, and a moderate resonance picks out that band. Every note has a soft front: a 40 ms volume attack and a filter that opens over about 50 ms, which is how long a big reed takes to get going. The mod wheel moves the pulse width, so a held note can be made to buzz harder part-way through.',
+    how: 'A double reed makes a narrow, buzzy pulse rather than a smooth wave, so Oscillator A is a pulse at width 3 with a sawtooth from Oscillator B underneath for weight. The filter is low, at about 480 Hz, which is where the bassoon’s body sits, and a moderate resonance picks out that band. Every note has a soft front: a 40 ms volume attack and a filter that opens over about 50 ms, which is how long a big reed takes to get going. The mod wheel moves the pulse width, so a held note can be made to buzz harder part-way through. The mod wheel starts down and no pattern moves it, so you will not hear the width move until you push it.',
     bpm: 80,
     riff: [
       [0, 50, 1.6],
@@ -13653,12 +13655,12 @@ export const SOUNDS: SoundSpec[] = [
   },
   {
     id: 'repeat-ratchet',
-    name: 'Bouncing Ratchet',
-    ref: 'A burst of hard, bright ticks bouncing to a stop, as an abstract percussion figure',
+    name: 'Held-Key Ratchet',
+    ref: 'A burst of hard, bright ticks that lasts as long as the key, as an abstract percussion figure',
     artist: 'REPEAT mode',
     tags: ['perc', 'abstract', 'texture'],
     level: 2,
-    blurb: 'A burst of hard bright ticks, like something small bouncing to a stop.',
+    blurb: 'A burst of hard bright ticks, evenly spaced, that stops when you let go.',
     how: 'REPEAT re-fires both envelopes from the LFO for as long as a key is held, so one key press becomes a run of separate ticks at the LFO rate. Here the LFO is at about 15 Hz and both envelopes last around 25 ms, so each firing is a hard bright tick with silence after it. How long you hold the key decides how many ticks you get, and the riff holds different lengths so the bursts come out uneven.',
     bpm: 150,
     riff: [
@@ -13944,7 +13946,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'polymod-glass-bells',
     name: 'Poly-Mod Glass Bells',
     ref: 'Clear bells with slightly clashing overtones and a hum beneath, as the Prophet-5’s Poly-Mod made them',
-    artist: 'Classic technique',
+    artist: 'Ambient bells',
     tags: ['keys', 'ambient', 'bells', 'fm'],
     level: 3,
     blurb:
@@ -14090,7 +14092,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'polymod-electric-piano',
     name: 'Poly-Mod Electric Piano',
     ref: 'A warm electric piano with a soft bark and a slow shimmer, close to a 1980s FM electric piano',
-    artist: 'Classic technique',
+    artist: '1980s soul ballads',
     tags: ['keys', 'soul', '80s', 'fm'],
     level: 3,
     blurb:
@@ -14237,7 +14239,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'bowed-glass-pad',
     name: 'Bowed Glass Pad',
     ref: 'A slow, glassy swell with faint clashing overtones, like a glass harmonica or a bowed wine glass',
-    artist: 'Classic technique',
+    artist: 'Bowed glass',
     tags: ['pad', 'ambient', 'fm'],
     level: 3,
     blurb:
@@ -14375,7 +14377,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'key-tracked-pwm-strings',
     name: 'Strings with Key-Tracked Shimmer',
     ref: 'Soft, moving strings whose shimmer quickens up the keyboard, as in a 1970s string-machine ensemble',
-    artist: 'Classic technique',
+    artist: '1970s string machines',
     tags: ['strings', 'ambient', '70s'],
     level: 3,
     blurb:
@@ -14516,7 +14518,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'waking-vibrato-lead',
     name: 'Singing Lead with Waking Vibrato',
     ref: 'A warm lead that starts each long note straight and lets the vibrato grow, as a singer does',
-    artist: 'Classic technique',
+    artist: 'Ambient leads',
     tags: ['lead', 'ambient', 'patch'],
     level: 2,
     blurb:
@@ -14668,7 +14670,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'slow-vowel-pad',
     name: 'Slow Vowel Pad',
     ref: 'A soft pad moving slowly between "ooh" and "aah", like the wordless synth choirs of 1980s film scores',
-    artist: 'Classic technique',
+    artist: '1980s film scores',
     tags: ['pad', 'ambient', 'soundtrack'],
     level: 2,
     blurb: 'A soft, sustained pad whose tone moves slowly between "ooh" and "aah".',
@@ -14945,7 +14947,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'sync-twang-pluck',
     name: 'Twanging Sync Pluck',
     ref: 'A soft plucked string with a quick twang at the front, near a koto or another plucked zither',
-    artist: 'Classic technique',
+    artist: 'Plucked zithers',
     tags: ['pluck', 'ambient', 'world'],
     level: 2,
     blurb: 'A soft plucked string with a quick twang at the front of each note.',
@@ -15234,7 +15236,7 @@ export const SOUNDS: SoundSpec[] = [
       },
       {
         id: 'mode.repeat',
-        try: 'Switch REPEAT on, set LFO FREQUENCY to about 7.8 and hold one key',
+        try: 'Switch REPEAT on, set LFO FREQUENCY to 7.85 and hold one key',
         hear: 'The LFO re-fires the envelopes about eight times a second, so one held key stutters out a stream of short notes.',
       },
       {
@@ -15247,12 +15249,13 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'round-bounce-bass',
     name: 'Round Bouncing Bass',
-    ref: 'A round, springy bass whose octave jumps bounce up with a slide, from Kraftwerk’s "Tour de France"',
+    ref: 'A round, springy bass whose notes spring open and shut, from Kraftwerk’s "Tour de France"',
     artist: 'Kraftwerk',
     tags: ['bass', 'electronic', 'german', '80s'],
     level: 2,
-    blurb: 'Round, springy bass whose octave jumps bounce up with a quick slide.',
-    how: 'A square wave and a triangle an octave below give a round, hollow bass with little buzz. The filter sits low and a short envelope with no sustain opens it a little on every note, then closes it again: that is the bounce. AUTO glide adds a quick slide only when a new note starts before the last one has been let go, so the riff chooses which octave jumps spring up and which land cleanly.',
+    blurb:
+      'Round, springy bass that opens and shuts on every note, with a slide where you join two.',
+    how: 'A square wave and a triangle an octave below give a round, hollow bass with little buzz. The filter sits low and a short envelope with no sustain opens it a little on every note, then closes it again: that is the bounce. AUTO glide adds a quick slide only when a new note starts before the last one has been let go, so your fingers choose which jumps spring up and which land cleanly. The pattern it opens with plays its notes apart, so nothing slides there: the bounce you hear is the filter’s.',
     bpm: 120,
     riff: [
       [0, 50, 0.3],
@@ -15356,20 +15359,20 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'AUTO glide and RETRIG',
         module: 'glide',
-        why: 'AUTO glide adds a quick slide only between overlapping notes, so the riff chooses which octave jumps spring up.',
+        why: 'AUTO glide adds a quick slide only between overlapping notes, so you choose which jumps spring up.',
         set: {
           'glide.rate': 1.8,
           'glide.mode': 'auto',
           'mode.retrig': true,
         },
         notes: {
-          'glide.rate': 'a slide of about 100 ms, the length of the slide on the octave jumps.',
+          'glide.rate': 'a slide of about 100 ms, quick enough to sound like a spring.',
           'glide.mode':
-            'slides only when a new note starts before the last is let go. In the riff the note before each jump up an octave is held just long enough to overlap.',
+            'slides only when a new note starts before the last is let go. The opening pattern lets go of every note first.',
           'mode.retrig': 'keeps the “bup” on every note, slid or not.',
         },
         listen:
-          'the octave jumps spring up with a quick slide, while the other notes land cleanly, the way Kraftwerk’s basslines cycle.',
+          'hold a key and press the one an octave above: it springs up with a quick slide. Let go first and it lands cleanly, as in the opening pattern.',
       },
     ],
     context: {
@@ -15384,7 +15387,7 @@ export const SOUNDS: SoundSpec[] = [
         'In this sound: the length of the bounce. Shorter is tighter; longer turns it into a "wow".',
       'fenv.sustain': 'In this sound: at 0, so the filter closes again on long notes.',
       'glide.mode': 'In this sound: AUTO, so only overlapping notes slide.',
-      'glide.rate': 'In this sound: the length of the slide on the octave jumps.',
+      'glide.rate': 'In this sound: the length of the slide where two notes are joined.',
     },
     tweaks: [
       {
@@ -15827,7 +15830,7 @@ export const SOUNDS: SoundSpec[] = [
           'mode.retrig': 'a bent note stays inside the same swell instead of fading in again.',
         },
         listen:
-          'in the riff the first note is held into the second, so it bends up a whole tone. The same happens later going up to the A, and down at the end.',
+          'in the pattern the E is held into the F sharp, so it bends up a whole tone. Later the A bends down to the G, and the G down to the E.',
       },
       {
         title: 'Vibrato on the mod wheel',
@@ -15885,11 +15888,11 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'p1-fade-to-grey-bass',
     name: 'Cold Synth-Pop Bass',
-    ref: 'A cool, gliding octave bass for the new romantic dance floor of Visage’s "Fade to Grey"',
+    ref: 'A cool, steady octave bass for the new romantic dance floor of Visage’s "Fade to Grey"',
     artist: 'Visage',
     tags: ['bass', 'new romantic', '80s'],
     level: 1,
-    blurb: 'A cool, gliding octave bass for the new romantic dance floor.',
+    blurb: 'A cool, steady octave bass for the new romantic dance floor.',
     how: 'Two saws an octave apart through a half-closed filter with a quick envelope lift, played in steady octave jumps.',
     bpm: 116,
     riff: [
@@ -16058,13 +16061,13 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'p1-flat-beat-bass',
     name: 'Wobbly Rubber Bass',
-    ref: 'Mr. Oizo’s "Flat Beat" bass: fat, rubbery and wobbling in both pitch and tone',
+    ref: 'Mr. Oizo’s "Flat Beat" bass: fat, rubbery and never still, the tone opening and shutting',
     artist: 'Mr. Oizo',
     tags: ['bass', 'french house', '90s', 'wobble'],
     level: 2,
     blurb:
-      'A fat, rubbery bass that wobbles in pitch and tone, the bendy hook of late-90s French house.',
-    how: 'Two detuned saws through a low, resonant filter, and the LFO routed DIRECT to the filter, so the cutoff wobbles under every held note.',
+      'A fat, rubbery bass whose tone opens and shuts under each note, the hook of late-90s French house.',
+    how: 'Two detuned saws through a low, resonant filter, and the LFO routed DIRECT to the filter, so the cutoff wobbles under every held note. The pitch stays still: all the bend is in the filter.',
     bpm: 102,
     riff: [
       [0, 31, 1.9],
@@ -16149,7 +16152,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['bass', 'electro', '80s', 'miami'],
     level: 1,
     blurb: 'A deep, booming, electro bass with a punchy start, made to move car speakers.',
-    how: "A triangle for the boom and a little sawtooth for the click, a low filter and a slight pitch drop at the start of each note from the filter envelope routed to Oscillator A's pitch.",
+    how: 'A triangle for the boom and a quiet square wave an octave above it for the edge, both through a low filter. The filter envelope is routed to the pitch of both oscillators, so each note starts about three semitones sharp and drops into place: that is the punch.',
     bpm: 128,
     riff: [
       [0, 28, 0.525],
@@ -16711,12 +16714,12 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'p1-vienna-solo',
     name: 'Soaring Synth Solo',
-    ref: 'The soaring, melancholy synth solo from Ultravox’s "Vienna", vibrato arriving late on each note',
+    ref: 'The soaring, melancholy synth solo from Ultravox’s "Vienna", with a light vibrato all the way through',
     artist: 'Ultravox',
     tags: ['lead', 'new romantic', '80s', 'solo'],
     level: 2,
-    blurb: 'A soaring, singing, slightly melancholy solo lead with a delayed vibrato feel.',
-    how: 'Two saws, a medium-bright filter, a little glide, and the LFO lightly on both pitches for vibrato.',
+    blurb: 'A soaring, singing, slightly melancholy solo lead with a light, steady vibrato.',
+    how: 'Two saws, a medium-bright filter, a little glide, and the LFO lightly on both pitches for vibrato. The LFO is on the DIRECT bus, so the vibrato is there from the start of every note.',
     bpm: 66,
     riff: [
       [0, 72, 1.05],
@@ -16982,7 +16985,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['lead', 'synth-pop', '2010s', 'hook'],
     level: 2,
     blurb: 'A bright, wailing, slightly distorted lead that sounds half like a voice.',
-    how: "A saw and pulse with resonance, the filter envelope routed lightly to Oscillator A's pitch for a little upward scoop on each note, and a quick vibrato.",
+    how: "A saw and pulse with resonance, and the filter envelope routed lightly to Oscillator A's pitch. Each note starts a little under a semitone sharp and falls into tune in about a tenth of a second, which is the cry in it.",
     bpm: 105,
     riff: [
       [0, 73, 0.637],
@@ -17025,7 +17028,7 @@ export const SOUNDS: SoundSpec[] = [
         },
       },
       {
-        title: 'Scoop',
+        title: 'The cry',
         module: 'mod',
         why: '',
         set: {
@@ -17034,13 +17037,13 @@ export const SOUNDS: SoundSpec[] = [
           'mod.toAFreq': 'direct',
         },
         notes: {
-          'mod.toAFreq': 'a tiny pitch scoop at the start of each note, like a voice.',
+          'mod.toAFreq': 'each note starts a little sharp and falls into tune, like a voice.',
         },
         listen: 'a wailing, vocal hook.',
       },
     ],
     context: {
-      'mod.envAmt': 'In this sound: the vocal scoop.',
+      'mod.envAmt': 'In this sound: how far each note falls into tune.',
     },
     tweaks: [
       {
@@ -17560,7 +17563,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 1,
     blurb:
       'A bright, punchy, retro synth hook with a little glide, an 80s homage on a modern record.',
-    how: 'Two saws a few cents apart, a medium-bright filter with some resonance, a short glide and some vibrato.',
+    how: 'Two saws a few cents apart, a medium-bright filter with some resonance, and a short glide into every note. Nothing wobbles it: there is no vibrato.',
     bpm: 171,
     riff: [
       [0, 77, 0.375],
@@ -18548,7 +18551,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 3,
     blurb:
       'A woody, ringing, kalimba-like pluck made by Oscillator B frequency-modulating Oscillator A.',
-    how: "Oscillator B, a fifth and an octave up, modulates Oscillator A's pitch at audio rate: Poly-Mod. That adds a wooden, metallic ring to a plain triangle-like tone, and a short pluck finishes the thumb piano.",
+    how: "Oscillator B, a fifth and an octave up, modulates Oscillator A's pitch at audio rate: Poly-Mod. That adds a wooden, metallic ring to a square wave with its top filtered off, and a short pluck finishes the thumb piano.",
     bpm: 92,
     riff: [
       [0, 73, 0.25],
@@ -18802,7 +18805,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['keys', 'minneapolis', '80s'],
     level: 2,
     blurb: 'A clean, slightly glassy keyboard line over a song with no bass at all.',
-    how: "A pulse with a saw, a fairly open filter, and a little Poly-Mod from Oscillator B on A's pulse width for movement.",
+    how: "One pulse wave through a fairly open filter, and nothing else in the mixer. Oscillator B is never heard: LO FREQ slows it to about two cycles a second, and the modulation section sends it to Oscillator A's pulse width, so the tone keeps thinning and filling out.",
     bpm: 126,
     riff: [
       [0, 69, 0.85],
@@ -18817,9 +18820,9 @@ export const SOUNDS: SoundSpec[] = [
     ],
     steps: [
       {
-        title: 'Glassy',
+        title: 'One pulse, and B slowed down',
         module: 'osc',
-        why: '',
+        why: 'Oscillator A plays a pulse a little narrower than a square. Oscillator B is slowed to a second LFO and left at 0 in the mixer.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -18855,7 +18858,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Moving width',
         module: 'mod',
-        why: '',
+        why: 'Oscillator B goes to the width of the pulse on the DIRECT bus, so it is always moving. The real LFO is still free.',
         set: {
           'mod.oscBAmt': 6,
           'mod.oscBRoute': 'direct',
@@ -18958,13 +18961,13 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'p1-geiger-clicks',
     name: 'Geiger Counter Clicks',
-    ref: 'Irregular, crackling clicks of noise, each a little different, like a Geiger counter',
+    ref: 'A steady run of dry clicks of noise, each a different colour, like a Geiger counter near something warm',
     artist: 'Electronic sound effects',
-    tags: ['fx', 'electronic', '70s', 'clicks', 'random'],
+    tags: ['fx', 'electronic', '70s', 'clicks'],
     level: 2,
     blurb:
-      'Irregular, crackling clicks like a Geiger counter, from noise and the repeating envelope.',
-    how: 'Noise through an open filter, with REPEAT firing a tiny envelope from the LFO for a steady stream of clicks. Oscillator B, at LO FREQ as a second LFO, shakes the cutoff, so each click sounds a little different.',
+      'A steady run of dry clicks, no two the same colour, from noise and the repeating envelope.',
+    how: 'Noise through an open filter, with REPEAT firing a tiny envelope from the LFO for a steady stream of clicks. Oscillator B, at LO FREQ as a second LFO, jumps the cutoff between two places at a speed of its own, so the clicks come evenly but not alike. A real counter is uneven in time too: the first thing to try below does that with a cable.',
     bpm: 100,
     riff: [[0, 72, 7.98]],
     steps: [
@@ -18996,7 +18999,7 @@ export const SOUNDS: SoundSpec[] = [
         },
       },
       {
-        title: 'Uneven',
+        title: 'A different colour each time',
         module: 'mod',
         why: '',
         set: {
@@ -19016,13 +19019,18 @@ export const SOUNDS: SoundSpec[] = [
           'oscB.octave': 'Oscillator B as a second LFO, off the keys.',
           'mod.toFilter': 'it shakes the cutoff, so each click has a different colour.',
         },
-        listen: 'a crackling, ticking stream.',
+        listen: 'an even stream of ticks, some bright and some dull.',
       },
     ],
     context: {
       'mode.repeat': 'In this sound: the LFO re-fires the click.',
     },
     tweaks: [
+      {
+        id: 'mix.oscB',
+        try: 'Patch MIXER to LFO CV, then raise to 8',
+        hear: 'Oscillator B now speeds the clock up and slows it down. The clicks bunch and scatter as a real counter’s do, with a low knock under them.',
+      },
       {
         id: 'lfo.rate',
         try: 'Raise to 9',
@@ -19043,7 +19051,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['fx', 'electro', '90s', 'underwater'],
     level: 2,
     blurb: 'Bubbling, gurgling resonant pops, the underwater world of Detroit electro.',
-    how: "A resonant filter on a square, with REPEAT firing short envelopes and the LFO's saw also routed to the filter, so each bubble rises.",
+    how: "A resonant filter on a square, with REPEAT firing short envelopes: the filter snaps open and falls shut about five times a second, and each fall is a bubble. The LFO's saw is routed to the filter as well. It climbs through every cycle, so it holds the end of each bubble up a little.",
     bpm: 120,
     riff: [[0, 60, 7.98]],
     steps: [
@@ -19090,9 +19098,9 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'lfo.rate': 'the LFO re-fires both envelopes.',
-          'mod.toFilter': 'and its saw lifts the cutoff in each cycle.',
+          'mod.toFilter': 'and its saw climbs through each cycle, against the falling envelope.',
         },
-        listen: 'gurgling, rising bubbles.',
+        listen: 'a gurgling run of round, wet pops.',
       },
     ],
     context: {
@@ -19408,7 +19416,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['perc', 'miami bass', '80s', '808'],
     level: 1,
     blurb: 'A huge, long, sub-shaking boom, the low end Miami bass was built on.',
-    how: "A triangle very low with the filter envelope routed to both oscillators' pitch for the kick at the start, and a long decay.",
+    how: "Oscillator B's triangle on its own, two octaves down. The filter envelope is routed to its pitch, so each hit starts about four semitones sharp and drops at once, which is the kick at the front. The long decay is the boom.",
     bpm: 128,
     riff: [
       [0, 24, 1.05],
@@ -20201,4 +20209,116 @@ export const SOUNDS: SoundSpec[] = [
       },
     ],
   },
+  {
+    id: 'p1-rattling-lute',
+    name: 'Rattling Lute',
+    ref: 'A plucked string with a loose rattle on it, the kind some lutes and harps are built to have',
+    artist: 'Desert blues',
+    tags: ['pluck', 'buzz', 'string'],
+    level: 3,
+    blurb: 'A dry plucked string with a buzz that fades before the note does.',
+    how: 'Many lutes and harps carry a scrap of metal or a flat bridge that makes the string rattle. Here Oscillator B is the rattle. It is kept out of the mixer and sent to the filter, which it opens and shuts once for each of its own cycles, so it roughens the note without adding one. B is tuned an octave above A and very slightly sharp, so the rattle slowly changes as the note rings.',
+    bpm: 98,
+    riff: [
+      [0, 57, 0.45],
+      [0.5, 60, 0.45],
+      [1, 62, 0.7],
+      [1.75, 60, 0.2],
+      [2, 64, 0.95],
+      [3, 62, 0.45],
+      [3.5, 60, 0.45],
+      [4, 57, 0.45],
+      [4.5, 55, 0.45],
+      [5, 57, 0.7],
+      [5.75, 60, 0.2],
+      [6, 57, 1.9],
+    ],
+    steps: [
+      {
+        title: 'A thin string',
+        module: 'osc',
+        why: 'Oscillator A alone, on a narrow pulse, which has the nasal tone of a string plucked near its end.',
+        set: {
+          'oscA.saw': false,
+          'oscA.pulse': true,
+          'oscA.pw': 2.5,
+          'oscA.octave': '2',
+          'oscA.freq': 0,
+          'oscA.sync': false,
+          'mix.oscA': 9,
+          'mix.oscB': 0,
+          'mix.noise': 0,
+        },
+        listen: 'a thin, reedy held tone.',
+      },
+      {
+        title: 'Pluck it',
+        module: 'filter',
+        why: 'Both envelopes strike at once and have no sustain. The filter falls faster than the volume, as the brightness of a string goes first.',
+        set: {
+          'filter.cutoff': 3.4,
+          'filter.res': 2.5,
+          'filter.env': 4.5,
+          'filter.kbd': 7,
+          'fenv.attack': 0,
+          'fenv.decay': 5.8,
+          'fenv.sustain': 0,
+          'fenv.release': 5.8,
+          'aenv.attack': 0,
+          'aenv.decay': 7,
+          'aenv.sustain': 0,
+          'aenv.release': 6.2,
+        },
+        listen: 'a clean plucked string that goes dull as it fades.',
+      },
+      {
+        title: 'Tune the rattle',
+        module: 'osc',
+        why: 'Oscillator B is a sawtooth an octave above A, following the keys, and stays at 0 in the mixer.',
+        set: {
+          'oscB.saw': true,
+          'oscB.tri': false,
+          'oscB.pulse': false,
+          'oscB.octave': '3',
+          'oscB.freq': 0.04,
+          'oscB.kbd': true,
+          'oscB.lo': 'normal',
+        },
+        notes: {
+          'oscB.freq': 'a few hundredths of a semitone sharp, so the rattle never sits still.',
+        },
+        listen: 'no change yet: nothing is listening to B.',
+      },
+      {
+        title: 'Loosen the bridge',
+        module: 'mod',
+        why: 'B goes to the filter on the DIRECT bus, hundreds of times a second. That is too fast to hear as a wobble and arrives as a buzz.',
+        set: { 'mod.oscBAmt': 6.5, 'mod.oscBRoute': 'direct', 'mod.toFilter': 'direct' },
+        listen: 'a rattle on the front of every note, gone before the string stops.',
+      },
+    ],
+    context: {
+      'mod.oscBAmt': 'In this sound: how loose the rattle is.',
+      'oscB.freq': 'In this sound: how fast the rattle drifts against the string.',
+      'mix.oscB': 'In this sound: at 0. You hear what B does and not B.',
+    },
+    tweaks: [
+      {
+        id: 'mod.oscBAmt',
+        try: 'Move between 0 and 9',
+        hear: 'From a clean string to one that buzzes like a comb and paper.',
+      },
+      {
+        id: 'oscB.freq',
+        try: 'Raise to 2',
+        hear: 'The rattle no longer agrees with the string, and it turns to metal.',
+      },
+      {
+        id: 'aenv.decay',
+        try: 'Lower to 5.5',
+        hear: 'A damped string: all rattle and no ring.',
+      },
+    ],
+  },
+  ...ARPEGGIOS,
 ];

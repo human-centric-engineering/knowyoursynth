@@ -41,7 +41,7 @@ const EXPORTED: {
 }[] = [
   { id: 'model-d', sounds: 240, timeline: 9, relatives: 5, unusual: 38, limits: 2 },
   { id: 'neutron', sounds: 200, timeline: 11, relatives: 5, unusual: 42, limits: 2 },
-  { id: 'pro-1', sounds: 150, timeline: 7, relatives: 5, unusual: 33, limits: 4 },
+  { id: 'pro-1', sounds: 156, timeline: 7, relatives: 5, unusual: 33, limits: 4 },
   { id: 'k2', sounds: 150, timeline: 8, relatives: 5, unusual: 30, limits: 5 },
   { id: 'b2600', sounds: 150, timeline: 7, relatives: 5, unusual: 45, limits: 4 },
   { id: 'deepmind-12d', sounds: 150, timeline: 8, relatives: 3, unusual: 13, limits: 9 },
@@ -104,7 +104,7 @@ const EXPORTED: {
   { id: 'sub-phatty', sounds: 15, timeline: 5, relatives: 3, unusual: 15, limits: 4 },
   { id: 'behringer-wave', sounds: 14, timeline: 5, relatives: 3, unusual: 15, limits: 4 },
   { id: 'matriarch', sounds: 15, timeline: 5, relatives: 3, unusual: 16, limits: 5 },
-  { id: 'sh-101', sounds: 15, timeline: 6, relatives: 3, unusual: 10, limits: 3 },
+  { id: 'sh-101', sounds: 150, timeline: 6, relatives: 3, unusual: 10, limits: 3 },
   { id: 'ms-1', sounds: 8, timeline: 4, relatives: 3, unusual: 11, limits: 3 },
   { id: 'transcendent-2000', sounds: 14, timeline: 6, relatives: 3, unusual: 15, limits: 4 },
   { id: 'east-beast', sounds: 9, timeline: 4, relatives: 3, unusual: 13, limits: 4 },

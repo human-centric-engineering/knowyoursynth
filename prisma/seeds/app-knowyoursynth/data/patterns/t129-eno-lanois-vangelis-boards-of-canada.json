@@ -18943,7 +18943,7 @@
                 "notes": [
                   {
                     "note": 64,
-                    "gate": 4.0
+                    "gate": 4.05
                   }
                 ],
                 "slide": true
@@ -18986,7 +18986,7 @@
                 "notes": [
                   {
                     "note": 69,
-                    "gate": 6.0
+                    "gate": 6.05
                   }
                 ],
                 "slide": true
@@ -19016,7 +19016,7 @@
                 "notes": [
                   {
                     "note": 67,
-                    "gate": 2.0
+                    "gate": 2.05
                   }
                 ],
                 "slide": true
