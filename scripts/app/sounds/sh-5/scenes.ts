@@ -19,7 +19,7 @@ export const SCENES: SoundSpec[] = [
     how: 'The robot voice of old television was an actor put through a ring modulator with a low tone, about 30 Hz. LFO-2’s square stands in for the tone here, at its fastest, 20. VCO-1 is the actor. The ring product goes into two filters at once: the band-pass holds the mouth’s upper resonance still, and the VCF, on BPF, is moved by the sample and hold a few times a second, which makes the syllables.',
     bpm: 96,
     riff: beatRiff(
-      'A2*0.5 A2*0.25 A2*0.25 A2*0.5 C3*0.5 A2*0.75 -*0.25 A2*0.5 G2*0.5 A2*0.25 A2*0.25 A2*0.5 C3*0.5 A2*0.5 F2*1 -*1'
+      'A2*0.5 A2*0.25 A2*0.25 A2*0.5 C3*0.5 A2*0.75 -*0.25 A2*0.5 G2*0.5 A2*0.25 A2*0.25 A2*0.5 C3*0.5 A2*0.5 F2*2'
     ),
     steps: [
       step(
@@ -101,7 +101,7 @@ export const SCENES: SoundSpec[] = [
     blurb: 'He has not come to discuss it.',
     how: 'The helmet is a box, and a box has one strong resonance, so the band-pass filter does that. The voice in it is VCO-1, low, with a quieter copy of itself put through the ring modulator with a sine at about eleven times a second. Heard together they flutter like a loose tin plate. PORTAMENTO joins his words up, as he does not hurry.',
     bpm: 70,
-    riff: beatRiff('D2*1.5 F2*0.5 D2*1.5 -*0.5 C2*1 D2*0.5 A1*1.5 -*1'),
+    riff: beatRiff('D2*1.5 F2*0.5 D2*1.5 -*0.5 C2*1 D2*0.5 A1*2.5'),
     steps: [
       step(
         'osc',
@@ -270,7 +270,7 @@ export const SCENES: SoundSpec[] = [
     how: 'A goose’s call breaks: it starts on one note and jumps up to another halfway. The fixed envelope is too slow for that and LFO-1 is exactly right. Turned over by REVERSE, one slow ramp climbs through each call and lifts VCO-1 by four or five semitones. SYNC on STRONG makes VCO-2 crack as VCO-1 moves under it, and the band-pass gives the birds a beak.',
     bpm: 100,
     riff: beatRiff(
-      'G4*0.5 -*0.25 A4*0.5 -*0.25 E4*0.5 G4*0.5 -*0.75 B4*0.25 -*0.25 A4*0.5 -*0.25 E4*0.5 -*0.5 G4*0.5 E4*0.5 A4*0.5 -*1.5'
+      'G4*0.5 -*0.25 A4*0.5 -*0.25 E4*0.5 G4*0.5 -*0.75 B4*0.25 -*0.25 A4*0.5 -*0.25 E4*0.5 -*0.5 G4*0.5 E4*0.5 -*0.5 A4*1'
     ),
     steps: [
       step(
@@ -335,7 +335,7 @@ export const SCENES: SoundSpec[] = [
     blurb: 'Count the seconds. It is fewer than last time.',
     how: 'Thunder is one crack heard from many distances at once, so it rolls. Pink noise through a low VCF makes the crack, on the AR with a long release. The roll is the sample and hold on the cutoff with a good deal of LAG TIME: the tone wanders up and down at random as it fades, and no two strikes grumble alike.',
     bpm: 60,
-    riff: beatRiff('C3*1 -*7 C3*1.5 -*4.5 C3*0.5 -*0.5'),
+    riff: beatRiff('C3*1 -*7 C3*1.5 -*4.5 C3*2'),
     steps: [
       step(
         'mixer',
@@ -676,7 +676,7 @@ export const SCENES: SoundSpec[] = [
     blurb: 'Stand still. It tickles.',
     how: 'The shimmer is quick random steps on VCO-1, ring-modulated against VCO-2, so each step is a small bell. HPF keeps it off the floor. The fixed envelope opens the VCF a little as it starts, and the ADSR, very slow up and very slow down, fades the traveller out of one place and into another. The faster the S/H, the finer the dust.',
     bpm: 60,
-    riff: beatRiff('G4*4 -*3 -*1 D5*4 -*4'),
+    riff: beatRiff('G4*4 -*4 D5*4'),
     steps: [
       step(
         'lfo',
@@ -830,7 +830,7 @@ export const SCENES: SoundSpec[] = [
     blurb: 'Ping. Now nobody breathe.',
     how: 'A sonar ping is very nearly a pure tone, and the purest one here is the VCF ringing by itself, with RESONANCE at the top and no oscillator at all. KYBD FOLLOW at 10 lets the keys tune it. The VCA’s ADSR strikes it and takes two and a half seconds to let go. The rest of the sound is empty, and that is where the fear is.',
     bpm: 60,
-    riff: beatRiff('A4*0.5 -*3.5 A4*0.5 -*3.5'),
+    riff: beatRiff('A4*0.5 -*3.5 A4*4'),
     steps: [
       step(
         'filter',
@@ -1171,7 +1171,7 @@ export const SCENES: SoundSpec[] = [
     blurb: 'Four bars, and then the room you wanted to be in.',
     how: 'A plain noise sweep is one filter opening. This has a second one to measure it by. The band-pass filter holds a whistle of noise still at 1 kHz, and the VCF, also on BPF, climbs past it on an ADSR that takes seven seconds. When the two meet, the sound swells for a moment as if a door had passed you. Hold the key down for all of it.',
     bpm: 124,
-    riff: beatRiff('C4*15 -*1'),
+    riff: beatRiff('C4*16'),
     steps: [
       step(
         'mixer',
@@ -1324,7 +1324,7 @@ export const SCENES: SoundSpec[] = [
     blurb: 'Do not take the lid off.',
     how: 'The buzz is a narrow pulse. The temper is the sample and hold on its pitch, with LAG TIME, so that it swerves from place to place instead of jumping. The same values move the VCF, so the higher it goes the brighter it gets, as if it had come to your side of the glass. The jar is the band-pass filter, which stays where it is and rings a little at every bump.',
     bpm: 100,
-    riff: beatRiff('G3*3 -*0.5 G3*2 -*0.5 A#3*1.5 -*0.5'),
+    riff: beatRiff('G3*3 -*0.5 G3*2 -*0.5 A#3*2'),
     steps: [
       step(
         'osc',
@@ -1393,7 +1393,7 @@ export const SCENES: SoundSpec[] = [
     blurb: 'Somebody has found the right cable.',
     how: 'LFO-1’s sawtooth falls slowly and starts again with each key, so at one fall in four seconds it is a very long pitch envelope. It takes both VCOs down together. The ADSR closes the VCF over the same time, so the motor gets duller as it gets lower, and the VCA fades last. Let go before the four seconds are up, or the power comes back on.',
     bpm: 60,
-    riff: beatRiff('C4*3.5 -*0.5 G3*3.5 -*0.5'),
+    riff: beatRiff('C4*3.5 -*0.5 G3*4'),
     steps: [
       step(
         'osc',
@@ -1607,7 +1607,7 @@ export const SCENES: SoundSpec[] = [
     blurb: 'In. And out. The room does it for you.',
     how: 'LFO-2 at one cycle in five seconds fires the AR, and the AR has an attack of over a second and a release of nearly three. It opens the VCF, on a low chord of two notes and a little noise: a breath in, and a longer one out, like a sleeper’s. Your key and the ADSR hold the VCA. LFO-2 starts again with each key, so a new note is always a new breath.',
     bpm: 60,
-    riff: beatRiff('A2*10 E2*10'),
+    riff: beatRiff('A2*8 E2*8'),
     steps: [
       step(
         'osc',

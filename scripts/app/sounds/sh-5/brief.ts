@@ -100,6 +100,10 @@ export const BRIEF: Brief = {
     brass: [0.03, 0.08],
     strings: [0.03, 0.07],
   },
+  // The researched patterns come in batches whose rosters go by the records their sounds are credited to, and no SH-5
+  // patch credits one, so nearly every library pattern here is a song written for its sound. At 60% of them the library
+  // would be short of its 75% with a library pattern.
+  targets: { twoPart: [0.6, 0.85] },
   ownEffects: [],
   rides: [
     'vcf.cutoff',

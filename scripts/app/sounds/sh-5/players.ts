@@ -19,7 +19,7 @@ export const PLAYERS: SoundSpec[] = [
     blurb: 'The player arrives a moment before the note does.',
     how: 'A brass player finds the note with the lips, and you can hear the finding. VCO-2 starts two thirds of a semitone low and the ADSR lifts it to pitch as the VCF opens, so tone and tuning arrive together. VCO-1 is in tune from the start and keeps you from hearing it as a mistake.',
     bpm: 92,
-    riff: beatRiff('G4*1 C5*1.5 B4*0.5 A4*1 G4*2 E4*1 F4*1 A4*1 G4*0.5 F4*0.5 D4*1 G4*3 -*2'),
+    riff: beatRiff('G4*1 C5*1.5 B4*0.5 A4*1 G4*2 E4*1 F4*1 A4*1 G4*0.5 F4*0.5 D4*1 G4*5'),
     steps: [
       step(
         'osc',
@@ -803,7 +803,7 @@ export const PLAYERS: SoundSpec[] = [
     how: 'Breath over a pipe is noise, and a pipe tunes it. So the noise goes through the VCF on BPF with full KYBD FOLLOW, which moves the breath to whatever note you play. The ADSR kicks the VCF up at the start, for the chiff. The note itself is VCO-2’s triangle, straight to the VCA, clean. Two routes, and you can mix the breath against the note as you like.',
     bpm: 88,
     riff: beatRiff(
-      'E4*0.5 G4*0.5 A4*1.5 B4*0.5 D5*0.5 B4*0.5 A4*1.5 G4*0.5 E4*0.5 G4*0.5 E4*0.5 D4*0.5 E4*3.5'
+      'E4*0.5 G4*0.5 A4*1.5 B4*0.5 D5*0.5 B4*0.5 A4*1.5 G4*0.5 E4*0.5 G4*0.5 E4*0.5 D4*0.5 E4*4'
     ),
     steps: [
       step(
@@ -941,7 +941,7 @@ export const PLAYERS: SoundSpec[] = [
     how: 'A bassoon has a strong resonance near 500 Hz, whatever note it plays, and that nasal “aw” is most of its character. The band-pass filter holds it there. VCO-1’s narrow pulse is the double reed. The notes are short, with air between them, and the ADSR falls quickly enough to make each one a small hop.',
     bpm: 116,
     riff: beatRiff(
-      'C3*0.5 -*0.5 G2*0.5 -*0.5 C3*0.5 D3*0.5 D#3*0.5 -*0.5 F3*0.5 D3*0.5 B2*0.5 G2*0.5 C3*1 -*1'
+      'C3*0.5 -*0.5 G2*0.5 -*0.5 C3*0.5 D3*0.5 D#3*0.5 -*0.5 F3*0.5 D3*0.5 B2*0.5 G2*0.5 C3*0.5 -*0.5 C3*1'
     ),
     steps: [
       step(
@@ -1366,9 +1366,7 @@ export const PLAYERS: SoundSpec[] = [
     blurb: 'It is out of tune by exactly the right amount.',
     how: 'A musette accordion sounds two reeds for every key, one of them tuned sharp on purpose, and the beat between them is the tremble. VCO-2 is a fifth of a semitone up, which beats about four or five times a second in the middle of the keyboard, and faster as you go up, as the real one does. No LFO is involved. The band-pass is the wooden case.',
     bpm: 138,
-    riff: beatRiff(
-      'E4*1 A4*1 C5*1 B4*1.5 A4*0.5 G#4*1 A4*2 E4*1 C4*3 D4*1 F4*1 A4*1 G#4*1.5 F4*0.5 E4*1 A4*5 -*1'
-    ),
+    riff: beatRiff('E4*1 A4*1 C5*1 B4*1.5 A4*0.5 G#4*1 A4*2 E4*1 C4*3'),
     steps: [
       step(
         'osc',

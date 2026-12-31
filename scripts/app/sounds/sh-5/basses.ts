@@ -202,7 +202,7 @@ export const BASSES: SoundSpec[] = [
     id: 'sh5-torn-paper',
     name: 'Torn Paper Bass',
     ref: 'A bass with a ripping edge on every note, from synced VCO-2 swept by the envelope over a steady low triangle',
-    artist: 'Electro',
+    artist: 'Old-school electro',
     tags: ['bass', 'sync', 'split'],
     level: 2,
     blurb: 'A rip at the front of every note, and a calm bass beneath it.',
@@ -422,7 +422,7 @@ export const BASSES: SoundSpec[] = [
     id: 'sh5-width-hits-first',
     name: 'Width Hits First',
     ref: 'A bass that starts thin and wiry and fattens into a square within the note',
-    artist: 'New wave',
+    artist: 'New romantic pop',
     tags: ['bass', 'pwm', '80s'],
     level: 1,
     blurb: 'All wire for a moment, then all wood. No filter moves.',
@@ -1240,7 +1240,7 @@ export const BASSES: SoundSpec[] = [
     how: 'Two narrow pulses an octave apart, locked by SYNC on STRONG so they strike as one. RESONANCE is well up and the ADSR snaps the VCF shut in a fifth of a second, which puts a “dow” on the front. The gaps in the line do as much work as the notes.',
     bpm: 102,
     riff: beatRiff(
-      'E2*0.25 -*0.25 E2*0.25 G2*0.25 -*0.25 A2*0.25 -*0.25 E2*0.25 D3*0.25 -*0.25 B2*0.25 A2*0.25 G2*0.25 -*0.25 E2*0.5 -*0.5 E2*0.25 E2*0.25 -*0.25 A#2*0.25 A2*0.25 G2*0.25 E2*0.25 -*0.25 D2*0.5 B1*0.25 D2*0.5'
+      'E2*0.25 -*0.25 E2*0.25 G2*0.25 -*0.25 A2*0.25 -*0.25 E2*0.25 D3*0.25 -*0.25 B2*0.25 A2*0.25 G2*0.25 -*0.25 E2*0.5 -*0.5 E2*0.25 E2*0.25 -*0.25 A#2*0.25 A2*0.25 G2*0.25 E2*0.25 -*0.25 D2*0.5 B1*0.25 D2*0.75'
     ),
     steps: [
       step(

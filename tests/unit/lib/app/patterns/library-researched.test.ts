@@ -533,6 +533,7 @@ describe('the research batches', () => {
     't-519',
     't-520',
     't-522',
+    't-523',
   ];
   /**
    * The composed batches whose songs need no lanes (`f-livelier-patterns` t-304): new songs for sounds already in the
@@ -553,6 +554,7 @@ describe('the research batches', () => {
     't-519',
     't-520',
     't-522',
+    't-523',
   ];
 
   it('has a roster for every researched batch, so none goes unchecked below', () => {

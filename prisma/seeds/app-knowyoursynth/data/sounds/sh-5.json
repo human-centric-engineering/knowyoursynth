@@ -1564,7 +1564,7 @@
       "id": "sh5-torn-paper",
       "name": "Torn Paper Bass",
       "ref": "A bass with a ripping edge on every note, from synced VCO-2 swept by the envelope over a steady low triangle",
-      "artist": "Electro",
+      "artist": "Old-school electro",
       "tags": ["bass", "sync", "split"],
       "level": 2,
       "blurb": "A rip at the front of every note, and a calm bass beneath it.",
@@ -1867,7 +1867,7 @@
       "id": "sh5-width-hits-first",
       "name": "Width Hits First",
       "ref": "A bass that starts thin and wiry and fattens into a square within the note",
-      "artist": "New wave",
+      "artist": "New romantic pop",
       "tags": ["bass", "pwm", "80s"],
       "level": 1,
       "blurb": "All wire for a moment, then all wood. No filter moves.",
@@ -3030,7 +3030,7 @@
           [6, 40, 0.15, 0.8],
           [6.5, 38, 0.4, 0.8],
           [7, 35, 0.15, 0.8],
-          [7.25, 38, 0.4, 0.8]
+          [7.25, 38, 0.65, 0.8]
         ]
       },
       "steps": [
@@ -3675,7 +3675,7 @@
       "id": "sh5-tear-along-the-line",
       "name": "Tear along the Line",
       "ref": "A ripping sync lead: a synced sawtooth whose pitch the envelope drags down through its harmonics",
-      "artist": "New wave",
+      "artist": "Power pop",
       "tags": ["lead", "sync", "80s"],
       "level": 2,
       "blurb": "It sounds like tearing metal, and it never leaves the tune.",
@@ -5439,7 +5439,7 @@
       "id": "sh5-sparks-off-the-wheel",
       "name": "Sparks off the Wheel",
       "ref": "A held lead showered with fast random filter jumps",
-      "artist": "Acid house",
+      "artist": "Acid techno",
       "tags": ["lead", "sample-hold", "acid"],
       "level": 1,
       "blurb": "Hold a note against the grinder.",
@@ -8601,7 +8601,7 @@
         "steps": [
           [0, 48, 0.4, 0.8],
           [4, 48, 0.4, 0.8],
-          [7, 43, 0.4, 0.8]
+          [7, 43, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -9649,7 +9649,7 @@
           [4.5, 45, 0.4, 0.8],
           [5, 48, 0.4, 0.8],
           [5.5, 45, 0.4, 0.8],
-          [6, 41, 0.9, 0.8]
+          [6, 41, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -9746,7 +9746,7 @@
           [2, 38, 1.4, 0.8],
           [4, 36, 0.9, 0.8],
           [5, 38, 0.4, 0.8],
-          [5.5, 33, 1.4, 0.8]
+          [5.5, 33, 2.4, 0.8]
         ]
       },
       "steps": [
@@ -9961,7 +9961,7 @@
           [4.5, 64, 0.4, 0.8],
           [5.5, 67, 0.4, 0.8],
           [6, 64, 0.4, 0.8],
-          [6.5, 69, 0.4, 0.8]
+          [7, 69, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -10055,7 +10055,7 @@
         "steps": [
           [0, 48, 0.9, 0.8],
           [8, 48, 1.4, 0.8],
-          [14, 48, 0.4, 0.8]
+          [14, 48, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -10688,7 +10688,7 @@
         "loop": true,
         "steps": [
           [0, 69, 0.4, 0.8],
-          [4, 69, 0.4, 0.8]
+          [4, 69, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -11147,7 +11147,7 @@
       "phrase": {
         "bpm": 124,
         "loop": true,
-        "steps": [[0, 60, 14.9, 0.8]]
+        "steps": [[0, 60, 15.9, 0.8]]
       },
       "steps": [
         {
@@ -11355,7 +11355,7 @@
         "steps": [
           [0, 55, 2.9, 0.8],
           [3.5, 55, 1.9, 0.8],
-          [6, 58, 1.4, 0.8]
+          [6, 58, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -11437,7 +11437,7 @@
         "loop": true,
         "steps": [
           [0, 60, 3.4, 0.8],
-          [4, 55, 3.4, 0.8]
+          [4, 55, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -11709,8 +11709,8 @@
         "bpm": 60,
         "loop": true,
         "steps": [
-          [0, 45, 9.9, 0.8],
-          [10, 40, 9.9, 0.8]
+          [0, 45, 7.9, 0.8],
+          [8, 40, 7.9, 0.8]
         ]
       },
       "steps": [
@@ -11920,7 +11920,7 @@
           [9, 67, 0.4, 0.8],
           [9.5, 65, 0.4, 0.8],
           [10, 62, 0.9, 0.8],
-          [11, 67, 2.9, 0.8]
+          [11, 67, 4.9, 0.8]
         ]
       },
       "steps": [
@@ -13087,7 +13087,7 @@
           [6.5, 67, 0.4, 0.8],
           [7, 64, 0.4, 0.8],
           [7.5, 62, 0.4, 0.8],
-          [8, 64, 3.4, 0.8]
+          [8, 64, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -13293,7 +13293,8 @@
           [4.5, 50, 0.4, 0.8],
           [5, 47, 0.4, 0.8],
           [5.5, 43, 0.4, 0.8],
-          [6, 48, 0.9, 0.8]
+          [6, 48, 0.4, 0.8],
+          [7, 48, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -13900,14 +13901,7 @@
           [5, 68, 0.9, 0.8],
           [6, 69, 1.9, 0.8],
           [8, 64, 0.9, 0.8],
-          [9, 60, 2.9, 0.8],
-          [12, 62, 0.9, 0.8],
-          [13, 65, 0.9, 0.8],
-          [14, 69, 0.9, 0.8],
-          [15, 68, 1.4, 0.8],
-          [16.5, 65, 0.4, 0.8],
-          [17, 64, 0.9, 0.8],
-          [18, 69, 4.9, 0.8]
+          [9, 60, 2.9, 0.8]
         ]
       },
       "steps": [

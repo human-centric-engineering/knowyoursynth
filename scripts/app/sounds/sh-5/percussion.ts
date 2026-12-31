@@ -419,7 +419,7 @@ export const PERCUSSION: SoundSpec[] = [
     blurb: 'The loudest part of a gong is not the part where you hit it.',
     how: 'Strike a gong and the low note speaks first, and the shimmer comes up behind it a moment later. The ring modulator supplies the bronze. The VCF is on the fixed envelope, which takes a third of a second to open and so holds the shimmer back. The ADSR on the VCA is struck at once and dies over several seconds. LFO-2’s sine sways the loudness, as a heavy disc does when it swings.',
     bpm: 60,
-    riff: beatRiff('C3*0.5 -*3.5 C3*0.5 -*2.5 G2*0.5 -*0.5'),
+    riff: beatRiff('C3*0.5 -*3.5 C3*0.5 -*2.5 G2*1'),
     steps: [
       step(
         'osc',
