@@ -76,7 +76,7 @@ export const LEADS: SoundSpec[] = [
   },
   {
     id: 'sh5-sync-by-hand',
-    name: 'Sync by Hand',
+    name: 'Tuning Knob, Locked',
     ref: 'A synced lead whose tone is swept by a hand on VCO-2’s PITCH knob, with no envelope to help',
     artist: 'Hard rock',
     tags: ['lead', 'sync', 'hands-on'],
