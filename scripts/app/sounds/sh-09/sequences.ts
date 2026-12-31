@@ -586,7 +586,7 @@ export const SEQUENCES: SoundSpec[] = [
   },
   {
     id: 'sh09-rain-on-tin',
-    name: 'Rain on a Tin Roof',
+    name: 'Drops on the Roof',
     ref: 'High, tiny plucks at uneven brightness, like drops on metal',
     artist: 'Ambient',
     tags: ['seq', 'sample-hold', 'ambient'],

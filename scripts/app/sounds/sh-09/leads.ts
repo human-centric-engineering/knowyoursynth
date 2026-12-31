@@ -931,7 +931,7 @@ export const LEADS: SoundSpec[] = [
   },
   {
     id: 'sh09-tremolo-picking',
-    name: 'Tremolo Picking',
+    name: 'Twelve Plucks a Second',
     ref: 'A mandolin player’s fast, even picking that keeps a short-lived note alive',
     artist: 'Neapolitan song',
     tags: ['lead', 'rhythm', 'plucked', 'folk'],

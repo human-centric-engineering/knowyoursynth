@@ -1434,7 +1434,7 @@ export const BASSES: SoundSpec[] = [
   },
   {
     id: 'sh09-motorway-eighths',
-    name: 'Motorway Eighths',
+    name: 'Level Eighths',
     ref: 'Even eighth notes on one chord for as long as the road lasts, a motorik bass',
     artist: 'Krautrock',
     tags: ['bass', 'motorik', '70s'],
@@ -1749,7 +1749,7 @@ export const BASSES: SoundSpec[] = [
   },
   {
     id: 'sh09-tick-tock-bass',
-    name: 'Tick-Tock Bass',
+    name: 'Upright and Click',
     ref: 'A low bass doubled two octaves up by a short click, the muted studio trick of 1960s pop sessions',
     artist: '1960s pop',
     tags: ['bass', '60s', 'plucked'],

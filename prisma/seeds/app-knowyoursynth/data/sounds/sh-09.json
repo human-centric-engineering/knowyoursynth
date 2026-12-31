@@ -3149,7 +3149,7 @@
     },
     {
       "id": "sh09-motorway-eighths",
-      "name": "Motorway Eighths",
+      "name": "Level Eighths",
       "ref": "Even eighth notes on one chord for as long as the road lasts, a motorik bass",
       "artist": "Krautrock",
       "tags": ["bass", "motorik", "70s"],
@@ -3692,7 +3692,7 @@
     },
     {
       "id": "sh09-tick-tock-bass",
-      "name": "Tick-Tock Bass",
+      "name": "Upright and Click",
       "ref": "A low bass doubled two octaves up by a short click, the muted studio trick of 1960s pop sessions",
       "artist": "1960s pop",
       "tags": ["bass", "60s", "plucked"],
@@ -5367,7 +5367,7 @@
     },
     {
       "id": "sh09-tremolo-picking",
-      "name": "Tremolo Picking",
+      "name": "Twelve Plucks a Second",
       "ref": "A mandolin player’s fast, even picking that keeps a short-lived note alive",
       "artist": "Neapolitan song",
       "tags": ["lead", "rhythm", "plucked", "folk"],
@@ -7610,7 +7610,7 @@
     },
     {
       "id": "sh09-rain-on-tin",
-      "name": "Rain on a Tin Roof",
+      "name": "Drops on the Roof",
       "ref": "High, tiny plucks at uneven brightness, like drops on metal",
       "artist": "Ambient",
       "tags": ["seq", "sample-hold", "ambient"],
@@ -9720,7 +9720,7 @@
     },
     {
       "id": "sh09-saucer-lands",
-      "name": "Saucer Landing",
+      "name": "Saucer Coming Down",
       "ref": "A warbling hum that sinks out of the sky, settles, and hums on",
       "artist": "1950s science fiction",
       "tags": ["fx", "hold", "drone", "space", "50s"],
@@ -11004,7 +11004,7 @@
     },
     {
       "id": "sh09-toy-piano-tine",
-      "name": "Toy Piano",
+      "name": "Tin Rods",
       "ref": "Small metal rods struck by plastic hammers, a little out of temper",
       "artist": "Children’s music",
       "tags": ["keys", "toy", "bell"],

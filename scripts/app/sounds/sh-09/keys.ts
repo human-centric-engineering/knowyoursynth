@@ -58,7 +58,7 @@ export const KEYS: SoundSpec[] = [
   },
   {
     id: 'sh09-toy-piano-tine',
-    name: 'Toy Piano',
+    name: 'Tin Rods',
     ref: 'Small metal rods struck by plastic hammers, a little out of temper',
     artist: 'Children’s music',
     tags: ['keys', 'toy', 'bell'],

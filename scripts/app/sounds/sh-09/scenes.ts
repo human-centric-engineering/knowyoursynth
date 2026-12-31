@@ -138,7 +138,7 @@ export const SCENES: SoundSpec[] = [
   },
   {
     id: 'sh09-saucer-lands',
-    name: 'Saucer Landing',
+    name: 'Saucer Coming Down',
     ref: 'A warbling hum that sinks out of the sky, settles, and hums on',
     artist: '1950s science fiction',
     tags: ['fx', 'hold', 'drone', 'space', '50s'],
