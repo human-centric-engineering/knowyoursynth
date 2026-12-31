@@ -127,7 +127,18 @@
           "try": "Raise to 6",
           "hear": "The snap becomes a squelch."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.202,
+          "feedback": 0.26,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "pulse-bass",
@@ -356,7 +367,22 @@
           "try": "Bring up to 5",
           "hear": "The plain saw underneath adds body and steadies the pitch."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.717
+        },
+        "delay": {
+          "time": 0.291,
+          "feedback": 0.3,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "pwm-strings",
@@ -469,7 +495,17 @@
           "try": "Drop to 0",
           "hear": "With no fade-in it turns into a synth organ."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "wheel-growl",
@@ -479,7 +515,7 @@
       "tags": ["bass", "electro", "80s"],
       "level": 3,
       "blurb": "Solid resonant bass that snarls when you push the mod wheel.",
-      "how": "Oscillator B is wired to the filter cutoff through the WHEEL bus. Because B is running at audio rate, it shakes the filter fifty or more times a second. You do not hear that as wobble but as a rough, growling set of extra overtones. With the mod wheel down the patch is a clean bass; push the wheel and the growl comes in as far as you like.",
+      "how": "Oscillator B is wired to the filter cutoff through the WHEEL bus. Because B is running at audio rate, it shakes the filter fifty or more times a second. You do not hear that as wobble but as a rough, growling set of extra overtones. With the mod wheel down the patch is a clean bass; push the wheel and the growl comes in as far as you like. The mod wheel starts down and no pattern moves it, so you will not hear the growl until you push it.",
       "phrase": {
         "bpm": 108,
         "loop": true,
@@ -579,7 +615,17 @@
           "try": "Switch saw off and triangle on",
           "hear": "A smoother modulator gives a rounder, less fizzy growl."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.24,
+          "tone": 0.565
+        },
+        "reverb": {
+          "size": 0.045,
+          "mix": 0.09
+        }
+      }
     },
     {
       "id": "slowing-wobble",
@@ -678,7 +724,18 @@
           "try": "Switch triangle off and pulse on",
           "hear": "The filter jumps between two positions, like a stuttering gate."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.4,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.27
+        }
+      }
     },
     {
       "id": "repeat-pulse",
@@ -742,11 +799,11 @@
         {
           "title": "Switch REPEAT on",
           "module": "mode",
-          "why": "REPEAT makes the LFO (low-frequency oscillator, also the Pro-1’s clock) re-fire both envelopes for as long as a key is held. With the short envelopes from the last step, one held key becomes a stream of blips.\n- Repeat on: the LFO acts as a gate generator.\n- Drone off: the gate follows your key, so the stream stops when you let go.\n- FREQUENCY (lfo rate) 7.8 · 8.14 Hz: the tempo. About eight pulses a second is sixteenth notes at around 120 bpm. Turn it up for faster, down for slower.\n- Listen for: hold one key and hear a driving pulse line. Change the held note and the pulses follow. If you lengthen loudness DECAY past the gap between pulses, they run together.",
+          "why": "REPEAT makes the LFO (low-frequency oscillator, also the Pro-1’s clock) re-fire both envelopes for as long as a key is held. With the short envelopes from the last step, one held key becomes a stream of blips.\n- Repeat on: the LFO acts as a gate generator.\n- Drone off: the gate follows your key, so the stream stops when you let go.\n- FREQUENCY (lfo rate) 7.77 · 8.00 Hz: the tempo. Eight pulses a second is sixteenth notes at 120 bpm. Turn it up for faster, down for slower.\n- Listen for: hold one key and hear a driving pulse line. Change the held note and the pulses follow. If you lengthen loudness DECAY past the gap between pulses, they run together.",
           "set": {
             "mode.repeat": true,
             "mode.drone": false,
-            "lfo.rate": 7.8
+            "lfo.rate": 7.77
           }
         }
       ],
@@ -778,7 +835,18 @@
           "try": "Raise to 5",
           "hear": "The note now sounds all the time, with the pulses riding on top of it."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.32,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.15
+        }
+      }
     },
     {
       "id": "radiophonic-drone",
@@ -902,7 +970,18 @@
           "try": "Raise to 9",
           "hear": "The filter starts to whistle on its own and the drone gains a second, sliding pitch."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.42,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "square-pop-lead",
@@ -1033,7 +1112,22 @@
           "try": "Raise to 5.5",
           "hear": "The click at the front stretches into a slower \"wow\"."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.25
+        },
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.3,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "octave-seq-bass",
@@ -1159,7 +1253,13 @@
           "try": "Try 3.5, then 5.5",
           "hear": "Shorter gives a dry tick on each step; longer lets the steps run into each other."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "ebm-sync-bass",
@@ -1296,7 +1396,17 @@
           "try": "Sweep from 0 to 5",
           "hear": "The vowel-like tone of the synced oscillator shifts while the pitch stays where it is."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.24,
+          "tone": 0.669
+        },
+        "reverb": {
+          "size": 0.045,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "dark-eighths-bass",
@@ -1552,7 +1662,18 @@
           "try": "Raise to 7 and lower CUTOFF to 6",
           "hear": "The filter rings briefly as the falling pitch passes through it, which adds a \"chirp\"."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.276,
+          "feedback": 0.42,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "acid-slide-line",
@@ -1675,7 +1796,22 @@
           "try": "Switch saw off and pulse on",
           "hear": "The square wave gives a hollower, more rubbery version of the same line."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.28,
+          "tone": 0.656
+        },
+        "delay": {
+          "time": 0.312,
+          "feedback": 0.3,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "reese-bass",
@@ -1802,7 +1938,17 @@
           "try": "Drop Oscillator B to octave 0",
           "hear": "A sub-octave version: heavier, with the same beat."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.22,
+          "tone": 0.547
+        },
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.25
+        }
+      }
     },
     {
       "id": "fm-metal-clank",
@@ -1924,7 +2070,18 @@
           "try": "Lengthen to 6.5 with RELEASE at 6",
           "hear": "The clank becomes a long ringing gong."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.378,
+          "feedback": 0.3,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "electro-tom",
@@ -2050,7 +2207,13 @@
           "try": "Set to 0",
           "hear": "An octave lower: a floor tom, or a kick drum if you also shorten the amplifier DECAY."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "noise-riser",
@@ -2142,7 +2305,13 @@
           "try": "Bring up to 5",
           "hear": "A pitched saw joins the noise and is opened by the same sweep."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "two-tone-siren",
@@ -2260,7 +2429,18 @@
           "try": "Set OSC B FREQ to OFF",
           "hear": "Oscillator B holds the played note while Oscillator A jumps around it, so you hear a drone with a siren on top."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.312,
+          "feedback": 0.42,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "clocked-filter-pulse",
@@ -2272,7 +2452,7 @@
       "blurb": "Hold one note and the filter pulses in sixteenths on top of it, like a sequencer running under a drone.",
       "how": "A cable from LFO OUT to GATE/CLK lets the pulse-wave LFO fire the filter envelope again and again at its own rate. In this app that jack only reaches the filter envelope, so the volume envelope is not affected: it opens when you press the key and stays open. The result is a steady held note with a row of bright filter pulses on top. Compare it with REPEAT mode, which re-fires both envelopes and leaves silence between the pulses.",
       "phrase": {
-        "bpm": 120,
+        "bpm": 118,
         "loop": true,
         "steps": [
           [0, 45, 1.95],
@@ -2341,12 +2521,12 @@
         {
           "title": "Pulse LFO at the tempo",
           "module": "lfo",
-          "why": "The LFO (low-frequency oscillator) is set to its pulse shape at the tempo. The pulse is high for half of each cycle and low for the other half: a clean on/off gate.\n- LFO triangle off: the gate shape.\n- LFO sawtooth off\n- LFO pulse on\n- FREQUENCY (lfo rate) 7.77 · 8.00 Hz: about sixteenth notes at 120 bpm. 6.6 is about eighth notes. The LFO runs freely, so the pulses are not locked to the riff player; set the rate by ear.\n- Listen for: nothing yet. The LFO is not connected to anything.",
+          "why": "The LFO (low-frequency oscillator) is set to its pulse shape at the tempo. The pulse is high for half of each cycle and low for the other half: a clean on/off gate.\n- LFO triangle off: the gate shape.\n- LFO sawtooth off\n- LFO pulse on\n- FREQUENCY (lfo rate) 7.74 · 7.86 Hz: sixteenth notes at 118 bpm. 6.6 is about eighth notes. The LFO runs freely, so the pulses are not locked to the riff player; set the rate by ear.\n- Listen for: nothing yet. The LFO is not connected to anything.",
           "set": {
             "lfo.tri": false,
             "lfo.saw": false,
             "lfo.pulse": true,
-            "lfo.rate": 7.77
+            "lfo.rate": 7.74
           }
         },
         {
@@ -2357,7 +2537,7 @@
         }
       ],
       "context": {
-        "lfo.rate": "The speed of the pulses. 6.6 is about eighth notes at 120 bpm, 7.8 about sixteenths.",
+        "lfo.rate": "The speed of the pulses. 6.6 is about eighth notes at 118 bpm, 7.74 sixteenths.",
         "lfo.pulse": "The pulse shape gives a clean on/off gate. It is high for half of each cycle.",
         "filter.env": "The brightness of each pulse.",
         "fenv.decay": "The length of each pulse. The envelope is released as soon as the LFO goes low, so a pulse can never last longer than half an LFO cycle.",
@@ -2387,7 +2567,18 @@
           "try": "Raise to 7.5",
           "hear": "Each pulse becomes a sharp, liquid \"pip\"."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.349,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "liquid-reso-bass",
@@ -2624,7 +2815,18 @@
           "try": "Raise to 3",
           "hear": "The vibrato widens to several semitones, more like a theremin played with a shaky hand."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.38,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "triangle-kick",
@@ -2873,7 +3075,13 @@
           "try": "Move between 0 and 5",
           "hear": "The shell is tuned from a deep 130 Hz up to a higher, ringing 200 Hz."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "noise-fm-hat",
@@ -3079,7 +3287,13 @@
           "try": "Set to 0",
           "hear": "The bed of noise and the tail both go, and the clap becomes a dry, stuttering rattle."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.159,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "two-pulse-cowbell",
@@ -3438,7 +3652,22 @@
           "try": "Raise to 7",
           "hear": "Held notes no longer die away, and the pluck turns into a soft organ."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.25
+        },
+        "delay": {
+          "time": 0.378,
+          "feedback": 0.34,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.19
+        }
+      }
     },
     {
       "id": "synthwave-saw-lead",
@@ -3576,7 +3805,22 @@
           "try": "Raise to 0.4",
           "hear": "The beating speeds up and the lead starts to sound out of tune."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.4,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.25
+        }
+      }
     },
     {
       "id": "prophet-brass-lead",
@@ -3715,7 +3959,17 @@
           "try": "Drop Oscillator B to octave 1",
           "hear": "An octave underneath, like a trombone doubling the trumpet line."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "feedback-drive-bass",
@@ -3842,7 +4096,17 @@
           "try": "Sweep between 3.5 and 6.5",
           "hear": "From a muffled throb to a bright, tearing bass."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.3,
+          "tone": 0.598
+        },
+        "reverb": {
+          "size": 0.045,
+          "mix": 0.09
+        }
+      }
     },
     {
       "id": "triangle-sub-bass",
@@ -4100,7 +4364,17 @@
           "try": "Switch Oscillator B’s saw off and its pulse on, then flip OSC B PW to DIR",
           "hear": "The same slow LFO now also moves Oscillator B’s pulse width, which adds a gentle chorus-like motion to the upper octave."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.31
+        }
+      }
     },
     {
       "id": "two-octave-power-down",
@@ -4214,7 +4488,18 @@
           "try": "Set to 4, LFO FREQUENCY to 8.5, and flip OSC A FREQ to DIR",
           "hear": "Oscillator A flutters about four semitones either way at 12 Hz while both fall, so the machine sounds unstable as it winds down."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "oscb-octave-seq",
@@ -4341,7 +4626,17 @@
           "try": "Move between 7 and 8.5",
           "hear": "The tempo changes but Oscillator B does not follow, so the octave pattern breaks up into irregular jumps until you retune it."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.13
+        }
+      }
     },
     {
       "id": "swoop-answer-lead",
@@ -4463,7 +4758,18 @@
           "try": "Set to 5",
           "hear": "Oscillator B sits a fifth above Oscillator A, and the pair swoop in parallel."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.398,
+          "feedback": 0.34,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "wobbly-sweet-lead",
@@ -4600,7 +4906,22 @@
           "try": "Raise to 9",
           "hear": "The square wave takes over and the lead becomes hollow, more like a clarinet."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.25
+        },
+        "delay": {
+          "time": 0.359,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "dry-clav-comp",
@@ -4844,7 +5165,22 @@
           "try": "Set Oscillator B to octave 2",
           "hear": "Without the octave below, the stabs are lighter and the resonance stands out more."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.628
+        },
+        "delay": {
+          "time": 0.386,
+          "feedback": 0.26,
+          "mix": 0.13
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "rubber-squelch-bass",
@@ -4854,7 +5190,7 @@
       "tags": ["bass", "p-funk", "funk", "80s"],
       "level": 2,
       "blurb": "Fat, elastic bass that says \"bwow\" on each note and slurs between overlapping ones.",
-      "how": "The rubbery quality comes from three settings working together. A lot of resonance turns the filter sweep into a vowel. A filter ATTACK of about 20 ms means the sweep rises before it falls, so the note says \"bwow\" and not \"dow\". AUTO glide slides the pitch only when two keys overlap, and because RETRIG is off those overlapped notes also skip the \"bwow\", so they sound stretched out of the note before. A saw with a square wave an octave below keeps the low end solid underneath the resonance.",
+      "how": "The rubbery quality comes from three settings working together. A lot of resonance turns the filter sweep into a vowel. A filter ATTACK of about 20 ms means the sweep rises before it falls, so the note says \"bwow\" and not \"dow\". AUTO glide slides the pitch only when two keys overlap, and because RETRIG is off those overlapped notes also skip the \"bwow\", so they sound stretched out of the note before. The pattern it opens with plays its notes apart, so nothing slides there: the stretch is yours to play. A saw with a square wave an octave below keeps the low end solid underneath the resonance.",
       "phrase": {
         "bpm": 108,
         "loop": true,
@@ -4929,7 +5265,7 @@
         {
           "title": "AUTO glide, RETRIG off",
           "module": "glide",
-          "why": "Glide, or portamento, and the trigger mode give the rubbery slur between notes.\n- RATE 2.5 · 190 ms: a slide of about a fifth of a second.\n- Glide mode AUTO: slides only when you press a new key while still holding the last one, what other synths call legato or fingered glide.\n- Retrigger off: overlapping notes do not restart the sweep either, so they sound stretched out of the note before.\n- Listen for: in the riff two pairs of notes overlap. Those bend up or down out of the one before with no new \"bwow\"; the detached notes each get their own.",
+          "why": "Glide, or portamento, and the trigger mode give the rubbery slur between notes.\n- RATE 2.5 · 190 ms: a slide of about a fifth of a second.\n- Glide mode AUTO: slides only when you press a new key while still holding the last one, what other synths call legato or fingered glide.\n- Retrigger off: overlapping notes do not restart the sweep either, so they sound stretched out of the note before.\n- Listen for: hold one key and press another. The pitch bends to it with no new \"bwow\". Lift between them and each gets its own, as every note of the opening pattern does.",
           "set": {
             "glide.rate": 2.5,
             "glide.mode": "auto",
@@ -4967,7 +5303,17 @@
           "try": "Switch RETRIG on",
           "hear": "Every note now gets its own \"bwow\", including the slurred ones. Tighter, and less elastic."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.22
+        },
+        "reverb": {
+          "size": 0.045,
+          "mix": 0.09
+        }
+      }
     },
     {
       "id": "bubble-lofreq-bass",
@@ -5091,7 +5437,18 @@
           "try": "Compare 0 with 5.5, then try 7.5",
           "hear": "At 0 the bass sits still. At 7.5 the swing is nearly three octaves each way and the note almost disappears at the bottom of each bubble."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.398,
+          "feedback": 0.24,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "growl-funk-lead",
@@ -5227,7 +5584,22 @@
           "try": "Flip OSC B ROUTE to WHEEL and FILTER to WH, then push the mod wheel",
           "hear": "The growl now comes in with the wheel. The WHEEL bus is one mix, so Oscillator B also reaches both oscillators’ pitch along with the vibrato, and the result is rougher than the DIRECT version."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.22,
+          "tone": 0.614
+        },
+        "delay": {
+          "time": 0.276,
+          "feedback": 0.24,
+          "mix": 0.13
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "ghost-metal-tones",
@@ -5361,7 +5733,18 @@
           "try": "Switch the triangle off and the saw on",
           "hear": "A harsher modulator: the bell-like tone turns into a buzzing, ripping one."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.45,
+          "mix": 0.28
+        },
+        "reverb": {
+          "size": 1,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "pulsing-seq-bass",
@@ -5497,7 +5880,17 @@
           "try": "Open slowly from 3 to 6 while the riff loops",
           "hear": "The line builds from a muted throb to a bright, buzzing sequence."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.22
+        },
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "octave-stack-bass",
@@ -5736,7 +6129,18 @@
           "try": "Flip LFO ROUTE to WHEEL and OSC A FREQ to WH, then move the mod wheel",
           "hear": "The wheel now sets the width of the sweep, from none to full."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.312,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "abrasive-fm-drone",
@@ -5863,7 +6267,17 @@
           "try": "Switch SYNC on",
           "hear": "Oscillator A is locked to the 50 Hz of Oscillator B, so the keys stop changing the pitch and the pitch modulation turns into a snarling change of tone."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.24,
+          "tone": 0.628
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "interlock-pluck",
@@ -5993,7 +6407,18 @@
           "try": "Shorten to 4",
           "hear": "Every note becomes a dry tick and the pattern sounds more like tuned percussion."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.39,
+          "feedback": 0.34,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.19
+        }
+      }
     },
     {
       "id": "mellow-horn-lead",
@@ -6003,7 +6428,7 @@
       "tags": ["brass", "lead", "synth-pop", "british", "80s"],
       "level": 2,
       "blurb": "Soft, rounded horn-like lead for slow melodies, with a light vibrato.",
-      "how": "This is synth brass with the blare taken out. The tone is mostly Oscillator B’s triangle with a quieter saw from Oscillator A for a little buzz. The filter starts nearly closed and the envelope opens it over about 115 ms, which is slow enough to hear as the note swelling, the way a softly blown horn does. It never opens far, so the sound stays round. A shallow 5 Hz vibrato on both oscillators and AUTO glide on overlapping notes make a slow line sing.",
+      "how": "This is synth brass with the blare taken out. The tone is mostly Oscillator B’s triangle with a quieter saw from Oscillator A for a little buzz. The filter starts nearly closed and the envelope opens it over about 115 ms, which is slow enough to hear as the note swelling, the way a softly blown horn does. It never opens far, so the sound stays round. A shallow 5 Hz vibrato on both oscillators and AUTO glide on overlapping notes make a slow line sing. The pattern it opens with plays its notes apart, so nothing slides there: hold one key into the next to hear the slur.",
       "phrase": {
         "bpm": 76,
         "loop": true,
@@ -6090,7 +6515,7 @@
         {
           "title": "AUTO glide, RETRIG off",
           "module": "glide",
-          "why": "Glide, or portamento, slurs overlapping notes, and RETRIG off stops them swelling again.\n- RATE 2 · 120 ms: a quick slide.\n- Glide mode AUTO: slides only when a new key goes down while the last is still held.\n- Retrigger off: overlapping notes change pitch without restarting the envelopes, so they carry on from the last note’s level.\n- Listen for: in the riff the second note runs into the third. That join is slurred, and every detached note gets its own swell.",
+          "why": "Glide, or portamento, slurs overlapping notes, and RETRIG off stops them swelling again.\n- RATE 2 · 120 ms: a quick slide.\n- Glide mode AUTO: slides only when a new key goes down while the last is still held.\n- Retrigger off: overlapping notes change pitch without restarting the envelopes, so they carry on from the last note’s level.\n- Listen for: hold one key and press another. The join is slurred, with no second swell. Let go first and each note gets its own, as in the opening pattern.",
           "set": {
             "glide.rate": 2,
             "glide.mode": "auto",
@@ -6129,7 +6554,17 @@
           "try": "Raise to 2",
           "hear": "The vibrato widens to a semitone each way and becomes an obvious, singer-like wobble."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.22
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "rounded-ep-keys",
@@ -6259,7 +6694,17 @@
           "try": "Set LFO AMOUNT to 5, LFO FREQUENCY to 4 and OSC A PW to DIR",
           "hear": "The width of the square wave drifts slowly, which adds a slight movement inside held notes."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.32
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "rasp-filter-riff",
@@ -6269,7 +6714,7 @@
       "tags": ["lead", "french house", "90s", "patch"],
       "level": 3,
       "blurb": "Low, filtered riff sound with a gritty edge that gets rougher the louder the note is.",
-      "how": "The riff tone is two saws behind a filter that is mostly closed, with enough resonance to give each note a \"wow\". Closing the filter normally makes a sound smooth. Here a cable takes the synth’s own output and sends it to CUTOFF CV, so the filter is pushed open and shut by the wave it has just produced, once for every cycle of the note. That bends the shape of the wave and puts back a rough set of high overtones without opening the filter. AUTO glide slides the pitch between overlapping notes.",
+      "how": "The riff tone is two saws behind a filter that is mostly closed, with enough resonance to give each note a \"wow\". Closing the filter normally makes a sound smooth. Here a cable takes the synth’s own output and sends it to CUTOFF CV, so the filter is pushed open and shut by the wave it has just produced, once for every cycle of the note. That bends the shape of the wave and puts back a rough set of high overtones without opening the filter. AUTO glide slides the pitch between overlapping notes. The pattern it opens with plays its notes apart, so nothing slides there: it is there for your own playing.",
       "phrase": {
         "bpm": 112,
         "loop": true,
@@ -6335,7 +6780,7 @@
         {
           "title": "AUTO glide",
           "module": "glide",
-          "why": "Glide, or portamento, slurs the riff where notes overlap.\n- RATE 2.2 · 150 ms: a quick slide.\n- Glide mode AUTO: slides only when a new key goes down before the last is released.\n- Retrigger off: those overlapped notes also skip the \"wow\", because the envelopes do not restart.\n- Listen for: in the riff two pairs of notes overlap. Those slur with no new \"wow\"; the rest each get their own.",
+          "why": "Glide, or portamento, slurs the riff where notes overlap.\n- RATE 2.2 · 150 ms: a quick slide.\n- Glide mode AUTO: slides only when a new key goes down before the last is released.\n- Retrigger off: those overlapped notes also skip the \"wow\", because the envelopes do not restart.\n- Listen for: hold one key and press another. The second slurs up or down with no new \"wow\". In the opening pattern every note is separate, so each gets its own.",
           "set": {
             "glide.rate": 2.2,
             "glide.mode": "auto",
@@ -6380,7 +6825,22 @@
           "try": "Turn Oscillator B to 0",
           "hear": "One saw alone: the rasp stops shifting and becomes a fixed, buzzing edge."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.24,
+          "tone": 0.656
+        },
+        "delay": {
+          "time": 0.232,
+          "feedback": 0.24,
+          "mix": 0.13
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "uneven-warble-lead",
@@ -6510,7 +6970,18 @@
           "try": "Compare 0 with 5",
           "hear": "At 0 the notes step cleanly. At 5 each slide takes three quarters of a second and short notes never reach their pitch."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.378,
+          "feedback": 0.38,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "stretched-key-bleeps",
@@ -6629,7 +7100,18 @@
           "try": "Turn to 0",
           "hear": "The square wave alone: a plainer, more hollow bleep."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.4,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "nasal-reed-lead",
@@ -6740,7 +7222,18 @@
           "try": "Set LFO AMOUNT to 1, LFO FREQUENCY to 7 and OSC A FREQ to DIR",
           "hear": "A shallow 5 Hz vibrato of about a quarter of a semitone, as a player would add to long notes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.234,
+          "feedback": 0.26,
+          "mix": 0.13
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "wavering-detune-lead",
@@ -6858,7 +7351,22 @@
           "try": "Turn down to 3",
           "hear": "The moving oscillator drops behind the fixed one and the waver becomes a light shimmer."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.367,
+          "feedback": 0.34,
+          "mix": 0.19
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.21
+        }
+      }
     },
     {
       "id": "one-osc-punch-bass",
@@ -7326,7 +7834,17 @@
           "try": "Switch the triangle off and the saw on",
           "hear": "The bloom builds slowly to its ringing peak and then cuts off at once."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.955,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "minneapolis-brass-stab",
@@ -7446,7 +7964,17 @@
           "try": "Drop Oscillator B to octave 1",
           "hear": "An octave underneath, like trombones doubling the trumpets."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.28
+        },
+        "reverb": {
+          "size": 0.159,
+          "mix": 0.15
+        }
+      }
     },
     {
       "id": "pw-snap-bass",
@@ -7673,7 +8201,18 @@
           "try": "Raise to 3 with the filter envelope as it is",
           "hear": "Each note now starts brighter and settles. It is a more ordinary lead, and less severe."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.304,
+          "feedback": 0.28,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.15
+        }
+      }
     },
     {
       "id": "mellow-swell-bass",
@@ -7683,7 +8222,7 @@
       "tags": ["bass", "downtempo", "british", "2000s"],
       "level": 1,
       "blurb": "Warm, soft bass whose notes swell open instead of hitting, for slow, unhurried lines.",
-      "how": "A square wave has a hollow, woody tone because it is missing every other overtone. A quiet triangle from Oscillator B, one octave up, fills in the first of the missing ones and warms the sound. The filter starts almost shut and its envelope takes about 80 ms to open it, so each note swells into place. There is no resonance and no sharp edge anywhere. AUTO glide slides overlapping notes into each other.",
+      "how": "A square wave has a hollow, woody tone because it is missing every other overtone. A quiet triangle from Oscillator B, one octave up, fills in the first of the missing ones and warms the sound. The filter starts almost shut and its envelope takes about 80 ms to open it, so each note swells into place. There is no resonance and no sharp edge anywhere. AUTO glide slides overlapping notes into each other. The pattern it opens with plays its notes apart, so nothing slides there: hold one key into the next to hear it.",
       "phrase": {
         "bpm": 84,
         "loop": true,
@@ -7757,7 +8296,7 @@
         {
           "title": "AUTO glide",
           "module": "glide",
-          "why": "Glide, or portamento, slides overlapping notes into each other.\n- RATE 3 · 270 ms: a slow, easy slide.\n- Glide mode AUTO: only when a new key goes down while the last is held.\n- Retrigger off: those overlapped notes skip the swell as well.\n- Listen for: in the riff the second note runs into the third and slides; separate notes swell in on pitch.",
+          "why": "Glide, or portamento, slides overlapping notes into each other.\n- RATE 3 · 270 ms: a slow, easy slide.\n- Glide mode AUTO: only when a new key goes down while the last is held.\n- Retrigger off: those overlapped notes skip the swell as well.\n- Listen for: hold one key and press another, and the pitch slides across with no new swell. Separate notes, as in the opening pattern, swell in on pitch.",
           "set": {
             "glide.rate": 3,
             "glide.mode": "auto",
@@ -8044,7 +8583,22 @@
           "try": "Set Oscillator B to octave 3",
           "hear": "An octave layer: the second part of a stacked arrangement, played with the same hand."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.699,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "hazy-drift-pad",
@@ -8167,7 +8721,17 @@
           "try": "Raise to 3",
           "hear": "The drift takes two seconds instead of twelve, and you start to hear it as a slow vibrato that goes out of tune."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.33
+        }
+      }
     },
     {
       "id": "pedal-glide-drone",
@@ -8296,7 +8860,17 @@
           "try": "Set to 0.05",
           "hear": "When the upper voice lands on a C it beats slowly against the pedal note."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.28
+        },
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.33
+        }
+      }
     },
     {
       "id": "tremolo-filter-keys",
@@ -8432,7 +9006,17 @@
           "try": "Switch triangle off and pulse on",
           "hear": "The loudness now switches between two levels instead of swelling, which is how some electric-piano tremolos sound at full depth."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.28
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "noise-tick-pluck",
@@ -8547,7 +9131,18 @@
           "try": "Raise to 7.5",
           "hear": "Notes ring for about two seconds and start to overlap the next one in the riff."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "slow-surf-noise",
@@ -8652,7 +9247,13 @@
           "try": "Switch triangle off and sawtooth on",
           "hear": "Each wave builds slowly and then cuts off at once, because the ramp drops straight back to the bottom."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "wandering-sine-tones",
@@ -8768,7 +9369,18 @@
           "try": "Set to 1 with the filter ATTACK at 4 and SUSTAIN at 10",
           "hear": "Each tone bends upwards at the start, which turns it into a drop of water."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.45,
+          "mix": 0.28
+        },
+        "reverb": {
+          "size": 1,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "quiet-bloom-arp",
@@ -8900,7 +9512,18 @@
           "try": "Turn down to 2",
           "hear": "A thinner, more nasal pattern, closer to a plucked string."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.4,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "two-speed-ensemble-strings",
@@ -9027,7 +9650,17 @@
           "try": "Move between −4 and −2",
           "hear": "The slow movement runs from one cycle every two and a half seconds to about one a second."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.27
+        }
+      }
     },
     {
       "id": "tenor-sax-lead",
@@ -9037,7 +9670,7 @@
       "tags": ["wind", "lead", "solo"],
       "level": 3,
       "blurb": "Reedy tenor-register solo voice with a resonant middle and a growl on the mod wheel.",
-      "how": "A saxophone is a reed and a cone, so the tone is a full harmonic spread with a strong peak in the middle of the range. Oscillator A supplies the sawtooth, Oscillator B a narrow pulse tuned a hair sharp against it, and a trace of noise sits in the body of the note. Resonance at 4.5 puts the peak in. The note shape is built to be blown rather than struck: a 22 ms attack, sustain at full, and a release of about 90 ms so the line stops when you stop. Oscillator B is also wired to the filter through the WHEEL bus, so pushing the mod wheel part-way through a held note adds the rasp a player gets by growling into the horn.",
+      "how": "A saxophone is a reed and a cone, so the tone is a full harmonic spread with a strong peak in the middle of the range. Oscillator A supplies the sawtooth, Oscillator B a narrow pulse tuned a hair sharp against it, and a trace of noise sits in the body of the note. Resonance at 4.5 puts the peak in. The note shape is built to be blown rather than struck: a 22 ms attack, sustain at full, and a release of about 90 ms so the line stops when you stop. Oscillator B is also wired to the filter through the WHEEL bus, so pushing the mod wheel part-way through a held note adds the rasp a player gets by growling into the horn. The mod wheel starts down and no pattern moves it, so you will not hear the growl until you push it.",
       "phrase": {
         "bpm": 92,
         "loop": true,
@@ -9170,7 +9803,13 @@
           "try": "Move between 1 and 4.5",
           "hear": "From a hard tongued start to a note that eases in over about 75 ms."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.295,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "open-trumpet-lead",
@@ -9316,7 +9955,13 @@
           "try": "Raise to 5",
           "hear": "The bloom sharpens into a \"wow\" and the voice turns more electronic."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "hollow-clarinet",
@@ -9460,7 +10105,13 @@
           "try": "Drop to 1",
           "hear": "The low, woody register of the instrument. The square wave gets darker and thicker."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "bassoon-reed-solo",
@@ -9470,7 +10121,7 @@
       "tags": ["wind", "lead", "solo"],
       "level": 2,
       "blurb": "Dark, buzzy double-reed voice for slow lines in the octave below middle C.",
-      "how": "A double reed makes a narrow, buzzy pulse rather than a smooth wave, so Oscillator A is a pulse at width 3 with a sawtooth from Oscillator B underneath for weight. The filter is low, at about 480 Hz, which is where the bassoon’s body sits, and a moderate resonance picks out that band. Every note has a soft front: a 40 ms volume attack and a filter that opens over about 50 ms, which is how long a big reed takes to get going. The mod wheel moves the pulse width, so a held note can be made to buzz harder part-way through.",
+      "how": "A double reed makes a narrow, buzzy pulse rather than a smooth wave, so Oscillator A is a pulse at width 3 with a sawtooth from Oscillator B underneath for weight. The filter is low, at about 480 Hz, which is where the bassoon’s body sits, and a moderate resonance picks out that band. Every note has a soft front: a 40 ms volume attack and a filter that opens over about 50 ms, which is how long a big reed takes to get going. The mod wheel moves the pulse width, so a held note can be made to buzz harder part-way through. The mod wheel starts down and no pattern moves it, so you will not hear the width move until you push it.",
       "phrase": {
         "bpm": 80,
         "loop": true,
@@ -9606,7 +10257,13 @@
           "try": "Drop to 1",
           "hear": "The buzz now arrives with the note instead of just after it, and the soft front is gone."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.25
+        }
+      }
     },
     {
       "id": "breathy-flute",
@@ -9749,7 +10406,13 @@
           "try": "Drop to 1",
           "hear": "The low register of the instrument: much softer, and the chiff becomes the loudest part of the note."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "pw-slam-knock",
@@ -10113,7 +10776,17 @@
           "try": "Lengthen to 5",
           "hear": "The scrape lasts about 170 ms, which gives it time to settle into a ringing buzz."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.24,
+          "tone": 0.656
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "pwm-rattle",
@@ -10238,16 +10911,27 @@
           "try": "Set to 2",
           "hear": "The width now starts near one edge, so the modulation pushes it right off and the rattle gains a stuttering, gated edge."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.181,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "repeat-ratchet",
-      "name": "Bouncing Ratchet",
-      "ref": "A burst of hard, bright ticks bouncing to a stop, as an abstract percussion figure",
+      "name": "Held-Key Ratchet",
+      "ref": "A burst of hard, bright ticks that lasts as long as the key, as an abstract percussion figure",
       "artist": "REPEAT mode",
       "tags": ["perc", "abstract", "texture"],
       "level": 2,
-      "blurb": "A burst of hard bright ticks, like something small bouncing to a stop.",
+      "blurb": "A burst of hard bright ticks, evenly spaced, that stops when you let go.",
       "how": "REPEAT re-fires both envelopes from the LFO for as long as a key is held, so one key press becomes a run of separate ticks at the LFO rate. Here the LFO is at about 15 Hz and both envelopes last around 25 ms, so each firing is a hard bright tick with silence after it. How long you hold the key decides how many ticks you get, and the riff holds different lengths so the bursts come out uneven.",
       "phrase": {
         "bpm": 150,
@@ -10459,13 +11143,24 @@
           "try": "Raise to 5 and play an octave up",
           "hear": "The cutoff tracks the keys, the ping thins out and then disappears above hearing. This is why it is left at 0."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.298,
+          "feedback": 0.42,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "polymod-glass-bells",
       "name": "Poly-Mod Glass Bells",
       "ref": "Clear bells with slightly clashing overtones and a hum beneath, as the Prophet-5’s Poly-Mod made them",
-      "artist": "Classic technique",
+      "artist": "Ambient bells",
       "tags": ["keys", "ambient", "bells", "fm"],
       "level": 3,
       "blurb": "Clear, ringing bells with a slightly clashing set of overtones and a low hum under each note.",
@@ -10570,13 +11265,24 @@
           "try": "Switch KYBD off",
           "hear": "B stays at one pitch, so every key gives a different metal. Good for effects, not for tunes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.665,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "polymod-electric-piano",
       "name": "Poly-Mod Electric Piano",
       "ref": "A warm electric piano with a soft bark and a slow shimmer, close to a 1980s FM electric piano",
-      "artist": "Classic technique",
+      "artist": "1980s soul ballads",
       "tags": ["keys", "soul", "80s", "fm"],
       "level": 3,
       "blurb": "A warm electric piano with a soft bark at the start of each note and a gentle, slow shimmer as it fades.",
@@ -10680,13 +11386,23 @@
           "try": "Raise to 6",
           "hear": "A brighter, more percussive attack, like a piano played harder."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.21
+        }
+      }
     },
     {
       "id": "bowed-glass-pad",
       "name": "Bowed Glass Pad",
       "ref": "A slow, glassy swell with faint clashing overtones, like a glass harmonica or a bowed wine glass",
-      "artist": "Classic technique",
+      "artist": "Bowed glass",
       "tags": ["pad", "ambient", "fm"],
       "level": 3,
       "blurb": "A slow, glassy tone that swells in, with faint clashing overtones that bloom and settle.",
@@ -10786,13 +11502,23 @@
           "try": "Move slowly between 3 and 5 while holding a note",
           "hear": "The glassy tones slide and cross each other as the ratio changes."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 1,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "key-tracked-pwm-strings",
       "name": "Strings with Key-Tracked Shimmer",
       "ref": "Soft, moving strings whose shimmer quickens up the keyboard, as in a 1970s string-machine ensemble",
-      "artist": "Classic technique",
+      "artist": "1970s string machines",
       "tags": ["strings", "ambient", "70s"],
       "level": 3,
       "blurb": "Soft, slowly moving strings whose shimmer is slow on low notes and quicker on high ones.",
@@ -10893,13 +11619,23 @@
           "try": "Flip to WHEEL and OSC A PW to WH",
           "hear": "The strings are still until you push the mod wheel."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.29
+        }
+      }
     },
     {
       "id": "waking-vibrato-lead",
       "name": "Singing Lead with Waking Vibrato",
       "ref": "A warm lead that starts each long note straight and lets the vibrato grow, as a singer does",
-      "artist": "Classic technique",
+      "artist": "Ambient leads",
       "tags": ["lead", "ambient", "patch"],
       "level": 2,
       "blurb": "A warm, singing lead whose vibrato starts slow on each note and speeds up as the note is held.",
@@ -11009,13 +11745,24 @@
           "try": "Lower to 2.5",
           "hear": "The note starts almost still and the vibrato ends up slower, about 2.8 Hz."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.571,
+          "feedback": 0.4,
+          "mix": 0.23
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "slow-vowel-pad",
       "name": "Slow Vowel Pad",
       "ref": "A soft pad moving slowly between \"ooh\" and \"aah\", like the wordless synth choirs of 1980s film scores",
-      "artist": "Classic technique",
+      "artist": "1980s film scores",
       "tags": ["pad", "ambient", "soundtrack"],
       "level": 2,
       "blurb": "A soft, sustained pad whose tone moves slowly between \"ooh\" and \"aah\".",
@@ -11113,7 +11860,17 @@
           "try": "Set to 0",
           "hear": "Only the synced oscillator is left, thinner and more nasal."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "repeat-breathing-pad",
@@ -11223,13 +11980,23 @@
           "try": "Switch it off",
           "hear": "An ordinary slow pad: it swells once and stays."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "sync-twang-pluck",
       "name": "Twanging Sync Pluck",
       "ref": "A soft plucked string with a quick twang at the front, near a koto or another plucked zither",
-      "artist": "Classic technique",
+      "artist": "Plucked zithers",
       "tags": ["pluck", "ambient", "world"],
       "level": 2,
       "blurb": "A soft plucked string with a quick twang at the front of each note.",
@@ -11333,7 +12100,18 @@
           "try": "Lower to 5.5",
           "hear": "Short, dry plucks, like a muted string."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.3,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.25
+        }
+      }
     },
     {
       "id": "nasal-loop-riff",
@@ -11448,7 +12226,7 @@
         },
         {
           "id": "mode.repeat",
-          "try": "Switch REPEAT on, set LFO FREQUENCY to about 7.8 and hold one key",
+          "try": "Switch REPEAT on, set LFO FREQUENCY to 7.85 and hold one key",
           "hear": "The LFO re-fires the envelopes about eight times a second, so one held key stutters out a stream of short notes."
         },
         {
@@ -11456,17 +12234,28 @@
           "try": "Turn up to 5",
           "hear": "The pulse becomes a square wave and the riff loses its nasal edge."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.323,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "round-bounce-bass",
       "name": "Round Bouncing Bass",
-      "ref": "A round, springy bass whose octave jumps bounce up with a slide, from Kraftwerk’s \"Tour de France\"",
+      "ref": "A round, springy bass whose notes spring open and shut, from Kraftwerk’s \"Tour de France\"",
       "artist": "Kraftwerk",
       "tags": ["bass", "electronic", "german", "80s"],
       "level": 2,
-      "blurb": "Round, springy bass whose octave jumps bounce up with a quick slide.",
-      "how": "A square wave and a triangle an octave below give a round, hollow bass with little buzz. The filter sits low and a short envelope with no sustain opens it a little on every note, then closes it again: that is the bounce. AUTO glide adds a quick slide only when a new note starts before the last one has been let go, so the riff chooses which octave jumps spring up and which land cleanly.",
+      "blurb": "Round, springy bass that opens and shuts on every note, with a slide where you join two.",
+      "how": "A square wave and a triangle an octave below give a round, hollow bass with little buzz. The filter sits low and a short envelope with no sustain opens it a little on every note, then closes it again: that is the bounce. AUTO glide adds a quick slide only when a new note starts before the last one has been let go, so your fingers choose which jumps spring up and which land cleanly. The pattern it opens with plays its notes apart, so nothing slides there: the bounce you hear is the filter’s.",
       "phrase": {
         "bpm": 120,
         "loop": true,
@@ -11543,7 +12332,7 @@
         {
           "title": "AUTO glide and RETRIG",
           "module": "glide",
-          "why": "AUTO glide adds a quick slide only between overlapping notes, so the riff chooses which octave jumps spring up.\n- RATE 1.8 · 97 ms: a slide of about 100 ms, the length of the slide on the octave jumps.\n- Glide mode AUTO: slides only when a new note starts before the last is let go. In the riff the note before each jump up an octave is held just long enough to overlap.\n- Retrigger on: keeps the “bup” on every note, slid or not.\n- Listen for: the octave jumps spring up with a quick slide, while the other notes land cleanly, the way Kraftwerk’s basslines cycle.",
+          "why": "AUTO glide adds a quick slide only between overlapping notes, so you choose which jumps spring up.\n- RATE 1.8 · 97 ms: a slide of about 100 ms, quick enough to sound like a spring.\n- Glide mode AUTO: slides only when a new note starts before the last is let go. The opening pattern lets go of every note first.\n- Retrigger on: keeps the “bup” on every note, slid or not.\n- Listen for: hold a key and press the one an octave above: it springs up with a quick slide. Let go first and it lands cleanly, as in the opening pattern.",
           "set": {
             "glide.rate": 1.8,
             "glide.mode": "auto",
@@ -11559,7 +12348,7 @@
         "fenv.decay": "In this sound: the length of the bounce. Shorter is tighter; longer turns it into a \"wow\".",
         "fenv.sustain": "In this sound: at 0, so the filter closes again on long notes.",
         "glide.mode": "In this sound: AUTO, so only overlapping notes slide.",
-        "glide.rate": "In this sound: the length of the slide on the octave jumps."
+        "glide.rate": "In this sound: the length of the slide where two notes are joined."
       },
       "tweaks": [
         {
@@ -11703,7 +12492,18 @@
           "try": "Switch RETRIG on",
           "hear": "Every note dips, including the slid ones, and the line gets busier and less smooth."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.386,
+          "feedback": 0.3,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.205,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "open-fifth-slow-swell",
@@ -11818,7 +12618,17 @@
           "try": "Raise to 8",
           "hear": "The pulse narrows to about a fifth of its cycle at each end of the swing and the tone thins out and fills in again."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "steel-swell-bend",
@@ -11894,7 +12704,7 @@
         {
           "title": "Bends with AUTO glide",
           "module": "glide",
-          "why": "AUTO glide with RETRIG off does the bend: a new key pressed while the last is held slides up inside the same swell.\n- RATE 3.5 · 370 ms: a slide of about 0.4 s, the speed of the bend.\n- Glide mode AUTO: only overlapping notes bend. Detached notes start fresh.\n- Retrigger off: a bent note stays inside the same swell instead of fading in again.\n- Listen for: in the riff the first note is held into the second, so it bends up a whole tone. The same happens later going up to the A, and down at the end.",
+          "why": "AUTO glide with RETRIG off does the bend: a new key pressed while the last is held slides up inside the same swell.\n- RATE 3.5 · 370 ms: a slide of about 0.4 s, the speed of the bend.\n- Glide mode AUTO: only overlapping notes bend. Detached notes start fresh.\n- Retrigger off: a bent note stays inside the same swell instead of fading in again.\n- Listen for: in the pattern the E is held into the F sharp, so it bends up a whole tone. Later the A bends down to the G, and the G down to the E.",
           "set": {
             "glide.rate": 3.5,
             "glide.mode": "auto",
@@ -11944,16 +12754,27 @@
           "try": "Switch RETRIG on",
           "hear": "Each bent note fades in again from nothing, so the bend is lost under the swell."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.825,
+          "feedback": 0.38,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.33
+        }
+      }
     },
     {
       "id": "p1-fade-to-grey-bass",
       "name": "Cold Synth-Pop Bass",
-      "ref": "A cool, gliding octave bass for the new romantic dance floor of Visage’s \"Fade to Grey\"",
+      "ref": "A cool, steady octave bass for the new romantic dance floor of Visage’s \"Fade to Grey\"",
       "artist": "Visage",
       "tags": ["bass", "new romantic", "80s"],
       "level": 1,
-      "blurb": "A cool, gliding octave bass for the new romantic dance floor.",
+      "blurb": "A cool, steady octave bass for the new romantic dance floor.",
       "how": "Two saws an octave apart through a half-closed filter with a quick envelope lift, played in steady octave jumps.",
       "phrase": {
         "bpm": 116,
@@ -12116,12 +12937,12 @@
     {
       "id": "p1-flat-beat-bass",
       "name": "Wobbly Rubber Bass",
-      "ref": "Mr. Oizo’s \"Flat Beat\" bass: fat, rubbery and wobbling in both pitch and tone",
+      "ref": "Mr. Oizo’s \"Flat Beat\" bass: fat, rubbery and never still, the tone opening and shutting",
       "artist": "Mr. Oizo",
       "tags": ["bass", "french house", "90s", "wobble"],
       "level": 2,
-      "blurb": "A fat, rubbery bass that wobbles in pitch and tone, the bendy hook of late-90s French house.",
-      "how": "Two detuned saws through a low, resonant filter, and the LFO routed DIRECT to the filter, so the cutoff wobbles under every held note.",
+      "blurb": "A fat, rubbery bass whose tone opens and shuts under each note, the hook of late-90s French house.",
+      "how": "Two detuned saws through a low, resonant filter, and the LFO routed DIRECT to the filter, so the cutoff wobbles under every held note. The pitch stays still: all the bend is in the filter.",
       "phrase": {
         "bpm": 102,
         "loop": true,
@@ -12194,7 +13015,13 @@
           "try": "Raise to 8",
           "hear": "A huge, swooping wobble."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.24,
+          "tone": 0.547
+        }
+      }
     },
     {
       "id": "p1-egypt-bass",
@@ -12204,7 +13031,7 @@
       "tags": ["bass", "electro", "80s", "miami"],
       "level": 1,
       "blurb": "A deep, booming, electro bass with a punchy start, made to move car speakers.",
-      "how": "A triangle for the boom and a little sawtooth for the click, a low filter and a slight pitch drop at the start of each note from the filter envelope routed to Oscillator A's pitch.",
+      "how": "A triangle for the boom and a quiet square wave an octave above it for the edge, both through a low filter. The filter envelope is routed to the pitch of both oscillators, so each note starts about three semitones sharp and drops into place: that is the punch.",
       "phrase": {
         "bpm": 128,
         "loop": true,
@@ -12613,7 +13440,17 @@
           "try": "Raise to 0.5",
           "hear": "A wider, nastier bass."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.28,
+          "tone": 0.582
+        },
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.09
+        }
+      }
     },
     {
       "id": "p1-seventeen-bass",
@@ -12769,12 +13606,12 @@
     {
       "id": "p1-vienna-solo",
       "name": "Soaring Synth Solo",
-      "ref": "The soaring, melancholy synth solo from Ultravox’s \"Vienna\", vibrato arriving late on each note",
+      "ref": "The soaring, melancholy synth solo from Ultravox’s \"Vienna\", with a light vibrato all the way through",
       "artist": "Ultravox",
       "tags": ["lead", "new romantic", "80s", "solo"],
       "level": 2,
-      "blurb": "A soaring, singing, slightly melancholy solo lead with a delayed vibrato feel.",
-      "how": "Two saws, a medium-bright filter, a little glide, and the LFO lightly on both pitches for vibrato.",
+      "blurb": "A soaring, singing, slightly melancholy solo lead with a light, steady vibrato.",
+      "how": "Two saws, a medium-bright filter, a little glide, and the LFO lightly on both pitches for vibrato. The LFO is on the DIRECT bus, so the vibrato is there from the start of every note.",
       "phrase": {
         "bpm": 66,
         "loop": true,
@@ -12854,7 +13691,18 @@
           "try": "Raise to 3.5",
           "hear": "More dramatic slides."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.904,
+          "feedback": 0.34,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "p1-tom-sawyer-growl",
@@ -12936,7 +13784,17 @@
           "try": "Raise to 6",
           "hear": "A metallic, ripping snarl."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.28
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "p1-rockit-scratch",
@@ -13023,7 +13881,18 @@
           "try": "Raise to 5.5",
           "hear": "A slower, sweeping zip."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.263,
+          "feedback": 0.26,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "p1-midnight-city-lead",
@@ -13033,7 +13902,7 @@
       "tags": ["lead", "synth-pop", "2010s", "hook"],
       "level": 2,
       "blurb": "A bright, wailing, slightly distorted lead that sounds half like a voice.",
-      "how": "A saw and pulse with resonance, the filter envelope routed lightly to Oscillator A's pitch for a little upward scoop on each note, and a quick vibrato.",
+      "how": "A saw and pulse with resonance, and the filter envelope routed lightly to Oscillator A's pitch. Each note starts a little under a semitone sharp and falls into tune in about a tenth of a second, which is the cry in it.",
       "phrase": {
         "bpm": 105,
         "loop": true,
@@ -13079,9 +13948,9 @@
           }
         },
         {
-          "title": "Scoop",
+          "title": "The cry",
           "module": "mod",
-          "why": "- AMOUNT FIL ENV 1.8\n- FIL ENV route DIRECT\n- To OSC A FREQ DIR: a tiny pitch scoop at the start of each note, like a voice.\n- Listen for: a wailing, vocal hook.",
+          "why": "- AMOUNT FIL ENV 1.8\n- FIL ENV route DIRECT\n- To OSC A FREQ DIR: each note starts a little sharp and falls into tune, like a voice.\n- Listen for: a wailing, vocal hook.",
           "set": {
             "mod.envAmt": 1.8,
             "mod.envRoute": "direct",
@@ -13090,7 +13959,7 @@
         }
       ],
       "context": {
-        "mod.envAmt": "In this sound: the vocal scoop."
+        "mod.envAmt": "In this sound: how far each note falls into tune."
       },
       "tweaks": [
         {
@@ -13103,7 +13972,22 @@
           "try": "Raise to 6",
           "hear": "A more vocal, ringing wail."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.26,
+          "tone": 0.669
+        },
+        "delay": {
+          "time": 0.398,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "p1-mother-we-share",
@@ -13180,7 +14064,22 @@
           "try": "Raise to 8",
           "hear": "A sustained, singing lead."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.498,
+          "feedback": 0.34,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.23
+        }
+      }
     },
     {
       "id": "p1-eple-lead",
@@ -13260,7 +14159,18 @@
           "try": "Raise to 4.8",
           "hear": "A slower, swooping blip."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.394,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.19
+        }
+      }
     },
     {
       "id": "p1-inspector-norse",
@@ -13334,7 +14244,22 @@
           "try": "Raise to 3",
           "hear": "More slippery."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.25
+        },
+        "delay": {
+          "time": 0.356,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "p1-crimewave-chip",
@@ -13435,7 +14360,18 @@
           "try": "Raise to 5",
           "hear": "A rounder, square chip."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.3,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "p1-video-killed-lead",
@@ -13526,7 +14462,17 @@
           "try": "Raise to 5",
           "hear": "A rounder sparkle."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.28
+        },
+        "reverb": {
+          "size": 0.205,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "p1-kids-in-america",
@@ -13605,7 +14551,17 @@
           "try": "Raise to 0.4",
           "hear": "A wider, fatter lead."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.28
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "p1-blinding-lead",
@@ -13615,7 +14571,7 @@
       "tags": ["lead", "synth-pop", "2010s", "retro"],
       "level": 1,
       "blurb": "A bright, punchy, retro synth hook with a little glide, an 80s homage on a modern record.",
-      "how": "Two saws a few cents apart, a medium-bright filter with some resonance, a short glide and some vibrato.",
+      "how": "Two saws a few cents apart, a medium-bright filter with some resonance, and a short glide into every note. Nothing wobbles it: there is no vibrato.",
       "phrase": {
         "bpm": 171,
         "loop": true,
@@ -13682,7 +14638,22 @@
           "try": "Raise to 3",
           "hear": "A slinkier hook."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.224,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "p1-der-mussolini",
@@ -13772,7 +14743,17 @@
           "try": "Raise to 7",
           "hear": "A fuller, droning pulse."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.26,
+          "tone": 0.628
+        },
+        "reverb": {
+          "size": 0.045,
+          "mix": 0.1
+        }
+      }
     },
     {
       "id": "p1-ninos-del-parque",
@@ -13877,7 +14858,17 @@
           "try": "Raise to 7",
           "hear": "An acid-like sequence."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.22,
+          "tone": 0.656
+        },
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.11
+        }
+      }
     },
     {
       "id": "p1-i-feel-space",
@@ -13973,7 +14964,22 @@
           "try": "Raise to 5",
           "hear": "A rounder, bouncier pattern."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.34,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "p1-i-ran-arp",
@@ -14069,7 +15075,22 @@
           "try": "Raise to 5.5",
           "hear": "A glassier chime."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.274,
+          "feedback": 0.38,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.21
+        }
+      }
     },
     {
       "id": "p1-moskow-diskow",
@@ -14160,7 +15181,13 @@
           "try": "Raise to 4.5",
           "hear": "A brighter chug."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "p1-do-ya-wanna-funk",
@@ -14255,7 +15282,17 @@
           "try": "Raise to 5",
           "hear": "A squelchier sequence."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.13
+        }
+      }
     },
     {
       "id": "p1-chase-sequence",
@@ -14359,7 +15396,22 @@
           "try": "Raise to 6",
           "hear": "A sharper, more urgent chase."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.326,
+          "feedback": 0.32,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.19
+        }
+      }
     },
     {
       "id": "p1-brokendate-pad",
@@ -14443,7 +15495,22 @@
           "try": "Raise to 0.5",
           "hear": "A more seasick haze."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "p1-14-31-pad",
@@ -14522,7 +15589,17 @@
           "try": "Set to 0",
           "hear": "A purer unison."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "p1-xtal-pad",
@@ -14604,7 +15681,17 @@
           "try": "Raise to 5.5",
           "hear": "A clearer, brighter pad."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "p1-africa-kalimba",
@@ -14614,7 +15701,7 @@
       "tags": ["pluck", "pop rock", "80s", "poly-mod"],
       "level": 3,
       "blurb": "A woody, ringing, kalimba-like pluck made by Oscillator B frequency-modulating Oscillator A.",
-      "how": "Oscillator B, a fifth and an octave up, modulates Oscillator A's pitch at audio rate: Poly-Mod. That adds a wooden, metallic ring to a plain triangle-like tone, and a short pluck finishes the thumb piano.",
+      "how": "Oscillator B, a fifth and an octave up, modulates Oscillator A's pitch at audio rate: Poly-Mod. That adds a wooden, metallic ring to a square wave with its top filtered off, and a short pluck finishes the thumb piano.",
       "phrase": {
         "bpm": 92,
         "loop": true,
@@ -14698,7 +15785,18 @@
           "try": "Set to 0",
           "hear": "An octave ratio: a rounder, marimba-like tone."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.462,
+          "feedback": 0.3,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.21
+        }
+      }
     },
     {
       "id": "p1-1901-pluck",
@@ -14779,7 +15877,22 @@
           "try": "Raise to 6",
           "hear": "A brighter, buzzier pluck."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.25
+        },
+        "delay": {
+          "time": 0.276,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "p1-cant-go-for-that",
@@ -14867,7 +15980,7 @@
       "tags": ["keys", "minneapolis", "80s"],
       "level": 2,
       "blurb": "A clean, slightly glassy keyboard line over a song with no bass at all.",
-      "how": "A pulse with a saw, a fairly open filter, and a little Poly-Mod from Oscillator B on A's pulse width for movement.",
+      "how": "One pulse wave through a fairly open filter, and nothing else in the mixer. Oscillator B is never heard: LO FREQ slows it to about two cycles a second, and the modulation section sends it to Oscillator A's pulse width, so the tone keeps thinning and filling out.",
       "phrase": {
         "bpm": 126,
         "loop": true,
@@ -14885,9 +15998,9 @@
       },
       "steps": [
         {
-          "title": "Glassy",
+          "title": "One pulse, and B slowed down",
           "module": "osc",
-          "why": "- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 4 · 41 %\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Osc B sawtooth off\n- Osc B triangle on\n- Osc B pulse off\n- OCTAVE (osc B) 0: Oscillator B as a slow LFO, off the keys.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B low frequency LO FREQ\n- Osc B keyboard off\n- OSC A 8\n- OSC B 0\n- CUTOFF 5.6 · 957 Hz\n- RESONANCE 1.5\n- KEYBOARD AMOUNT 6\n- ENVELOPE AMOUNT 1.5\n- ATTACK (filter env) 0 · 2 ms\n- DECAY (filter env) 5 · 170 ms\n- SUSTAIN (filter env) 4\n- RELEASE (filter env) 3.5 · 54 ms\n- ATTACK (loudness env) 0 · 2 ms\n- DECAY (loudness env) 5.5 · 270 ms\n- SUSTAIN (loudness env) 7\n- RELEASE (loudness env) 4 · 87 ms",
+          "why": "Oscillator A plays a pulse a little narrower than a square. Oscillator B is slowed to a second LFO and left at 0 in the mixer.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 4 · 41 %\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Osc B sawtooth off\n- Osc B triangle on\n- Osc B pulse off\n- OCTAVE (osc B) 0: Oscillator B as a slow LFO, off the keys.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B low frequency LO FREQ\n- Osc B keyboard off\n- OSC A 8\n- OSC B 0\n- CUTOFF 5.6 · 957 Hz\n- RESONANCE 1.5\n- KEYBOARD AMOUNT 6\n- ENVELOPE AMOUNT 1.5\n- ATTACK (filter env) 0 · 2 ms\n- DECAY (filter env) 5 · 170 ms\n- SUSTAIN (filter env) 4\n- RELEASE (filter env) 3.5 · 54 ms\n- ATTACK (loudness env) 0 · 2 ms\n- DECAY (loudness env) 5.5 · 270 ms\n- SUSTAIN (loudness env) 7\n- RELEASE (loudness env) 4 · 87 ms",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -14920,7 +16033,7 @@
         {
           "title": "Moving width",
           "module": "mod",
-          "why": "- AMOUNT OSC B 6\n- OSC B route DIRECT: the slow Oscillator B widens and narrows A's pulse.\n- To OSC A PW DIR\n- Listen for: a clean line with a gentle, shifting shimmer.",
+          "why": "Oscillator B goes to the width of the pulse on the DIRECT bus, so it is always moving. The real LFO is still free.\n- AMOUNT OSC B 6\n- OSC B route DIRECT: the slow Oscillator B widens and narrows A's pulse.\n- To OSC A PW DIR\n- Listen for: a clean line with a gentle, shifting shimmer.",
           "set": {
             "mod.oscBAmt": 6,
             "mod.oscBRoute": "direct",
@@ -14942,7 +16055,17 @@
           "try": "Raise to 8",
           "hear": "A deeper sweep."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.205,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "p1-pinball-bumper",
@@ -15018,12 +16141,12 @@
     {
       "id": "p1-geiger-clicks",
       "name": "Geiger Counter Clicks",
-      "ref": "Irregular, crackling clicks of noise, each a little different, like a Geiger counter",
+      "ref": "A steady run of dry clicks of noise, each a different colour, like a Geiger counter near something warm",
       "artist": "Electronic sound effects",
-      "tags": ["fx", "electronic", "70s", "clicks", "random"],
+      "tags": ["fx", "electronic", "70s", "clicks"],
       "level": 2,
-      "blurb": "Irregular, crackling clicks like a Geiger counter, from noise and the repeating envelope.",
-      "how": "Noise through an open filter, with REPEAT firing a tiny envelope from the LFO for a steady stream of clicks. Oscillator B, at LO FREQ as a second LFO, shakes the cutoff, so each click sounds a little different.",
+      "blurb": "A steady run of dry clicks, no two the same colour, from noise and the repeating envelope.",
+      "how": "Noise through an open filter, with REPEAT firing a tiny envelope from the LFO for a steady stream of clicks. Oscillator B, at LO FREQ as a second LFO, jumps the cutoff between two places at a speed of its own, so the clicks come evenly but not alike. A real counter is uneven in time too: the first thing to try below does that with a cable.",
       "phrase": {
         "bpm": 100,
         "loop": true,
@@ -15053,9 +16176,9 @@
           }
         },
         {
-          "title": "Uneven",
+          "title": "A different colour each time",
           "module": "mod",
-          "why": "- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 2 · 22 %\n- Osc B low frequency LO FREQ\n- Osc B keyboard off\n- OCTAVE (osc B) 0: Oscillator B as a second LFO, off the keys.\n- FREQUENCY (osc B) 4 · +5.6 st\n- AMOUNT OSC B 6\n- OSC B route DIRECT\n- To FILTER DIR: it shakes the cutoff, so each click has a different colour.\n- Listen for: a crackling, ticking stream.",
+          "why": "- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 2 · 22 %\n- Osc B low frequency LO FREQ\n- Osc B keyboard off\n- OCTAVE (osc B) 0: Oscillator B as a second LFO, off the keys.\n- FREQUENCY (osc B) 4 · +5.6 st\n- AMOUNT OSC B 6\n- OSC B route DIRECT\n- To FILTER DIR: it shakes the cutoff, so each click has a different colour.\n- Listen for: an even stream of ticks, some bright and some dull.",
           "set": {
             "oscB.saw": false,
             "oscB.tri": false,
@@ -15076,6 +16199,11 @@
       },
       "tweaks": [
         {
+          "id": "mix.oscB",
+          "try": "Patch MIXER to LFO CV, then raise to 8",
+          "hear": "Oscillator B now speeds the clock up and slows it down. The clicks bunch and scatter as a real counter’s do, with a low knock under them."
+        },
+        {
           "id": "lfo.rate",
           "try": "Raise to 9",
           "hear": "A frantic, dangerous counter."
@@ -15095,7 +16223,7 @@
       "tags": ["fx", "electro", "90s", "underwater"],
       "level": 2,
       "blurb": "Bubbling, gurgling resonant pops, the underwater world of Detroit electro.",
-      "how": "A resonant filter on a square, with REPEAT firing short envelopes and the LFO's saw also routed to the filter, so each bubble rises.",
+      "how": "A resonant filter on a square, with REPEAT firing short envelopes: the filter snaps open and falls shut about five times a second, and each fall is a bubble. The LFO's saw is routed to the filter as well. It climbs through every cycle, so it holds the end of each bubble up a little.",
       "phrase": {
         "bpm": 120,
         "loop": true,
@@ -15131,7 +16259,7 @@
         {
           "title": "Bubbles",
           "module": "mod",
-          "why": "- Repeat on\n- Drone off\n- FREQUENCY (lfo rate) 7 · 5.07 Hz: the LFO re-fires both envelopes.\n- LFO sawtooth on\n- LFO triangle off\n- LFO pulse off\n- AMOUNT LFO 4\n- LFO route DIRECT\n- To FILTER DIR: and its saw lifts the cutoff in each cycle.\n- Listen for: gurgling, rising bubbles.",
+          "why": "- Repeat on\n- Drone off\n- FREQUENCY (lfo rate) 7 · 5.07 Hz: the LFO re-fires both envelopes.\n- LFO sawtooth on\n- LFO triangle off\n- LFO pulse off\n- AMOUNT LFO 4\n- LFO route DIRECT\n- To FILTER DIR: and its saw climbs through each cycle, against the falling envelope.\n- Listen for: a gurgling run of round, wet pops.",
           "set": {
             "mode.repeat": true,
             "mode.drone": false,
@@ -15159,7 +16287,22 @@
           "try": "Lower to 6",
           "hear": "Bigger, slower bubbles."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.4,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "p1-droid-chatter",
@@ -15245,7 +16388,18 @@
           "try": "Raise to 2.5",
           "hear": "Sad, sliding droid moans."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.211,
+          "feedback": 0.26,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.068,
+          "mix": 0.13
+        }
+      }
     },
     {
       "id": "p1-space-invaders",
@@ -15392,7 +16546,13 @@
           "try": "Raise to 5.5",
           "hear": "A ringing, bell-like clank."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "p1-moments-snap",
@@ -15452,7 +16612,13 @@
           "try": "Raise to 4.5",
           "hear": "A longer, brushy snap."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "p1-miami-boom",
@@ -15462,7 +16628,7 @@
       "tags": ["perc", "miami bass", "80s", "808"],
       "level": 1,
       "blurb": "A huge, long, sub-shaking boom, the low end Miami bass was built on.",
-      "how": "A triangle very low with the filter envelope routed to both oscillators' pitch for the kick at the start, and a long decay.",
+      "how": "Oscillator B's triangle on its own, two octaves down. The filter envelope is routed to its pitch, so each hit starts about four semitones sharp and drops at once, which is the kick at the front. The long decay is the boom.",
       "phrase": {
         "bpm": 128,
         "loop": true,
@@ -15604,7 +16770,13 @@
           "try": "Raise to 5.5",
           "hear": "A brighter, rasping stab."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.15
+        }
+      }
     },
     {
       "id": "p1-rosanna-brass",
@@ -15678,7 +16850,17 @@
           "try": "Raise to 0.3",
           "hear": "A wider section."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.28
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.21
+        }
+      }
     },
     {
       "id": "p1-loves-theme-strings",
@@ -15768,7 +16950,17 @@
           "try": "Raise to 5",
           "hear": "A slower, more legato bow."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.416,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.27
+        }
+      }
     },
     {
       "id": "p1-cello-sustain",
@@ -15851,7 +17043,13 @@
           "try": "Raise to 1.4",
           "hear": "A more expressive vibrato."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.29
+        }
+      }
     },
     {
       "id": "p1-songbird-sax",
@@ -15938,7 +17136,18 @@
           "try": "Raise to 5",
           "hear": "A brighter, more nasal reed."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.26,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "p1-down-under-flute",
@@ -16028,7 +17237,13 @@
           "try": "Raise to 3.5",
           "hear": "A stronger chiff."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.21
+        }
+      }
     },
     {
       "id": "p1-aguirre-drone",
@@ -16101,7 +17316,17 @@
           "try": "Lower to 0",
           "hear": "A slower breath."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 1,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "p1-industrial-drone",
@@ -16172,7 +17397,17 @@
           "try": "Raise to 7",
           "hear": "Harsh, noise-like grit."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.26,
+          "tone": 0.582
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "p1-your-love-seq",
@@ -16268,7 +17503,809 @@
           "try": "Raise to 5",
           "hear": "Notes that blur together."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
+    },
+    {
+      "id": "p1-rattling-lute",
+      "name": "Rattling Lute",
+      "ref": "A plucked string with a loose rattle on it, the kind some lutes and harps are built to have",
+      "artist": "Desert blues",
+      "tags": ["pluck", "buzz", "string"],
+      "level": 3,
+      "blurb": "A dry plucked string with a buzz that fades before the note does.",
+      "how": "Many lutes and harps carry a scrap of metal or a flat bridge that makes the string rattle. Here Oscillator B is the rattle. It is kept out of the mixer and sent to the filter, which it opens and shuts once for each of its own cycles, so it roughens the note without adding one. B is tuned an octave above A and very slightly sharp, so the rattle slowly changes as the note rings.",
+      "phrase": {
+        "bpm": 98,
+        "loop": true,
+        "steps": [
+          [0, 57, 0.45],
+          [0.5, 60, 0.45],
+          [1, 62, 0.7],
+          [1.75, 60, 0.2],
+          [2, 64, 0.95],
+          [3, 62, 0.45],
+          [3.5, 60, 0.45],
+          [4, 57, 0.45],
+          [4.5, 55, 0.45],
+          [5, 57, 0.7],
+          [5.75, 60, 0.2],
+          [6, 57, 1.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A thin string",
+          "module": "osc",
+          "why": "Oscillator A alone, on a narrow pulse, which has the nasal tone of a string plucked near its end.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 2.5 · 27 %\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- OSC A 9\n- OSC B 0\n- NOISE/EXT 0\n- Listen for: a thin, reedy held tone.",
+          "set": {
+            "oscA.saw": false,
+            "oscA.pulse": true,
+            "oscA.pw": 2.5,
+            "oscA.octave": "2",
+            "oscA.freq": 0,
+            "oscA.sync": false,
+            "mix.oscA": 9,
+            "mix.oscB": 0,
+            "mix.noise": 0
+          }
+        },
+        {
+          "title": "Pluck it",
+          "module": "filter",
+          "why": "Both envelopes strike at once and have no sustain. The filter falls faster than the volume, as the brightness of a string goes first.\n- CUTOFF 3.4 · 209 Hz\n- RESONANCE 2.5\n- ENVELOPE AMOUNT 4.5\n- KEYBOARD AMOUNT 7\n- ATTACK (filter env) 0 · 2 ms\n- DECAY (filter env) 5.8 · 350 ms\n- SUSTAIN (filter env) 0\n- RELEASE (filter env) 5.8 · 480 ms\n- ATTACK (loudness env) 0 · 2 ms\n- DECAY (loudness env) 7 · 1.0 s\n- SUSTAIN (loudness env) 0\n- RELEASE (loudness env) 6.2 · 690 ms\n- Listen for: a clean plucked string that goes dull as it fades.",
+          "set": {
+            "filter.cutoff": 3.4,
+            "filter.res": 2.5,
+            "filter.env": 4.5,
+            "filter.kbd": 7,
+            "fenv.attack": 0,
+            "fenv.decay": 5.8,
+            "fenv.sustain": 0,
+            "fenv.release": 5.8,
+            "aenv.attack": 0,
+            "aenv.decay": 7,
+            "aenv.sustain": 0,
+            "aenv.release": 6.2
+          }
+        },
+        {
+          "title": "Tune the rattle",
+          "module": "osc",
+          "why": "Oscillator B is a sawtooth an octave above A, following the keys, and stays at 0 in the mixer.\n- Osc B sawtooth on\n- Osc B triangle off\n- Osc B pulse off\n- OCTAVE (osc B) 3\n- FREQUENCY (osc B) 0.04 · +0.1 st: a few hundredths of a semitone sharp, so the rattle never sits still.\n- Osc B keyboard on\n- Osc B low frequency NORMAL\n- Listen for: no change yet: nothing is listening to B.",
+          "set": {
+            "oscB.saw": true,
+            "oscB.tri": false,
+            "oscB.pulse": false,
+            "oscB.octave": "3",
+            "oscB.freq": 0.04,
+            "oscB.kbd": true,
+            "oscB.lo": "normal"
+          }
+        },
+        {
+          "title": "Loosen the bridge",
+          "module": "mod",
+          "why": "B goes to the filter on the DIRECT bus, hundreds of times a second. That is too fast to hear as a wobble and arrives as a buzz.\n- AMOUNT OSC B 6.5\n- OSC B route DIRECT\n- To FILTER DIR\n- Listen for: a rattle on the front of every note, gone before the string stops.",
+          "set": {
+            "mod.oscBAmt": 6.5,
+            "mod.oscBRoute": "direct",
+            "mod.toFilter": "direct"
+          }
+        }
+      ],
+      "context": {
+        "mod.oscBAmt": "In this sound: how loose the rattle is.",
+        "oscB.freq": "In this sound: how fast the rattle drifts against the string.",
+        "mix.oscB": "In this sound: at 0. You hear what B does and not B."
+      },
+      "tweaks": [
+        {
+          "id": "mod.oscBAmt",
+          "try": "Move between 0 and 9",
+          "hear": "From a clean string to one that buzzes like a comb and paper."
+        },
+        {
+          "id": "oscB.freq",
+          "try": "Raise to 2",
+          "hear": "The rattle no longer agrees with the string, and it turns to metal."
+        },
+        {
+          "id": "aenv.decay",
+          "try": "Lower to 5.5",
+          "hear": "A damped string: all rattle and no ring."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.431,
+          "feedback": 0.28,
+          "mix": 0.15
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
+    },
+    {
+      "id": "p1-one-clock-arp",
+      "name": "One-Clock Arpeggio",
+      "ref": "Held chords broken into sixteenths, each note opening and closing on the same clock that plays it",
+      "artist": "Italo disco",
+      "tags": ["seq", "arpeggio", "disco"],
+      "level": 2,
+      "blurb": "Hold three keys and a rolling line comes out, every note with the same little “wow”.",
+      "how": "The LFO does two jobs at once. It steps the arpeggiator, one note for each of its cycles, and its triangle also moves the filter. Because the note and the sweep come from one clock, every note starts with the filter low and opens it on the way, exactly alike. The filter envelope is not used at all. Three keys in groups of four sixteenths means the pattern leans on a different note each beat.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 45, 3.99, 0.8],
+          [0, 52, 3.99, 0.8],
+          [0, 60, 3.99, 0.8],
+          [4, 41, 3.99, 0.8],
+          [4, 48, 3.99, 0.8],
+          [4, 57, 3.99, 0.8],
+          [8, 48, 3.99, 0.8],
+          [8, 55, 3.99, 0.8],
+          [8, 64, 3.99, 0.8],
+          [12, 43, 3.99, 0.8],
+          [12, 50, 3.99, 0.8],
+          [12, 59, 3.99, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A saw with a hollow note under it",
+          "module": "osc",
+          "why": "Oscillator A is a sawtooth. Oscillator B is a square wave an octave below it, a hair sharp, for weight.\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 5 · 50 %\n- OCTAVE (osc B) 1\n- FREQUENCY (osc B) 0.08 · +0.1 st\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 7\n- OSC B 5\n- NOISE/EXT 0\n- Listen for: a full, buzzy tone. Hold three keys: with the arpeggiator off you get one note.",
+          "set": {
+            "oscA.saw": true,
+            "oscA.pulse": false,
+            "oscA.octave": "2",
+            "oscA.freq": 0,
+            "oscA.sync": false,
+            "oscB.saw": false,
+            "oscB.tri": false,
+            "oscB.pulse": true,
+            "oscB.pw": 5,
+            "oscB.octave": "1",
+            "oscB.freq": 0.08,
+            "oscB.lo": "normal",
+            "oscB.kbd": true,
+            "mix.oscA": 7,
+            "mix.oscB": 5,
+            "mix.noise": 0
+          }
+        },
+        {
+          "title": "Let the LFO play the chord",
+          "module": "mode",
+          "why": "ARP at UP plays the keys you hold from the lowest to the highest and round again. It has no speed of its own: it takes one step for each cycle of the LFO.\n- Arpeggiator UP\n- FREQUENCY (lfo rate) 7.77 · 8.00 Hz: sixteenth notes at 120 bpm. It runs all the time and does not wait for your keys, so the first note of a chord can come a little early.\n- Repeat off\n- Drone off\n- RATE 0 · off\n- Listen for: three held keys running upwards. Add a fourth and the pattern grows by a note.",
+          "set": {
+            "arp.mode": "up",
+            "lfo.rate": 7.77,
+            "mode.repeat": false,
+            "mode.drone": false,
+            "glide.rate": 0
+          }
+        },
+        {
+          "title": "Short, even notes",
+          "module": "amp",
+          "why": "Each step holds its note for half its time. The release fills most of the rest.\n- ATTACK (loudness env) 0 · 2 ms\n- DECAY (loudness env) 5 · 170 ms\n- SUSTAIN (loudness env) 8\n- RELEASE (loudness env) 4.6 · 150 ms\n- Listen for: notes that nearly touch.",
+          "set": {
+            "aenv.attack": 0,
+            "aenv.decay": 5,
+            "aenv.sustain": 8,
+            "aenv.release": 4.6
+          }
+        },
+        {
+          "title": "Half-close the filter",
+          "module": "filter",
+          "why": "This is the middle of the sweep to come. ENVELOPE AMOUNT stays at 0: the LFO will do the envelope’s work.\n- CUTOFF 4.6 · 480 Hz\n- RESONANCE 4.5\n- ENVELOPE AMOUNT 0\n- KEYBOARD AMOUNT 5\n- Listen for: a duller line, every note the same from start to finish.",
+          "set": {
+            "filter.cutoff": 4.6,
+            "filter.res": 4.5,
+            "filter.env": 0,
+            "filter.kbd": 5
+          }
+        },
+        {
+          "title": "The same LFO on the filter",
+          "module": "mod",
+          "why": "The triangle is at its lowest as each step begins and at its highest half a step later.\n- LFO sawtooth off\n- LFO triangle on\n- LFO pulse off\n- AMOUNT LFO 6: nearly two octaves either side of the CUTOFF knob.\n- LFO route DIRECT\n- To FILTER DIR\n- Listen for: a small “wow” inside every note. Turn LFO FREQUENCY: the notes and the sweeps speed up together.",
+          "set": {
+            "lfo.saw": false,
+            "lfo.tri": true,
+            "lfo.pulse": false,
+            "mod.lfoAmt": 6,
+            "mod.lfoRoute": "direct",
+            "mod.toFilter": "direct"
+          }
+        }
+      ],
+      "context": {
+        "lfo.rate": "In this sound: the tempo of the notes and the speed of the sweep, both at once.",
+        "mod.lfoAmt": "In this sound: how far each note opens.",
+        "arp.mode": "In this sound: UP, from the lowest key held to the highest."
+      },
+      "tweaks": [
+        {
+          "id": "mod.lfoAmt",
+          "try": "Move between 2 and 8",
+          "hear": "From a plain run of notes to one that quacks. The rhythm does not change."
+        },
+        {
+          "id": "lfo.saw",
+          "try": "Switch the triangle off and the sawtooth on",
+          "hear": "The sweep now climbs through the whole step, so each note starts darker and is still opening as it fades."
+        },
+        {
+          "id": "arp.mode",
+          "try": "Switch to UP/DOWN",
+          "hear": "Three keys now make a pattern of four notes, so it sits square on the beat and stops rolling."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
+    },
+    {
+      "id": "p1-paper-lanterns",
+      "name": "Paper Lanterns",
+      "ref": "A soft arpeggio climbing and falling in triplets while its tone fills and thins at a speed of its own",
+      "artist": "Minimalism",
+      "tags": ["seq", "arpeggio", "minimalism"],
+      "level": 3,
+      "blurb": "Four held keys rise and fall in triplets, and the colour of the notes drifts across them.",
+      "how": "The LFO is busy: it is the arpeggiator’s clock. So Oscillator B is dropped to LO FREQ, taken out of the mixer and made into a second LFO, which slowly moves the width of Oscillator A’s pulse. The two speeds have nothing to do with each other. The notes come round every two beats and the colour comes round when it likes, so no bar sounds quite like the one before.",
+      "phrase": {
+        "bpm": 99,
+        "loop": true,
+        "steps": [
+          [0, 52, 3.99, 0.8],
+          [0, 59, 3.99, 0.8],
+          [0, 62, 3.99, 0.8],
+          [0, 67, 3.99, 0.8],
+          [4, 48, 3.99, 0.8],
+          [4, 55, 3.99, 0.8],
+          [4, 62, 3.99, 0.8],
+          [4, 64, 3.99, 0.8],
+          [8, 45, 3.99, 0.8],
+          [8, 52, 3.99, 0.8],
+          [8, 60, 3.99, 0.8],
+          [8, 67, 3.99, 0.8],
+          [12, 47, 3.99, 0.8],
+          [12, 54, 3.99, 0.8],
+          [12, 62, 3.99, 0.8],
+          [12, 69, 3.99, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "One pulse",
+          "module": "osc",
+          "why": "Oscillator A alone, on its pulse wave: the only wave whose shape can be moved.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 4 · 41 %\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- OSC A 8\n- OSC B 0\n- NOISE/EXT 0\n- Listen for: a hollow, slightly reedy tone.",
+          "set": {
+            "oscA.saw": false,
+            "oscA.pulse": true,
+            "oscA.pw": 4,
+            "oscA.octave": "2",
+            "oscA.freq": 0,
+            "oscA.sync": false,
+            "mix.oscA": 8,
+            "mix.oscB": 0,
+            "mix.noise": 0
+          }
+        },
+        {
+          "title": "Up and down in triplets",
+          "module": "mode",
+          "why": "UP/DOWN climbs the keys and comes back without playing the ends twice. Four keys make six notes, which is two beats of triplets.\n- Arpeggiator UP/DOWN\n- FREQUENCY (lfo rate) 6.96 · 4.95 Hz: three notes to a beat at 99 bpm.\n- Repeat off\n- Drone off\n- RATE 0 · off\n- Listen for: hold four keys: up, down, and round again.",
+          "set": {
+            "arp.mode": "updown",
+            "lfo.rate": 6.96,
+            "mode.repeat": false,
+            "mode.drone": false,
+            "glide.rate": 0
+          }
+        },
+        {
+          "title": "Rounded notes that hang on",
+          "module": "filter",
+          "why": "A small filter envelope gives each note a soft front. The volume envelope has a release longer than a step, so each note rings until the next one takes over.\n- CUTOFF 4.8 · 551 Hz\n- RESONANCE 2\n- ENVELOPE AMOUNT 3\n- KEYBOARD AMOUNT 6\n- ATTACK (filter env) 0 · 2 ms\n- DECAY (filter env) 5 · 170 ms\n- SUSTAIN (filter env) 1\n- RELEASE (filter env) 5 · 220 ms\n- ATTACK (loudness env) 0 · 2 ms\n- DECAY (loudness env) 6 · 420 ms\n- SUSTAIN (loudness env) 3\n- RELEASE (loudness env) 5.8 · 480 ms\n- Listen for: soft, rounded plucks with no gaps between them.",
+          "set": {
+            "filter.cutoff": 4.8,
+            "filter.res": 2,
+            "filter.env": 3,
+            "filter.kbd": 6,
+            "fenv.attack": 0,
+            "fenv.decay": 5,
+            "fenv.sustain": 1,
+            "fenv.release": 5,
+            "aenv.attack": 0,
+            "aenv.decay": 6,
+            "aenv.sustain": 3,
+            "aenv.release": 5.8
+          }
+        },
+        {
+          "title": "Turn Oscillator B into a second LFO",
+          "module": "osc",
+          "why": "LO FREQ drops B far below hearing. KYBD off keeps its speed the same on every note, and it is at 0 in the mixer.\n- Osc B sawtooth off\n- Osc B triangle on\n- Osc B pulse off\n- Osc B low frequency LO FREQ\n- Osc B keyboard off\n- OCTAVE (osc B) 0\n- FREQUENCY (osc B) −3.6 · -5 st: one cycle in about two seconds.\n- Listen for: no change yet: nothing is listening to B.",
+          "set": {
+            "oscB.saw": false,
+            "oscB.tri": true,
+            "oscB.pulse": false,
+            "oscB.lo": "lo",
+            "oscB.kbd": false,
+            "oscB.octave": "0",
+            "oscB.freq": -3.6
+          }
+        },
+        {
+          "title": "Move the width",
+          "module": "mod",
+          "why": "B goes to Oscillator A’s pulse width on the DIRECT bus. The real LFO is sent nowhere, so it only keeps time.\n- AMOUNT OSC B 6.5\n- OSC B route DIRECT\n- To OSC A PW DIR\n- AMOUNT LFO 0\n- Listen for: the same six notes over and over, thinning and filling out across them.",
+          "set": {
+            "mod.oscBAmt": 6.5,
+            "mod.oscBRoute": "direct",
+            "mod.toAPw": "direct",
+            "mod.lfoAmt": 0
+          }
+        }
+      ],
+      "context": {
+        "oscB.freq": "In this sound: how fast the colour drifts. It is not tied to the notes.",
+        "mod.oscBAmt": "In this sound: how far the pulse thins and fills.",
+        "lfo.rate": "In this sound: only the clock. It moves nothing else."
+      },
+      "tweaks": [
+        {
+          "id": "filter.cutoff",
+          "try": "Move between 4 and 6.2",
+          "hear": "The lanterns go from behind paper to lit and close by."
+        },
+        {
+          "id": "oscB.freq",
+          "try": "Raise to 0",
+          "hear": "The colour now changes from note to note and not from bar to bar, a quick flicker."
+        },
+        {
+          "id": "mod.oscBAmt",
+          "try": "Compare 0 with 6.5",
+          "hear": "At 0 every pass is the same and the ear stops listening."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.585,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.27
+        }
+      }
+    },
+    {
+      "id": "p1-tearing-ladder",
+      "name": "Tearing Ladder",
+      "ref": "An arpeggio in which every rung rips: hard sync swept by the envelope sixteen times a bar",
+      "artist": "Electro",
+      "tags": ["seq", "arpeggio", "electro"],
+      "level": 3,
+      "blurb": "Held chords turned into a run of short, tearing notes that all stay in tune.",
+      "how": "SYNC makes Oscillator A start again with every cycle of Oscillator B, so B holds the note and A only sets the tone. The filter envelope pushes A’s frequency up at the front of each note and lets it fall: that is the tear. The arpeggiator strikes the envelopes afresh on every step, so one held chord tears sixteen times a bar without a finger moving.",
+      "phrase": {
+        "bpm": 93,
+        "loop": true,
+        "steps": [
+          [0, 52, 2.99, 0.8],
+          [0, 55, 2.99, 0.8],
+          [0, 59, 2.99, 0.8],
+          [0, 64, 2.99, 0.8],
+          [3, 55, 0.99, 0.8],
+          [3, 59, 0.99, 0.8],
+          [3, 62, 0.99, 0.8],
+          [4, 48, 2.99, 0.8],
+          [4, 52, 2.99, 0.8],
+          [4, 55, 2.99, 0.8],
+          [4, 60, 2.99, 0.8],
+          [7, 50, 0.99, 0.8],
+          [7, 54, 0.99, 0.8],
+          [7, 57, 0.99, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Lock A to B",
+          "module": "osc",
+          "why": "Oscillator A sits an octave above B and SYNC is on. B is a triangle, quiet in the mixer, which keeps the bottom of the note solid.\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 3\n- FREQUENCY (osc A) 1 · +1.4 st\n- Sync on\n- Osc B sawtooth off\n- Osc B triangle on\n- Osc B pulse off\n- OCTAVE (osc B) 2\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 8\n- OSC B 4\n- NOISE/EXT 0\n- Listen for: turn Oscillator A’s FREQUENCY: the tone changes and the note does not.",
+          "set": {
+            "oscA.saw": true,
+            "oscA.pulse": false,
+            "oscA.octave": "3",
+            "oscA.freq": 1,
+            "oscA.sync": true,
+            "oscB.saw": false,
+            "oscB.tri": true,
+            "oscB.pulse": false,
+            "oscB.octave": "2",
+            "oscB.freq": 0,
+            "oscB.lo": "normal",
+            "oscB.kbd": true,
+            "mix.oscA": 8,
+            "mix.oscB": 4,
+            "mix.noise": 0
+          }
+        },
+        {
+          "title": "Leave the filter open",
+          "module": "filter",
+          "why": "The tear is in the oscillator, so the filter lets most of it through.\n- CUTOFF 6.6 · 1.9 kHz\n- RESONANCE 1.5\n- ENVELOPE AMOUNT 1.5\n- KEYBOARD AMOUNT 5\n- Listen for: a bright, hard tone.",
+          "set": {
+            "filter.cutoff": 6.6,
+            "filter.res": 1.5,
+            "filter.env": 1.5,
+            "filter.kbd": 5
+          }
+        },
+        {
+          "title": "A short envelope for the tear",
+          "module": "env",
+          "why": "The filter envelope falls to nothing in under two tenths of a second. The volume envelope keeps each note up until the step ends, then stops it quickly.\n- ATTACK (filter env) 0 · 2 ms\n- DECAY (filter env) 5 · 170 ms\n- SUSTAIN (filter env) 0\n- RELEASE (filter env) 4 · 87 ms\n- ATTACK (loudness env) 0 · 2 ms\n- DECAY (loudness env) 5 · 170 ms\n- SUSTAIN (loudness env) 7\n- RELEASE (loudness env) 3.6 · 60 ms\n- Listen for: a firm note with a clean end.",
+          "set": {
+            "fenv.attack": 0,
+            "fenv.decay": 5,
+            "fenv.sustain": 0,
+            "fenv.release": 4,
+            "aenv.attack": 0,
+            "aenv.decay": 5,
+            "aenv.sustain": 7,
+            "aenv.release": 3.6
+          }
+        },
+        {
+          "title": "Send the envelope to A’s pitch",
+          "module": "mod",
+          "why": "FIL ENV goes to OSC A FREQ on the DIRECT bus. With SYNC on, that sweeps the overtones and leaves the note where it is.\n- AMOUNT FIL ENV 7: each note starts with A about an octave higher.\n- FIL ENV route DIRECT\n- To OSC A FREQ DIR\n- Listen for: a rip at the front of the note, like tape torn off a box.",
+          "set": {
+            "mod.envAmt": 7,
+            "mod.envRoute": "direct",
+            "mod.toAFreq": "direct"
+          }
+        },
+        {
+          "title": "Sixteen a bar",
+          "module": "mode",
+          "why": "ARP at UP, stepped by the LFO. RETRIG makes sure every step strikes both envelopes.\n- Arpeggiator UP\n- FREQUENCY (lfo rate) 7.34 · 6.20 Hz: sixteenth notes at 93 bpm.\n- Retrigger on\n- Repeat off\n- Drone off\n- RATE 0 · off\n- Listen for: a ladder of tearing notes, every one in tune.",
+          "set": {
+            "arp.mode": "up",
+            "lfo.rate": 7.34,
+            "mode.retrig": true,
+            "mode.repeat": false,
+            "mode.drone": false,
+            "glide.rate": 0
+          }
+        }
+      ],
+      "context": {
+        "mod.envAmt": "In this sound: how far A is thrown up at the front of each note, so how long the rip is.",
+        "oscA.sync": "In this sound: on, so sweeping A changes the tone and not the note.",
+        "lfo.rate": "In this sound: the arpeggiator’s clock."
+      },
+      "tweaks": [
+        {
+          "id": "mod.envAmt",
+          "try": "Move between 3 and 9",
+          "hear": "From a click at the front of each note to a long rip through it."
+        },
+        {
+          "id": "oscA.sync",
+          "try": "Switch SYNC off",
+          "hear": "The rip becomes a drop in pitch, and the ladder falls out of tune: the lock was what held it."
+        },
+        {
+          "id": "fenv.decay",
+          "try": "Raise to 6.5",
+          "hear": "The tear is still falling when the next note strikes, so the line never settles."
+        }
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.694
+        },
+        "delay": {
+          "time": 0.457,
+          "feedback": 0.3,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.15
+        }
+      }
+    },
+    {
+      "id": "p1-glass-staircase",
+      "name": "Glass Staircase",
+      "ref": "Slow bells climbing a held chord, the last of each left to ring",
+      "artist": "Ambient",
+      "tags": ["seq", "arpeggio", "bells"],
+      "level": 3,
+      "blurb": "Hold a chord and glass bells walk up it, two to a beat. Let go and the last one rings on.",
+      "how": "Oscillator B, out of the mixer, shakes Oscillator A’s pitch at the speed of a note. That is Poly-Mod, and it turns a square wave into glass. The arpeggiator then strikes the bells for you, one key at a time. This synth has one voice, so each bell stops the one before it. The riff lifts its hands for the last beat of a chord, and there you hear how long a bell really is.",
+      "phrase": {
+        "bpm": 76,
+        "loop": true,
+        "steps": [
+          [0, 60, 2.9, 0.8],
+          [0, 64, 2.9, 0.8],
+          [0, 71, 2.9, 0.8],
+          [4, 57, 2.9, 0.8],
+          [4, 64, 2.9, 0.8],
+          [4, 67, 2.9, 0.8],
+          [8, 53, 2.9, 0.8],
+          [8, 60, 2.9, 0.8],
+          [8, 69, 2.9, 0.8],
+          [12, 55, 3.99, 0.8],
+          [12, 62, 3.99, 0.8],
+          [12, 71, 3.99, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A square wave, and B out of sight",
+          "module": "osc",
+          "why": "Oscillator A is the bell’s body. B is a triangle an octave and a minor third above it, following the keys, and at 0 in the mixer: you will hear what it does and not what it is.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %\n- OCTAVE (osc A) 2\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle on\n- Osc B pulse off\n- OCTAVE (osc B) 3\n- FREQUENCY (osc B) 2.15 · +3 st\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 8\n- OSC B 0\n- NOISE/EXT 0\n- Listen for: a plain, hollow tone.",
+          "set": {
+            "oscA.saw": false,
+            "oscA.pulse": true,
+            "oscA.pw": 5,
+            "oscA.octave": "2",
+            "oscA.sync": false,
+            "oscB.saw": false,
+            "oscB.tri": true,
+            "oscB.pulse": false,
+            "oscB.octave": "3",
+            "oscB.freq": 2.15,
+            "oscB.lo": "normal",
+            "oscB.kbd": true,
+            "mix.oscA": 8,
+            "mix.oscB": 0,
+            "mix.noise": 0
+          }
+        },
+        {
+          "title": "Shake A with B",
+          "module": "mod",
+          "why": "B goes to Oscillator A’s pitch on the DIRECT bus. It is far too fast to hear as vibrato: it adds tones that fall between the notes of the scale.\n- AMOUNT OSC B 5\n- OSC B route DIRECT\n- To OSC A FREQ DIR\n- FREQUENCY (osc A) −0.25 · -0.4 st: the shaking pulls A a little sharp, and this brings it back.\n- Listen for: glass, held for ever.",
+          "set": {
+            "mod.oscBAmt": 5,
+            "mod.oscBRoute": "direct",
+            "mod.toAFreq": "direct",
+            "oscA.freq": -0.25
+          }
+        },
+        {
+          "title": "Strike it",
+          "module": "amp",
+          "why": "No sustain on either envelope, so the note is a strike and a fade. The filter closes as it fades, as a bell loses its top first.\n- CUTOFF 5.2 · 726 Hz\n- RESONANCE 0\n- ENVELOPE AMOUNT 3\n- KEYBOARD AMOUNT 8\n- ATTACK (filter env) 0 · 2 ms\n- DECAY (filter env) 6.4 · 600 ms\n- SUSTAIN (filter env) 0\n- RELEASE (filter env) 6.4 · 840 ms\n- ATTACK (loudness env) 0 · 2 ms\n- DECAY (loudness env) 8 · 2.5 s\n- SUSTAIN (loudness env) 0\n- RELEASE (loudness env) 8 · 3.8 s\n- Listen for: one long bell for each key.",
+          "set": {
+            "filter.cutoff": 5.2,
+            "filter.res": 0,
+            "filter.env": 3,
+            "filter.kbd": 8,
+            "fenv.attack": 0,
+            "fenv.decay": 6.4,
+            "fenv.sustain": 0,
+            "fenv.release": 6.4,
+            "aenv.attack": 0,
+            "aenv.decay": 8,
+            "aenv.sustain": 0,
+            "aenv.release": 8
+          }
+        },
+        {
+          "title": "Climb the chord",
+          "module": "mode",
+          "why": "ARP at UP. The LFO is slow here, two notes to a beat, so each bell has time to speak.\n- Arpeggiator UP\n- FREQUENCY (lfo rate) 5.83 · 2.53 Hz: eighth notes at 76 bpm.\n- Retrigger on\n- Repeat off\n- Drone off\n- RATE 0 · off\n- Listen for: three bells going up, twice. Lift your hands and the last one rings.",
+          "set": {
+            "arp.mode": "up",
+            "lfo.rate": 5.83,
+            "mode.retrig": true,
+            "mode.repeat": false,
+            "mode.drone": false,
+            "glide.rate": 0
+          }
+        }
+      ],
+      "context": {
+        "mod.oscBAmt": "In this sound: how much metal is in the glass. It also pulls the pitch, so retune with Oscillator A’s FREQUENCY.",
+        "aenv.release": "In this sound: how long the last bell rings once you let go.",
+        "lfo.rate": "In this sound: the arpeggiator’s clock."
+      },
+      "tweaks": [
+        {
+          "id": "filter.cutoff",
+          "try": "Move between 4 and 6.5",
+          "hear": "From bells under water to bells in a bright room."
+        },
+        {
+          "id": "oscB.freq",
+          "try": "Turn slowly between 0 and 5",
+          "hear": "Each position is a different glass. At 0 it is an exact octave and the clash disappears."
+        },
+        {
+          "id": "aenv.release",
+          "try": "Lower to 4",
+          "hear": "The staircase stops dead with your hands, and the last beat of each chord is silent."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.571,
+          "feedback": 0.4,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.36
+        }
+      }
+    },
+    {
+      "id": "p1-squeaking-climb",
+      "name": "Squeaking Climb",
+      "ref": "A triplet arpeggio whose low notes thud and whose top note squeals",
+      "artist": "Acid house",
+      "tags": ["seq", "arpeggio", "acid", "patch"],
+      "level": 3,
+      "blurb": "One held chord, and the higher the note the wetter it sounds.",
+      "how": "A cable from KYBD CV to RESO CV lets the keyboard set the resonance. The arpeggiator sends its notes out of the same keyboard voltage, so as it climbs the chord the resonance climbs with it: a thud at the bottom, a squeal at the top. That puts an accent in the same place on every pass without one being played. Four keys in triplets take a beat and a third, so the squeal keeps moving against the bar.",
+      "phrase": {
+        "bpm": 124,
+        "loop": true,
+        "steps": [
+          [0, 50, 3.99, 0.8],
+          [0, 57, 3.99, 0.8],
+          [0, 62, 3.99, 0.8],
+          [0, 69, 3.99, 0.8],
+          [4, 53, 1.99, 0.8],
+          [4, 60, 1.99, 0.8],
+          [4, 65, 1.99, 0.8],
+          [4, 72, 1.99, 0.8],
+          [6, 48, 1.99, 0.8],
+          [6, 55, 1.99, 0.8],
+          [6, 60, 1.99, 0.8],
+          [6, 67, 1.99, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Saw and pulse together",
+          "module": "osc",
+          "why": "Resonance needs plenty of overtones to bite on, so Oscillator A has both its waves on, an octave down.\n- Osc A sawtooth on\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 4 · 41 %\n- OCTAVE (osc A) 1\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- OSC A 9\n- OSC B 0\n- NOISE/EXT 0\n- Listen for: a thick, bright buzz.",
+          "set": {
+            "oscA.saw": true,
+            "oscA.pulse": true,
+            "oscA.pw": 4,
+            "oscA.octave": "1",
+            "oscA.freq": 0,
+            "oscA.sync": false,
+            "mix.oscA": 9,
+            "mix.oscB": 0,
+            "mix.noise": 0
+          }
+        },
+        {
+          "title": "A quick, low filter sweep",
+          "module": "filter",
+          "why": "The usual squelch: a low cutoff thrown open and shut on every note.\n- CUTOFF 3.6 · 240 Hz\n- RESONANCE 4\n- ENVELOPE AMOUNT 5\n- KEYBOARD AMOUNT 5\n- ATTACK (filter env) 0 · 2 ms\n- DECAY (filter env) 4.8 · 140 ms\n- SUSTAIN (filter env) 0.5\n- RELEASE (filter env) 4 · 87 ms\n- ATTACK (loudness env) 0 · 2 ms\n- DECAY (loudness env) 5 · 170 ms\n- SUSTAIN (loudness env) 6\n- RELEASE (loudness env) 3.8 · 72 ms\n- Listen for: the same “bwip” on every key.",
+          "set": {
+            "filter.cutoff": 3.6,
+            "filter.res": 4,
+            "filter.env": 5,
+            "filter.kbd": 5,
+            "fenv.attack": 0,
+            "fenv.decay": 4.8,
+            "fenv.sustain": 0.5,
+            "fenv.release": 4,
+            "aenv.attack": 0,
+            "aenv.decay": 5,
+            "aenv.sustain": 6,
+            "aenv.release": 3.8
+          }
+        },
+        {
+          "title": "Triplets from one chord",
+          "module": "mode",
+          "why": "ARP at UP, stepped by the LFO.\n- Arpeggiator UP\n- FREQUENCY (lfo rate) 7.34 · 6.20 Hz: three notes to a beat at 124 bpm.\n- Retrigger on\n- Repeat off\n- Drone off\n- RATE 0 · off\n- Listen for: four keys running up in threes. Every note is as wet as the next.",
+          "set": {
+            "arp.mode": "up",
+            "lfo.rate": 7.34,
+            "mode.retrig": true,
+            "mode.repeat": false,
+            "mode.drone": false,
+            "glide.rate": 0
+          }
+        },
+        {
+          "title": "Let the keyboard turn RESONANCE",
+          "module": "patch",
+          "why": "The keyboard voltage is zero at middle C, so there the knob is in charge. Above it the cable adds resonance, and below it the cable takes some away.\n- Patch KYBD CV OUT to RESO CV input\n- Listen for: the bottom of each climb goes dry and the top begins to squeal.",
+          "cables": [["j.kybdCv", "j.resoCv"]]
+        }
+      ],
+      "context": {
+        "filter.res": "In this sound: the resonance at middle C. The cable moves it from there.",
+        "filter.cutoff": "In this sound: where the sweep starts from.",
+        "lfo.rate": "In this sound: the arpeggiator’s clock."
+      },
+      "tweaks": [
+        {
+          "id": "filter.cutoff",
+          "try": "Move between 3 and 5",
+          "hear": "The squeal climbs in pitch and the low notes come out of the dark."
+        },
+        {
+          "id": "filter.res",
+          "try": "Lower to 2",
+          "hear": "Only the very top note is still wet, so the accent is lonelier and clearer."
+        },
+        {
+          "id": "filter.kbd",
+          "try": "Raise to 10",
+          "hear": "The sweep follows the notes as well, and the climb gets brighter as it gets wetter."
+        }
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.24,
+          "tone": 0.656
+        },
+        "delay": {
+          "time": 0.287,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.159,
+          "mix": 0.14
+        }
+      }
     }
   ]
 }
