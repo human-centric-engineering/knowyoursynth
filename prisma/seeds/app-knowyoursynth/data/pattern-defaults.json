@@ -9659,6 +9659,466 @@
     {
       "sound": "donner-b1/b1-slides-in-breaths",
       "pattern": "researched:donner-b1-songs/b1-slides-in-breaths"
+    },
+    {
+      "sound": "sh-09/sh09-soul-bass",
+      "pattern": "researched:sh-09-songs/sh09-soul-bass"
+    },
+    {
+      "sound": "sh-09/sh09-backwards-bass",
+      "pattern": "researched:sh-09-songs/sh09-backwards-bass"
+    },
+    {
+      "sound": "sh-09/sh09-breathing-bass",
+      "pattern": "researched:sh-09-songs/sh09-breathing-bass"
+    },
+    {
+      "sound": "sh-09/sh09-thin-to-fat",
+      "pattern": "researched:sh-09-songs/sh09-thin-to-fat"
+    },
+    {
+      "sound": "sh-09/sh09-nasal-growl",
+      "pattern": "researched:sh-09-songs/sh09-nasal-growl"
+    },
+    {
+      "sound": "sh-09/sh09-shimmer-bass",
+      "pattern": "researched:sh-09-songs/sh09-shimmer-bass"
+    },
+    {
+      "sound": "sh-09/sh09-late-wobble",
+      "pattern": "researched:sh-09-songs/sh09-late-wobble"
+    },
+    {
+      "sound": "sh-09/sh09-italo-octaves",
+      "pattern": "researched:sh-09-songs/sh09-italo-octaves"
+    },
+    {
+      "sound": "sh-09/sh09-held-eighths",
+      "pattern": "researched:sh-09-songs/sh09-held-eighths"
+    },
+    {
+      "sound": "sh-09/sh09-body-motor",
+      "pattern": "researched:sh-09-songs/sh09-body-motor"
+    },
+    {
+      "sound": "sh-09/sh09-keys-against-clock",
+      "pattern": "researched:sh-09-songs/sh09-keys-against-clock"
+    },
+    {
+      "sound": "sh-09/sh09-dice-bass",
+      "pattern": "researched:sh-09-songs/sh09-dice-bass"
+    },
+    {
+      "sound": "sh-09/sh09-rubber-funk",
+      "pattern": "researched:sh-09-songs/sh09-rubber-funk"
+    },
+    {
+      "sound": "sh-09/sh09-roots-bass",
+      "pattern": "researched:sh-09-songs/sh09-roots-bass"
+    },
+    {
+      "sound": "sh-09/sh09-dub-filter-hand",
+      "pattern": "researched:sh-09-songs/sh09-dub-filter-hand"
+    },
+    {
+      "sound": "sh-09/sh09-walking-upright",
+      "pattern": "researched:sh-09-songs/sh09-walking-upright"
+    },
+    {
+      "sound": "sh-09/sh09-fretless-singer",
+      "pattern": "researched:sh-09-songs/sh09-fretless-singer"
+    },
+    {
+      "sound": "sh-09/sh09-picked-bass",
+      "pattern": "researched:sh-09-songs/sh09-picked-bass"
+    },
+    {
+      "sound": "sh-09/sh09-basement-pulse",
+      "pattern": "researched:sh-09-songs/sh09-basement-pulse"
+    },
+    {
+      "sound": "sh-09/sh09-filter-sub",
+      "pattern": "researched:sh-09-songs/sh09-filter-sub"
+    },
+    {
+      "sound": "sh-09/sh09-kick-and-bass",
+      "pattern": "researched:sh-09-songs/sh09-kick-and-bass"
+    },
+    {
+      "sound": "sh-09/sh09-lever-growl",
+      "pattern": "researched:sh-09-songs/sh09-lever-growl"
+    },
+    {
+      "sound": "sh-09/sh09-upside-down-acid",
+      "pattern": "researched:sh-09-songs/sh09-upside-down-acid"
+    },
+    {
+      "sound": "sh-09/sh09-one-osc-reese",
+      "pattern": "researched:sh-09-songs/sh09-one-osc-reese"
+    },
+    {
+      "sound": "sh-09/sh09-listens-to-itself",
+      "pattern": "researched:sh-09-songs/sh09-listens-to-itself"
+    },
+    {
+      "sound": "sh-09/sh09-house-organ-bass",
+      "pattern": "researched:sh-09-songs/sh09-house-organ-bass"
+    },
+    {
+      "sound": "sh-09/sh09-motorway-eighths",
+      "pattern": "researched:sh-09-songs/sh09-motorway-eighths"
+    },
+    {
+      "sound": "sh-09/sh09-never-lets-go",
+      "pattern": "researched:sh-09-songs/sh09-never-lets-go"
+    },
+    {
+      "sound": "sh-09/sh09-hammer-ons",
+      "pattern": "researched:sh-09-songs/sh09-hammer-ons"
+    },
+    {
+      "sound": "sh-09/sh09-boogie-pop",
+      "pattern": "researched:sh-09-songs/sh09-boogie-pop"
+    },
+    {
+      "sound": "sh-09/sh09-ballad-floor",
+      "pattern": "researched:sh-09-songs/sh09-ballad-floor"
+    },
+    {
+      "sound": "sh-09/sh09-chant-bass",
+      "pattern": "researched:sh-09-songs/sh09-chant-bass"
+    },
+    {
+      "sound": "sh-09/sh09-tick-tock-bass",
+      "pattern": "researched:sh-09-songs/sh09-tick-tock-bass"
+    },
+    {
+      "sound": "sh-09/sh09-late-bloomer",
+      "pattern": "researched:sh-09-songs/sh09-late-bloomer"
+    },
+    {
+      "sound": "sh-09/sh09-desert-whistle",
+      "pattern": "researched:sh-09-songs/sh09-desert-whistle"
+    },
+    {
+      "sound": "sh-09/sh09-opening-reed",
+      "pattern": "researched:sh-09-songs/sh09-opening-reed"
+    },
+    {
+      "sound": "sh-09/sh09-behind-the-curtain",
+      "pattern": "researched:sh-09-songs/sh09-behind-the-curtain"
+    },
+    {
+      "sound": "sh-09/sh09-ah-oo-ah",
+      "pattern": "researched:sh-09-songs/sh09-ah-oo-ah"
+    },
+    {
+      "sound": "sh-09/sh09-west-coast-whine",
+      "pattern": "researched:sh-09-songs/sh09-west-coast-whine"
+    },
+    {
+      "sound": "sh-09/sh09-arcade-hero",
+      "pattern": "researched:sh-09-songs/sh09-arcade-hero"
+    },
+    {
+      "sound": "sh-09/sh09-wedding-reed",
+      "pattern": "researched:sh-09-songs/sh09-wedding-reed"
+    },
+    {
+      "sound": "sh-09/sh09-lever-wah",
+      "pattern": "researched:sh-09-songs/sh09-lever-wah"
+    },
+    {
+      "sound": "sh-09/sh09-lever-dive",
+      "pattern": "researched:sh-09-songs/sh09-lever-dive"
+    },
+    {
+      "sound": "sh-09/sh09-harpsichordists-trill",
+      "pattern": "researched:sh-09-songs/sh09-harpsichordists-trill"
+    },
+    {
+      "sound": "sh-09/sh09-chorus-of-one",
+      "pattern": "researched:sh-09-songs/sh09-chorus-of-one"
+    },
+    {
+      "sound": "sh-09/sh09-shadow-two-octaves",
+      "pattern": "researched:sh-09-songs/sh09-shadow-two-octaves"
+    },
+    {
+      "sound": "sh-09/sh09-satellite",
+      "pattern": "researched:sh-09-songs/sh09-satellite"
+    },
+    {
+      "sound": "sh-09/sh09-tired-robot",
+      "pattern": "researched:sh-09-songs/sh09-tired-robot"
+    },
+    {
+      "sound": "sh-09/sh09-weather-lead",
+      "pattern": "researched:sh-09-songs/sh09-weather-lead"
+    },
+    {
+      "sound": "sh-09/sh09-one-breath",
+      "pattern": "researched:sh-09-songs/sh09-one-breath"
+    },
+    {
+      "sound": "sh-09/sh09-tremolo-picking",
+      "pattern": "researched:sh-09-songs/sh09-tremolo-picking"
+    },
+    {
+      "sound": "sh-09/sh09-gated-anthem",
+      "pattern": "researched:sh-09-songs/sh09-gated-anthem"
+    },
+    {
+      "sound": "sh-09/sh09-parallel-twelfths",
+      "pattern": "researched:sh-09-songs/sh09-parallel-twelfths"
+    },
+    {
+      "sound": "sh-09/sh09-fed-back-lead",
+      "pattern": "researched:sh-09-songs/sh09-fed-back-lead"
+    },
+    {
+      "sound": "sh-09/sh09-nerves",
+      "pattern": "researched:sh-09-songs/sh09-nerves"
+    },
+    {
+      "sound": "sh-09/sh09-rave-siren-lead",
+      "pattern": "researched:sh-09-songs/sh09-rave-siren-lead"
+    },
+    {
+      "sound": "sh-09/sh09-dawn-swell",
+      "pattern": "researched:sh-09-songs/sh09-dawn-swell"
+    },
+    {
+      "sound": "sh-09/sh09-blues-reed-bend",
+      "pattern": "researched:sh-09-songs/sh09-blues-reed-bend"
+    },
+    {
+      "sound": "sh-09/sh09-slow-elevator",
+      "pattern": "researched:sh-09-songs/sh09-slow-elevator"
+    },
+    {
+      "sound": "sh-09/sh09-last-train-reed",
+      "pattern": "researched:sh-09-songs/sh09-last-train-reed"
+    },
+    {
+      "sound": "sh-09/sh09-surf-trem",
+      "pattern": "researched:sh-09-songs/sh09-surf-trem"
+    },
+    {
+      "sound": "sh-09/sh09-warehouse-bleep",
+      "pattern": "researched:sh-09-songs/sh09-warehouse-bleep"
+    },
+    {
+      "sound": "sh-09/sh09-drift-apart",
+      "pattern": "researched:sh-09-songs/sh09-drift-apart"
+    },
+    {
+      "sound": "sh-09/sh09-pump-no-kick",
+      "pattern": "researched:sh-09-songs/sh09-pump-no-kick"
+    },
+    {
+      "sound": "sh-09/sh09-octave-bounce",
+      "pattern": "researched:sh-09-songs/sh09-octave-bounce"
+    },
+    {
+      "sound": "sh-09/sh09-three-on-four",
+      "pattern": "researched:sh-09-songs/sh09-three-on-four"
+    },
+    {
+      "sound": "sh-09/sh09-wave-plucks",
+      "pattern": "researched:sh-09-songs/sh09-wave-plucks"
+    },
+    {
+      "sound": "sh-09/sh09-pedal-sequencer",
+      "pattern": "researched:sh-09-songs/sh09-pedal-sequencer"
+    },
+    {
+      "sound": "sh-09/sh09-mallet-circle",
+      "pattern": "researched:sh-09-songs/sh09-mallet-circle"
+    },
+    {
+      "sound": "sh-09/sh09-ratchet-hand",
+      "pattern": "researched:sh-09-songs/sh09-ratchet-hand"
+    },
+    {
+      "sound": "sh-09/sh09-rain-on-tin",
+      "pattern": "researched:sh-09-songs/sh09-rain-on-tin"
+    },
+    {
+      "sound": "sh-09/sh09-motorway-lights",
+      "pattern": "researched:sh-09-songs/sh09-motorway-lights"
+    },
+    {
+      "sound": "sh-09/sh09-answering-stab",
+      "pattern": "researched:sh-09-songs/sh09-answering-stab"
+    },
+    {
+      "sound": "sh-09/sh09-iron-fifths",
+      "pattern": "researched:sh-09-songs/sh09-iron-fifths"
+    },
+    {
+      "sound": "sh-09/sh09-suction",
+      "pattern": "researched:sh-09-songs/sh09-suction"
+    },
+    {
+      "sound": "sh-09/sh09-clockwork-waltz",
+      "pattern": "researched:sh-09-songs/sh09-clockwork-waltz"
+    },
+    {
+      "sound": "sh-09/sh09-wakes-up",
+      "pattern": "researched:sh-09-songs/sh09-wakes-up"
+    },
+    {
+      "sound": "sh-09/sh09-neon-line",
+      "pattern": "researched:sh-09-songs/sh09-neon-line"
+    },
+    {
+      "sound": "sh-09/sh09-sliding-stairs",
+      "pattern": "researched:sh-09-songs/sh09-sliding-stairs"
+    },
+    {
+      "sound": "sh-09/sh09-tom-family",
+      "pattern": "researched:sh-09-songs/sh09-tom-family"
+    },
+    {
+      "sound": "sh-09/sh09-woodblock-talk",
+      "pattern": "researched:sh-09-songs/sh09-woodblock-talk"
+    },
+    {
+      "sound": "sh-09/sh09-tabla-bend",
+      "pattern": "researched:sh-09-songs/sh09-tabla-bend"
+    },
+    {
+      "sound": "sh-09/sh09-saucer-lands",
+      "pattern": "researched:sh-09-songs/sh09-saucer-lands"
+    },
+    {
+      "sound": "sh-09/sh09-lever-spaceship",
+      "pattern": "researched:sh-09-songs/sh09-lever-spaceship"
+    },
+    {
+      "sound": "sh-09/sh09-tape-stop",
+      "pattern": "researched:sh-09-songs/sh09-tape-stop"
+    },
+    {
+      "sound": "sh-09/sh09-drone-and-strikes",
+      "pattern": "researched:sh-09-songs/sh09-drone-and-strikes"
+    },
+    {
+      "sound": "sh-09/sh09-clav-one-finger",
+      "pattern": "researched:sh-09-songs/sh09-clav-one-finger"
+    },
+    {
+      "sound": "sh-09/sh09-toy-piano-tine",
+      "pattern": "researched:sh-09-songs/sh09-toy-piano-tine"
+    },
+    {
+      "sound": "sh-09/sh09-chapel-flue",
+      "pattern": "researched:sh-09-songs/sh09-chapel-flue"
+    },
+    {
+      "sound": "sh-09/sh09-cathedral-pedal",
+      "pattern": "researched:sh-09-songs/sh09-cathedral-pedal"
+    },
+    {
+      "sound": "sh-09/sh09-reggae-bubble",
+      "pattern": "researched:sh-09-songs/sh09-reggae-bubble"
+    },
+    {
+      "sound": "sh-09/sh09-frozen-celesta",
+      "pattern": "researched:sh-09-songs/sh09-frozen-celesta"
+    },
+    {
+      "sound": "sh-09/sh09-koto-press",
+      "pattern": "researched:sh-09-songs/sh09-koto-press"
+    },
+    {
+      "sound": "sh-09/sh09-banjo-roll",
+      "pattern": "researched:sh-09-songs/sh09-banjo-roll"
+    },
+    {
+      "sound": "sh-09/sh09-solo-cello",
+      "pattern": "researched:sh-09-songs/sh09-solo-cello"
+    },
+    {
+      "sound": "sh-09/sh09-tape-choir-strings",
+      "pattern": "researched:sh-09-songs/sh09-tape-choir-strings"
+    },
+    {
+      "sound": "sh-09/sh09-bowed-metal",
+      "pattern": "researched:sh-09-songs/sh09-bowed-metal"
+    },
+    {
+      "sound": "sh-09/sh09-spiccato-machine",
+      "pattern": "researched:sh-09-songs/sh09-spiccato-machine"
+    },
+    {
+      "sound": "sh-09/sh09-hurdy-gurdy",
+      "pattern": "researched:sh-09-songs/sh09-hurdy-gurdy"
+    },
+    {
+      "sound": "sh-09/sh09-section-of-one",
+      "pattern": "researched:sh-09-songs/sh09-section-of-one"
+    },
+    {
+      "sound": "sh-09/sh09-fog-note",
+      "pattern": "researched:sh-09-songs/sh09-fog-note"
+    },
+    {
+      "sound": "sh-09/sh09-opening-hand",
+      "pattern": "researched:sh-09-songs/sh09-opening-hand"
+    },
+    {
+      "sound": "sh-09/sh09-muted-trumpet",
+      "pattern": "researched:sh-09-songs/sh09-muted-trumpet"
+    },
+    {
+      "sound": "sh-09/sh09-horns-that-fall",
+      "pattern": "researched:sh-09-songs/sh09-horns-that-fall"
+    },
+    {
+      "sound": "sh-09/sh09-tuba-parade",
+      "pattern": "researched:sh-09-songs/sh09-tuba-parade"
+    },
+    {
+      "sound": "sh-09/sh09-bamboo-breath",
+      "pattern": "researched:sh-09-songs/sh09-bamboo-breath"
+    },
+    {
+      "sound": "sh-09/sh09-lead-motion",
+      "pattern": "researched:sh-09-songs/sh09-lead-motion"
+    },
+    {
+      "sound": "sh-09/sh09-fusion-lead",
+      "pattern": "researched:sh-09-songs/sh09-fusion-lead"
+    },
+    {
+      "sound": "sh-09/sh09-sub-bass",
+      "pattern": "researched:sh-09-songs/sh09-sub-bass"
+    },
+    {
+      "sound": "sh-09/sh09-pwm-strings",
+      "pattern": "researched:sh-09-songs/sh09-pwm-strings"
+    },
+    {
+      "sound": "sh-09/sh09-trill",
+      "pattern": "researched:sh-09-songs/sh09-trill"
+    },
+    {
+      "sound": "sh-09/sh09-lfo-pulses",
+      "pattern": "researched:sh-09-songs/sh09-lfo-pulses"
+    },
+    {
+      "sound": "sh-09/sh09-filter-whistle",
+      "pattern": "researched:sh-09-songs/sh09-filter-whistle"
+    },
+    {
+      "sound": "sh-09/sh09-news-at-six",
+      "pattern": "researched:sh-09-songs/sh09-news-at-six"
+    },
+    {
+      "sound": "sh-09/sh09-insect-flight",
+      "pattern": "researched:sh-09-songs/sh09-insect-flight"
     }
   ],
   "notDefault": [
