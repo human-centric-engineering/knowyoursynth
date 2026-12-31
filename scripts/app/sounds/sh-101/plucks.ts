@@ -78,7 +78,7 @@ export const PLUCKS: SoundSpec[] = [
     tags: ['pluck', 'glide', 'world'],
     level: 2,
     blurb: 'A sharp pluck, and now and then a note that is pulled up after it has sounded.',
-    how: 'The bend comes after the pluck, so it must not pluck again. With the trigger on GATE a joined note only moves the pitch, and AUTO makes that move a slide. Pluck D, then press E without lifting: one string, struck once, pulled up a tone. Notes with a gap between them are plucked as usual.',
+    how: 'The bend comes after the pluck, so it must not pluck again. With the trigger on GATE a joined note only moves the pitch, and AUTO makes that move a slide. Pluck D, press E, and only then lift D. On GATE the lowest key held is the one you hear, so the note bends as D comes up: one string, struck once, pulled up a tone. Notes with a gap between them are plucked as usual.',
     bpm: 84,
     riff: line(
       'D5:2^ . E5:2 .',
