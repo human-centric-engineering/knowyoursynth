@@ -8,6 +8,10 @@
  * See `.context/app/sound-specs.md`.
  */
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
+import { beatRiff } from '@/scripts/app/sounds/riff-songs';
+import { ADVANCED } from '@/scripts/app/sounds/take-5/advanced';
+
+export { EFFECTS } from '@/scripts/app/sounds/take-5/effects';
 
 export const SOUNDS: SoundSpec[] = [
   {
@@ -20,24 +24,10 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A slow, warm chord wash that swells in and hangs in the air.',
     how: 'Two sawtooth oscillators a few cents apart beat against each other, which is what makes a polysynth pad sound alive. Slow attacks on both envelopes fade each chord in, and Envelope 1 opens the filter as it swells. VINTAGE lets the five voices drift apart and the reverb puts the chords in a room.',
     bpm: 72,
-    riff: [
-      [0, 48, 3.8, 0.7],
-      [0, 55, 3.8, 0.7],
-      [0, 59, 3.8, 0.7],
-      [0, 64, 3.8, 0.7],
-      [4, 45, 3.8, 0.7],
-      [4, 52, 3.8, 0.7],
-      [4, 57, 3.8, 0.7],
-      [4, 60, 3.8, 0.7],
-      [8, 41, 3.8, 0.7],
-      [8, 48, 3.8, 0.7],
-      [8, 53, 3.8, 0.7],
-      [8, 57, 3.8, 0.7],
-      [12, 43, 3.8, 0.7],
-      [12, 50, 3.8, 0.7],
-      [12, 55, 3.8, 0.7],
-      [12, 62, 3.8, 0.7],
-    ],
+    riff: beatRiff(
+      'C3+G3+B3*4 A2+E3+G3*4 F2+C3+A3*4 G2+D3+B3*4',
+      'E4*2 D4*2 C4*2 E4*2 F4*2 E4*2 D4*4'
+    ),
     steps: [
       {
         title: 'Two sawtooths, a few cents apart',
@@ -260,7 +250,7 @@ export const SOUNDS: SoundSpec[] = [
     ref: 'A tearing lead that sweeps down with a “neow” at the start of each note, a staple of early-1980s new wave',
     artist: 'Various',
     tags: ['lead', 'new wave', '80s'],
-    level: 2,
+    level: 3,
     blurb: 'A tearing lead whose tone sweeps down at the start of every note.',
     how: 'SYNC 2→1 makes Oscillator 1 restart with every cycle of Oscillator 2, so Oscillator 2 holds the note and Oscillator 1’s pitch changes only the tone. ENV ROUTING frees Envelope 1 to sweep Oscillator 1’s pitch, so each note starts with a tearing "neow". Envelope 2 then runs both the filter and the volume.',
     bpm: 120,
@@ -273,7 +263,7 @@ export const SOUNDS: SoundSpec[] = [
       [3, 67, 0.9],
       [4, 64, 0.45],
       [4.5, 62, 0.45],
-      [5, 64, 1.8],
+      [5, 64, 2.8],
     ],
     steps: [
       {
@@ -2088,20 +2078,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A cold, buzzy, slightly vocal chord sound.',
     how: 'Numan’s chords came from a Polymoog’s Vox Humana: buzzing pulse waves with a quick wobble. A narrow pulse, light vibrato on one oscillator and chorus get there.',
     bpm: 120,
-    riff: [
-      [0, 50, 1.8, 0.75],
-      [0, 57, 1.8, 0.75],
-      [0, 62, 1.8, 0.75],
-      [2, 48, 1.8, 0.75],
-      [2, 55, 1.8, 0.75],
-      [2, 60, 1.8, 0.75],
-      [4, 46, 1.8, 0.75],
-      [4, 53, 1.8, 0.75],
-      [4, 58, 1.8, 0.75],
-      [6, 48, 1.8, 0.75],
-      [6, 55, 1.8, 0.75],
-      [6, 60, 1.8, 0.75],
-    ],
+    riff: beatRiff('D3+A3*2 C3+G3*2 A#2+F3*2 C3+G3*2', 'D4*1 F4*1 E4*2 D4*1 F4*1 G4*1 E4*1'),
     steps: [
       {
         title: 'Buzzing pulses',
@@ -2171,24 +2148,10 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A slow, stately, string-machine wash.',
     how: 'String machines were sawtooths with an ensemble chorus. Slow attack and release give the bowed swell; the chorus gives the section.',
     bpm: 72,
-    riff: [
-      [0, 43, 3.8, 0.7],
-      [0, 50, 3.8, 0.7],
-      [0, 55, 3.8, 0.7],
-      [0, 59, 3.8, 0.7],
-      [4, 41, 3.8, 0.7],
-      [4, 48, 3.8, 0.7],
-      [4, 53, 3.8, 0.7],
-      [4, 57, 3.8, 0.7],
-      [8, 39, 3.8, 0.7],
-      [8, 46, 3.8, 0.7],
-      [8, 51, 3.8, 0.7],
-      [8, 55, 3.8, 0.7],
-      [12, 38, 3.8, 0.7],
-      [12, 45, 3.8, 0.7],
-      [12, 50, 3.8, 0.7],
-      [12, 54, 3.8, 0.7],
-    ],
+    riff: beatRiff(
+      'G2+D3+G3*4 F2+C3+F3*4 D#2+A#2+D#3*4 D2+A2+D3*4',
+      'B3*1.5 D4*2.5 A3*1.5 C4*2.5 G3*1.5 A#3*2.5 F#3*2 A3*2'
+    ),
     steps: [
       {
         title: 'Saws',
@@ -2923,22 +2886,9 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A plucky, staccato square lead for a jumping riff.',
     how: 'The Axel F lead is a square wave with a quick filter pluck and almost no sustain, so each staccato note pops.',
     bpm: 118,
-    riff: [
-      [0, 65, 0.22, 0.8],
-      [0.75, 68, 0.22, 0.8],
-      [1.25, 65, 0.22, 0.8],
-      [1.5, 65, 0.22, 0.8],
-      [1.75, 70, 0.22, 0.8],
-      [2.25, 65, 0.22, 0.8],
-      [2.75, 63, 0.22, 0.8],
-      [3.25, 65, 0.22, 0.8],
-      [4, 72, 0.22, 0.8],
-      [4.5, 65, 0.22, 0.8],
-      [4.75, 65, 0.22, 0.8],
-      [5, 73, 0.22, 0.8],
-      [5.5, 72, 0.22, 0.8],
-      [6, 68, 0.22, 0.8],
-    ],
+    riff: beatRiff(
+      'F4*0.75~0.22 G#4*0.5~0.22 F4*0.25~0.22 F4*0.25~0.22 A#4*0.5~0.22 F4*0.5~0.22 D#4*0.5~0.22 F4*0.75~0.22 C5*0.5~0.22 F4*0.25~0.22 F4*0.25~0.22 C#5*0.5~0.22 C5*0.5~0.22 G#4*0.5~0.22 F4*0.5~0.22 C5*1~0.22'
+    ),
     steps: [
       {
         title: 'A square',
@@ -3743,7 +3693,7 @@ export const SOUNDS: SoundSpec[] = [
       [3, 72, 0.45, 0.8],
       [3.5, 71, 0.45, 0.8],
       [4, 69, 0.9, 0.8],
-      [5, 67, 1.8, 0.8],
+      [5, 67, 2.8, 0.8],
     ],
     steps: [
       {
@@ -4525,16 +4475,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A slowly opening, glowing pad that builds over a long intro.',
     how: 'The build is a filter opening slowly. Envelope 1’s long attack takes the filter up over many seconds, and LFO 2 shimmers each voice.',
     bpm: 128,
-    riff: [
-      [0, 52, 7.6, 0.7],
-      [0, 56, 7.6, 0.7],
-      [0, 59, 7.6, 0.7],
-      [0, 63, 7.6, 0.7],
-      [8, 49, 7.6, 0.7],
-      [8, 52, 7.6, 0.7],
-      [8, 56, 7.6, 0.7],
-      [8, 59, 7.6, 0.7],
-    ],
+    riff: beatRiff('E3+B3*8 C#3+G#3*8', '-*2 G#3*6 -*2 E3*6', '-*4 D#4*4 -*4 B3*4'),
     steps: [
       {
         title: 'Saws',
@@ -4879,7 +4820,7 @@ export const SOUNDS: SoundSpec[] = [
     ref: 'A hard sync bass that tears and zaps through every sixteenth, like Daft Punk’s “Derezzed”',
     artist: 'Daft Punk',
     tags: ['bass', 'seq', 'film', 'electro'],
-    level: 2,
+    level: 3,
     blurb: 'A hard, tearing, sync bass racing in sixteenths.',
     how: 'Sync makes Oscillator 1 tear; Envelope 1 sweeping Oscillator 1’s pitch on each note gives the digital “zap”. The arpeggiator runs the notes.',
     bpm: 130,
@@ -7026,24 +6967,10 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'Soft, warm, slightly warbly jazz chords.',
     how: 'Lo-fi chords are soft and degraded: a sine-ish tone, a dark filter, VINTAGE drift and a wobbly tape echo.',
     bpm: 80,
-    riff: [
-      [0, 50, 1.8, 0.65],
-      [0, 53, 1.8, 0.65],
-      [0, 57, 1.8, 0.65],
-      [0, 60, 1.8, 0.65],
-      [2, 48, 1.8, 0.65],
-      [2, 52, 1.8, 0.65],
-      [2, 55, 1.8, 0.65],
-      [2, 59, 1.8, 0.65],
-      [4, 45, 1.8, 0.65],
-      [4, 48, 1.8, 0.65],
-      [4, 52, 1.8, 0.65],
-      [4, 55, 1.8, 0.65],
-      [6, 47, 1.8, 0.65],
-      [6, 50, 1.8, 0.65],
-      [6, 53, 1.8, 0.65],
-      [6, 57, 1.8, 0.65],
-    ],
+    riff: beatRiff(
+      'D3+F3+A3*2 C3+E3+G3*2 A2+C3+E3*2 B2+D3+F3*2',
+      'C4*1.5 E4*0.5 B3*2 G3*1.5 B3*0.5 A3*2'
+    ),
     steps: [
       {
         title: 'Soft',
@@ -7282,7 +7209,7 @@ export const SOUNDS: SoundSpec[] = [
     ref: 'A deep gong shimmering with clashing overtones that beat as it rings, like a Javanese gamelan',
     artist: 'Gamelan',
     tags: ['keys', 'bells', 'percussion', 'world'],
-    level: 2,
+    level: 3,
     blurb: 'A deep, shimmering, inharmonic gong that rings a long time.',
     how: 'Gongs are inharmonic. FM 2→1 with Oscillator 2 a few semitones away from an octave gives clashing overtones, and VINTAGE makes them beat.',
     bpm: 60,
@@ -7362,18 +7289,9 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A bright, ringing, hollow steel drum for a sunny melody.',
     how: 'A steel drum’s tone is a mild FM ring with a soft pluck. Oscillator 2 an octave up at a light depth.',
     bpm: 118,
-    riff: [
-      [0, 72, 0.4, 0.8],
-      [0.5, 76, 0.4, 0.8],
-      [1, 79, 0.4, 0.8],
-      [1.5, 76, 0.4, 0.8],
-      [1.75, 79, 0.4, 0.8],
-      [2.5, 81, 0.4, 0.8],
-      [3, 79, 0.4, 0.8],
-      [3.5, 76, 0.4, 0.8],
-      [4.5, 74, 0.4, 0.8],
-      [5, 72, 0.4, 0.8],
-    ],
+    riff: beatRiff(
+      'C5*0.5 E5*0.5 G5*0.5 E5*0.25 G5*0.75 A5*0.5 G5*0.5 E5*1 D5*0.5 C5*1 E5*0.5 D5*0.5 G4*1'
+    ),
     steps: [
       {
         title: 'Mild FM',
@@ -7522,7 +7440,7 @@ export const SOUNDS: SoundSpec[] = [
     ref: 'Delicate FM bells that shimmer without moving pitch, as in Sakamoto’s “Merry Christmas Mr. Lawrence”',
     artist: 'Ryuichi Sakamoto',
     tags: ['keys', 'bells', 'film'],
-    level: 2,
+    level: 3,
     blurb: 'Delicate, shimmering, slightly wavering bells for a haunting melody.',
     how: 'Sakamoto’s bells shimmer. FM gives the bell; a slow LFO on Oscillator 2’s pitch only moves the FM ratio a hair, so the overtones shimmer while the note stays put.',
     bpm: 92,
@@ -7917,7 +7835,7 @@ export const SOUNDS: SoundSpec[] = [
       [3, 77, 0.45, 0.8],
       [3.5, 74, 0.45, 0.8],
       [4, 72, 0.9, 0.8],
-      [5, 70, 1.8, 0.8],
+      [5, 70, 2.8, 0.8],
     ],
     steps: [
       {
@@ -7988,7 +7906,7 @@ export const SOUNDS: SoundSpec[] = [
       [2, 77, 0.9, 0.8],
       [3, 76, 0.9, 0.8],
       [4, 74, 0.9, 0.8],
-      [5, 72, 0.9, 0.8],
+      [5, 72, 2.9, 0.8],
     ],
     steps: [
       {
@@ -8139,7 +8057,7 @@ export const SOUNDS: SoundSpec[] = [
       [2, 76, 1.35, 0.8],
       [3.5, 74, 0.45, 0.8],
       [4, 72, 0.9, 0.8],
-      [5, 69, 1.8, 0.8],
+      [5, 69, 2.8, 0.8],
     ],
     steps: [
       {
@@ -8215,7 +8133,7 @@ export const SOUNDS: SoundSpec[] = [
       [2, 75, 0.9, 0.8],
       [3, 72, 0.45, 0.8],
       [3.5, 70, 0.45, 0.8],
-      [4, 67, 1.8, 0.8],
+      [4, 67, 3.8, 0.8],
     ],
     steps: [
       {
@@ -8457,7 +8375,7 @@ export const SOUNDS: SoundSpec[] = [
       [2, 83, 0.9, 0.8],
       [3, 81, 0.45, 0.8],
       [3.5, 79, 0.45, 0.8],
-      [4, 76, 1.8, 0.8],
+      [4, 76, 3.8, 0.8],
     ],
     steps: [
       {
@@ -8916,7 +8834,7 @@ export const SOUNDS: SoundSpec[] = [
       [1.5, 76, 0.45, 0.8],
       [2, 79, 0.9, 0.8],
       [3, 83, 0.9, 0.8],
-      [4, 84, 1.8, 0.8],
+      [4, 84, 3.8, 0.8],
     ],
     steps: [
       {
@@ -9485,16 +9403,10 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A reedy, wavering accordion, its reeds tuned apart.',
     how: 'A musette accordion has reeds tuned slightly apart, so it wavers. Two pulses, one sharp, and the gated volume, like air in a bellows.',
     bpm: 150,
-    riff: [
-      [0, 57, 0.9, 0.8],
-      [0, 61, 0.9, 0.8],
-      [0, 64, 0.9, 0.8],
-      [1, 73, 0.45, 0.8],
-      [1.5, 74, 0.45, 0.8],
-      [2, 76, 0.9, 0.8],
-      [3, 73, 0.9, 0.8],
-      [4, 69, 0.9, 0.8],
-    ],
+    riff: beatRiff(
+      'A3+C#4+E4*1 -*3 B3+D4+E4*1 -*3',
+      '-*1 C#5*0.5 D5*0.5 E5*1 C#5*1 -*1 B4*0.5 C#5*0.5 D5*2'
+    ),
     steps: [
       {
         title: 'Reeds apart',
@@ -9571,7 +9483,7 @@ export const SOUNDS: SoundSpec[] = [
       [2, 79, 0.9, 0.8],
       [3, 77, 0.45, 0.8],
       [3.5, 75, 0.45, 0.8],
-      [4, 72, 1.8, 0.8],
+      [4, 72, 3.8, 0.8],
     ],
     steps: [
       {
@@ -9794,16 +9706,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A bright, twanging, plucked zither.',
     how: 'A koto is plucked silk strings: bright and twanging, with a quick decay.',
     bpm: 80,
-    riff: [
-      [0, 69, 0.6, 0.8],
-      [0.5, 71, 0.6, 0.8],
-      [1, 72, 0.6, 0.8],
-      [2, 76, 0.6, 0.8],
-      [3, 77, 0.6, 0.8],
-      [3.5, 76, 0.6, 0.8],
-      [4, 72, 0.6, 0.8],
-      [5, 69, 0.6, 0.8],
-    ],
+    riff: beatRiff('A4*0.5 B4*0.5 C5*1 E5*1 F5*0.5 E5*0.5 C5*1 A4*1 F4*2'),
     steps: [
       {
         title: 'Bright',
@@ -12400,18 +12303,9 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A thin, buzzy, pulse-wave game melody with a fast vibrato.',
     how: 'Game consoles had pulse waves at fixed widths. A narrow pulse, an open filter, no effects and a quick vibrato.',
     bpm: 150,
-    riff: [
-      [0, 72, 0.4, 0.8],
-      [0.5, 76, 0.4, 0.8],
-      [1, 79, 0.4, 0.8],
-      [1.5, 84, 0.4, 0.8],
-      [2, 83, 0.4, 0.8],
-      [2.5, 79, 0.4, 0.8],
-      [3, 76, 0.4, 0.8],
-      [4, 74, 0.4, 0.8],
-      [4.5, 77, 0.4, 0.8],
-      [5, 81, 0.4, 0.8],
-    ],
+    riff: beatRiff(
+      'C5*0.5 E5*0.5 G5*0.5 C6*0.5 B5*0.5 G5*0.5 E5*1 D5*0.5 F5*0.5 A5*0.5 D6*0.5 C6*0.5 A5*0.5 B5*1'
+    ),
     steps: [
       {
         title: 'A narrow pulse',
@@ -12823,7 +12717,7 @@ export const SOUNDS: SoundSpec[] = [
     ref: 'A struck metal bowl ringing on and on with beating overtones, like a Tibetan singing bowl',
     artist: 'Singing bowls',
     tags: ['drone', 'world', 'ambient'],
-    level: 2,
+    level: 3,
     blurb: 'A struck metal bowl ringing for a long time, its overtones beating.',
     how: 'A singing bowl rings inharmonically and beats. FM between sines at an odd ratio, a long decay and VINTAGE making the overtones beat.',
     bpm: 50,
@@ -13642,7 +13536,7 @@ export const SOUNDS: SoundSpec[] = [
       [2, 77, 0.9, 0.8],
       [3, 76, 0.9, 0.8],
       [4, 74, 0.9, 0.8],
-      [5, 72, 0.9, 0.8],
+      [5, 72, 2.9, 0.8],
     ],
     steps: [
       {
@@ -14040,14 +13934,7 @@ export const SOUNDS: SoundSpec[] = [
     blurb: 'A fast, relentless, rocking organ arpeggio.',
     how: 'Glass’s organ figures rock up and down without pause. A gated organ tone on the arpeggiator in Up+Down sixteenths.',
     bpm: 144,
-    riff: [
-      [0, 57, 3.9, 0.7],
-      [0, 60, 3.9, 0.7],
-      [0, 64, 3.9, 0.7],
-      [0, 57, 3.9, 0.7],
-      [0, 60, 3.9, 0.7],
-      [0, 65, 3.9, 0.7],
-    ],
+    riff: beatRiff('A3+C4+E4*4 A3+C4+F4*4'),
     steps: [
       {
         title: 'Organ',
@@ -16024,4 +15911,5 @@ export const SOUNDS: SoundSpec[] = [
       },
     ],
   },
+  ...ADVANCED,
 ];

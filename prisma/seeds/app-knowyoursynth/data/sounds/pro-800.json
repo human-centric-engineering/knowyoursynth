@@ -88,7 +88,18 @@
           "try": "Turn it up while holding a note",
           "hear": "The synced tone jumps to a harder, more nasal colour each octave."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.3,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "p8-air-pad",
@@ -167,13 +178,23 @@
           "try": "Raise to 8",
           "hear": "Chords hang over into each other."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "p8-poly-brass",
       "name": "Prophet Brass",
       "ref": "Bright sawtooth chords with a brassy bite on every stab, the synth brass of early-1980s pop",
-      "artist": "Classic technique",
+      "artist": "Synth-pop",
       "tags": ["brass", "synth-pop", "80s"],
       "level": 1,
       "blurb": "Bright sawtooth chords with a brassy bite at the front of every stab.",
@@ -257,7 +278,17 @@
           "try": "Raise to 5",
           "hear": "A slow, swelling brass section instead of a stab."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "p8-carpenter-bass",
@@ -335,13 +366,19 @@
           "try": "Set between 3.5 and 5.5",
           "hear": "From a dry tick to a rounder, longer note."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "p8-polymod-bell",
       "name": "Poly-Mod Bells",
       "ref": "Clear, metallic bell chords with a slow ring, the Prophet’s own Poly-Mod bell",
-      "artist": "Classic technique",
+      "artist": "Synth-pop",
       "tags": ["keys", "fm", "80s"],
       "level": 3,
       "blurb": "Clear, metallic bell chords with a slow ring.",
@@ -350,11 +387,12 @@
         "bpm": 90,
         "loop": true,
         "steps": [
-          [0, 72, 1],
-          [1, 76, 1],
-          [2, 79, 1],
-          [3, 84, 1.8],
-          [3, 72, 1.8]
+          [0, 72, 0.9, 0.8],
+          [1, 76, 0.9, 0.8],
+          [2, 79, 0.9, 0.8],
+          [3, 84, 1.9, 0.8],
+          [5, 83, 0.9, 0.8],
+          [6, 79, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -423,13 +461,24 @@
           "try": "Set to 0",
           "hear": "In tune, the overtones line up and the bell turns into a hollow organ-like tone."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.34,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "p8-pwm-strings",
       "name": "Shimmer Strings",
       "ref": "Soft string chords that shimmer as they hold, as early-1980s string synths made them",
-      "artist": "Classic technique",
+      "artist": "1980s string machines",
       "tags": ["strings", "synth-pop", "80s"],
       "level": 1,
       "blurb": "Soft string chords that shimmer while they hold.",
@@ -438,14 +487,17 @@
         "bpm": 72,
         "loop": true,
         "steps": [
-          [0, 57, 3.8],
-          [0, 60, 3.8],
-          [0, 64, 3.8],
-          [0, 69, 3.8],
-          [4, 53, 3.8],
-          [4, 57, 3.8],
-          [4, 60, 3.8],
-          [4, 67, 3.8]
+          [0, 45, 3.9, 0.8],
+          [0, 52, 3.9, 0.8],
+          [0, 60, 3.9, 0.8],
+          [0, 69, 1.9, 0.8],
+          [2, 71, 0.9, 0.8],
+          [3, 72, 0.9, 0.8],
+          [4, 41, 3.9, 0.8],
+          [4, 48, 3.9, 0.8],
+          [4, 57, 3.9, 0.8],
+          [4, 67, 2.9, 0.8],
+          [7, 64, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -511,13 +563,23 @@
           "try": "Set to 0 and back",
           "hear": "Without the LFO the chord goes flat and still."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.27
+        }
+      }
     },
     {
       "id": "p8-unison-bass",
       "name": "Eight-Voice Unison Bass",
       "ref": "All eight voices stacked on one note for a heavy, punchy 1980s synth-pop bass",
-      "artist": "Classic technique",
+      "artist": "Synth-pop",
       "tags": ["bass", "synth-pop", "80s"],
       "level": 1,
       "blurb": "A heavy, punchy bass made of all eight voices stacked on each note.",
@@ -604,7 +666,7 @@
       "id": "p8-updown-arp",
       "name": "Up-Down Arpeggio",
       "ref": "A held chord turned into a plucked arpeggio that brightens and darkens, built for a 1980s soundtrack",
-      "artist": "Classic technique",
+      "artist": "Science-fiction soundtracks",
       "tags": ["seq", "soundtrack", "80s"],
       "level": 1,
       "blurb": "A held chord turned into a plucked arpeggio that slowly brightens and darkens.",
@@ -689,13 +751,24 @@
           "try": "Set between 3.5 and 6",
           "hear": "From a tick to a soft, round note."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.42,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.27
+        }
+      }
     },
     {
       "id": "p8-sync-brass",
       "name": "Sync Brass",
       "ref": "Brass chords that snarl at the start of each stab, from early-1980s synth rock",
-      "artist": "Classic technique",
+      "artist": "1980s rock",
       "tags": ["brass", "rock", "80s"],
       "level": 2,
       "blurb": "Brass chords with a hard, biting edge that snarls at the start of each stab.",
@@ -770,13 +843,24 @@
           "try": "Switch SYNC off",
           "hear": "OSC A jumps an octave above OSC B instead: softer and more ordinary."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.211,
+          "feedback": 0.2,
+          "mix": 0.1
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "p8-reverse-swell",
       "name": "Reverse Swell",
       "ref": "Chords that start bright, close down, then open again on release: a 1980s ambient trick",
-      "artist": "Classic technique",
+      "artist": "Ambient",
       "tags": ["pad", "ambient", "80s"],
       "level": 2,
       "blurb": "Chords that start bright and close, then open up again as you let go.",
@@ -785,12 +869,12 @@
         "bpm": 70,
         "loop": true,
         "steps": [
-          [0, 57, 3.6],
-          [0, 60, 3.6],
-          [0, 64, 3.6],
-          [4, 55, 3.6],
-          [4, 59, 3.6],
-          [4, 62, 3.6]
+          [0, 57, 3.9, 0.8],
+          [0, 64, 3.9, 0.8],
+          [2, 72, 1.9, 0.8],
+          [4, 55, 3.9, 0.8],
+          [4, 62, 3.9, 0.8],
+          [6, 71, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -840,14 +924,30 @@
           "id": "vcf.env",
           "try": "Move from −4 to +4",
           "hear": "The swell turns from closing to opening as you pass the middle."
+        },
+        {
+          "id": "fenv.attack",
+          "try": "Turn down to 4",
+          "hear": "The chord closes almost at once: the slow drain has gone."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.624,
+          "feedback": 0.35,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "p8-clav",
       "name": "Hollow Clav",
       "ref": "A short, nasal pluck for choppy rhythm parts, like a 1980s funk-pop clavinet",
-      "artist": "Classic technique",
+      "artist": "Funk",
       "tags": ["keys", "funk", "80s"],
       "level": 1,
       "blurb": "A short, nasal pluck for choppy rhythm parts.",
@@ -926,7 +1026,7 @@
       "id": "p8-organ",
       "name": "Combo Organ",
       "ref": "A reedy organ that starts and stops instantly, the 1960s combo organ played on a polysynth",
-      "artist": "Classic technique",
+      "artist": "1960s combo organ",
       "tags": ["keys", "pop", "60s"],
       "level": 1,
       "blurb": "A reedy organ that starts and stops instantly.",
@@ -1002,14 +1102,29 @@
           "id": "osc2.freq",
           "try": "Set to 10 (two octaves up)",
           "hear": "A thinner, whistling top like a high drawbar."
+        },
+        {
+          "id": "lfo.amount",
+          "try": "Set to 0, then 3",
+          "hear": "At 0 the organ stands still. At 3 the pitch wobbles like a worn-out motor."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.965,
+          "depth": 0.2
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "p8-wah-lead",
       "name": "Wah Lead",
       "ref": "A vocal, wobbling lead that wah-wahs on its own, made for 1970s funk",
-      "artist": "Classic technique",
+      "artist": "Funk",
       "tags": ["lead", "funk", "70s"],
       "level": 1,
       "blurb": "A vocal, wobbling lead that wah-wahs on its own.",
@@ -1072,13 +1187,28 @@
           "try": "Move between 5.5 and 8",
           "hear": "From a lazy sway to a fast flutter."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.22,
+          "tone": 0.598
+        },
+        "delay": {
+          "time": 0.276,
+          "feedback": 0.28,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.15
+        }
+      }
     },
     {
       "id": "p8-wind",
       "name": "Wind and Surf",
       "ref": "Noise shaped into gusts that rise and fall, an old 1970s synth sound effect",
-      "artist": "Classic technique",
+      "artist": "Ambient",
       "tags": ["fx", "ambient", "70s"],
       "level": 1,
       "blurb": "Noise shaped into gusting wind that rises and falls.",
@@ -1139,14 +1269,25 @@
           "id": "vcf.res",
           "try": "Move between 3 and 9",
           "hear": "From surf to a howling gale."
+        },
+        {
+          "id": "lfo.rate",
+          "try": "Raise to 4",
+          "hear": "The gusts come quickly, more like waves on shingle than wind."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "p8-siren",
       "name": "Pulse Siren",
       "ref": "An alarm jumping between two pitches, straight from 1980s sci-fi",
-      "artist": "Classic technique",
+      "artist": "Science-fiction soundtracks",
       "tags": ["fx", "soundtrack", "80s"],
       "level": 1,
       "blurb": "An alarm that jumps between two pitches.",
@@ -1189,6 +1330,11 @@
           "id": "lfo.shape",
           "try": "Switch to the triangle",
           "hear": "A wailing police siren instead of a two-tone alarm."
+        },
+        {
+          "id": "lfo.rate",
+          "try": "Raise to 7",
+          "hear": "The two notes chase each other faster and the siren turns into an alarm."
         }
       ]
     },
@@ -1196,7 +1342,7 @@
       "id": "p8-glide-lead",
       "name": "Gliding Lead",
       "ref": "A singing lead that slides between notes, for a 1980s prog-rock solo",
-      "artist": "Classic technique",
+      "artist": "1980s rock",
       "tags": ["lead", "prog", "80s"],
       "level": 1,
       "blurb": "A singing lead that slides between notes.",
@@ -1205,11 +1351,13 @@
         "bpm": 84,
         "loop": true,
         "steps": [
-          [0, 64, 1],
-          [1, 71, 1.5],
-          [2.5, 69, 0.5],
-          [3, 67, 1],
-          [4, 64, 2]
+          [0, 64, 0.9, 0.8],
+          [1, 71, 1.4, 0.8],
+          [2.5, 69, 0.4, 0.8],
+          [3, 67, 0.9, 0.8],
+          [4, 64, 1.9, 0.8],
+          [6, 62, 0.9, 0.8],
+          [7, 64, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -1268,14 +1416,30 @@
           "id": "glide.time",
           "try": "Move between 1 and 5",
           "hear": "From a quick scoop to a slow, sliding wail."
+        },
+        {
+          "id": "vcf.res",
+          "try": "Raise to 6",
+          "hear": "A nasal edge that sings through each slide."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.511,
+          "feedback": 0.36,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.25
+        }
+      }
     },
     {
       "id": "p8-epiano",
       "name": "Soft Electric Piano",
       "ref": "A round, soft electric piano that fades while the key is held, for a 1980s ballad",
-      "artist": "Classic technique",
+      "artist": "1980s pop",
       "tags": ["keys", "ballad", "80s"],
       "level": 1,
       "blurb": "A round, soft piano tone that fades while the key is held.",
@@ -1342,14 +1506,29 @@
           "id": "osc2.level",
           "try": "Raise to 5",
           "hear": "More bell-like and glassy."
+        },
+        {
+          "id": "aenv.decay",
+          "try": "Turn down to 6",
+          "hear": "The notes die sooner, more like a toy piano."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.508,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "p8-metal-perc",
       "name": "Metal Hits",
       "ref": "Short clangs like struck sheet metal, the percussion of 1980s industrial",
-      "artist": "Classic technique",
+      "artist": "Industrial",
       "tags": ["perc", "industrial", "80s"],
       "level": 3,
       "blurb": "Short, clanging hits like struck sheet metal.",
@@ -1413,14 +1592,30 @@
           "id": "osc2.fine",
           "try": "Move across its range",
           "hear": "The metal changes pitch and colour, from tin can to gong."
+        },
+        {
+          "id": "pmod.oscb",
+          "try": "Turn down to 3",
+          "hear": "The clang drains away and a plain low note is left."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.378,
+          "feedback": 0.4,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "p8-whistle",
       "name": "Filter Whistle",
       "ref": "The filter alone whistling a pure tone, like the sine-wave synth leads of the 1970s",
-      "artist": "Classic technique",
+      "artist": "Synth-pop",
       "tags": ["lead", "electronic", "70s"],
       "level": 2,
       "blurb": "A pure, whistling tone made by the filter alone.",
@@ -1479,14 +1674,30 @@
           "id": "vcf.kbd",
           "try": "Switch to 1/2",
           "hear": "The whistle moves only half as far as the notes: the melody goes out of tune."
+        },
+        {
+          "id": "lfo.amount",
+          "try": "Raise to 1.5",
+          "hear": "The vibrato widens until the whistle sounds nervous."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.539,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "p8-chord-stab",
       "name": "House Chord Stab",
       "ref": "A short, bright chord hit for off-beat riffs, the late-1980s house stab",
-      "artist": "Classic technique",
+      "artist": "House",
       "tags": ["keys", "house", "80s"],
       "level": 1,
       "blurb": "A short, bright chord hit for off-beat house riffs.",
@@ -1559,14 +1770,30 @@
           "id": "aenv.decay",
           "try": "Move between 4.5 and 6",
           "hear": "From a clipped hit to a ringing chord."
+        },
+        {
+          "id": "vcf.env",
+          "try": "Raise to +4",
+          "hear": "Each stab opens with a harder bark."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.336,
+          "feedback": 0.42,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "p8-drone",
       "name": "Slow Beating Drone",
       "ref": "A dark chord that shifts slowly and goes on and on, as 1970s electronic drones did",
-      "artist": "Classic technique",
+      "artist": "Ambient",
       "tags": ["drone", "ambient", "70s"],
       "level": 1,
       "blurb": "A dark, slowly shifting chord that goes on and on.",
@@ -1575,9 +1802,9 @@
         "bpm": 60,
         "loop": true,
         "steps": [
-          [0, 38, 7.8],
-          [0, 45, 7.8],
-          [0, 50, 7.8]
+          [0, 38, 7.9, 0.8],
+          [1, 45, 6.9, 0.8],
+          [3, 50, 4.9, 0.8]
         ]
       },
       "steps": [
@@ -1626,14 +1853,29 @@
           "id": "osc2.fine",
           "try": "Move a little either side",
           "hear": "The beating speeds up or slows down."
+        },
+        {
+          "id": "lfo.rate",
+          "try": "Raise to 3",
+          "hear": "The slow swell in the tone becomes a steady pulse."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.169,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "p8-sweep-pad",
       "name": "Sweeping Pad",
       "ref": "Wide sawtooth chords whose brightness rises and falls, a staple 1980s synth-pop pad",
-      "artist": "Classic technique",
+      "artist": "Synth-pop",
       "tags": ["pad", "synth-pop", "80s"],
       "level": 1,
       "blurb": "Wide sawtooth chords whose brightness rises and falls slowly.",
@@ -1642,14 +1884,14 @@
         "bpm": 80,
         "loop": true,
         "steps": [
-          [0, 60, 3.8],
-          [0, 64, 3.8],
-          [0, 67, 3.8],
-          [0, 71, 3.8],
-          [4, 57, 3.8],
-          [4, 60, 3.8],
-          [4, 64, 3.8],
-          [4, 67, 3.8]
+          [0, 60, 3.9, 0.8],
+          [0, 64, 3.9, 0.8],
+          [1, 67, 2.9, 0.8],
+          [2, 71, 1.9, 0.8],
+          [4, 57, 3.9, 0.8],
+          [4, 60, 3.9, 0.8],
+          [5, 64, 2.9, 0.8],
+          [6, 67, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -1697,8 +1939,23 @@
           "id": "lfo.rate",
           "try": "Move between 1.5 and 4.5",
           "hear": "From a slow breath to a steady wobble."
+        },
+        {
+          "id": "vcf.res",
+          "try": "Raise to 6",
+          "hear": "The sweep starts to whistle as it passes each harmonic."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "p8-hazy-chords",
@@ -1820,7 +2077,17 @@
           "try": "Lower to 5",
           "hear": "The chords stop blurring into each other."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "p8-glassy-chords",
@@ -1944,7 +2211,17 @@
           "try": "Lower to 2",
           "hear": "The chords start at once, more like an organ."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.33
+        }
+      }
     },
     {
       "id": "p8-squelch-riff",
@@ -2046,7 +2323,18 @@
           "try": "Raise to 3",
           "hear": "Every note slides further, and the riff sounds lazier and more playful."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.352,
+          "feedback": 0.28,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "p8-slow-soft-bells",
@@ -2149,7 +2437,18 @@
           "try": "Turn to 0.4",
           "hear": "The ring starts to beat slowly, like an old, slightly out-of-tune piano."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.895,
+          "feedback": 0.4,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.955,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "p8-steel-swell",
@@ -2259,7 +2558,18 @@
           "try": "Switch it off and play a chord",
           "hear": "Each voice slides on its own, and chords smear into each other."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 1,
+          "feedback": 0.4,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "p8-kershaw-brass-riff",
@@ -2355,7 +2665,17 @@
           "try": "Raise to 6",
           "hear": "The stabs smear into each other and the bounce goes."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.159,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "p8-safety-dance-lead",
@@ -2438,7 +2758,17 @@
           "try": "Set to 5",
           "hear": "OSC B joins OSC A at the same pitch: thicker, but less bright."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "p8-running-up-cello",
@@ -2527,7 +2857,13 @@
           "try": "Set to 5",
           "hear": "Without the octave below the riff loses its weight and sounds like a viola."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "p8-gabriel-monkey-stab",
@@ -2711,7 +3047,13 @@
           "try": "Raise to 3",
           "hear": "More breath, like whistling through your teeth."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "p8-boys-of-summer-pluck",
@@ -2795,7 +3137,22 @@
           "try": "Raise to 5",
           "hear": "A wet, quacky ring on every note."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.486,
+          "feedback": 0.36,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "p8-winwood-brass",
@@ -2810,26 +3167,34 @@
         "bpm": 120,
         "loop": true,
         "steps": [
-          [0, 60, 0.3],
-          [0, 64, 0.3],
-          [0, 67, 0.3],
-          [0, 72, 0.3],
-          [1.5, 62, 0.3],
-          [1.5, 65, 0.3],
-          [1.5, 69, 0.3],
-          [1.5, 74, 0.3],
-          [2, 60, 0.7],
-          [2, 64, 0.7],
-          [2, 67, 0.7],
-          [2, 72, 0.7],
-          [3.5, 58, 0.3],
-          [3.5, 62, 0.3],
-          [3.5, 65, 0.3],
-          [3.5, 70, 0.3],
-          [4, 60, 1.6],
-          [4, 65, 1.6],
-          [4, 69, 1.6],
-          [4, 72, 1.6]
+          [0, 60, 0.3, 0.8],
+          [0, 64, 0.3, 0.8],
+          [0, 67, 0.3, 0.8],
+          [0, 72, 0.3, 0.8],
+          [1.5, 62, 0.3, 0.8],
+          [1.5, 65, 0.3, 0.8],
+          [1.5, 69, 0.3, 0.8],
+          [1.5, 74, 0.3, 0.8],
+          [2, 60, 0.7, 0.8],
+          [2, 64, 0.7, 0.8],
+          [2, 67, 0.7, 0.8],
+          [2, 72, 0.7, 0.8],
+          [3.5, 58, 0.3, 0.8],
+          [3.5, 62, 0.3, 0.8],
+          [3.5, 65, 0.3, 0.8],
+          [3.5, 70, 0.3, 0.8],
+          [4, 60, 1.6, 0.8],
+          [4, 65, 1.6, 0.8],
+          [4, 69, 1.6, 0.8],
+          [4, 72, 1.6, 0.8],
+          [6, 58, 0.3, 0.8],
+          [6, 62, 0.3, 0.8],
+          [6, 65, 0.3, 0.8],
+          [6, 70, 0.3, 0.8],
+          [7, 60, 0.7, 0.8],
+          [7, 64, 0.7, 0.8],
+          [7, 67, 0.7, 0.8],
+          [7, 72, 0.7, 0.8]
         ]
       },
       "steps": [
@@ -2882,7 +3247,17 @@
           "try": "Set to 0",
           "hear": "In tune, the section narrows into one instrument."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.205,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "p8-arena-swell-brass",
@@ -2897,22 +3272,17 @@
         "bpm": 76,
         "loop": true,
         "steps": [
-          [0, 52, 3.8],
-          [0, 56, 3.8],
-          [0, 59, 3.8],
-          [0, 64, 3.8],
-          [4, 54, 1.8],
-          [4, 57, 1.8],
-          [4, 61, 1.8],
-          [4, 66, 1.8],
-          [6, 56, 1.8],
-          [6, 59, 1.8],
-          [6, 63, 1.8],
-          [6, 68, 1.8],
-          [8, 57, 3.8],
-          [8, 61, 3.8],
-          [8, 64, 3.8],
-          [8, 69, 3.8]
+          [0, 52, 3.9, 0.8],
+          [0, 56, 3.9, 0.8],
+          [0, 59, 3.9, 0.8],
+          [0, 64, 1.9, 0.8],
+          [2, 66, 0.9, 0.8],
+          [3, 68, 0.9, 0.8],
+          [4, 57, 3.9, 0.8],
+          [4, 61, 3.9, 0.8],
+          [4, 64, 3.9, 0.8],
+          [4, 69, 2.9, 0.8],
+          [7, 71, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -2964,7 +3334,17 @@
           "try": "Lower to 2",
           "hear": "The swell gets gentler, closer to a pad."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "p8-ballad-intro-pad",
@@ -2979,22 +3359,22 @@
         "bpm": 66,
         "loop": true,
         "steps": [
-          [0, 48, 3.8],
-          [0, 55, 3.8],
-          [0, 60, 3.8],
-          [0, 64, 3.8],
-          [4, 45, 3.8],
-          [4, 52, 3.8],
-          [4, 57, 3.8],
-          [4, 60, 3.8],
-          [8, 41, 3.8],
-          [8, 53, 3.8],
-          [8, 57, 3.8],
-          [8, 60, 3.8],
-          [12, 43, 3.8],
-          [12, 55, 3.8],
-          [12, 59, 3.8],
-          [12, 62, 3.8]
+          [0, 48, 3.9, 0.8],
+          [0, 55, 3.9, 0.8],
+          [0, 64, 2.9, 0.8],
+          [3, 62, 0.9, 0.8],
+          [4, 45, 3.9, 0.8],
+          [4, 52, 3.9, 0.8],
+          [4, 60, 2.9, 0.8],
+          [7, 59, 0.9, 0.8],
+          [8, 41, 3.9, 0.8],
+          [8, 48, 3.9, 0.8],
+          [8, 57, 2.9, 0.8],
+          [11, 60, 0.9, 0.8],
+          [12, 43, 3.9, 0.8],
+          [12, 50, 3.9, 0.8],
+          [12, 59, 1.9, 0.8],
+          [14, 62, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -3063,7 +3443,13 @@
           "try": "Raise to 5.5",
           "hear": "The chords come forward and lose the haze."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "p8-level-42-stab",
@@ -3153,7 +3539,17 @@
           "try": "Set to 0",
           "hear": "Without the high sawtooth the stab turns soft and woody."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "p8-sprout-soft-keys",
@@ -3168,22 +3564,22 @@
         "bpm": 80,
         "loop": true,
         "steps": [
-          [0, 52, 1.8],
-          [0, 59, 1.8],
-          [0, 62, 1.8],
-          [0, 66, 1.8],
-          [2, 50, 1.8],
-          [2, 57, 1.8],
-          [2, 61, 1.8],
-          [2, 64, 1.8],
-          [4, 47, 1.8],
-          [4, 54, 1.8],
-          [4, 57, 1.8],
-          [4, 62, 1.8],
-          [6, 45, 1.8],
-          [6, 52, 1.8],
-          [6, 55, 1.8],
-          [6, 59, 1.8]
+          [0, 52, 1.9, 0.8],
+          [0, 59, 1.9, 0.8],
+          [0, 62, 0.4, 0.8],
+          [0.5, 66, 1.4, 0.8],
+          [2, 50, 1.9, 0.8],
+          [2, 57, 1.9, 0.8],
+          [2, 61, 0.4, 0.8],
+          [2.5, 64, 1.4, 0.8],
+          [4, 47, 1.9, 0.8],
+          [4, 54, 1.9, 0.8],
+          [4, 57, 0.4, 0.8],
+          [4.5, 62, 1.4, 0.8],
+          [6, 45, 1.9, 0.8],
+          [6, 52, 1.9, 0.8],
+          [6, 55, 0.4, 0.8],
+          [6.5, 59, 1.4, 0.8]
         ]
       },
       "steps": [
@@ -3241,7 +3637,17 @@
           "try": "Raise to 3",
           "hear": "A brighter tine, closer to a bell."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.25
+        }
+      }
     },
     {
       "id": "p8-truth-wind-lead",
@@ -3329,7 +3735,18 @@
           "try": "Switch off",
           "hear": "One voice per note: thinner, and chords are back."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "p8-juicy-fruit-bass",
@@ -3498,22 +3915,22 @@
         "bpm": 80,
         "loop": true,
         "steps": [
-          [0, 50, 3.8],
-          [0, 57, 3.8],
-          [0, 60, 3.8],
-          [0, 64, 3.8],
-          [4, 48, 3.8],
-          [4, 55, 3.8],
-          [4, 59, 3.8],
-          [4, 62, 3.8],
-          [8, 46, 3.8],
-          [8, 53, 3.8],
-          [8, 57, 3.8],
-          [8, 60, 3.8],
-          [12, 45, 3.8],
-          [12, 52, 3.8],
-          [12, 55, 3.8],
-          [12, 60, 3.8]
+          [0, 50, 3.9, 0.8],
+          [0, 57, 3.9, 0.8],
+          [0, 60, 3.9, 0.8],
+          [1, 64, 2.9, 0.8],
+          [4, 48, 3.9, 0.8],
+          [4, 55, 3.9, 0.8],
+          [4, 59, 3.9, 0.8],
+          [5, 62, 2.9, 0.8],
+          [8, 46, 3.9, 0.8],
+          [8, 53, 3.9, 0.8],
+          [8, 57, 3.9, 0.8],
+          [9, 60, 2.9, 0.8],
+          [12, 45, 3.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 55, 3.9, 0.8],
+          [13, 61, 2.9, 0.8]
         ]
       },
       "steps": [
@@ -3574,7 +3991,17 @@
           "try": "Raise to 4",
           "hear": "The breathing turns into a slow, obvious sweep."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "p8-love-come-down-bass",
@@ -3666,22 +4093,21 @@
         "bpm": 104,
         "loop": true,
         "steps": [
-          [0, 57, 3.8],
-          [0, 60, 3.8],
-          [0, 64, 3.8],
-          [0, 67, 3.8],
-          [4, 55, 3.8],
-          [4, 59, 3.8],
-          [4, 62, 3.8],
-          [4, 66, 3.8],
-          [8, 53, 3.8],
-          [8, 57, 3.8],
-          [8, 60, 3.8],
-          [8, 64, 3.8],
-          [12, 52, 3.8],
-          [12, 56, 3.8],
-          [12, 59, 3.8],
-          [12, 64, 3.8]
+          [0, 57, 3.9, 0.8],
+          [0, 64, 3.9, 0.8],
+          [0, 72, 2.4, 0.8],
+          [2.5, 71, 1.4, 0.8],
+          [4, 55, 3.9, 0.8],
+          [4, 62, 3.9, 0.8],
+          [4, 71, 2.4, 0.8],
+          [6.5, 69, 1.4, 0.8],
+          [8, 53, 3.9, 0.8],
+          [8, 60, 3.9, 0.8],
+          [8, 69, 2.4, 0.8],
+          [10.5, 67, 1.4, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 59, 3.9, 0.8],
+          [12, 68, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -3742,7 +4168,17 @@
           "try": "Lower to 4.5",
           "hear": "Darker strings, further back in the mix."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "p8-midnight-door-bells",
@@ -3842,7 +4278,17 @@
           "try": "Set to 7.5",
           "hear": "One octave up: a darker, rounder bell."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "p8-fusion-sync-lead",
@@ -3867,7 +4313,7 @@
           [3, 71, 0.9],
           [4, 69, 0.45],
           [4.5, 67, 0.45],
-          [5, 69, 1.9]
+          [5, 69, 2.9]
         ]
       },
       "steps": [
@@ -3921,7 +4367,18 @@
           "try": "Move between 4 and 6.5",
           "hear": "From a quick snap to a slow, vocal sweep."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.323,
+          "feedback": 0.3,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "p8-sos-heavy-bass",
@@ -4095,7 +4552,7 @@
           [3, 72, 0.9],
           [4, 69, 0.45],
           [4.5, 72, 0.45],
-          [5, 74, 1.9]
+          [5, 74, 2.9]
         ]
       },
       "steps": [
@@ -4147,7 +4604,22 @@
           "try": "Raise to 7",
           "hear": "Brighter and more nasal, more like a reed."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.25
+        },
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.25,
+          "mix": 0.13
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "p8-kashif-horn-riff",
@@ -4222,7 +4694,18 @@
           "try": "Move between 1.5 and 4.5",
           "hear": "From mellow horns to a hard, brassy blare."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.22,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.15
+        }
+      }
     },
     {
       "id": "p8-summer-whisper-pad",
@@ -4237,22 +4720,22 @@
         "bpm": 76,
         "loop": true,
         "steps": [
-          [0, 53, 3.8],
-          [0, 57, 3.8],
-          [0, 60, 3.8],
-          [0, 64, 3.8],
-          [4, 52, 3.8],
-          [4, 55, 3.8],
-          [4, 59, 3.8],
-          [4, 62, 3.8],
-          [8, 50, 3.8],
-          [8, 53, 3.8],
-          [8, 57, 3.8],
-          [8, 60, 3.8],
-          [12, 55, 3.8],
-          [12, 59, 3.8],
-          [12, 62, 3.8],
-          [12, 65, 3.8]
+          [0, 53, 3.9, 0.8],
+          [0, 57, 3.9, 0.8],
+          [1, 60, 2.9, 0.8],
+          [1, 64, 2.9, 0.8],
+          [4, 52, 3.9, 0.8],
+          [4, 55, 3.9, 0.8],
+          [5, 59, 2.9, 0.8],
+          [5, 62, 2.9, 0.8],
+          [8, 50, 3.9, 0.8],
+          [8, 53, 3.9, 0.8],
+          [9, 57, 2.9, 0.8],
+          [9, 60, 2.9, 0.8],
+          [12, 55, 3.9, 0.8],
+          [12, 59, 3.9, 0.8],
+          [13, 62, 2.9, 0.8],
+          [13, 65, 2.9, 0.8]
         ]
       },
       "steps": [
@@ -4309,7 +4792,17 @@
           "try": "Raise to 6",
           "hear": "More of the high triangle: brighter and more bell-like."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "p8-glassworks-arp",
@@ -4324,18 +4817,18 @@
         "bpm": 120,
         "loop": true,
         "steps": [
-          [0, 57, 7.8],
-          [0, 60, 7.8],
-          [0, 64, 7.8],
-          [8, 57, 7.8],
-          [8, 60, 7.8],
-          [8, 65, 7.8],
-          [16, 55, 7.8],
-          [16, 59, 7.8],
-          [16, 64, 7.8],
-          [24, 56, 7.8],
-          [24, 59, 7.8],
-          [24, 64, 7.8]
+          [0, 57, 3.9, 0.8],
+          [0, 60, 3.9, 0.8],
+          [0, 64, 3.9, 0.8],
+          [4, 57, 3.9, 0.8],
+          [4, 60, 3.9, 0.8],
+          [4, 65, 3.9, 0.8],
+          [8, 55, 3.9, 0.8],
+          [8, 59, 3.9, 0.8],
+          [8, 64, 3.9, 0.8],
+          [12, 56, 3.9, 0.8],
+          [12, 59, 3.9, 0.8],
+          [12, 64, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -4389,7 +4882,13 @@
           "try": "Raise to 6",
           "hear": "The notes blur into a shimmering haze."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "p8-tintinnabuli-bells",
@@ -4470,7 +4969,13 @@
           "try": "Lower to 5",
           "hear": "Letting go stops the ring: a drier, closer piano."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "p8-gymnopedie-keys",
@@ -4558,7 +5063,13 @@
           "try": "Raise to 6.5",
           "hear": "A brighter, closer piano."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "p8-aquatic-pad",
@@ -4573,22 +5084,22 @@
         "bpm": 70,
         "loop": true,
         "steps": [
-          [0, 50, 3.8],
-          [0, 57, 3.8],
-          [0, 62, 3.8],
-          [0, 64, 3.8],
-          [4, 48, 3.8],
-          [4, 55, 3.8],
-          [4, 60, 3.8],
-          [4, 62, 3.8],
-          [8, 46, 3.8],
-          [8, 53, 3.8],
-          [8, 58, 3.8],
-          [8, 62, 3.8],
-          [12, 45, 3.8],
-          [12, 52, 3.8],
-          [12, 57, 3.8],
-          [12, 61, 3.8]
+          [0, 50, 3.9, 0.8],
+          [0, 57, 3.9, 0.8],
+          [0, 62, 1.9, 0.8],
+          [2, 65, 1.9, 0.8],
+          [4, 48, 3.9, 0.8],
+          [4, 55, 3.9, 0.8],
+          [4, 64, 1.9, 0.8],
+          [6, 60, 1.9, 0.8],
+          [8, 46, 3.9, 0.8],
+          [8, 53, 3.9, 0.8],
+          [8, 62, 1.9, 0.8],
+          [10, 69, 1.9, 0.8],
+          [12, 45, 3.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 67, 1.9, 0.8],
+          [14, 61, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -4647,7 +5158,22 @@
           "try": "Raise to 5",
           "hear": "The sweep sings: a more liquid, vocal pad."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.624,
+          "feedback": 0.4,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "p8-radiance-dulcimer",
@@ -4736,7 +5262,18 @@
           "try": "Raise to 5",
           "hear": "A brighter, more metallic string."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.4,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.35
+        }
+      }
     },
     {
       "id": "p8-chillwave-pad",
@@ -4751,22 +5288,34 @@
         "bpm": 78,
         "loop": true,
         "steps": [
-          [0, 49, 3.8],
-          [0, 56, 3.8],
-          [0, 61, 3.8],
-          [0, 65, 3.8],
-          [4, 47, 3.8],
-          [4, 54, 3.8],
-          [4, 59, 3.8],
-          [4, 63, 3.8],
-          [8, 45, 3.8],
-          [8, 52, 3.8],
-          [8, 57, 3.8],
-          [8, 61, 3.8],
-          [12, 47, 3.8],
-          [12, 54, 3.8],
-          [12, 59, 3.8],
-          [12, 66, 3.8]
+          [0, 49, 2.4, 0.8],
+          [0, 56, 2.4, 0.8],
+          [0, 61, 2.4, 0.8],
+          [0, 65, 2.4, 0.8],
+          [2.5, 49, 1.4, 0.8],
+          [2.5, 56, 1.4, 0.8],
+          [2.5, 61, 1.4, 0.8],
+          [2.5, 65, 1.4, 0.8],
+          [4, 47, 2.4, 0.8],
+          [4, 54, 2.4, 0.8],
+          [4, 59, 2.4, 0.8],
+          [4, 63, 2.4, 0.8],
+          [6.5, 47, 1.4, 0.8],
+          [6.5, 54, 1.4, 0.8],
+          [6.5, 59, 1.4, 0.8],
+          [6.5, 63, 1.4, 0.8],
+          [8, 45, 2.4, 0.8],
+          [8, 52, 2.4, 0.8],
+          [8, 57, 2.4, 0.8],
+          [8, 61, 2.4, 0.8],
+          [10.5, 45, 1.4, 0.8],
+          [10.5, 52, 1.4, 0.8],
+          [10.5, 57, 1.4, 0.8],
+          [10.5, 61, 1.4, 0.8],
+          [12, 47, 3.9, 0.8],
+          [12, 54, 3.9, 0.8],
+          [12, 59, 3.9, 0.8],
+          [12, 66, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -4820,7 +5369,21 @@
           "try": "Set to PULSE",
           "hear": "The pitch jumps between two places: a warbling trill."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.507
+        },
+        "chorus": {
+          "rate": 0.475,
+          "depth": 0.45
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "p8-clouds-keys",
@@ -4835,22 +5398,22 @@
         "bpm": 66,
         "loop": true,
         "steps": [
-          [0, 52, 3.8],
-          [0, 59, 3.8],
-          [0, 62, 3.8],
-          [0, 66, 3.8],
-          [4, 48, 3.8],
-          [4, 55, 3.8],
-          [4, 59, 3.8],
-          [4, 64, 3.8],
-          [8, 50, 3.8],
-          [8, 57, 3.8],
-          [8, 61, 3.8],
-          [8, 64, 3.8],
-          [12, 47, 3.8],
-          [12, 54, 3.8],
-          [12, 57, 3.8],
-          [12, 62, 3.8]
+          [0, 52, 3.9, 0.8],
+          [0, 59, 3.9, 0.8],
+          [0, 62, 0.9, 0.8],
+          [1, 66, 2.9, 0.8],
+          [4, 48, 3.9, 0.8],
+          [4, 55, 3.9, 0.8],
+          [4, 59, 0.9, 0.8],
+          [5, 64, 2.9, 0.8],
+          [8, 50, 3.9, 0.8],
+          [8, 57, 3.9, 0.8],
+          [8, 61, 0.9, 0.8],
+          [9, 64, 2.9, 0.8],
+          [12, 47, 3.9, 0.8],
+          [12, 54, 3.9, 0.8],
+          [12, 57, 0.9, 0.8],
+          [13, 62, 2.9, 0.8]
         ]
       },
       "steps": [
@@ -4907,7 +5470,22 @@
           "try": "Set to 0",
           "hear": "The chords start at once: a clearer piano."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.35
+        },
+        "delay": {
+          "time": 0.665,
+          "feedback": 0.38,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "p8-post-rock-swell",
@@ -4922,14 +5500,14 @@
         "bpm": 60,
         "loop": true,
         "steps": [
-          [0, 45, 7.8],
-          [0, 52, 7.8],
-          [0, 57, 7.8],
-          [0, 64, 7.8],
-          [8, 41, 7.8],
-          [8, 48, 7.8],
-          [8, 57, 7.8],
-          [8, 64, 7.8]
+          [0, 45, 7.9, 0.8],
+          [0, 52, 7.9, 0.8],
+          [2, 57, 5.9, 0.8],
+          [4, 64, 3.9, 0.8],
+          [8, 41, 7.9, 0.8],
+          [8, 48, 7.9, 0.8],
+          [10, 57, 5.9, 0.8],
+          [12, 64, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -4984,7 +5562,18 @@
           "try": "Set to 0",
           "hear": "In tune: calmer, less like a wall of guitars."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.5,
+          "mix": 0.28
+        },
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "p8-tanpura-drone",
@@ -5006,7 +5595,7 @@
           [4, 43, 3.8],
           [5, 50, 3.8],
           [6, 50, 3.8],
-          [7, 38, 3.8]
+          [7, 38, 4.8]
         ]
       },
       "steps": [
@@ -5065,7 +5654,13 @@
           "try": "Lower to 5",
           "hear": "The strings stop ringing together: a sparse, plucked drone."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "p8-still-way-chimes",
@@ -5084,7 +5679,7 @@
           [3, 71, 2.9],
           [5, 79, 1.9],
           [7, 74, 3.9],
-          [11, 72, 3.9]
+          [11, 72, 4.9]
         ]
       },
       "steps": [
@@ -5151,7 +5746,13 @@
           "try": "Raise to 5",
           "hear": "A harsher, gong-like clang."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.955,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "p8-dusty-lofi-keys",
@@ -5245,7 +5846,21 @@
           "try": "Move between 3.8 and 5.5",
           "hear": "From a muffled sample to a clear piano."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.22,
+          "tone": 0.463
+        },
+        "chorus": {
+          "rate": 0.508,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.159,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "p8-cafe-del-mar-arp",
@@ -5331,7 +5946,18 @@
           "try": "Raise to 6.5",
           "hear": "The melody turns into a wash."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.45,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "p8-menergy-gallop-bass",
@@ -5489,7 +6115,18 @@
           "try": "Set to −5",
           "hear": "The zap rises instead of falling."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.45,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "p8-italo-bright-lead",
@@ -5512,7 +6149,7 @@
           [3, 74, 0.9],
           [4, 72, 0.45],
           [4.5, 74, 0.45],
-          [5, 76, 1.9]
+          [5, 76, 2.9]
         ]
       },
       "steps": [
@@ -5568,7 +6205,22 @@
           "try": "Raise to 3",
           "hear": "Lazy slides between every note."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "p8-italo-pwm-strings",
@@ -5583,22 +6235,25 @@
         "bpm": 112,
         "loop": true,
         "steps": [
-          [0, 53, 3.8],
-          [0, 57, 3.8],
-          [0, 60, 3.8],
-          [0, 65, 3.8],
-          [4, 52, 3.8],
-          [4, 55, 3.8],
-          [4, 60, 3.8],
-          [4, 64, 3.8],
-          [8, 50, 3.8],
-          [8, 53, 3.8],
-          [8, 57, 3.8],
-          [8, 62, 3.8],
-          [12, 52, 3.8],
-          [12, 56, 3.8],
-          [12, 59, 3.8],
-          [12, 64, 3.8]
+          [0, 53, 3.9, 0.8],
+          [0, 57, 3.9, 0.8],
+          [0, 60, 3.9, 0.8],
+          [0, 65, 2.9, 0.8],
+          [3, 64, 0.9, 0.8],
+          [4, 52, 3.9, 0.8],
+          [4, 55, 3.9, 0.8],
+          [4, 60, 3.9, 0.8],
+          [4, 64, 2.9, 0.8],
+          [7, 62, 0.9, 0.8],
+          [8, 50, 3.9, 0.8],
+          [8, 53, 3.9, 0.8],
+          [8, 57, 3.9, 0.8],
+          [8, 62, 2.9, 0.8],
+          [11, 60, 0.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 56, 3.9, 0.8],
+          [12, 59, 3.9, 0.8],
+          [12, 64, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -5655,7 +6310,17 @@
           "try": "Raise to 6.5",
           "hear": "The strings come forward and brighten."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.23
+        }
+      }
     },
     {
       "id": "p8-machine-clank-pulse",
@@ -5738,7 +6403,13 @@
           "try": "Move between 4.5 and 6",
           "hear": "From a dead stamp to a ringing strike."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "p8-cold-hacker-arp",
@@ -5826,7 +6497,18 @@
           "try": "Raise to 5.5",
           "hear": "Softer, rounder notes: less cold."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "p8-cold-lab-pad",
@@ -5841,14 +6523,14 @@
         "bpm": 60,
         "loop": true,
         "steps": [
-          [0, 50, 7.8],
-          [0, 57, 7.8],
-          [0, 62, 7.8],
-          [0, 63, 7.8],
-          [8, 49, 7.8],
-          [8, 56, 7.8],
-          [8, 61, 7.8],
-          [8, 64, 7.8]
+          [0, 50, 7.9, 0.8],
+          [0, 57, 7.9, 0.8],
+          [2, 62, 5.9, 0.8],
+          [4, 63, 3.9, 0.8],
+          [8, 49, 7.9, 0.8],
+          [8, 56, 7.9, 0.8],
+          [10, 61, 5.9, 0.8],
+          [12, 64, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -5902,7 +6584,13 @@
           "try": "Raise to 5",
           "hear": "More breath than tone: a cold wind."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.909,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "p8-synthwave-sunset-lead",
@@ -5978,7 +6666,22 @@
           "try": "Raise to 7",
           "hear": "A brighter, more cutting lead."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.3
+        },
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.4,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.27
+        }
+      }
     },
     {
       "id": "p8-neon-wash-chords",
@@ -5993,22 +6696,26 @@
         "bpm": 108,
         "loop": true,
         "steps": [
-          [0, 53, 3.8],
-          [0, 57, 3.8],
-          [0, 60, 3.8],
-          [0, 64, 3.8],
-          [4, 55, 3.8],
-          [4, 59, 3.8],
-          [4, 62, 3.8],
-          [4, 67, 3.8],
-          [8, 57, 3.8],
-          [8, 60, 3.8],
-          [8, 64, 3.8],
-          [8, 69, 3.8],
-          [12, 55, 3.8],
-          [12, 59, 3.8],
-          [12, 62, 3.8],
-          [12, 65, 3.8]
+          [0, 53, 3.9, 0.8],
+          [0, 57, 3.9, 0.8],
+          [0, 60, 3.9, 0.8],
+          [0, 64, 1.4, 0.8],
+          [1.5, 67, 2.4, 0.8],
+          [4, 55, 3.9, 0.8],
+          [4, 59, 3.9, 0.8],
+          [4, 62, 3.9, 0.8],
+          [4, 67, 1.4, 0.8],
+          [5.5, 71, 2.4, 0.8],
+          [8, 57, 3.9, 0.8],
+          [8, 60, 3.9, 0.8],
+          [8, 64, 3.9, 0.8],
+          [8, 69, 1.4, 0.8],
+          [9.5, 72, 2.4, 0.8],
+          [12, 55, 3.9, 0.8],
+          [12, 59, 3.9, 0.8],
+          [12, 62, 3.9, 0.8],
+          [12, 65, 1.4, 0.8],
+          [13.5, 74, 2.4, 0.8]
         ]
       },
       "steps": [
@@ -6062,7 +6769,22 @@
           "try": "Move between 0 and 1.5",
           "hear": "From clean to a wide, chorused wall."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.386,
+          "feedback": 0.32,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "p8-turbo-grind-bass",
@@ -6163,22 +6885,22 @@
         "bpm": 96,
         "loop": true,
         "steps": [
-          [0, 56, 3.8],
-          [0, 60, 3.8],
-          [0, 63, 3.8],
-          [0, 67, 3.8],
-          [4, 53, 3.8],
-          [4, 56, 3.8],
-          [4, 60, 3.8],
-          [4, 63, 3.8],
-          [8, 58, 3.8],
-          [8, 61, 3.8],
-          [8, 65, 3.8],
-          [8, 68, 3.8],
-          [12, 51, 3.8],
-          [12, 55, 3.8],
-          [12, 58, 3.8],
-          [12, 63, 3.8]
+          [0, 56, 3.9, 0.8],
+          [0, 60, 3.9, 0.8],
+          [0, 63, 1.9, 0.8],
+          [2, 67, 1.9, 0.8],
+          [4, 53, 3.9, 0.8],
+          [4, 56, 3.9, 0.8],
+          [4, 60, 1.9, 0.8],
+          [6, 63, 1.9, 0.8],
+          [8, 58, 3.9, 0.8],
+          [8, 61, 3.9, 0.8],
+          [8, 65, 1.9, 0.8],
+          [10, 68, 1.9, 0.8],
+          [12, 51, 3.9, 0.8],
+          [12, 55, 3.9, 0.8],
+          [12, 58, 1.9, 0.8],
+          [14, 63, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -6233,7 +6955,22 @@
           "try": "Move between 5 and 7.5",
           "hear": "From a slow throb to a fast flutter."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.34,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "p8-hi-nrg-octave-stab",
@@ -6309,7 +7046,18 @@
           "try": "Set to 5",
           "hear": "Both at the same pitch: thicker, darker stabs."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.3,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "p8-offbeat-reggae-stab",
@@ -6395,7 +7143,18 @@
           "try": "Raise to 5",
           "hear": "A wet, bubbling chop, closer to a dub organ."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.42,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "p8-space-age-shimmer",
@@ -6410,14 +7169,16 @@
         "bpm": 112,
         "loop": true,
         "steps": [
-          [0, 52, 7.8],
-          [0, 59, 7.8],
-          [0, 64, 7.8],
-          [0, 66, 7.8],
-          [8, 50, 7.8],
-          [8, 57, 7.8],
-          [8, 62, 7.8],
-          [8, 66, 7.8]
+          [0, 52, 7.9, 0.8],
+          [0, 59, 7.9, 0.8],
+          [0, 64, 2.9, 0.8],
+          [3, 66, 2.9, 0.8],
+          [6, 71, 1.9, 0.8],
+          [8, 50, 7.9, 0.8],
+          [8, 57, 7.9, 0.8],
+          [8, 62, 2.9, 0.8],
+          [11, 66, 2.9, 0.8],
+          [14, 69, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -6471,7 +7232,22 @@
           "try": "Lower to 5",
           "hear": "A slow, drifting waver in place of the shimmer."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.4
+        },
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.4,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "p8-such-a-shame-horn",
@@ -6547,7 +7323,18 @@
           "try": "Set to 5",
           "hear": "Square waves: a rounder, clarinet-like horn."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "p8-dramatic-string-stabs",
@@ -6585,7 +7372,7 @@
           [9, 55, 0.9],
           [9, 59, 0.9],
           [9, 62, 0.9],
-          [9, 67, 0.9]
+          [9, 67, 2.9]
         ]
       },
       "steps": [
@@ -6631,7 +7418,17 @@
           "try": "Raise to 4",
           "hear": "A brighter, more aggressive attack."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.29
+        }
+      }
     },
     {
       "id": "p8-saga-bright-lead",
@@ -6712,7 +7509,18 @@
           "try": "Raise to 1.5",
           "hear": "The notes slide into each other."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.3,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "p8-somebody-told-riff",
@@ -6779,7 +7587,22 @@
           "try": "Raise to 8",
           "hear": "Drive into the filter: gritty, like a fuzz pedal."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.26,
+          "tone": 0.669
+        },
+        "delay": {
+          "time": 0.18,
+          "feedback": 0.22,
+          "mix": 0.12
+        },
+        "reverb": {
+          "size": 0.159,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "p8-take-a-bow-arp",
@@ -6794,22 +7617,22 @@
         "bpm": 120,
         "loop": true,
         "steps": [
-          [0, 50, 7.8],
-          [0, 53, 7.8],
-          [0, 57, 7.8],
-          [0, 62, 7.8],
-          [8, 50, 7.8],
-          [8, 54, 7.8],
-          [8, 57, 7.8],
-          [8, 62, 7.8],
-          [16, 48, 7.8],
-          [16, 53, 7.8],
-          [16, 57, 7.8],
-          [16, 60, 7.8],
-          [24, 49, 7.8],
-          [24, 52, 7.8],
-          [24, 57, 7.8],
-          [24, 61, 7.8]
+          [0, 50, 3.9, 0.8],
+          [0, 53, 3.9, 0.8],
+          [0, 57, 3.9, 0.8],
+          [0, 62, 3.9, 0.8],
+          [4, 50, 3.9, 0.8],
+          [4, 54, 3.9, 0.8],
+          [4, 57, 3.9, 0.8],
+          [4, 62, 3.9, 0.8],
+          [8, 48, 3.9, 0.8],
+          [8, 53, 3.9, 0.8],
+          [8, 57, 3.9, 0.8],
+          [8, 60, 3.9, 0.8],
+          [12, 49, 3.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 57, 3.9, 0.8],
+          [12, 61, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -6864,7 +7687,18 @@
           "try": "Raise to 6",
           "hear": "Every note squeals."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.32,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.25
+        }
+      }
     },
     {
       "id": "p8-luftballons-bass",
@@ -7016,7 +7850,13 @@
           "try": "Set to 0",
           "hear": "In tune: one instrument rather than a section."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.27
+        }
+      }
     },
     {
       "id": "p8-white-horse-bass",
@@ -7082,7 +7922,14 @@
           "try": "Raise to 7",
           "hear": "Close to whistling: a wild, rubbery bass."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.403,
+          "feedback": 0.3,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "p8-toy-keyboard-melody",
@@ -7219,7 +8066,18 @@
           "try": "Raise to 4",
           "hear": "A brighter, more metallic strike, like a glockenspiel."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.386,
+          "feedback": 0.3,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "p8-log-drum",
@@ -7437,7 +8295,18 @@
           "try": "Switch off",
           "hear": "Only the filter moves: a clean wah, no wobble."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.22,
+          "feedback": 0.26,
+          "mix": 0.13
+        },
+        "reverb": {
+          "size": 0.159,
+          "mix": 0.15
+        }
+      }
     },
     {
       "id": "p8-dabke-lead",
@@ -7520,7 +8389,22 @@
           "try": "Raise to 4",
           "hear": "Less nasal: closer to a clarinet."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.2,
+          "tone": 0.717
+        },
+        "delay": {
+          "time": 0.173,
+          "feedback": 0.38,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "p8-disco-dancer-lead",
@@ -7598,7 +8482,18 @@
           "try": "Set to 0",
           "hear": "The sweep goes: a steady, buzzing tone."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.19
+        }
+      }
     },
     {
       "id": "p8-jazz-carnival-lead",
@@ -7621,7 +8516,7 @@
           [3, 74, 0.9],
           [4, 72, 0.45],
           [4.5, 70, 0.45],
-          [5, 67, 1.9]
+          [5, 67, 2.9]
         ]
       },
       "steps": [
@@ -7676,7 +8571,22 @@
           "try": "Raise to 4",
           "hear": "A more vocal, wah-like bloom."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.607,
+          "depth": 0.25
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.26,
+          "mix": 0.14
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "p8-estrelar-bass",
@@ -7827,7 +8737,13 @@
           "try": "Move between 0 and 5",
           "hear": "From a soft marimba to a hard, clanging gong."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "p8-marvins-room-pad",
@@ -7842,14 +8758,16 @@
         "bpm": 72,
         "loop": true,
         "steps": [
-          [0, 46, 7.8],
-          [0, 53, 7.8],
-          [0, 58, 7.8],
-          [0, 61, 7.8],
-          [8, 44, 7.8],
-          [8, 51, 7.8],
-          [8, 56, 7.8],
-          [8, 60, 7.8]
+          [0, 46, 7.9, 0.8],
+          [0, 53, 7.9, 0.8],
+          [1, 61, 2.9, 0.8],
+          [4, 60, 1.9, 0.8],
+          [6, 58, 1.9, 0.8],
+          [8, 44, 7.9, 0.8],
+          [8, 51, 7.9, 0.8],
+          [9, 60, 2.9, 0.8],
+          [12, 58, 1.9, 0.8],
+          [14, 56, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -7902,7 +8820,17 @@
           "try": "Raise to 3",
           "hear": "The pad breathes more obviously."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.35
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "p8-trap-bell-melody",
@@ -7978,7 +8906,18 @@
           "try": "Raise to 7",
           "hear": "The notes ring into each other like a wash of bells."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.624,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "p8-velvet-bass",
@@ -8105,7 +9044,13 @@
           "try": "Raise to 5",
           "hear": "Longer clicks, more like a cowbell."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "p8-berlin-school-seq",
@@ -8183,7 +9128,18 @@
           "try": "Raise to 3",
           "hear": "The sweep comes round every couple of seconds."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.46,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.23
+        }
+      }
     },
     {
       "id": "p8-played-order-arp",
@@ -8268,7 +9224,18 @@
           "try": "Raise to 6.5",
           "hear": "The notes blur into a shimmering chord."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.42,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.32
+        }
+      }
     },
     {
       "id": "p8-cosmic-disco-seq",
@@ -8357,7 +9324,22 @@
           "try": "Set to 0",
           "hear": "The line stops floating."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.25
+        },
+        "delay": {
+          "time": 0.349,
+          "feedback": 0.44,
+          "mix": 0.25
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "p8-sunrain-pulse",
@@ -8436,7 +9418,18 @@
           "try": "Move between 3 and 6",
           "hear": "From a slow swirl to a quick flutter."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.44,
+          "mix": 0.25
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "p8-candy-shoppe-arp",
@@ -8516,7 +9509,18 @@
           "try": "Raise to 5",
           "hear": "A brighter, more crystalline glitter."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.37,
+          "feedback": 0.48,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.33
+        }
+      }
     },
     {
       "id": "p8-crystal-prelude-harp",
@@ -8593,7 +9597,18 @@
           "try": "Raise to 5",
           "hear": "A brighter, more metallic harp."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.24,
+          "feedback": 0.34,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "p8-streets-lead",
@@ -8672,7 +9687,18 @@
           "try": "Set to 0",
           "hear": "Clean steps between notes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.32,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "p8-sid-pulse-lead",
@@ -8810,7 +9836,22 @@
           "try": "Raise to 5.5",
           "hear": "The notes ring into each other."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.25
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.35,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "p8-koto-pluck",
@@ -8833,7 +9874,7 @@
           [3, 71, 0.9],
           [4, 69, 0.45],
           [4.5, 65, 0.45],
-          [5, 64, 1.9]
+          [5, 64, 2.9]
         ]
       },
       "steps": [
@@ -8880,7 +9921,13 @@
           "try": "Raise to 1",
           "hear": "Notes bend in, like a player pressing the string behind the bridge."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.25
+        }
+      }
     },
     {
       "id": "p8-banjo-roll",
@@ -9034,7 +10081,13 @@
           "try": "Raise to 7",
           "hear": "Longer ringing notes, closer to a piano."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "p8-saucer-warble",
@@ -9096,7 +10149,18 @@
           "try": "Move between 3 and 6",
           "hear": "From a quick swoop to a slow, ghostly slide."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.45,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.33
+        }
+      }
     },
     {
       "id": "p8-sonar-ping",
@@ -9159,7 +10223,18 @@
           "try": "Lower to 6",
           "hear": "A short blip: closer by, in shallow water."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 1,
+          "feedback": 0.5,
+          "mix": 0.24
+        },
+        "reverb": {
+          "size": 0.955,
+          "mix": 0.42
+        }
+      }
     },
     {
       "id": "p8-time-machine-grind",
@@ -9223,7 +10298,13 @@
           "try": "Lower to 2",
           "hear": "Less wind, more metal."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.727,
+          "mix": 0.34
+        }
+      }
     },
     {
       "id": "p8-edm-riser",
@@ -9291,7 +10372,13 @@
           "try": "Set to 0",
           "hear": "Only the filter rises: a pure whoosh, no climbing pitch."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.636,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "p8-miami-boom-kick",
@@ -9567,7 +10654,13 @@
           "try": "Raise to 7",
           "hear": "Longer notes, like a pan played with a roll."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "p8-hurdy-gurdy-drone",
@@ -9700,7 +10793,13 @@
           "try": "Set to PULSE",
           "hear": "The wah jumps between two shapes, like a rhythm on the tongue."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.25
+        }
+      }
     },
     {
       "id": "p8-andean-panpipe",
@@ -9774,7 +10873,18 @@
           "try": "Raise to 3",
           "hear": "A stronger puff on each note."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.32,
+          "mix": 0.16
+        },
+        "reverb": {
+          "size": 0.773,
+          "mix": 0.35
+        }
+      }
     },
     {
       "id": "p8-shakuhachi",
@@ -9840,7 +10950,13 @@
           "try": "Lower to 3",
           "hear": "Notes speak sooner, with less swell."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.36
+        }
+      }
     },
     {
       "id": "p8-klezmer-clarinet",
@@ -9911,7 +11027,13 @@
           "try": "Lower to 3",
           "hear": "A thinner, more nasal reed, like a soprano sax."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.19
+        }
+      }
     },
     {
       "id": "p8-canon-strings",
@@ -9926,38 +11048,38 @@
         "bpm": 66,
         "loop": true,
         "steps": [
-          [0, 50, 1.9],
-          [0, 57, 1.9],
-          [0, 62, 1.9],
-          [0, 66, 1.9],
-          [2, 45, 1.9],
-          [2, 57, 1.9],
-          [2, 61, 1.9],
-          [2, 64, 1.9],
-          [4, 47, 1.9],
-          [4, 54, 1.9],
-          [4, 59, 1.9],
-          [4, 62, 1.9],
-          [6, 42, 1.9],
-          [6, 54, 1.9],
-          [6, 57, 1.9],
-          [6, 61, 1.9],
-          [8, 43, 1.9],
-          [8, 55, 1.9],
-          [8, 59, 1.9],
-          [8, 62, 1.9],
-          [10, 38, 1.9],
-          [10, 54, 1.9],
-          [10, 57, 1.9],
-          [10, 62, 1.9],
-          [12, 43, 1.9],
-          [12, 55, 1.9],
-          [12, 59, 1.9],
-          [12, 62, 1.9],
-          [14, 45, 1.9],
-          [14, 57, 1.9],
-          [14, 61, 1.9],
-          [14, 64, 1.9]
+          [0, 50, 1.9, 0.8],
+          [0, 62, 1.9, 0.8],
+          [0, 66, 0.9, 0.8],
+          [1, 74, 0.9, 0.8],
+          [2, 45, 1.9, 0.8],
+          [2, 61, 1.9, 0.8],
+          [2, 73, 0.9, 0.8],
+          [3, 69, 0.9, 0.8],
+          [4, 47, 1.9, 0.8],
+          [4, 59, 1.9, 0.8],
+          [4, 71, 0.9, 0.8],
+          [5, 66, 0.9, 0.8],
+          [6, 42, 1.9, 0.8],
+          [6, 57, 1.9, 0.8],
+          [6, 69, 0.9, 0.8],
+          [7, 73, 0.9, 0.8],
+          [8, 43, 1.9, 0.8],
+          [8, 55, 1.9, 0.8],
+          [8, 74, 0.9, 0.8],
+          [9, 71, 0.9, 0.8],
+          [10, 38, 1.9, 0.8],
+          [10, 54, 1.9, 0.8],
+          [10, 69, 0.9, 0.8],
+          [11, 66, 0.9, 0.8],
+          [12, 43, 1.9, 0.8],
+          [12, 55, 1.9, 0.8],
+          [12, 67, 0.9, 0.8],
+          [13, 71, 0.9, 0.8],
+          [14, 45, 1.9, 0.8],
+          [14, 57, 1.9, 0.8],
+          [14, 69, 0.9, 0.8],
+          [15, 64, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -10012,7 +11134,13 @@
           "try": "Raise to 6",
           "hear": "Brighter, closer to a full orchestra."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "p8-adagio-strings",
@@ -10027,22 +11155,19 @@
         "bpm": 52,
         "loop": true,
         "steps": [
-          [0, 46, 3.8],
-          [0, 53, 3.8],
-          [0, 58, 3.8],
-          [0, 61, 3.8],
-          [4, 46, 3.8],
-          [4, 53, 3.8],
-          [4, 60, 3.8],
-          [4, 63, 3.8],
-          [8, 44, 3.8],
-          [8, 51, 3.8],
-          [8, 56, 3.8],
-          [8, 63, 3.8],
-          [12, 41, 3.8],
-          [12, 53, 3.8],
-          [12, 57, 3.8],
-          [12, 60, 3.8]
+          [0, 46, 7.9, 0.8],
+          [0, 53, 7.9, 0.8],
+          [0, 61, 1.9, 0.8],
+          [2, 65, 1.9, 0.8],
+          [4, 63, 1.9, 0.8],
+          [6, 61, 1.9, 0.8],
+          [8, 44, 3.9, 0.8],
+          [8, 51, 3.9, 0.8],
+          [8, 63, 1.9, 0.8],
+          [10, 60, 1.9, 0.8],
+          [12, 41, 3.9, 0.8],
+          [12, 48, 3.9, 0.8],
+          [12, 57, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -10095,7 +11220,17 @@
           "try": "Lower to 4.5",
           "hear": "The chords speak sooner, less aching."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.35
+        }
+      }
     },
     {
       "id": "p8-venus-glass-pad",
@@ -10110,14 +11245,16 @@
         "bpm": 56,
         "loop": true,
         "steps": [
-          [0, 63, 7.8],
-          [0, 67, 7.8],
-          [0, 70, 7.8],
-          [0, 74, 7.8],
-          [8, 60, 7.8],
-          [8, 63, 7.8],
-          [8, 67, 7.8],
-          [8, 72, 7.8]
+          [0, 63, 7.9, 0.8],
+          [0, 70, 7.9, 0.8],
+          [2, 67, 5.9, 0.8],
+          [3, 74, 1.9, 0.8],
+          [5, 72, 2.9, 0.8],
+          [8, 60, 7.9, 0.8],
+          [8, 67, 7.9, 0.8],
+          [10, 63, 5.9, 0.8],
+          [11, 72, 1.9, 0.8],
+          [13, 74, 2.9, 0.8]
         ]
       },
       "steps": [
@@ -10164,7 +11301,17 @@
           "try": "Set to 0",
           "hear": "Completely still."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.224,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.955,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "p8-clair-de-lune-keys",
@@ -10235,7 +11382,13 @@
           "try": "Raise to 4",
           "hear": "A brighter piano, closer to a harp."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.682,
+          "mix": 0.33
+        }
+      }
     },
     {
       "id": "p8-winter-staccato",
@@ -10327,7 +11480,13 @@
           "try": "Raise to 3.5",
           "hear": "A harsher, more aggressive bow."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.25
+        }
+      }
     },
     {
       "id": "p8-shower-strings",
@@ -10396,7 +11555,13 @@
           "try": "Raise to 1.5",
           "hear": "The stabs slide into each other, more like wailing."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "p8-endless-falls-pad",
@@ -10411,14 +11576,14 @@
         "bpm": 60,
         "loop": true,
         "steps": [
-          [0, 48, 7.8],
-          [0, 55, 7.8],
-          [0, 62, 7.8],
-          [0, 64, 7.8],
-          [8, 45, 7.8],
-          [8, 52, 7.8],
-          [8, 59, 7.8],
-          [8, 64, 7.8]
+          [0, 48, 7.9, 0.8],
+          [0, 55, 7.9, 0.8],
+          [3, 62, 4.9, 0.8],
+          [5, 64, 2.9, 0.8],
+          [8, 45, 7.9, 0.8],
+          [8, 52, 7.9, 0.8],
+          [11, 59, 4.9, 0.8],
+          [13, 60, 2.9, 0.8]
         ]
       },
       "steps": [
@@ -10467,7 +11632,18 @@
           "try": "Raise to 5.5",
           "hear": "The pad comes out of the rain."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.45,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.955,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "p8-halving-compass-keys",
@@ -10540,7 +11716,22 @@
           "try": "Lower to 5",
           "hear": "Drier notes that stop when let go."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.45
+        },
+        "delay": {
+          "time": 0.571,
+          "feedback": 0.42,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.27
+        }
+      }
     },
     {
       "id": "p8-environmental-glass",
@@ -10555,14 +11746,16 @@
         "bpm": 60,
         "loop": true,
         "steps": [
-          [0, 60, 7.8],
-          [0, 64, 7.8],
-          [0, 67, 7.8],
-          [0, 71, 7.8],
-          [8, 57, 7.8],
-          [8, 62, 7.8],
-          [8, 65, 7.8],
-          [8, 69, 7.8]
+          [0, 60, 7.9, 0.8],
+          [0, 67, 7.9, 0.8],
+          [2, 64, 5.9, 0.8],
+          [4, 71, 1.9, 0.8],
+          [6, 74, 1.9, 0.8],
+          [8, 57, 7.9, 0.8],
+          [8, 65, 7.9, 0.8],
+          [10, 62, 5.9, 0.8],
+          [12, 69, 1.9, 0.8],
+          [14, 72, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -10609,7 +11802,18 @@
           "try": "Lower to 5",
           "hear": "Softer and further away."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.36,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.955,
+          "mix": 0.4
+        }
+      }
     },
     {
       "id": "p8-at-the-river-pad",
@@ -10624,22 +11828,30 @@
         "bpm": 84,
         "loop": true,
         "steps": [
-          [0, 50, 3.8],
-          [0, 57, 3.8],
-          [0, 60, 3.8],
-          [0, 65, 3.8],
-          [4, 43, 3.8],
-          [4, 55, 3.8],
-          [4, 59, 3.8],
-          [4, 62, 3.8],
-          [8, 48, 3.8],
-          [8, 55, 3.8],
-          [8, 60, 3.8],
-          [8, 64, 3.8],
-          [12, 45, 3.8],
-          [12, 52, 3.8],
-          [12, 57, 3.8],
-          [12, 60, 3.8]
+          [0, 50, 3.9, 0.8],
+          [0, 57, 3.9, 0.8],
+          [0, 60, 2.4, 0.8],
+          [0, 65, 2.4, 0.8],
+          [2.5, 59, 1.4, 0.8],
+          [2.5, 64, 1.4, 0.8],
+          [4, 43, 3.9, 0.8],
+          [4, 50, 3.9, 0.8],
+          [4, 59, 2.4, 0.8],
+          [4, 62, 2.4, 0.8],
+          [6.5, 57, 1.4, 0.8],
+          [6.5, 60, 1.4, 0.8],
+          [8, 48, 3.9, 0.8],
+          [8, 55, 3.9, 0.8],
+          [8, 64, 2.4, 0.8],
+          [8, 67, 2.4, 0.8],
+          [10.5, 62, 1.4, 0.8],
+          [10.5, 65, 1.4, 0.8],
+          [12, 45, 3.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 60, 2.4, 0.8],
+          [12, 64, 2.4, 0.8],
+          [14.5, 59, 1.4, 0.8],
+          [14.5, 62, 1.4, 0.8]
         ]
       },
       "steps": [
@@ -10685,7 +11897,17 @@
           "try": "Move between 4 and 5.5",
           "hear": "From hazy to clear."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.367,
+          "depth": 0.4
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.26
+        }
+      }
     },
     {
       "id": "p8-high-noon-dub-bass",
@@ -10755,7 +11977,14 @@
           "try": "Raise to 2.5",
           "hear": "Each note thumps more."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.42,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "p8-rose-rouge-keys",
@@ -10828,7 +12057,17 @@
           "try": "Raise to 7",
           "hear": "Longer, ringing chords."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.508,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "p8-brass-band-chorale",
@@ -10843,22 +12082,21 @@
         "bpm": 66,
         "loop": true,
         "steps": [
-          [0, 46, 1.9],
-          [0, 53, 1.9],
-          [0, 58, 1.9],
-          [0, 62, 1.9],
-          [2, 43, 1.9],
-          [2, 55, 1.9],
-          [2, 58, 1.9],
-          [2, 62, 1.9],
-          [4, 48, 1.9],
-          [4, 55, 1.9],
-          [4, 60, 1.9],
-          [4, 63, 1.9],
-          [6, 41, 1.9],
-          [6, 53, 1.9],
-          [6, 57, 1.9],
-          [6, 60, 1.9]
+          [0, 46, 1.9, 0.8],
+          [0, 53, 1.9, 0.8],
+          [0, 62, 0.9, 0.8],
+          [1, 60, 0.9, 0.8],
+          [2, 43, 1.9, 0.8],
+          [2, 50, 1.9, 0.8],
+          [2, 58, 1.9, 0.8],
+          [4, 48, 1.9, 0.8],
+          [4, 55, 1.9, 0.8],
+          [4, 63, 0.9, 0.8],
+          [5, 62, 0.9, 0.8],
+          [6, 41, 1.9, 0.8],
+          [6, 48, 1.9, 0.8],
+          [6, 60, 0.9, 0.8],
+          [7, 57, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -10910,7 +12148,13 @@
           "try": "Lower to 1",
           "hear": "A firmer, more brassy start."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "p8-polymod-wobble-bass",
@@ -11072,7 +12316,18 @@
           "try": "Switch off",
           "hear": "One voice: thinner, and it can play chords again."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.306,
+          "feedback": 0.3,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.409,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "p8-vowel-polymod-lead",
@@ -11151,7 +12406,18 @@
           "try": "Set to 0",
           "hear": "A plain resonant lead: the vowel goes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.187,
+          "feedback": 0.24,
+          "mix": 0.13
+        },
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.15
+        }
+      }
     },
     {
       "id": "p8-talking-drum",
@@ -11242,18 +12508,18 @@
         "bpm": 120,
         "loop": true,
         "steps": [
-          [0, 33, 7.8],
-          [0, 40, 7.8],
-          [0, 45, 7.8],
-          [8, 31, 7.8],
-          [8, 38, 7.8],
-          [8, 43, 7.8],
-          [16, 29, 7.8],
-          [16, 36, 7.8],
-          [16, 41, 7.8],
-          [24, 31, 7.8],
-          [24, 38, 7.8],
-          [24, 43, 7.8]
+          [0, 33, 3.9, 0.8],
+          [0, 40, 3.9, 0.8],
+          [0, 45, 3.9, 0.8],
+          [4, 31, 3.9, 0.8],
+          [4, 38, 3.9, 0.8],
+          [4, 43, 3.9, 0.8],
+          [8, 29, 3.9, 0.8],
+          [8, 36, 3.9, 0.8],
+          [8, 41, 3.9, 0.8],
+          [12, 31, 3.9, 0.8],
+          [12, 38, 3.9, 0.8],
+          [12, 43, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -11308,7 +12574,18 @@
           "try": "Raise to 5",
           "hear": "A squelchier bass."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.18
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.22,
+          "mix": 0.11
+        }
+      }
     },
     {
       "id": "p8-trance-arp",
@@ -11323,22 +12600,22 @@
         "bpm": 120,
         "loop": true,
         "steps": [
-          [0, 57, 7.8],
-          [0, 64, 7.8],
-          [0, 69, 7.8],
-          [0, 72, 7.8],
-          [8, 53, 7.8],
-          [8, 60, 7.8],
-          [8, 65, 7.8],
-          [8, 69, 7.8],
-          [16, 55, 7.8],
-          [16, 62, 7.8],
-          [16, 67, 7.8],
-          [16, 71, 7.8],
-          [24, 52, 7.8],
-          [24, 59, 7.8],
-          [24, 64, 7.8],
-          [24, 67, 7.8]
+          [0, 57, 3.9, 0.8],
+          [0, 64, 3.9, 0.8],
+          [0, 69, 3.9, 0.8],
+          [0, 72, 3.9, 0.8],
+          [4, 53, 3.9, 0.8],
+          [4, 60, 3.9, 0.8],
+          [4, 65, 3.9, 0.8],
+          [4, 69, 3.9, 0.8],
+          [8, 55, 3.9, 0.8],
+          [8, 62, 3.9, 0.8],
+          [8, 67, 3.9, 0.8],
+          [8, 71, 3.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 59, 3.9, 0.8],
+          [12, 64, 3.9, 0.8],
+          [12, 67, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -11393,7 +12670,18 @@
           "try": "Raise to 6",
           "hear": "Rounder, brighter notes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.45,
+          "mix": 0.26
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.27
+        }
+      }
     },
     {
       "id": "p8-shred-lead",
@@ -11464,7 +12752,22 @@
           "try": "Raise to 2",
           "hear": "The runs slur into each other."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.24,
+          "tone": 0.694
+        },
+        "delay": {
+          "time": 0.291,
+          "feedback": 0.3,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "p8-your-love-bassline",
@@ -11615,7 +12918,18 @@
           "try": "Raise to 5.5",
           "hear": "The chords ring into each other."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.336,
+          "feedback": 0.34,
+          "mix": 0.18
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "p8-shoegaze-haze",
@@ -11630,22 +12944,22 @@
         "bpm": 72,
         "loop": true,
         "steps": [
-          [0, 52, 3.8],
-          [0, 59, 3.8],
-          [0, 64, 3.8],
-          [0, 68, 3.8],
-          [4, 49, 3.8],
-          [4, 56, 3.8],
-          [4, 61, 3.8],
-          [4, 64, 3.8],
-          [8, 45, 3.8],
-          [8, 52, 3.8],
-          [8, 57, 3.8],
-          [8, 64, 3.8],
-          [12, 47, 3.8],
-          [12, 54, 3.8],
-          [12, 59, 3.8],
-          [12, 66, 3.8]
+          [0, 52, 3.9, 0.8],
+          [0, 59, 3.9, 0.8],
+          [0, 68, 0.9, 0.8],
+          [1, 71, 2.9, 0.8],
+          [4, 49, 3.9, 0.8],
+          [4, 56, 3.9, 0.8],
+          [4, 64, 0.9, 0.8],
+          [5, 68, 2.9, 0.8],
+          [8, 45, 3.9, 0.8],
+          [8, 52, 3.9, 0.8],
+          [8, 61, 0.9, 0.8],
+          [9, 64, 2.9, 0.8],
+          [12, 47, 3.9, 0.8],
+          [12, 54, 3.9, 0.8],
+          [12, 66, 1.9, 0.8],
+          [14, 63, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -11693,7 +13007,21 @@
           "try": "Raise to 6",
           "hear": "The chords drown in hiss."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.22,
+          "tone": 0.598
+        },
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.45
+        },
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.38
+        }
+      }
     },
     {
       "id": "p8-dream-pop-organ",
@@ -11708,22 +13036,30 @@
         "bpm": 76,
         "loop": true,
         "steps": [
-          [0, 52, 3.8],
-          [0, 56, 3.8],
-          [0, 59, 3.8],
-          [0, 64, 3.8],
-          [4, 49, 3.8],
-          [4, 52, 3.8],
-          [4, 56, 3.8],
-          [4, 61, 3.8],
-          [8, 45, 3.8],
-          [8, 49, 3.8],
-          [8, 52, 3.8],
-          [8, 57, 3.8],
-          [12, 47, 3.8],
-          [12, 51, 3.8],
-          [12, 54, 3.8],
-          [12, 59, 3.8]
+          [0, 52, 3.9, 0.8],
+          [0, 56, 3.9, 0.8],
+          [0, 59, 0.9, 0.8],
+          [1, 64, 0.9, 0.8],
+          [2, 68, 0.9, 0.8],
+          [3, 64, 0.9, 0.8],
+          [4, 49, 3.9, 0.8],
+          [4, 52, 3.9, 0.8],
+          [4, 56, 0.9, 0.8],
+          [5, 61, 0.9, 0.8],
+          [6, 64, 0.9, 0.8],
+          [7, 61, 0.9, 0.8],
+          [8, 45, 3.9, 0.8],
+          [8, 49, 3.9, 0.8],
+          [8, 52, 0.9, 0.8],
+          [9, 57, 0.9, 0.8],
+          [10, 61, 0.9, 0.8],
+          [11, 57, 0.9, 0.8],
+          [12, 47, 3.9, 0.8],
+          [12, 51, 3.9, 0.8],
+          [12, 54, 0.9, 0.8],
+          [13, 59, 0.9, 0.8],
+          [14, 63, 0.9, 0.8],
+          [15, 59, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -11772,27 +13108,48 @@
           "try": "Raise to 6.5",
           "hear": "A quicker wobble, like a rotary speaker."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.45
+        },
+        "reverb": {
+          "size": 0.591,
+          "mix": 0.3
+        }
+      }
     },
     {
       "id": "p8-organum-fifths",
       "name": "Cathedral Fifths Drone",
-      "ref": "A pure, open drone of a fifth and an octave ringing like a stone cathedral, as in medieval organum",
+      "ref": "Pure, open voices moving together over one long held note in a stone cathedral, as in medieval organum",
       "artist": "Medieval organum",
       "tags": ["drone", "medieval", "traditional"],
       "level": 1,
-      "blurb": "A pure, open drone of a fifth and an octave, ringing like a stone cathedral.",
-      "how": "Organum set a melody over a long held note, often a bare fifth. The riff holds a bare fifth and its octave. Two triangles slowly swell in and ring out, pure and open, with a little beating from OSC B.",
+      "blurb": "Pure, open voices moving over one long note, ringing like a stone cathedral.",
+      "how": "Organum set a melody over a long held note, often doubled a bare fourth or fifth away. The riff does both: one low note held throughout, and two voices moving in fourths above it. Two triangles slowly swell in and ring out, pure and open, with a little beating from OSC B.",
       "phrase": {
         "bpm": 50,
         "loop": true,
         "steps": [
-          [0, 38, 7.8],
-          [0, 45, 7.8],
-          [0, 50, 7.8],
-          [8, 38, 7.8],
-          [8, 45, 7.8],
-          [8, 50, 7.8]
+          [0, 38, 15.9, 0.8],
+          [0, 45, 2.9, 0.8],
+          [0, 50, 2.9, 0.8],
+          [3, 47, 0.9, 0.8],
+          [3, 52, 0.9, 0.8],
+          [4, 48, 1.9, 0.8],
+          [4, 53, 1.9, 0.8],
+          [6, 47, 1.9, 0.8],
+          [6, 52, 1.9, 0.8],
+          [8, 45, 1.9, 0.8],
+          [8, 50, 1.9, 0.8],
+          [10, 43, 0.9, 0.8],
+          [10, 48, 0.9, 0.8],
+          [11, 45, 0.9, 0.8],
+          [11, 50, 0.9, 0.8],
+          [12, 45, 3.9, 0.8],
+          [12, 50, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -11836,7 +13193,13 @@
           "try": "Switch on",
           "hear": "A brighter, reedier drone, like an organ’s reed stop."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 1,
+          "mix": 0.42
+        }
+      }
     },
     {
       "id": "p8-music-box",
@@ -11904,7 +13267,858 @@
           "try": "Raise to 7",
           "hear": "The notes ring longer, like a larger music box."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.25
+        }
+      }
+    },
+    {
+      "id": "p8-sliding-choir",
+      "name": "Sliding Choir",
+      "ref": "Slow four-note chords whose voices all slide to their new notes by different distances",
+      "artist": "Science-fiction soundtracks",
+      "tags": ["pad", "glide", "soundtrack"],
+      "level": 3,
+      "blurb": "A soft pad whose chords melt into each other, every voice sliding by itself.",
+      "how": "GLIDE works on all eight voices. Each voice slides from the last note it played to its new one, so in one chord some voices climb, some fall and some hardly move. For a moment there is no chord at all, only eight pitches on their way somewhere.",
+      "phrase": {
+        "bpm": 66,
+        "loop": true,
+        "steps": [
+          [0, 50, 3.9, 0.8],
+          [0, 57, 3.9, 0.8],
+          [0, 62, 3.9, 0.8],
+          [0, 65, 3.9, 0.8],
+          [4, 46, 3.9, 0.8],
+          [4, 53, 3.9, 0.8],
+          [4, 62, 3.9, 0.8],
+          [4, 67, 3.9, 0.8],
+          [8, 48, 3.9, 0.8],
+          [8, 55, 3.9, 0.8],
+          [8, 64, 3.9, 0.8],
+          [8, 69, 3.9, 0.8],
+          [12, 45, 3.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 61, 3.9, 0.8],
+          [12, 67, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A hollow choir",
+          "module": "osc",
+          "why": "A triangle and a slightly sharp pulse: round, with a little breath in it.\n- OSC A sawtooth off\n- OSC A triangle on\n- OSC B sawtooth off\n- OSC B pulse on\n- OSC B fine tune 0.5 · +10 cents\n- OSC B level 3.5 · 35 %\n- Listen for: a soft, slowly beating tone.",
+          "set": {
+            "osc1.saw": false,
+            "osc1.tri": true,
+            "osc2.saw": false,
+            "osc2.pulse": true,
+            "osc2.fine": 0.5,
+            "osc2.level": 3.5
+          }
+        },
+        {
+          "title": "Slow to speak, slow to leave",
+          "module": "amp",
+          "why": "A long attack and release, so the chords overlap and the slides happen inside the sound.\n- Amplifier envelope attack 5 · 220 ms\n- Amplifier envelope release 7 · 1.7 s\n- Listen for: one chord still fading as the next one arrives.",
+          "set": {
+            "aenv.attack": 5,
+            "aenv.release": 7
+          }
+        },
+        {
+          "title": "Take the top off",
+          "module": "filter",
+          "why": "A lowish cutoff keeps the slides gentle. KEYBOARD at 1/2 lets higher notes stay a little brighter.\n- CUTOFF 5 · 566 Hz\n- RESONANCE 1.5 · 15 %\n- Filter keyboard tracking 1/2\n- Listen for: the same chords, further away.",
+          "set": {
+            "vcf.cutoff": 5,
+            "vcf.res": 1.5,
+            "vcf.kbd": "half"
+          }
+        },
+        {
+          "title": "Every voice slides",
+          "module": "glide",
+          "why": "GLIDE sends each voice from its last note to its new one. Eight voices take turns, so a four-note chord slides from the chord before last.\n- Glide 4.5 · 810 ms\n- Listen for: the chord arriving blurred and settling into tune. The first two chords have nothing to slide from.",
+          "set": {
+            "glide.time": 4.5
+          }
+        }
+      ],
+      "context": {
+        "glide.time": "In this sound: how long each chord takes to settle.",
+        "aenv.release": "In this sound: it overlaps the chords, so the slide is heard."
+      },
+      "tweaks": [
+        {
+          "id": "glide.time",
+          "try": "Set to 2, then 7",
+          "hear": "At 2 the chords only lean into place. At 7 they never quite arrive."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 7",
+          "hear": "The slides come forward and sound more like sirens than singers."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.36
+        }
+      }
+    },
+    {
+      "id": "p8-diving-stabs",
+      "name": "Diving Stabs",
+      "ref": "Short brass chords that swoop into tune, a different way every time",
+      "artist": "Funk",
+      "tags": ["brass", "glide", "funk"],
+      "level": 3,
+      "blurb": "Tight brass stabs that swoop into place, each note from its own direction.",
+      "how": "A quarter of a second of GLIDE on a stab hardly longer than that: the chord is over almost as soon as it is in tune. Each voice comes from the last note it played, so the same chord never swoops the same way twice.",
+      "phrase": {
+        "bpm": 104,
+        "loop": true,
+        "steps": [
+          [0, 52, 0.35, 0.8],
+          [0, 56, 0.35, 0.8],
+          [0, 62, 0.35, 0.8],
+          [0.75, 52, 0.35, 0.8],
+          [0.75, 56, 0.35, 0.8],
+          [0.75, 62, 0.35, 0.8],
+          [1.5, 55, 0.6, 0.8],
+          [1.5, 59, 0.6, 0.8],
+          [1.5, 65, 0.6, 0.8],
+          [2.5, 50, 0.35, 0.8],
+          [2.5, 54, 0.35, 0.8],
+          [2.5, 60, 0.35, 0.8],
+          [3, 52, 0.6, 0.8],
+          [3, 56, 0.6, 0.8],
+          [3, 62, 0.6, 0.8],
+          [3, 71, 0.2, 0.8],
+          [3.5, 76, 0.2, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two sawtooths",
+          "module": "osc",
+          "why": "The usual start for brass: two sawtooths a few cents apart.\n- OSC B fine tune 0.6 · +12 cents\n- OSC B level 5 · 50 %\n- Listen for: a broad buzz.",
+          "set": {
+            "osc2.fine": 0.6,
+            "osc2.level": 5
+          }
+        },
+        {
+          "title": "The bite",
+          "module": "filter",
+          "why": "The filter starts nearly closed and the envelope throws it open. KEYBOARD at 1/2 lets higher notes stay a little brighter.\n- CUTOFF 4.2 · 320 Hz\n- Filter keyboard tracking 1/2\n- RESONANCE 1.5 · 15 %\n- Filter envelope amount +3\n- Filter envelope attack 1.5 · 4 ms\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 3 · 30 %\n- Listen for: a “wah” at the front of each chord.",
+          "set": {
+            "vcf.cutoff": 4.2,
+            "vcf.kbd": "half",
+            "vcf.res": 1.5,
+            "vcf.env": 3,
+            "fenv.attack": 1.5,
+            "fenv.decay": 5,
+            "fenv.sustain": 3
+          }
+        },
+        {
+          "title": "Off quickly",
+          "module": "amp",
+          "why": "A short release, so there is silence between the stabs.\n- Amplifier envelope release 3 · 27 ms\n- Listen for: tight, punchy chords.",
+          "set": {
+            "aenv.release": 3
+          }
+        },
+        {
+          "title": "Swoop",
+          "module": "glide",
+          "why": "A short GLIDE on every voice. Too long, and the stab would stop before it was in tune.\n- Glide 2.4 · 230 ms\n- Listen for: the chords falling and climbing into place, like a horn section scooping up to a note.",
+          "set": {
+            "glide.time": 2.4
+          }
+        }
+      ],
+      "context": {
+        "glide.time": "In this sound: the scoop at the front of each stab."
+      },
+      "tweaks": [
+        {
+          "id": "glide.time",
+          "try": "Set to 0, then 4",
+          "hear": "At 0 it is a plain brass section. At 4 the chords end before they get there."
+        },
+        {
+          "id": "vcf.env",
+          "try": "Raise to +4.5",
+          "hear": "A harder bark on every stab."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.17
+        }
+      }
+    },
+    {
+      "id": "p8-melting-bells",
+      "name": "Melting Bells",
+      "ref": "Glassy bell chords that bend as they ring, like a music box left in the sun",
+      "artist": "Ambient",
+      "tags": ["keys", "glide", "bells", "ambient"],
+      "level": 3,
+      "blurb": "Glass bells that bend into tune after they have been struck.",
+      "how": "Poly-Mod makes the bell: OSC B, two octaves up, shakes OSC A’s pitch. GLIDE then slides both together, so the bell keeps its tone while its note moves. No real bell can do that.",
+      "phrase": {
+        "bpm": 72,
+        "loop": true,
+        "steps": [
+          [0, 64, 2.9, 0.8],
+          [0, 67, 2.9, 0.8],
+          [0, 71, 2.9, 0.8],
+          [1.5, 76, 2.4, 0.8],
+          [3, 62, 0.9, 0.8],
+          [3, 67, 0.9, 0.8],
+          [3, 69, 0.9, 0.8],
+          [4, 60, 2.9, 0.8],
+          [4, 64, 2.9, 0.8],
+          [4, 67, 2.9, 0.8],
+          [5.5, 74, 2.4, 0.8],
+          [7, 59, 0.9, 0.8],
+          [7, 62, 0.9, 0.8],
+          [7, 66, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two triangles",
+          "module": "osc",
+          "why": "The plainest wave on both, with OSC B two octaves up and silent in the mix.\n- OSC A sawtooth off\n- OSC A triangle on\n- OSC B frequency 10 · +2 oct\n- OSC B sawtooth off\n- OSC B triangle on\n- OSC B level 0 · 0 %\n- Listen for: only OSC A: a plain, flute-like tone.",
+          "set": {
+            "osc1.saw": false,
+            "osc1.tri": true,
+            "osc2.freq": 10,
+            "osc2.saw": false,
+            "osc2.tri": true,
+            "osc2.level": 0
+          }
+        },
+        {
+          "title": "Turn it to glass",
+          "module": "mod",
+          "why": "Poly-Mod sends OSC B to OSC A’s pitch, far too fast to hear as vibrato.\n- Poly-Mod OSC B amount 2.4 · 24 %\n- Poly-Mod to OSC A frequency on\n- Listen for: high overtones that were not there before.",
+          "set": {
+            "pmod.oscb": 2.4,
+            "pmod.freqA": true
+          }
+        },
+        {
+          "title": "Struck and left",
+          "module": "amp",
+          "why": "No sustain and a long decay.\n- Amplifier envelope decay 7.8 · 3.8 s\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 7 · 1.7 s\n- Listen for: each chord ringing down.",
+          "set": {
+            "aenv.decay": 7.8,
+            "aenv.sustain": 0,
+            "aenv.release": 7
+          }
+        },
+        {
+          "title": "Soften the strike",
+          "module": "filter",
+          "why": "The cutoff follows the keys, so high bells are not duller than low ones.\n- CUTOFF 5.8 · 1.0 kHz\n- Filter keyboard tracking FULL\n- Listen for: an even tone up and down the keys.",
+          "set": {
+            "vcf.cutoff": 5.8,
+            "vcf.kbd": "full"
+          }
+        },
+        {
+          "title": "Let them melt",
+          "module": "glide",
+          "why": "GLIDE bends each bell from the last note its voice rang.\n- Glide 3.4 · 460 ms\n- Listen for: the chord wilting into tune just after it is struck.",
+          "set": {
+            "glide.time": 3.4
+          }
+        }
+      ],
+      "context": {
+        "pmod.oscb": "In this sound: how much glass is in the bell.",
+        "glide.time": "In this sound: how long each bell bends for."
+      },
+      "tweaks": [
+        {
+          "id": "pmod.oscb",
+          "try": "Set to 1, then 4",
+          "hear": "At 1 it is nearly an electric piano. At 4 it clangs."
+        },
+        {
+          "id": "glide.time",
+          "try": "Raise to 6",
+          "hear": "The bells droop like warm wax and are never quite in tune."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.605,
+          "feedback": 0.38,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.818,
+          "mix": 0.35
+        }
+      }
+    },
+    {
+      "id": "p8-eight-note-cloud",
+      "name": "Eight-Note Cloud",
+      "ref": "Six notes and then two more on top, all eight voices in one slow string chord",
+      "artist": "Orchestral film score",
+      "tags": ["strings", "chords", "film"],
+      "level": 3,
+      "blurb": "One enormous string chord: every voice the synth has, two hands wide.",
+      "how": "Eight voices means eight notes. Six of them start wide and open at the bottom and close at the top, as an orchestra is spread from basses to cellos to violas, and the violins come in above with the last two. The levels are kept low, since eight voices add up to a lot of sound.",
+      "phrase": {
+        "bpm": 60,
+        "loop": true,
+        "steps": [
+          [0, 38, 7.9, 0.8],
+          [0, 45, 7.9, 0.8],
+          [0, 54, 7.9, 0.8],
+          [0, 57, 7.9, 0.8],
+          [0, 61, 7.9, 0.8],
+          [0, 64, 7.9, 0.8],
+          [2, 66, 5.9, 0.8],
+          [2, 69, 5.9, 0.8],
+          [8, 43, 3.9, 0.8],
+          [8, 50, 3.9, 0.8],
+          [8, 59, 3.9, 0.8],
+          [8, 62, 3.9, 0.8],
+          [8, 66, 3.9, 0.8],
+          [8, 69, 3.9, 0.8],
+          [9, 71, 2.9, 0.8],
+          [9, 74, 2.9, 0.8],
+          [12, 45, 3.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 59, 3.9, 0.8],
+          [12, 62, 3.9, 0.8],
+          [12, 64, 3.9, 0.8],
+          [12, 67, 3.9, 0.8],
+          [13, 69, 2.9, 0.8],
+          [13, 73, 2.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Thin strings",
+          "module": "osc",
+          "why": "Two sawtooths at low LEVELs. A single voice sounds small. Eight will not.\n- OSC A level 2.6 · 26 %\n- OSC B level 2.4 · 24 %\n- OSC B fine tune 0.7 · +14 cents\n- Listen for: one key: a thin, quiet string.",
+          "set": {
+            "osc1.level": 2.6,
+            "osc2.level": 2.4,
+            "osc2.fine": 0.7
+          }
+        },
+        {
+          "title": "Bow them in",
+          "module": "amp",
+          "why": "A slow start and a long end, as a whole section would have.\n- Amplifier envelope attack 6 · 610 ms\n- Amplifier envelope release 6.8 · 1.4 s\n- Listen for: hold a chord with both hands and let it grow.",
+          "set": {
+            "aenv.attack": 6,
+            "aenv.release": 6.8
+          }
+        },
+        {
+          "title": "Open as it swells",
+          "module": "filter",
+          "why": "The filter’s envelope is slower than the amplifier’s, so the chord is still getting brighter after it is loud.\n- CUTOFF 4.4 · 369 Hz\n- Filter envelope amount +2\n- Filter keyboard tracking 1/2\n- Filter envelope attack 7.2 · 2.1 s\n- Filter envelope sustain 8 · 80 %\n- Filter envelope release 7 · 1.7 s\n- Listen for: the violins at the top arriving last.",
+          "set": {
+            "vcf.cutoff": 4.4,
+            "vcf.env": 2,
+            "vcf.kbd": "half",
+            "fenv.attack": 7.2,
+            "fenv.sustain": 8,
+            "fenv.release": 7
+          }
+        },
+        {
+          "title": "A little unsteady",
+          "module": "lfo",
+          "why": "A trace of vibrato. It has to stay small: eight voices that wobble far would blur.\n- LFO frequency 6.6 · 3.06 Hz\n- LFO initial amount 0.4 · 4 %\n- LFO to oscillator frequency on\n- Listen for: the held chord shimmering slightly.",
+          "set": {
+            "lfo.rate": 6.6,
+            "lfo.amount": 0.4,
+            "lfo.freq": true
+          }
+        }
+      ],
+      "context": {
+        "osc1.level": "In this sound: low, because eight notes add up.",
+        "fenv.attack": "In this sound: how late the brightness comes."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise slowly to 6.5",
+          "hear": "The whole orchestra stands up."
+        },
+        {
+          "id": "fenv.attack",
+          "try": "Set to 3",
+          "hear": "The chord is bright from the start, and the swell has gone."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.864,
+          "mix": 0.36
+        }
+      }
+    },
+    {
+      "id": "p8-gospel-hands",
+      "name": "Two-Handed Gospel Keys",
+      "ref": "Full church-piano voicings, three low notes and three or four high ones, with a walking middle",
+      "artist": "Gospel",
+      "tags": ["keys", "chords", "gospel"],
+      "level": 3,
+      "blurb": "A warm electric keyboard for both hands, with room for six notes at a time.",
+      "how": "Gospel chords are played with every finger. On a synth with four or six voices, the next chord cuts off the last one’s ring. Here a six-note chord still leaves two voices for the notes that walk between chords. The tone is plain so that the harmony stays clear.",
+      "phrase": {
+        "bpm": 72,
+        "loop": true,
+        "steps": [
+          [0, 36, 1.4, 0.8],
+          [0, 43, 1.4, 0.8],
+          [0, 52, 1.4, 0.8],
+          [0, 59, 1.4, 0.8],
+          [0, 62, 1.4, 0.8],
+          [0, 67, 1.4, 0.8],
+          [1.5, 57, 0.4, 0.8],
+          [1.5, 60, 0.4, 0.8],
+          [2, 40, 1.4, 0.8],
+          [2, 47, 1.4, 0.8],
+          [2, 56, 1.4, 0.8],
+          [2, 62, 1.4, 0.8],
+          [2, 65, 1.4, 0.8],
+          [2, 71, 1.4, 0.8],
+          [3.5, 56, 0.4, 0.8],
+          [3.5, 59, 0.4, 0.8],
+          [4, 45, 1.4, 0.8],
+          [4, 52, 1.4, 0.8],
+          [4, 60, 1.4, 0.8],
+          [4, 64, 1.4, 0.8],
+          [4, 67, 1.4, 0.8],
+          [4, 72, 1.4, 0.8],
+          [5.5, 55, 0.4, 0.8],
+          [5.5, 60, 0.4, 0.8],
+          [6, 38, 0.9, 0.8],
+          [6, 45, 0.9, 0.8],
+          [6, 54, 0.9, 0.8],
+          [6, 60, 0.9, 0.8],
+          [6, 64, 0.9, 0.8],
+          [6, 69, 0.9, 0.8],
+          [7, 43, 0.9, 0.8],
+          [7, 50, 0.9, 0.8],
+          [7, 53, 0.9, 0.8],
+          [7, 57, 0.9, 0.8],
+          [7, 59, 0.9, 0.8],
+          [7, 64, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A tine and its chime",
+          "module": "osc",
+          "why": "A triangle for the body and a quieter one an octave up. Both LEVELs are low, to leave room for six notes.\n- OSC A sawtooth off\n- OSC A triangle on\n- OSC A level 4 · 40 %\n- OSC B frequency 7.5 · +1 oct\n- OSC B sawtooth off\n- OSC B triangle on\n- OSC B level 1.8 · 18 %\n- Listen for: a small, round tone.",
+          "set": {
+            "osc1.saw": false,
+            "osc1.tri": true,
+            "osc1.level": 4,
+            "osc2.freq": 7.5,
+            "osc2.saw": false,
+            "osc2.tri": true,
+            "osc2.level": 1.8
+          }
+        },
+        {
+          "title": "Struck keys",
+          "module": "amp",
+          "why": "A slow fall to a low sustain, and a release long enough to join one chord to the next.\n- Amplifier envelope decay 7.4 · 2.5 s\n- Amplifier envelope sustain 2 · 20 %\n- Amplifier envelope release 5.4 · 330 ms\n- Listen for: chords that lean on each other.",
+          "set": {
+            "aenv.decay": 7.4,
+            "aenv.sustain": 2,
+            "aenv.release": 5.4
+          }
+        },
+        {
+          "title": "Clear at the front",
+          "module": "filter",
+          "why": "The envelope opens the filter a little at the strike. KEYBOARD at full keeps the top notes clear over a heavy left hand.\n- CUTOFF 4.8 · 490 Hz\n- Filter envelope amount +1.8\n- Filter keyboard tracking FULL\n- Filter envelope decay 5.6 · 410 ms\n- Filter envelope sustain 2 · 20 %\n- Listen for: every note of a six-note chord, not a blur.",
+          "set": {
+            "vcf.cutoff": 4.8,
+            "vcf.env": 1.8,
+            "vcf.kbd": "full",
+            "fenv.decay": 5.6,
+            "fenv.sustain": 2
+          }
+        }
+      ],
+      "context": {
+        "osc1.level": "In this sound: low, so that six notes do not swamp the filter.",
+        "vcf.kbd": "In this sound: it keeps the right hand clear."
+      },
+      "tweaks": [
+        {
+          "id": "osc2.level",
+          "try": "Set to 0, then 4",
+          "hear": "At 0 it is all wood. At 4 the chime takes over."
+        },
+        {
+          "id": "vcf.env",
+          "try": "Raise to +3.5",
+          "hear": "The keys are hit harder."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.508,
+          "depth": 0.3
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
+    },
+    {
+      "id": "p8-six-wave-wall",
+      "name": "Six-Wave Wall",
+      "ref": "Every wave switch down on both oscillators, under big stadium chords",
+      "artist": "Stadium rock",
+      "tags": ["brass", "stacked waves", "rock"],
+      "level": 3,
+      "blurb": "Six waves a voice and five notes a chord: thirty waves at once.",
+      "how": "The wave switches add up. With sawtooth, triangle and pulse down on both oscillators each voice has six waves, and a five-note chord has thirty. The pulse fills in what the sawtooth leaves thin and the triangle holds up the bottom.",
+      "phrase": {
+        "bpm": 116,
+        "loop": true,
+        "steps": [
+          [0, 45, 1.2, 0.8],
+          [0, 52, 1.2, 0.8],
+          [0, 57, 1.2, 0.8],
+          [0, 61, 1.2, 0.8],
+          [0, 64, 1.2, 0.8],
+          [1.5, 45, 0.3, 0.8],
+          [1.5, 52, 0.3, 0.8],
+          [1.5, 57, 0.3, 0.8],
+          [1.5, 61, 0.3, 0.8],
+          [1.5, 64, 0.3, 0.8],
+          [2, 43, 1.2, 0.8],
+          [2, 50, 1.2, 0.8],
+          [2, 55, 1.2, 0.8],
+          [2, 59, 1.2, 0.8],
+          [2, 62, 1.2, 0.8],
+          [3.5, 50, 2.2, 0.8],
+          [3.5, 57, 2.2, 0.8],
+          [3.5, 62, 2.2, 0.8],
+          [3.5, 66, 2.2, 0.8],
+          [3.5, 69, 2.2, 0.8],
+          [6, 52, 1.6, 0.8],
+          [6, 59, 1.6, 0.8],
+          [6, 64, 1.6, 0.8],
+          [6, 68, 1.6, 0.8],
+          [6, 71, 1.6, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Three waves on OSC A",
+          "module": "osc",
+          "why": "Put all three switches down. LEVEL comes down too, since three waves are louder than one.\n- OSC A sawtooth on\n- OSC A triangle on\n- OSC A pulse on\n- OSC A pulse width 4 · 41 %\n- OSC A level 2.6 · 26 %\n- Listen for: flick the switches one at a time to hear what each adds.",
+          "set": {
+            "osc1.saw": true,
+            "osc1.tri": true,
+            "osc1.pulse": true,
+            "osc1.pw": 4,
+            "osc1.level": 2.6
+          }
+        },
+        {
+          "title": "And three on OSC B",
+          "module": "osc",
+          "why": "The same again, a few cents sharp and with a narrower pulse.\n- OSC B sawtooth on\n- OSC B triangle on\n- OSC B pulse on\n- OSC B pulse width 3 · 31 %\n- OSC B fine tune 0.8 · +16 cents\n- OSC B level 2.4 · 24 %\n- Listen for: a slow churn, thicker than any two waves.",
+          "set": {
+            "osc2.saw": true,
+            "osc2.tri": true,
+            "osc2.pulse": true,
+            "osc2.pw": 3,
+            "osc2.fine": 0.8,
+            "osc2.level": 2.4
+          }
+        },
+        {
+          "title": "Push it out",
+          "module": "filter",
+          "why": "A brass envelope that stays fairly open. KEYBOARD at 1/2 lets higher notes stay a little brighter.\n- CUTOFF 4.8 · 490 Hz\n- Filter keyboard tracking 1/2\n- Filter envelope amount +2.4\n- Filter envelope attack 2 · 8 ms\n- Filter envelope decay 6 · 610 ms\n- Filter envelope sustain 5 · 50 %\n- Listen for: the chord leaning forward.",
+          "set": {
+            "vcf.cutoff": 4.8,
+            "vcf.kbd": "half",
+            "vcf.env": 2.4,
+            "fenv.attack": 2,
+            "fenv.decay": 6,
+            "fenv.sustain": 5
+          }
+        },
+        {
+          "title": "Let go slowly",
+          "module": "amp",
+          "why": "A medium release, for the size of the room.\n- Amplifier envelope attack 1 · 2 ms\n- Amplifier envelope release 4.8 · 180 ms\n- Listen for: the end of each chord hanging for a moment.",
+          "set": {
+            "aenv.attack": 1,
+            "aenv.release": 4.8
+          }
+        }
+      ],
+      "context": {
+        "osc1.pulse": "In this sound: one of three waves on OSC A.",
+        "osc2.tri": "In this sound: it holds up the bottom."
+      },
+      "tweaks": [
+        {
+          "id": "osc2.fine",
+          "try": "Set to 0, then 2",
+          "hear": "At 0 the wall stands still. At 2 it sways and starts to sour."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Raise to 6.5",
+          "hear": "All six waves in full light."
+        }
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.25
+        },
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.26
+        }
+      }
+    },
+    {
+      "id": "p8-tearing-chords",
+      "name": "Tearing Chords",
+      "ref": "Open fifths and fourths with the sync sweep of a rock lead on every note",
+      "artist": "1980s rock",
+      "tags": ["keys", "sync", "rock"],
+      "level": 3,
+      "blurb": "The screaming sync lead, played as chords.",
+      "how": "Most synths that can sweep sync play one note at a time. Poly-Mod is inside every voice, so each note of a chord tears by itself. OSC B holds the notes and is heard underneath, or the chord would be hard to follow through the noise.",
+      "phrase": {
+        "bpm": 126,
+        "loop": true,
+        "steps": [
+          [0, 52, 0.5, 0.8],
+          [0, 59, 0.5, 0.8],
+          [0, 64, 0.5, 0.8],
+          [0.75, 52, 0.5, 0.8],
+          [0.75, 59, 0.5, 0.8],
+          [0.75, 64, 0.5, 0.8],
+          [1.5, 55, 0.7, 0.8],
+          [1.5, 62, 0.7, 0.8],
+          [1.5, 67, 0.7, 0.8],
+          [2.5, 57, 1.3, 0.8],
+          [2.5, 64, 1.3, 0.8],
+          [2.5, 69, 1.3, 0.8],
+          [4, 52, 0.5, 0.8],
+          [4, 59, 0.5, 0.8],
+          [4, 64, 0.5, 0.8],
+          [4.75, 52, 0.5, 0.8],
+          [4.75, 59, 0.5, 0.8],
+          [4.75, 64, 0.5, 0.8],
+          [5.5, 50, 0.7, 0.8],
+          [5.5, 57, 0.7, 0.8],
+          [5.5, 62, 0.7, 0.8],
+          [6.5, 52, 1.3, 0.8],
+          [6.5, 59, 1.3, 0.8],
+          [6.5, 64, 1.3, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Lock A to B",
+          "module": "osc",
+          "why": "SYNC makes OSC A start again with every cycle of OSC B. A is set an octave up, and B is turned up enough to carry the notes.\n- OSC A sync on\n- OSC A frequency 7.5 · +1 oct\n- OSC A level 5 · 50 %\n- OSC B level 3.5 · 35 %\n- Listen for: a harder octave, still in tune.",
+          "set": {
+            "osc1.sync": true,
+            "osc1.freq": 7.5,
+            "osc1.level": 5,
+            "osc2.level": 3.5
+          }
+        },
+        {
+          "title": "Sweep it",
+          "module": "mod",
+          "why": "Poly-Mod’s FIL ENV drags OSC A’s pitch down as the envelope falls. With SYNC on that changes the tone and not the note.\n- Poly-Mod filter envelope amount +2.2\n- Poly-Mod to OSC A frequency on\n- Filter envelope decay 5.6 · 410 ms\n- Filter envelope sustain 1 · 10 %\n- Filter envelope release 4.5 · 130 ms\n- Listen for: a tear down through every chord.",
+          "set": {
+            "pmod.env": 2.2,
+            "pmod.freqA": true,
+            "fenv.decay": 5.6,
+            "fenv.sustain": 1,
+            "fenv.release": 4.5
+          }
+        },
+        {
+          "title": "Stay in the way",
+          "module": "filter",
+          "why": "The filter is open and has no envelope of its own, to leave the sweep to the sync. KEYBOARD at 1/2 lets higher notes stay a little brighter.\n- CUTOFF 6.8 · 2.0 kHz\n- RESONANCE 1 · 10 %\n- Filter keyboard tracking 1/2\n- Listen for: all of the tear, with only the fizz taken off.",
+          "set": {
+            "vcf.cutoff": 6.8,
+            "vcf.res": 1,
+            "vcf.kbd": "half"
+          }
+        },
+        {
+          "title": "Clean stops",
+          "module": "amp",
+          "why": "A short release keeps the rhythm.\n- Amplifier envelope release 3.2 · 33 ms\n- Listen for: gaps you could clap in.",
+          "set": {
+            "aenv.release": 3.2
+          }
+        }
+      ],
+      "context": {
+        "pmod.env": "In this sound: how far each chord tears.",
+        "osc2.level": "In this sound: OSC B carries the notes under the noise."
+      },
+      "tweaks": [
+        {
+          "id": "pmod.env",
+          "try": "Set to 1, then 3.5",
+          "hear": "At 1 a small snarl. At 3.5 the chord rips from top to bottom."
+        },
+        {
+          "id": "fenv.decay",
+          "try": "Raise to 7.5",
+          "hear": "The sweep takes the whole chord to come down."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
+    },
+    {
+      "id": "p8-gravel-organ",
+      "name": "Gravel Organ",
+      "ref": "A hollow organ with OSC B grinding the filter, as if through a torn speaker",
+      "artist": "Garage rock",
+      "tags": ["keys", "poly-mod", "organ", "rock"],
+      "level": 3,
+      "blurb": "A cheap organ through a broken amplifier, with no amplifier.",
+      "how": "OSC B sounds an octave below OSC A and, through Poly-Mod, shakes the filter once for every cycle of its own wave. Being an octave apart, the grit stays in tune with each note, so chords growl and are not muddied.",
+      "phrase": {
+        "bpm": 112,
+        "loop": true,
+        "steps": [
+          [0, 57, 0.8, 0.8],
+          [0, 60, 0.8, 0.8],
+          [0, 64, 0.8, 0.8],
+          [1, 57, 0.3, 0.8],
+          [1, 60, 0.3, 0.8],
+          [1, 64, 0.3, 0.8],
+          [1.5, 55, 0.8, 0.8],
+          [1.5, 60, 0.8, 0.8],
+          [1.5, 64, 0.8, 0.8],
+          [2.5, 57, 0.3, 0.8],
+          [2.5, 60, 0.3, 0.8],
+          [2.5, 64, 0.3, 0.8],
+          [3, 53, 0.8, 0.8],
+          [3, 57, 0.8, 0.8],
+          [3, 62, 0.8, 0.8],
+          [3, 69, 0.4, 0.8],
+          [3.5, 67, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two hollow waves",
+          "module": "osc",
+          "why": "A square wave on OSC A, and a pulse on OSC B an octave down.\n- OSC A sawtooth off\n- OSC A pulse on\n- OSC A level 5 · 50 %\n- OSC B frequency 2.5 · −1 oct\n- OSC B sawtooth off\n- OSC B pulse on\n- OSC B pulse width 3 · 31 %\n- OSC B level 2.5 · 25 %\n- Listen for: a plain, hollow organ.",
+          "set": {
+            "osc1.saw": false,
+            "osc1.pulse": true,
+            "osc1.level": 5,
+            "osc2.freq": 2.5,
+            "osc2.saw": false,
+            "osc2.pulse": true,
+            "osc2.pw": 3,
+            "osc2.level": 2.5
+          }
+        },
+        {
+          "title": "Tear the speaker",
+          "module": "mod",
+          "why": "Poly-Mod sends OSC B to the filter. A pulse wave slams it between two settings about a hundred times a second.\n- Poly-Mod OSC B amount 3.2 · 32 %\n- Poly-Mod to the filter on\n- Listen for: grit on every note, and no change of pitch.",
+          "set": {
+            "pmod.oscb": 3.2,
+            "pmod.filter": true
+          }
+        },
+        {
+          "title": "Find the growl",
+          "module": "filter",
+          "why": "The cutoff has to sit low enough for the shaking to be heard. Some resonance gives it a throat.\n- CUTOFF 4.6 · 425 Hz\n- RESONANCE 3 · 30 %\n- Filter keyboard tracking FULL\n- Listen for: turn CUTOFF up and down: the gravel is only in the middle.",
+          "set": {
+            "vcf.cutoff": 4.6,
+            "vcf.res": 3,
+            "vcf.kbd": "full"
+          }
+        },
+        {
+          "title": "On and off like an organ",
+          "module": "amp",
+          "why": "Full sustain and hardly any release.\n- Amplifier envelope release 2 · 8 ms\n- Listen for: notes that stop when you do.",
+          "set": {
+            "aenv.release": 2
+          }
+        }
+      ],
+      "context": {
+        "pmod.oscb": "In this sound: how torn the speaker is.",
+        "vcf.cutoff": "In this sound: where the growl sits."
+      },
+      "tweaks": [
+        {
+          "id": "pmod.oscb",
+          "try": "Set to 0, then 5",
+          "hear": "At 0 the organ is clean. At 5 it is mostly gravel."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Sweep from 3 to 7",
+          "hear": "The growl opens its mouth and shuts it again."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.17
+        }
+      }
     }
   ]
 }

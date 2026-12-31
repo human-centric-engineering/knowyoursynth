@@ -24,7 +24,7 @@ const Library = z.object({ sounds: z.array(z.unknown()) });
 const Row = z.looseObject({ sound: z.string() });
 const Defaults = z.looseObject({
   defaults: z.array(Row.extend({ pattern: z.string() })),
-  notDefault: z.array(Row),
+  notDefault: z.array(Row.extend({ reason: z.string() })),
 });
 /** The task each synth's songs were written for, which names their batch. */
 const TASKS: Record<string, { task: string; at: string }> = {
@@ -36,6 +36,8 @@ const TASKS: Record<string, { task: string; at: string }> = {
   'd-mini': { task: 't-510', at: '2026-12-29' },
   'poly-d': { task: 't-507', at: '2026-12-29' },
   'jupiter-4': { task: 't-490', at: '2026-12-30' },
+  'pro-800': { task: 't-517', at: '2026-12-30' },
+  'take-5': { task: 't-517', at: '2026-12-30' },
 };
 const RULING =
   'no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02)';
@@ -75,6 +77,9 @@ async function main([id]: string[]): Promise<void> {
   for (const d of file.defaults)
     if (mine.has(d.sound) && !d.pattern.startsWith(ours))
       problems.push(`${d.sound} already plays ${d.pattern}`);
+  for (const d of file.notDefault)
+    if (mine.has(d.sound) && d.reason.startsWith('An admin made'))
+      problems.push(`${d.sound}: an admin chose its default, so it gets no song`);
   if (problems.length) throw new Error(problems.join('\n'));
 
   const batch = join(DATA, 'patterns', `${made.task.replace('-', '')}-${id}-songs.json`);

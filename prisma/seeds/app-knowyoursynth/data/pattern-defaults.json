@@ -8559,463 +8559,1145 @@
     {
       "sound": "jupiter-6/jp6-late-vibrato",
       "pattern": "researched:jupiter-6-songs/jp6-late-vibrato"
+    },
+    {
+      "sound": "pro-800/p8-sliding-choir",
+      "pattern": "researched:pro-800-songs/p8-sliding-choir"
+    },
+    {
+      "sound": "pro-800/p8-diving-stabs",
+      "pattern": "researched:pro-800-songs/p8-diving-stabs"
+    },
+    {
+      "sound": "pro-800/p8-melting-bells",
+      "pattern": "researched:pro-800-songs/p8-melting-bells"
+    },
+    {
+      "sound": "pro-800/p8-eight-note-cloud",
+      "pattern": "researched:pro-800-songs/p8-eight-note-cloud"
+    },
+    {
+      "sound": "pro-800/p8-gospel-hands",
+      "pattern": "researched:pro-800-songs/p8-gospel-hands"
+    },
+    {
+      "sound": "pro-800/p8-six-wave-wall",
+      "pattern": "researched:pro-800-songs/p8-six-wave-wall"
+    },
+    {
+      "sound": "pro-800/p8-tearing-chords",
+      "pattern": "researched:pro-800-songs/p8-tearing-chords"
+    },
+    {
+      "sound": "pro-800/p8-sync-brass",
+      "pattern": "researched:pro-800-songs/p8-sync-brass"
+    },
+    {
+      "sound": "pro-800/p8-fusion-sync-lead",
+      "pattern": "researched:pro-800-songs/p8-fusion-sync-lead"
+    },
+    {
+      "sound": "pro-800/p8-disco-dancer-lead",
+      "pattern": "researched:pro-800-songs/p8-disco-dancer-lead"
+    },
+    {
+      "sound": "pro-800/p8-runaway-riff",
+      "pattern": "researched:pro-800-songs/p8-runaway-riff"
+    },
+    {
+      "sound": "pro-800/p8-wah-lead",
+      "pattern": "researched:pro-800-songs/p8-wah-lead"
+    },
+    {
+      "sound": "pro-800/p8-glide-lead",
+      "pattern": "researched:pro-800-songs/p8-glide-lead"
+    },
+    {
+      "sound": "pro-800/p8-whistle",
+      "pattern": "researched:pro-800-songs/p8-whistle"
+    },
+    {
+      "sound": "pro-800/p8-safety-dance-lead",
+      "pattern": "researched:pro-800-songs/p8-safety-dance-lead"
+    },
+    {
+      "sound": "pro-800/p8-truth-wind-lead",
+      "pattern": "researched:pro-800-songs/p8-truth-wind-lead"
+    },
+    {
+      "sound": "pro-800/p8-rushen-square-lead",
+      "pattern": "researched:pro-800-songs/p8-rushen-square-lead"
+    },
+    {
+      "sound": "pro-800/p8-italo-bright-lead",
+      "pattern": "researched:pro-800-songs/p8-italo-bright-lead"
+    },
+    {
+      "sound": "pro-800/p8-synthwave-sunset-lead",
+      "pattern": "researched:pro-800-songs/p8-synthwave-sunset-lead"
+    },
+    {
+      "sound": "pro-800/p8-saga-bright-lead",
+      "pattern": "researched:pro-800-songs/p8-saga-bright-lead"
+    },
+    {
+      "sound": "pro-800/p8-somebody-told-riff",
+      "pattern": "researched:pro-800-songs/p8-somebody-told-riff"
+    },
+    {
+      "sound": "pro-800/p8-toy-keyboard-melody",
+      "pattern": "researched:pro-800-songs/p8-toy-keyboard-melody"
+    },
+    {
+      "sound": "pro-800/p8-onyeabor-wobble-lead",
+      "pattern": "researched:pro-800-songs/p8-onyeabor-wobble-lead"
+    },
+    {
+      "sound": "pro-800/p8-dabke-lead",
+      "pattern": "researched:pro-800-songs/p8-dabke-lead"
+    },
+    {
+      "sound": "pro-800/p8-jazz-carnival-lead",
+      "pattern": "researched:pro-800-songs/p8-jazz-carnival-lead"
+    },
+    {
+      "sound": "pro-800/p8-streets-lead",
+      "pattern": "researched:pro-800-songs/p8-streets-lead"
+    },
+    {
+      "sound": "pro-800/p8-sid-pulse-lead",
+      "pattern": "researched:pro-800-songs/p8-sid-pulse-lead"
+    },
+    {
+      "sound": "pro-800/p8-inspector-norse-lead",
+      "pattern": "researched:pro-800-songs/p8-inspector-norse-lead"
+    },
+    {
+      "sound": "pro-800/p8-vowel-polymod-lead",
+      "pattern": "researched:pro-800-songs/p8-vowel-polymod-lead"
+    },
+    {
+      "sound": "pro-800/p8-shred-lead",
+      "pattern": "researched:pro-800-songs/p8-shred-lead"
+    },
+    {
+      "sound": "pro-800/p8-games-whistle",
+      "pattern": "researched:pro-800-songs/p8-games-whistle"
+    },
+    {
+      "sound": "pro-800/p8-unison-bass",
+      "pattern": "researched:pro-800-songs/p8-unison-bass"
+    },
+    {
+      "sound": "pro-800/p8-juicy-fruit-bass",
+      "pattern": "researched:pro-800-songs/p8-juicy-fruit-bass"
+    },
+    {
+      "sound": "pro-800/p8-boogie-octave-bass",
+      "pattern": "researched:pro-800-songs/p8-boogie-octave-bass"
+    },
+    {
+      "sound": "pro-800/p8-love-come-down-bass",
+      "pattern": "researched:pro-800-songs/p8-love-come-down-bass"
+    },
+    {
+      "sound": "pro-800/p8-sos-heavy-bass",
+      "pattern": "researched:pro-800-songs/p8-sos-heavy-bass"
+    },
+    {
+      "sound": "pro-800/p8-word-up-bass",
+      "pattern": "researched:pro-800-songs/p8-word-up-bass"
+    },
+    {
+      "sound": "pro-800/p8-menergy-gallop-bass",
+      "pattern": "researched:pro-800-songs/p8-menergy-gallop-bass"
+    },
+    {
+      "sound": "pro-800/p8-turbo-grind-bass",
+      "pattern": "researched:pro-800-songs/p8-turbo-grind-bass"
+    },
+    {
+      "sound": "pro-800/p8-luftballons-bass",
+      "pattern": "researched:pro-800-songs/p8-luftballons-bass"
+    },
+    {
+      "sound": "pro-800/p8-white-horse-bass",
+      "pattern": "researched:pro-800-songs/p8-white-horse-bass"
+    },
+    {
+      "sound": "pro-800/p8-sleng-teng-bass",
+      "pattern": "researched:pro-800-songs/p8-sleng-teng-bass"
+    },
+    {
+      "sound": "pro-800/p8-estrelar-bass",
+      "pattern": "researched:pro-800-songs/p8-estrelar-bass"
+    },
+    {
+      "sound": "pro-800/p8-velvet-bass",
+      "pattern": "researched:pro-800-songs/p8-velvet-bass"
+    },
+    {
+      "sound": "pro-800/p8-high-noon-dub-bass",
+      "pattern": "researched:pro-800-songs/p8-high-noon-dub-bass"
+    },
+    {
+      "sound": "pro-800/p8-polymod-wobble-bass",
+      "pattern": "researched:pro-800-songs/p8-polymod-wobble-bass"
+    },
+    {
+      "sound": "pro-800/p8-poly-brass",
+      "pattern": "researched:pro-800-songs/p8-poly-brass"
+    },
+    {
+      "sound": "pro-800/p8-kershaw-brass-riff",
+      "pattern": "researched:pro-800-songs/p8-kershaw-brass-riff"
+    },
+    {
+      "sound": "pro-800/p8-gabriel-monkey-stab",
+      "pattern": "researched:pro-800-songs/p8-gabriel-monkey-stab"
+    },
+    {
+      "sound": "pro-800/p8-winwood-brass",
+      "pattern": "researched:pro-800-songs/p8-winwood-brass"
+    },
+    {
+      "sound": "pro-800/p8-arena-swell-brass",
+      "pattern": "researched:pro-800-songs/p8-arena-swell-brass"
+    },
+    {
+      "sound": "pro-800/p8-kashif-horn-riff",
+      "pattern": "researched:pro-800-songs/p8-kashif-horn-riff"
+    },
+    {
+      "sound": "pro-800/p8-hi-nrg-octave-stab",
+      "pattern": "researched:pro-800-songs/p8-hi-nrg-octave-stab"
+    },
+    {
+      "sound": "pro-800/p8-such-a-shame-horn",
+      "pattern": "researched:pro-800-songs/p8-such-a-shame-horn"
+    },
+    {
+      "sound": "pro-800/p8-amadeus-stab",
+      "pattern": "researched:pro-800-songs/p8-amadeus-stab"
+    },
+    {
+      "sound": "pro-800/p8-brass-band-chorale",
+      "pattern": "researched:pro-800-songs/p8-brass-band-chorale"
+    },
+    {
+      "sound": "pro-800/p8-polymod-bell",
+      "pattern": "researched:pro-800-songs/p8-polymod-bell"
+    },
+    {
+      "sound": "pro-800/p8-clav",
+      "pattern": "researched:pro-800-songs/p8-clav"
+    },
+    {
+      "sound": "pro-800/p8-organ",
+      "pattern": "researched:pro-800-songs/p8-organ"
+    },
+    {
+      "sound": "pro-800/p8-epiano",
+      "pattern": "researched:pro-800-songs/p8-epiano"
+    },
+    {
+      "sound": "pro-800/p8-chord-stab",
+      "pattern": "researched:pro-800-songs/p8-chord-stab"
+    },
+    {
+      "sound": "pro-800/p8-level-42-stab",
+      "pattern": "researched:pro-800-songs/p8-level-42-stab"
+    },
+    {
+      "sound": "pro-800/p8-sprout-soft-keys",
+      "pattern": "researched:pro-800-songs/p8-sprout-soft-keys"
+    },
+    {
+      "sound": "pro-800/p8-midnight-door-bells",
+      "pattern": "researched:pro-800-songs/p8-midnight-door-bells"
+    },
+    {
+      "sound": "pro-800/p8-tintinnabuli-bells",
+      "pattern": "researched:pro-800-songs/p8-tintinnabuli-bells"
+    },
+    {
+      "sound": "pro-800/p8-gymnopedie-keys",
+      "pattern": "researched:pro-800-songs/p8-gymnopedie-keys"
+    },
+    {
+      "sound": "pro-800/p8-clouds-keys",
+      "pattern": "researched:pro-800-songs/p8-clouds-keys"
+    },
+    {
+      "sound": "pro-800/p8-dusty-lofi-keys",
+      "pattern": "researched:pro-800-songs/p8-dusty-lofi-keys"
+    },
+    {
+      "sound": "pro-800/p8-real-hero-chords",
+      "pattern": "researched:pro-800-songs/p8-real-hero-chords"
+    },
+    {
+      "sound": "pro-800/p8-offbeat-reggae-stab",
+      "pattern": "researched:pro-800-songs/p8-offbeat-reggae-stab"
+    },
+    {
+      "sound": "pro-800/p8-scarlatti-harpsichord",
+      "pattern": "researched:pro-800-songs/p8-scarlatti-harpsichord"
+    },
+    {
+      "sound": "pro-800/p8-gamelan-shimmer",
+      "pattern": "researched:pro-800-songs/p8-gamelan-shimmer"
+    },
+    {
+      "sound": "pro-800/p8-halving-compass-keys",
+      "pattern": "researched:pro-800-songs/p8-halving-compass-keys"
+    },
+    {
+      "sound": "pro-800/p8-rose-rouge-keys",
+      "pattern": "researched:pro-800-songs/p8-rose-rouge-keys"
+    },
+    {
+      "sound": "pro-800/p8-good-life-stab",
+      "pattern": "researched:pro-800-songs/p8-good-life-stab"
+    },
+    {
+      "sound": "pro-800/p8-dream-pop-organ",
+      "pattern": "researched:pro-800-songs/p8-dream-pop-organ"
+    },
+    {
+      "sound": "pro-800/p8-gravel-organ",
+      "pattern": "researched:pro-800-songs/p8-gravel-organ"
+    },
+    {
+      "sound": "pro-800/p8-pwm-strings",
+      "pattern": "researched:pro-800-songs/p8-pwm-strings"
+    },
+    {
+      "sound": "pro-800/p8-reverse-swell",
+      "pattern": "researched:pro-800-songs/p8-reverse-swell"
+    },
+    {
+      "sound": "pro-800/p8-sweep-pad",
+      "pattern": "researched:pro-800-songs/p8-sweep-pad"
+    },
+    {
+      "sound": "pro-800/p8-ballad-intro-pad",
+      "pattern": "researched:pro-800-songs/p8-ballad-intro-pad"
+    },
+    {
+      "sound": "pro-800/p8-groove-warm-pad",
+      "pattern": "researched:pro-800-songs/p8-groove-warm-pad"
+    },
+    {
+      "sound": "pro-800/p8-plastic-love-strings",
+      "pattern": "researched:pro-800-songs/p8-plastic-love-strings"
+    },
+    {
+      "sound": "pro-800/p8-summer-whisper-pad",
+      "pattern": "researched:pro-800-songs/p8-summer-whisper-pad"
+    },
+    {
+      "sound": "pro-800/p8-aquatic-pad",
+      "pattern": "researched:pro-800-songs/p8-aquatic-pad"
+    },
+    {
+      "sound": "pro-800/p8-chillwave-pad",
+      "pattern": "researched:pro-800-songs/p8-chillwave-pad"
+    },
+    {
+      "sound": "pro-800/p8-post-rock-swell",
+      "pattern": "researched:pro-800-songs/p8-post-rock-swell"
+    },
+    {
+      "sound": "pro-800/p8-italo-pwm-strings",
+      "pattern": "researched:pro-800-songs/p8-italo-pwm-strings"
+    },
+    {
+      "sound": "pro-800/p8-cold-lab-pad",
+      "pattern": "researched:pro-800-songs/p8-cold-lab-pad"
+    },
+    {
+      "sound": "pro-800/p8-neon-wash-chords",
+      "pattern": "researched:pro-800-songs/p8-neon-wash-chords"
+    },
+    {
+      "sound": "pro-800/p8-space-age-shimmer",
+      "pattern": "researched:pro-800-songs/p8-space-age-shimmer"
+    },
+    {
+      "sound": "pro-800/p8-marvins-room-pad",
+      "pattern": "researched:pro-800-songs/p8-marvins-room-pad"
+    },
+    {
+      "sound": "pro-800/p8-canon-strings",
+      "pattern": "researched:pro-800-songs/p8-canon-strings"
+    },
+    {
+      "sound": "pro-800/p8-adagio-strings",
+      "pattern": "researched:pro-800-songs/p8-adagio-strings"
+    },
+    {
+      "sound": "pro-800/p8-winter-staccato",
+      "pattern": "researched:pro-800-songs/p8-winter-staccato"
+    },
+    {
+      "sound": "pro-800/p8-dramatic-string-stabs",
+      "pattern": "researched:pro-800-songs/p8-dramatic-string-stabs"
+    },
+    {
+      "sound": "pro-800/p8-running-up-cello",
+      "pattern": "researched:pro-800-songs/p8-running-up-cello"
+    },
+    {
+      "sound": "pro-800/p8-at-the-river-pad",
+      "pattern": "researched:pro-800-songs/p8-at-the-river-pad"
+    },
+    {
+      "sound": "pro-800/p8-endless-falls-pad",
+      "pattern": "researched:pro-800-songs/p8-endless-falls-pad"
+    },
+    {
+      "sound": "pro-800/p8-shoegaze-haze",
+      "pattern": "researched:pro-800-songs/p8-shoegaze-haze"
+    },
+    {
+      "sound": "pro-800/p8-updown-arp",
+      "pattern": "researched:pro-800-songs/p8-updown-arp"
+    },
+    {
+      "sound": "pro-800/p8-glassworks-arp",
+      "pattern": "researched:pro-800-songs/p8-glassworks-arp"
+    },
+    {
+      "sound": "pro-800/p8-take-a-bow-arp",
+      "pattern": "researched:pro-800-songs/p8-take-a-bow-arp"
+    },
+    {
+      "sound": "pro-800/p8-italo-arp-bass",
+      "pattern": "researched:pro-800-songs/p8-italo-arp-bass"
+    },
+    {
+      "sound": "pro-800/p8-trance-arp",
+      "pattern": "researched:pro-800-songs/p8-trance-arp"
+    },
+    {
+      "sound": "pro-800/p8-cafe-del-mar-arp",
+      "pattern": "researched:pro-800-songs/p8-cafe-del-mar-arp"
+    },
+    {
+      "sound": "pro-800/p8-cold-hacker-arp",
+      "pattern": "researched:pro-800-songs/p8-cold-hacker-arp"
+    },
+    {
+      "sound": "pro-800/p8-berlin-school-seq",
+      "pattern": "researched:pro-800-songs/p8-berlin-school-seq"
+    },
+    {
+      "sound": "pro-800/p8-cosmic-disco-seq",
+      "pattern": "researched:pro-800-songs/p8-cosmic-disco-seq"
+    },
+    {
+      "sound": "pro-800/p8-sunrain-pulse",
+      "pattern": "researched:pro-800-songs/p8-sunrain-pulse"
+    },
+    {
+      "sound": "pro-800/p8-candy-shoppe-arp",
+      "pattern": "researched:pro-800-songs/p8-candy-shoppe-arp"
+    },
+    {
+      "sound": "pro-800/p8-your-love-bassline",
+      "pattern": "researched:pro-800-songs/p8-your-love-bassline"
+    },
+    {
+      "sound": "pro-800/p8-boys-of-summer-pluck",
+      "pattern": "researched:pro-800-songs/p8-boys-of-summer-pluck"
+    },
+    {
+      "sound": "pro-800/p8-radiance-dulcimer",
+      "pattern": "researched:pro-800-songs/p8-radiance-dulcimer"
+    },
+    {
+      "sound": "pro-800/p8-mallet-hook",
+      "pattern": "researched:pro-800-songs/p8-mallet-hook"
+    },
+    {
+      "sound": "pro-800/p8-trap-bell-melody",
+      "pattern": "researched:pro-800-songs/p8-trap-bell-melody"
+    },
+    {
+      "sound": "pro-800/p8-crystal-prelude-harp",
+      "pattern": "researched:pro-800-songs/p8-crystal-prelude-harp"
+    },
+    {
+      "sound": "pro-800/p8-koto-pluck",
+      "pattern": "researched:pro-800-songs/p8-koto-pluck"
+    },
+    {
+      "sound": "pro-800/p8-banjo-roll",
+      "pattern": "researched:pro-800-songs/p8-banjo-roll"
+    },
+    {
+      "sound": "pro-800/p8-steelpan",
+      "pattern": "researched:pro-800-songs/p8-steelpan"
+    },
+    {
+      "sound": "pro-800/p8-music-box",
+      "pattern": "researched:pro-800-songs/p8-music-box"
+    },
+    {
+      "sound": "pro-800/p8-andean-panpipe",
+      "pattern": "researched:pro-800-songs/p8-andean-panpipe"
+    },
+    {
+      "sound": "pro-800/p8-klezmer-clarinet",
+      "pattern": "researched:pro-800-songs/p8-klezmer-clarinet"
+    },
+    {
+      "sound": "take-5/t5-click-organ",
+      "pattern": "researched:take-5-songs/t5-click-organ"
+    },
+    {
+      "sound": "take-5/t5-chiff-pipes",
+      "pattern": "researched:take-5-songs/t5-chiff-pipes"
+    },
+    {
+      "sound": "take-5/t5-talking-organ",
+      "pattern": "researched:take-5-songs/t5-talking-organ"
+    },
+    {
+      "sound": "take-5/t5-five-dice",
+      "pattern": "researched:take-5-songs/t5-five-dice"
+    },
+    {
+      "sound": "take-5/t5-crickets",
+      "pattern": "researched:take-5-songs/t5-crickets"
+    },
+    {
+      "sound": "take-5/t5-uneven-tides",
+      "pattern": "researched:take-5-songs/t5-uneven-tides"
+    },
+    {
+      "sound": "take-5/t5-warm-pad",
+      "pattern": "researched:take-5-songs/t5-warm-pad"
+    },
+    {
+      "sound": "take-5/t5-sub-bass",
+      "pattern": "researched:take-5-songs/t5-sub-bass"
+    },
+    {
+      "sound": "take-5/t5-velocity-pluck",
+      "pattern": "researched:take-5-songs/t5-velocity-pluck"
+    },
+    {
+      "sound": "take-5/t5-faltermeyer-lead",
+      "pattern": "researched:take-5-songs/t5-faltermeyer-lead"
+    },
+    {
+      "sound": "take-5/t5-zawinul-lead",
+      "pattern": "researched:take-5-songs/t5-zawinul-lead"
+    },
+    {
+      "sound": "take-5/t5-baroque-oboe",
+      "pattern": "researched:take-5-songs/t5-baroque-oboe"
+    },
+    {
+      "sound": "take-5/t5-chiptune-lead",
+      "pattern": "researched:take-5-songs/t5-chiptune-lead"
+    },
+    {
+      "sound": "take-5/t5-scarlatti-harpsichord",
+      "pattern": "researched:take-5-songs/t5-scarlatti-harpsichord"
+    },
+    {
+      "sound": "take-5/t5-highland-pipes",
+      "pattern": "researched:take-5-songs/t5-highland-pipes"
+    },
+    {
+      "sound": "take-5/t5-fm-bells",
+      "pattern": "researched:take-5-songs/t5-fm-bells"
+    },
+    {
+      "sound": "take-5/t5-fm-slap-bass",
+      "pattern": "researched:take-5-songs/t5-fm-slap-bass"
+    },
+    {
+      "sound": "take-5/t5-steelpan",
+      "pattern": "researched:take-5-songs/t5-steelpan"
+    },
+    {
+      "sound": "take-5/t5-elfman-glock",
+      "pattern": "researched:take-5-songs/t5-elfman-glock"
+    },
+    {
+      "sound": "take-5/t5-music-box",
+      "pattern": "researched:take-5-songs/t5-music-box"
+    },
+    {
+      "sound": "take-5/t5-gamelan-gong",
+      "pattern": "researched:take-5-songs/t5-gamelan-gong"
+    },
+    {
+      "sound": "take-5/t5-sync-lead",
+      "pattern": "researched:take-5-songs/t5-sync-lead"
+    },
+    {
+      "sound": "take-5/t5-sync-stab",
+      "pattern": "researched:take-5-songs/t5-sync-stab"
+    },
+    {
+      "sound": "take-5/t5-computer-world-fm",
+      "pattern": "researched:take-5-songs/t5-computer-world-fm"
+    },
+    {
+      "sound": "take-5/t5-rotary-organ",
+      "pattern": "researched:take-5-songs/t5-rotary-organ"
+    },
+    {
+      "sound": "take-5/t5-reggae-bubble",
+      "pattern": "researched:take-5-songs/t5-reggae-bubble"
+    },
+    {
+      "sound": "take-5/t5-ponty-violin",
+      "pattern": "researched:take-5-songs/t5-ponty-violin"
+    },
+    {
+      "sound": "take-5/t5-radio-lead",
+      "pattern": "researched:take-5-songs/t5-radio-lead"
+    },
+    {
+      "sound": "take-5/t5-hip-hop-keys",
+      "pattern": "researched:take-5-songs/t5-hip-hop-keys"
+    },
+    {
+      "sound": "take-5/t5-bbd-arp",
+      "pattern": "researched:take-5-songs/t5-bbd-arp"
+    },
+    {
+      "sound": "take-5/t5-harp-gliss",
+      "pattern": "researched:take-5-songs/t5-harp-gliss"
+    },
+    {
+      "sound": "take-5/t5-einstein-organ",
+      "pattern": "researched:take-5-songs/t5-einstein-organ"
+    },
+    {
+      "sound": "take-5/t5-unison-lead",
+      "pattern": "researched:take-5-songs/t5-unison-lead"
+    },
+    {
+      "sound": "take-5/t5-morricone-whistle",
+      "pattern": "researched:take-5-songs/t5-morricone-whistle"
+    },
+    {
+      "sound": "take-5/t5-handel-trill",
+      "pattern": "researched:take-5-songs/t5-handel-trill"
+    },
+    {
+      "sound": "take-5/t5-wobble-bass",
+      "pattern": "researched:take-5-songs/t5-wobble-bass"
+    },
+    {
+      "sound": "take-5/t5-italo-bass",
+      "pattern": "researched:take-5-songs/t5-italo-bass"
+    },
+    {
+      "sound": "take-5/t5-strobe-pad",
+      "pattern": "researched:take-5-songs/t5-strobe-pad"
+    },
+    {
+      "sound": "take-5/t5-alpert-trumpet",
+      "pattern": "researched:take-5-songs/t5-alpert-trumpet"
+    },
+    {
+      "sound": "take-5/t5-swing-clarinet",
+      "pattern": "researched:take-5-songs/t5-swing-clarinet"
+    },
+    {
+      "sound": "take-5/t5-pan-pipes",
+      "pattern": "researched:take-5-songs/t5-pan-pipes"
+    },
+    {
+      "sound": "take-5/t5-toots-harmonica",
+      "pattern": "researched:take-5-songs/t5-toots-harmonica"
+    },
+    {
+      "sound": "take-5/t5-musette-accordion",
+      "pattern": "researched:take-5-songs/t5-musette-accordion"
+    },
+    {
+      "sound": "take-5/t5-koto",
+      "pattern": "researched:take-5-songs/t5-koto"
+    },
+    {
+      "sound": "take-5/t5-bossa-guitar",
+      "pattern": "researched:take-5-songs/t5-bossa-guitar"
+    },
+    {
+      "sound": "take-5/t5-conga",
+      "pattern": "researched:take-5-songs/t5-conga"
+    },
+    {
+      "sound": "take-5/t5-tearing-tide",
+      "pattern": "researched:take-5-songs/t5-tearing-tide"
+    },
+    {
+      "sound": "take-5/t5-five-mouths",
+      "pattern": "researched:take-5-songs/t5-five-mouths"
+    },
+    {
+      "sound": "take-5/t5-melting-glass",
+      "pattern": "researched:take-5-songs/t5-melting-glass"
+    },
+    {
+      "sound": "take-5/t5-two-bells",
+      "pattern": "researched:take-5-songs/t5-two-bells"
+    },
+    {
+      "sound": "take-5/t5-scrapyard-dice",
+      "pattern": "researched:take-5-songs/t5-scrapyard-dice"
+    },
+    {
+      "sound": "take-5/t5-late-lips",
+      "pattern": "researched:take-5-songs/t5-late-lips"
+    },
+    {
+      "sound": "take-5/t5-breath-on-glass",
+      "pattern": "researched:take-5-songs/t5-breath-on-glass"
+    },
+    {
+      "sound": "take-5/t5-falling-blades",
+      "pattern": "researched:take-5-songs/t5-falling-blades"
+    },
+    {
+      "sound": "take-5/t5-idling-engine",
+      "pattern": "researched:take-5-songs/t5-idling-engine"
     }
   ],
   "notDefault": [
     {
       "sound": "0-coast/zc-chameleon-clav",
-      "pattern": "researched:herbie-hancock/chameleon-theme",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:herbie-hancock/chameleon-theme"
     },
     {
       "sound": "0-coast/zc-harmon-trumpet",
-      "pattern": "researched:miles-davis/it-never-entered-my-mind-line",
-      "reason": "It names Miles Davis’s “Kind of Blue”; the pattern is “It Never Entered My Mind”, which is not on that album."
+      "reason": "It names Miles Davis’s “Kind of Blue”; the pattern is “It Never Entered My Mind”, which is not on that album.",
+      "pattern": "researched:miles-davis/it-never-entered-my-mind-line"
     },
     {
       "sound": "0-coast/zc-pizzicato",
-      "pattern": "researched:leroy-anderson/plink-plank-plunk-line",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:leroy-anderson/plink-plank-plunk-line"
     },
     {
       "sound": "0-coast/zc-rockmore",
-      "pattern": "researched:clara-rockmore/the-swan-melody",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:clara-rockmore/the-swan-melody"
     },
     {
       "sound": "0-coast/zc-self-fm",
-      "pattern": "researched:vince-clarke/new-life-lead",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:vince-clarke/new-life-lead"
     },
     {
       "sound": "0-coast/zc-sub-bass",
-      "pattern": "researched:burial/archangel-bass-low",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:burial/archangel-bass-low"
     },
     {
       "sound": "2-xm/xm-svefn-pad",
-      "pattern": "researched:sigur-ros/svefn-g-englar-guitar-low",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:sigur-ros/svefn-g-englar-guitar-low"
     },
     {
       "sound": "b2600/dm-staircase-seq",
-      "pattern": "researched:depeche-mode/waiting-for-the-night-staircase",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:depeche-mode/waiting-for-the-night-staircase"
     },
     {
       "sound": "b2600/hancock-funk-solo",
-      "pattern": "researched:herbie-hancock/chameleon-theme",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:herbie-hancock/chameleon-theme"
     },
     {
       "sound": "b2600/jazz-funk-line",
-      "pattern": "researched:joe-zawinul/birdland-theme",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:joe-zawinul/birdland-theme"
     },
     {
       "sound": "b2600/monster-sync-lead",
-      "pattern": "researched:edgar-winter/frankenstein-riff",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:edgar-winter/frankenstein-riff"
     },
     {
       "sound": "buchla-easel/easel-postcard-fm-keys",
-      "pattern": "researched:hiroshi-yoshimura/nine-postcards-phrase-low",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:hiroshi-yoshimura/nine-postcards-phrase-low"
     },
     {
       "sound": "cat/devo-buzz-riff",
-      "pattern": "researched:devo/whip-it-riff",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:devo/whip-it-riff"
     },
     {
       "sound": "deepmind-12d/staccato-saw-lead",
-      "pattern": "researched:harold-faltermeyer/axel-f-theme",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:harold-faltermeyer/axel-f-theme"
     },
     {
       "sound": "donner-b1/b1-burial",
-      "pattern": "researched:burial/archangel-bass-low",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:burial/archangel-bass-low"
     },
     {
       "sound": "donner-b1/b1-numan",
-      "pattern": "researched:gary-numan/this-wreckage-arpeggio",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:gary-numan/this-wreckage-arpeggio"
     },
     {
       "sound": "e7/e7-axel-lead",
-      "pattern": "researched:harold-faltermeyer/axel-f-theme",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:harold-faltermeyer/axel-f-theme"
     },
     {
       "sound": "ems-vcs3/vcs3-plink-plank-pizzicato",
-      "pattern": "researched:leroy-anderson/plink-plank-plunk-line",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:leroy-anderson/plink-plank-plunk-line"
     },
     {
       "sound": "ems-vcs3/vcs3-postcard-sine-keys",
-      "pattern": "researched:hiroshi-yoshimura/nine-postcards-phrase-low",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:hiroshi-yoshimura/nine-postcards-phrase-low"
     },
     {
       "sound": "grandmother/gm-axel-f-lead",
-      "pattern": "researched:harold-faltermeyer/axel-f-theme",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:harold-faltermeyer/axel-f-theme"
     },
     {
       "sound": "grandmother/gm-green-sine-swell",
-      "pattern": "researched:hiroshi-yoshimura/creek-line-low",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:hiroshi-yoshimura/creek-line-low"
     },
     {
       "sound": "grandmother/gm-plink-pizzicato",
-      "pattern": "researched:leroy-anderson/plink-plank-plunk-line-low",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:leroy-anderson/plink-plank-plunk-line-low"
     },
     {
       "sound": "grandmother/gm-rise-trumpet",
-      "pattern": "researched:herb-alpert/rise-melody",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:herb-alpert/rise-melody"
     },
     {
       "sound": "grandmother/gm-speak-heartbeat",
-      "pattern": "researched:pink-floyd/speak-to-me-heartbeat",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:pink-floyd/speak-to-me-heartbeat"
     },
     {
       "sound": "jp-8080/jp-bpf-pluck",
-      "pattern": "researched:daft-punk/around-the-world-pluck-high",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:daft-punk/around-the-world-pluck-high"
     },
     {
       "sound": "jp-8080/jp-sigur-hpf-pad",
-      "pattern": "researched:sigur-ros/svefn-g-englar-guitar",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:sigur-ros/svefn-g-englar-guitar"
     },
     {
       "sound": "jp-8080/jp-xmod-env-keys",
-      "pattern": "researched:aphex-twin/rhubarb-chords-high",
-      "reason": "It names “Selected Ambient Works 85–92”; the pattern is “Rhubarb”, from Volume II."
+      "reason": "It names “Selected Ambient Works 85–92”; the pattern is “Rhubarb”, from Volume II.",
+      "pattern": "researched:aphex-twin/rhubarb-chords-high"
     },
     {
       "sound": "jupiter-6/jp6-western-whistle",
-      "pattern": "researched:ennio-morricone/good-bad-ugly-theme",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:ennio-morricone/good-bad-ugly-theme"
     },
     {
       "sound": "jupiter-8/jp8-axel-lead",
-      "pattern": "researched:harold-faltermeyer/axel-f-theme-low",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:harold-faltermeyer/axel-f-theme-low"
     },
     {
       "sound": "jupiter-8/jp8-pop-stab",
-      "pattern": "researched:howard-jones/what-is-love-stabs",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:howard-jones/what-is-love-stabs"
     },
     {
       "sound": "jupiter-8/jp8-relax-bass",
-      "pattern": "researched:frankie-goes-to-hollywood/relax-bass",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:frankie-goes-to-hollywood/relax-bass"
     },
     {
       "sound": "jupiter-8/jp8-yoshimura",
-      "pattern": "researched:hiroshi-yoshimura/nine-postcards-phrase",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:hiroshi-yoshimura/nine-postcards-phrase"
     },
     {
       "sound": "k2/clarke-erasure-lead",
-      "pattern": "researched:vince-clarke/new-life-lead",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:vince-clarke/new-life-lead"
     },
     {
       "sound": "k2/k2-sawing-ring-line",
-      "pattern": "researched:brian-eno/sky-saw-line",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:brian-eno/sky-saw-line"
     },
     {
       "sound": "malevolent/mal-pizzicato",
-      "pattern": "researched:leroy-anderson/plink-plank-plunk-line",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:leroy-anderson/plink-plank-plunk-line"
     },
     {
       "sound": "malevolent/mal-western-whistle",
-      "pattern": "researched:ennio-morricone/good-bad-ugly-theme",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:ennio-morricone/good-bad-ugly-theme"
     },
     {
       "sound": "minilogue-xd/mxd-alpert-trumpet",
-      "pattern": "researched:herb-alpert/rise-melody",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:herb-alpert/rise-melody"
     },
     {
       "sound": "model-15/m15-ether-theremin",
-      "pattern": "researched:clara-rockmore/the-swan-melody",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:clara-rockmore/the-swan-melody"
     },
     {
       "sound": "model-d/clockwork-funeral-brass",
-      "pattern": "researched:wendy-carlos/clockwork-orange-march",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:wendy-carlos/clockwork-orange-march"
     },
     {
       "sound": "model-d/dawn-chorus-birds",
-      "pattern": "researched:olivier-messiaen/birdsong-calls",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:olivier-messiaen/birdsong-calls"
     },
     {
       "sound": "model-d/rockmore-theremin",
-      "pattern": "researched:clara-rockmore/the-swan-melody",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:clara-rockmore/the-swan-melody"
     },
     {
       "sound": "model-d/speak-to-me-heartbeat",
-      "pattern": "researched:pink-floyd/speak-to-me-heartbeat",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:pink-floyd/speak-to-me-heartbeat"
     },
     {
       "sound": "model-d/toccata-pedal-organ",
-      "pattern": "researched:johann-sebastian-bach/toccata-opening",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:johann-sebastian-bach/toccata-opening"
     },
     {
       "sound": "minimoog-model-d/toccata-pedal-organ",
-      "pattern": "researched:johann-sebastian-bach/toccata-opening",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:johann-sebastian-bach/toccata-opening"
     },
     {
       "sound": "neutron/filter-theremin",
-      "pattern": "researched:the-beach-boys/good-vibrations-theremin",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:the-beach-boys/good-vibrations-theremin"
     },
     {
       "sound": "neutron/it-follows-dread",
-      "pattern": "researched:disasterpeace/it-follows-stabs",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:disasterpeace/it-follows-stabs"
     },
     {
       "sound": "neutron/joga-volcanic-bass",
-      "pattern": "researched:bjork/joga-bass",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:bjork/joga-bass"
     },
     {
       "sound": "neutron/svefn-bowed-swell",
-      "pattern": "researched:sigur-ros/svefn-g-englar-guitar",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:sigur-ros/svefn-g-englar-guitar"
     },
     {
       "sound": "neutron/tuned-resonance-pluck",
-      "pattern": "researched:hiroshi-yoshimura/creek-line",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:hiroshi-yoshimura/creek-line"
     },
     {
       "sound": "polivoks/pv-heartbeat",
-      "pattern": "researched:pink-floyd/speak-to-me-heartbeat",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:pink-floyd/speak-to-me-heartbeat"
     },
     {
       "sound": "polivoks/pv-morricone-whistle",
-      "pattern": "researched:ennio-morricone/good-bad-ugly-theme-low",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:ennio-morricone/good-bad-ugly-theme-low"
     },
     {
       "sound": "pro-1/ghost-metal-tones",
-      "pattern": "researched:japan/ghosts-tones",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:japan/ghosts-tones"
     },
     {
       "sound": "pro-1/growl-funk-lead",
-      "pattern": "researched:bernie-worrell/knee-deep-synth-line",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:bernie-worrell/knee-deep-synth-line"
     },
     {
       "sound": "pro-1/pitch-dip-squiggle-lead",
-      "pattern": "researched:bernie-worrell/knee-deep-synth-line",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:bernie-worrell/knee-deep-synth-line"
     },
     {
       "sound": "pro-1/pitch-drop-blip",
-      "pattern": "researched:soft-cell/tainted-love-bink",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:soft-cell/tainted-love-bink"
     },
     {
       "sound": "pro-1/smooth-layer-line",
-      "pattern": "researched:gary-numan/this-wreckage-arpeggio",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:gary-numan/this-wreckage-arpeggio"
     },
     {
       "sound": "pro-1/squelch-funk-stabs",
-      "pattern": "researched:talking-heads/girlfriend-is-better-stabs",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:talking-heads/girlfriend-is-better-stabs"
     },
     {
       "sound": "solar-42n/solar-curved-air",
-      "pattern": "researched:terry-riley/curved-air-keys",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:terry-riley/curved-air-keys"
     },
     {
       "sound": "solar-42n/solar-night-bus",
-      "pattern": "researched:burial/archangel-bass",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:burial/archangel-bass"
     },
     {
       "sound": "solar-42n/solar-water-garden",
-      "pattern": "researched:hiroshi-yoshimura/nine-postcards-phrase",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:hiroshi-yoshimura/nine-postcards-phrase"
     },
     {
       "sound": "super-gemini/sg-axel-lead",
-      "pattern": "researched:harold-faltermeyer/axel-f-theme",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:harold-faltermeyer/axel-f-theme"
     },
     {
       "sound": "super-gemini/sg-cars-lead",
-      "pattern": "researched:gary-numan/cars-riff",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:gary-numan/cars-riff"
     },
     {
       "sound": "super-gemini/sg-darksynth-bass",
-      "pattern": "researched:perturbator/future-club-roots",
-      "reason": "An admin made “Future Club: bass” its default."
+      "reason": "An admin made “Future Club: bass” its default.",
+      "pattern": "researched:perturbator/future-club-roots"
     },
     {
       "sound": "super-gemini/sg-outrun-lead",
-      "pattern": "researched:kavinsky/nightcall-chorus-lead",
-      "reason": "It names Kavinsky’s “Outrun”; the pattern is “Nightcall”, which is not on that album."
+      "reason": "It names Kavinsky’s “Outrun”; the pattern is “Nightcall”, which is not on that album.",
+      "pattern": "researched:kavinsky/nightcall-chorus-lead"
     },
     {
       "sound": "super-gemini/sg-tainted-blip",
-      "pattern": "researched:soft-cell/tainted-love-bink",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:soft-cell/tainted-love-bink"
     },
     {
       "sound": "super-gemini/sg-vienna-strings",
-      "pattern": "researched:ultravox/vienna-strings-low",
-      "reason": "An admin made “Vienna: strings” its default."
+      "reason": "An admin made “Vienna: strings” its default.",
+      "pattern": "researched:ultravox/vienna-strings-low"
     },
     {
       "sound": "super-gemini/sg-zawinul-lead",
-      "pattern": "researched:joe-zawinul/birdland-theme",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:joe-zawinul/birdland-theme"
     },
     {
       "sound": "system-15/s15-brass",
-      "pattern": "researched:wendy-carlos/wachet-auf-chorale",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
-    },
-    {
-      "sound": "take-5/t5-alpert-trumpet",
-      "pattern": "researched:herb-alpert/rise-melody",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:wendy-carlos/wachet-auf-chorale"
     },
     {
       "sound": "take-5/t5-cars-vox",
-      "pattern": "researched:gary-numan/cars-strings-line-low",
-      "reason": "An admin made “Cars: string line” its default."
+      "reason": "An admin made “Cars: string line” its default.",
+      "pattern": "researched:gary-numan/cars-strings-line-low"
     },
     {
       "sound": "take-5/t5-dark-side-heartbeat",
-      "pattern": "researched:pink-floyd/speak-to-me-heartbeat",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
-    },
-    {
-      "sound": "take-5/t5-faltermeyer-lead",
-      "pattern": "researched:harold-faltermeyer/axel-f-theme",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:pink-floyd/speak-to-me-heartbeat"
     },
     {
       "sound": "take-5/t5-healing-clap",
-      "pattern": "researched:marvin-gaye/sexual-healing-clap",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
-    },
-    {
-      "sound": "take-5/t5-morricone-whistle",
-      "pattern": "researched:ennio-morricone/good-bad-ugly-theme",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
-    },
-    {
-      "sound": "take-5/t5-ponty-violin",
-      "pattern": "researched:jean-luc-ponty/trans-love-express-run",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
-    },
-    {
-      "sound": "take-5/t5-strobe-pad",
-      "pattern": "researched:deadmau5/strobe-organ",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:marvin-gaye/sexual-healing-clap"
     },
     {
       "sound": "take-5/t5-tainted-bink",
-      "pattern": "researched:soft-cell/tainted-love-bink",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:soft-cell/tainted-love-bink"
     },
     {
       "sound": "take-5/t5-vienna-pad",
-      "pattern": "researched:ultravox/vienna-strings-low",
-      "reason": "An admin made “Vienna: strings” its default."
-    },
-    {
-      "sound": "take-5/t5-zawinul-lead",
-      "pattern": "researched:joe-zawinul/birdland-theme",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "An admin made “Vienna: strings” its default.",
+      "pattern": "researched:ultravox/vienna-strings-low"
     },
     {
       "sound": "tb-303/tb-a3-slow-blues",
-      "pattern": "researched:alabama-3/slow-blues-bass",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:alabama-3/slow-blues-bass"
     },
     {
       "sound": "tb-303/tb-computer-world",
-      "pattern": "researched:kraftwerk/computer-love-sequence-low",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:kraftwerk/computer-love-sequence-low"
     },
     {
       "sound": "tb-303/tb-new-wave-robot",
-      "pattern": "researched:devo/whip-it-riff-low",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:devo/whip-it-riff-low"
     },
     {
       "sound": "td-3/td-toccata-organ",
-      "pattern": "researched:johann-sebastian-bach/toccata-opening",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:johann-sebastian-bach/toccata-opening"
     },
     {
       "sound": "td-3/td-western-whistle",
-      "pattern": "researched:ennio-morricone/good-bad-ugly-theme-low",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:ennio-morricone/good-bad-ugly-theme-low"
     },
     {
       "sound": "ub-xa-d/unison-bass",
-      "pattern": "researched:frankie-goes-to-hollywood/relax-bass",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:frankie-goes-to-hollywood/relax-bass"
     },
     {
       "sound": "wasp-deluxe/wasp-warbling-lurch-bass",
-      "pattern": "researched:brian-eno/fat-lady-of-limbourg-bass",
-      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early.",
+      "pattern": "researched:brian-eno/fat-lady-of-limbourg-bass"
     },
     {
       "sound": "minimoog-model-d/round-staccato-bass",
-      "pattern": "researched:kraftwerk/autobahn-octave-pulse",
-      "reason": "Its Model D original plays a song composed for it (t-304), which names the Model D’s sound only; this copy keeps its own riff, the first loop of that song."
+      "reason": "Its Model D original plays a song composed for it (t-304), which names the Model D’s sound only; this copy keeps its own riff, the first loop of that song.",
+      "pattern": "researched:kraftwerk/autobahn-octave-pulse"
     },
     {
       "sound": "minimoog-model-d/funk-bass",
-      "pattern": "researched:parliament/flash-light-bass",
-      "reason": "Its Model D original plays a song composed for it (t-304), which names the Model D’s sound only; this copy keeps its own riff, the first loop of that song."
+      "reason": "Its Model D original plays a song composed for it (t-304), which names the Model D’s sound only; this copy keeps its own riff, the first loop of that song.",
+      "pattern": "researched:parliament/flash-light-bass"
     },
     {
       "sound": "minimoog-model-d/bright-seq-arp",
-      "pattern": "researched:yazoo/only-you-arpeggio-high",
-      "reason": "Its Model D original plays a song composed for it (t-304), which names the Model D’s sound only; this copy keeps its own riff, the first loop of that song."
+      "reason": "Its Model D original plays a song composed for it (t-304), which names the Model D’s sound only; this copy keeps its own riff, the first loop of that song.",
+      "pattern": "researched:yazoo/only-you-arpeggio-high"
     },
     {
       "sound": "minimoog-model-d/walking-upright-bass",
-      "pattern": "researched:paul-chambers/so-what-bass",
-      "reason": "Its Model D original plays a song composed for it (t-304), which names the Model D’s sound only; this copy keeps its own riff, the first loop of that song."
+      "reason": "Its Model D original plays a song composed for it (t-304), which names the Model D’s sound only; this copy keeps its own riff, the first loop of that song.",
+      "pattern": "researched:paul-chambers/so-what-bass"
     },
     {
       "sound": "minimoog-model-d/plink-plank-pizzicato",
-      "pattern": "researched:leroy-anderson/plink-plank-plunk-line",
-      "reason": "Its Model D original plays a song composed for it (t-304), which names the Model D’s sound only; this copy keeps its own riff, the first loop of that song."
+      "reason": "Its Model D original plays a song composed for it (t-304), which names the Model D’s sound only; this copy keeps its own riff, the first loop of that song.",
+      "pattern": "researched:leroy-anderson/plink-plank-plunk-line"
     }
   ],
   "task": "t-254",

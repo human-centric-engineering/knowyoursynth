@@ -15,22 +15,25 @@
         "bpm": 72,
         "loop": true,
         "steps": [
-          [0, 48, 3.8, 0.7],
-          [0, 55, 3.8, 0.7],
-          [0, 59, 3.8, 0.7],
-          [0, 64, 3.8, 0.7],
-          [4, 45, 3.8, 0.7],
-          [4, 52, 3.8, 0.7],
-          [4, 57, 3.8, 0.7],
-          [4, 60, 3.8, 0.7],
-          [8, 41, 3.8, 0.7],
-          [8, 48, 3.8, 0.7],
-          [8, 53, 3.8, 0.7],
-          [8, 57, 3.8, 0.7],
-          [12, 43, 3.8, 0.7],
-          [12, 50, 3.8, 0.7],
-          [12, 55, 3.8, 0.7],
-          [12, 62, 3.8, 0.7]
+          [0, 48, 3.9, 0.8],
+          [0, 55, 3.9, 0.8],
+          [0, 59, 3.9, 0.8],
+          [0, 64, 1.9, 0.8],
+          [2, 62, 1.9, 0.8],
+          [4, 45, 3.9, 0.8],
+          [4, 52, 3.9, 0.8],
+          [4, 55, 3.9, 0.8],
+          [4, 60, 1.9, 0.8],
+          [6, 64, 1.9, 0.8],
+          [8, 41, 3.9, 0.8],
+          [8, 48, 3.9, 0.8],
+          [8, 57, 3.9, 0.8],
+          [8, 65, 1.9, 0.8],
+          [10, 64, 1.9, 0.8],
+          [12, 43, 3.9, 0.8],
+          [12, 50, 3.9, 0.8],
+          [12, 59, 3.9, 0.8],
+          [12, 62, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -101,7 +104,13 @@
           "try": "Turn to 7.5 (square)",
           "hear": "A hollower, more woody pad."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.4
+        }
+      }
     },
     {
       "id": "t5-poly-brass",
@@ -209,7 +218,13 @@
           "try": "Turn VELOCITY on",
           "hear": "Softer notes from a MIDI keyboard blare less."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.25
+        }
+      }
     },
     {
       "id": "t5-sync-lead",
@@ -217,7 +232,7 @@
       "ref": "A tearing lead that sweeps down with a “neow” at the start of each note, a staple of early-1980s new wave",
       "artist": "Various",
       "tags": ["lead", "new wave", "80s"],
-      "level": 2,
+      "level": 3,
       "blurb": "A tearing lead whose tone sweeps down at the start of every note.",
       "how": "SYNC 2→1 makes Oscillator 1 restart with every cycle of Oscillator 2, so Oscillator 2 holds the note and Oscillator 1’s pitch changes only the tone. ENV ROUTING frees Envelope 1 to sweep Oscillator 1’s pitch, so each note starts with a tearing \"neow\". Envelope 2 then runs both the filter and the volume.",
       "phrase": {
@@ -232,7 +247,7 @@
           [3, 67, 0.9],
           [4, 64, 0.45],
           [4.5, 62, 0.45],
-          [5, 64, 1.8]
+          [5, 64, 2.8]
         ]
       },
       "steps": [
@@ -302,7 +317,13 @@
           "try": "Turn to +1",
           "hear": "The held tone jumps to a brighter overtone."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "t5-sub-bass",
@@ -568,7 +589,13 @@
           "try": "Raise to 5",
           "hear": "Long, swooping slides."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "t5-bbd-arp",
@@ -652,7 +679,13 @@
           "try": "Raise to 7",
           "hear": "Each note squelches."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.364,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "t5-velocity-pluck",
@@ -749,7 +782,14 @@
           "try": "Raise to 4",
           "hear": "Oscillator 2 thickens the pluck."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.356,
+          "feedback": 0.34,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "t5-rotary-organ",
@@ -843,7 +883,13 @@
           "try": "Turn to +2",
           "hear": "A brighter, whistling top drawbar."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "t5-noise-wind",
@@ -1177,7 +1223,13 @@
           "try": "Raise to +5",
           "hear": "A brighter snap."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "t5-dont-you-want-brass",
@@ -1261,7 +1313,13 @@
           "try": "Raise to 3",
           "hear": "A brassier edge."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.393,
+          "depth": 0.25
+        }
+      }
     },
     {
       "id": "t5-tainted-bink",
@@ -1744,7 +1802,13 @@
           "try": "Raise to 8",
           "hear": "A glassier glitter."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "t5-blue-monday-bass",
@@ -1904,18 +1968,21 @@
         "bpm": 120,
         "loop": true,
         "steps": [
-          [0, 50, 1.8, 0.75],
-          [0, 57, 1.8, 0.75],
-          [0, 62, 1.8, 0.75],
-          [2, 48, 1.8, 0.75],
-          [2, 55, 1.8, 0.75],
-          [2, 60, 1.8, 0.75],
-          [4, 46, 1.8, 0.75],
-          [4, 53, 1.8, 0.75],
-          [4, 58, 1.8, 0.75],
-          [6, 48, 1.8, 0.75],
-          [6, 55, 1.8, 0.75],
-          [6, 60, 1.8, 0.75]
+          [0, 50, 1.9, 0.8],
+          [0, 57, 1.9, 0.8],
+          [0, 62, 0.9, 0.8],
+          [1, 65, 0.9, 0.8],
+          [2, 48, 1.9, 0.8],
+          [2, 55, 1.9, 0.8],
+          [2, 64, 1.9, 0.8],
+          [4, 46, 1.9, 0.8],
+          [4, 53, 1.9, 0.8],
+          [4, 62, 0.9, 0.8],
+          [5, 65, 0.9, 0.8],
+          [6, 48, 1.9, 0.8],
+          [6, 55, 1.9, 0.8],
+          [6, 67, 0.9, 0.8],
+          [7, 64, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -1969,7 +2036,13 @@
           "try": "Raise to 2",
           "hear": "A wild, seasick waver."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.22
+        }
+      }
     },
     {
       "id": "t5-vienna-pad",
@@ -1984,22 +2057,26 @@
         "bpm": 72,
         "loop": true,
         "steps": [
-          [0, 43, 3.8, 0.7],
-          [0, 50, 3.8, 0.7],
-          [0, 55, 3.8, 0.7],
-          [0, 59, 3.8, 0.7],
-          [4, 41, 3.8, 0.7],
-          [4, 48, 3.8, 0.7],
-          [4, 53, 3.8, 0.7],
-          [4, 57, 3.8, 0.7],
-          [8, 39, 3.8, 0.7],
-          [8, 46, 3.8, 0.7],
-          [8, 51, 3.8, 0.7],
-          [8, 55, 3.8, 0.7],
-          [12, 38, 3.8, 0.7],
-          [12, 45, 3.8, 0.7],
-          [12, 50, 3.8, 0.7],
-          [12, 54, 3.8, 0.7]
+          [0, 43, 3.9, 0.8],
+          [0, 50, 3.9, 0.8],
+          [0, 55, 3.9, 0.8],
+          [0, 59, 1.4, 0.8],
+          [1.5, 62, 2.4, 0.8],
+          [4, 41, 3.9, 0.8],
+          [4, 48, 3.9, 0.8],
+          [4, 53, 3.9, 0.8],
+          [4, 57, 1.4, 0.8],
+          [5.5, 60, 2.4, 0.8],
+          [8, 39, 3.9, 0.8],
+          [8, 46, 3.9, 0.8],
+          [8, 51, 3.9, 0.8],
+          [8, 55, 1.4, 0.8],
+          [9.5, 58, 2.4, 0.8],
+          [12, 38, 3.9, 0.8],
+          [12, 45, 3.9, 0.8],
+          [12, 50, 3.9, 0.8],
+          [12, 54, 1.9, 0.8],
+          [14, 57, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -2383,7 +2460,14 @@
           "try": "Lower to 0",
           "hear": "A sweeter, octave bell."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.301,
+          "feedback": 0.32,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "t5-escape-ny-bass",
@@ -2727,7 +2811,9 @@
           [4.75, 65, 0.22, 0.8],
           [5, 73, 0.22, 0.8],
           [5.5, 72, 0.22, 0.8],
-          [6, 68, 0.22, 0.8]
+          [6, 68, 0.22, 0.8],
+          [6.5, 65, 0.22, 0.8],
+          [7, 72, 0.22, 0.8]
         ]
       },
       "steps": [
@@ -2778,7 +2864,14 @@
           "try": "Turn GLIDE on",
           "hear": "Notes slide between jumps."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.349,
+          "feedback": 0.32,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "t5-i-feel-love-bass",
@@ -2862,7 +2955,13 @@
           "try": "Raise to 6",
           "hear": "A squelchier bubble."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.13
+        }
+      }
     },
     {
       "id": "t5-1999-stabs",
@@ -2949,7 +3048,13 @@
           "try": "Lower to +0.1",
           "hear": "Tighter, smoother horns."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.438,
+          "depth": 0.3
+        }
+      }
     },
     {
       "id": "t5-doves-lead",
@@ -3022,7 +3127,13 @@
           "try": "Raise to 7",
           "hear": "A whistling edge."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "t5-subdivisions-lead",
@@ -3099,7 +3210,14 @@
           "try": "Turn to −1",
           "hear": "A deeper, heavier lead."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.301,
+          "feedback": 0.32,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "t5-abacab-stab",
@@ -3355,7 +3473,13 @@
           "try": "Raise to 9",
           "hear": "Whistling blips."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.182,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "t5-model-lead",
@@ -3425,7 +3549,18 @@
           "try": "Turn to 0 (sine)",
           "hear": "A pure, whistling lead."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.329,
+          "feedback": 0.26,
+          "mix": 0.13
+        },
+        "reverb": {
+          "size": 0.159,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "t5-lucky-man-lead",
@@ -3499,7 +3634,14 @@
           "try": "Raise to +1",
           "hear": "Vibrato on the held notes."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.895,
+          "feedback": 0.36,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "t5-zawinul-lead",
@@ -3521,7 +3663,7 @@
           [3, 72, 0.45, 0.8],
           [3.5, 71, 0.45, 0.8],
           [4, 69, 0.9, 0.8],
-          [5, 67, 1.8, 0.8]
+          [5, 67, 2.8, 0.8]
         ]
       },
       "steps": [
@@ -3574,7 +3716,14 @@
           "try": "Turn to 5 (sawtooth)",
           "hear": "A brassier lead."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.263,
+          "feedback": 0.26,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "t5-mays-lead",
@@ -3801,7 +3950,14 @@
           "try": "Raise to 7",
           "hear": "A fast, birdlike trill."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.737,
+          "feedback": 0.36,
+          "mix": 0.19
+        }
+      }
     },
     {
       "id": "t5-acid-squelch",
@@ -3876,7 +4032,18 @@
           "try": "Raise to 6",
           "hear": "A distorted, nasty acid line."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.24,
+          "tone": 0.669
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.36,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "t5-strings-of-life-stab",
@@ -4040,7 +4207,13 @@
           "try": "Raise to 7",
           "hear": "A brighter, reedier organ."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.12
+        }
+      }
     },
     {
       "id": "t5-can-you-feel-pad",
@@ -4292,14 +4465,14 @@
         "bpm": 128,
         "loop": true,
         "steps": [
-          [0, 52, 7.6, 0.7],
-          [0, 56, 7.6, 0.7],
-          [0, 59, 7.6, 0.7],
-          [0, 63, 7.6, 0.7],
-          [8, 49, 7.6, 0.7],
-          [8, 52, 7.6, 0.7],
-          [8, 56, 7.6, 0.7],
-          [8, 59, 7.6, 0.7]
+          [0, 52, 7.9, 0.8],
+          [0, 59, 7.9, 0.8],
+          [2, 56, 5.9, 0.8],
+          [4, 63, 3.9, 0.8],
+          [8, 49, 7.9, 0.8],
+          [8, 56, 7.9, 0.8],
+          [10, 52, 5.9, 0.8],
+          [12, 59, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -4625,7 +4798,17 @@
           "try": "Lower to 0",
           "hear": "A cleaner lead."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.26,
+          "tone": 0.628
+        },
+        "reverb": {
+          "size": 0.114,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "t5-derezzed-bass",
@@ -4633,7 +4816,7 @@
       "ref": "A hard sync bass that tears and zaps through every sixteenth, like Daft Punk’s “Derezzed”",
       "artist": "Daft Punk",
       "tags": ["bass", "seq", "film", "electro"],
-      "level": 2,
+      "level": 3,
       "blurb": "A hard, tearing, sync bass racing in sixteenths.",
       "how": "Sync makes Oscillator 1 tear; Envelope 1 sweeping Oscillator 1’s pitch on each note gives the digital “zap”. The arpeggiator runs the notes.",
       "phrase": {
@@ -5052,7 +5235,14 @@
           "try": "Turn to 2.5",
           "hear": "A brighter, reedier whine."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.474,
+          "feedback": 0.26,
+          "mix": 0.14
+        }
+      }
     },
     {
       "id": "t5-flash-light-bass",
@@ -5495,7 +5685,14 @@
           "try": "Raise to 8",
           "hear": "A fuzzier scream."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.398,
+          "feedback": 0.32,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "t5-com-truise-lead",
@@ -5573,7 +5770,18 @@
           "try": "Raise to 5.5",
           "hear": "A faster warble."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.36,
+          "mix": 0.2
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "t5-mother-share-pluck",
@@ -5667,7 +5875,14 @@
           "try": "Raise to 6",
           "hear": "A longer, brighter ring."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.498,
+          "feedback": 0.42,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "t5-eple-bell",
@@ -5833,7 +6048,18 @@
           "try": "Raise to 8",
           "hear": "A sharper, whistling pulse."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.336,
+          "feedback": 0.4,
+          "mix": 0.22
+        },
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "t5-kerala-keys",
@@ -5997,7 +6223,13 @@
           "try": "Raise to 8",
           "hear": "Further away."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.268,
+          "depth": 0.25
+        }
+      }
     },
     {
       "id": "t5-new-error-stab",
@@ -6399,7 +6631,13 @@
           "try": "Lower to 4",
           "hear": "A quicker swell."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.339,
+          "depth": 0.25
+        }
+      }
     },
     {
       "id": "t5-italo-bass",
@@ -6636,7 +6874,14 @@
           "try": "Turn to −1",
           "hear": "A heavier, lower scream."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.421,
+          "feedback": 0.32,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "t5-gunship-pad",
@@ -6739,22 +6984,24 @@
         "bpm": 80,
         "loop": true,
         "steps": [
-          [0, 50, 1.8, 0.65],
-          [0, 53, 1.8, 0.65],
-          [0, 57, 1.8, 0.65],
-          [0, 60, 1.8, 0.65],
-          [2, 48, 1.8, 0.65],
-          [2, 52, 1.8, 0.65],
-          [2, 55, 1.8, 0.65],
-          [2, 59, 1.8, 0.65],
-          [4, 45, 1.8, 0.65],
-          [4, 48, 1.8, 0.65],
-          [4, 52, 1.8, 0.65],
-          [4, 55, 1.8, 0.65],
-          [6, 47, 1.8, 0.65],
-          [6, 50, 1.8, 0.65],
-          [6, 53, 1.8, 0.65],
-          [6, 57, 1.8, 0.65]
+          [0, 50, 1.9, 0.8],
+          [0, 53, 1.9, 0.8],
+          [0, 57, 1.9, 0.8],
+          [0, 60, 1.4, 0.8],
+          [1.5, 64, 0.4, 0.8],
+          [2, 48, 1.9, 0.8],
+          [2, 52, 1.9, 0.8],
+          [2, 55, 1.9, 0.8],
+          [2, 59, 1.9, 0.8],
+          [4, 45, 1.9, 0.8],
+          [4, 48, 1.9, 0.8],
+          [4, 52, 1.9, 0.8],
+          [4, 55, 1.4, 0.8],
+          [5.5, 59, 0.4, 0.8],
+          [6, 47, 1.9, 0.8],
+          [6, 50, 1.9, 0.8],
+          [6, 53, 1.9, 0.8],
+          [6, 57, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -6981,7 +7228,7 @@
       "ref": "A deep gong shimmering with clashing overtones that beat as it rings, like a Javanese gamelan",
       "artist": "Gamelan",
       "tags": ["keys", "bells", "percussion", "world"],
-      "level": 2,
+      "level": 3,
       "blurb": "A deep, shimmering, inharmonic gong that rings a long time.",
       "how": "Gongs are inharmonic. FM 2→1 with Oscillator 2 a few semitones away from an octave gives clashing overtones, and VINTAGE makes them beat.",
       "phrase": {
@@ -7061,13 +7308,16 @@
           [0, 72, 0.4, 0.8],
           [0.5, 76, 0.4, 0.8],
           [1, 79, 0.4, 0.8],
-          [1.5, 76, 0.4, 0.8],
-          [1.75, 79, 0.4, 0.8],
+          [1.5, 76, 0.15, 0.8],
+          [1.75, 79, 0.65, 0.8],
           [2.5, 81, 0.4, 0.8],
           [3, 79, 0.4, 0.8],
-          [3.5, 76, 0.4, 0.8],
+          [3.5, 76, 0.9, 0.8],
           [4.5, 74, 0.4, 0.8],
-          [5, 72, 0.4, 0.8]
+          [5, 72, 0.9, 0.8],
+          [6, 76, 0.4, 0.8],
+          [6.5, 74, 0.4, 0.8],
+          [7, 67, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -7209,7 +7459,7 @@
       "ref": "Delicate FM bells that shimmer without moving pitch, as in Sakamoto’s “Merry Christmas Mr. Lawrence”",
       "artist": "Ryuichi Sakamoto",
       "tags": ["keys", "bells", "film"],
-      "level": 2,
+      "level": 3,
       "blurb": "Delicate, shimmering, slightly wavering bells for a haunting melody.",
       "how": "Sakamoto’s bells shimmer. FM gives the bell; a slow LFO on Oscillator 2’s pitch only moves the FM ratio a hair, so the overtones shimmer while the note stays put.",
       "phrase": {
@@ -7280,7 +7530,14 @@
           "try": "Choose Osc All Freq",
           "hear": "A plain vibrato on the whole bell."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.634,
+          "feedback": 0.3,
+          "mix": 0.15
+        }
+      }
     },
     {
       "id": "t5-computer-world-fm",
@@ -7424,7 +7681,13 @@
           "try": "Choose sample and hold",
           "hear": "A random, jumpy tone."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "t5-metal-sync-bass",
@@ -7587,7 +7850,7 @@
           [3, 77, 0.45, 0.8],
           [3.5, 74, 0.45, 0.8],
           [4, 72, 0.9, 0.8],
-          [5, 70, 1.8, 0.8]
+          [5, 70, 2.8, 0.8]
         ]
       },
       "steps": [
@@ -7658,7 +7921,7 @@
           [2, 77, 0.9, 0.8],
           [3, 76, 0.9, 0.8],
           [4, 74, 0.9, 0.8],
-          [5, 72, 0.9, 0.8]
+          [5, 72, 2.9, 0.8]
         ]
       },
       "steps": [
@@ -7785,7 +8048,14 @@
           "try": "Raise to 5",
           "hear": "A growling, overblown flute."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.323,
+          "feedback": 0.3,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "t5-pan-pipes",
@@ -7806,7 +8076,7 @@
           [2, 76, 1.35, 0.8],
           [3.5, 74, 0.45, 0.8],
           [4, 72, 0.9, 0.8],
-          [5, 69, 1.8, 0.8]
+          [5, 69, 2.8, 0.8]
         ]
       },
       "steps": [
@@ -7858,7 +8128,14 @@
           "try": "Raise to +0.6",
           "hear": "A vibrato."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.441,
+          "feedback": 0.32,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "t5-alpert-trumpet",
@@ -7879,7 +8156,7 @@
           [2, 75, 0.9, 0.8],
           [3, 72, 0.45, 0.8],
           [3.5, 70, 0.45, 0.8],
-          [4, 67, 1.8, 0.8]
+          [4, 67, 3.8, 0.8]
         ]
       },
       "steps": [
@@ -7934,7 +8211,14 @@
           "try": "Raise to +4",
           "hear": "A brassier, louder blast."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.263,
+          "feedback": 0.24,
+          "mix": 0.13
+        }
+      }
     },
     {
       "id": "t5-film-horns",
@@ -8018,7 +8302,13 @@
           "try": "Lower to 3",
           "hear": "Quicker, punchier horns."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.306,
+          "depth": 0.2
+        }
+      }
     },
     {
       "id": "t5-cello-line",
@@ -8121,7 +8411,7 @@
           [2, 83, 0.9, 0.8],
           [3, 81, 0.45, 0.8],
           [3.5, 79, 0.45, 0.8],
-          [4, 76, 1.8, 0.8]
+          [4, 76, 3.8, 0.8]
         ]
       },
       "steps": [
@@ -8571,7 +8861,7 @@
           [1.5, 76, 0.45, 0.8],
           [2, 79, 0.9, 0.8],
           [3, 83, 0.9, 0.8],
-          [4, 84, 1.8, 0.8]
+          [4, 84, 3.8, 0.8]
         ]
       },
       "steps": [
@@ -8856,7 +9146,13 @@
           "try": "Turn to 7.5 (square)",
           "hear": "A rounder clav."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.091,
+          "mix": 0.13
+        }
+      }
     },
     {
       "id": "t5-soul-rhodes",
@@ -9032,7 +9328,13 @@
           "try": "Turn EFFECT on, TYPE Rotating speaker",
           "hear": "A swirling Wurli."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.508,
+          "depth": 0.3
+        }
+      }
     },
     {
       "id": "t5-amelie-toy-piano",
@@ -9126,11 +9428,16 @@
           [0, 57, 0.9, 0.8],
           [0, 61, 0.9, 0.8],
           [0, 64, 0.9, 0.8],
-          [1, 73, 0.45, 0.8],
-          [1.5, 74, 0.45, 0.8],
+          [1, 73, 0.4, 0.8],
+          [1.5, 74, 0.4, 0.8],
           [2, 76, 0.9, 0.8],
           [3, 73, 0.9, 0.8],
-          [4, 69, 0.9, 0.8]
+          [4, 59, 0.9, 0.8],
+          [4, 62, 0.9, 0.8],
+          [4, 64, 0.9, 0.8],
+          [5, 71, 0.4, 0.8],
+          [5.5, 73, 0.4, 0.8],
+          [6, 74, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -9202,7 +9509,7 @@
           [2, 79, 0.9, 0.8],
           [3, 77, 0.45, 0.8],
           [3.5, 75, 0.45, 0.8],
-          [4, 72, 1.8, 0.8]
+          [4, 72, 3.8, 0.8]
         ]
       },
       "steps": [
@@ -9257,7 +9564,14 @@
           "try": "Raise to +3",
           "hear": "Breathier."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.462,
+          "feedback": 0.26,
+          "mix": 0.13
+        }
+      }
     },
     {
       "id": "t5-highland-pipes",
@@ -9423,14 +9737,15 @@
         "bpm": 80,
         "loop": true,
         "steps": [
-          [0, 69, 0.6, 0.8],
-          [0.5, 71, 0.6, 0.8],
-          [1, 72, 0.6, 0.8],
-          [2, 76, 0.6, 0.8],
-          [3, 77, 0.6, 0.8],
-          [3.5, 76, 0.6, 0.8],
-          [4, 72, 0.6, 0.8],
-          [5, 69, 0.6, 0.8]
+          [0, 69, 0.4, 0.8],
+          [0.5, 71, 0.4, 0.8],
+          [1, 72, 0.9, 0.8],
+          [2, 76, 0.9, 0.8],
+          [3, 77, 0.4, 0.8],
+          [3.5, 76, 0.4, 0.8],
+          [4, 72, 0.9, 0.8],
+          [5, 69, 0.9, 0.8],
+          [6, 65, 1.9, 0.8]
         ]
       },
       "steps": [
@@ -9890,7 +10205,13 @@
           "try": "Raise to 6",
           "hear": "A screaming organ."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.159,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "t5-green-onions-organ",
@@ -11729,7 +12050,13 @@
           "try": "Choose triangle",
           "hear": "A smooth, wah-like bubble."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.5,
+          "mix": 0.28
+        }
+      }
     },
     {
       "id": "t5-doctor-who-lead",
@@ -11942,10 +12269,14 @@
           [1.5, 84, 0.4, 0.8],
           [2, 83, 0.4, 0.8],
           [2.5, 79, 0.4, 0.8],
-          [3, 76, 0.4, 0.8],
+          [3, 76, 0.9, 0.8],
           [4, 74, 0.4, 0.8],
           [4.5, 77, 0.4, 0.8],
-          [5, 81, 0.4, 0.8]
+          [5, 81, 0.4, 0.8],
+          [5.5, 86, 0.4, 0.8],
+          [6, 84, 0.4, 0.8],
+          [6.5, 81, 0.4, 0.8],
+          [7, 83, 0.9, 0.8]
         ]
       },
       "steps": [
@@ -12131,7 +12462,13 @@
           "try": "Turn to 2.5",
           "hear": "Overtones beating too."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.169,
+          "depth": 0.3
+        }
+      }
     },
     {
       "id": "t5-dark-ambient",
@@ -12273,7 +12610,13 @@
           "try": "Turn EFFECT on, TYPE Tape delay 1",
           "hear": "A tape loop echo."
         }
-      ]
+      ],
+      "fx": {
+        "chorus": {
+          "rate": 0.224,
+          "depth": 0.3
+        }
+      }
     },
     {
       "id": "t5-radigue-drone",
@@ -12350,7 +12693,7 @@
       "ref": "A struck metal bowl ringing on and on with beating overtones, like a Tibetan singing bowl",
       "artist": "Singing bowls",
       "tags": ["drone", "world", "ambient"],
-      "level": 2,
+      "level": 3,
       "blurb": "A struck metal bowl ringing for a long time, its overtones beating.",
       "how": "A singing bowl rings inharmonically and beats. FM between sines at an odd ratio, a long decay and VINTAGE making the overtones beat.",
       "phrase": {
@@ -12565,7 +12908,13 @@
           "try": "Raise to 8.5",
           "hear": "A wetter, whistling sequence."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.545,
+          "mix": 0.27
+        }
+      }
     },
     {
       "id": "t5-handel-trill",
@@ -12720,7 +13069,13 @@
           "try": "Raise to 7",
           "hear": "A higher, glassier ping."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "t5-shaft-wah",
@@ -12796,7 +13151,18 @@
           "try": "Raise to 8",
           "hear": "A quackier wah."
         }
-      ]
+      ],
+      "fx": {
+        "drive": {
+          "amount": 0.22,
+          "tone": 0.598
+        },
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.26,
+          "mix": 0.13
+        }
+      }
     },
     {
       "id": "t5-shine-on-strings",
@@ -13134,7 +13500,7 @@
           [2, 77, 0.9, 0.8],
           [3, 76, 0.9, 0.8],
           [4, 74, 0.9, 0.8],
-          [5, 72, 0.9, 0.8]
+          [5, 72, 2.9, 0.8]
         ]
       },
       "steps": [
@@ -13184,7 +13550,13 @@
           "try": "Turn EFFECT off",
           "hear": "The full sound back."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.136,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "t5-streets-delay",
@@ -13353,7 +13725,13 @@
           "try": "Turn to 9",
           "hear": "A thinner, buzzier pop."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.159,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "t5-plantasia-lead",
@@ -13523,12 +13901,12 @@
         "bpm": 144,
         "loop": true,
         "steps": [
-          [0, 57, 3.9, 0.7],
-          [0, 60, 3.9, 0.7],
-          [0, 64, 3.9, 0.7],
-          [0, 57, 3.9, 0.7],
-          [0, 60, 3.9, 0.7],
-          [0, 65, 3.9, 0.7]
+          [0, 57, 3.9, 0.8],
+          [0, 60, 3.9, 0.8],
+          [0, 64, 3.9, 0.8],
+          [4, 57, 3.9, 0.8],
+          [4, 60, 3.9, 0.8],
+          [4, 65, 3.9, 0.8]
         ]
       },
       "steps": [
@@ -13663,7 +14041,14 @@
           "try": "Turn EFFECT on, TYPE Stereo delay",
           "hear": "Echoing pulses."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.32,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "t5-tubular-bells",
@@ -13816,7 +14201,13 @@
           "try": "Turn to Up+Down",
           "hear": "A rocking gallop."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.455,
+          "mix": 0.24
+        }
+      }
     },
     {
       "id": "t5-suspiria-bell",
@@ -13968,7 +14359,14 @@
           "try": "Turn to 5 (sawtooth)",
           "hear": "A buzzier riff."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.342,
+          "feedback": 0.32,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "t5-sandstorm-lead",
@@ -14139,7 +14537,14 @@
           "try": "Turn to +1",
           "hear": "A brighter, organ-like stab."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.323,
+          "feedback": 0.3,
+          "mix": 0.16
+        }
+      }
     },
     {
       "id": "t5-lamour-lead",
@@ -14301,7 +14706,14 @@
           "try": "Lower to 4",
           "hear": "Tighter stabs."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.286,
+          "feedback": 0.4,
+          "mix": 0.2
+        }
+      }
     },
     {
       "id": "t5-halcyon-pad",
@@ -14510,7 +14922,14 @@
           "try": "Raise to 1.6",
           "hear": "A wilder wail."
         }
-      ]
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.505,
+          "feedback": 0.36,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "t5-bad-guy-bass",
@@ -15246,7 +15665,13 @@
           "try": "Raise to 6",
           "hear": "A more vocal pulse."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.17
+        }
+      }
     },
     {
       "id": "t5-ghost-rider-organ",
@@ -15397,7 +15822,13 @@
           "try": "Turn to 2 octaves",
           "hear": "A wider pattern."
         }
-      ]
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.205,
+          "mix": 0.18
+        }
+      }
     },
     {
       "id": "t5-cocteau-shimmer",
@@ -15477,6 +15908,1488 @@
           "id": "rev.predelay",
           "try": "Raise to 5",
           "hear": "More room before the reverb."
+        }
+      ]
+    },
+    {
+      "id": "t5-click-organ",
+      "name": "Key-Click Organ",
+      "ref": "A drawbar organ with the click its contacts make on every key, through a rotating speaker",
+      "artist": "Gospel organ",
+      "tags": ["keys", "organ", "gospel"],
+      "level": 3,
+      "blurb": "A drawbar organ with a proper key click, and a speaker to spin.",
+      "how": "An old organ’s keys close electrical contacts, and the click became part of its sound. Here the third ENV ROUTING opens the amplifier like a switch, which leaves Envelope 1 with nothing to do. Sent to Oscillator 2 alone, it throws one drawbar’s pitch up and back in a few milliseconds: a click.",
+      "phrase": {
+        "bpm": 116,
+        "loop": true,
+        "steps": [
+          [0, 53, 0.4, 0.8],
+          [0, 57, 0.4, 0.8],
+          [0, 60, 0.4, 0.8],
+          [0, 63, 0.4, 0.8],
+          [0.75, 53, 0.3, 0.8],
+          [0.75, 57, 0.3, 0.8],
+          [0.75, 60, 0.3, 0.8],
+          [0.75, 63, 0.3, 0.8],
+          [1.5, 55, 0.4, 0.8],
+          [1.5, 58, 0.4, 0.8],
+          [1.5, 62, 0.4, 0.8],
+          [1.5, 65, 0.4, 0.8],
+          [2, 57, 0.8, 0.8],
+          [2, 60, 0.8, 0.8],
+          [2, 63, 0.8, 0.8],
+          [2, 65, 0.8, 0.8],
+          [3, 53, 0.3, 0.8],
+          [3, 57, 0.3, 0.8],
+          [3, 60, 0.3, 0.8],
+          [3, 63, 0.3, 0.8],
+          [3.5, 51, 0.4, 0.8],
+          [3.5, 55, 0.4, 0.8],
+          [3.5, 58, 0.4, 0.8],
+          [3.5, 62, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Three drawbars",
+          "module": "osc",
+          "why": "Sine waves for the pipes: Oscillator 1, the sub an octave below it, and Oscillator 2 an octave above.\n- BPM 116 · 116 BPM\n- OSC 1 SHAPE 0 · sine\n- Mixer OSC 1 3 · 30 %\n- Mixer OSC 1 SUB 2 · 20 %\n- OSC 2 SHAPE 0 · sine\n- OSC 2 OCTAVE +1 oct\n- Mixer OSC 2 2.4 · 24 %\n- CUTOFF 8 · 4.6 kHz\n- Listen for: a smooth, plain organ.",
+          "set": {
+            "clock.bpm": 116,
+            "osc1.shape": 0,
+            "mix.osc1": 3,
+            "mix.sub": 2,
+            "osc2.shape": 0,
+            "osc2.octave": "+1",
+            "mix.osc2": 2.4,
+            "vcf.cutoff": 8
+          }
+        },
+        {
+          "title": "Keys like switches",
+          "module": "env",
+          "why": "The third ENV ROUTING: the note is fully on while the key is down and off when it is let go. ENV 2 is kept off the filter too.\n- ENV ROUTING Env 1 Aux / Env 2 Filter+Gate\n- ENV 2 AMOUNT 0\n- Listen for: no fade at either end.",
+          "set": {
+            "env.routing": "aux-filtergate",
+            "env2.amount": 0
+          }
+        },
+        {
+          "title": "The click",
+          "module": "env",
+          "why": "Envelope 1 is free, so it goes to Oscillator 2’s pitch alone, over almost before it starts.\n- ENV 1 DEST Osc 2 Freq\n- ENV 1 AMOUNT +3.5\n- ENV 1 DECAY 2 · 15 ms\n- ENV 1 SUSTAIN 0 · 0 %\n- ENV 1 RELEASE 0 · 1 ms\n- Listen for: a tick on the front of every key. Turn AMOUNT to 0 to hear the organ without it.",
+          "set": {
+            "env1.dest": "osc2",
+            "env1.amount": 3.5,
+            "env1.decay": 2,
+            "env1.sustain": 0,
+            "env1.release": 0
+          }
+        },
+        {
+          "title": "Spin it",
+          "module": "fx",
+          "why": "The rotating speaker takes the one effect slot, with a little overdrive before it.\n- OVERDRIVE 2 · 20 %\n- EFFECT ON lit\n- Effect TYPE Rotating speaker\n- Effect TIME 5 · 50 %\n- Effect DEPTH/MIX 8 · 80 %\n- Effect FBACK/MISC 4 · 40 %\n- Listen for: the whole organ turning in the room.",
+          "set": {
+            "drive.amount": 2,
+            "fx.on": true,
+            "fx.type": "rotary",
+            "fx.time": 5,
+            "fx.mix": 8,
+            "fx.misc": 4
+          }
+        }
+      ],
+      "context": {
+        "env.routing": "In this sound: keys as switches, with Envelope 1 left over.",
+        "env1.amount": "In this sound: how hard the click is."
+      },
+      "tweaks": [
+        {
+          "id": "fx.time",
+          "try": "Turn slowly from 2 to 8",
+          "hear": "The speaker winds up from slow to fast, as an organist’s foot would make it."
+        },
+        {
+          "id": "env1.decay",
+          "try": "Raise to 4",
+          "hear": "The click becomes a chirp."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.19
+        }
+      }
+    },
+    {
+      "id": "t5-chiff-pipes",
+      "name": "Chiffing Chapel Pipes",
+      "ref": "A small pipe organ whose pipes take a moment to find their note",
+      "artist": "Baroque organ",
+      "tags": ["keys", "organ", "baroque"],
+      "level": 3,
+      "blurb": "A little chapel organ, each pipe breathing in before it speaks.",
+      "how": "Air has to settle before a pipe sings, and until it does the note is a little flat and unsteady: organ builders call it chiff. Envelope 1, freed by ENV ROUTING, starts both oscillators flat and lets them rise into tune while the gate holds the note at one level.",
+      "phrase": {
+        "bpm": 76,
+        "loop": true,
+        "steps": [
+          [0, 43, 1.9, 0.8],
+          [0, 50, 1.9, 0.8],
+          [0, 59, 1.9, 0.8],
+          [0, 67, 0.9, 0.8],
+          [1, 69, 0.4, 0.8],
+          [1.5, 71, 0.4, 0.8],
+          [2, 48, 1.9, 0.8],
+          [2, 55, 1.9, 0.8],
+          [2, 64, 0.9, 0.8],
+          [3, 67, 0.9, 0.8],
+          [4, 45, 1.9, 0.8],
+          [4, 52, 1.9, 0.8],
+          [4, 60, 1.9, 0.8],
+          [4, 69, 0.4, 0.8],
+          [4.5, 67, 0.4, 0.8],
+          [5, 64, 0.9, 0.8],
+          [6, 50, 1.9, 0.8],
+          [6, 57, 1.9, 0.8],
+          [6, 66, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two ranks of pipes",
+          "module": "osc",
+          "why": "A round wave just past a sine for the wide pipes, and a hollow square an octave up for the narrow ones.\n- BPM 76 · 76 BPM\n- OSC 1 SHAPE 1.5 · sine → saw\n- Mixer OSC 1 4.5 · 45 %\n- OSC 2 OCTAVE +1 oct\n- OSC 2 SHAPE 7.5 · square\n- Mixer OSC 2 1.6 · 16 %\n- CUTOFF 6.5 · 1.7 kHz\n- Listen for: a sweet, slightly reedy pair.",
+          "set": {
+            "clock.bpm": 76,
+            "osc1.shape": 1.5,
+            "mix.osc1": 4.5,
+            "osc2.octave": "+1",
+            "osc2.shape": 7.5,
+            "mix.osc2": 1.6,
+            "vcf.cutoff": 6.5
+          }
+        },
+        {
+          "title": "Wind on, wind off",
+          "module": "env",
+          "why": "The gated ENV ROUTING again: a pipe has no fade of its own.\n- ENV ROUTING Env 1 Aux / Env 2 Filter+Gate\n- ENV 2 AMOUNT 0\n- Listen for: notes that begin and end at once.",
+          "set": {
+            "env.routing": "aux-filtergate",
+            "env2.amount": 0
+          }
+        },
+        {
+          "title": "The chiff",
+          "module": "env",
+          "why": "Envelope 1 goes to both pitches, turned the other way up, so each note starts flat.\n- ENV 1 DEST Osc All Freq\n- ENV 1 AMOUNT −1.2\n- ENV 1 DECAY 3.8 · 99 ms\n- ENV 1 SUSTAIN 0 · 0 %\n- ENV 1 RELEASE 2 · 15 ms\n- Listen for: a small gulp of air at the start of every note.",
+          "set": {
+            "env1.dest": "osc-all",
+            "env1.amount": -1.2,
+            "env1.decay": 3.8,
+            "env1.sustain": 0,
+            "env1.release": 2
+          }
+        },
+        {
+          "title": "Stone walls",
+          "module": "fx",
+          "why": "The reverb supplies the fade that the pipes do not.\n- REVERB ON lit\n- Reverb MIX 5 · 50 %\n- Reverb DECAY 7.5 · 75 %\n- Reverb PREDELAY 2 · 40 ms\n- Listen for: the chapel answering when you let go.",
+          "set": {
+            "rev.on": true,
+            "rev.mix": 5,
+            "rev.decay": 7.5,
+            "rev.predelay": 2
+          }
+        }
+      ],
+      "context": {
+        "env1.amount": "In this sound: how flat each pipe starts.",
+        "rev.decay": "In this sound: the size of the chapel."
+      },
+      "tweaks": [
+        {
+          "id": "env1.amount",
+          "try": "Set to 0, then −3",
+          "hear": "At 0 it is a neat electric organ. At −3 every pipe swoops up to its note."
+        },
+        {
+          "id": "osc1.shape",
+          "try": "Raise to 5",
+          "hear": "The flutes turn into reeds."
+        }
+      ]
+    },
+    {
+      "id": "t5-talking-organ",
+      "name": "Talking Organ",
+      "ref": "Organ chords that say “yow” on every press, with the volume standing still",
+      "artist": "Psychedelic soul",
+      "tags": ["keys", "organ", "soul", "60s"],
+      "level": 3,
+      "blurb": "A square organ with a mouth: it says “yow” and never gets louder or quieter.",
+      "how": "A filter sweep changes how bright a note is. Envelope 1 on Resonance changes something else: the cutoff stays where it is and its peak grows and shrinks, like a mouth closing round a vowel. The gated amplifier keeps the level still, so the vowel is all you hear moving.",
+      "phrase": {
+        "bpm": 104,
+        "loop": true,
+        "steps": [
+          [0, 52, 0.4, 0.8],
+          [0, 55, 0.4, 0.8],
+          [0, 59, 0.4, 0.8],
+          [1, 52, 0.6, 0.8],
+          [1, 55, 0.6, 0.8],
+          [1, 59, 0.6, 0.8],
+          [1.75, 50, 0.6, 0.8],
+          [1.75, 55, 0.6, 0.8],
+          [1.75, 57, 0.6, 0.8],
+          [2.5, 52, 0.8, 0.8],
+          [2.5, 55, 0.8, 0.8],
+          [2.5, 59, 0.8, 0.8],
+          [3, 62, 0.4, 0.8],
+          [3.5, 64, 0.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A square organ",
+          "module": "osc",
+          "why": "Square waves have only every other harmonic, so a resonant peak stands out from them.\n- BPM 104 · 104 BPM\n- OSC 1 SHAPE 7.5 · square\n- Mixer OSC 1 5 · 50 %\n- Mixer OSC 1 SUB 2 · 20 %\n- CUTOFF 5 · 600 Hz\n- RESONANCE 2 · 20 %\n- Listen for: a hollow, muffled organ.",
+          "set": {
+            "clock.bpm": 104,
+            "osc1.shape": 7.5,
+            "mix.osc1": 5,
+            "mix.sub": 2,
+            "vcf.cutoff": 5,
+            "vcf.resonance": 2
+          }
+        },
+        {
+          "title": "All on, all off",
+          "module": "env",
+          "why": "The gated ENV ROUTING holds the level flat.\n- ENV ROUTING Env 1 Aux / Env 2 Filter+Gate\n- ENV 2 AMOUNT 0\n- Listen for: steady blocks of sound.",
+          "set": {
+            "env.routing": "aux-filtergate",
+            "env2.amount": 0
+          }
+        },
+        {
+          "title": "Give it a mouth",
+          "module": "env",
+          "why": "Envelope 1 to Resonance: up quickly, then down more slowly.\n- ENV 1 DEST Resonance\n- ENV 1 AMOUNT +3.4\n- ENV 1 ATTACK 2 · 15 ms\n- ENV 1 DECAY 5 · 300 ms\n- ENV 1 SUSTAIN 0 · 0 %\n- Listen for: a “yow” on every chord, while the volume stays put.",
+          "set": {
+            "env1.dest": "res",
+            "env1.amount": 3.4,
+            "env1.attack": 2,
+            "env1.decay": 5,
+            "env1.sustain": 0
+          }
+        },
+        {
+          "title": "Down the hall",
+          "module": "fx",
+          "why": "A slow phaser smears the vowel a little.\n- EFFECT ON lit\n- Effect TYPE Phaser\n- Effect TIME 2.5 · 25 %\n- Effect DEPTH/MIX 4 · 40 %\n- Effect FBACK/MISC 4 · 40 %\n- Listen for: the vowel never quite the same twice.",
+          "set": {
+            "fx.on": true,
+            "fx.type": "phaser",
+            "fx.time": 2.5,
+            "fx.mix": 4,
+            "fx.misc": 4
+          }
+        }
+      ],
+      "context": {
+        "env1.dest": "In this sound: Resonance, so the filter peaks and does not sweep.",
+        "vcf.cutoff": "In this sound: which vowel it says."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Set to 3.5, then 6.5",
+          "hear": "From “ooh” to “eee”: the peak sits on other harmonics."
+        },
+        {
+          "id": "env1.decay",
+          "try": "Raise to 6.5",
+          "hear": "The word is drawn out."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.403,
+          "feedback": 0.26,
+          "mix": 0.13
+        },
+        "reverb": {
+          "size": 0.227,
+          "mix": 0.18
+        }
+      }
+    },
+    {
+      "id": "t5-five-dice",
+      "name": "Five Dice",
+      "ref": "One held chord in which every note jumps to a new brightness at random, each in its own time",
+      "artist": "Electronica",
+      "tags": ["pad", "random", "electronica"],
+      "level": 3,
+      "blurb": "A held chord whose notes blink at random, all five independently.",
+      "how": "Sample and hold picks a new random level each cycle. LFO 2 runs separately in every voice of the Take 5, so five notes throw five dice, and never at the same moment. On the hardware LFO 1 is one wave for all of them, and would blink the whole chord together. Here it runs in each voice too.",
+      "phrase": {
+        "bpm": 96,
+        "loop": true,
+        "steps": [
+          [0, 50, 7.9, 0.8],
+          [0, 57, 7.9, 0.8],
+          [0, 60, 7.9, 0.8],
+          [0, 64, 7.9, 0.8],
+          [0, 65, 7.9, 0.8],
+          [8, 46, 3.9, 0.8],
+          [8, 53, 3.9, 0.8],
+          [8, 57, 3.9, 0.8],
+          [8, 60, 3.9, 0.8],
+          [8, 62, 3.9, 0.8],
+          [12, 45, 3.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 55, 3.9, 0.8],
+          [12, 60, 3.9, 0.8],
+          [12, 62, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A bright chord",
+          "module": "osc",
+          "why": "Two sawtooths, turned down to leave room for five notes.\n- BPM 96 · 96 BPM\n- Mixer OSC 1 4 · 40 %\n- Mixer OSC 2 3.5 · 35 %\n- OSC 2 PITCH 0.1 · +0.1 st\n- Listen for: a plain, buzzy chord.",
+          "set": {
+            "clock.bpm": 96,
+            "mix.osc1": 4,
+            "mix.osc2": 3.5,
+            "osc2.pitch": 0.1
+          }
+        },
+        {
+          "title": "Shut the lid",
+          "module": "filter",
+          "why": "A low cutoff with some resonance, so there is a lot to open.\n- CUTOFF 4.2 · 348 Hz\n- RESONANCE 4.5 · 45 %\n- Listen for: the chord going dark.",
+          "set": {
+            "vcf.cutoff": 4.2,
+            "vcf.resonance": 4.5
+          }
+        },
+        {
+          "title": "Throw the dice",
+          "module": "lfo",
+          "why": "The LFO button lit for LFO 2, set to sample and hold, sent to the cutoff.\n- LFO 2 SHAPE Sample and hold\n- LFO 2 DEST Cutoff\n- LFO 2 FREQUENCY 6.2 · 3.62 Hz\n- LFO 2 AMOUNT +2.8\n- Listen for: one key: a random blink. Then five keys: five blinks, none together.",
+          "set": {
+            "lfo2.shape": "sh",
+            "lfo2.dest": "cutoff",
+            "lfo2.freq": 6.2,
+            "lfo2.amt": 2.8
+          }
+        },
+        {
+          "title": "Soften the edges",
+          "module": "amp",
+          "why": "A gentle start and end, and a stereo delay to scatter the blinks further.\n- ENV 2 ATTACK 4 · 120 ms\n- ENV 2 RELEASE 6 · 700 ms\n- EFFECT ON lit\n- Effect TYPE Stereo delay\n- Effect TIME 5 · 50 %\n- Effect DEPTH/MIX 3 · 30 %\n- Effect FBACK/MISC 4 · 40 %\n- REVERB ON lit\n- Reverb MIX 4 · 40 %\n- Reverb DECAY 6 · 60 %\n- Listen for: city windows at night.",
+          "set": {
+            "env2.attack": 4,
+            "env2.release": 6,
+            "fx.on": true,
+            "fx.type": "delay",
+            "fx.time": 5,
+            "fx.mix": 3,
+            "fx.misc": 4,
+            "rev.on": true,
+            "rev.mix": 4,
+            "rev.decay": 6
+          }
+        }
+      ],
+      "context": {
+        "lfo2.shape": "In this sound: sample and hold, a new random level each time.",
+        "lfo2.freq": "In this sound: how often each note throws."
+      },
+      "tweaks": [
+        {
+          "id": "lfo2.freq",
+          "try": "Set to 4.5, then 8",
+          "hear": "Slowly, you can follow single notes. Fast, the chord bubbles."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Raise to 7",
+          "hear": "Each blink turns into a small, wet note of its own."
+        }
+      ]
+    },
+    {
+      "id": "t5-crickets",
+      "name": "Field of Crickets",
+      "ref": "High chords in which every note trills by itself, like insects that never agree",
+      "artist": "Ambient",
+      "tags": ["pad", "trill", "ambient"],
+      "level": 3,
+      "blurb": "Soft, high chords where every note trills, and no two together.",
+      "how": "A square LFO on pitch makes a trill: up, down, up, down. LFO 2 has a copy in each voice, so a three-note chord is three trills, out of step from the start. The ear stops hearing chords and hears a field.",
+      "phrase": {
+        "bpm": 70,
+        "loop": true,
+        "steps": [
+          [0, 64, 3.9, 0.8],
+          [0, 71, 3.9, 0.8],
+          [1, 79, 2.9, 0.8],
+          [2.5, 74, 1.4, 0.8],
+          [4, 62, 3.9, 0.8],
+          [4, 69, 3.9, 0.8],
+          [5, 78, 2.9, 0.8],
+          [6.5, 71, 1.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A small, round tone",
+          "module": "osc",
+          "why": "SHAPE a little past sine, and nothing else in the mixer.\n- BPM 70 · 70 BPM\n- OSC 1 SHAPE 1.5 · sine → saw\n- Mixer OSC 1 6 · 60 %\n- CUTOFF 6.5 · 1.7 kHz\n- Listen for: a soft whistle.",
+          "set": {
+            "clock.bpm": 70,
+            "osc1.shape": 1.5,
+            "mix.osc1": 6,
+            "vcf.cutoff": 6.5
+          }
+        },
+        {
+          "title": "Trill",
+          "module": "lfo",
+          "why": "LFO 2, the one that is not shared, as a square wave on both oscillators’ pitch.\n- LFO 2 SHAPE Square\n- LFO 2 DEST Osc All Freq\n- LFO 2 FREQUENCY 6.9 · 5.87 Hz\n- LFO 2 AMOUNT +1.8\n- Listen for: one key trills. Three keys trill against each other.",
+          "set": {
+            "lfo2.shape": "sq",
+            "lfo2.dest": "osc-all",
+            "lfo2.freq": 6.9,
+            "lfo2.amt": 1.8
+          }
+        },
+        {
+          "title": "Dusk",
+          "module": "amp",
+          "why": "Slow to come and slow to go, so notes creep in among the others.\n- ENV 2 ATTACK 5.5 · 460 ms\n- ENV 2 RELEASE 6.5 · 1.1 s\n- Listen for: you notice each note only after it has begun.",
+          "set": {
+            "env2.attack": 5.5,
+            "env2.release": 6.5
+          }
+        },
+        {
+          "title": "Open air",
+          "module": "fx",
+          "why": "A long, dark reverb puts them at a distance.\n- REVERB ON lit\n- Reverb MIX 5 · 50 %\n- Reverb DECAY 7.5 · 75 %\n- Reverb DAMPING 5 · 50 %\n- EFFECT ON lit\n- Effect TYPE Tape delay 2\n- Effect TIME 6 · 60 %\n- Effect DEPTH/MIX 3 · 30 %\n- Effect FBACK/MISC 4 · 40 %\n- Listen for: near ones and far ones.",
+          "set": {
+            "rev.on": true,
+            "rev.mix": 5,
+            "rev.decay": 7.5,
+            "rev.damping": 5,
+            "fx.on": true,
+            "fx.type": "tape2",
+            "fx.time": 6,
+            "fx.mix": 3,
+            "fx.misc": 4
+          }
+        }
+      ],
+      "context": {
+        "lfo2.shape": "In this sound: a square wave, so the pitch jumps and does not slide.",
+        "lfo2.amt": "In this sound: how wide each trill is."
+      },
+      "tweaks": [
+        {
+          "id": "lfo2.amt",
+          "try": "Set to 1, then 3",
+          "hear": "From a shimmer to a flock of startled birds."
+        },
+        {
+          "id": "lfo2.freq",
+          "try": "Lower to 4.5",
+          "hear": "Slow enough to hear each note choose between two."
+        }
+      ]
+    },
+    {
+      "id": "t5-uneven-tides",
+      "name": "Uneven Tides",
+      "ref": "A chord whose notes each open suddenly and close slowly, over and over, never in line",
+      "artist": "Minimalism",
+      "tags": ["seq", "pulse", "minimalism"],
+      "level": 3,
+      "blurb": "Hold a chord and its notes pulse in a pattern nobody wrote.",
+      "how": "A sawtooth LFO on the cutoff makes a note open and close at a steady rate. LFO 2 has a copy in each voice, started at a different moment, so a chord plucks itself in a rhythm that depends on nothing you did. It is an arpeggio with no arpeggiator, and it is different each time.",
+      "phrase": {
+        "bpm": 100,
+        "loop": true,
+        "steps": [
+          [0, 48, 7.9, 0.8],
+          [0, 55, 7.9, 0.8],
+          [0, 62, 7.9, 0.8],
+          [0, 64, 7.9, 0.8],
+          [4, 67, 3.9, 0.8],
+          [8, 45, 7.9, 0.8],
+          [8, 52, 7.9, 0.8],
+          [8, 59, 7.9, 0.8],
+          [8, 60, 7.9, 0.8],
+          [12, 69, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Sawtooth and square",
+          "module": "osc",
+          "why": "A sawtooth for the edge and a square an octave up for the ring, turned down for five notes.\n- BPM 100 · 100 BPM\n- Mixer OSC 1 4.5 · 45 %\n- OSC 2 OCTAVE +1 oct\n- OSC 2 SHAPE 7.5 · square\n- Mixer OSC 2 2.5 · 25 %\n- Listen for: a bright, plain chord.",
+          "set": {
+            "clock.bpm": 100,
+            "mix.osc1": 4.5,
+            "osc2.octave": "+1",
+            "osc2.shape": 7.5,
+            "mix.osc2": 2.5
+          }
+        },
+        {
+          "title": "Nearly shut",
+          "module": "filter",
+          "why": "The cutoff is low enough that a note almost vanishes when the LFO lets go.\n- CUTOFF 3.6 · 232 Hz\n- RESONANCE 3.5 · 35 %\n- Listen for: a murmur.",
+          "set": {
+            "vcf.cutoff": 3.6,
+            "vcf.resonance": 3.5
+          }
+        },
+        {
+          "title": "Plucked by an LFO",
+          "module": "lfo",
+          "why": "A sawtooth wave jumps at one end and slides back from it. On the cutoff that is a pluck, again and again.\n- LFO 2 SHAPE Reverse sawtooth\n- LFO 2 DEST Cutoff\n- LFO 2 FREQUENCY 5 · 1.58 Hz\n- LFO 2 AMOUNT +3.4\n- Listen for: hold one key for a pulse, then five for a pattern.",
+          "set": {
+            "lfo2.shape": "rsaw",
+            "lfo2.dest": "cutoff",
+            "lfo2.freq": 5,
+            "lfo2.amt": 3.4
+          }
+        },
+        {
+          "title": "A little space",
+          "module": "fx",
+          "why": "A quiet tape delay fills the holes in the pattern.\n- ENV 2 ATTACK 2 · 15 ms\n- ENV 2 RELEASE 6 · 700 ms\n- EFFECT ON lit\n- Effect TYPE Tape delay 1\n- Effect TIME 5.5 · 55 %\n- Effect DEPTH/MIX 3 · 30 %\n- Effect FBACK/MISC 4 · 40 %\n- REVERB ON lit\n- Reverb MIX 3 · 30 %\n- Reverb DECAY 5.5 · 55 %\n- Listen for: echoes joining in as if they were more notes.",
+          "set": {
+            "env2.attack": 2,
+            "env2.release": 6,
+            "fx.on": true,
+            "fx.type": "tape1",
+            "fx.time": 5.5,
+            "fx.mix": 3,
+            "fx.misc": 4,
+            "rev.on": true,
+            "rev.mix": 3,
+            "rev.decay": 5.5
+          }
+        }
+      ],
+      "context": {
+        "lfo2.shape": "In this sound: a sawtooth, sharp on one side, which makes the pluck.",
+        "lfo2.freq": "In this sound: how fast every note pulses."
+      },
+      "tweaks": [
+        {
+          "id": "lfo2.freq",
+          "try": "Set to 3.5, then 6.5",
+          "hear": "From waves on a beach to a room of typewriters."
+        },
+        {
+          "id": "lfo2.shape",
+          "try": "Choose Sample and hold",
+          "hear": "The plucks go, and each note jumps about at random."
+        }
+      ]
+    },
+    {
+      "id": "t5-tearing-tide",
+      "name": "Tearing Tide",
+      "ref": "Slow chords whose notes each tear open and close again on their own, like five sync leads at a tenth of the speed",
+      "artist": "Ambient",
+      "tags": ["pad", "sync", "ambient"],
+      "level": 3,
+      "blurb": "A pad made from sync: each note tears slowly, and no two together.",
+      "how": "Sync is usually swept fast, by an envelope, for a lead. Here a slow LFO does it. It moves Oscillator 1 alone while Oscillator 2 holds the note, so the pitch stands still and the tone travels. LFO 2 runs separately in every voice, so a chord is torn in several places at once.",
+      "phrase": {
+        "bpm": 66,
+        "loop": true,
+        "steps": [
+          [0, 50, 7.9, 0.8],
+          [0, 57, 7.9, 0.8],
+          [2, 65, 2.9, 0.8],
+          [5, 67, 2.9, 0.8],
+          [8, 53, 3.9, 0.8],
+          [8, 60, 3.9, 0.8],
+          [9, 69, 2.9, 0.8],
+          [12, 52, 3.9, 0.8],
+          [12, 59, 3.9, 0.8],
+          [13, 67, 2.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Lock the oscillators",
+          "module": "osc",
+          "why": "SYNC on, with Oscillator 1 an octave up. Oscillator 2 sets the note without being heard.\n- BPM 66 · 66 BPM\n- SYNC 2→1 lit\n- OSC 1 OCTAVE +1 oct\n- Mixer OSC 1 4.5 · 45 %\n- Listen for: a bright, steady buzz.",
+          "set": {
+            "clock.bpm": 66,
+            "osc1.sync": true,
+            "osc1.octave": "+1",
+            "mix.osc1": 4.5
+          }
+        },
+        {
+          "title": "Sweep one of them",
+          "module": "lfo",
+          "why": "LFO 2 goes to Oscillator 1’s pitch only, slowly and a long way.\n- LFO 2 DEST Osc 1 Freq\n- LFO 2 FREQUENCY 2.4 · 0.26 Hz\n- LFO 2 AMOUNT +3.8\n- Listen for: the tone tearing while the pitch stays put. Hold three keys and each tears by itself.",
+          "set": {
+            "lfo2.dest": "osc1",
+            "lfo2.freq": 2.4,
+            "lfo2.amt": 3.8
+          }
+        },
+        {
+          "title": "Take the edge off",
+          "module": "filter",
+          "why": "The filter keeps the tear from being harsh.\n- CUTOFF 6.2 · 1.4 kHz\n- RESONANCE 1.5 · 15 %\n- Listen for: the same movement, further away.",
+          "set": {
+            "vcf.cutoff": 6.2,
+            "vcf.resonance": 1.5
+          }
+        },
+        {
+          "title": "In and out slowly",
+          "module": "amp",
+          "why": "A slow attack and release, and a chorus and a reverb to spread it.\n- ENV 2 ATTACK 5.5 · 460 ms\n- ENV 2 RELEASE 6.5 · 1.1 s\n- EFFECT ON lit\n- Effect TYPE Chorus\n- Effect TIME 3.5 · 35 %\n- Effect DEPTH/MIX 5 · 50 %\n- Effect FBACK/MISC 6 · 60 %\n- REVERB ON lit\n- Reverb MIX 4 · 40 %\n- Reverb DECAY 7 · 70 %\n- Listen for: a tide with torn edges.",
+          "set": {
+            "env2.attack": 5.5,
+            "env2.release": 6.5,
+            "fx.on": true,
+            "fx.type": "chorus",
+            "fx.time": 3.5,
+            "fx.mix": 5,
+            "fx.misc": 6,
+            "rev.on": true,
+            "rev.mix": 4,
+            "rev.decay": 7
+          }
+        }
+      ],
+      "context": {
+        "lfo2.dest": "In this sound: Oscillator 1 alone, the synced one.",
+        "lfo2.amt": "In this sound: how far each note tears."
+      },
+      "tweaks": [
+        {
+          "id": "lfo2.amt",
+          "try": "Lower to 2, then raise to 5",
+          "hear": "From a gentle phasing to a howl."
+        },
+        {
+          "id": "lfo2.freq",
+          "try": "Raise to 5",
+          "hear": "The tide turns into a flock of sync leads."
+        }
+      ]
+    },
+    {
+      "id": "t5-five-mouths",
+      "name": "Five Mouths",
+      "ref": "A chord sung by five mouths, each opening and closing in its own time",
+      "artist": "Vocal ambient",
+      "tags": ["pad", "vocal", "ambient"],
+      "level": 3,
+      "blurb": "A held chord that seems to murmur, each note in its own words, on one breath.",
+      "how": "A vowel is a peak in the sound that moves. LFO 2 moves the cutoff, which is where the peak sits, and it runs separately in every voice, so five notes never say the same thing. LFO 1 moves the resonance, which is how strong the peak is. On the hardware that is one wave for all of them, as one breath moves a choir; here each voice has its own.",
+      "phrase": {
+        "bpm": 72,
+        "loop": true,
+        "steps": [
+          [0, 48, 3.9, 0.8],
+          [0, 55, 3.9, 0.8],
+          [0, 64, 1.9, 0.8],
+          [2, 62, 1.9, 0.8],
+          [4, 45, 3.9, 0.8],
+          [4, 52, 3.9, 0.8],
+          [4, 60, 1.9, 0.8],
+          [6, 59, 1.9, 0.8],
+          [8, 41, 3.9, 0.8],
+          [8, 48, 3.9, 0.8],
+          [8, 57, 1.9, 0.8],
+          [10, 60, 1.9, 0.8],
+          [12, 43, 3.9, 0.8],
+          [12, 50, 3.9, 0.8],
+          [12, 59, 1.9, 0.8],
+          [14, 62, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Vocal cords",
+          "module": "osc",
+          "why": "A narrow pulse buzzes as a throat does, with a second one slightly apart.\n- BPM 72 · 72 BPM\n- OSC 1 SHAPE 8.6 · pulse 30 %\n- Mixer OSC 1 5 · 50 %\n- OSC 2 SHAPE 8 · square\n- OSC 2 PITCH 0.1 · +0.1 st\n- Mixer OSC 2 4 · 40 %\n- Listen for: a thin, reedy buzz.",
+          "set": {
+            "clock.bpm": 72,
+            "osc1.shape": 8.6,
+            "mix.osc1": 5,
+            "osc2.shape": 8,
+            "osc2.pitch": 0.1,
+            "mix.osc2": 4
+          }
+        },
+        {
+          "title": "Close the mouth",
+          "module": "filter",
+          "why": "A cutoff in the range of the voice, with a clear peak.\n- CUTOFF 5 · 600 Hz\n- RESONANCE 4.5 · 45 %\n- Listen for: an “oh” held for ever.",
+          "set": {
+            "vcf.cutoff": 5,
+            "vcf.resonance": 4.5
+          }
+        },
+        {
+          "title": "Move the vowel",
+          "module": "lfo",
+          "why": "LFO 2 to the cutoff, about once every two seconds.\n- LFO 2 DEST Cutoff\n- LFO 2 FREQUENCY 3.4 · 0.52 Hz\n- LFO 2 AMOUNT +1.3\n- Listen for: “oh” to “ah” and back, at another time in each note.",
+          "set": {
+            "lfo2.dest": "cutoff",
+            "lfo2.freq": 3.4,
+            "lfo2.amt": 1.3
+          }
+        },
+        {
+          "title": "One breath",
+          "module": "lfo",
+          "why": "LFO 1, a sawtooth, to the resonance: the peak snaps to one end and slides back.\n- LFO 1 SHAPE Sawtooth\n- LFO 1 DEST Resonance\n- LFO 1 FREQUENCY 5 · 1.58 Hz\n- LFO 1 AMOUNT +2\n- Listen for: a murmur, almost words.",
+          "set": {
+            "lfo1.shape": "saw",
+            "lfo1.dest": "res",
+            "lfo1.freq": 5,
+            "lfo1.amt": 2
+          }
+        },
+        {
+          "title": "A stone room",
+          "module": "fx",
+          "why": "Soft edges and a reverb turn the five into a choir.\n- ENV 2 ATTACK 4.5 · 190 ms\n- ENV 2 RELEASE 6 · 700 ms\n- REVERB ON lit\n- Reverb MIX 4 · 40 %\n- Reverb DECAY 6.5 · 65 %\n- Listen for: a crowd praying quietly in another room.",
+          "set": {
+            "env2.attack": 4.5,
+            "env2.release": 6,
+            "rev.on": true,
+            "rev.mix": 4,
+            "rev.decay": 6.5
+          }
+        }
+      ],
+      "context": {
+        "lfo1.dest": "In this sound: Resonance, so the vowel gets stronger and weaker.",
+        "vcf.cutoff": "In this sound: the middle of the vowel."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Set to 4, then 6",
+          "hear": "From men’s voices to children’s."
+        },
+        {
+          "id": "lfo1.freq",
+          "try": "Raise to 6.5",
+          "hear": "The murmur becomes a chatter."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.605,
+          "feedback": 0.36,
+          "mix": 0.16
+        }
+      }
+    },
+    {
+      "id": "t5-melting-glass",
+      "name": "Melting Glass",
+      "ref": "FM bells struck out of tune with themselves, which slide into tune as they ring",
+      "artist": "Electronica",
+      "tags": ["keys", "fm", "bell", "electronica"],
+      "level": 3,
+      "blurb": "Glass bells that are struck sour and ring sweet.",
+      "how": "With FM, the distance between the two oscillators decides whether you hear a bell or a clang. Most patches fix it. Here Envelope 1, freed from the filter, pushes Oscillator 2 sharp at the start of each note and lets it slide back, so every note passes through several metals on its way to glass. The note itself never moves.",
+      "phrase": {
+        "bpm": 88,
+        "loop": true,
+        "steps": [
+          [0, 52, 3.9, 0.8],
+          [0, 64, 0.9, 0.8],
+          [1, 71, 0.9, 0.8],
+          [2, 67, 0.4, 0.8],
+          [2.5, 74, 1.4, 0.8],
+          [4, 48, 3.9, 0.8],
+          [4, 60, 0.9, 0.8],
+          [5, 67, 0.9, 0.8],
+          [6, 64, 0.4, 0.8],
+          [6.5, 71, 1.4, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two sine waves, one shaking the other",
+          "module": "osc",
+          "why": "FM on, both SHAPE knobs at sine, and Oscillator 2 two octaves up. OSC 2 in the mixer is now the depth.\n- BPM 88 · 88 BPM\n- FM 2→1 lit\n- OSC 1 SHAPE 0 · sine\n- OSC 2 SHAPE 0 · sine\n- OSC 2 OCTAVE +2 oct\n- Mixer OSC 1 6 · 60 %\n- Mixer OSC 2 4 · 40 %\n- Listen for: a clear, glassy tone.",
+          "set": {
+            "clock.bpm": 88,
+            "osc.fm": true,
+            "osc1.shape": 0,
+            "osc2.shape": 0,
+            "osc2.octave": "+2",
+            "mix.osc1": 6,
+            "mix.osc2": 4
+          }
+        },
+        {
+          "title": "Struck and left to ring",
+          "module": "amp",
+          "why": "No sustain and a long decay. CUTOFF comes down a little, to round off the strike.\n- CUTOFF 7 · 2.3 kHz\n- ENV 2 DECAY 7 · 1.6 s\n- ENV 2 SUSTAIN 0 · 0 %\n- ENV 2 RELEASE 6.5 · 1.1 s\n- Listen for: a glass bell.",
+          "set": {
+            "vcf.cutoff": 7,
+            "env2.decay": 7,
+            "env2.sustain": 0,
+            "env2.release": 6.5
+          }
+        },
+        {
+          "title": "Melt it",
+          "module": "env",
+          "why": "ENV ROUTING lets Envelope 1 go, and it takes Oscillator 2 up and back.\n- ENV ROUTING Env 1 Aux / Env 2 Filter+Amp\n- ENV 1 DEST Osc 2 Freq\n- ENV 1 AMOUNT +3\n- ENV 1 DECAY 5.6 · 500 ms\n- ENV 1 SUSTAIN 0 · 0 %\n- ENV 1 RELEASE 5 · 300 ms\n- Listen for: a sour strike that turns sweet.",
+          "set": {
+            "env.routing": "aux-filteramp",
+            "env1.dest": "osc2",
+            "env1.amount": 3,
+            "env1.decay": 5.6,
+            "env1.sustain": 0,
+            "env1.release": 5
+          }
+        },
+        {
+          "title": "Light through it",
+          "module": "fx",
+          "why": "A reverb, and nothing more.\n- REVERB ON lit\n- Reverb MIX 4 · 40 %\n- Reverb DECAY 7 · 70 %\n- Listen for: the sweet part hanging on after the sour one has gone.",
+          "set": {
+            "rev.on": true,
+            "rev.mix": 4,
+            "rev.decay": 7
+          }
+        }
+      ],
+      "context": {
+        "env1.dest": "In this sound: Oscillator 2, which you never hear by itself.",
+        "env1.decay": "In this sound: how long the glass takes to set."
+      },
+      "tweaks": [
+        {
+          "id": "env1.decay",
+          "try": "Raise to 7",
+          "hear": "You can follow the melt from start to end."
+        },
+        {
+          "id": "mix.osc2",
+          "try": "Raise to 6",
+          "hear": "Harder glass, and a rougher slide."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.486,
+          "feedback": 0.36,
+          "mix": 0.18
+        }
+      }
+    },
+    {
+      "id": "t5-two-bells",
+      "name": "Two Bells in One",
+      "ref": "A ringing note that flicks between two metals while it holds its pitch",
+      "artist": "Experimental electronica",
+      "tags": ["keys", "fm", "bell", "experimental"],
+      "level": 3,
+      "blurb": "One bell that keeps changing its mind about what it is made of.",
+      "how": "A square LFO has two values and nothing between them. On a pitch it makes a trill. On the FM oscillator, whose pitch you cannot hear, it makes something stranger: two tones, one glass and one tin, taking turns inside every note.",
+      "phrase": {
+        "bpm": 100,
+        "loop": true,
+        "steps": [
+          [0, 57, 3.9, 0.8],
+          [0, 69, 1.4, 0.8],
+          [1.5, 76, 0.4, 0.8],
+          [2, 72, 0.9, 0.8],
+          [3, 71, 0.9, 0.8],
+          [4, 55, 3.9, 0.8],
+          [4, 67, 1.4, 0.8],
+          [5.5, 74, 0.4, 0.8],
+          [6, 71, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A plain FM bell",
+          "module": "osc",
+          "why": "Sine into sine, an octave apart.\n- BPM 100 · 100 BPM\n- FM 2→1 lit\n- OSC 1 SHAPE 0 · sine\n- OSC 2 SHAPE 0 · sine\n- OSC 2 OCTAVE +1 oct\n- Mixer OSC 1 6 · 60 %\n- Mixer OSC 2 4.5 · 45 %\n- Listen for: a warm, hollow bell tone.",
+          "set": {
+            "clock.bpm": 100,
+            "osc.fm": true,
+            "osc1.shape": 0,
+            "osc2.shape": 0,
+            "osc2.octave": "+1",
+            "mix.osc1": 6,
+            "mix.osc2": 4.5
+          }
+        },
+        {
+          "title": "Let it ring",
+          "module": "amp",
+          "why": "A long decay, to leave time for the change to be heard. CUTOFF comes down a little, to round off the strike.\n- CUTOFF 7 · 2.3 kHz\n- ENV 2 DECAY 7.2 · 1.9 s\n- ENV 2 SUSTAIN 1 · 10 %\n- ENV 2 RELEASE 6 · 700 ms\n- Listen for: one long, even ring.",
+          "set": {
+            "vcf.cutoff": 7,
+            "env2.decay": 7.2,
+            "env2.sustain": 1,
+            "env2.release": 6
+          }
+        },
+        {
+          "title": "Flick the metal",
+          "module": "lfo",
+          "why": "LFO 1, a square, to Oscillator 2.\n- LFO 1 SHAPE Square\n- LFO 1 DEST Osc 2 Freq\n- LFO 1 FREQUENCY 6.4 · 4.16 Hz\n- LFO 1 AMOUNT +3\n- Listen for: glass, tin, glass, tin, with the note standing still.",
+          "set": {
+            "lfo1.shape": "sq",
+            "lfo1.dest": "osc2",
+            "lfo1.freq": 6.4,
+            "lfo1.amt": 3
+          }
+        },
+        {
+          "title": "Echo the flicker",
+          "module": "fx",
+          "why": "A quiet delay lays one metal over the other.\n- EFFECT ON lit\n- Effect TYPE Stereo delay\n- Effect TIME 7.6 · 76 %\n- Effect DEPTH/MIX 2.5 · 25 %\n- Effect FBACK/MISC 4 · 40 %\n- REVERB ON lit\n- Reverb MIX 3 · 30 %\n- Reverb DECAY 6 · 60 %\n- Listen for: both bells at once, in the echoes.",
+          "set": {
+            "fx.on": true,
+            "fx.type": "delay",
+            "fx.time": 7.6,
+            "fx.mix": 2.5,
+            "fx.misc": 4,
+            "rev.on": true,
+            "rev.mix": 3,
+            "rev.decay": 6
+          }
+        }
+      ],
+      "context": {
+        "lfo1.dest": "In this sound: Oscillator 2, so the tone jumps and the note does not.",
+        "lfo1.amt": "In this sound: how different the two metals are."
+      },
+      "tweaks": [
+        {
+          "id": "lfo1.amt",
+          "try": "Set to 2, then 4",
+          "hear": "From two kinds of glass to glass and scrap."
+        },
+        {
+          "id": "lfo1.freq",
+          "try": "Raise to 8",
+          "hear": "Too fast to follow: a buzzing third metal."
+        }
+      ]
+    },
+    {
+      "id": "t5-scrapyard-dice",
+      "name": "Scrapyard Dice",
+      "ref": "A steady sixteenth-note line in which every hit is a different piece of metal",
+      "artist": "Industrial techno",
+      "tags": ["seq", "fm", "industrial", "techno"],
+      "level": 3,
+      "blurb": "The notes repeat. The metal never does.",
+      "how": "Sample and hold on the pitch of a tune would wreck it. On the FM oscillator it leaves the tune alone and throws dice for the tone: each time LFO 1 picks a new level, Oscillator 2 lands on another ratio, and the next hit is another pipe, plate or can.",
+      "phrase": {
+        "bpm": 128,
+        "loop": true,
+        "steps": [
+          [0, 45, 0.15, 0.8],
+          [0.25, 45, 0.15, 0.8],
+          [0.5, 57, 0.15, 0.8],
+          [0.75, 45, 0.15, 0.8],
+          [1, 52, 0.15, 0.8],
+          [1.25, 45, 0.15, 0.8],
+          [1.5, 55, 0.15, 0.8],
+          [1.75, 45, 0.15, 0.8],
+          [2, 45, 0.15, 0.8],
+          [2.25, 48, 0.15, 0.8],
+          [2.5, 57, 0.15, 0.8],
+          [2.75, 45, 0.15, 0.8],
+          [3, 52, 0.15, 0.8],
+          [3.25, 50, 0.15, 0.8],
+          [3.5, 55, 0.15, 0.8],
+          [3.75, 52, 0.15, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Metal",
+          "module": "osc",
+          "why": "FM with Oscillator 2 a little off the octave, which already clangs.\n- BPM 128 · 128 BPM\n- FM 2→1 lit\n- OSC 1 SHAPE 0 · sine\n- OSC 2 SHAPE 0 · sine\n- OSC 2 OCTAVE +1 oct\n- OSC 2 PITCH 3.4 · +3.4 st\n- Mixer OSC 1 6 · 60 %\n- Mixer OSC 2 6 · 60 %\n- Listen for: a rough, tinny tone.",
+          "set": {
+            "clock.bpm": 128,
+            "osc.fm": true,
+            "osc1.shape": 0,
+            "osc2.shape": 0,
+            "osc2.octave": "+1",
+            "osc2.pitch": 3.4,
+            "mix.osc1": 6,
+            "mix.osc2": 6
+          }
+        },
+        {
+          "title": "Hit it",
+          "module": "amp",
+          "why": "A short decay and no sustain. CUTOFF comes down a little, to round off the strike.\n- CUTOFF 7 · 2.3 kHz\n- ENV 2 DECAY 5 · 300 ms\n- ENV 2 SUSTAIN 0 · 0 %\n- ENV 2 RELEASE 4.5 · 190 ms\n- Listen for: the same can, sixteen times.",
+          "set": {
+            "vcf.cutoff": 7,
+            "env2.decay": 5,
+            "env2.sustain": 0,
+            "env2.release": 4.5
+          }
+        },
+        {
+          "title": "Throw the dice",
+          "module": "lfo",
+          "why": "LFO 1 on sample and hold, a little faster than the notes, to Oscillator 2.\n- LFO 1 SHAPE Sample and hold\n- LFO 1 DEST Osc 2 Freq\n- LFO 1 FREQUENCY 7.8 · 11 Hz\n- LFO 1 AMOUNT +4\n- Listen for: another piece of scrap on every hit, over a line you can still hum.",
+          "set": {
+            "lfo1.shape": "sh",
+            "lfo1.dest": "osc2",
+            "lfo1.freq": 7.8,
+            "lfo1.amt": 4
+          }
+        },
+        {
+          "title": "Crush it",
+          "module": "fx",
+          "why": "The distortion glues the pieces together.\n- EFFECT ON lit\n- Effect TYPE Distortion\n- Effect TIME 3 · 30 %\n- Effect DEPTH/MIX 5 · 50 %\n- Effect FBACK/MISC 5 · 50 %\n- Listen for: a yard full of it.",
+          "set": {
+            "fx.on": true,
+            "fx.type": "dist",
+            "fx.time": 3,
+            "fx.mix": 5,
+            "fx.misc": 5
+          }
+        }
+      ],
+      "context": {
+        "lfo1.shape": "In this sound: sample and hold, a new metal each time.",
+        "mix.osc2": "In this sound: the FM depth, or how rough the metal is."
+      },
+      "tweaks": [
+        {
+          "id": "mix.osc2",
+          "try": "Lower to 3",
+          "hear": "Scrap turns into marimba, with a few wrong bars."
+        },
+        {
+          "id": "env2.decay",
+          "try": "Raise to 6.5",
+          "hear": "The hits ring into each other."
+        }
+      ],
+      "fx": {
+        "delay": {
+          "time": 0.317,
+          "feedback": 0.34,
+          "mix": 0.17
+        },
+        "reverb": {
+          "size": 0.273,
+          "mix": 0.2
+        }
+      }
+    },
+    {
+      "id": "t5-late-lips",
+      "name": "Late-Lipped Brass",
+      "ref": "A brass section in which half the players find the note a moment after the others",
+      "artist": "Film score",
+      "tags": ["brass", "section", "film score"],
+      "level": 3,
+      "blurb": "Big brass chords with the untidy front of real players.",
+      "how": "Synth brass sounds like one machine because every part of it is in tune at once. Players are not. Here Envelope 1 starts Oscillator 2 flat and lets it climb, while Oscillator 1 is on the note from the beginning. Envelope 2 opens both the filter and the amplifier, as breath does. VINTAGE makes each voice a little wrong in its own way.",
+      "phrase": {
+        "bpm": 92,
+        "loop": true,
+        "steps": [
+          [0, 50, 1.3, 0.8],
+          [0, 57, 1.3, 0.8],
+          [0, 62, 1.3, 0.8],
+          [0, 65, 1.3, 0.8],
+          [1.5, 48, 0.4, 0.8],
+          [1.5, 55, 0.4, 0.8],
+          [1.5, 60, 0.4, 0.8],
+          [1.5, 64, 0.4, 0.8],
+          [2, 46, 1.8, 0.8],
+          [2, 53, 1.8, 0.8],
+          [2, 58, 1.8, 0.8],
+          [2, 62, 1.8, 0.8],
+          [4, 43, 1.3, 0.8],
+          [4, 50, 1.3, 0.8],
+          [4, 55, 1.3, 0.8],
+          [4, 58, 1.3, 0.8],
+          [5.5, 45, 0.4, 0.8],
+          [5.5, 52, 0.4, 0.8],
+          [5.5, 57, 0.4, 0.8],
+          [5.5, 60, 0.4, 0.8],
+          [6, 45, 1.9, 0.8],
+          [6, 52, 1.9, 0.8],
+          [6, 57, 1.9, 0.8],
+          [6, 61, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two horns to a part",
+          "module": "osc",
+          "why": "Two sawtooths, a few hundredths apart.\n- BPM 92 · 92 BPM\n- Mixer OSC 1 4.2 · 42 %\n- Mixer OSC 2 4.2 · 42 %\n- OSC 2 PITCH 0.08 · +0.1 st\n- Listen for: a plain, buzzy section.",
+          "set": {
+            "clock.bpm": 92,
+            "mix.osc1": 4.2,
+            "mix.osc2": 4.2,
+            "osc2.pitch": 0.08
+          }
+        },
+        {
+          "title": "One breath for loud and bright",
+          "module": "env",
+          "why": "ENV ROUTING gives Envelope 2 both the filter and the amplifier.\n- ENV ROUTING Env 1 Aux / Env 2 Filter+Amp\n- CUTOFF 2 · 78 Hz\n- ENV 2 ATTACK 3.6 · 83 ms\n- ENV 2 DECAY 6 · 700 ms\n- ENV 2 SUSTAIN 7 · 70 %\n- ENV 2 RELEASE 4.5 · 190 ms\n- Listen for: chords that swell open as they get louder.",
+          "set": {
+            "env.routing": "aux-filteramp",
+            "vcf.cutoff": 2,
+            "env2.attack": 3.6,
+            "env2.decay": 6,
+            "env2.sustain": 7,
+            "env2.release": 4.5
+          }
+        },
+        {
+          "title": "Late lips",
+          "module": "env",
+          "why": "Envelope 1 is free. Turned the other way up, it holds Oscillator 2 flat for a moment.\n- ENV 1 DEST Osc 2 Freq\n- ENV 1 AMOUNT −1.8\n- ENV 1 DECAY 5 · 300 ms\n- ENV 1 SUSTAIN 0 · 0 %\n- Listen for: half the section sliding up to join the rest.",
+          "set": {
+            "env1.dest": "osc2",
+            "env1.amount": -1.8,
+            "env1.decay": 5,
+            "env1.sustain": 0
+          }
+        },
+        {
+          "title": "Nobody quite the same",
+          "module": "mode",
+          "why": "VINTAGE lets the five voices drift, and a hall reverb puts them on a stage.\n- VINTAGE 3.5 · 35 %\n- REVERB ON lit\n- Reverb MIX 3 · 30 %\n- Reverb DECAY 6 · 60 %\n- Listen for: people, not a machine.",
+          "set": {
+            "voice.vintage": 3.5,
+            "rev.on": true,
+            "rev.mix": 3,
+            "rev.decay": 6
+          }
+        }
+      ],
+      "context": {
+        "env1.amount": "In this sound: how flat the late players start.",
+        "voice.vintage": "In this sound: how well the section has rehearsed."
+      },
+      "tweaks": [
+        {
+          "id": "env1.amount",
+          "try": "Set to 0, then −3",
+          "hear": "From a machine to a school band."
+        },
+        {
+          "id": "voice.vintage",
+          "try": "Raise to 6",
+          "hear": "They have been to the bar."
+        }
+      ]
+    },
+    {
+      "id": "t5-breath-on-glass",
+      "name": "Breath on Glass",
+      "ref": "A soft lead of sine and breath, with a glassy squeak at the front of each note",
+      "artist": "New age",
+      "tags": ["lead", "breath", "new age"],
+      "level": 3,
+      "blurb": "A breathy tune in which each note squeaks into life.",
+      "how": "Pink noise through a resonant filter whistles at the cutoff. Envelope 1 turns the resonance up only at the start of a note, so the breath squeezes into a whistle and relaxes again. The filter itself does not move for it: Envelope 1 has nothing else to do.",
+      "phrase": {
+        "bpm": 80,
+        "loop": true,
+        "steps": [
+          [0, 76, 1.4, 0.8],
+          [1.5, 74, 0.4, 0.8],
+          [2, 71, 1.9, 0.8],
+          [4, 69, 0.9, 0.8],
+          [5, 71, 0.4, 0.8],
+          [5.5, 74, 0.4, 0.8],
+          [6, 76, 1.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A tone with air in it",
+          "module": "osc",
+          "why": "A wave just past sine, with some pink noise.\n- BPM 80 · 80 BPM\n- OSC 1 SHAPE 1 · sine → saw\n- Mixer OSC 1 10 · 100 %\n- Mixer NOISE −2.6 · pink 52 %\n- Listen for: a flute with a lot of breath.",
+          "set": {
+            "clock.bpm": 80,
+            "osc1.shape": 1,
+            "mix.osc1": 10,
+            "mix.noise": -2.6
+          }
+        },
+        {
+          "title": "Set the glass",
+          "module": "filter",
+          "why": "CUTOFF rests very low. ENV ROUTING gives the filter to Envelope 2, which lifts it above the tune on every note and leaves Envelope 1 free.\n- ENV ROUTING Env 1 Aux / Env 2 Filter+Amp\n- CUTOFF 0.8 · 34 Hz\n- RESONANCE 3 · 30 %\n- ENV 2 ATTACK 3.4 · 69 ms\n- ENV 2 DECAY 5.5 · 460 ms\n- ENV 2 SUSTAIN 8.5 · 85 %\n- ENV 2 RELEASE 5.5 · 460 ms\n- Listen for: each note opening with the breath.",
+          "set": {
+            "env.routing": "aux-filteramp",
+            "vcf.cutoff": 0.8,
+            "vcf.resonance": 3,
+            "env2.attack": 3.4,
+            "env2.decay": 5.5,
+            "env2.sustain": 8.5,
+            "env2.release": 5.5
+          }
+        },
+        {
+          "title": "The squeak",
+          "module": "env",
+          "why": "Envelope 1 to Resonance, up quickly and gone in a third of a second.\n- ENV 1 DEST Resonance\n- ENV 1 AMOUNT +4.4\n- ENV 1 ATTACK 2.5 · 30 ms\n- ENV 1 DECAY 5.2 · 360 ms\n- ENV 1 SUSTAIN 0 · 0 %\n- Listen for: a finger on a wet glass, at the front of every note.",
+          "set": {
+            "env1.dest": "res",
+            "env1.amount": 4.4,
+            "env1.attack": 2.5,
+            "env1.decay": 5.2,
+            "env1.sustain": 0
+          }
+        },
+        {
+          "title": "Sway",
+          "module": "lfo",
+          "why": "A slow vibrato, and echoes on tape.\n- LFO 1 DEST Osc All Freq\n- LFO 1 FREQUENCY 6.7 · 5.12 Hz\n- LFO 1 AMOUNT +0.6\n- EFFECT ON lit\n- Effect TYPE Tape delay 1\n- Effect TIME 6 · 60 %\n- Effect DEPTH/MIX 3.5 · 35 %\n- Effect FBACK/MISC 4 · 40 %\n- REVERB ON lit\n- Reverb MIX 4 · 40 %\n- Reverb DECAY 6.5 · 65 %\n- Listen for: a tune drawn on a window.",
+          "set": {
+            "lfo1.dest": "osc-all",
+            "lfo1.freq": 6.7,
+            "lfo1.amt": 0.6,
+            "fx.on": true,
+            "fx.type": "tape1",
+            "fx.time": 6,
+            "fx.mix": 3.5,
+            "fx.misc": 4,
+            "rev.on": true,
+            "rev.mix": 4,
+            "rev.decay": 6.5
+          }
+        }
+      ],
+      "context": {
+        "env1.dest": "In this sound: Resonance, so the breath turns to a whistle and back.",
+        "mix.noise": "In this sound: turned left, for pink noise."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.resonance",
+          "try": "Raise to 5.5",
+          "hear": "The squeak holds on and sings along."
+        },
+        {
+          "id": "mix.noise",
+          "try": "Set to −4.5",
+          "hear": "More breath than note."
+        }
+      ]
+    },
+    {
+      "id": "t5-falling-blades",
+      "name": "Falling Blades",
+      "ref": "A sync arpeggio tumbling down three octaves, with a tear on every note",
+      "artist": "Electro-industrial",
+      "tags": ["seq", "arp", "sync", "industrial"],
+      "level": 3,
+      "blurb": "Hold a chord and knives fall down the stairs.",
+      "how": "Most arpeggios climb. DOWN over three octaves starts each round at the top, thin and bright, and lands heavily at the bottom. Envelope 1 tears the synced oscillator on every step, so you hear the same short “neow” in three registers.",
+      "phrase": {
+        "bpm": 112,
+        "loop": true,
+        "steps": [
+          [0, 45, 3.9, 0.8],
+          [0, 48, 3.9, 0.8],
+          [0, 52, 3.9, 0.8],
+          [4, 41, 3.9, 0.8],
+          [4, 45, 3.9, 0.8],
+          [4, 48, 3.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Down three flights",
+          "module": "mode",
+          "why": "The arpeggiator in Down, over three octaves, in sixteenths.\n- ARPEGGIATOR ON lit\n- Arpeggiator MODE Down\n- Arpeggiator OCTAVE 3 octaves\n- CLK DIV 1/16\n- BPM 112 · 112 BPM\n- Listen for: a plain sawtooth falling, again and again.",
+          "set": {
+            "arp.on": true,
+            "arp.mode": "down",
+            "arp.octave": "3",
+            "clock.div": "1/16",
+            "clock.bpm": 112
+          }
+        },
+        {
+          "title": "Lock the oscillators",
+          "module": "osc",
+          "why": "SYNC on. Oscillator 2 keeps the note and stays out of the mixer.\n- SYNC 2→1 lit\n- OSC 1 OCTAVE +1 oct\n- Mixer OSC 1 5.5 · 55 %\n- Mixer OSC 1 SUB 2 · 20 %\n- Listen for: a harder edge.",
+          "set": {
+            "osc1.sync": true,
+            "osc1.octave": "+1",
+            "mix.osc1": 5.5,
+            "mix.sub": 2
+          }
+        },
+        {
+          "title": "Tear every step",
+          "module": "env",
+          "why": "Envelope 1, freed, goes to Oscillator 1’s pitch.\n- ENV ROUTING Env 1 Aux / Env 2 Filter+Amp\n- ENV 1 DEST Osc 1 Freq\n- ENV 1 AMOUNT +4.6\n- ENV 1 DECAY 4.6 · 210 ms\n- ENV 1 SUSTAIN 0 · 0 %\n- Listen for: a blade on each note.",
+          "set": {
+            "env.routing": "aux-filteramp",
+            "env1.dest": "osc1",
+            "env1.amount": 4.6,
+            "env1.decay": 4.6,
+            "env1.sustain": 0
+          }
+        },
+        {
+          "title": "Clip and echo",
+          "module": "amp",
+          "why": "A short decay leaves holes, and a dark echo fills some of them.\n- CUTOFF 4.5 · 427 Hz\n- ENV 2 DECAY 5 · 300 ms\n- ENV 2 SUSTAIN 2 · 20 %\n- ENV 2 RELEASE 4 · 120 ms\n- EFFECT ON lit\n- Effect TYPE BBD delay\n- Effect TIME 7.8 · 78 %\n- Effect DEPTH/MIX 2.5 · 25 %\n- Effect FBACK/MISC 4 · 40 %\n- Listen for: the stairs, all the way down.",
+          "set": {
+            "vcf.cutoff": 4.5,
+            "env2.decay": 5,
+            "env2.sustain": 2,
+            "env2.release": 4,
+            "fx.on": true,
+            "fx.type": "bbd",
+            "fx.time": 7.8,
+            "fx.mix": 2.5,
+            "fx.misc": 4
+          }
+        }
+      ],
+      "context": {
+        "arp.mode": "In this sound: down, so each round begins at its thinnest.",
+        "env1.amount": "In this sound: how long the blade is."
+      },
+      "tweaks": [
+        {
+          "id": "env1.decay",
+          "try": "Raise to 6",
+          "hear": "Longer blades, that overlap."
+        },
+        {
+          "id": "arp.octave",
+          "try": "Set to 1",
+          "hear": "The same three notes, with nowhere to fall."
+        }
+      ],
+      "fx": {
+        "reverb": {
+          "size": 0.318,
+          "mix": 0.2
+        }
+      }
+    },
+    {
+      "id": "t5-idling-engine",
+      "name": "Idling Engine",
+      "ref": "A held bass note that chugs by itself, with a growl that comes and goes",
+      "artist": "Dark techno",
+      "tags": ["bass", "techno", "growl"],
+      "level": 3,
+      "blurb": "Hold one low key and it runs like an engine.",
+      "how": "LFO 1 is a reverse sawtooth on the cutoff: open at once, then closing, several times a second. That is the chug. LFO 2 is far slower and moves the resonance, so the growl swells and sinks across many chugs. Two LFOs at two speeds do the work of a player’s two hands.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 33, 2.9, 0.8],
+          [3, 36, 0.9, 0.8],
+          [4, 31, 2.9, 0.8],
+          [7, 28, 0.9, 0.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A heavy block",
+          "module": "osc",
+          "why": "A sawtooth, a square just off it, and the sub below.\n- BPM 120 · 120 BPM\n- Mixer OSC 1 5.5 · 55 %\n- OSC 2 SHAPE 7.5 · square\n- OSC 2 PITCH −0.08 · -0.1 st\n- Mixer OSC 2 4 · 40 %\n- Mixer OSC 1 SUB 3.5 · 35 %\n- Listen for: a wide, flat drone.",
+          "set": {
+            "clock.bpm": 120,
+            "mix.osc1": 5.5,
+            "osc2.shape": 7.5,
+            "osc2.pitch": -0.08,
+            "mix.osc2": 4,
+            "mix.sub": 3.5
+          }
+        },
+        {
+          "title": "Close the valves",
+          "module": "filter",
+          "why": "Low cutoff, some resonance, and filter DRIVE for dirt.\n- CUTOFF 3.6 · 232 Hz\n- RESONANCE 3 · 30 %\n- DRIVE 5 · 50 %\n- Listen for: a muffled rumble.",
+          "set": {
+            "vcf.cutoff": 3.6,
+            "vcf.resonance": 3,
+            "vcf.drive": 5
+          }
+        },
+        {
+          "title": "Start it",
+          "module": "lfo",
+          "why": "LFO 1, a reverse sawtooth, to the cutoff, four times a second.\n- LFO 1 SHAPE Reverse sawtooth\n- LFO 1 DEST Cutoff\n- LFO 1 FREQUENCY 6.3 · 3.88 Hz\n- LFO 1 AMOUNT +2.4\n- Listen for: it runs by itself for as long as you hold the key.",
+          "set": {
+            "lfo1.shape": "rsaw",
+            "lfo1.dest": "cutoff",
+            "lfo1.freq": 6.3,
+            "lfo1.amt": 2.4
+          }
+        },
+        {
+          "title": "Rev it",
+          "module": "lfo",
+          "why": "LFO 2, slow, to the resonance.\n- LFO 2 DEST Resonance\n- LFO 2 FREQUENCY 2.6 · 0.30 Hz\n- LFO 2 AMOUNT +2.6\n- OVERDRIVE 2.5 · 25 %\n- Listen for: the growl leaning in and backing away.",
+          "set": {
+            "lfo2.dest": "res",
+            "lfo2.freq": 2.6,
+            "lfo2.amt": 2.6,
+            "drive.amount": 2.5
+          }
+        }
+      ],
+      "context": {
+        "lfo1.freq": "In this sound: how fast the engine turns over.",
+        "lfo2.dest": "In this sound: Resonance, which is the growl."
+      },
+      "tweaks": [
+        {
+          "id": "lfo1.freq",
+          "try": "Lower to 5, then raise to 8",
+          "hear": "From a tractor to a racing car."
+        },
+        {
+          "id": "vcf.drive",
+          "try": "Raise to 9",
+          "hear": "The exhaust falls off."
         }
       ]
     }
