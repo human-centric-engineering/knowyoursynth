@@ -242,6 +242,8 @@ export interface OwnEffects {
   tremolo?: (v: ControlValues) => string;
   /** The jack or matrix row the delay or reverb comes out of, where it is heard only once that is patched. */
   output?: string;
+  /** The jack or matrix column that turns the reverb up, so a patch there makes it heard with its knob at nothing. */
+  mixInput?: string;
 }
 
 /** The performance wheels a synth has (`SynthDef.performance`). */

@@ -4,7 +4,7 @@
  * and a synth needs no list of its own. `SynthDef.ownEffects` says only what the engine cannot: that a drive stage is an
  * effect and not the filter's or the amplifier's, what the panel calls one, and which output has to be patched.
  *
- * A ring modulator, an equaliser, a compressor and an auto-panner are not counted: they are how the sound is made, or
+ * A ring modulator, an equaliser, a compressor and a panner are not counted: they are how the sound is made, or
  * how it is balanced.
  */
 import type { ControlValues, EngineParams, Preset, SynthDef } from '@/lib/app/synths/contract';
@@ -51,12 +51,23 @@ export const ALG_EFFECTS: Record<string, string[] | null> = {
   rotaryspkr: ['Rotary speaker'],
 };
 
-/** What the slots of the effects engine sound: its mode, and an algorithm with its own MIX at nothing is not heard. */
+/** What one algorithm is, going by its settings where these make it something else. */
+function algEffects(alg: string, p: Record<string, number | string | boolean>): string[] {
+  // Both sides in step is a tremolo; out of step it only moves the sound across
+  if (alg === 'auto-pan') return p.PHS === 0 && Number(p.DEP) > 0 ? ['Tremolo'] : [];
+  // A one-millisecond echo is not heard as one: only the down-sampling and bit reduction are
+  if (alg === 'decimdelay' && Number(p.TIM) <= 1) return ['Lo-fi'];
+  return ALG_EFFECTS[alg] ?? [];
+}
+
+/** What the slots of the effects engine sound. As a send, a slot is all effect whatever its own MIX (`dm-fx.ts`). */
 const slotEffects = ({ fx }: EngineParams): string[] =>
   !fx || fx.mode === 'bypass'
     ? []
     : (fx.slots ?? []).flatMap((s) =>
-        s.alg === null || s.level <= 0 || s.p.MIX === 0 ? [] : (ALG_EFFECTS[s.alg] ?? [])
+        s.alg === null || s.level <= 0 || (s.p.MIX === 0 && fx.mode !== 'send')
+          ? []
+          : algEffects(s.alg, s.p)
       );
 
 /** The synth's own effects in this panel, by name, each once. */
@@ -75,7 +86,8 @@ export function ownEffects(
   }
   const named = def.ownEffects ?? {};
   const out = named.output;
-  const reached = !out || cables.some((c) => c.from === out || c.to === out);
+  const reached = !out || !!patched[out];
+  const mixed = !!named.mixInput && !!patched[named.mixInput];
   const name = (n: string | ((v: ControlValues) => string) | undefined, plain: string): string =>
     typeof n === 'function' ? n(values) : (n ?? plain);
   const solar = e.solar?.fx;
@@ -87,7 +99,9 @@ export function ownEffects(
       ...(reached && e.delay?.on && (e.delay.mix ?? 0) > 0 ? ['Delay'] : []),
       ...((e.matriarch?.delay.mix ?? 0) > 0 ? ['Delay'] : []),
       // The Syntrx II's reverb has no MIX: its output is all reverb, and `output` says whether it is patched
-      ...(reached && e.rev?.on && (e.rev.mix > 0 || (out && !e.rev.unit)) ? ['Reverb'] : []),
+      ...(reached && e.rev?.on && (e.rev.mix > 0 || mixed || (out && !e.rev.unit))
+        ? ['Reverb']
+        : []),
       ...slotEffects(e),
       ...(solar && solar.blend > 0 && (solar.l.alg || solar.r.alg) ? ['Dual effector'] : []),
     ]),
